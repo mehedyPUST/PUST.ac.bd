@@ -90,7 +90,8 @@ export function DepartmentNavbar({
               href="/"
               className="inline-flex items-center gap-2 text-xs font-medium text-[var(--app-text-muted)] hover:text-[var(--app-accent-text)] whitespace-nowrap shrink-0"
             >
-              <PustCrest variant="primary" size={26} />
+              <PustCrest variant="primary" size={19} className="sm:hidden" />
+              <PustCrest variant="primary" size={26} className="hidden sm:block" />
               <span className="hidden sm:inline">PUST Home</span>
             </Link>
             <span className="text-[var(--app-border-strong)]">/</span>
