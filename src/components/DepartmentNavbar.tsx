@@ -12,7 +12,6 @@ import type {
 } from '../types/pust';
 import { AdminModeSwitch } from './AdminModeSwitch';
 import { PustCrest } from './PustCrest';
-import { ThemeSwitcher } from './ThemeSwitcher';
 
 interface DepartmentNavbarProps {
   departmentCode: string;
@@ -112,9 +111,6 @@ export function DepartmentNavbar({
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
-            <div className="hidden lg:flex items-center">
-              <ThemeSwitcher variant="surface" />
-            </div>
             {isAdmin && onToggleEditMode && (
               <AdminModeSwitch checked={editMode} onToggle={onToggleEditMode} variant="desktop" />
             )}

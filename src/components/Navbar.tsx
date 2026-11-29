@@ -671,8 +671,6 @@ export function Navbar({
                   <GlobalSearchBar variant="desktop" />
                 </div>
 
-                <ThemeSwitcher variant="header" className="hidden lg:inline-flex" />
-
                 {/* Mobile Admin Mode Toggle Switch */}
                 {user?.role === 'admin' && onToggleEditMode && (
                   <AdminModeSwitch
@@ -2144,6 +2142,7 @@ export function Navbar({
 
               {/* Drawer Pinned Footer Actions */}
               <div className="shrink-0 px-3.5 py-2.5 card-surface-gradient-alt border-t border-[var(--app-border)] space-y-2.5">
+                <ThemeSwitcher variant="drawer" />
                 {user?.role === 'admin' && (
                   <div className="flex items-center gap-2 pb-1">
                     {onToggleEditMode && (

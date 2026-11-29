@@ -9,19 +9,24 @@ import {
   ChevronLeft,
   ChevronRight,
   Home,
+  Landmark,
   LayoutGrid,
   Lock,
   LogOut,
   Menu,
+  Moon,
   RefreshCw,
   ShieldCheck,
+  Sun,
   X,
 } from 'lucide-react';
+import { APP_THEMES } from '../lib/theme';
 import { getAvailableRoleContexts } from '../lib/roleContext';
 import { pustApi } from '../lib/api';
 import { AdminModeSwitch } from './AdminModeSwitch';
 import { PustCrest } from './PustCrest';
 import { usePust } from './PustContext';
+import { ThemeSwitcher } from './ThemeSwitcher';
 import { AdminAuditLogPanel } from './portal/AdminAuditLogPanel';
 import { AdminCmsPanel } from './portal/AdminCmsPanel';
 import { AdminUserDirectoryPanel } from './portal/AdminUserDirectoryPanel';
@@ -127,6 +132,8 @@ export function PortalView({
     openCmsDirectory,
     loadStudentDashboard,
     profile,
+    theme,
+    setTheme,
   } = usePust();
 
   const [activeTab, setActiveTab] = useState<PortalTab>('overview');
@@ -648,6 +655,30 @@ export function PortalView({
             />
           )}
         </div>
+
+        {/* Sidebar Theme Switcher */}
+        {collapsed ? (
+          (() => {
+            const currentIdx = APP_THEMES.findIndex((t) => t.id === theme);
+            const nextTheme = APP_THEMES[(currentIdx + 1) % APP_THEMES.length];
+            const ActiveThemeIcon =
+              theme === 'basic' ? Landmark : theme === 'dark' ? Moon : Sun;
+            const currentMeta = APP_THEMES[Math.max(0, currentIdx)];
+            return (
+              <button
+                type="button"
+                title={`Theme: ${currentMeta.label} (click for ${nextTheme.label})`}
+                aria-label={`Current theme ${currentMeta.label}, switch to ${nextTheme.label}`}
+                onClick={() => setTheme(nextTheme.id)}
+                className={`w-full rounded-lg py-1.5 px-1 flex items-center justify-center cursor-pointer ${PORTAL_ROLE.chromeBtn}`}
+              >
+                <ActiveThemeIcon className="w-3.5 h-3.5 shrink-0" />
+              </button>
+            );
+          })()
+        ) : (
+          <ThemeSwitcher variant="drawer" />
+        )}
 
         {/* Sign Out */}
         <button
