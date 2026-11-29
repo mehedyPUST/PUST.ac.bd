@@ -1,6 +1,8 @@
 'use client';
 
+import { useState } from 'react';
 import Link from 'next/link';
+import { ChevronDown, Mail, Phone } from 'lucide-react';
 import { formatFooterDescription, resolveUniversityContent } from '../lib/cmsDefaults';
 import type { AppRoute } from '../lib/routes';
 import { EditTriggerButton } from './EditTriggerButton';
@@ -14,8 +16,17 @@ interface FooterProps {
   onNavigate?: (route: AppRoute | string) => void;
 }
 
+const MOBILE_ESSENTIAL_LINKS = [
+  { label: 'About', route: '/about' },
+  { label: 'Admissions', route: '/admissions' },
+  { label: 'Notices', route: '/notices' },
+  { label: 'Portal', route: '/portal' },
+  { label: 'Verify', route: '/verify' },
+] as const;
+
 export function Footer({ onNavigate }: FooterProps) {
   const { profile, loadingData } = usePust();
+  const [mobileDetailsOpen, setMobileDetailsOpen] = useState(false);
   const { footerConfig } = resolveUniversityContent(profile);
   const resolvedDescription = profile
     ? formatFooterDescription(
@@ -34,6 +45,8 @@ export function Footer({ onNavigate }: FooterProps) {
   const resolvedQuickLinks = hasCareerLink
     ? footerConfig.quickLinks
     : [...footerConfig.quickLinks, { label: 'Career', route: '/career' }];
+
+  const primaryContact = footerConfig.contacts[0] ?? null;
 
   function handleLinkClick(
     e: React.MouseEvent<HTMLAnchorElement>,
@@ -59,181 +72,298 @@ export function Footer({ onNavigate }: FooterProps) {
       id="footer"
       className="editable-region bg-[linear-gradient(180deg,var(--app-footer-from),var(--app-footer-via),var(--app-footer-to))] text-zinc-100 border-t border-[var(--app-footer-border)] print:hidden"
     >
-      <MotionReveal distance={18} className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8">
-        {/* About PUST */}
-        <div className="lg:col-span-4 space-y-3">
-          <div className="flex items-center gap-3">
-            <span className="shrink-0 rounded-lg border border-white/15 bg-white/[0.06] p-1.5 flex items-center justify-center">
-              <PustCrest size={38} variant="light" className="shrink-0" />
-            </span>
-            <div>
-              {profile && (
-                <p className="text-xs font-semibold uppercase tracking-widest text-amber-300">
-                  {footerConfig.tagline}
-                </p>
-              )}
-              <h2 className="font-serif text-fluid-h3 font-medium text-white">
+      {/* Minimalistic Mobile App Footer (< md) */}
+      <div className="md:hidden px-4 py-5 space-y-4">
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <PustCrest size={26} variant="light" className="shrink-0" />
+            <div className="min-w-0">
+              <p className="font-serif text-[13px] font-medium text-white leading-tight truncate">
                 Pabna University of Science and Technology
-              </h2>
-            </div>
-          </div>
-          {profile ? (
-            <p className="text-sm text-zinc-200 leading-relaxed text-left">{resolvedDescription}</p>
-          ) : loadingData ? (
-            <div className="space-y-2 py-1">
-              <div className="h-3 w-5/6 rounded bg-white/10" />
-              <div className="h-3 w-2/3 rounded bg-white/10" />
-            </div>
-          ) : null}
-          <div className="pt-1 flex flex-wrap items-center gap-2 empty:hidden">
-            <EditTriggerButton
-              target={{ kind: 'hero-profile' }}
-              label="Edit University Stats"
-              variant="dark"
-            />
-            <EditTriggerButton
-              target={{ kind: 'footer-config' }}
-              label="Edit Footer & Contact"
-              variant="dark"
-            />
-          </div>
-          {profile && footerConfig.socialLinks.length > 0 && (
-            <div className="pt-2 flex flex-wrap gap-4 text-xs text-zinc-200">
-              {footerConfig.socialLinks.map((social) => (
-                <a
-                  key={`${social.label}-${social.url}`}
-                  href={social.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="hover:text-amber-300 hover:underline underline-offset-4 transition-colors"
-                >
-                  {social.label}
-                </a>
-              ))}
-            </div>
-          )}
-          <div className="pt-2">
-            <PwaInstallButton variant="footer" allowGuideFallback />
-          </div>
-        </div>
-
-        {/* Quick Links & About */}
-        <div className="lg:col-span-2 space-y-2 text-sm">
-          <p className="text-xs font-semibold uppercase tracking-widest text-amber-300 mb-2">
-            Quick Links
-          </p>
-          <ul className="space-y-1.5 text-xs sm:text-sm">
-            {resolvedQuickLinks.map((item) => (
-              <li key={`${item.route}-${item.label}`}>
-                <Link
-                  href={item.route}
-                  onClick={(e) => handleLinkClick(e, item.route)}
-                  className="text-zinc-200 hover:text-white hover:underline underline-offset-4 transition-colors"
-                >
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {/* Administration & Governance */}
-        <div className="lg:col-span-2 space-y-2 text-sm">
-          <p className="text-xs font-semibold uppercase tracking-widest text-amber-300 mb-2">
-            Governance &amp; Admin
-          </p>
-          <ul className="space-y-1.5 text-xs sm:text-sm">
-            {footerConfig.governanceLinks.map((item) => (
-              <li key={`${item.route}-${item.label}`}>
-                <Link
-                  href={item.route}
-                  onClick={(e) => handleLinkClick(e, item.route)}
-                  className="text-zinc-200 hover:text-white hover:underline underline-offset-4 transition-colors"
-                >
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {/* Academic & Student Services */}
-        <div className="lg:col-span-2 space-y-2 text-sm">
-          <p className="text-xs font-semibold uppercase tracking-widest text-amber-300 mb-2">
-            Digital Services
-          </p>
-          <ul className="space-y-1.5 text-xs sm:text-sm">
-            {footerConfig.serviceLinks.map((item) => (
-              <li key={`${item.route}-${item.label}`}>
-                <Link
-                  href={item.route}
-                  onClick={(e) => handleLinkClick(e, item.route)}
-                  className="text-zinc-200 hover:text-white hover:underline underline-offset-4 transition-colors"
-                >
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {/* Contact Information */}
-        <div className="lg:col-span-2 space-y-2 text-xs text-zinc-200">
-          <p className="text-xs font-semibold uppercase tracking-widest text-amber-300 mb-2">
-            Contact
-          </p>
-          {profile ? (
-            <>
-              <p className="leading-relaxed text-zinc-200 text-left">
-                {footerConfig.addressLines.map((line, idx) => (
-                  <span key={`${line}-${idx}`}>
-                    {idx > 0 && <br />}
-                    {line}
-                  </span>
-                ))}
               </p>
-              {footerConfig.contacts.map((c, idx) => (
-                <p
-                  key={`${c.label}-${idx}`}
-                  className={`font-mono tabular-nums text-left ${idx === 0 ? 'pt-1' : ''}`}
-                >
-                  {c.label}:{' '}
-                  <a
-                    href={`tel:${c.phone.replace(/\s+/g, '')}`}
-                    className="hover:text-amber-300 transition-colors"
-                  >
-                    {c.phone}
-                  </a>
-                  <br />
-                  <a
-                    href={`mailto:${c.email}`}
-                    className="hover:text-amber-300 underline decoration-zinc-400 hover:decoration-amber-300 transition-colors break-all"
-                  >
-                    {c.email}
-                  </a>
-                </p>
-              ))}
-            </>
-          ) : (
-            <p className="text-zinc-300 text-left">
-              {loadingData ? 'Loading directory contacts...' : 'Contact directory unavailable.'}
-            </p>
-          )}
+              <p className="text-[11px] text-zinc-300 leading-tight truncate">
+                {profile ? footerConfig.tagline : 'Rajapur, Pabna · Bangladesh'}
+              </p>
+            </div>
+          </div>
+          <PwaInstallButton variant="compact" allowGuideFallback className="shrink-0" />
         </div>
-      </MotionReveal>
 
-      <div className="border-t border-white/10 bg-[var(--app-footer-bottom)]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-zinc-200">
-          <p className="text-center md:text-left">
-            {profile ? footerConfig.copyrightText : 'Pabna University of Science and Technology'}
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-3">
-            {profile?.convocationDate && (
-              <p className="font-mono tabular-nums text-zinc-300">
-                First Convocation: {profile.convocationDate} · Rajapur Campus
+        <nav aria-label="Footer quick navigation" className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-zinc-200">
+          {MOBILE_ESSENTIAL_LINKS.map((item) => (
+            <Link
+              key={item.route}
+              href={item.route}
+              onClick={(e) => handleLinkClick(e, item.route)}
+              className="min-h-[40px] inline-flex items-center font-medium text-zinc-200 hover:text-white transition-colors whitespace-nowrap"
+            >
+              {item.label}
+            </Link>
+          ))}
+          <button
+            type="button"
+            aria-expanded={mobileDetailsOpen}
+            onClick={() => setMobileDetailsOpen((v) => !v)}
+            className="ml-auto min-h-[40px] inline-flex items-center gap-1 text-xs font-medium text-amber-300 hover:text-amber-200 transition-colors cursor-pointer whitespace-nowrap"
+          >
+            <span>{mobileDetailsOpen ? 'Less' : 'Contact & More'}</span>
+            <ChevronDown
+              className={`w-3.5 h-3.5 transition-transform duration-150 ${
+                mobileDetailsOpen ? 'rotate-180' : ''
+              }`}
+            />
+          </button>
+        </nav>
+
+        {mobileDetailsOpen && (
+          <div className="pt-3 border-t border-white/10 space-y-3 text-xs text-zinc-200">
+            {primaryContact && (
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 font-mono text-[11px] tabular-nums">
+                <a
+                  href={`tel:${primaryContact.phone.replace(/\s+/g, '')}`}
+                  className="inline-flex items-center gap-1.5 text-zinc-200 hover:text-amber-300 transition-colors"
+                >
+                  <Phone className="w-3 h-3 text-amber-300 shrink-0" />
+                  <span>{primaryContact.phone}</span>
+                </a>
+                <a
+                  href={`mailto:${primaryContact.email}`}
+                  className="inline-flex items-center gap-1.5 text-zinc-200 hover:text-amber-300 transition-colors break-all"
+                >
+                  <Mail className="w-3 h-3 text-amber-300 shrink-0" />
+                  <span>{primaryContact.email}</span>
+                </a>
+              </div>
+            )}
+
+            {profile && footerConfig.addressLines.length > 0 && (
+              <p className="text-[11px] text-zinc-300 leading-relaxed text-left">
+                {footerConfig.addressLines.join(' · ')}
               </p>
             )}
-            <ThemeSwitcher variant="footer" />
+
+            {profile && footerConfig.socialLinks.length > 0 && (
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] text-zinc-300">
+                {footerConfig.socialLinks.map((social) => (
+                  <a
+                    key={`${social.label}-${social.url}`}
+                    href={social.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="hover:text-amber-300 transition-colors"
+                  >
+                    {social.label}
+                  </a>
+                ))}
+              </div>
+            )}
+
+            <div className="flex flex-wrap items-center gap-2 empty:hidden">
+              <EditTriggerButton
+                target={{ kind: 'hero-profile' }}
+                label="Edit University Stats"
+                variant="dark"
+              />
+              <EditTriggerButton
+                target={{ kind: 'footer-config' }}
+                label="Edit Footer & Contact"
+                variant="dark"
+              />
+            </div>
+          </div>
+        )}
+
+        <div className="pt-3 border-t border-white/10 flex items-center justify-between gap-2 text-[11px] text-zinc-300">
+          <p className="truncate text-left">
+            {profile ? footerConfig.copyrightText : 'Pabna University of Science and Technology'}
+          </p>
+          <span className="shrink-0 font-mono text-[10px] text-zinc-400 tabular-nums">
+            PUST
+          </span>
+        </div>
+      </div>
+
+      {/* Institutional Multi-Column Desktop Footer (md+) */}
+      <div className="hidden md:block">
+        <MotionReveal
+          distance={18}
+          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-2 lg:grid-cols-12 gap-8"
+        >
+          {/* About PUST */}
+          <div className="col-span-2 lg:col-span-4 space-y-3">
+            <div className="flex items-center gap-3">
+              <span className="shrink-0 rounded-lg border border-white/15 bg-white/[0.06] p-1.5 flex items-center justify-center">
+                <PustCrest size={38} variant="light" className="shrink-0" />
+              </span>
+              <div>
+                {profile && (
+                  <p className="text-xs font-semibold uppercase tracking-widest text-amber-300">
+                    {footerConfig.tagline}
+                  </p>
+                )}
+                <h2 className="font-serif text-fluid-h3 font-medium text-white">
+                  Pabna University of Science and Technology
+                </h2>
+              </div>
+            </div>
+            {profile ? (
+              <p className="text-sm text-zinc-200 leading-relaxed text-left">{resolvedDescription}</p>
+            ) : loadingData ? (
+              <div className="space-y-2 py-1">
+                <div className="h-3 w-5/6 rounded bg-white/10" />
+                <div className="h-3 w-2/3 rounded bg-white/10" />
+              </div>
+            ) : null}
+            <div className="pt-1 flex flex-wrap items-center gap-2 empty:hidden">
+              <EditTriggerButton
+                target={{ kind: 'hero-profile' }}
+                label="Edit University Stats"
+                variant="dark"
+              />
+              <EditTriggerButton
+                target={{ kind: 'footer-config' }}
+                label="Edit Footer & Contact"
+                variant="dark"
+              />
+            </div>
+            {profile && footerConfig.socialLinks.length > 0 && (
+              <div className="pt-2 flex flex-wrap gap-4 text-xs text-zinc-200">
+                {footerConfig.socialLinks.map((social) => (
+                  <a
+                    key={`${social.label}-${social.url}`}
+                    href={social.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="hover:text-amber-300 hover:underline underline-offset-4 transition-colors"
+                  >
+                    {social.label}
+                  </a>
+                ))}
+              </div>
+            )}
+            <div className="pt-2">
+              <PwaInstallButton variant="footer" allowGuideFallback />
+            </div>
+          </div>
+
+          {/* Quick Links & About */}
+          <div className="lg:col-span-2 space-y-2 text-sm">
+            <p className="text-xs font-semibold uppercase tracking-widest text-amber-300 mb-2">
+              Quick Links
+            </p>
+            <ul className="space-y-1.5 text-xs sm:text-sm">
+              {resolvedQuickLinks.map((item) => (
+                <li key={`${item.route}-${item.label}`}>
+                  <Link
+                    href={item.route}
+                    onClick={(e) => handleLinkClick(e, item.route)}
+                    className="text-zinc-200 hover:text-white hover:underline underline-offset-4 transition-colors"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Administration & Governance */}
+          <div className="lg:col-span-2 space-y-2 text-sm">
+            <p className="text-xs font-semibold uppercase tracking-widest text-amber-300 mb-2">
+              Governance &amp; Admin
+            </p>
+            <ul className="space-y-1.5 text-xs sm:text-sm">
+              {footerConfig.governanceLinks.map((item) => (
+                <li key={`${item.route}-${item.label}`}>
+                  <Link
+                    href={item.route}
+                    onClick={(e) => handleLinkClick(e, item.route)}
+                    className="text-zinc-200 hover:text-white hover:underline underline-offset-4 transition-colors"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Academic & Student Services */}
+          <div className="lg:col-span-2 space-y-2 text-sm">
+            <p className="text-xs font-semibold uppercase tracking-widest text-amber-300 mb-2">
+              Digital Services
+            </p>
+            <ul className="space-y-1.5 text-xs sm:text-sm">
+              {footerConfig.serviceLinks.map((item) => (
+                <li key={`${item.route}-${item.label}`}>
+                  <Link
+                    href={item.route}
+                    onClick={(e) => handleLinkClick(e, item.route)}
+                    className="text-zinc-200 hover:text-white hover:underline underline-offset-4 transition-colors"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Contact Information */}
+          <div className="lg:col-span-2 space-y-2 text-xs text-zinc-200">
+            <p className="text-xs font-semibold uppercase tracking-widest text-amber-300 mb-2">
+              Contact
+            </p>
+            {profile ? (
+              <>
+                <p className="leading-relaxed text-zinc-200 text-left">
+                  {footerConfig.addressLines.map((line, idx) => (
+                    <span key={`${line}-${idx}`}>
+                      {idx > 0 && <br />}
+                      {line}
+                    </span>
+                  ))}
+                </p>
+                {footerConfig.contacts.map((c, idx) => (
+                  <p
+                    key={`${c.label}-${idx}`}
+                    className={`font-mono tabular-nums text-left ${idx === 0 ? 'pt-1' : ''}`}
+                  >
+                    {c.label}:{' '}
+                    <a
+                      href={`tel:${c.phone.replace(/\s+/g, '')}`}
+                      className="hover:text-amber-300 transition-colors"
+                    >
+                      {c.phone}
+                    </a>
+                    <br />
+                    <a
+                      href={`mailto:${c.email}`}
+                      className="hover:text-amber-300 underline decoration-zinc-400 hover:decoration-amber-300 transition-colors break-all"
+                    >
+                      {c.email}
+                    </a>
+                  </p>
+                ))}
+              </>
+            ) : (
+              <p className="text-zinc-300 text-left">
+                {loadingData ? 'Loading directory contacts...' : 'Contact directory unavailable.'}
+              </p>
+            )}
+          </div>
+        </MotionReveal>
+
+        <div className="border-t border-white/10 bg-[var(--app-footer-bottom)]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-zinc-200">
+            <p className="text-center md:text-left">
+              {profile ? footerConfig.copyrightText : 'Pabna University of Science and Technology'}
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-3">
+              {profile?.convocationDate && (
+                <p className="font-mono tabular-nums text-zinc-300">
+                  First Convocation: {profile.convocationDate} · Rajapur Campus
+                </p>
+              )}
+              <ThemeSwitcher variant="footer" />
+            </div>
           </div>
         </div>
       </div>
