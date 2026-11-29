@@ -220,19 +220,19 @@ export function HomePage({
   const vcBodyParagraphs = vcClosingLine ? vcParagraphs.slice(0, -1) : vcParagraphs;
 
   return (
-    <main className="flex-1 bg-[#FAFAFA]">
+    <main className="flex-1 bg-[var(--app-bg)]">
       {dataError && (
-        <div className="bg-red-50 border-b border-red-200 py-3">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-3 text-sm text-red-900">
+        <div className="bg-red-50 dark:bg-red-950/60 border-b border-red-200 dark:border-red-900/70 py-3">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-3 text-sm text-red-900 dark:text-red-200">
             <div className="flex items-center gap-2">
-              <AlertCircle className="w-4 h-4 text-red-700 shrink-0" />
+              <AlertCircle className="w-4 h-4 text-red-700 dark:text-red-400 shrink-0" />
               <span>{dataError}</span>
             </div>
             {onRetry && (
               <button
                 type="button"
                 onClick={onRetry}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-red-300 text-red-800 hover:bg-red-100 cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-zinc-900 border border-red-300 dark:border-red-800 text-red-800 dark:text-red-300 hover:bg-red-100 dark:hover:bg-red-950 cursor-pointer"
               >
                 <RefreshCw className="w-3.5 h-3.5" />
                 Retry
@@ -254,7 +254,7 @@ export function HomePage({
       {/* 1. Full-Width Banner & Institutional Hero */}
       <section
         id="banner"
-        className="editable-region bg-gradient-to-b from-white via-[#FAFAFA] to-[#F4F4F5] border-b border-zinc-200 scroll-mt-28 overflow-x-clip"
+        className="editable-region bg-gradient-to-b from-[var(--app-surface)] via-[var(--app-bg)] to-[var(--app-surface-2)] border-b border-zinc-200 dark:border-zinc-800 scroll-mt-28 overflow-x-clip"
       >
         {/* Page-Aligned Full-Width Campus Banner Carousel */}
         <div
@@ -264,9 +264,9 @@ export function HomePage({
           onFocusCapture={() => setBannerPaused(true)}
           onBlurCapture={() => setBannerPaused(false)}
         >
-          <div className="group relative w-full h-[240px] sm:h-[340px] md:h-[420px] lg:h-[480px] overflow-hidden rounded-xl border border-stone-200 bg-slate-900 shadow-[0_20px_48px_-24px_rgba(28,25,23,0.24)]">
+          <div className="group relative w-full h-[240px] sm:h-[340px] md:h-[420px] lg:h-[480px] overflow-hidden rounded-xl border border-stone-200 dark:border-zinc-800 bg-slate-900 shadow-[0_20px_48px_-24px_rgba(28,25,23,0.24)] dark:shadow-2xl">
             {loadingData && !currentSlide ? (
-              <div className="w-full h-full bg-stone-200 animate-pulse" />
+              <div className="w-full h-full bg-stone-200 dark:bg-zinc-800 animate-pulse" />
             ) : currentSlide ? (
               <>
                 <AnimatePresence initial={false}>
@@ -407,7 +407,7 @@ export function HomePage({
                   data-gsap-hero
                   className="flex flex-wrap items-center justify-center gap-3"
                 >
-                  <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-pust-700">
+                  <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-pust-700 dark:text-emerald-400">
                     {profile.heroEyebrow ||
                       (profile.convocationDate
                         ? `Rajapur, Pabna-6600 · First Convocation: ${profile.convocationDate}`
@@ -421,25 +421,25 @@ export function HomePage({
                 </div>
                 <h1
                   data-gsap-hero
-                  className="font-serif text-fluid-hero font-semibold tracking-tight text-slate-950 max-w-4xl mx-auto"
+                  className="font-serif text-fluid-hero font-semibold tracking-tight text-slate-950 dark:text-zinc-50 max-w-4xl mx-auto"
                 >
                   {profile.heroTitle}
                 </h1>
                 {profile.heroSubtitle && (
                   <p
                     data-gsap-hero
-                    className="text-fluid-lead text-slate-700 max-w-3xl mx-auto"
+                    className="text-fluid-lead text-slate-700 dark:text-zinc-300 max-w-3xl mx-auto"
                   >
                     {profile.heroSubtitle}
                   </p>
                 )}
               </div>
             ) : (
-              <div className="p-6 rounded-2xl border border-stone-200 bg-white space-y-2 text-center">
-                <h1 className="font-serif text-fluid-h2 font-semibold text-slate-950">
+              <div className="p-6 rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 space-y-2 text-center">
+                <h1 className="font-serif text-fluid-h2 font-semibold text-slate-950 dark:text-zinc-50">
                   Pabna University of Science and Technology
                 </h1>
-                <p className="text-fluid-body text-slate-700">
+                <p className="text-fluid-body text-slate-700 dark:text-zinc-300">
                   University profile summary is currently unavailable.
                 </p>
               </div>
@@ -457,7 +457,7 @@ export function HomePage({
               </Link>
               <Link
                 href="/academics/departments"
-                className="inline-flex items-center justify-center text-center min-h-[44px] px-4 sm:px-5 py-2.5 sm:py-3 rounded-lg text-xs sm:text-sm font-semibold border border-stone-300 bg-white text-slate-900 hover:border-pust-700 hover:text-pust-800 transition-all duration-200 leading-tight whitespace-nowrap shrink-0"
+                className="inline-flex items-center justify-center text-center min-h-[44px] px-4 sm:px-5 py-2.5 sm:py-3 rounded-lg text-xs sm:text-sm font-semibold border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 hover:border-pust-700 hover:text-pust-800 dark:hover:border-emerald-500 dark:hover:text-emerald-300 transition-all duration-200 leading-tight whitespace-nowrap shrink-0"
               >
                 {profile?.departmentsCount
                   ? `Explore ${profile.departmentsCount} Departments`
@@ -465,11 +465,11 @@ export function HomePage({
               </Link>
               <Link
                 href="/verify"
-                className="group inline-flex items-center justify-center text-center min-h-[44px] gap-1.5 px-4 py-2.5 sm:py-3 rounded-lg border border-stone-300 bg-white text-slate-900 hover:border-pust-700 hover:text-pust-900 text-xs sm:text-sm font-semibold transition-colors leading-tight whitespace-nowrap shrink-0"
+                className="group inline-flex items-center justify-center text-center min-h-[44px] gap-1.5 px-4 py-2.5 sm:py-3 rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 hover:border-pust-700 hover:text-pust-900 dark:hover:border-emerald-500 dark:hover:text-emerald-300 text-xs sm:text-sm font-semibold transition-colors leading-tight whitespace-nowrap shrink-0"
               >
-                <ShieldCheck className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-700 shrink-0" />
+                <ShieldCheck className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-700 dark:text-emerald-400 shrink-0" />
                 <span>Verify Document</span>
-                <ArrowUpRight className="w-3.5 h-3.5 shrink-0 text-pust-700 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                <ArrowUpRight className="w-3.5 h-3.5 shrink-0 text-pust-700 dark:text-emerald-400 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </Link>
             </div>
           </div>
@@ -477,28 +477,28 @@ export function HomePage({
           {/* Operational Utility Ribbon (1-Column Stack) */}
           {profile && (
             <MotionReveal distance={22} delay={0.04}>
-              <dl className="mt-8 grid grid-cols-1 divide-y divide-stone-200 rounded-2xl border border-stone-200 bg-white overflow-hidden">
-                <div className="bg-white px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4">
-                  <dt className="text-[11px] uppercase tracking-[0.14em] text-stone-500 font-semibold">
+              <dl className="mt-8 grid grid-cols-1 divide-y divide-stone-200 dark:divide-zinc-800 rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 overflow-hidden">
+                <div className="bg-white dark:bg-zinc-900 px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4">
+                  <dt className="text-[11px] uppercase tracking-[0.14em] text-stone-500 dark:text-zinc-400 font-semibold">
                     Established
                   </dt>
-                  <dd className="font-mono tabular-nums text-[clamp(0.875rem,0.82rem+0.15vw,1rem)] font-semibold text-slate-950">
+                  <dd className="font-mono tabular-nums text-[clamp(0.875rem,0.82rem+0.15vw,1rem)] font-semibold text-slate-950 dark:text-zinc-100">
                     {profile.establishedYear} · Act No. 43 of 2001
                   </dd>
                 </div>
-                <div className="bg-white px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4">
-                  <dt className="text-[11px] uppercase tracking-[0.14em] text-stone-500 font-semibold">
+                <div className="bg-white dark:bg-zinc-900 px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4">
+                  <dt className="text-[11px] uppercase tracking-[0.14em] text-stone-500 dark:text-zinc-400 font-semibold">
                     Academic Scope
                   </dt>
-                  <dd className="font-mono tabular-nums text-[clamp(0.875rem,0.82rem+0.15vw,1rem)] font-semibold text-slate-950">
+                  <dd className="font-mono tabular-nums text-[clamp(0.875rem,0.82rem+0.15vw,1rem)] font-semibold text-slate-950 dark:text-zinc-100">
                     {profile.facultiesCount} Faculties · {profile.departmentsCount} Departments
                   </dd>
                 </div>
-                <div className="bg-white px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4">
-                  <dt className="text-[11px] uppercase tracking-[0.14em] text-stone-500 font-semibold">
+                <div className="bg-white dark:bg-zinc-900 px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4">
+                  <dt className="text-[11px] uppercase tracking-[0.14em] text-stone-500 dark:text-zinc-400 font-semibold">
                     Community
                   </dt>
-                  <dd className="font-mono tabular-nums text-[clamp(0.875rem,0.82rem+0.15vw,1rem)] font-semibold text-slate-950">
+                  <dd className="font-mono tabular-nums text-[clamp(0.875rem,0.82rem+0.15vw,1rem)] font-semibold text-slate-950 dark:text-zinc-100">
                     {profile.facultyMembersCount} Faculty · ~{profile.studentsCount.toLocaleString('en-US')} Students
                   </dd>
                 </div>
@@ -526,7 +526,7 @@ export function HomePage({
       {/* 2. Vice-Chancellor's Welcome Message & History */}
       <section
         id="vc-message"
-        className="bg-white border-b border-stone-200 py-14 lg:py-16 scroll-mt-28"
+        className="bg-[var(--app-surface)] border-b border-stone-200 dark:border-zinc-800 py-14 lg:py-16 scroll-mt-28"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
           {/* Unified Card: VC Portrait, Credentials & Welcome Message */}
@@ -534,47 +534,47 @@ export function HomePage({
             <HeroSummarySkeleton />
           ) : currentVc ? (
             <MotionReveal>
-              <article className="editable-region rounded-2xl bg-white border border-stone-200 overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch">
+              <article className="editable-region rounded-2xl bg-[var(--app-surface)] border border-stone-200 dark:border-zinc-800 overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch">
                 {/* Left: Portrait & Chancellery Dossier */}
-                <div className="lg:col-span-4 bg-[#F4F4F5] border-b lg:border-b-0 lg:border-r border-stone-200 p-6 sm:p-8 flex flex-col justify-between gap-6">
+                <div className="lg:col-span-4 bg-[var(--app-surface-2)] border-b lg:border-b-0 lg:border-r border-stone-200 dark:border-zinc-800 p-6 sm:p-8 flex flex-col justify-between gap-6">
                   <div className="space-y-5">
-                    <div className="max-w-[240px] mx-auto lg:max-w-none overflow-hidden rounded-xl border border-stone-200 bg-white">
+                    <div className="max-w-[240px] mx-auto lg:max-w-none overflow-hidden rounded-xl border border-stone-200 dark:border-zinc-700 bg-white dark:bg-zinc-900">
                       <ResilientImage
                         src={currentVc.photoUrl || ''}
                         alt={currentVc.name}
-                        frameClassName="bg-stone-100"
+                        frameClassName="bg-stone-100 dark:bg-zinc-800"
                         className="w-full aspect-[3/4] object-cover object-top"
                       />
                     </div>
 
                     <div className="space-y-1.5 text-center lg:text-left">
-                      <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-pust-700">
+                      <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-pust-700 dark:text-emerald-400">
                         Office of the Vice-Chancellor
                       </p>
-                      <h3 className="font-serif text-xl font-semibold text-slate-950 leading-snug">
+                      <h3 className="font-serif text-xl font-semibold text-slate-950 dark:text-zinc-50 leading-snug">
                         {currentVc.name}
                       </h3>
-                      <p className="text-xs font-medium text-stone-600">
+                      <p className="text-xs font-medium text-stone-600 dark:text-zinc-400">
                         Honorable Vice-Chancellor
                       </p>
                     </div>
                   </div>
 
-                  <dl className="divide-y divide-stone-200 border-t border-stone-200 text-xs">
+                  <dl className="divide-y divide-stone-200 dark:divide-zinc-800 border-t border-stone-200 dark:border-zinc-800 text-xs">
                     <div className="py-2.5 flex items-center justify-between gap-3">
-                      <dt className="font-mono text-[11px] uppercase tracking-wider text-stone-500">
+                      <dt className="font-mono text-[11px] uppercase tracking-wider text-stone-500 dark:text-zinc-400">
                         Tenure
                       </dt>
-                      <dd className="font-mono font-semibold text-slate-900 tabular-nums">
+                      <dd className="font-mono font-semibold text-slate-900 dark:text-zinc-100 tabular-nums">
                         {currentVc.tenure}
                       </dd>
                     </div>
                     {currentVc.email && (
                       <div className="py-2.5 flex flex-col gap-0.5">
-                        <dt className="font-mono text-[11px] uppercase tracking-wider text-stone-500">
+                        <dt className="font-mono text-[11px] uppercase tracking-wider text-stone-500 dark:text-zinc-400">
                           Official Email
                         </dt>
-                        <dd className="font-mono font-semibold text-pust-800 break-all">
+                        <dd className="font-mono font-semibold text-pust-800 dark:text-emerald-300 break-all">
                           <a href={`mailto:${currentVc.email}`} className="hover:underline">
                             {currentVc.email}
                           </a>
@@ -583,13 +583,13 @@ export function HomePage({
                     )}
                     {currentVc.phone && (
                       <div className="py-2.5 flex items-center justify-between gap-3">
-                        <dt className="font-mono text-[11px] uppercase tracking-wider text-stone-500">
+                        <dt className="font-mono text-[11px] uppercase tracking-wider text-stone-500 dark:text-zinc-400">
                           Telephone
                         </dt>
-                        <dd className="font-mono text-slate-800 tabular-nums">
+                        <dd className="font-mono text-slate-800 dark:text-zinc-200 tabular-nums">
                           <a
                             href={`tel:${currentVc.phone.replace(/\s+/g, '')}`}
-                            className="hover:text-slate-950"
+                            className="hover:text-slate-950 dark:hover:text-white"
                           >
                             {currentVc.phone}
                           </a>
@@ -599,7 +599,7 @@ export function HomePage({
                     <div className="pt-3">
                       <Link
                         href="/administration/vc-office"
-                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-pust-800 hover:underline whitespace-nowrap"
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-pust-800 dark:text-emerald-300 hover:underline whitespace-nowrap"
                       >
                         <span>Visit Vice-Chancellor Office</span>
                         <ArrowRight className="w-3.5 h-3.5" />
@@ -609,11 +609,11 @@ export function HomePage({
                 </div>
 
                 {/* Right: Editorial Welcome Address */}
-                <div className="lg:col-span-8 p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-8 bg-white">
+                <div className="lg:col-span-8 p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-8 bg-[var(--app-surface)]">
                   <div className="space-y-6">
-                    <header className="pb-5 border-b border-stone-200 space-y-2">
+                    <header className="pb-5 border-b border-stone-200 dark:border-zinc-800 space-y-2">
                       <div className="flex flex-wrap items-center justify-between gap-3">
-                        <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-pust-700">
+                        <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-pust-700 dark:text-emerald-400">
                           Welcome Message · {currentVc.tenure}
                         </p>
                         <EditTriggerButton
@@ -622,22 +622,22 @@ export function HomePage({
                           variant="compact"
                         />
                       </div>
-                      <h2 className="font-serif text-fluid-h2 font-semibold text-slate-950 leading-tight">
+                      <h2 className="font-serif text-fluid-h2 font-semibold text-slate-950 dark:text-zinc-50 leading-tight">
                         {currentVc.name}
                       </h2>
-                      <p className="text-sm text-stone-600 text-left">
+                      <p className="text-sm text-stone-600 dark:text-zinc-400 text-left">
                         Pabna University of Science and Technology · Rajapur, Pabna-6600
                       </p>
                     </header>
 
                     {vcBodyParagraphs.length > 0 ? (
-                      <div className="space-y-4 flow-root prose-justify text-fluid-body text-slate-800 leading-[1.82]">
+                      <div className="space-y-4 flow-root prose-justify text-fluid-body text-slate-800 dark:text-zinc-200 leading-[1.82]">
                         {vcBodyParagraphs.map((paragraph, idx) => (
                           <p
                             key={idx}
                             className={
                               idx === 0
-                                ? 'first-letter:font-serif first-letter:text-5xl first-letter:font-semibold first-letter:float-left first-letter:mr-3.5 first-letter:mt-1 first-letter:leading-[0.84] first-letter:text-pust-800'
+                                ? 'first-letter:font-serif first-letter:text-5xl first-letter:font-semibold first-letter:float-left first-letter:mr-3.5 first-letter:mt-1 first-letter:leading-[0.84] first-letter:text-pust-800 dark:first-letter:text-emerald-400'
                                 : ''
                             }
                           >
@@ -646,23 +646,23 @@ export function HomePage({
                         ))}
                       </div>
                     ) : (
-                      <p className="text-sm text-slate-700 text-left">
+                      <p className="text-sm text-slate-700 dark:text-zinc-300 text-left">
                         No welcome message published for this profile yet.
                       </p>
                     )}
                   </div>
 
-                  <footer className="pt-5 border-t border-stone-200 flex flex-wrap items-baseline justify-between gap-3">
+                  <footer className="pt-5 border-t border-stone-200 dark:border-zinc-800 flex flex-wrap items-baseline justify-between gap-3">
                     {vcClosingLine ? (
-                      <p className="font-serif italic text-lg font-medium text-slate-950 text-left">
+                      <p className="font-serif italic text-lg font-medium text-slate-950 dark:text-zinc-100 text-left">
                         {vcClosingLine}
                       </p>
                     ) : (
-                      <span className="font-mono text-[11px] uppercase tracking-widest text-stone-500">
+                      <span className="font-mono text-[11px] uppercase tracking-widest text-stone-500 dark:text-zinc-400">
                         Chancellery · Rajapur Campus
                       </span>
                     )}
-                    <p className="text-sm font-semibold text-slate-800 text-left">
+                    <p className="text-sm font-semibold text-slate-800 dark:text-zinc-200 text-left">
                       {currentVc.name} · Vice-Chancellor
                     </p>
                   </footer>
@@ -670,12 +670,12 @@ export function HomePage({
               </article>
             </MotionReveal>
           ) : (
-            <div className="editable-region rounded-2xl border border-stone-200 bg-[#F4F4F5] p-6 flex flex-wrap items-center justify-between gap-4">
+            <div className="editable-region rounded-2xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] p-6 flex flex-wrap items-center justify-between gap-4">
               <div>
-                <p className="font-mono text-xs uppercase tracking-widest text-pust-800">
+                <p className="font-mono text-xs uppercase tracking-widest text-pust-800 dark:text-emerald-400">
                   Office of the Vice-Chancellor
                 </p>
-                <p className="text-sm text-slate-600 mt-1 text-left">
+                <p className="text-sm text-slate-600 dark:text-zinc-400 mt-1 text-left">
                   Vice-Chancellor profile is not currently published.
                 </p>
               </div>
@@ -690,14 +690,14 @@ export function HomePage({
 
           {/* Vice-Chancellor History (Directly below the VC Picture & Message Card) */}
           <MotionReveal delay={0.04}>
-            <div className="editable-region rounded-2xl border border-stone-200 bg-[#F4F4F5] overflow-hidden">
-              <div className="px-6 py-4 bg-white border-b border-stone-200 flex flex-wrap items-center justify-between gap-3">
+            <div className="editable-region rounded-2xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] overflow-hidden">
+              <div className="px-6 py-4 bg-[var(--app-surface)] border-b border-stone-200 dark:border-zinc-800 flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <p className="font-mono text-xs font-semibold uppercase tracking-widest text-stone-500">
+                  <p className="font-mono text-xs font-semibold uppercase tracking-widest text-stone-500 dark:text-zinc-400">
                     Institutional Leadership Archive
                     {profile?.establishedYear ? ` · ${profile.establishedYear} – Present` : ''}
                   </p>
-                  <h3 className="font-serif text-fluid-h3 font-semibold text-slate-950 mt-0.5">
+                  <h3 className="font-serif text-fluid-h3 font-semibold text-slate-950 dark:text-zinc-50 mt-0.5">
                     Vice-Chancellor History ({previousVcs.length} Former Vice-Chancellors)
                   </h3>
                 </div>
@@ -712,7 +712,7 @@ export function HomePage({
                     type="button"
                     onClick={() => setShowPreviousVcs((prev) => !prev)}
                     aria-expanded={showPreviousVcs}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-stone-300 bg-white text-pust-800 hover:bg-pust-800 hover:text-white hover:border-pust-800 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-pust-800 dark:text-emerald-300 hover:bg-pust-800 hover:text-white hover:border-pust-800 dark:hover:bg-emerald-600 dark:hover:border-emerald-500 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     {showPreviousVcs ? 'Hide History' : 'Show History'}
                     <ChevronDown
@@ -734,7 +734,7 @@ export function HomePage({
                     className="p-6 grid grid-cols-1 gap-4"
                   >
                     {previousVcs.length === 0 ? (
-                      <p className="text-sm text-slate-600 col-span-full py-2 text-left">
+                      <p className="text-sm text-slate-600 dark:text-zinc-400 col-span-full py-2 text-left">
                         No former Vice-Chancellor records archived yet.
                       </p>
                     ) : (
@@ -742,11 +742,11 @@ export function HomePage({
                         <MotionCard
                           key={vc.id}
                           delay={idx * 0.05}
-                          className="rounded-xl border border-stone-200 bg-white hover:border-pust-700/45 p-6 space-y-2 flex flex-col justify-between transition-colors"
+                          className="rounded-xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:border-pust-700/45 dark:hover:border-emerald-500/45 p-6 space-y-2 flex flex-col justify-between transition-colors"
                         >
                           <div className="space-y-1.5">
                             <div className="flex items-start justify-between gap-2">
-                              <span className="font-mono text-xs font-semibold tabular-nums text-pust-800">
+                              <span className="font-mono text-xs font-semibold tabular-nums text-pust-800 dark:text-emerald-300">
                                 {String(idx + 1).padStart(2, '0')} · {vc.tenure}
                               </span>
                               <EditTriggerButton
@@ -755,13 +755,13 @@ export function HomePage({
                                 variant="compact"
                               />
                             </div>
-                            <h4 className="font-serif text-base font-semibold text-slate-950 leading-snug">
+                            <h4 className="font-serif text-base font-semibold text-slate-950 dark:text-zinc-50 leading-snug">
                               {vc.name}
                             </h4>
-                            <p className="text-xs font-mono font-medium uppercase tracking-wider text-stone-500 text-left">
+                            <p className="text-xs font-mono font-medium uppercase tracking-wider text-stone-500 dark:text-zinc-400 text-left">
                               {vc.title}
                             </p>
-                            <p className="text-xs text-slate-700 leading-relaxed pt-0.5 text-left">
+                            <p className="text-xs text-slate-700 dark:text-zinc-300 leading-relaxed pt-0.5 text-left">
                               {vc.message}
                             </p>
                           </div>
@@ -776,14 +776,14 @@ export function HomePage({
 
           {/* About PUST Brief & Sub-Topic Links (1-Column Stack) */}
           <MotionReveal>
-            <div className="editable-region rounded-2xl border border-stone-200 bg-[#F4F4F5] p-6 sm:p-8 grid grid-cols-1 gap-5">
+            <div className="editable-region rounded-2xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] p-6 sm:p-8 grid grid-cols-1 gap-5">
               <div className="space-y-3">
                 <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                   <div>
-                    <p className="font-mono text-xs font-semibold uppercase tracking-widest text-gold-700">
+                    <p className="font-mono text-xs font-semibold uppercase tracking-widest text-gold-700 dark:text-orange-400">
                       About PUST
                     </p>
-                    <h3 className="font-serif text-fluid-h3 font-semibold text-slate-950 mt-1">
+                    <h3 className="font-serif text-fluid-h3 font-semibold text-slate-950 dark:text-zinc-50 mt-1">
                       {ourUniversity?.title || 'About the University'}
                     </h3>
                   </div>
@@ -796,44 +796,44 @@ export function HomePage({
                 <div className="flex flex-wrap gap-x-4 gap-y-2 pt-1 text-xs font-semibold">
                   <Link
                     href="/about/our-university"
-                    className="text-pust-800 hover:underline whitespace-nowrap"
+                    className="text-pust-800 dark:text-emerald-300 hover:underline whitespace-nowrap"
                   >
                     Our University →
                   </Link>
                   <Link
                     href="/about/mission-vision"
-                    className="text-slate-800 hover:text-pust-800 transition-colors whitespace-nowrap"
+                    className="text-slate-800 dark:text-zinc-200 hover:text-pust-800 dark:hover:text-emerald-300 transition-colors whitespace-nowrap"
                   >
                     Mission &amp; Vision
                   </Link>
                   <Link
                     href="/about/history"
-                    className="text-slate-800 hover:text-pust-800 transition-colors whitespace-nowrap"
+                    className="text-slate-800 dark:text-zinc-200 hover:text-pust-800 dark:hover:text-emerald-300 transition-colors whitespace-nowrap"
                   >
                     History
                   </Link>
                   <Link
                     href="/about/plans"
-                    className="text-slate-800 hover:text-pust-800 transition-colors whitespace-nowrap"
+                    className="text-slate-800 dark:text-zinc-200 hover:text-pust-800 dark:hover:text-emerald-300 transition-colors whitespace-nowrap"
                   >
                     Strategic Plans
                   </Link>
                 </div>
               </div>
-              <div className="space-y-3 pt-4 border-t border-stone-200">
+              <div className="space-y-3 pt-4 border-t border-stone-200 dark:border-zinc-800">
                 {ourUniversity ? (
-                  <p className="text-fluid-body text-slate-800 line-clamp-3 prose-justify">
+                  <p className="text-fluid-body text-slate-800 dark:text-zinc-200 line-clamp-3 prose-justify">
                     {ourUniversity.body}
                   </p>
                 ) : loadingData ? (
                   <HeroSummarySkeleton />
                 ) : (
-                  <p className="text-sm text-slate-700 text-left">
+                  <p className="text-sm text-slate-700 dark:text-zinc-300 text-left">
                     University overview content is not currently published.
                   </p>
                 )}
                 {missionVision && (
-                  <p className="text-xs sm:text-[13px] text-slate-700 leading-relaxed line-clamp-2 pt-3 border-t border-stone-200 text-left">
+                  <p className="text-xs sm:text-[13px] text-slate-700 dark:text-zinc-300 leading-relaxed line-clamp-2 pt-3 border-t border-stone-200 dark:border-zinc-800 text-left">
                     {missionVision.body.replace(/^Our Mission\s*\n/i, '')}
                   </p>
                 )}
@@ -852,12 +852,12 @@ export function HomePage({
           <div className="editable-region space-y-5">
             <MotionReveal>
               <div className="space-y-5">
-                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-stone-200">
+                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-stone-200 dark:border-zinc-800">
                   <div>
-                    <p className="font-mono text-xs font-semibold uppercase tracking-widest text-pust-700">
+                    <p className="font-mono text-xs font-semibold uppercase tracking-widest text-pust-700 dark:text-emerald-400">
                       Notice Board
                     </p>
-                    <h2 className="font-serif text-fluid-h2 font-semibold text-slate-950 mt-1">
+                    <h2 className="font-serif text-fluid-h2 font-semibold text-slate-950 dark:text-zinc-50 mt-1">
                       Recent University Circulars
                     </h2>
                   </div>
@@ -870,7 +870,7 @@ export function HomePage({
                     />
                     <Link
                       href="/notices"
-                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-pust-800 hover:underline whitespace-nowrap shrink-0"
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-pust-800 dark:text-emerald-300 hover:underline whitespace-nowrap shrink-0"
                     >
                       All Notices
                       <ArrowRight className="w-4 h-4" />
@@ -879,7 +879,7 @@ export function HomePage({
                 </div>
 
                 <div
-                  className="inline-flex flex-wrap gap-1 p-1 rounded-lg bg-stone-100 border border-stone-200/80"
+                  className="inline-flex flex-wrap gap-1 p-1 rounded-lg bg-stone-100 dark:bg-zinc-900 border border-stone-200/80 dark:border-zinc-800"
                   role="group"
                   aria-label="Filter circulars by category"
                 >
@@ -890,8 +890,8 @@ export function HomePage({
                       onClick={() => setNoticeCategory(cat)}
                       className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                         noticeCategory === cat
-                          ? 'bg-white text-slate-950 shadow-xs'
-                          : 'text-stone-600 hover:text-slate-950'
+                          ? 'bg-white dark:bg-zinc-800 text-slate-950 dark:text-zinc-50 shadow-xs'
+                          : 'text-stone-600 dark:text-zinc-400 hover:text-slate-950 dark:hover:text-zinc-100'
                       }`}
                     >
                       {cat}
@@ -905,25 +905,25 @@ export function HomePage({
               <NoticeListSkeleton rows={4} />
             ) : (
               <MotionReveal key={`notice-list-${noticeCategory}`} distance={26} delay={0.04}>
-                <div className="rounded-2xl border border-stone-200 bg-white overflow-hidden">
+                <div className="rounded-2xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface)] overflow-hidden">
                   {featuredNotices.length > 0 && (
-                    <div className="hidden lg:grid lg:grid-cols-12 lg:gap-6 px-6 py-3 bg-[#F4F4F5] border-b border-stone-200 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 items-center">
+                    <div className="hidden lg:grid lg:grid-cols-12 lg:gap-6 px-6 py-3 bg-[var(--app-surface-2)] border-b border-stone-200 dark:border-zinc-800 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 dark:text-zinc-400 items-center">
                       <div className="lg:col-span-2">Date &amp; Category</div>
                       <div className="lg:col-span-7">Official Circular</div>
                       <div className="lg:col-span-3 text-right">Memo &amp; Action</div>
                     </div>
                   )}
-                  <div className="divide-y divide-stone-200">
+                  <div className="divide-y divide-stone-200 dark:divide-zinc-800">
                     {featuredNotices.length === 0 ? (
                       <div className="p-8 text-center space-y-3">
-                        <p className="text-sm text-slate-600 text-center">
+                        <p className="text-sm text-slate-600 dark:text-zinc-400 text-center">
                           No circulars currently listed under{' '}
-                          <span className="font-medium text-slate-900">{noticeCategory}</span>.
+                          <span className="font-medium text-slate-900 dark:text-zinc-100">{noticeCategory}</span>.
                         </p>
                         <button
                           type="button"
                           onClick={() => setNoticeCategory('All')}
-                          className="px-4 py-2 rounded-lg text-xs font-medium border border-stone-300 bg-stone-50 text-pust-900 hover:border-pust-800 transition-colors cursor-pointer"
+                          className="px-4 py-2 rounded-lg text-xs font-medium border border-stone-300 dark:border-zinc-700 bg-stone-50 dark:bg-zinc-800 text-pust-900 dark:text-emerald-300 hover:border-pust-800 dark:hover:border-emerald-500 transition-colors cursor-pointer"
                         >
                           Show All Circulars
                         </button>
@@ -943,16 +943,16 @@ export function HomePage({
                                   onSelectNotice(notice);
                                 }
                               }}
-                              className={`w-full text-left px-5 sm:px-6 py-5 hover:bg-pust-50/55 transition-colors grid grid-cols-1 lg:grid-cols-12 gap-y-3 lg:gap-x-6 items-start group cursor-pointer ${
-                                isLead || idx % 2 === 0 ? 'bg-white' : 'bg-[#F4F4F5]/70'
+                              className={`w-full text-left px-5 sm:px-6 py-5 hover:bg-pust-50/55 dark:hover:bg-zinc-800/70 transition-colors grid grid-cols-1 lg:grid-cols-12 gap-y-3 lg:gap-x-6 items-start group cursor-pointer ${
+                                isLead || idx % 2 === 0 ? 'bg-[var(--app-surface)]' : 'bg-[var(--app-surface-2)]/80'
                               }`}
                             >
                               {/* Left: Date & Category */}
                               <div className="lg:col-span-2 flex flex-row lg:flex-col items-center lg:items-start justify-between lg:justify-start gap-2 lg:gap-1 pt-0.5 font-mono text-xs tabular-nums">
-                                <span className="text-slate-700 font-medium whitespace-nowrap">
+                                <span className="text-slate-700 dark:text-zinc-300 font-medium whitespace-nowrap">
                                   {notice.publishedAt}
                                 </span>
-                                <span className="font-semibold text-pust-800 uppercase tracking-wide text-[11px] leading-tight">
+                                <span className="font-semibold text-pust-800 dark:text-emerald-400 uppercase tracking-wide text-[11px] leading-tight">
                                   {notice.category}
                                 </span>
                               </div>
@@ -960,13 +960,13 @@ export function HomePage({
                               {/* Center: Circular Title & Left-Aligned Summary */}
                               <div className="lg:col-span-7 min-w-0 space-y-1.5">
                                 {(isLead || notice.pinned || notice.visibility === 'registered') && (
-                                  <p className="font-mono text-[11px] text-slate-500 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-left">
+                                  <p className="font-mono text-[11px] text-slate-500 dark:text-zinc-400 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-left">
                                     {notice.pinned ? (
-                                      <span className="font-semibold uppercase tracking-wider text-pust-800">
+                                      <span className="font-semibold uppercase tracking-wider text-pust-800 dark:text-emerald-300">
                                         Pinned Circular
                                       </span>
                                     ) : isLead ? (
-                                      <span className="font-semibold uppercase tracking-wider text-pust-800">
+                                      <span className="font-semibold uppercase tracking-wider text-pust-800 dark:text-emerald-300">
                                         Latest Circular
                                       </span>
                                     ) : null}
@@ -975,27 +975,27 @@ export function HomePage({
                                         <span aria-hidden="true">·</span>
                                       )}
                                     {notice.visibility === 'registered' && (
-                                      <span className="font-semibold text-amber-800">
+                                      <span className="font-semibold text-amber-800 dark:text-orange-300">
                                         Campus Members Only
                                       </span>
                                     )}
                                   </p>
                                 )}
                                 <h3
-                                  className={`font-serif font-semibold text-slate-950 group-hover:text-pust-800 transition-colors leading-snug text-left [text-wrap:pretty] ${
+                                  className={`font-serif font-semibold text-slate-950 dark:text-zinc-50 group-hover:text-pust-800 dark:group-hover:text-emerald-300 transition-colors leading-snug text-left [text-wrap:pretty] ${
                                     isLead ? 'text-lg sm:text-xl' : 'text-lg'
                                   }`}
                                 >
                                   {notice.title}
                                 </h3>
-                                <p className="text-sm text-slate-700 leading-relaxed line-clamp-2 text-left max-w-3xl">
+                                <p className="text-sm text-slate-700 dark:text-zinc-300 leading-relaxed line-clamp-2 text-left max-w-3xl">
                                   {notice.summary}
                                 </p>
                               </div>
 
                               {/* Right: Memo Reference & Action */}
-                              <div className="lg:col-span-3 min-w-0 self-stretch pt-3 border-t border-stone-200/80 lg:border-0 lg:pt-0.5 flex flex-row lg:flex-col items-center lg:items-end justify-between gap-2 font-mono text-xs tabular-nums">
-                                <span className="font-medium text-slate-700 lg:text-right break-words">
+                              <div className="lg:col-span-3 min-w-0 self-stretch pt-3 border-t border-stone-200/80 dark:border-zinc-800 lg:border-0 lg:pt-0.5 flex flex-row lg:flex-col items-center lg:items-end justify-between gap-2 font-mono text-xs tabular-nums">
+                                <span className="font-medium text-slate-700 dark:text-zinc-300 lg:text-right break-words">
                                   {notice.referenceNo}
                                 </span>
                                 <div className="flex items-center gap-2.5 shrink-0">
@@ -1004,7 +1004,7 @@ export function HomePage({
                                     label="Edit"
                                     variant="compact"
                                   />
-                                  <span className="inline-flex items-center gap-1 font-sans text-xs font-semibold text-pust-800 group-hover:text-pust-950 whitespace-nowrap">
+                                  <span className="inline-flex items-center gap-1 font-sans text-xs font-semibold text-pust-800 dark:text-emerald-300 group-hover:text-pust-950 dark:group-hover:text-emerald-200 whitespace-nowrap">
                                     Read Circular
                                     <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
                                   </span>
@@ -1023,12 +1023,12 @@ export function HomePage({
 
           <div className="editable-region space-y-5">
             <MotionReveal>
-              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-stone-200">
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-stone-200 dark:border-zinc-800">
                 <div>
-                  <p className="font-mono text-xs font-semibold uppercase tracking-widest text-pust-700">
+                  <p className="font-mono text-xs font-semibold uppercase tracking-widest text-pust-700 dark:text-emerald-400">
                     {institutionalLinksEyebrow || 'Digital Services & Directory'}
                   </p>
-                  <h2 className="font-serif text-fluid-h2 font-semibold text-slate-950 mt-1">
+                  <h2 className="font-serif text-fluid-h2 font-semibold text-slate-950 dark:text-zinc-50 mt-1">
                     {institutionalLinksHeading || 'Institutional Sections'}
                   </h2>
                 </div>
@@ -1043,30 +1043,30 @@ export function HomePage({
             {loadingData && !profile ? (
               <NoticeListSkeleton rows={4} />
             ) : institutionalLinks.length === 0 ? (
-              <div className="p-6 rounded-2xl border border-stone-200 bg-white text-sm text-slate-700">
+              <div className="p-6 rounded-2xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface)] text-sm text-slate-700 dark:text-zinc-300">
                 No institutional directory links configured yet.
               </div>
             ) : (
               <MotionReveal distance={24} delay={0.04}>
-                <div className="rounded-2xl border border-stone-200 bg-white overflow-hidden">
-                  <div className="divide-y divide-stone-200">
+                <div className="rounded-2xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface)] overflow-hidden">
+                  <div className="divide-y divide-stone-200 dark:divide-zinc-800">
                     {institutionalLinks.map((item, idx) => (
                       <MotionReveal key={item.id} distance={16} delay={idx * 0.045}>
                         <Link
                           href={item.route}
-                          className={`w-full text-left px-6 py-4 hover:bg-stone-50 transition-colors flex items-center justify-between gap-4 group cursor-pointer ${
-                            idx % 2 === 0 ? 'bg-white' : 'bg-[#F4F4F5]'
+                          className={`w-full text-left px-6 py-4 hover:bg-stone-50 dark:hover:bg-zinc-800/70 transition-colors flex items-center justify-between gap-4 group cursor-pointer ${
+                            idx % 2 === 0 ? 'bg-[var(--app-surface)]' : 'bg-[var(--app-surface-2)]'
                           }`}
                         >
                           <div>
-                            <h3 className="font-serif text-base font-semibold text-slate-950 group-hover:text-pust-800 transition-colors">
+                            <h3 className="font-serif text-base font-semibold text-slate-950 dark:text-zinc-50 group-hover:text-pust-800 dark:group-hover:text-emerald-300 transition-colors">
                               {item.title}
                             </h3>
-                            <p className="text-xs sm:text-sm text-slate-700 mt-0.5 leading-relaxed text-left">
+                            <p className="text-xs sm:text-sm text-slate-700 dark:text-zinc-300 mt-0.5 leading-relaxed text-left">
                               {item.desc}
                             </p>
                           </div>
-                          <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-pust-800 group-hover:translate-x-1 shrink-0 transition-all duration-200" />
+                          <ArrowRight className="w-4 h-4 text-slate-400 dark:text-zinc-500 group-hover:text-pust-800 dark:group-hover:text-emerald-300 group-hover:translate-x-1 shrink-0 transition-all duration-200" />
                         </Link>
                       </MotionReveal>
                     ))}
@@ -1081,18 +1081,18 @@ export function HomePage({
       {/* 4. Recent Publications */}
       <section
         id="recent-publications"
-        className="bg-white border-t border-b border-stone-200 py-14 lg:py-16 scroll-mt-28"
+        className="bg-[var(--app-surface)] border-t border-b border-stone-200 dark:border-zinc-800 py-14 lg:py-16 scroll-mt-28"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 gap-12">
           <div className="editable-region space-y-6">
             <MotionReveal>
               <div className="space-y-6">
-                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-stone-200">
+                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-stone-200 dark:border-zinc-800">
                   <div>
-                    <p className="font-mono text-xs font-semibold uppercase tracking-widest text-pust-700">
+                    <p className="font-mono text-xs font-semibold uppercase tracking-widest text-pust-700 dark:text-emerald-400">
                       Faculty Research Output
                     </p>
-                    <h2 className="font-serif text-fluid-h2 font-semibold text-slate-950 mt-1">
+                    <h2 className="font-serif text-fluid-h2 font-semibold text-slate-950 dark:text-zinc-50 mt-1">
                       Recent Publications
                     </h2>
                   </div>
@@ -1105,7 +1105,7 @@ export function HomePage({
                     />
                     <Link
                       href="/academics/publications"
-                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-pust-800 hover:underline whitespace-nowrap shrink-0"
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-pust-800 dark:text-emerald-300 hover:underline whitespace-nowrap shrink-0"
                     >
                       All Publications
                       <ArrowRight className="w-4 h-4" />
@@ -1114,7 +1114,7 @@ export function HomePage({
                 </div>
 
                 <div
-                  className="inline-flex flex-wrap gap-1 p-1 rounded-lg bg-stone-100 border border-stone-200/80"
+                  className="inline-flex flex-wrap gap-1 p-1 rounded-lg bg-stone-100 dark:bg-zinc-900 border border-stone-200/80 dark:border-zinc-800"
                   role="group"
                   aria-label="Filter publications by department"
                 >
@@ -1125,8 +1125,8 @@ export function HomePage({
                       onClick={() => setPubDeptFilter(code)}
                       className={`px-3 py-1.5 text-xs font-mono font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                         pubDeptFilter === code
-                          ? 'bg-white text-slate-950 shadow-xs'
-                          : 'text-stone-600 hover:text-slate-950'
+                          ? 'bg-white dark:bg-zinc-800 text-slate-950 dark:text-zinc-50 shadow-xs'
+                          : 'text-stone-600 dark:text-zinc-400 hover:text-slate-950 dark:hover:text-zinc-100'
                       }`}
                     >
                       {code}
@@ -1137,17 +1137,17 @@ export function HomePage({
             </MotionReveal>
 
             <MotionReveal key={`pub-list-${pubDeptFilter}`} distance={26} delay={0.04}>
-              <div className="rounded-2xl border border-stone-200 bg-white overflow-hidden">
+              <div className="rounded-2xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface)] overflow-hidden">
                 {visiblePublications.length > 0 && (
-                  <div className="hidden lg:grid lg:grid-cols-12 lg:gap-6 px-6 py-3 bg-[#F4F4F5] border-b border-stone-200 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 items-center">
+                  <div className="hidden lg:grid lg:grid-cols-12 lg:gap-6 px-6 py-3 bg-[var(--app-surface-2)] border-b border-stone-200 dark:border-zinc-800 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 dark:text-zinc-400 items-center">
                     <div className="lg:col-span-2">Year &amp; Dept</div>
                     <div className="lg:col-span-7">Publication &amp; Authors</div>
                     <div className="lg:col-span-3 text-right">Index &amp; Action</div>
                   </div>
                 )}
-                <div className="divide-y divide-stone-200">
+                <div className="divide-y divide-stone-200 dark:divide-zinc-800">
                   {visiblePublications.length === 0 ? (
-                    <p className="px-6 py-6 text-sm text-slate-600 text-left">
+                    <p className="px-6 py-6 text-sm text-slate-600 dark:text-zinc-400 text-left">
                       No peer-reviewed publications found for the selected department.
                     </p>
                   ) : (
@@ -1157,38 +1157,38 @@ export function HomePage({
                       return (
                         <MotionReveal key={pub.id} distance={18} delay={idx * 0.055}>
                           <article
-                            className={`px-5 sm:px-6 py-5 hover:bg-pust-50/45 transition-colors grid grid-cols-1 lg:grid-cols-12 gap-y-3 lg:gap-x-6 items-start ${
-                              idx % 2 === 0 ? 'bg-white' : 'bg-[#F4F4F5]/70'
+                            className={`px-5 sm:px-6 py-5 hover:bg-pust-50/45 dark:hover:bg-zinc-800/70 transition-colors grid grid-cols-1 lg:grid-cols-12 gap-y-3 lg:gap-x-6 items-start ${
+                              idx % 2 === 0 ? 'bg-[var(--app-surface)]' : 'bg-[var(--app-surface-2)]/80'
                             }`}
                           >
                             {/* Left: Year & Department */}
                             <div className="lg:col-span-2 flex flex-row lg:flex-col items-center lg:items-start justify-between lg:justify-start gap-2 lg:gap-1 pt-0.5 font-mono text-xs tabular-nums">
-                              <span className="text-slate-700 font-semibold whitespace-nowrap">
+                              <span className="text-slate-700 dark:text-zinc-300 font-semibold whitespace-nowrap">
                                 {pub.year}
                               </span>
-                              <span className="font-semibold text-pust-800 uppercase tracking-wide text-[11px] leading-tight">
+                              <span className="font-semibold text-pust-800 dark:text-emerald-400 uppercase tracking-wide text-[11px] leading-tight">
                                 {pub.departmentCode} · {pub.domain}
                               </span>
                             </div>
 
                             {/* Center: Title, Authors & Venue */}
                             <div className="lg:col-span-7 min-w-0 space-y-1.5">
-                              <h3 className="font-serif text-lg font-semibold text-slate-950 leading-snug text-left [text-wrap:pretty]">
+                              <h3 className="font-serif text-lg font-semibold text-slate-950 dark:text-zinc-50 leading-snug text-left [text-wrap:pretty]">
                                 {pub.title}
                               </h3>
-                              <p className="text-xs sm:text-sm text-slate-700 leading-relaxed text-left max-w-3xl">
-                                <span className="text-slate-500">Authors:</span> {pub.authors}
+                              <p className="text-xs sm:text-sm text-slate-700 dark:text-zinc-300 leading-relaxed text-left max-w-3xl">
+                                <span className="text-slate-500 dark:text-zinc-400">Authors:</span> {pub.authors}
                               </p>
                               {pub.venue && (
-                                <p className="text-xs text-slate-600 leading-relaxed text-left max-w-3xl">
-                                  <span className="text-slate-500">Venue:</span> {pub.venue}
+                                <p className="text-xs text-slate-600 dark:text-zinc-400 leading-relaxed text-left max-w-3xl">
+                                  <span className="text-slate-500 dark:text-zinc-500">Venue:</span> {pub.venue}
                                 </p>
                               )}
                             </div>
 
                             {/* Right: DOI / Index & Action */}
-                            <div className="lg:col-span-3 min-w-0 self-stretch pt-3 border-t border-stone-200/80 lg:border-0 lg:pt-0.5 flex flex-row lg:flex-col items-center lg:items-end justify-between gap-2 font-mono text-xs tabular-nums">
-                              <span className="font-medium text-slate-600 lg:text-right break-all">
+                            <div className="lg:col-span-3 min-w-0 self-stretch pt-3 border-t border-stone-200/80 dark:border-zinc-800 lg:border-0 lg:pt-0.5 flex flex-row lg:flex-col items-center lg:items-end justify-between gap-2 font-mono text-xs tabular-nums">
+                              <span className="font-medium text-slate-600 dark:text-zinc-400 lg:text-right break-all">
                                 {pub.doi ? `DOI: ${pub.doi}` : `${pub.departmentCode} Indexed`}
                               </span>
                               <div className="flex items-center gap-2.5 shrink-0">
@@ -1202,7 +1202,7 @@ export function HomePage({
                                     href={externalUrl}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-1 font-sans text-xs font-semibold text-pust-800 hover:text-pust-950 hover:underline whitespace-nowrap"
+                                    className="inline-flex items-center gap-1 font-sans text-xs font-semibold text-pust-800 dark:text-emerald-300 hover:text-pust-950 dark:hover:text-emerald-200 hover:underline whitespace-nowrap"
                                   >
                                     {pub.doi ? 'Open DOI' : 'View Paper'}
                                     <ArrowRight className="w-3.5 h-3.5" />
@@ -1210,7 +1210,7 @@ export function HomePage({
                                 ) : (
                                   <Link
                                     href="/academics/publications"
-                                    className="inline-flex items-center gap-1 font-sans text-xs font-semibold text-pust-800 hover:text-pust-950 hover:underline whitespace-nowrap"
+                                    className="inline-flex items-center gap-1 font-sans text-xs font-semibold text-pust-800 dark:text-emerald-300 hover:text-pust-950 dark:hover:text-emerald-200 hover:underline whitespace-nowrap"
                                   >
                                     Details
                                     <ArrowRight className="w-3.5 h-3.5" />
@@ -1231,12 +1231,12 @@ export function HomePage({
           {/* Official PUST Journals (1-Column Stack) */}
           <aside className="editable-region space-y-5">
             <MotionReveal>
-              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-stone-200 pb-4">
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-stone-200 dark:border-zinc-800 pb-4">
                 <div>
-                  <p className="font-mono text-xs font-semibold uppercase tracking-widest text-pust-700">
+                  <p className="font-mono text-xs font-semibold uppercase tracking-widest text-pust-700 dark:text-emerald-400">
                     University Periodicals
                   </p>
-                  <h2 className="font-serif text-fluid-h2 font-semibold text-slate-950 mt-1">
+                  <h2 className="font-serif text-fluid-h2 font-semibold text-slate-950 dark:text-zinc-50 mt-1">
                     Official PUST Journals
                   </h2>
                 </div>
@@ -1248,7 +1248,7 @@ export function HomePage({
                   />
                   <Link
                     href="/academics/journals"
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-pust-800 hover:underline whitespace-nowrap shrink-0"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-pust-800 dark:text-emerald-300 hover:underline whitespace-nowrap shrink-0"
                   >
                     All Journals
                     <ArrowRight className="w-4 h-4" />
@@ -1258,13 +1258,13 @@ export function HomePage({
             </MotionReveal>
 
             <MotionReveal distance={24} delay={0.04}>
-              <div className="rounded-2xl border border-stone-200 bg-white overflow-hidden divide-y divide-stone-200">
+              <div className="rounded-2xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface)] overflow-hidden divide-y divide-stone-200 dark:divide-zinc-800">
                 {loadingData && !profile ? (
                   <div className="p-6">
                     <NoticeListSkeleton rows={3} />
                   </div>
                 ) : (profile?.journals ?? []).length === 0 ? (
-                  <p className="px-6 py-6 text-sm text-slate-700 text-left">
+                  <p className="px-6 py-6 text-sm text-slate-700 dark:text-zinc-300 text-left">
                     No university journals are currently listed.
                   </p>
                 ) : (
@@ -1272,19 +1272,19 @@ export function HomePage({
                     <MotionReveal key={journal.id} distance={16} delay={idx * 0.05}>
                       <div
                         className={`px-6 py-5 space-y-1.5 ${
-                          idx % 2 === 0 ? 'bg-white' : 'bg-[#F4F4F5]'
+                          idx % 2 === 0 ? 'bg-[var(--app-surface)]' : 'bg-[var(--app-surface-2)]'
                         }`}
                       >
-                        <p className="font-mono text-xs font-medium text-stone-500 tabular-nums">
+                        <p className="font-mono text-xs font-medium text-stone-500 dark:text-zinc-400 tabular-nums">
                           {journal.issn}
                         </p>
-                        <h3 className="font-serif text-lg font-semibold text-slate-950 text-left">
+                        <h3 className="font-serif text-lg font-semibold text-slate-950 dark:text-zinc-50 text-left">
                           {journal.title}
                         </h3>
-                        <p className="text-xs sm:text-sm text-slate-700 leading-relaxed text-left">
+                        <p className="text-xs sm:text-sm text-slate-700 dark:text-zinc-300 leading-relaxed text-left">
                           {journal.scope}
                         </p>
-                        <p className="text-xs font-semibold text-gold-700 text-left">
+                        <p className="text-xs font-semibold text-gold-700 dark:text-orange-400 text-left">
                           {journal.currentIssue}
                         </p>
                       </div>
@@ -1305,12 +1305,12 @@ export function HomePage({
         <div className="editable-region max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
           <MotionReveal>
             <div className="space-y-6">
-              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-stone-200">
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-stone-200 dark:border-zinc-800">
                 <div>
-                  <p className="font-mono text-xs font-semibold uppercase tracking-widest text-pust-700">
+                  <p className="font-mono text-xs font-semibold uppercase tracking-widest text-pust-700 dark:text-emerald-400">
                     Campus Chronicles &amp; Seminars
                   </p>
-                  <h2 className="font-serif text-fluid-h2 font-semibold text-slate-950 mt-1">
+                  <h2 className="font-serif text-fluid-h2 font-semibold text-slate-950 dark:text-zinc-50 mt-1">
                     News and Events
                   </h2>
                 </div>
@@ -1324,7 +1324,7 @@ export function HomePage({
                   />
                   <Link
                     href="/gallery"
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-pust-800 hover:underline whitespace-nowrap shrink-0 group"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-pust-800 dark:text-emerald-300 hover:underline whitespace-nowrap shrink-0 group"
                   >
                     Full Archive
                     <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
@@ -1333,7 +1333,7 @@ export function HomePage({
               </div>
 
               <div
-                className="inline-flex flex-wrap gap-1 p-1 rounded-lg bg-stone-100 border border-stone-200/80"
+                className="inline-flex flex-wrap gap-1 p-1 rounded-lg bg-stone-100 dark:bg-zinc-900 border border-stone-200/80 dark:border-zinc-800"
                 role="group"
                 aria-label="Filter news and events by category"
               >
@@ -1344,8 +1344,8 @@ export function HomePage({
                     onClick={() => setEventCategory(cat)}
                     className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                       eventCategory === cat
-                        ? 'bg-white text-slate-950 shadow-xs'
-                        : 'text-stone-600 hover:text-slate-950'
+                        ? 'bg-white dark:bg-zinc-800 text-slate-950 dark:text-zinc-50 shadow-xs'
+                        : 'text-stone-600 dark:text-zinc-400 hover:text-slate-950 dark:hover:text-zinc-100'
                     }`}
                   >
                     {cat}
@@ -1358,8 +1358,8 @@ export function HomePage({
           {loadingData && galleryItems.length === 0 ? (
             <MediaGridSkeleton count={4} />
           ) : visibleEvents.length === 0 ? (
-            <div className="p-8 rounded-2xl border border-stone-200 bg-white text-center space-y-3">
-              <p className="text-sm text-slate-600">
+            <div className="p-8 rounded-2xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface)] text-center space-y-3">
+              <p className="text-sm text-slate-600 dark:text-zinc-400">
                 No news or campus events currently listed
                 {eventCategory !== 'All' ? ` under ${eventCategory}` : ''}.
               </p>
@@ -1367,7 +1367,7 @@ export function HomePage({
                 <button
                   type="button"
                   onClick={() => setEventCategory('All')}
-                  className="px-4 py-2 rounded-lg text-xs font-medium border border-stone-300 bg-[#F4F4F5] text-pust-900 hover:border-pust-800 transition-colors cursor-pointer"
+                  className="px-4 py-2 rounded-lg text-xs font-medium border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] text-pust-900 dark:text-emerald-300 hover:border-pust-800 dark:hover:border-emerald-500 transition-colors cursor-pointer"
                 >
                   Show All Categories
                 </button>
@@ -1428,13 +1428,13 @@ export function HomePage({
                           {item.category} · {ytId ? 'YOUTUBE' : item.mediaType.toUpperCase()} ·{' '}
                           {item.eventDate}
                           {item.visibility === 'registered' && (
-                            <span className="text-amber-800 font-semibold"> · MEMBERS ONLY</span>
+                            <span className="text-amber-800 dark:text-orange-300 font-semibold"> · MEMBERS ONLY</span>
                           )}
                         </p>
-                        <h3 className="font-serif text-base font-semibold text-slate-950 group-hover:text-pust-800 transition-colors text-left">
+                        <h3 className="font-serif text-base font-semibold text-slate-950 dark:text-zinc-50 group-hover:text-pust-800 dark:group-hover:text-emerald-300 transition-colors text-left">
                           {item.title}
                         </h3>
-                        <p className="text-xs sm:text-[13px] text-slate-700 leading-relaxed line-clamp-2 text-left">
+                        <p className="text-xs sm:text-[13px] text-slate-700 dark:text-zinc-300 leading-relaxed line-clamp-2 text-left">
                           {item.description}
                         </p>
                       </div>
@@ -1447,9 +1447,9 @@ export function HomePage({
 
           {/* Scheduled University Seminars & Milestones */}
           <MotionReveal distance={26} delay={0.04}>
-            <div className="editable-region rounded-2xl border border-stone-200 bg-white overflow-hidden">
-              <div className="px-6 py-4 bg-[#F4F4F5] border-b border-stone-200 flex flex-wrap items-center justify-between gap-2">
-                <p className="font-mono text-xs font-semibold uppercase tracking-widest text-pust-700">
+            <div className="editable-region rounded-2xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface)] overflow-hidden">
+              <div className="px-6 py-4 bg-[var(--app-surface-2)] border-b border-stone-200 dark:border-zinc-800 flex flex-wrap items-center justify-between gap-2">
+                <p className="font-mono text-xs font-semibold uppercase tracking-widest text-pust-700 dark:text-emerald-400">
                   Upcoming Seminars, Workshops &amp; Academic Milestones
                 </p>
                 <div className="flex items-center gap-3">
@@ -1460,31 +1460,31 @@ export function HomePage({
                   />
                   <Link
                     href="/academics/seminars"
-                    className="text-xs font-semibold text-pust-800 hover:underline whitespace-nowrap"
+                    className="text-xs font-semibold text-pust-800 dark:text-emerald-300 hover:underline whitespace-nowrap"
                   >
                     All Seminars &amp; Workshops →
                   </Link>
                 </div>
               </div>
               {upcomingSeminars.length === 0 ? (
-                <p className="px-6 py-5 text-sm text-slate-700">
+                <p className="px-6 py-5 text-sm text-slate-700 dark:text-zinc-300">
                   No upcoming seminars or workshops are currently scheduled.
                 </p>
               ) : (
-                <div className="grid grid-cols-1 divide-y divide-stone-200">
+                <div className="grid grid-cols-1 divide-y divide-stone-200 dark:divide-zinc-800">
                   {upcomingSeminars.map((ev, idx) => (
                     <MotionReveal key={ev.id} distance={16} delay={idx * 0.055}>
                       <div
                         className={`px-6 py-4 space-y-1.5 transition-colors ${
                           idx % 2 === 0
-                            ? 'bg-white hover:bg-[#F4F4F5]'
-                            : 'bg-[#F4F4F5] hover:bg-white'
+                            ? 'bg-[var(--app-surface)] hover:bg-[var(--app-surface-2)]'
+                            : 'bg-[var(--app-surface-2)] hover:bg-[var(--app-surface)]'
                         }`}
                       >
-                        <p className="font-mono text-xs font-semibold tabular-nums text-pust-700">
+                        <p className="font-mono text-xs font-semibold tabular-nums text-pust-700 dark:text-emerald-400">
                           {ev.date} · {ev.organizer}
                         </p>
-                        <h3 className="font-serif text-base font-semibold text-slate-950 leading-snug">
+                        <h3 className="font-serif text-base font-semibold text-slate-950 dark:text-zinc-50 leading-snug">
                           {ev.title}
                         </h3>
                       </div>
@@ -1523,18 +1523,18 @@ export function HomePage({
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: 6, scale: 0.99 }}
                 transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-                className="w-full max-w-2xl rounded-2xl bg-white border border-stone-200 shadow-2xl max-h-[90vh] overflow-y-auto"
+                className="w-full max-w-2xl rounded-2xl bg-white dark:bg-zinc-900 border border-stone-200 dark:border-zinc-800 shadow-2xl max-h-[90vh] overflow-y-auto"
                 onClick={(e) => e.stopPropagation()}
               >
-                <div className="flex items-start justify-between gap-4 px-5 py-4 border-b border-stone-200 bg-[#F4F4F5]">
+                <div className="flex items-start justify-between gap-4 px-5 py-4 border-b border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)]">
                   <div>
-                    <p className="font-mono text-xs text-pust-800 tabular-nums">
+                    <p className="font-mono text-xs text-pust-800 dark:text-emerald-400 tabular-nums">
                       {activeMedia.category} ·{' '}
                       {activeYtId ? 'YOUTUBE' : activeMedia.mediaType.toUpperCase()} ·{' '}
                       {activeMedia.eventDate}
                       {activeMedia.visibility === 'registered' ? ' · REGISTERED MEMBERS ONLY' : ''}
                     </p>
-                    <h3 className="font-serif text-xl font-medium text-slate-900 mt-0.5 text-left">
+                    <h3 className="font-serif text-xl font-medium text-slate-900 dark:text-zinc-50 mt-0.5 text-left">
                       {activeMedia.title}
                     </h3>
                   </div>
@@ -1542,7 +1542,7 @@ export function HomePage({
                     type="button"
                     onClick={() => setActiveMedia(null)}
                     aria-label="Close media modal"
-                    className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-200/70 transition-colors cursor-pointer shrink-0"
+                    className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-lg text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-100 hover:bg-slate-200/70 dark:hover:bg-zinc-800 transition-colors cursor-pointer shrink-0"
                   >
                     <X className="w-5 h-5" />
                   </button>
@@ -1554,7 +1554,7 @@ export function HomePage({
                       title={activeMedia.title}
                       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                       allowFullScreen
-                      className="w-full aspect-video rounded-xl border border-stone-200 bg-black"
+                      className="w-full aspect-video rounded-xl border border-stone-200 dark:border-zinc-800 bg-black"
                     />
                   ) : activeMedia.mediaUrl.endsWith('.mp4') || activeMedia.mediaUrl.endsWith('.webm') ? (
                     <video src={activeMedia.mediaUrl} controls className="w-full aspect-video rounded-xl bg-black" />
@@ -1565,7 +1565,7 @@ export function HomePage({
                       className="w-full aspect-video object-cover"
                     />
                   )}
-                  <p className="text-sm text-slate-700 leading-relaxed text-left">{activeMedia.description}</p>
+                  <p className="text-sm text-slate-700 dark:text-zinc-300 leading-relaxed text-left">{activeMedia.description}</p>
                 </div>
               </motion.div>
             </motion.div>

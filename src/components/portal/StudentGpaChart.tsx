@@ -13,6 +13,7 @@ import {
   YAxis,
 } from 'recharts';
 import type { GpaChartPoint } from '../../lib/studentDashboard';
+import { usePust } from '../PustContext';
 
 interface StudentGpaChartProps {
   data: GpaChartPoint[];
@@ -76,18 +77,20 @@ export function StudentGpaChart({
   onSelectSemester,
   isPreview = false,
 }: StudentGpaChartProps) {
+  const { theme } = usePust();
   const [chartMounted, setChartMounted] = useState(false);
-  const [isDark, setIsDark] = useState(false);
+  const [isDark, setIsDark] = useState(theme === 'dark');
 
   useEffect(() => {
     setChartMounted(true);
     const root = document.documentElement;
-    const syncTheme = () => setIsDark(root.classList.contains('dark'));
+    const syncTheme = () =>
+      setIsDark(root.classList.contains('dark') || root.dataset.theme === 'dark' || theme === 'dark');
     syncTheme();
     const observer = new MutationObserver(syncTheme);
-    observer.observe(root, { attributes: true, attributeFilter: ['class'] });
+    observer.observe(root, { attributes: true, attributeFilter: ['class', 'data-theme'] });
     return () => observer.disconnect();
-  }, []);
+  }, [theme]);
 
   if (data.length === 0) {
     return null;
@@ -199,15 +202,27 @@ export function StudentGpaChart({
 
                   let fill = isDark
                     ? isPreview
-                      ? '#10B981'
-                      : '#059669'
+                      ? '#34D399'
+                      : '#10B981'
+                    : theme === 'basic'
+                    ? isPreview
+                      ? '#851217'
+                      : '#720E13'
                     : isPreview
                     ? '#10B981'
                     : '#059669';
                   if (isSelected || (selectedSemester === 'all' && isLatest && !isPreview)) {
-                    fill = isDark ? '#FB923C' : '#F97316';
+                    fill = isDark
+                      ? '#FB923C'
+                      : theme === 'basic'
+                      ? '#5B0A0E'
+                      : '#F97316';
                   } else if (isDimmed) {
-                    fill = isDark ? '#475569' : '#D4D4D8';
+                    fill = isDark
+                      ? '#3F3F46'
+                      : theme === 'basic'
+                      ? '#D6B6B8'
+                      : '#D4D4D8';
                   }
 
                   return (

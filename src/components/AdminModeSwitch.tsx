@@ -42,11 +42,11 @@ export function AdminModeSwitch({
       title="Toggle inline CMS edit mode (Alt+E)"
       className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
         checked
-          ? 'border-gold-500 bg-gold-50 text-pust-950'
-          : 'border-stone-300 bg-white text-slate-700 hover:border-pust-800 hover:text-pust-900'
+          ? 'border-gold-500 bg-gold-50 dark:bg-amber-950/70 text-pust-950 dark:text-amber-200'
+          : 'border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-slate-700 dark:text-zinc-200 hover:border-pust-800 dark:hover:border-emerald-500 hover:text-pust-900 dark:hover:text-emerald-300'
       }`}
     >
-      {checked ? <Pencil className="w-3.5 h-3.5 text-pust-800" /> : <Lock className="w-3.5 h-3.5" />}
+      {checked ? <Pencil className="w-3.5 h-3.5 text-pust-800 dark:text-amber-300" /> : <Lock className="w-3.5 h-3.5" />}
       <span>{checked ? 'Edit Mode: On' : 'Edit Mode'}</span>
     </button>
   );

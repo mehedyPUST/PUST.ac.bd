@@ -210,7 +210,7 @@ export function AcademicAndFacilitiesEditors({
             className={INPUT_CLASS}
           />
         </div>
-        <div className="flex items-center justify-between pt-2 border-t border-stone-200">
+        <div className="flex items-center justify-between pt-2 border-t border-stone-200 dark:border-zinc-800">
           <label className={LABEL_CLASS}>Institutional Chronology Milestones</label>
           <button
             type="button"
@@ -223,15 +223,15 @@ export function AcademicAndFacilitiesEditors({
                 ],
               }))
             }
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-semibold bg-emerald-50 text-emerald-900 border border-emerald-300 cursor-pointer"
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-semibold bg-emerald-50 text-emerald-900 border border-emerald-300 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/70 dark:hover:bg-emerald-900/50 cursor-pointer"
           >
             <Plus className="w-3 h-3" /> Add Milestone
           </button>
         </div>
         {aboutExtras.milestones.map((m, idx) => (
-          <div key={idx} className="p-3 rounded-xl border border-stone-200 bg-[#F4F4F5] space-y-2">
+          <div key={idx} className="p-3 rounded-xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] space-y-2">
             <div className="flex items-center justify-between gap-2">
-              <span className="font-mono text-xs font-semibold text-pust-800">
+              <span className="font-mono text-xs font-semibold text-pust-800 dark:text-emerald-400">
                 Milestone #{idx + 1}
               </span>
               <div className="flex items-center gap-1.5">
@@ -244,7 +244,7 @@ export function AcademicAndFacilitiesEditors({
                       milestones: moveArrayItem(prev.milestones, idx, -1),
                     }))
                   }
-                  className="p-1 rounded border border-stone-300 bg-white disabled:opacity-40 cursor-pointer"
+                  className="p-1 rounded border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-200 disabled:opacity-40 cursor-pointer"
                 >
                   <ArrowUp className="w-3 h-3" />
                 </button>
@@ -257,7 +257,7 @@ export function AcademicAndFacilitiesEditors({
                       milestones: moveArrayItem(prev.milestones, idx, 1),
                     }))
                   }
-                  className="p-1 rounded border border-stone-300 bg-white disabled:opacity-40 cursor-pointer"
+                  className="p-1 rounded border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-200 disabled:opacity-40 cursor-pointer"
                 >
                   <ArrowDown className="w-3 h-3" />
                 </button>
@@ -270,7 +270,7 @@ export function AcademicAndFacilitiesEditors({
                         milestones: prev.milestones.filter((_, i) => i !== idx),
                       }))
                     }
-                    className="text-xs text-red-700 hover:underline cursor-pointer ml-1"
+                    className="text-xs text-red-700 dark:text-red-400 hover:underline cursor-pointer ml-1"
                   >
                     Del
                   </button>
@@ -340,7 +340,7 @@ export function AcademicAndFacilitiesEditors({
         className="space-y-4"
       >
         <div className="flex items-center justify-between">
-          <p className="text-xs text-slate-600">
+          <p className="text-xs text-slate-600 dark:text-zinc-400">
             Configure academic tracks displayed under Academics → Academic Programs.
           </p>
           <button
@@ -357,20 +357,20 @@ export function AcademicAndFacilitiesEditors({
                 },
               ])
             }
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-semibold bg-emerald-50 text-emerald-900 border border-emerald-300 cursor-pointer"
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-semibold bg-emerald-50 text-emerald-900 border border-emerald-300 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/70 dark:hover:bg-emerald-900/50 cursor-pointer"
           >
             <Plus className="w-3 h-3" /> Add Program
           </button>
         </div>
         {programs.map((p, idx) => (
-          <div key={idx} className="p-4 rounded-xl border border-stone-200 bg-[#F4F4F5] space-y-2.5">
+          <div key={idx} className="p-4 rounded-xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] space-y-2.5">
             <div className="flex items-center justify-between gap-2">
-              <span className="font-mono text-xs font-semibold text-pust-800">Track #{idx + 1}</span>
+              <span className="font-mono text-xs font-semibold text-pust-800 dark:text-emerald-400">Track #{idx + 1}</span>
               {programs.length > 1 && (
                 <button
                   type="button"
                   onClick={() => setPrograms((prev) => prev.filter((_, i) => i !== idx))}
-                  className="text-xs text-red-700 hover:underline cursor-pointer"
+                  className="text-xs text-red-700 dark:text-red-400 hover:underline cursor-pointer"
                 >
                   Remove
                 </button>
@@ -456,11 +456,11 @@ export function AcademicAndFacilitiesEditors({
         }}
         className="space-y-4"
       >
-        <p className="text-xs text-slate-600">
+        <p className="text-xs text-slate-600 dark:text-zinc-400">
           Update the 5 Faculty Deans, office emails, and department summaries shown on Academics → Faculty &amp; All Dean.
         </p>
         {deans.map((d, idx) => (
-          <div key={idx} className="p-4 rounded-xl border border-stone-200 bg-[#F4F4F5] space-y-2.5">
+          <div key={idx} className="p-4 rounded-xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] space-y-2.5">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <div>
                 <label className={LABEL_CLASS}>Faculty</label>
@@ -629,7 +629,7 @@ export function AcademicAndFacilitiesEditors({
         className="space-y-4"
       >
         <div className="flex items-center justify-between gap-2">
-          <p className="text-xs text-slate-600">
+          <p className="text-xs text-slate-600 dark:text-zinc-400">
             Manage key exams, holidays, semester deadlines &amp; milestones under Academics → Academic Calendar.
           </p>
           <button
@@ -647,13 +647,13 @@ export function AcademicAndFacilitiesEditors({
                 },
               ])
             }
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-semibold bg-emerald-50 text-emerald-900 border border-emerald-300 whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-semibold bg-emerald-50 text-emerald-900 border border-emerald-300 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/70 dark:hover:bg-emerald-900/50 whitespace-nowrap shrink-0 cursor-pointer"
           >
             <Plus className="w-3 h-3" /> Add Date
           </button>
         </div>
         {calendar.map((row, idx) => (
-          <div key={idx} className="p-3.5 rounded-xl border border-stone-200 bg-[#F4F4F5] space-y-2.5">
+          <div key={idx} className="p-3.5 rounded-xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] space-y-2.5">
             <div className="flex items-center justify-between gap-2">
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 flex-1">
                 <input
@@ -707,7 +707,7 @@ export function AcademicAndFacilitiesEditors({
                 <button
                   type="button"
                   onClick={() => setCalendar((prev) => prev.filter((_, i) => i !== idx))}
-                  className="text-xs text-red-700 hover:underline cursor-pointer shrink-0"
+                  className="text-xs text-red-700 dark:text-red-400 hover:underline cursor-pointer shrink-0"
                 >
                   Del
                 </button>
@@ -784,7 +784,7 @@ export function AcademicAndFacilitiesEditors({
         className="space-y-4"
       >
         <div className="flex items-center justify-between">
-          <p className="text-xs text-slate-600">
+          <p className="text-xs text-slate-600 dark:text-zinc-400">
             Configure scholarships and stipends under Academics → Scholarship.
           </p>
           <button
@@ -795,13 +795,13 @@ export function AcademicAndFacilitiesEditors({
                 { title: 'New Fellowship / Stipend', detail: 'Eligibility and award details.' },
               ])
             }
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-semibold bg-emerald-50 text-emerald-900 border border-emerald-300 cursor-pointer"
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-semibold bg-emerald-50 text-emerald-900 border border-emerald-300 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/70 dark:hover:bg-emerald-900/50 cursor-pointer"
           >
             <Plus className="w-3 h-3" /> Add Program
           </button>
         </div>
         {scholarships.map((s, idx) => (
-          <div key={idx} className="p-3 rounded-xl border border-stone-200 bg-[#F4F4F5] space-y-2">
+          <div key={idx} className="p-3 rounded-xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] space-y-2">
             <div className="flex items-center justify-between gap-2">
               <input
                 type="text"
@@ -818,7 +818,7 @@ export function AcademicAndFacilitiesEditors({
                 <button
                   type="button"
                   onClick={() => setScholarships((prev) => prev.filter((_, i) => i !== idx))}
-                  className="text-xs text-red-700 hover:underline cursor-pointer shrink-0"
+                  className="text-xs text-red-700 dark:text-red-400 hover:underline cursor-pointer shrink-0"
                 >
                   Del
                 </button>
@@ -863,13 +863,13 @@ export function AcademicAndFacilitiesEditors({
         }}
         className="space-y-4"
       >
-        <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-stone-200">
-          <div className="inline-flex p-1 rounded-lg bg-[#F4F4F5] border border-stone-200 gap-1">
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-stone-200 dark:border-zinc-800">
+          <div className="inline-flex p-1 rounded-lg bg-[var(--app-surface-2)] border border-stone-200 dark:border-zinc-700 gap-1">
             <button
               type="button"
               onClick={() => setFormsTab('digital')}
               className={`px-3 py-1.5 rounded-md text-xs font-semibold cursor-pointer ${
-                formsTab === 'digital' ? 'bg-pust-700 text-white' : 'text-slate-700 hover:text-slate-950'
+                formsTab === 'digital' ? 'bg-pust-700 text-white' : 'text-slate-700 dark:text-zinc-300 hover:text-slate-950 dark:hover:text-zinc-100'
               }`}
             >
               Interactive Portal Forms ({forms.length})
@@ -878,7 +878,7 @@ export function AcademicAndFacilitiesEditors({
               type="button"
               onClick={() => setFormsTab('official')}
               className={`px-3 py-1.5 rounded-md text-xs font-semibold cursor-pointer ${
-                formsTab === 'official' ? 'bg-pust-700 text-white' : 'text-slate-700 hover:text-slate-950'
+                formsTab === 'official' ? 'bg-pust-700 text-white' : 'text-slate-700 dark:text-zinc-300 hover:text-slate-950 dark:hover:text-zinc-100'
               }`}
             >
               Official PDF / DOCX Archive ({officialForms.length})
@@ -902,7 +902,7 @@ export function AcademicAndFacilitiesEditors({
                   },
                 ])
               }
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-semibold bg-emerald-50 text-emerald-900 border border-emerald-300 cursor-pointer"
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-semibold bg-emerald-50 text-emerald-900 border border-emerald-300 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/70 dark:hover:bg-emerald-900/50 cursor-pointer"
             >
               <Plus className="w-3 h-3" /> Add Interactive Form
             </button>
@@ -921,7 +921,7 @@ export function AcademicAndFacilitiesEditors({
                   },
                 ])
               }
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-semibold bg-emerald-50 text-emerald-900 border border-emerald-300 cursor-pointer"
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-semibold bg-emerald-50 text-emerald-900 border border-emerald-300 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/70 dark:hover:bg-emerald-900/50 cursor-pointer"
             >
               <Plus className="w-3 h-3" /> Add Official Form
             </button>
@@ -930,18 +930,18 @@ export function AcademicAndFacilitiesEditors({
 
         {formsTab === 'digital' ? (
           <div className="space-y-4">
-            <p className="text-xs text-slate-600">
+            <p className="text-xs text-slate-600 dark:text-zinc-400">
               Manage interactive printable &amp; digital portal forms on Academics → Forms Download.
             </p>
             {forms.map((f, idx) => (
-              <div key={idx} className="p-4 rounded-xl border border-stone-200 bg-[#F4F4F5] space-y-2.5">
+              <div key={idx} className="p-4 rounded-xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] space-y-2.5">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-xs font-semibold text-pust-800">{f.code}</span>
+                  <span className="font-mono text-xs font-semibold text-pust-800 dark:text-emerald-400">{f.code}</span>
                   {forms.length > 1 && (
                     <button
                       type="button"
                       onClick={() => setForms((prev) => prev.filter((_, i) => i !== idx))}
-                      className="text-xs text-red-700 hover:underline cursor-pointer"
+                      className="text-xs text-red-700 dark:text-red-400 hover:underline cursor-pointer"
                     >
                       Remove
                     </button>
@@ -1046,19 +1046,19 @@ export function AcademicAndFacilitiesEditors({
           </div>
         ) : (
           <div className="space-y-3">
-            <p className="text-xs text-slate-600">
+            <p className="text-xs text-slate-600 dark:text-zinc-400">
               Manage downloadable PDF/DOCX forms shown on Academics → Forms Download and the Career Recruitment Portal.
             </p>
             {officialForms.map((ofItem, idx) => (
-              <div key={idx} className="p-3.5 rounded-xl border border-stone-200 bg-[#F4F4F5] space-y-2.5">
+              <div key={idx} className="p-3.5 rounded-xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] space-y-2.5">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-xs font-semibold text-lapis-800">
+                  <span className="font-mono text-xs font-semibold text-lapis-800 dark:text-blue-400">
                     Form #{ofItem.serial}
                   </span>
                   <button
                     type="button"
                     onClick={() => setOfficialForms((prev) => prev.filter((_, i) => i !== idx))}
-                    className="text-xs text-red-700 hover:underline cursor-pointer"
+                    className="text-xs text-red-700 dark:text-red-400 hover:underline cursor-pointer"
                   >
                     Remove
                   </button>
@@ -1175,7 +1175,7 @@ export function AcademicAndFacilitiesEditors({
             className={INPUT_CLASS}
           />
         </div>
-        <div className="flex items-center justify-between pt-2 border-t border-stone-200">
+        <div className="flex items-center justify-between pt-2 border-t border-stone-200 dark:border-zinc-800">
           <label className={LABEL_CLASS}>Infrastructure Showcase Cards</label>
           <button
             type="button"
@@ -1192,20 +1192,20 @@ export function AcademicAndFacilitiesEditors({
                 },
               ])
             }
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-semibold bg-emerald-50 text-emerald-900 border border-emerald-300 cursor-pointer"
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-semibold bg-emerald-50 text-emerald-900 border border-emerald-300 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/70 dark:hover:bg-emerald-900/50 cursor-pointer"
           >
             <Plus className="w-3 h-3" /> Add Card
           </button>
         </div>
         {infraCards.map((c, idx) => (
-          <div key={c.id || idx} className="p-4 rounded-xl border border-stone-200 bg-[#F4F4F5] space-y-2.5">
+          <div key={c.id || idx} className="p-4 rounded-xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] space-y-2.5">
             <div className="flex items-center justify-between gap-2">
-              <span className="font-mono text-xs font-semibold text-pust-800">Card #{idx + 1}</span>
+              <span className="font-mono text-xs font-semibold text-pust-800 dark:text-emerald-400">Card #{idx + 1}</span>
               {infraCards.length > 1 && (
                 <button
                   type="button"
                   onClick={() => setInfraCards((prev) => prev.filter((_, i) => i !== idx))}
-                  className="text-xs text-red-700 hover:underline cursor-pointer"
+                  className="text-xs text-red-700 dark:text-red-400 hover:underline cursor-pointer"
                 >
                   Remove
                 </button>
@@ -1328,10 +1328,10 @@ export function AcademicAndFacilitiesEditors({
           </div>
         </div>
 
-        <div className="space-y-2.5 pt-2 border-t border-stone-200">
+        <div className="space-y-2.5 pt-2 border-t border-stone-200 dark:border-zinc-800">
           <label className={LABEL_CLASS}>GST Admission Unit Cards</label>
           {admissions.gstUnits.map((u, idx) => (
-            <div key={idx} className="p-3 rounded-xl border border-stone-200 bg-[#F4F4F5] space-y-2">
+            <div key={idx} className="p-3 rounded-xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] space-y-2">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 <input
                   type="text"
@@ -1380,7 +1380,7 @@ export function AcademicAndFacilitiesEditors({
           ))}
         </div>
 
-        <div className="space-y-3 pt-2 border-t border-stone-200">
+        <div className="space-y-3 pt-2 border-t border-stone-200 dark:border-zinc-800">
           <div>
             <label className={LABEL_CLASS}>Undergraduate Track Narrative</label>
             <textarea
@@ -1422,7 +1422,7 @@ export function AcademicAndFacilitiesEditors({
 
   return (
     <form onSubmit={submitFacilities} className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-stone-200">
+      <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-stone-200 dark:border-zinc-800">
         <div className="flex flex-wrap gap-1.5">
           {facilities.map((f, idx) => (
             <button
@@ -1432,7 +1432,7 @@ export function AcademicAndFacilitiesEditors({
               className={`px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer border ${
                 selectedFacIdx === idx
                   ? 'bg-pust-700 text-white border-pust-700'
-                  : 'bg-[#F4F4F5] text-slate-700 border-stone-200'
+                  : 'bg-[var(--app-surface-2)] text-slate-700 dark:text-zinc-300 border-stone-200 dark:border-zinc-700 hover:text-slate-950 dark:hover:text-zinc-100'
               }`}
             >
               {f.label}
@@ -1459,7 +1459,7 @@ export function AcademicAndFacilitiesEditors({
             ]);
             setSelectedFacIdx(nextIdx);
           }}
-          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-900 border border-emerald-300 cursor-pointer shrink-0"
+          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-900 border border-emerald-300 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/70 dark:hover:bg-emerald-900/50 cursor-pointer shrink-0"
         >
           <Plus className="w-3.5 h-3.5" /> Add Facility
         </button>
@@ -1613,7 +1613,7 @@ export function AcademicAndFacilitiesEditors({
                 setFacilities((prev) => prev.filter((_, i) => i !== selectedFacIdx));
                 setSelectedFacIdx(0);
               }}
-              className="inline-flex items-center gap-1 text-xs font-medium text-red-700 hover:underline cursor-pointer"
+              className="inline-flex items-center gap-1 text-xs font-medium text-red-700 dark:text-red-400 hover:underline cursor-pointer"
             >
               <Trash2 className="w-3.5 h-3.5" />
               Remove This Facility

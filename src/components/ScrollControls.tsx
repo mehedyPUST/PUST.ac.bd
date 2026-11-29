@@ -121,20 +121,20 @@ export function GoToTopButton() {
       aria-hidden={!showGoToTop}
       tabIndex={showGoToTop ? 0 : -1}
       data-go-to-top="true"
-      className={`fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-30 print:hidden group inline-flex items-center gap-2 overflow-hidden rounded-xl border border-stone-300/90 bg-white/95 backdrop-blur-sm px-3.5 py-2.5 text-xs font-semibold text-slate-900 shadow-md hover:border-pust-700 hover:bg-pust-700 hover:text-white transition-all duration-200 cursor-pointer ${
+      className={`fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-30 print:hidden group inline-flex items-center gap-2 overflow-hidden rounded-xl border border-stone-300/90 dark:border-zinc-700 bg-white/95 dark:bg-zinc-900/95 backdrop-blur-sm px-3.5 py-2.5 text-xs font-semibold text-slate-900 dark:text-zinc-100 shadow-md hover:border-pust-700 hover:bg-pust-700 hover:text-white dark:hover:border-emerald-500 dark:hover:bg-emerald-600 transition-all duration-200 cursor-pointer ${
         showGoToTop
           ? 'opacity-100 translate-y-0 pointer-events-auto'
           : 'opacity-0 translate-y-3 pointer-events-none'
       }`}
     >
-      <ArrowUp className="w-3.5 h-3.5 text-pust-700 group-hover:text-amber-300 transition-colors shrink-0" />
+      <ArrowUp className="w-3.5 h-3.5 text-pust-700 dark:text-emerald-400 group-hover:text-amber-300 transition-colors shrink-0" />
       <span>Top</span>
-      <span className="font-mono text-[11px] text-slate-500 group-hover:text-amber-200 tabular-nums border-l border-stone-200 group-hover:border-white/25 pl-2">
+      <span className="font-mono text-[11px] text-slate-500 dark:text-zinc-400 group-hover:text-amber-200 tabular-nums border-l border-stone-200 dark:border-zinc-700 group-hover:border-white/25 pl-2">
         {percent}%
       </span>
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-pust-800 group-hover:bg-amber-300 transition-colors"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-pust-800 dark:bg-emerald-400 group-hover:bg-amber-300 transition-colors"
         style={{
           transform: `scaleX(${percent / 100})`,
           transformOrigin: 'left center',

@@ -40,12 +40,12 @@ export function BreakingNewsTicker({
     return (
       <section
         aria-label="Latest university news and notices"
-        className="pt-2.5 sm:pt-3 border-b border-stone-200/75 bg-[#F4F4F5] print:hidden"
+        className="pt-2.5 sm:pt-3 border-b border-stone-200/75 dark:border-zinc-800 bg-[var(--app-surface-2)] print:hidden"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-2.5 sm:pb-3">
-          <div className="h-10 flex items-center gap-3 px-3 rounded-lg border border-stone-200/80 bg-white">
-            <div className="h-5 w-8 sm:w-28 rounded bg-stone-200 animate-pulse" />
-            <div className="h-4 flex-1 max-w-md rounded bg-stone-200/80 animate-pulse" />
+          <div className="h-10 flex items-center gap-3 px-3 rounded-lg border border-stone-200/80 dark:border-zinc-800 bg-[var(--app-surface)]">
+            <div className="h-5 w-8 sm:w-28 rounded bg-stone-200 dark:bg-zinc-800 animate-pulse" />
+            <div className="h-4 flex-1 max-w-md rounded bg-stone-200/80 dark:bg-zinc-800/80 animate-pulse" />
           </div>
         </div>
       </section>
@@ -59,20 +59,20 @@ export function BreakingNewsTicker({
   function renderTickerItem(item: BreakingNewsItem, duplicateCopy: boolean) {
     const content = (
       <>
-        <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-pust-600">
+        <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-pust-600 dark:text-emerald-400">
           {item.tag}
         </span>
         {item.dateLabel && (
           <>
-            <span aria-hidden="true" className="text-pust-300 text-xs">
+            <span aria-hidden="true" className="text-pust-300 dark:text-zinc-600 text-xs">
               ·
             </span>
-            <span className="font-mono text-[11px] text-slate-600 tabular-nums">
+            <span className="font-mono text-[11px] text-slate-600 dark:text-zinc-400 tabular-nums">
               {item.dateLabel}
             </span>
           </>
         )}
-        <span className="text-xs sm:text-[0.84rem] font-semibold text-slate-900 group-hover:text-pust-600 group-hover:underline underline-offset-4">
+        <span className="text-xs sm:text-[0.84rem] font-semibold text-slate-900 dark:text-zinc-100 group-hover:text-pust-600 dark:group-hover:text-emerald-300 group-hover:underline underline-offset-4">
           {item.title}
         </span>
       </>
@@ -121,10 +121,10 @@ export function BreakingNewsTicker({
     <section
       aria-label="Latest university news and notices"
       data-breaking-ticker="true"
-      className="pt-2.5 sm:pt-3 pb-2.5 sm:pb-3 border-b border-stone-200/75 bg-[#F4F4F5] print:hidden"
+      className="pt-2.5 sm:pt-3 pb-2.5 sm:pb-3 border-b border-stone-200/75 dark:border-zinc-800 bg-[var(--app-surface-2)] print:hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center h-10 border border-stone-200/80 rounded-lg overflow-hidden bg-white">
+        <div className="flex items-center h-10 border border-stone-200/80 dark:border-zinc-800 rounded-lg overflow-hidden bg-[var(--app-surface)]">
           {/* Institutional Bulletin Tag */}
           <div
             title="Latest"
@@ -140,11 +140,11 @@ export function BreakingNewsTicker({
           <div className="pust-ticker-wrap flex-1 min-w-0 h-full overflow-hidden relative flex items-center">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 left-0 w-5 bg-gradient-to-r from-white/95 to-transparent z-10"
+              className="pointer-events-none absolute inset-y-0 left-0 w-5 bg-gradient-to-r from-white/95 dark:from-zinc-900/95 to-transparent z-10"
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 right-0 w-7 bg-gradient-to-l from-white/95 to-transparent z-10"
+              className="pointer-events-none absolute inset-y-0 right-0 w-7 bg-gradient-to-l from-white/95 dark:from-zinc-900/95 to-transparent z-10"
             />
 
             <div

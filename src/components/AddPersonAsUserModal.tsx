@@ -326,7 +326,7 @@ export function AddPersonAsUserModal({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-lg bg-white rounded-2xl border border-stone-200 shadow-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col"
+        className="w-full max-w-lg bg-white dark:bg-zinc-900 rounded-2xl border border-stone-200 dark:border-zinc-800 shadow-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="bg-gradient-to-br from-pust-900 via-pust-800 to-pust-700 text-white px-5 py-4 flex items-start justify-between gap-3 shrink-0">
@@ -355,22 +355,22 @@ export function AddPersonAsUserModal({
 
         <div className="flex-1 overflow-y-auto p-5 space-y-4 text-xs">
           {loadingUsers ? (
-            <p className="text-slate-600 flex items-center gap-2">
+            <p className="text-slate-600 dark:text-zinc-400 flex items-center gap-2">
               <RefreshCw className="w-3.5 h-3.5 animate-spin" />
               Checking existing portal accounts…
             </p>
           ) : claimedBy ? (
-            <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 space-y-2">
-              <p className="font-semibold text-emerald-800 flex items-center gap-1.5">
+            <div className="rounded-xl border border-emerald-200 dark:border-emerald-800/60 bg-emerald-50 dark:bg-emerald-950/30 px-4 py-3 space-y-2">
+              <p className="font-semibold text-emerald-800 dark:text-emerald-300 flex items-center gap-1.5">
                 <CheckCircle2 className="w-4 h-4 shrink-0" />
                 Already linked to a portal account
               </p>
-              <p className="text-emerald-900">{claimedBy.name}</p>
-              <p className="font-mono text-[11px] text-emerald-700 break-all">
+              <p className="text-emerald-900 dark:text-emerald-200">{claimedBy.name}</p>
+              <p className="font-mono text-[11px] text-emerald-700 dark:text-emerald-300 break-all">
                 {claimedBy.email} · {claimedBy.academicId} · primary: {claimedBy.role}
               </p>
               {(claimedBy.additionalRoles || []).length > 0 && (
-                <p className="text-[11px] text-emerald-800">
+                <p className="text-[11px] text-emerald-800 dark:text-emerald-300">
                   Additional:{' '}
                   {(claimedBy.additionalRoles || [])
                     .map((a) => a.title || a.role)
@@ -383,7 +383,7 @@ export function AddPersonAsUserModal({
                   setCreatedUser(claimedBy);
                   setAssignRolesOpen(true);
                 }}
-                className="inline-flex items-center gap-1.5 h-8 px-3 rounded-lg border border-emerald-300 bg-white text-emerald-900 hover:bg-emerald-100 transition-colors cursor-pointer font-semibold"
+                className="inline-flex items-center gap-1.5 h-8 px-3 rounded-lg border border-emerald-300 dark:border-emerald-700 bg-white dark:bg-zinc-900 text-emerald-900 dark:text-emerald-200 hover:bg-emerald-100 dark:hover:bg-emerald-950/60 transition-colors cursor-pointer font-semibold"
               >
                 <Shield className="w-3.5 h-3.5" />
                 Assign additional roles
@@ -394,7 +394,7 @@ export function AddPersonAsUserModal({
           {error && (
             <div
               role="alert"
-              className="rounded-xl border border-red-200 bg-red-50 px-3 py-2.5 text-red-800 flex items-start gap-2"
+              className="rounded-xl border border-red-200 dark:border-red-900/50 bg-red-50 dark:bg-red-950/30 px-3 py-2.5 text-red-800 dark:text-red-300 flex items-start gap-2"
             >
               <XCircle className="w-4 h-4 shrink-0 mt-0.5" />
               <span>{error}</span>
@@ -404,7 +404,7 @@ export function AddPersonAsUserModal({
           {feedback && (
             <div
               role="status"
-              className="rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2.5 text-emerald-900 space-y-2"
+              className="rounded-xl border border-emerald-200 dark:border-emerald-800/60 bg-emerald-50 dark:bg-emerald-950/30 px-3 py-2.5 text-emerald-900 dark:text-emerald-200 space-y-2"
             >
               <p className="flex items-start gap-2">
                 <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
@@ -412,13 +412,13 @@ export function AddPersonAsUserModal({
               </p>
               {issuedSecret && (
                 <div className="flex flex-wrap items-center gap-2 pt-1">
-                  <code className="font-mono text-[11px] bg-white/80 border border-emerald-200 rounded-lg px-2 py-1 break-all">
+                  <code className="font-mono text-[11px] bg-white/80 dark:bg-zinc-900/80 border border-emerald-200 dark:border-emerald-800 rounded-lg px-2 py-1 break-all">
                     {issuedSecret}
                   </code>
                   <button
                     type="button"
                     onClick={copyCredentials}
-                    className="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg border border-emerald-300 bg-white text-emerald-900 hover:bg-emerald-100 transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg border border-emerald-300 dark:border-emerald-700 bg-white dark:bg-zinc-900 text-emerald-900 dark:text-emerald-200 hover:bg-emerald-100 dark:hover:bg-emerald-950/60 transition-colors cursor-pointer"
                   >
                     {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                     {copied ? 'Copied' : 'Copy credentials'}
@@ -432,41 +432,41 @@ export function AddPersonAsUserModal({
             <form onSubmit={handleSubmit} className="space-y-3.5">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <label className="block space-y-1 sm:col-span-2">
-                  <span className="font-medium text-slate-700">Full name</span>
+                  <span className="font-medium text-slate-700 dark:text-zinc-300">Full name</span>
                   <input
                     type="text"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     required
-                    className="w-full h-9 px-3 rounded-lg border border-stone-300 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-pust-800/30 focus:border-pust-800"
+                    className="w-full h-9 px-3 rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-slate-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-pust-800/30 dark:focus:ring-emerald-500/30 focus:border-pust-800 dark:focus:border-emerald-500"
                   />
                 </label>
                 <label className="block space-y-1 sm:col-span-2">
-                  <span className="font-medium text-slate-700">Institutional email</span>
+                  <span className="font-medium text-slate-700 dark:text-zinc-300">Institutional email</span>
                   <input
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     required
                     placeholder="name@pust.ac.bd"
-                    className="w-full h-9 px-3 rounded-lg border border-stone-300 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-pust-800/30 focus:border-pust-800"
+                    className="w-full h-9 px-3 rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-slate-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-pust-800/30 dark:focus:ring-emerald-500/30 focus:border-pust-800 dark:focus:border-emerald-500"
                   />
                 </label>
                 <label className="block space-y-1">
-                  <span className="font-medium text-slate-700">Designation</span>
+                  <span className="font-medium text-slate-700 dark:text-zinc-300">Designation</span>
                   <input
                     type="text"
                     value={designation}
                     onChange={(e) => setDesignation(e.target.value)}
-                    className="w-full h-9 px-3 rounded-lg border border-stone-300 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-pust-800/30 focus:border-pust-800"
+                    className="w-full h-9 px-3 rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-slate-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-pust-800/30 dark:focus:ring-emerald-500/30 focus:border-pust-800 dark:focus:border-emerald-500"
                   />
                 </label>
                 <label className="block space-y-1">
-                  <span className="font-medium text-slate-700">Portal role</span>
+                  <span className="font-medium text-slate-700 dark:text-zinc-300">Portal role</span>
                   <select
                     value={role}
                     onChange={(e) => setRole(e.target.value as UserRole)}
-                    className="w-full h-9 px-3 rounded-lg border border-stone-300 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-pust-800/30 focus:border-pust-800"
+                    className="w-full h-9 px-3 rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-slate-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-pust-800/30 dark:focus:ring-emerald-500/30 focus:border-pust-800 dark:focus:border-emerald-500"
                   >
                     {ROLE_OPTIONS.map((opt) => (
                       <option key={opt.value} value={opt.value}>
@@ -476,27 +476,27 @@ export function AddPersonAsUserModal({
                   </select>
                 </label>
                 <label className="block space-y-1">
-                  <span className="font-medium text-slate-700">Academic / staff ID</span>
+                  <span className="font-medium text-slate-700 dark:text-zinc-300">Academic / staff ID</span>
                   <input
                     type="text"
                     value={academicId}
                     onChange={(e) => setAcademicId(e.target.value)}
                     required
-                    className="w-full h-9 px-3 rounded-lg border border-stone-300 bg-white font-mono text-slate-900 focus:outline-none focus:ring-2 focus:ring-pust-800/30 focus:border-pust-800"
+                    className="w-full h-9 px-3 rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 font-mono text-slate-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-pust-800/30 dark:focus:ring-emerald-500/30 focus:border-pust-800 dark:focus:border-emerald-500"
                   />
                 </label>
                 <label className="block space-y-1">
-                  <span className="font-medium text-slate-700">Office / building</span>
+                  <span className="font-medium text-slate-700 dark:text-zinc-300">Office / building</span>
                   <input
                     type="text"
                     value={hallAffiliation}
                     onChange={(e) => setHallAffiliation(e.target.value)}
                     required
-                    className="w-full h-9 px-3 rounded-lg border border-stone-300 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-pust-800/30 focus:border-pust-800"
+                    className="w-full h-9 px-3 rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-slate-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-pust-800/30 dark:focus:ring-emerald-500/30 focus:border-pust-800 dark:focus:border-emerald-500"
                   />
                 </label>
                 <label className="block space-y-1 sm:col-span-2">
-                  <span className="font-medium text-slate-700 flex items-center gap-1.5">
+                  <span className="font-medium text-slate-700 dark:text-zinc-300 flex items-center gap-1.5">
                     <KeyRound className="w-3.5 h-3.5" />
                     Temporary password / login token
                   </span>
@@ -508,12 +508,12 @@ export function AddPersonAsUserModal({
                         onChange={(e) => setPassword(e.target.value)}
                         required
                         minLength={8}
-                        className="w-full h-9 px-3 pr-10 rounded-lg border border-stone-300 bg-white font-mono text-slate-900 focus:outline-none focus:ring-2 focus:ring-pust-800/30 focus:border-pust-800"
+                        className="w-full h-9 px-3 pr-10 rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 font-mono text-slate-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-pust-800/30 dark:focus:ring-emerald-500/30 focus:border-pust-800 dark:focus:border-emerald-500"
                       />
                       <button
                         type="button"
                         onClick={() => setShowPassword((v) => !v)}
-                        className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-slate-500 hover:text-slate-800 cursor-pointer"
+                        className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-slate-500 dark:text-zinc-400 hover:text-slate-800 dark:hover:text-zinc-200 cursor-pointer"
                         aria-label={showPassword ? 'Hide password' : 'Show password'}
                       >
                         {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -525,7 +525,7 @@ export function AddPersonAsUserModal({
                         setPassword(generateTempLoginToken());
                         setShowPassword(true);
                       }}
-                      className="h-9 px-3 rounded-lg border border-stone-300 bg-[#F4F4F5] text-slate-800 hover:border-pust-700 hover:text-pust-800 transition-colors cursor-pointer shrink-0"
+                      className="h-9 px-3 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] text-slate-800 dark:text-zinc-200 hover:border-pust-700 dark:hover:border-emerald-500 hover:text-pust-800 dark:hover:text-emerald-400 transition-colors cursor-pointer shrink-0"
                       title="Generate temporary token"
                     >
                       <RefreshCw className="w-3.5 h-3.5" />
@@ -537,16 +537,16 @@ export function AddPersonAsUserModal({
                     type="checkbox"
                     checked={mustChangePassword}
                     onChange={(e) => setMustChangePassword(e.target.checked)}
-                    className="rounded border-stone-300 text-pust-900 focus:ring-pust-800"
+                    className="rounded border-stone-300 dark:border-zinc-700 text-pust-900 dark:text-emerald-500 focus:ring-pust-800 dark:focus:ring-emerald-500"
                   />
-                  <span className="text-slate-700">Require password change on first login</span>
+                  <span className="text-slate-700 dark:text-zinc-300">Require password change on first login</span>
                 </label>
                 <label className="block space-y-1">
-                  <span className="font-medium text-slate-700">Approval status</span>
+                  <span className="font-medium text-slate-700 dark:text-zinc-300">Approval status</span>
                   <select
                     value={approvalStatus}
                     onChange={(e) => setApprovalStatus(e.target.value as ApprovalStatus)}
-                    className="w-full h-9 px-3 rounded-lg border border-stone-300 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-pust-800/30 focus:border-pust-800"
+                    className="w-full h-9 px-3 rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-slate-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-pust-800/30 dark:focus:ring-emerald-500/30 focus:border-pust-800 dark:focus:border-emerald-500"
                   >
                     <option value="approved">Approved</option>
                     <option value="pending">Pending</option>
@@ -556,7 +556,7 @@ export function AddPersonAsUserModal({
                 {role === 'teacher' && (
                   <>
                     <label className="block space-y-1 sm:col-span-2">
-                      <span className="font-medium text-slate-700">
+                      <span className="font-medium text-slate-700 dark:text-zinc-300">
                         Assigned courses (comma-separated)
                       </span>
                       <input
@@ -564,11 +564,11 @@ export function AddPersonAsUserModal({
                         value={courses}
                         onChange={(e) => setCourses(e.target.value)}
                         placeholder="e.g. PHAR 1101, PHAR 1203"
-                        className="w-full h-9 px-3 rounded-lg border border-stone-300 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-pust-800/30 focus:border-pust-800"
+                        className="w-full h-9 px-3 rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-slate-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-pust-800/30 dark:focus:ring-emerald-500/30 focus:border-pust-800 dark:focus:border-emerald-500"
                       />
                     </label>
                     <label className="block space-y-1 sm:col-span-2">
-                      <span className="font-medium text-slate-700">
+                      <span className="font-medium text-slate-700 dark:text-zinc-300">
                         Assigned sessions (comma-separated)
                       </span>
                       <input
@@ -576,14 +576,14 @@ export function AddPersonAsUserModal({
                         value={sessions}
                         onChange={(e) => setSessions(e.target.value)}
                         placeholder="e.g. 2022-23, 2023-24"
-                        className="w-full h-9 px-3 rounded-lg border border-stone-300 bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-pust-800/30 focus:border-pust-800"
+                        className="w-full h-9 px-3 rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-slate-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-pust-800/30 dark:focus:ring-emerald-500/30 focus:border-pust-800 dark:focus:border-emerald-500"
                       />
                     </label>
                   </>
                 )}
               </div>
 
-              <p className="text-[11px] text-slate-500 leading-relaxed">
+              <p className="text-[11px] text-slate-500 dark:text-zinc-400 leading-relaxed">
                 Create the <strong>primary</strong> account first (usually Teacher). After
                 creation you can assign hall provost, chairman of another department, proctor,
                 dean, student advisor, and other appointments without changing the primary role.
@@ -598,7 +598,7 @@ export function AddPersonAsUserModal({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="h-9 px-3.5 rounded-lg border border-stone-300 bg-white text-slate-700 hover:bg-stone-50 transition-colors cursor-pointer"
+                  className="h-9 px-3.5 rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-slate-700 dark:text-zinc-200 hover:bg-stone-50 dark:hover:bg-zinc-700 transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -632,7 +632,7 @@ export function AddPersonAsUserModal({
                     setCreatedUser(createdUser || claimedBy);
                     setAssignRolesOpen(true);
                   }}
-                  className="h-9 px-3.5 rounded-lg border border-pust-700 text-pust-800 bg-white font-semibold hover:bg-pust-50 transition-colors cursor-pointer inline-flex items-center gap-1.5"
+                  className="h-9 px-3.5 rounded-lg border border-pust-700 dark:border-emerald-600 text-pust-800 dark:text-emerald-300 bg-white dark:bg-zinc-900 font-semibold hover:bg-pust-50 dark:hover:bg-emerald-950/40 transition-colors cursor-pointer inline-flex items-center gap-1.5"
                 >
                   <Shield className="w-3.5 h-3.5" />
                   Assign additional roles

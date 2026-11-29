@@ -6,8 +6,9 @@ import { pustApi } from '../../lib/api';
 import type { EditModalTarget, UniversityProfile } from '../../types/pust';
 
 export const INPUT_CLASS =
-  'w-full px-3.5 py-2 text-sm rounded-lg border border-stone-300 bg-[#F4F4F5] text-slate-900 focus:outline-none focus:border-pust-700 focus:bg-white';
-export const LABEL_CLASS = 'block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5';
+  'w-full px-3.5 py-2 text-sm rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:outline-none focus:border-pust-700 dark:focus:border-emerald-500 focus:bg-white dark:focus:bg-zinc-900';
+export const LABEL_CLASS =
+  'block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-zinc-400 mb-1.5';
 
 export interface SubEditorProps {
   target: EditModalTarget;
@@ -70,10 +71,10 @@ export function CmsImageField({
   return (
     <div>
       <div className="flex items-center justify-between gap-2 mb-1.5">
-        <label className="text-xs font-semibold uppercase tracking-wider text-slate-600">
+        <label className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-zinc-400">
           {label}
         </label>
-        <label className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-800 cursor-pointer">
+        <label className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-800 dark:bg-zinc-800 dark:hover:bg-zinc-700 dark:text-zinc-200 cursor-pointer">
           <Upload className="w-3.5 h-3.5" />
           {uploading ? 'Uploading...' : 'Upload Image'}
           <input
@@ -105,12 +106,12 @@ export function SubEditorFooter({
   onClose: () => void;
 }) {
   return (
-    <div className="pt-4 border-t border-stone-200 flex items-center justify-end gap-2.5">
+    <div className="pt-4 border-t border-stone-200 dark:border-zinc-800 flex items-center justify-end gap-2.5">
       <button
         type="button"
         onClick={onClose}
         disabled={saving}
-        className="px-4 py-2 rounded-lg text-sm font-medium border border-stone-300 text-slate-700 hover:bg-[#F4F4F5] cursor-pointer"
+        className="px-4 py-2 rounded-lg text-sm font-medium border border-stone-300 dark:border-zinc-700 text-slate-700 dark:text-zinc-300 hover:bg-[var(--app-surface-2)] cursor-pointer"
       >
         Cancel
       </button>

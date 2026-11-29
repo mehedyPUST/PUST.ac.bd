@@ -282,7 +282,7 @@ export function AdminCmsDirectoryModal({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-5xl bg-white rounded-2xl border border-stone-200 shadow-2xl overflow-hidden my-auto max-h-[90vh] flex flex-col"
+        className="w-full max-w-5xl bg-white dark:bg-zinc-900 rounded-2xl border border-stone-200 dark:border-zinc-800 shadow-2xl overflow-hidden my-auto max-h-[90vh] flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="px-6 py-4 bg-gradient-to-r from-pust-900 via-pust-800 to-pust-700 text-white flex flex-wrap items-center justify-between gap-3 shrink-0">
@@ -310,12 +310,12 @@ export function AdminCmsDirectoryModal({
 
         <div className="flex-1 overflow-y-auto p-6 space-y-6">
           {/* Quick Contextual Actions */}
-          <div className="rounded-xl border border-stone-200 bg-[#F4F4F5] p-4 flex flex-wrap items-center justify-between gap-3">
+          <div className="rounded-xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] p-4 flex flex-wrap items-center justify-between gap-3">
             <div>
-              <p className="font-mono text-[11px] uppercase tracking-wider text-slate-500">
+              <p className="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-zinc-400">
                 Current Route: {route || '/'}
               </p>
-              <p className="text-xs text-slate-700 mt-0.5">
+              <p className="text-xs text-slate-700 dark:text-zinc-300 mt-0.5">
                 Jump directly into editing the current section or manage portal user accounts.
               </p>
             </div>
@@ -334,7 +334,7 @@ export function AdminCmsDirectoryModal({
                 <button
                   type="button"
                   onClick={() => trigger({ kind: 'department', department: currentDepartment })}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold border border-pust-700 bg-white text-pust-800 hover:bg-pust-700 hover:text-white cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold border border-pust-700 dark:border-emerald-600 bg-white dark:bg-zinc-900 text-pust-800 dark:text-emerald-300 hover:bg-pust-700 hover:text-white cursor-pointer whitespace-nowrap"
                 >
                   <Pencil className="w-3.5 h-3.5" />
                   Edit {currentDepartment.code} Department
@@ -346,7 +346,7 @@ export function AdminCmsDirectoryModal({
                   onClose();
                   onNavigate('/portal?tab=users');
                 }}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold border border-stone-300 bg-white text-slate-800 hover:border-pust-800 hover:text-pust-900 cursor-pointer whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-slate-800 dark:text-zinc-200 hover:border-pust-800 dark:hover:border-emerald-500 hover:text-pust-900 dark:hover:text-emerald-400 cursor-pointer whitespace-nowrap"
               >
                 <Users className="w-3.5 h-3.5" />
                 User Directory
@@ -357,7 +357,7 @@ export function AdminCmsDirectoryModal({
                   onClose();
                   onNavigate('/portal?tab=users&action=create-admin');
                 }}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold border border-pust-700 bg-white text-pust-800 hover:bg-pust-700 hover:text-white cursor-pointer whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold border border-pust-700 dark:border-emerald-600 bg-white dark:bg-zinc-900 text-pust-800 dark:text-emerald-300 hover:bg-pust-700 hover:text-white cursor-pointer whitespace-nowrap"
               >
                 <ShieldPlus className="w-3.5 h-3.5" />
                 Add Co-Admin
@@ -368,7 +368,7 @@ export function AdminCmsDirectoryModal({
                   onClose();
                   onNavigate('/portal?tab=audit');
                 }}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold border border-stone-300 bg-white text-slate-800 hover:border-pust-800 hover:text-pust-900 cursor-pointer whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-slate-800 dark:text-zinc-200 hover:border-pust-800 dark:hover:border-emerald-500 hover:text-pust-900 dark:hover:text-emerald-400 cursor-pointer whitespace-nowrap"
               >
                 <ScrollText className="w-3.5 h-3.5" />
                 Audit Log
@@ -378,7 +378,7 @@ export function AdminCmsDirectoryModal({
 
           {sections.map((section) => (
             <div key={section.group} className="space-y-3">
-              <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-pust-900 border-b border-stone-200 pb-1.5">
+              <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-pust-900 dark:text-emerald-400 border-b border-stone-200 dark:border-zinc-800 pb-1.5">
                 {section.group}
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -389,16 +389,16 @@ export function AdminCmsDirectoryModal({
                       key={item.label}
                       type="button"
                       onClick={item.onClick}
-                      className={`p-4 rounded-xl border border-stone-200 hover:border-pust-800 text-left transition-colors cursor-pointer flex items-start gap-3 ${
-                        idx % 2 === 0 ? 'bg-white' : 'bg-[#F4F4F5]'
+                      className={`p-4 rounded-xl border border-stone-200 dark:border-zinc-800 hover:border-pust-800 dark:hover:border-emerald-500 text-left transition-colors cursor-pointer flex items-start gap-3 ${
+                        idx % 2 === 0 ? 'bg-white dark:bg-zinc-900' : 'bg-[var(--app-surface-2)]'
                       }`}
                     >
-                      <div className="w-9 h-9 rounded-lg bg-pust-700/10 text-pust-800 flex items-center justify-center shrink-0">
+                      <div className="w-9 h-9 rounded-lg bg-pust-700/10 dark:bg-emerald-500/15 text-pust-800 dark:text-emerald-400 flex items-center justify-center shrink-0">
                         <Icon className="w-4 h-4" />
                       </div>
                       <div className="min-w-0">
-                        <p className="text-sm font-semibold text-slate-900">{item.label}</p>
-                        <p className="text-xs text-slate-600 mt-0.5 leading-snug">{item.desc}</p>
+                        <p className="text-sm font-semibold text-slate-900 dark:text-zinc-100">{item.label}</p>
+                        <p className="text-xs text-slate-600 dark:text-zinc-400 mt-0.5 leading-snug">{item.desc}</p>
                       </div>
                     </button>
                   );

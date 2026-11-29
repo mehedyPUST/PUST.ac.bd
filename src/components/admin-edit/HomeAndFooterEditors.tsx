@@ -184,8 +184,8 @@ export function HomeAndFooterEditors({
           </div>
         </div>
 
-        <div className="flex items-center justify-between pt-2 border-t border-slate-200">
-          <p className="text-xs text-slate-600">
+        <div className="flex items-center justify-between pt-2 border-t border-slate-200 dark:border-zinc-800">
+          <p className="text-xs text-slate-600 dark:text-zinc-400">
             Quick-access directory rows shown beside the Homepage Notice Board.
           </p>
           <button
@@ -201,7 +201,7 @@ export function HomeAndFooterEditors({
                 },
               ])
             }
-            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-900 border border-emerald-300 hover:bg-emerald-100 cursor-pointer shrink-0"
+            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-900 border border-emerald-300 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/70 dark:hover:bg-emerald-900/50 cursor-pointer shrink-0"
           >
             <Plus className="w-3.5 h-3.5" />
             Add Link
@@ -212,10 +212,10 @@ export function HomeAndFooterEditors({
           {linksList.map((item, idx) => (
             <div
               key={item.id || idx}
-              className="p-4 rounded-xl border border-slate-200 bg-[#FAFAFA] space-y-3"
+              className="p-4 rounded-xl border border-slate-200 dark:border-zinc-800 bg-[var(--app-bg)] space-y-3"
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-xs font-semibold text-pust-800">
+                <span className="font-mono text-xs font-semibold text-pust-800 dark:text-emerald-400">
                   Link #{idx + 1}
                 </span>
                 <div className="flex items-center gap-1.5">
@@ -223,7 +223,7 @@ export function HomeAndFooterEditors({
                     type="button"
                     disabled={idx === 0}
                     onClick={() => setLinksList((prev) => moveArrayItem(prev, idx, -1))}
-                    className="p-1 rounded border border-slate-300 bg-white disabled:opacity-40 cursor-pointer"
+                    className="p-1 rounded border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-200 disabled:opacity-40 cursor-pointer"
                     title="Move up"
                   >
                     <ArrowUp className="w-3.5 h-3.5" />
@@ -232,7 +232,7 @@ export function HomeAndFooterEditors({
                     type="button"
                     disabled={idx === linksList.length - 1}
                     onClick={() => setLinksList((prev) => moveArrayItem(prev, idx, 1))}
-                    className="p-1 rounded border border-slate-300 bg-white disabled:opacity-40 cursor-pointer"
+                    className="p-1 rounded border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-200 disabled:opacity-40 cursor-pointer"
                     title="Move down"
                   >
                     <ArrowDown className="w-3.5 h-3.5" />
@@ -241,7 +241,7 @@ export function HomeAndFooterEditors({
                     <button
                       type="button"
                       onClick={() => setLinksList((prev) => prev.filter((_, i) => i !== idx))}
-                      className="inline-flex items-center gap-1 text-xs text-red-700 hover:underline cursor-pointer ml-1"
+                      className="inline-flex items-center gap-1 text-xs text-red-700 dark:text-red-400 hover:underline cursor-pointer ml-1"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                       Remove
@@ -306,7 +306,7 @@ export function HomeAndFooterEditors({
     return (
       <form onSubmit={submitSeminars} className="space-y-4">
         <div className="flex items-center justify-between">
-          <p className="text-xs text-slate-600">
+          <p className="text-xs text-slate-600 dark:text-zinc-400">
             Displayed on the Homepage News &amp; Events strip and under Academics → Seminars &amp; Workshops.
           </p>
           <button
@@ -322,7 +322,7 @@ export function HomeAndFooterEditors({
                 },
               ])
             }
-            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-900 border border-emerald-300 hover:bg-emerald-100 cursor-pointer shrink-0"
+            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-900 border border-emerald-300 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/70 dark:hover:bg-emerald-900/50 cursor-pointer shrink-0"
           >
             <Plus className="w-3.5 h-3.5" />
             Add Seminar
@@ -333,10 +333,10 @@ export function HomeAndFooterEditors({
           {seminarsList.map((sem, idx) => (
             <div
               key={sem.id || idx}
-              className="p-4 rounded-xl border border-slate-200 bg-[#FAFAFA] space-y-3"
+              className="p-4 rounded-xl border border-slate-200 dark:border-zinc-800 bg-[var(--app-bg)] space-y-3"
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-xs font-semibold text-pust-800">
+                <span className="font-mono text-xs font-semibold text-pust-800 dark:text-emerald-400">
                   Seminar #{idx + 1}
                 </span>
                 <div className="flex items-center gap-1.5">
@@ -344,7 +344,7 @@ export function HomeAndFooterEditors({
                     type="button"
                     disabled={idx === 0}
                     onClick={() => setSeminarsList((prev) => moveArrayItem(prev, idx, -1))}
-                    className="p-1 rounded border border-slate-300 bg-white disabled:opacity-40 cursor-pointer"
+                    className="p-1 rounded border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-200 disabled:opacity-40 cursor-pointer"
                     title="Move up"
                   >
                     <ArrowUp className="w-3.5 h-3.5" />
@@ -353,7 +353,7 @@ export function HomeAndFooterEditors({
                     type="button"
                     disabled={idx === seminarsList.length - 1}
                     onClick={() => setSeminarsList((prev) => moveArrayItem(prev, idx, 1))}
-                    className="p-1 rounded border border-slate-300 bg-white disabled:opacity-40 cursor-pointer"
+                    className="p-1 rounded border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-200 disabled:opacity-40 cursor-pointer"
                     title="Move down"
                   >
                     <ArrowDown className="w-3.5 h-3.5" />
@@ -362,7 +362,7 @@ export function HomeAndFooterEditors({
                     <button
                       type="button"
                       onClick={() => setSeminarsList((prev) => prev.filter((_, i) => i !== idx))}
-                      className="inline-flex items-center gap-1 text-xs text-red-700 hover:underline cursor-pointer ml-1"
+                      className="inline-flex items-center gap-1 text-xs text-red-700 dark:text-red-400 hover:underline cursor-pointer ml-1"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                       Remove
@@ -462,7 +462,7 @@ export function HomeAndFooterEditors({
           />
         </div>
 
-        <div className="pt-2 border-t border-slate-200 space-y-2.5">
+        <div className="pt-2 border-t border-slate-200 dark:border-zinc-800 space-y-2.5">
           <div className="flex items-center justify-between">
             <label className={LABEL_CLASS}>Quick Sample Registry Serials</label>
             <button
@@ -476,7 +476,7 @@ export function HomeAndFooterEditors({
                   ],
                 }))
               }
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-semibold bg-emerald-50 text-emerald-900 border border-emerald-300 cursor-pointer"
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-semibold bg-emerald-50 text-emerald-900 border border-emerald-300 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/70 dark:hover:bg-emerald-900/50 cursor-pointer"
             >
               <Plus className="w-3 h-3" /> Add Sample
             </button>
@@ -522,7 +522,7 @@ export function HomeAndFooterEditors({
                       sampleSerials: prev.sampleSerials.filter((_, i) => i !== idx),
                     }))
                   }
-                  className="text-xs text-red-700 hover:underline sm:col-span-1 cursor-pointer"
+                  className="text-xs text-red-700 dark:text-red-400 hover:underline sm:col-span-1 cursor-pointer"
                 >
                   Del
                 </button>
@@ -531,7 +531,7 @@ export function HomeAndFooterEditors({
           ))}
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-slate-200">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-slate-200 dark:border-zinc-800">
           <div className="space-y-2">
             <label className={LABEL_CLASS}>Employer Info Card Title</label>
             <input
@@ -648,7 +648,7 @@ export function HomeAndFooterEditors({
       </div>
 
       {/* Contacts */}
-      <div className="space-y-2 pt-2 border-t border-slate-200">
+      <div className="space-y-2 pt-2 border-t border-slate-200 dark:border-zinc-800">
         <div className="flex items-center justify-between">
           <label className={LABEL_CLASS}>Official Footer Contacts</label>
           <button
@@ -662,7 +662,7 @@ export function HomeAndFooterEditors({
                 ],
               }))
             }
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-semibold bg-emerald-50 text-emerald-900 border border-emerald-300 cursor-pointer"
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-semibold bg-emerald-50 text-emerald-900 border border-emerald-300 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/70 dark:hover:bg-emerald-900/50 cursor-pointer"
           >
             <Plus className="w-3 h-3" /> Add Contact
           </button>
@@ -723,7 +723,7 @@ export function HomeAndFooterEditors({
                     contacts: prev.contacts.filter((_, i) => i !== idx),
                   }))
                 }
-                className="text-xs text-red-700 hover:underline sm:col-span-1 cursor-pointer"
+                className="text-xs text-red-700 dark:text-red-400 hover:underline sm:col-span-1 cursor-pointer"
               >
                 Del
               </button>
@@ -733,7 +733,7 @@ export function HomeAndFooterEditors({
       </div>
 
       {/* Social Links */}
-      <div className="space-y-2 pt-2 border-t border-slate-200">
+      <div className="space-y-2 pt-2 border-t border-slate-200 dark:border-zinc-800">
         <div className="flex items-center justify-between">
           <label className={LABEL_CLASS}>External &amp; Social Links</label>
           <button
@@ -744,7 +744,7 @@ export function HomeAndFooterEditors({
                 socialLinks: [...prev.socialLinks, { label: 'Portal', url: 'https://pust.ac.bd/' }],
               }))
             }
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-semibold bg-emerald-50 text-emerald-900 border border-emerald-300 cursor-pointer"
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-semibold bg-emerald-50 text-emerald-900 border border-emerald-300 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/70 dark:hover:bg-emerald-900/50 cursor-pointer"
           >
             <Plus className="w-3 h-3" /> Add Social Link
           </button>
@@ -788,7 +788,7 @@ export function HomeAndFooterEditors({
                     socialLinks: prev.socialLinks.filter((_, i) => i !== idx),
                   }))
                 }
-                className="text-xs text-red-700 hover:underline sm:col-span-1 cursor-pointer"
+                className="text-xs text-red-700 dark:text-red-400 hover:underline sm:col-span-1 cursor-pointer"
               >
                 Del
               </button>
@@ -799,7 +799,7 @@ export function HomeAndFooterEditors({
 
       {/* 3 Footer Link Columns */}
       {linkColumns.map((col) => (
-        <div key={col.key} className="space-y-2 pt-2 border-t border-stone-200">
+        <div key={col.key} className="space-y-2 pt-2 border-t border-stone-200 dark:border-zinc-800">
           <div className="flex items-center justify-between">
             <label className={LABEL_CLASS}>{col.title}</label>
             <button
@@ -810,7 +810,7 @@ export function HomeAndFooterEditors({
                   [col.key]: [...prev[col.key], { label: 'New Link', route: '/' }],
                 }))
               }
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-semibold bg-emerald-50 text-emerald-900 border border-emerald-300 cursor-pointer"
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-semibold bg-emerald-50 text-emerald-900 border border-emerald-300 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/70 dark:hover:bg-emerald-900/50 cursor-pointer"
             >
               <Plus className="w-3 h-3" /> Add Link
             </button>
@@ -854,7 +854,7 @@ export function HomeAndFooterEditors({
                       [col.key]: prev[col.key].filter((_, i) => i !== idx),
                     }))
                   }
-                  className="text-xs text-red-700 hover:underline sm:col-span-1 cursor-pointer"
+                  className="text-xs text-red-700 dark:text-red-400 hover:underline sm:col-span-1 cursor-pointer"
                 >
                   Del
                 </button>

@@ -12,6 +12,7 @@ import type {
 } from '../types/pust';
 import { AdminModeSwitch } from './AdminModeSwitch';
 import { PustCrest } from './PustCrest';
+import { ThemeSwitcher } from './ThemeSwitcher';
 
 interface DepartmentNavbarProps {
   departmentCode: string;
@@ -82,35 +83,38 @@ export function DepartmentNavbar({
   }, [activeTab, isPersonPage]);
 
   return (
-    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-stone-200">
+    <header className="sticky top-0 z-40 bg-white/95 dark:bg-zinc-900/95 backdrop-blur-md border-b border-stone-200 dark:border-zinc-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between gap-3 py-2.5 border-b border-stone-100">
+        <div className="flex items-center justify-between gap-3 py-2.5 border-b border-stone-100 dark:border-zinc-800">
           <div className="flex items-center gap-3 min-w-0">
             <Link
               href="/"
-              className="inline-flex items-center gap-2 text-xs font-medium text-slate-600 hover:text-pust-900 whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-2 text-xs font-medium text-slate-600 dark:text-zinc-300 hover:text-pust-900 dark:hover:text-emerald-300 whitespace-nowrap shrink-0"
             >
               <PustCrest variant="primary" size={26} />
               <span className="hidden sm:inline">PUST Home</span>
             </Link>
-            <span className="text-stone-300">/</span>
+            <span className="text-stone-300 dark:text-zinc-700">/</span>
             <Link
               href="/academics/departments"
-              className="inline-flex items-center gap-1 text-xs font-medium text-slate-600 hover:text-pust-900 whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1 text-xs font-medium text-slate-600 dark:text-zinc-300 hover:text-pust-900 dark:hover:text-emerald-300 whitespace-nowrap shrink-0"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span className="hidden md:inline">Departments</span>
             </Link>
-            <span className="text-stone-300">/</span>
+            <span className="text-stone-300 dark:text-zinc-700">/</span>
             <Link
               href={deptHref}
-              className="font-serif text-sm sm:text-base font-semibold text-pust-900 truncate hover:underline"
+              className="font-serif text-sm sm:text-base font-semibold text-pust-900 dark:text-emerald-300 truncate hover:underline"
             >
               {matchedDept ? `${matchedDept.name} (${matchedDept.code})` : `Department of ${normalizedCode}`}
             </Link>
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
+            <div className="hidden md:flex items-center">
+              <ThemeSwitcher variant="surface" />
+            </div>
             {isAdmin && onToggleEditMode && (
               <AdminModeSwitch checked={editMode} onToggle={onToggleEditMode} variant="desktop" />
             )}
@@ -118,7 +122,7 @@ export function DepartmentNavbar({
               <button
                 type="button"
                 onClick={() => onOpenEditModal({ kind: 'department', department: matchedDept })}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-pust-700 text-pust-800 bg-white hover:bg-pust-700 hover:text-white transition-colors cursor-pointer whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-pust-700 dark:border-emerald-500 text-pust-800 dark:text-emerald-300 bg-white dark:bg-zinc-900 hover:bg-pust-700 hover:text-white transition-colors cursor-pointer whitespace-nowrap"
               >
                 <Pencil className="w-3.5 h-3.5" />
                 <span className="hidden sm:inline">Edit Dept</span>
@@ -128,7 +132,7 @@ export function DepartmentNavbar({
               <button
                 type="button"
                 onClick={onOpenCmsDirectory}
-                className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-stone-300 bg-[#F4F4F5] text-slate-800 hover:border-pust-700 hover:text-pust-800 transition-colors cursor-pointer whitespace-nowrap"
+                className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] text-slate-800 dark:text-zinc-200 hover:border-pust-700 hover:text-pust-800 dark:hover:border-emerald-500 dark:hover:text-emerald-300 transition-colors cursor-pointer whitespace-nowrap"
               >
                 <LayoutGrid className="w-3.5 h-3.5" />
                 <span>CMS</span>
@@ -168,7 +172,7 @@ export function DepartmentNavbar({
                 className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   active
                     ? 'bg-pust-700 text-white'
-                    : 'text-slate-700 hover:bg-[#F4F4F5] hover:text-pust-800'
+                    : 'text-slate-700 dark:text-zinc-300 hover:bg-[var(--app-surface-2)] hover:text-pust-800 dark:hover:text-emerald-300'
                 }`}
               >
                 {item.label}

@@ -30,7 +30,88 @@ const ZONES: CampusZone[] = [
 ];
 
 export function CampusMapSection() {
-  const { profile, loadingData, dataError, retryLoad } = usePust();
+  const { profile, loadingData, dataError, retryLoad, theme } = usePust();
+  const mapColors =
+    theme === 'basic'
+      ? {
+          paperBg: '#FAF7F0',
+          gridLine: '#E5E0D5',
+          perimeterFill: '#F3EFE5',
+          perimeterStroke: '#B8B0A2',
+          perimeterDash: '#D6CFC2',
+          gridLabelClass: 'fill-stone-400',
+          lawnFill: '#DDF0E3',
+          lawnStroke: '#6A9978',
+          lawnPath: '#F4F4F5',
+          lawnLabelClass: 'fill-emerald-950',
+          lakeFill: '#CFE3F0',
+          lakeStroke: '#4B7B99',
+          lakeLabelClass: 'fill-slate-800',
+          canopyFill: '#B7D7C1',
+          activeFill: '#720E13',
+          activeStroke: '#48070B',
+          buildingFill: '#E9E6DF',
+          buildingShadow: '#D6D1C7',
+          buildingStroke: '#78716C',
+          highwayFill: '#1E293B',
+          gateFill: '#720E13',
+          roadOuter: '#D6D1C7',
+          roadInner: '#FCFBF8',
+          courtyardFill: '#FAF7F0',
+        }
+      : theme === 'dark'
+      ? {
+          paperBg: '#111114',
+          gridLine: '#27272A',
+          perimeterFill: '#18181B',
+          perimeterStroke: '#3F3F46',
+          perimeterDash: '#3F3F46',
+          gridLabelClass: 'fill-zinc-500',
+          lawnFill: '#052E16',
+          lawnStroke: '#10B981',
+          lawnPath: '#3F3F46',
+          lawnLabelClass: 'fill-emerald-300',
+          lakeFill: '#0C4A6E',
+          lakeStroke: '#38BDF8',
+          lakeLabelClass: 'fill-sky-200',
+          canopyFill: '#065F46',
+          activeFill: '#10B981',
+          activeStroke: '#34D399',
+          buildingFill: '#27272A',
+          buildingShadow: '#09090B',
+          buildingStroke: '#52525B',
+          highwayFill: '#09090B',
+          gateFill: '#059669',
+          roadOuter: '#3F3F46',
+          roadInner: '#27272A',
+          courtyardFill: '#18181B',
+        }
+      : {
+          paperBg: '#FAFAFA',
+          gridLine: '#E4E4E7',
+          perimeterFill: '#F4F4F5',
+          perimeterStroke: '#A1A1AA',
+          perimeterDash: '#D4D4D8',
+          gridLabelClass: 'fill-zinc-400',
+          lawnFill: '#D1FAE5',
+          lawnStroke: '#059669',
+          lawnPath: '#FFFFFF',
+          lawnLabelClass: 'fill-emerald-950',
+          lakeFill: '#DBEAFE',
+          lakeStroke: '#3B82F6',
+          lakeLabelClass: 'fill-slate-800',
+          canopyFill: '#A7F3D0',
+          activeFill: '#059669',
+          activeStroke: '#047857',
+          buildingFill: '#F4F4F5',
+          buildingShadow: '#E4E4E7',
+          buildingStroke: '#71717A',
+          highwayFill: '#27272A',
+          gateFill: '#059669',
+          roadOuter: '#E4E4E7',
+          roadInner: '#FFFFFF',
+          courtyardFill: '#FAFAFA',
+        };
   const { campusMapMeta, campusBuildings } = resolveUniversityContent(profile);
   const [selectedZone, setSelectedZone] = useState<CampusZone>('All');
   const [selectedBuildingId, setSelectedBuildingId] = useState<string>('');
@@ -47,7 +128,7 @@ export function CampusMapSection() {
 
   if (loadingData && !profile) {
     return (
-      <section id="campus-map" className="bg-[#FAFAFA] border-t border-stone-200 py-14 lg:py-16">
+      <section id="campus-map" className="bg-[var(--app-bg)] border-t border-stone-200 dark:border-zinc-800 py-14 lg:py-16">
         <PageHeaderAndSectionSkeleton />
       </section>
     );
@@ -55,10 +136,10 @@ export function CampusMapSection() {
 
   if (!profile) {
     return (
-      <section id="campus-map" className="bg-[#FAFAFA] border-t border-stone-200 py-14 lg:py-16">
+      <section id="campus-map" className="bg-[var(--app-bg)] border-t border-stone-200 dark:border-zinc-800 py-14 lg:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="rounded-2xl border border-red-200 bg-red-50 p-6 flex flex-wrap items-center justify-between gap-4">
-            <p className="text-sm text-red-800">
+          <div className="rounded-2xl border border-red-200 dark:border-red-900/70 bg-red-50 dark:bg-red-950/60 p-6 flex flex-wrap items-center justify-between gap-4">
+            <p className="text-sm text-red-800 dark:text-red-200">
               {dataError || 'Campus map directory is unavailable.'}
             </p>
             <button
@@ -76,17 +157,17 @@ export function CampusMapSection() {
 
   if (!activeBuilding) {
     return (
-      <section id="campus-map" className="bg-[#FAFAFA] border-t border-stone-200 py-14 lg:py-16">
+      <section id="campus-map" className="bg-[var(--app-bg)] border-t border-stone-200 dark:border-zinc-800 py-14 lg:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="rounded-2xl border border-stone-200 bg-white p-8 flex flex-wrap items-center justify-between gap-4">
+          <div className="rounded-2xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface)] p-8 flex flex-wrap items-center justify-between gap-4">
             <div className="space-y-1">
-              <p className="font-mono text-xs uppercase tracking-widest text-pust-800">
+              <p className="font-mono text-xs uppercase tracking-widest text-pust-800 dark:text-emerald-400">
                 {campusMapMeta.eyebrow}
               </p>
-              <h2 className="font-serif text-2xl font-medium text-slate-900">
+              <h2 className="font-serif text-2xl font-medium text-slate-900 dark:text-zinc-50">
                 {campusMapMeta.title}
               </h2>
-              <p className="text-sm text-slate-600">
+              <p className="text-sm text-slate-600 dark:text-zinc-400">
                 No campus buildings have been added to the interactive map yet.
               </p>
             </div>
@@ -126,24 +207,24 @@ export function CampusMapSection() {
     <section
       id="campus-map"
       aria-labelledby="campus-map-heading"
-      className="editable-region bg-[#FAFAFA] border-t border-stone-200 py-14 lg:py-16 scroll-mt-36"
+      className="editable-region bg-[var(--app-bg)] border-t border-stone-200 dark:border-zinc-800 py-14 lg:py-16 scroll-mt-36"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
         <MotionReveal>
           <div className="space-y-6">
             {/* Section Header */}
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-stone-200">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-stone-200 dark:border-zinc-800">
               <div>
-                <p className="font-mono text-xs font-semibold uppercase tracking-widest text-pust-700">
+                <p className="font-mono text-xs font-semibold uppercase tracking-widest text-pust-700 dark:text-emerald-400">
                   {campusMapMeta.eyebrow}
                 </p>
                 <h2
                   id="campus-map-heading"
-                  className="font-serif text-fluid-h2 font-semibold text-slate-950 mt-1"
+                  className="font-serif text-fluid-h2 font-semibold text-slate-950 dark:text-zinc-50 mt-1"
                 >
                   {campusMapMeta.title}
                 </h2>
-                <p className="text-fluid-body text-slate-700 mt-1.5 max-w-3xl text-left">
+                <p className="text-fluid-body text-slate-700 dark:text-zinc-300 mt-1.5 max-w-3xl text-left">
                   {campusMapMeta.subtitle}
                 </p>
               </div>
@@ -162,7 +243,7 @@ export function CampusMapSection() {
               <div
                 role="group"
                 aria-label="Filter campus buildings by precinct"
-                className="inline-flex overflow-x-auto no-scrollbar sm:flex-wrap gap-1 p-1 rounded-lg bg-white border border-stone-200 max-w-full"
+                className="inline-flex overflow-x-auto no-scrollbar sm:flex-wrap gap-1 p-1 rounded-lg bg-[var(--app-surface)] border border-stone-200 dark:border-zinc-800 max-w-full"
               >
                 {ZONES.map((zone) => {
                   const active = selectedZone === zone;
@@ -174,7 +255,7 @@ export function CampusMapSection() {
                       className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer min-h-[36px] ${
                         active
                           ? 'bg-pust-700 text-white'
-                          : 'text-stone-600 hover:text-slate-950 hover:bg-[#F4F4F5]'
+                          : 'text-stone-600 dark:text-zinc-300 hover:text-slate-950 dark:hover:text-white hover:bg-[var(--app-surface-2)]'
                       }`}
                     >
                       {zone === 'All' ? 'All Precincts' : zone}
@@ -183,16 +264,16 @@ export function CampusMapSection() {
                 })}
               </div>
 
-              <div className="inline-flex items-center self-start md:self-auto gap-1.5 rounded-lg bg-white border border-stone-200 p-1">
+              <div className="inline-flex items-center self-start md:self-auto gap-1.5 rounded-lg bg-[var(--app-surface)] border border-stone-200 dark:border-zinc-800 p-1">
                 <button
                   type="button"
                   onClick={() => stepBuilding(-1)}
                   aria-label="Previous campus building"
-                  className="w-9 h-9 inline-flex items-center justify-center rounded-md text-slate-700 hover:bg-[#F4F4F5] hover:text-pust-900 transition-colors cursor-pointer"
+                  className="w-9 h-9 inline-flex items-center justify-center rounded-md text-slate-700 dark:text-zinc-300 hover:bg-[var(--app-surface-2)] hover:text-pust-900 dark:hover:text-emerald-300 transition-colors cursor-pointer"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
-                <span className="px-2 font-mono text-xs font-semibold tabular-nums text-slate-700 whitespace-nowrap">
+                <span className="px-2 font-mono text-xs font-semibold tabular-nums text-slate-700 dark:text-zinc-200 whitespace-nowrap">
                   {String(currentListPos + 1).padStart(2, '0')} /{' '}
                   {String(filteredBuildings.length || campusBuildings.length).padStart(2, '0')}
                 </span>
@@ -200,7 +281,7 @@ export function CampusMapSection() {
                   type="button"
                   onClick={() => stepBuilding(1)}
                   aria-label="Next campus building"
-                  className="w-9 h-9 inline-flex items-center justify-center rounded-md text-slate-700 hover:bg-[#F4F4F5] hover:text-pust-900 transition-colors cursor-pointer"
+                  className="w-9 h-9 inline-flex items-center justify-center rounded-md text-slate-700 dark:text-zinc-300 hover:bg-[var(--app-surface-2)] hover:text-pust-900 dark:hover:text-emerald-300 transition-colors cursor-pointer"
                 >
                   <ChevronRight className="w-4 h-4" />
                 </button>
@@ -211,22 +292,28 @@ export function CampusMapSection() {
 
         {/* Unified Architectural Folio: Interactive Blueprint (7) + Building Guide Monograph (5) */}
         <MotionReveal distance={32} delay={0.06}>
-          <div className="rounded-2xl border border-stone-200 bg-white overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch">
+          <div className="rounded-2xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface)] overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch">
           {/* Left Column: Architectural Drafting Sheet & Building Directory */}
-          <div className="lg:col-span-7 flex flex-col justify-between bg-[#FAF7F0] border-b lg:border-b-0 lg:border-r border-stone-200">
+          <div
+            style={{ backgroundColor: mapColors.paperBg }}
+            className="lg:col-span-7 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-stone-200 dark:border-zinc-800"
+          >
             {/* Plan Header Strip */}
-            <div className="px-5 sm:px-6 py-3 border-b border-stone-200 bg-[#F4F4F5] flex flex-wrap items-center justify-between gap-2">
-              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-700">
+            <div className="px-5 sm:px-6 py-3 border-b border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] flex flex-wrap items-center justify-between gap-2">
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-700 dark:text-zinc-200">
                 Rajapur Campus Site Plan · 30 Acres
               </p>
-              <div className="inline-flex items-center gap-1.5 font-mono text-[11px] text-slate-600 tabular-nums">
-                <Compass className="w-3.5 h-3.5 text-pust-800 shrink-0" />
+              <div className="inline-flex items-center gap-1.5 font-mono text-[11px] text-slate-600 dark:text-zinc-400 tabular-nums">
+                <Compass className="w-3.5 h-3.5 text-pust-800 dark:text-emerald-400 shrink-0" />
                 <span>{campusMapMeta.coordinates}</span>
               </div>
             </div>
 
             {/* Interactive Architectural Blueprint Canvas */}
-            <div className="relative w-full aspect-[16/10] bg-[#FAF7F0] select-none overflow-hidden">
+            <div
+              style={{ backgroundColor: mapColors.paperBg }}
+              className="relative w-full aspect-[16/10] select-none overflow-hidden"
+            >
               <svg
                 viewBox="0 0 800 500"
                 className="w-full h-full block"
@@ -243,7 +330,7 @@ export function CampusMapSection() {
                     <path
                       d="M 40 0 L 0 0 0 40"
                       fill="none"
-                      stroke="#E5E0D5"
+                      stroke={mapColors.gridLine}
                       strokeWidth="0.75"
                     />
                   </pattern>
@@ -254,16 +341,16 @@ export function CampusMapSection() {
                     patternTransform="rotate(45 0 0)"
                     patternUnits="userSpaceOnUse"
                   >
-                    <line x1="0" y1="0" x2="0" y2="8" stroke="#6A9978" strokeOpacity="0.16" strokeWidth="1" />
+                    <line x1="0" y1="0" x2="0" y2="8" stroke={mapColors.lawnStroke} strokeOpacity="0.16" strokeWidth="1" />
                   </pattern>
                 </defs>
 
                 {/* Base Drafting Paper */}
-                <rect width="800" height="500" fill="#FAF7F0" />
+                <rect width="800" height="500" fill={mapColors.paperBg} />
                 <rect width="800" height="500" fill="url(#campus-grid)" />
 
                 {/* Top & Left Architectural Survey Grid Labels (A-D / 1-4) */}
-                <g className="fill-stone-400 font-mono text-[9px] font-semibold">
+                <g className={`${mapColors.gridLabelClass} font-mono text-[9px] font-semibold`}>
                   <text x="145" y="16" textAnchor="middle">GRID A</text>
                   <text x="305" y="16" textAnchor="middle">GRID B</text>
                   <text x="485" y="16" textAnchor="middle">GRID C</text>
@@ -281,8 +368,8 @@ export function CampusMapSection() {
                   width="744"
                   height="408"
                   rx="2"
-                  fill="#F3EFE5"
-                  stroke="#B8B0A2"
+                  fill={mapColors.perimeterFill}
+                  stroke={mapColors.perimeterStroke}
                   strokeWidth="1.5"
                 />
                 <rect
@@ -291,7 +378,7 @@ export function CampusMapSection() {
                   width="734"
                   height="398"
                   fill="none"
-                  stroke="#D6CFC2"
+                  stroke={mapColors.perimeterDash}
                   strokeWidth="0.75"
                   strokeDasharray="4 4"
                 />
@@ -302,34 +389,34 @@ export function CampusMapSection() {
                   y="144"
                   width="254"
                   height="136"
-                  fill="#DDF0E3"
-                  stroke="#6A9978"
+                  fill={mapColors.lawnFill}
+                  stroke={mapColors.lawnStroke}
                   strokeWidth="1.2"
                 />
                 <rect x="278" y="144" width="254" height="136" fill="url(#quad-hatch)" />
                 {/* Quadrangle Diagonal Pathways */}
-                <line x1="278" y1="144" x2="532" y2="280" stroke="#F4F4F5" strokeWidth="2.5" strokeOpacity="0.8" />
-                <line x1="532" y1="144" x2="278" y2="280" stroke="#F4F4F5" strokeWidth="2.5" strokeOpacity="0.8" />
+                <line x1="278" y1="144" x2="532" y2="280" stroke={mapColors.lawnPath} strokeWidth="2.5" strokeOpacity="0.8" />
+                <line x1="532" y1="144" x2="278" y2="280" stroke={mapColors.lawnPath} strokeWidth="2.5" strokeOpacity="0.8" />
 
                 {/* Campus Reflecting Lake (East-North Sector, clear of Hall pins) */}
                 <path
                   d="M 608 78 C 642 66, 704 72, 718 96 C 730 116, 696 132, 650 128 C 608 124, 592 94, 608 78 Z"
-                  fill="#CFE3F0"
-                  stroke="#4B7B99"
+                  fill={mapColors.lakeFill}
+                  stroke={mapColors.lakeStroke}
                   strokeWidth="1.3"
                 />
                 <path
                   d="M 624 96 Q 656 90 688 99"
                   fill="none"
                   stroke="#FFFFFF"
-                  strokeOpacity="0.6"
+                  strokeOpacity="0.45"
                   strokeWidth="1.2"
                 />
                 <text
                   x="658"
                   y="108"
                   textAnchor="middle"
-                  className="fill-slate-800 font-mono text-[9.5px] font-semibold"
+                  className={`${mapColors.lakeLabelClass} font-mono text-[9.5px] font-semibold`}
                 >
                   Campus Lake
                 </text>
@@ -340,8 +427,8 @@ export function CampusMapSection() {
                   y="296"
                   width="184"
                   height="112"
-                  fill="#DDF0E3"
-                  stroke="#6A9978"
+                  fill={mapColors.lawnFill}
+                  stroke={mapColors.lawnStroke}
                   strokeDasharray="4 3"
                   strokeWidth="1.2"
                 />
@@ -352,20 +439,20 @@ export function CampusMapSection() {
                   height="76"
                   rx="38"
                   fill="none"
-                  stroke="#5E8C6C"
+                  stroke={mapColors.lawnStroke}
                   strokeWidth="1.1"
                 />
                 <text
                   x="148"
                   y="356"
                   textAnchor="middle"
-                  className="fill-emerald-950 font-mono text-[10px] font-semibold"
+                  className={`${mapColors.lawnLabelClass} font-mono text-[10px] font-semibold`}
                 >
                   Central Playground
                 </text>
 
                 {/* Subtle Landscaped Canopy Clusters */}
-                <g fill="#B7D7C1" fillOpacity="0.7" stroke="#6A9978" strokeWidth="0.8">
+                <g fill={mapColors.canopyFill} fillOpacity="0.7" stroke={mapColors.lawnStroke} strokeWidth="0.8">
                   <circle cx="72" cy="70" r="10" />
                   <circle cx="88" cy="82" r="8" />
                   <circle cx="72" cy="212" r="11" />
@@ -379,14 +466,14 @@ export function CampusMapSection() {
                 <path
                   d="M 384 432 L 384 128 M 136 234 L 664 234 M 176 122 L 585 122 M 176 122 L 176 284 M 614 134 L 614 358 M 256 335 L 558 335"
                   fill="none"
-                  stroke="#D6D1C7"
+                  stroke={mapColors.roadOuter}
                   strokeWidth="10"
                   strokeLinecap="square"
                 />
                 <path
                   d="M 384 432 L 384 128 M 136 234 L 664 234 M 176 122 L 585 122 M 176 122 L 176 284 M 614 134 L 614 358 M 256 335 L 558 335"
                   fill="none"
-                  stroke="#FCFBF8"
+                  stroke={mapColors.roadInner}
                   strokeWidth="5"
                   strokeLinecap="square"
                 />
@@ -394,14 +481,14 @@ export function CampusMapSection() {
                 {/* Architectural Building Footprints (Aligned to xPercent/yPercent centers) */}
                 {/* 1. Wazed Engineering Bhaban (center ~176, 115) */}
                 <g>
-                  <rect x="111" y="77" width="136" height="78" fill="#E4E4E7" />
+                  <rect x="111" y="77" width="136" height="78" fill={mapColors.buildingShadow} />
                   <rect
                     x="108"
                     y="74"
                     width="136"
                     height="78"
-                    fill={activeBuilding.id === 'wazed-bhaban' ? '#059669' : '#F4F4F5'}
-                    stroke={activeBuilding.id === 'wazed-bhaban' ? '#047857' : '#71717A'}
+                    fill={activeBuilding.id === 'wazed-bhaban' ? mapColors.activeFill : mapColors.buildingFill}
+                    stroke={activeBuilding.id === 'wazed-bhaban' ? mapColors.activeStroke : mapColors.buildingStroke}
                     strokeWidth="1.4"
                   />
                   <rect
@@ -409,9 +496,9 @@ export function CampusMapSection() {
                     y="96"
                     width="48"
                     height="32"
-                    fill="#FAFAFA"
+                    fill={mapColors.courtyardFill}
                     fillOpacity="0.45"
-                    stroke="#71717A"
+                    stroke={mapColors.buildingStroke}
                     strokeOpacity="0.4"
                     strokeWidth="0.8"
                   />
@@ -419,15 +506,15 @@ export function CampusMapSection() {
 
                 {/* 2. Residential Halls Sector (center ~496, 90) */}
                 <g>
-                  <rect x="423" y="57" width="72" height="64" fill="#E4E4E7" />
-                  <rect x="507" y="57" width="76" height="64" fill="#E4E4E7" />
+                  <rect x="423" y="57" width="72" height="64" fill={mapColors.buildingShadow} />
+                  <rect x="507" y="57" width="76" height="64" fill={mapColors.buildingShadow} />
                   <rect
                     x="420"
                     y="54"
                     width="72"
                     height="64"
-                    fill={activeBuilding.id === 'residential-halls' ? '#059669' : '#F4F4F5'}
-                    stroke={activeBuilding.id === 'residential-halls' ? '#047857' : '#71717A'}
+                    fill={activeBuilding.id === 'residential-halls' ? mapColors.activeFill : mapColors.buildingFill}
+                    stroke={activeBuilding.id === 'residential-halls' ? mapColors.activeStroke : mapColors.buildingStroke}
                     strokeWidth="1.4"
                   />
                   <rect
@@ -435,84 +522,84 @@ export function CampusMapSection() {
                     y="54"
                     width="76"
                     height="64"
-                    fill={activeBuilding.id === 'residential-halls' ? '#059669' : '#F4F4F5'}
-                    stroke={activeBuilding.id === 'residential-halls' ? '#047857' : '#71717A'}
+                    fill={activeBuilding.id === 'residential-halls' ? mapColors.activeFill : mapColors.buildingFill}
+                    stroke={activeBuilding.id === 'residential-halls' ? mapColors.activeStroke : mapColors.buildingStroke}
                     strokeWidth="1.4"
                   />
                 </g>
 
                 {/* 3. Academic Building I (center ~200, 235) */}
                 <g>
-                  <rect x="139" y="201" width="128" height="72" fill="#E4E4E7" />
+                  <rect x="139" y="201" width="128" height="72" fill={mapColors.buildingShadow} />
                   <rect
                     x="136"
                     y="198"
                     width="128"
                     height="72"
-                    fill={activeBuilding.id === 'academic-1' ? '#059669' : '#F4F4F5'}
-                    stroke={activeBuilding.id === 'academic-1' ? '#047857' : '#71717A'}
+                    fill={activeBuilding.id === 'academic-1' ? mapColors.activeFill : mapColors.buildingFill}
+                    stroke={activeBuilding.id === 'academic-1' ? mapColors.activeStroke : mapColors.buildingStroke}
                     strokeWidth="1.4"
                   />
                 </g>
 
                 {/* 4. Central Library (center ~408, 205) */}
                 <g>
-                  <rect x="351" y="171" width="120" height="72" fill="#E4E4E7" />
+                  <rect x="351" y="171" width="120" height="72" fill={mapColors.buildingShadow} />
                   <rect
                     x="348"
                     y="168"
                     width="120"
                     height="72"
-                    fill={activeBuilding.id === 'central-library' ? '#059669' : '#F4F4F5'}
-                    stroke={activeBuilding.id === 'central-library' ? '#047857' : '#71717A'}
+                    fill={activeBuilding.id === 'central-library' ? mapColors.activeFill : mapColors.buildingFill}
+                    stroke={activeBuilding.id === 'central-library' ? mapColors.activeStroke : mapColors.buildingStroke}
                     strokeWidth="1.4"
                   />
                 </g>
 
                 {/* 5. Central Auditorium & Plaza (center ~608, 225) */}
                 <g>
-                  <rect x="555" y="191" width="112" height="72" fill="#E4E4E7" />
+                  <rect x="555" y="191" width="112" height="72" fill={mapColors.buildingShadow} />
                   <rect
                     x="552"
                     y="188"
                     width="112"
                     height="72"
-                    fill={activeBuilding.id === 'convocation-plaza' ? '#059669' : '#F4F4F5'}
-                    stroke={activeBuilding.id === 'convocation-plaza' ? '#047857' : '#71717A'}
+                    fill={activeBuilding.id === 'convocation-plaza' ? mapColors.activeFill : mapColors.buildingFill}
+                    stroke={activeBuilding.id === 'convocation-plaza' ? mapColors.activeStroke : mapColors.buildingStroke}
                     strokeWidth="1.4"
                   />
                 </g>
 
                 {/* 6. Administrative Building (center ~384, 335) */}
                 <g>
-                  <rect x="321" y="303" width="132" height="68" fill="#E4E4E7" />
+                  <rect x="321" y="303" width="132" height="68" fill={mapColors.buildingShadow} />
                   <rect
                     x="318"
                     y="300"
                     width="132"
                     height="68"
-                    fill={activeBuilding.id === 'admin-bhaban' ? '#059669' : '#F4F4F5'}
-                    stroke={activeBuilding.id === 'admin-bhaban' ? '#047857' : '#71717A'}
+                    fill={activeBuilding.id === 'admin-bhaban' ? mapColors.activeFill : mapColors.buildingFill}
+                    stroke={activeBuilding.id === 'admin-bhaban' ? mapColors.activeStroke : mapColors.buildingStroke}
                     strokeWidth="1.4"
                   />
                 </g>
 
                 {/* 7. TSC & Medical Center (center ~616, 345) */}
                 <g>
-                  <rect x="561" y="315" width="116" height="64" fill="#E4E4E7" />
+                  <rect x="561" y="315" width="116" height="64" fill={mapColors.buildingShadow} />
                   <rect
                     x="558"
                     y="312"
                     width="116"
                     height="64"
-                    fill={activeBuilding.id === 'medical-tsc' ? '#059669' : '#F4F4F5'}
-                    stroke={activeBuilding.id === 'medical-tsc' ? '#047857' : '#71717A'}
+                    fill={activeBuilding.id === 'medical-tsc' ? mapColors.activeFill : mapColors.buildingFill}
+                    stroke={activeBuilding.id === 'medical-tsc' ? mapColors.activeStroke : mapColors.buildingStroke}
                     strokeWidth="1.4"
                   />
                 </g>
 
                 {/* Southern Boundary: Dhaka–Pabna Highway + Main Gate */}
-                <rect x="0" y="446" width="800" height="54" fill="#27272A" />
+                <rect x="0" y="446" width="800" height="54" fill={mapColors.highwayFill} />
                 <line
                   x1="0"
                   y1="473"
@@ -529,7 +616,7 @@ export function CampusMapSection() {
                 >
                   DHAKA–PABNA HIGHWAY (N6) · RAJAPUR
                 </text>
-                <rect x="344" y="422" width="80" height="24" rx="2" fill="#059669" />
+                <rect x="344" y="422" width="80" height="24" rx="2" fill={mapColors.gateFill} />
                 <text
                   x="384"
                   y="438"
@@ -561,13 +648,13 @@ export function CampusMapSection() {
                       isSelected
                         ? 'z-20 bg-pust-800 text-white border-pust-950 shadow-md scale-[1.04]'
                         : isInZone
-                        ? 'z-10 bg-white/95 text-slate-900 border-stone-300 shadow-xs hover:border-pust-700 hover:text-pust-900'
-                        : 'z-0 bg-white/65 text-slate-400 border-stone-200 hover:bg-white hover:text-slate-700'
+                        ? 'z-10 bg-white/95 dark:bg-zinc-900/95 text-slate-900 dark:text-zinc-100 border-stone-300 dark:border-zinc-700 shadow-xs hover:border-pust-700 dark:hover:border-emerald-500 hover:text-pust-900 dark:hover:text-emerald-300'
+                        : 'z-0 bg-white/65 dark:bg-zinc-900/65 text-slate-400 dark:text-zinc-500 border-stone-200 dark:border-zinc-800 hover:bg-white dark:hover:bg-zinc-900 hover:text-slate-700 dark:hover:text-zinc-300'
                     }`}
                   >
                     <MapPin
                       className={`w-3 h-3 shrink-0 ${
-                        isSelected ? 'text-gold-300' : 'text-pust-700'
+                        isSelected ? 'text-gold-300' : 'text-pust-700 dark:text-emerald-400'
                       }`}
                     />
                     <span className="font-mono sm:hidden">{b.code}</span>
@@ -578,12 +665,12 @@ export function CampusMapSection() {
             </div>
 
             {/* Compact Building Selector Directory Strip */}
-            <div className="border-t border-stone-200 bg-white p-4 sm:p-5 space-y-3">
+            <div className="border-t border-stone-200 dark:border-zinc-800 bg-[var(--app-surface)] p-4 sm:p-5 space-y-3">
               <div className="flex items-center justify-between gap-2">
-                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-stone-600">
+                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-stone-600 dark:text-zinc-400">
                   Buildings Index ({filteredBuildings.length})
                 </p>
-                <span className="font-mono text-[11px] text-stone-500 tabular-nums">
+                <span className="font-mono text-[11px] text-stone-500 dark:text-zinc-400 tabular-nums">
                   {selectedZone === 'All' ? 'All Precincts' : selectedZone}
                 </span>
               </div>
@@ -600,13 +687,13 @@ export function CampusMapSection() {
                       className={`min-h-[42px] px-3.5 py-2 rounded-lg border text-left transition-colors duration-150 flex items-center justify-between gap-2.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pust-700 ${
                         isSelected
                           ? 'bg-pust-700 text-white border-pust-800'
-                          : 'bg-[#F4F4F5] text-slate-900 border-stone-200 hover:border-pust-700/45 hover:bg-white'
+                          : 'bg-[var(--app-surface-2)] text-slate-900 dark:text-zinc-100 border-stone-200 dark:border-zinc-800 hover:border-pust-700/45 dark:hover:border-emerald-500/45 hover:bg-white dark:hover:bg-zinc-900'
                       }`}
                     >
                       <span className="text-xs font-semibold truncate">{b.shortName}</span>
                       <span
                         className={`font-mono text-[10px] shrink-0 tabular-nums ${
-                          isSelected ? 'text-gold-300 font-semibold' : 'text-stone-500'
+                          isSelected ? 'text-gold-300 font-semibold' : 'text-stone-500 dark:text-zinc-400'
                         }`}
                       >
                         {b.code}
@@ -619,7 +706,7 @@ export function CampusMapSection() {
           </div>
 
           {/* Right Column: Active Building Photo & Architectural Dossier */}
-          <div className="lg:col-span-5 flex flex-col justify-between bg-white">
+          <div className="lg:col-span-5 flex flex-col justify-between bg-[var(--app-surface)]">
             <AnimatePresence mode="wait">
               <motion.article
                 key={activeBuilding.id}
@@ -641,7 +728,7 @@ export function CampusMapSection() {
                   <div className="p-5 sm:p-6 space-y-4">
                     <div>
                       <div className="flex items-center justify-between gap-3">
-                        <p className="font-mono text-xs font-semibold text-pust-800 tabular-nums">
+                        <p className="font-mono text-xs font-semibold text-pust-800 dark:text-emerald-400 tabular-nums">
                           {activeBuilding.code} · {activeBuilding.zone} · {activeBuilding.gridRef}
                         </p>
                         <EditTriggerButton
@@ -650,38 +737,38 @@ export function CampusMapSection() {
                           variant="compact"
                         />
                       </div>
-                      <h3 className="font-serif text-fluid-h3 font-semibold text-slate-950 mt-1.5 leading-snug">
+                      <h3 className="font-serif text-fluid-h3 font-semibold text-slate-950 dark:text-zinc-50 mt-1.5 leading-snug">
                         {activeBuilding.name}
                       </h3>
                     </div>
 
-                    <p className="text-sm text-slate-700 leading-relaxed text-left">
+                    <p className="text-sm text-slate-700 dark:text-zinc-300 leading-relaxed text-left">
                       {activeBuilding.summary}
                     </p>
 
-                    <dl className="divide-y divide-stone-200 border-y border-stone-200 text-xs sm:text-sm">
+                    <dl className="divide-y divide-stone-200 dark:divide-zinc-800 border-y border-stone-200 dark:border-zinc-800 text-xs sm:text-sm">
                       <div className="py-3 space-y-1">
-                        <dt className="font-mono text-[11px] font-semibold uppercase tracking-wider text-stone-500">
+                        <dt className="font-mono text-[11px] font-semibold uppercase tracking-wider text-stone-500 dark:text-zinc-400">
                           Offices &amp; Academic Units
                         </dt>
-                        <dd className="text-slate-900 font-medium leading-relaxed text-left">
+                        <dd className="text-slate-900 dark:text-zinc-100 font-medium leading-relaxed text-left">
                           {activeBuilding.offices}
                         </dd>
                       </div>
                       <div className="py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4">
-                        <dt className="font-mono text-[11px] font-semibold uppercase tracking-wider text-stone-500 inline-flex items-center gap-1.5 shrink-0">
-                          <Clock className="w-3.5 h-3.5 text-pust-700 shrink-0" />
+                        <dt className="font-mono text-[11px] font-semibold uppercase tracking-wider text-stone-500 dark:text-zinc-400 inline-flex items-center gap-1.5 shrink-0">
+                          <Clock className="w-3.5 h-3.5 text-pust-700 dark:text-emerald-400 shrink-0" />
                           <span>Visiting Hours</span>
                         </dt>
-                        <dd className="font-mono text-xs font-semibold text-slate-950 sm:text-right tabular-nums">
+                        <dd className="font-mono text-xs font-semibold text-slate-950 dark:text-zinc-100 sm:text-right tabular-nums">
                           {activeBuilding.hours}
                         </dd>
                       </div>
                       <div className="py-3 space-y-1">
-                        <dt className="font-mono text-[11px] font-semibold uppercase tracking-wider text-stone-500">
+                        <dt className="font-mono text-[11px] font-semibold uppercase tracking-wider text-stone-500 dark:text-zinc-400">
                           Key Facilities
                         </dt>
-                        <dd className="text-slate-800 leading-relaxed text-left">
+                        <dd className="text-slate-800 dark:text-zinc-200 leading-relaxed text-left">
                           {activeBuilding.facilities}
                         </dd>
                       </div>
@@ -689,7 +776,7 @@ export function CampusMapSection() {
                   </div>
                 </div>
 
-                <div className="px-5 sm:px-6 py-4 border-t border-stone-200 bg-[#F4F4F5] flex items-center justify-between gap-4">
+                <div className="px-5 sm:px-6 py-4 border-t border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] flex items-center justify-between gap-4">
                   <Link
                     href={activeBuilding.route}
                     className="btn-primary-sheen group inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg text-xs font-semibold text-white whitespace-nowrap shrink-0"
@@ -697,7 +784,7 @@ export function CampusMapSection() {
                     <span>{activeBuilding.routeLabel}</span>
                     <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
                   </Link>
-                  <span className="font-mono text-[11px] font-semibold text-slate-600 tabular-nums whitespace-nowrap">
+                  <span className="font-mono text-[11px] font-semibold text-slate-600 dark:text-zinc-400 tabular-nums whitespace-nowrap">
                     Building{' '}
                     {String(
                       campusBuildings.findIndex((b) => b.id === activeBuilding.id) + 1

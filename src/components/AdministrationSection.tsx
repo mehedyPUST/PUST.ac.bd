@@ -189,11 +189,11 @@ export function AdministrationSection({
   if (!profile) {
     return (
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
-        <div className="rounded-xl border border-red-200 bg-red-50 p-6 space-y-3">
-          <h1 className="font-serif text-xl font-medium text-red-950">
+        <div className="rounded-xl border border-red-200 dark:border-red-900/60 bg-red-50 dark:bg-red-950/40 p-6 space-y-3">
+          <h1 className="font-serif text-xl font-medium text-red-950 dark:text-red-200">
             Administration Data Unavailable
           </h1>
-          <p className="text-sm text-red-800">
+          <p className="text-sm text-red-800 dark:text-red-300">
             {dataError ||
               'Unable to load administration profile and leadership directory from the university server.'}
           </p>
@@ -262,13 +262,13 @@ export function AdministrationSection({
         {/* Right Column: Main Editorial & Office Dossier Workspace */}
         <div className="min-w-0 space-y-8 lg:space-y-10">
           {/* Band 1: Institutional Masthead, Architectural Frame & Operational Ribbon */}
-          <section className="editable-region rounded-2xl border border-stone-200 bg-white p-6 sm:p-8 space-y-6 lg:space-y-8">
+          <section className="editable-region rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 sm:p-8 space-y-6 lg:space-y-8">
             <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 lg:gap-8 items-stretch">
               <div className="xl:col-span-7 flex flex-col justify-between gap-6">
                 <SubPagePanel subKey={route} className="space-y-5">
                   <div className="space-y-3.5">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <p className="text-xs font-semibold tracking-wide text-pust-700">
+                      <p className="text-xs font-semibold tracking-wide text-pust-700 dark:text-emerald-400">
                         Pabna University of Science and Technology · Act No. 43 of 2001
                       </p>
                       <EditTriggerButton
@@ -277,14 +277,14 @@ export function AdministrationSection({
                         variant="compact"
                       />
                     </div>
-                    <h1 className="font-serif text-fluid-h1 leading-[1.1] font-semibold tracking-tight text-slate-950 max-w-2xl">
+                    <h1 className="font-serif text-fluid-h1 leading-[1.1] font-semibold tracking-tight text-slate-950 dark:text-zinc-50 max-w-2xl">
                       {activeOfficeRecord
                         ? activeOfficeRecord.name
                         : activeOffice
                         ? activeOffice.highlight
                         : 'University Administration & Executive Governance'}
                     </h1>
-                    <p className="text-fluid-lead leading-[1.72] text-slate-700 max-w-2xl">
+                    <p className="text-fluid-lead leading-[1.72] text-slate-700 dark:text-zinc-300 max-w-2xl">
                       {activeOfficeRecord
                         ? activeOfficeRecord.summary
                         : activeOffice
@@ -298,13 +298,13 @@ export function AdministrationSection({
                   (activeOfficeRecord.head ||
                     activeOfficeRecord.officeEmail ||
                     activeOfficeRecord.officePhone) ? (
-                    <dl className="border-y border-stone-200 bg-[#F4F4F5] px-5 py-4 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                    <dl className="border-y border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] px-5 py-4 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                       {activeOfficeRecord.head && (
                         <div className="space-y-0.5">
-                          <dt className="text-slate-500">
+                          <dt className="text-slate-500 dark:text-zinc-400">
                             {activeOfficeRecord.head.designation}
                           </dt>
-                          <dd className="font-serif text-lg font-medium text-slate-950">
+                          <dd className="font-serif text-lg font-medium text-slate-950 dark:text-zinc-50">
                             {activeOfficeRecord.head.name}
                           </dd>
                         </div>
@@ -318,7 +318,7 @@ export function AdministrationSection({
                                 activeOfficeRecord.officeEmail ||
                                 activeOfficeRecord.head?.emails?.[0]?.value
                               }`}
-                              className="inline-flex items-center gap-1.5 text-pust-900 hover:underline break-all"
+                              className="inline-flex items-center gap-1.5 text-pust-900 dark:text-emerald-300 hover:underline break-all"
                             >
                               <Mail className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                               {activeOfficeRecord.officeEmail ||
@@ -335,7 +335,7 @@ export function AdministrationSection({
                                   activeOfficeRecord.head?.phones?.[0]?.value ||
                                   ''
                               )}`}
-                              className="inline-flex items-center gap-1.5 text-slate-700 hover:text-slate-950"
+                              className="inline-flex items-center gap-1.5 text-slate-700 dark:text-zinc-300 hover:text-slate-950 dark:hover:text-zinc-100"
                             >
                               <Phone className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                               {activeOfficeRecord.officePhone ||
@@ -347,10 +347,10 @@ export function AdministrationSection({
                     </dl>
                   ) : (
                     highlightedOfficer && (
-                      <dl className="border-y border-stone-200 bg-[#F4F4F5] px-5 py-4 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                      <dl className="border-y border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] px-5 py-4 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                         <div className="space-y-0.5">
-                          <dt className="text-slate-500">{highlightedOfficer.role}</dt>
-                          <dd className="font-serif text-lg font-medium text-slate-950">
+                          <dt className="text-slate-500 dark:text-zinc-400">{highlightedOfficer.role}</dt>
+                          <dd className="font-serif text-lg font-medium text-slate-950 dark:text-zinc-50">
                             {highlightedOfficer.name}
                           </dd>
                         </div>
@@ -358,7 +358,7 @@ export function AdministrationSection({
                           <div>
                             <a
                               href={`mailto:${highlightedOfficer.email}`}
-                              className="inline-flex items-center gap-1.5 text-pust-900 hover:underline break-all"
+                              className="inline-flex items-center gap-1.5 text-pust-900 dark:text-emerald-300 hover:underline break-all"
                             >
                               <Mail className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                               {highlightedOfficer.email}
@@ -367,7 +367,7 @@ export function AdministrationSection({
                           <div>
                             <a
                               href={`tel:${sanitizeTel(highlightedOfficer.phone)}`}
-                              className="inline-flex items-center gap-1.5 text-slate-700 hover:text-slate-950"
+                              className="inline-flex items-center gap-1.5 text-slate-700 dark:text-zinc-300 hover:text-slate-950 dark:hover:text-zinc-100"
                             >
                               <Phone className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                               {highlightedOfficer.phone}
@@ -393,28 +393,28 @@ export function AdministrationSection({
             </div>
 
             {/* Operational Utility Ribbon */}
-            <dl className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 rounded-xl border border-stone-200 bg-[#F4F4F5] divide-y sm:divide-y-0 sm:divide-x divide-stone-200 overflow-hidden">
+            <dl className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 rounded-xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] divide-y sm:divide-y-0 sm:divide-x divide-stone-200 dark:divide-zinc-800 overflow-hidden">
               <div className="px-4 py-3.5">
-                <dt className="text-xs font-semibold text-pust-800">Statutory Charter</dt>
-                <dd className="font-mono tabular-nums text-xs sm:text-sm font-semibold text-slate-950 mt-1">
+                <dt className="text-xs font-semibold text-pust-800 dark:text-emerald-400">Statutory Charter</dt>
+                <dd className="font-mono tabular-nums text-xs sm:text-sm font-semibold text-slate-950 dark:text-zinc-50 mt-1">
                   {adminShowcase.charterTag} · Est. {profile.establishedYear}
                 </dd>
               </div>
               <div className="px-4 py-3.5">
-                <dt className="text-xs font-semibold text-stone-600">Executive Desks</dt>
-                <dd className="font-mono tabular-nums text-xs sm:text-sm font-semibold text-slate-950 mt-1">
+                <dt className="text-xs font-semibold text-stone-600 dark:text-zinc-400">Executive Desks</dt>
+                <dd className="font-mono tabular-nums text-xs sm:text-sm font-semibold text-slate-950 dark:text-zinc-50 mt-1">
                   {profile.leadership.length} Principal Officers
                 </dd>
               </div>
               <div className="px-4 py-3.5">
-                <dt className="text-xs font-semibold text-stone-600">Administrative Registry</dt>
-                <dd className="font-mono tabular-nums text-xs sm:text-sm font-semibold text-slate-950 mt-1">
+                <dt className="text-xs font-semibold text-stone-600 dark:text-zinc-400">Administrative Registry</dt>
+                <dd className="font-mono tabular-nums text-xs sm:text-sm font-semibold text-slate-950 dark:text-zinc-50 mt-1">
                   {adminOffices.length} Offices, Halls &amp; Cells
                 </dd>
               </div>
               <div className="px-4 py-3.5">
-                <dt className="text-xs font-semibold text-gold-700">Accountability Cycle</dt>
-                <dd className="font-mono tabular-nums text-xs sm:text-sm font-semibold text-slate-950 mt-1">
+                <dt className="text-xs font-semibold text-gold-700 dark:text-orange-400">Accountability Cycle</dt>
+                <dd className="font-mono tabular-nums text-xs sm:text-sm font-semibold text-slate-950 dark:text-zinc-50 mt-1">
                   {adminShowcase.accountabilityCycle}
                 </dd>
               </div>
@@ -435,10 +435,10 @@ export function AdministrationSection({
             <section className="space-y-6">
               {currentVc ? (
                 <MotionReveal>
-                  <article className="editable-region rounded-2xl border border-stone-200 bg-white overflow-hidden">
+                  <article className="editable-region rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 overflow-hidden">
                   <div className="grid grid-cols-1 xl:grid-cols-12 items-stretch">
                     {/* VC Portrait & Desk Accession Column */}
-                    <div className="xl:col-span-4 bg-[#F4F4F5] border-b xl:border-b-0 xl:border-r border-stone-200 p-6 flex flex-col justify-between gap-6">
+                    <div className="xl:col-span-4 bg-[var(--app-surface-2)] border-b xl:border-b-0 xl:border-r border-stone-200 dark:border-zinc-800 p-6 flex flex-col justify-between gap-6">
                       <div className="max-w-[240px] mx-auto xl:max-w-none w-full">
                         <ResilientImage
                           src={currentVc.photoUrl || ''}
@@ -448,28 +448,28 @@ export function AdministrationSection({
                         />
                       </div>
 
-                      <dl className="divide-y divide-slate-200 border-y border-slate-200 text-xs">
+                      <dl className="divide-y divide-slate-200 dark:divide-zinc-800 border-y border-slate-200 dark:border-zinc-800 text-xs">
                         <div className="py-2.5 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-3">
-                          <dt className="font-medium text-slate-500 shrink-0">Designation</dt>
-                          <dd className="font-medium text-slate-950 sm:text-right">
+                          <dt className="font-medium text-slate-500 dark:text-zinc-400 shrink-0">Designation</dt>
+                          <dd className="font-medium text-slate-950 dark:text-zinc-50 sm:text-right">
                             {currentVc.title || 'Honorable Vice-Chancellor'}
                           </dd>
                         </div>
                         {currentVc.tenure && (
                           <div className="py-2.5 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-3">
-                            <dt className="font-medium text-slate-500 shrink-0">Tenure</dt>
-                            <dd className="font-mono tabular-nums font-medium text-slate-900 sm:text-right">
+                            <dt className="font-medium text-slate-500 dark:text-zinc-400 shrink-0">Tenure</dt>
+                            <dd className="font-mono tabular-nums font-medium text-slate-900 dark:text-zinc-100 sm:text-right">
                               {currentVc.tenure}
                             </dd>
                           </div>
                         )}
                         {currentVc.email && (
                           <div className="py-2.5 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-3">
-                            <dt className="font-medium text-slate-500 shrink-0">Direct Email</dt>
+                            <dt className="font-medium text-slate-500 dark:text-zinc-400 shrink-0">Direct Email</dt>
                             <dd className="font-mono sm:text-right min-w-0">
                               <a
                                 href={`mailto:${currentVc.email}`}
-                                className="text-pust-900 font-medium hover:underline break-all"
+                                className="text-pust-900 dark:text-emerald-300 font-medium hover:underline break-all"
                               >
                                 {currentVc.email}
                               </a>
@@ -478,11 +478,11 @@ export function AdministrationSection({
                         )}
                         {currentVc.phone && (
                           <div className="py-2.5 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-3">
-                            <dt className="font-medium text-slate-500 shrink-0">Telephone</dt>
-                            <dd className="font-mono tabular-nums font-medium text-slate-900 sm:text-right">
+                            <dt className="font-medium text-slate-500 dark:text-zinc-400 shrink-0">Telephone</dt>
+                            <dd className="font-mono tabular-nums font-medium text-slate-900 dark:text-zinc-100 sm:text-right">
                               <a
                                 href={`tel:${sanitizeTel(currentVc.phone)}`}
-                                className="hover:text-pust-900"
+                                className="hover:text-pust-900 dark:hover:text-emerald-300"
                               >
                                 {currentVc.phone}
                               </a>
@@ -493,11 +493,11 @@ export function AdministrationSection({
                     </div>
 
                     {/* Long-Form Editorial Welcome Address */}
-                    <div className="xl:col-span-8 p-6 sm:p-8 space-y-6 flex flex-col justify-between bg-white">
+                    <div className="xl:col-span-8 p-6 sm:p-8 space-y-6 flex flex-col justify-between bg-white dark:bg-zinc-900">
                       <div className="space-y-6">
-                        <header className="space-y-2 border-b border-slate-200 pb-5">
+                        <header className="space-y-2 border-b border-slate-200 dark:border-zinc-800 pb-5">
                           <div className="flex flex-wrap items-center justify-between gap-3">
-                            <p className="text-xs font-semibold text-pust-800">
+                            <p className="text-xs font-semibold text-pust-800 dark:text-emerald-400">
                               Message from the Vice-Chancellor
                               {currentVc.tenure ? ` · ${currentVc.tenure}` : ''}
                             </p>
@@ -507,21 +507,21 @@ export function AdministrationSection({
                               variant="compact"
                             />
                           </div>
-                          <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-slate-950 leading-tight">
+                          <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-slate-950 dark:text-zinc-50 leading-tight">
                             {currentVc.name}
                           </h2>
-                          <p className="text-sm text-slate-600">
+                          <p className="text-sm text-slate-600 dark:text-zinc-400">
                             Honorable Vice-Chancellor, Pabna University of Science and Technology
                           </p>
                         </header>
 
-                        <div className="space-y-5 flow-root prose-justify max-w-[65ch] text-[15px] sm:text-base leading-[1.78] text-slate-800">
+                        <div className="space-y-5 flow-root prose-justify max-w-[65ch] text-[15px] sm:text-base leading-[1.78] text-slate-800 dark:text-zinc-200">
                           {bodyParagraphs.map((paragraph, index) => (
                             <p
                               key={index}
                               className={
                                 index === 0
-                                  ? 'first-letter:font-serif first-letter:text-5xl first-letter:font-semibold first-letter:float-left first-letter:mr-3.5 first-letter:mt-1 first-letter:leading-[0.84] first-letter:text-pust-900'
+                                  ? 'first-letter:font-serif first-letter:text-5xl first-letter:font-semibold first-letter:float-left first-letter:mr-3.5 first-letter:mt-1 first-letter:leading-[0.84] first-letter:text-pust-900 dark:first-letter:text-emerald-400'
                                   : ''
                               }
                             >
@@ -532,9 +532,9 @@ export function AdministrationSection({
                       </div>
 
                       {closingLine && (
-                        <footer className="pt-5 border-t border-slate-200 space-y-1.5">
-                          <p className="font-serif italic text-lg text-slate-900">{closingLine}</p>
-                          <p className="text-sm font-medium text-slate-700">
+                        <footer className="pt-5 border-t border-slate-200 dark:border-zinc-800 space-y-1.5">
+                          <p className="font-serif italic text-lg text-slate-900 dark:text-zinc-100">{closingLine}</p>
+                          <p className="text-sm font-medium text-slate-700 dark:text-zinc-300">
                             {currentVc.name} — Honorable Vice-Chancellor
                           </p>
                         </footer>
@@ -545,12 +545,12 @@ export function AdministrationSection({
                 </MotionReveal>
               ) : (
                 <MotionReveal>
-                  <div className="rounded-2xl border border-stone-200 bg-white p-8 flex flex-wrap items-center justify-between gap-4">
+                  <div className="rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-8 flex flex-wrap items-center justify-between gap-4">
                     <div className="space-y-1">
-                      <h2 className="font-serif text-xl font-medium text-slate-900">
+                      <h2 className="font-serif text-xl font-medium text-slate-900 dark:text-zinc-100">
                         Vice-Chancellor Profile Not Configured
                       </h2>
-                      <p className="text-sm text-slate-600 text-left">
+                      <p className="text-sm text-slate-600 dark:text-zinc-400 text-left">
                         No current Vice-Chancellor dossier is published in the university directory yet.
                       </p>
                     </div>
@@ -566,13 +566,13 @@ export function AdministrationSection({
 
               {/* Vice-Chancellor Chronological Archive */}
               <MotionReveal>
-                <div className="editable-region rounded-2xl border border-stone-200 bg-white overflow-hidden">
-                <div className="px-6 py-4 border-b border-stone-200 flex flex-wrap items-center justify-between gap-3">
+                <div className="editable-region rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 overflow-hidden">
+                <div className="px-6 py-4 border-b border-stone-200 dark:border-zinc-800 flex flex-wrap items-center justify-between gap-3">
                   <div>
-                    <p className="font-mono text-xs font-semibold text-lapis-700 tabular-nums">
+                    <p className="font-mono text-xs font-semibold text-lapis-700 dark:text-blue-400 tabular-nums">
                       Institutional Leadership Archive · {profile.establishedYear} – Present
                     </p>
-                    <h3 className="font-serif text-xl font-medium text-slate-950 mt-0.5">
+                    <h3 className="font-serif text-xl font-medium text-slate-950 dark:text-zinc-50 mt-0.5">
                       Vice-Chancellor History ({previousVcs.length} Former Vice-Chancellors)
                     </h3>
                   </div>
@@ -587,7 +587,7 @@ export function AdministrationSection({
                       type="button"
                       onClick={() => setShowPreviousVcs((prev) => !prev)}
                       aria-expanded={showPreviousVcs}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium border border-stone-300 bg-[#F4F4F5] text-slate-900 hover:border-pust-700 hover:text-pust-800 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] text-slate-900 dark:text-zinc-100 hover:border-pust-700 dark:hover:border-emerald-500 hover:text-pust-800 dark:hover:text-emerald-300 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                     >
                       {showPreviousVcs ? 'Hide History' : 'Show History'}
                       <ChevronDown
@@ -607,20 +607,20 @@ export function AdministrationSection({
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -6 }}
                       transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                      className="p-6 bg-[#F4F4F5] grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 items-stretch"
+                      className="p-6 bg-[var(--app-surface-2)] grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 items-stretch"
                     >
                       {previousVcs.map((vc, idx) => {
                         const isEven = idx % 2 === 0;
                         return (
                           <article
                             key={vc.id}
-                            className={`h-full rounded-xl border border-stone-200 hover:border-pust-700/45 p-5 space-y-2 flex flex-col justify-between transition-colors ${
-                              isEven ? 'bg-white' : 'bg-[#F4F4F5]'
+                            className={`h-full rounded-xl border border-stone-200 dark:border-zinc-800 hover:border-pust-700/45 dark:hover:border-emerald-500/45 p-5 space-y-2 flex flex-col justify-between transition-colors ${
+                              isEven ? 'bg-white dark:bg-zinc-900' : 'bg-[var(--app-surface-2)]'
                             }`}
                           >
                             <div className="space-y-1.5">
                               <div className="flex items-start justify-between gap-2">
-                                <span className="font-mono text-xs font-semibold tabular-nums text-pust-800">
+                                <span className="font-mono text-xs font-semibold tabular-nums text-pust-800 dark:text-emerald-400">
                                   {String(idx + 1).padStart(2, '0')} · {vc.tenure}
                                 </span>
                                 <EditTriggerButton
@@ -629,11 +629,11 @@ export function AdministrationSection({
                                   variant="compact"
                                 />
                               </div>
-                              <h4 className="font-serif text-base font-medium text-slate-950 leading-snug text-left">
+                              <h4 className="font-serif text-base font-medium text-slate-950 dark:text-zinc-50 leading-snug text-left">
                                 {vc.name}
                               </h4>
-                              <p className="text-xs text-slate-500 text-left">{vc.title}</p>
-                              <p className="text-xs text-slate-600 leading-relaxed pt-1 text-left">
+                              <p className="text-xs text-slate-500 dark:text-zinc-400 text-left">{vc.title}</p>
+                              <p className="text-xs text-slate-600 dark:text-zinc-400 leading-relaxed pt-1 text-left">
                                 {vc.message}
                               </p>
                             </div>
@@ -655,16 +655,16 @@ export function AdministrationSection({
 
           {/* Band 4: Executive Administration Ledger (Principal Officers & Desks) */}
           <MotionReveal>
-            <section className="rounded-2xl border border-stone-200 bg-white p-6 sm:p-8 space-y-6">
-            <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-4 border-b border-stone-200 pb-6">
+            <section className="rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 sm:p-8 space-y-6">
+            <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-4 border-b border-stone-200 dark:border-zinc-800 pb-6">
               <div className="space-y-1">
-                <p className="text-xs font-semibold text-pust-800 text-left">
+                <p className="text-xs font-semibold text-pust-800 dark:text-emerald-400 text-left">
                   Principal Leadership &amp; Desks
                 </p>
-                <h2 className="font-serif text-2xl sm:text-3xl font-medium text-slate-950">
+                <h2 className="font-serif text-2xl sm:text-3xl font-medium text-slate-950 dark:text-zinc-50">
                   Executive Administration Ledger
                 </h2>
-                <p className="text-sm text-slate-600 text-left">
+                <p className="text-sm text-slate-600 dark:text-zinc-400 text-left">
                   Direct office desks, email addresses, and telephone contacts across the
                   Administrative Complex.
                 </p>
@@ -678,7 +678,7 @@ export function AdministrationSection({
                 />
                 <div className="w-full sm:w-72 relative">
                   <Search
-                    className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                    className="w-4 h-4 text-slate-400 dark:text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
                     aria-hidden="true"
                   />
                   <input
@@ -688,14 +688,14 @@ export function AdministrationSection({
                     onChange={(e) => setDirectoryQuery(e.target.value)}
                     placeholder="Filter principal office or officer..."
                     aria-label="Filter executive administration ledger"
-                    className="w-full pl-10 pr-9 py-2 text-sm bg-[#F4F4F5] border border-stone-300 rounded-lg text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-pust-700 focus:bg-white"
+                    className="w-full pl-10 pr-9 py-2 text-sm bg-[var(--app-surface-2)] border border-stone-300 dark:border-zinc-700 rounded-lg text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:outline-none focus:border-pust-700 dark:focus:border-emerald-500 focus:bg-white dark:focus:bg-zinc-900"
                   />
                   {directoryQuery && (
                     <button
                       type="button"
                       onClick={() => setDirectoryQuery('')}
                       aria-label="Clear search"
-                      className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-700 cursor-pointer"
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 dark:text-zinc-500 hover:text-slate-700 dark:hover:text-zinc-200 cursor-pointer"
                     >
                       <X className="w-3.5 h-3.5" aria-hidden="true" />
                     </button>
@@ -705,21 +705,21 @@ export function AdministrationSection({
             </div>
 
             {filteredLeadership.length === 0 ? (
-              <div className="rounded-xl border border-stone-200 bg-[#F4F4F5] p-10 text-center space-y-3">
-                <p className="text-sm text-slate-600 text-center">
+              <div className="rounded-xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] p-10 text-center space-y-3">
+                <p className="text-sm text-slate-600 dark:text-zinc-400 text-center">
                   No administrative officer matched{' '}
-                  <span className="font-medium text-slate-900">“{directoryQuery}”</span>.
+                  <span className="font-medium text-slate-900 dark:text-zinc-100">“{directoryQuery}”</span>.
                 </p>
                 <button
                   type="button"
                   onClick={() => setDirectoryQuery('')}
-                  className="px-4 py-2 text-xs font-medium rounded-lg border border-stone-300 bg-white text-pust-800 hover:border-pust-700 transition-colors cursor-pointer"
+                  className="px-4 py-2 text-xs font-medium rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-pust-800 dark:text-emerald-400 hover:border-pust-700 dark:hover:border-emerald-500 transition-colors cursor-pointer"
                 >
                   Reset Directory Filter
                 </button>
               </div>
             ) : (
-              <dl className="divide-y divide-stone-200 border-b border-stone-200">
+              <dl className="divide-y divide-stone-200 dark:divide-zinc-800 border-b border-stone-200 dark:border-zinc-800">
                 {filteredLeadership.map((officer, idx) => {
                   const isHighlighted = activeOffice?.matchLeadership?.(officer.role) ?? false;
                   const isCopied = copiedEmail === officer.email;
@@ -731,25 +731,25 @@ export function AdministrationSection({
                       key={officer.role}
                       className={`py-4 px-2 sm:px-3 grid grid-cols-1 xl:grid-cols-12 gap-3 xl:gap-5 items-center transition-colors ${
                         isHighlighted
-                          ? 'bg-pust-50/55 rounded-lg'
+                          ? 'bg-pust-50/55 dark:bg-emerald-950/35 rounded-lg'
                           : idx % 2 === 0
-                          ? 'bg-white hover:bg-[#F4F4F5]'
-                          : 'bg-[#F4F4F5] hover:bg-pust-50/40'
+                          ? 'bg-white dark:bg-zinc-900 hover:bg-[var(--app-surface-2)]'
+                          : 'bg-[var(--app-surface-2)] hover:bg-pust-50/40 dark:hover:bg-zinc-800/70'
                       }`}
                     >
-                      <dt className="xl:col-span-3 text-xs font-semibold text-pust-900">
+                      <dt className="xl:col-span-3 text-xs font-semibold text-pust-900 dark:text-emerald-300">
                         {officer.role}
                       </dt>
                       <dd className="xl:col-span-4 space-y-0.5">
-                        <p className="font-serif text-base font-medium text-slate-950 text-left">
+                        <p className="font-serif text-base font-medium text-slate-950 dark:text-zinc-50 text-left">
                           {officer.name}
                         </p>
-                        <p className="text-xs text-slate-600 text-left">{officer.office}</p>
+                        <p className="text-xs text-slate-600 dark:text-zinc-400 text-left">{officer.office}</p>
                       </dd>
-                      <dd className="xl:col-span-5 flex flex-wrap items-center xl:justify-end gap-2.5 text-xs font-mono tabular-nums text-slate-600">
+                      <dd className="xl:col-span-5 flex flex-wrap items-center xl:justify-end gap-2.5 text-xs font-mono tabular-nums text-slate-600 dark:text-zinc-400">
                         <a
                           href={`mailto:${officer.email}`}
-                          className="inline-flex items-center gap-1.5 text-pust-900 hover:underline break-all"
+                          className="inline-flex items-center gap-1.5 text-pust-900 dark:text-emerald-300 hover:underline break-all"
                         >
                           <Mail className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                           {officer.email}
@@ -758,11 +758,11 @@ export function AdministrationSection({
                           type="button"
                           onClick={() => handleCopyEmail(officer.email)}
                           aria-label={`Copy ${officer.email}`}
-                          className="inline-flex items-center gap-1 px-2 py-1 rounded border border-stone-200 bg-[#F4F4F5] text-[11px] font-sans font-medium text-slate-700 hover:border-pust-700 hover:text-pust-800 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                          className="inline-flex items-center gap-1 px-2 py-1 rounded border border-stone-200 dark:border-zinc-700 bg-[var(--app-surface-2)] text-[11px] font-sans font-medium text-slate-700 dark:text-zinc-300 hover:border-pust-700 dark:hover:border-emerald-500 hover:text-pust-800 dark:hover:text-emerald-300 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                         >
                           {isCopied ? (
                             <>
-                              <Check className="w-3 h-3 text-sage-700" aria-hidden="true" />
+                              <Check className="w-3 h-3 text-sage-700 dark:text-emerald-400" aria-hidden="true" />
                               Copied
                             </>
                           ) : (
@@ -774,7 +774,7 @@ export function AdministrationSection({
                         </button>
                         <a
                           href={`tel:${sanitizeTel(officer.phone)}`}
-                          className="inline-flex items-center gap-1 text-slate-700 hover:text-slate-950 whitespace-nowrap"
+                          className="inline-flex items-center gap-1 text-slate-700 dark:text-zinc-300 hover:text-slate-950 dark:hover:text-zinc-100 whitespace-nowrap"
                         >
                           <Phone className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                           {officer.phone}
@@ -782,7 +782,7 @@ export function AdministrationSection({
                         {linkedRoute && (
                           <Link
                             href={linkedRoute}
-                            className="inline-flex items-center gap-1 font-sans text-xs font-semibold text-lapis-700 hover:underline whitespace-nowrap"
+                            className="inline-flex items-center gap-1 font-sans text-xs font-semibold text-lapis-700 dark:text-blue-400 hover:underline whitespace-nowrap"
                           >
                             Dossier
                             <ArrowRight className="w-3 h-3" aria-hidden="true" />
@@ -809,18 +809,18 @@ export function AdministrationSection({
           <section className="space-y-8">
             {(route === '/administration/apa' || route === '/administration') && (
               <MotionReveal>
-                <div className="editable-region rounded-2xl border border-stone-200 bg-[#F4F4F5] p-6 sm:p-8 space-y-8">
-                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-stone-200 pb-5">
+                <div className="editable-region rounded-2xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] p-6 sm:p-8 space-y-8">
+                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-stone-200 dark:border-zinc-800 pb-5">
                   <div className="space-y-1">
-                    <p className="text-xs font-semibold text-gold-700 text-left">
+                    <p className="text-xs font-semibold text-gold-700 dark:text-orange-400 text-left">
                       Public Accountability &amp; Citizen’s Charter
                     </p>
-                    <h2 className="font-serif text-2xl sm:text-3xl font-medium text-slate-950">
+                    <h2 className="font-serif text-2xl sm:text-3xl font-medium text-slate-950 dark:text-zinc-50">
                       Annual Performance Agreement (APA) Benchmarks
                     </h2>
                   </div>
                   <div className="flex flex-wrap items-center gap-3">
-                    <span className="font-mono text-xs font-semibold text-gold-800 tabular-nums">
+                    <span className="font-mono text-xs font-semibold text-gold-800 dark:text-orange-300 tabular-nums">
                       {adminShowcase.apaFyLabel}
                     </span>
                     <EditTriggerButton
@@ -831,7 +831,7 @@ export function AdministrationSection({
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-stone-200">
+                <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-stone-200 dark:divide-zinc-800">
                   {adminShowcase.apaBenchmarks.map((item, idx) => (
                     <div
                       key={`${item.code}-${idx}`}
@@ -839,13 +839,13 @@ export function AdministrationSection({
                         idx === 0 ? 'md:pr-6' : idx === 1 ? 'md:px-6' : 'md:pl-6'
                       }`}
                     >
-                      <p className="font-mono text-xs font-semibold text-gold-800 tabular-nums text-left">
+                      <p className="font-mono text-xs font-semibold text-gold-800 dark:text-orange-400 tabular-nums text-left">
                         {item.code}
                       </p>
-                      <h3 className="font-serif text-xl font-medium text-slate-950 text-left">
+                      <h3 className="font-serif text-xl font-medium text-slate-950 dark:text-zinc-50 text-left">
                         {item.title}
                       </h3>
-                      <p className="text-sm text-slate-700 leading-relaxed text-left">
+                      <p className="text-sm text-slate-700 dark:text-zinc-300 leading-relaxed text-left">
                         {item.detail}
                       </p>
                     </div>
@@ -856,16 +856,16 @@ export function AdministrationSection({
             )}
 
             <MotionReveal>
-              <div className="rounded-2xl border border-stone-200 bg-white p-6 sm:p-8 space-y-8">
-              <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-5 border-b border-stone-200 pb-6">
+              <div className="rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 sm:p-8 space-y-8">
+              <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-5 border-b border-stone-200 dark:border-zinc-800 pb-6">
                 <div className="space-y-1 max-w-2xl">
-                  <p className="text-xs font-semibold text-pust-800 text-left">
+                  <p className="text-xs font-semibold text-pust-800 dark:text-emerald-400 text-left">
                     Institutional Architecture · {filteredUnits.length} Units Displayed
                   </p>
-                  <h2 className="font-serif text-2xl sm:text-3xl font-medium text-slate-950">
+                  <h2 className="font-serif text-2xl sm:text-3xl font-medium text-slate-950 dark:text-zinc-50">
                     Statutory Bodies &amp; Governance Units
                   </h2>
-                  <p className="text-sm text-slate-600 text-left">
+                  <p className="text-sm text-slate-600 dark:text-zinc-400 text-left">
                     Statutory boards and governance councils operating under PUST Act No. 43 of 2001.
                   </p>
                 </div>
@@ -873,7 +873,7 @@ export function AdministrationSection({
                 <div className="flex flex-wrap items-center gap-3">
                   <EditTriggerButton target={{ kind: 'unit' }} label="Edit Units" variant="compact" />
                   <div
-                    className="flex overflow-x-auto no-scrollbar sm:flex-wrap gap-1 p-1 bg-[#F4F4F5] border border-stone-200 rounded-lg max-w-full"
+                    className="flex overflow-x-auto no-scrollbar sm:flex-wrap gap-1 p-1 bg-[var(--app-surface-2)] border border-stone-200 dark:border-zinc-800 rounded-lg max-w-full"
                     role="group"
                     aria-label="Filter administrative units by category"
                   >
@@ -887,7 +887,7 @@ export function AdministrationSection({
                           className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                             active
                               ? 'bg-pust-700 text-white font-semibold'
-                              : 'text-slate-600 hover:text-slate-950'
+                              : 'text-slate-600 dark:text-zinc-400 hover:text-slate-950 dark:hover:text-zinc-100'
                           }`}
                         >
                           {tab}
@@ -907,10 +907,10 @@ export function AdministrationSection({
                     const matchesRoute = activeOffice?.matchUnit?.(unit.code) ?? false;
                     const unitAccent =
                       unit.category === 'Statutory Governance'
-                        ? 'text-pust-800'
+                        ? 'text-pust-800 dark:text-emerald-400'
                         : unit.category === 'Administrative Office'
-                        ? 'text-lapis-700'
-                        : 'text-cerulean-700';
+                        ? 'text-lapis-700 dark:text-blue-400'
+                        : 'text-cerulean-700 dark:text-sky-400';
                     const alternatingSurface = getAlternatingUnitCardClass(unit.category, occIdx);
 
                     return (
@@ -919,13 +919,13 @@ export function AdministrationSection({
                         delay={(occIdx % 6) * 0.04}
                         className={`h-full flex flex-col justify-between p-5 rounded-xl border transition-all ${
                           matchesRoute
-                            ? 'bg-pust-50/75 border-pust-800 ring-1 ring-pust-800/30'
+                            ? 'bg-pust-50/75 dark:bg-emerald-950/35 border-pust-800 dark:border-emerald-500 ring-1 ring-pust-800/30 dark:ring-emerald-500/30'
                             : alternatingSurface
                         }`}
                       >
                         <div className="space-y-2.5">
                           <div className="flex items-start justify-between gap-2">
-                            <p className="font-mono text-xs text-slate-600 text-left tabular-nums">
+                            <p className="font-mono text-xs text-slate-600 dark:text-zinc-400 text-left tabular-nums">
                               <span className={`font-semibold ${unitAccent}`}>{unit.code}</span> ·{' '}
                               <span className="font-sans">{unit.category}</span>
                             </p>
@@ -935,10 +935,10 @@ export function AdministrationSection({
                               variant="compact"
                             />
                           </div>
-                          <h3 className="font-serif text-lg font-medium text-slate-950 text-left">
+                          <h3 className="font-serif text-lg font-medium text-slate-950 dark:text-zinc-50 text-left">
                             {unit.name}
                           </h3>
-                          <p className="text-sm text-slate-600 leading-relaxed text-left">
+                          <p className="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed text-left">
                             {unit.description}
                           </p>
                         </div>
@@ -949,18 +949,18 @@ export function AdministrationSection({
               </div>
 
               {/* Related Institutional Links Footer */}
-              <div className="pt-6 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-sm">
-                <p className="text-slate-600">
+              <div className="pt-6 border-t border-slate-200 dark:border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-sm">
+                <p className="text-slate-600 dark:text-zinc-400">
                   Looking for statutory acts, Regent Board membership, or official university orders?
                 </p>
                 <div className="flex flex-wrap items-center gap-5 font-medium">
-                  <Link href="/governance" className="text-pust-900 hover:underline whitespace-nowrap">
+                  <Link href="/governance" className="text-pust-900 dark:text-emerald-400 hover:underline whitespace-nowrap">
                     Statutory Governance →
                   </Link>
-                  <Link href="/notices" className="text-lapis-700 hover:underline whitespace-nowrap">
+                  <Link href="/notices" className="text-lapis-700 dark:text-blue-400 hover:underline whitespace-nowrap">
                     Official Circulars &amp; NOCs →
                   </Link>
-                  <Link href="/portal" className="text-cerulean-700 hover:underline whitespace-nowrap">
+                  <Link href="/portal" className="text-cerulean-700 dark:text-sky-400 hover:underline whitespace-nowrap">
                     Digital Campus Portal →
                   </Link>
                 </div>

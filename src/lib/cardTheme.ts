@@ -15,25 +15,25 @@ export function getAlternatingEventCardTheme(
 ): CardThemeVariant {
   const isEven = occurrenceIdx % 2 === 0;
   const baseCard = isEven
-    ? 'bg-white border-zinc-200 hover:border-pust-600/45'
-    : 'bg-[#F4F4F5] border-zinc-200 hover:border-pust-600/45';
+    ? 'bg-white dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 hover:border-pust-600/45 dark:hover:border-emerald-500/50'
+    : 'bg-[var(--app-surface-2)] border-zinc-200 dark:border-zinc-800 hover:border-pust-600/45 dark:hover:border-emerald-500/50';
 
   if (category === 'Convocation') {
-    return { cardClass: baseCard, accentClass: 'text-gold-700' };
+    return { cardClass: baseCard, accentClass: 'text-gold-700 dark:text-gold-300' };
   }
   if (category === 'Academic Event') {
-    return { cardClass: baseCard, accentClass: 'text-pust-800' };
+    return { cardClass: baseCard, accentClass: 'text-pust-800 dark:text-emerald-300' };
   }
   if (category === 'Festival') {
-    return { cardClass: baseCard, accentClass: 'text-gold-700' };
+    return { cardClass: baseCard, accentClass: 'text-gold-700 dark:text-gold-300' };
   }
-  return { cardClass: baseCard, accentClass: 'text-zinc-600' };
+  return { cardClass: baseCard, accentClass: 'text-zinc-600 dark:text-zinc-400' };
 }
 
 export function getAlternatingDepartmentCardClass(_facultyName: string, idx: number): string {
   return idx % 2 === 0
-    ? 'bg-white border-zinc-200 hover:border-pust-600/45'
-    : 'bg-[#F4F4F5] border-zinc-200 hover:border-pust-600/45';
+    ? 'bg-white dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 hover:border-pust-600/45 dark:hover:border-emerald-500/50'
+    : 'bg-[var(--app-surface-2)] border-zinc-200 dark:border-zinc-800 hover:border-pust-600/45 dark:hover:border-emerald-500/50';
 }
 
 export function getAlternatingUnitCardClass(
@@ -41,8 +41,8 @@ export function getAlternatingUnitCardClass(
   occurrenceIdx: number
 ): string {
   return occurrenceIdx % 2 === 0
-    ? 'bg-white border-zinc-200 hover:border-pust-600/45'
-    : 'bg-[#F4F4F5] border-zinc-200 hover:border-pust-600/45';
+    ? 'bg-white dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 hover:border-pust-600/45 dark:hover:border-emerald-500/50'
+    : 'bg-[var(--app-surface-2)] border-zinc-200 dark:border-zinc-800 hover:border-pust-600/45 dark:hover:border-emerald-500/50';
 }
 
 export function getAlternatingOfficeCardClass(
@@ -50,6 +50,6 @@ export function getAlternatingOfficeCardClass(
   occurrenceIdx: number
 ): string {
   return occurrenceIdx % 2 === 0
-    ? 'bg-white border-zinc-200 hover:border-pust-600/45'
-    : 'bg-[#F4F4F5] border-zinc-200 hover:border-pust-600/45';
+    ? 'bg-white dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 hover:border-pust-600/45 dark:hover:border-emerald-500/50'
+    : 'bg-[var(--app-surface-2)] border-zinc-200 dark:border-zinc-800 hover:border-pust-600/45 dark:hover:border-emerald-500/50';
 }

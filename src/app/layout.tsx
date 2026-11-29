@@ -131,9 +131,18 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   return (
     <html
       lang="en"
+      data-theme="standard"
+      suppressHydrationWarning
       className={`${fraunces.variable} ${plusJakarta.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="bg-[#FAFAFA] text-[#27272A] antialiased selection:bg-pust-700 selection:text-white">
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{var t=localStorage.getItem('pust-theme');if(t!=='basic'&&t!=='standard'&&t!=='dark')t='standard';var d=document.documentElement;d.dataset.theme=t;d.classList.toggle('dark',t==='dark');d.style.colorScheme=t==='dark'?'dark':'light';}catch(e){}`,
+          }}
+        />
+      </head>
+      <body className="bg-[var(--app-bg)] text-[var(--app-text)] antialiased selection:bg-pust-700 selection:text-white transition-colors duration-150">
         <PustShell initialData={initialData}>{children}</PustShell>
       </body>
     </html>

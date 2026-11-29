@@ -31,32 +31,32 @@ const WING_META: Record<
   'Executive Leadership': {
     index: '01',
     label: 'Executive Leadership',
-    accentClass: 'text-pust-800',
-    activeBgClass: 'bg-pust-50/80 text-pust-900',
+    accentClass: 'text-pust-800 dark:text-emerald-400',
+    activeBgClass: 'bg-pust-50/80 dark:bg-emerald-950/45 text-pust-900 dark:text-emerald-300',
   },
   'Administrative Sections & Offices': {
     index: '02',
     label: 'Administrative Sections',
-    accentClass: 'text-lapis-700',
-    activeBgClass: 'bg-lapis-50/75 text-lapis-900',
+    accentClass: 'text-lapis-700 dark:text-blue-400',
+    activeBgClass: 'bg-lapis-50/75 dark:bg-blue-950/45 text-lapis-900 dark:text-blue-300',
   },
   'Student Welfare & Campus Services': {
     index: '03',
     label: 'Welfare & Campus Services',
-    accentClass: 'text-sage-700',
-    activeBgClass: 'bg-sage-50/75 text-sage-900',
+    accentClass: 'text-sage-700 dark:text-emerald-400',
+    activeBgClass: 'bg-sage-50/75 dark:bg-emerald-950/40 text-sage-900 dark:text-emerald-300',
   },
   'Residential Halls & Accommodation': {
     index: '04',
     label: 'Residential Halls',
-    accentClass: 'text-gold-700',
-    activeBgClass: 'bg-gold-50/80 text-gold-900',
+    accentClass: 'text-gold-700 dark:text-orange-400',
+    activeBgClass: 'bg-gold-50/80 dark:bg-orange-950/40 text-gold-900 dark:text-orange-300',
   },
   'Research, ICT & Quality Cells': {
     index: '05',
     label: 'Research, ICT & Quality',
-    accentClass: 'text-cerulean-700',
-    activeBgClass: 'bg-cerulean-50/80 text-cerulean-900',
+    accentClass: 'text-cerulean-700 dark:text-sky-400',
+    activeBgClass: 'bg-cerulean-50/80 dark:bg-sky-950/40 text-cerulean-900 dark:text-sky-300',
   },
 };
 
@@ -210,10 +210,10 @@ export function AdministrationSidebar({
     return (
       <div className="flex flex-col min-h-0 flex-1">
         {/* Search Input */}
-        <div className="px-3.5 py-3 border-b border-stone-200 bg-[#F4F4F5] shrink-0">
+        <div className="px-3.5 py-3 border-b border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] shrink-0">
           <div className="relative">
             <Search
-              className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+              className="w-3.5 h-3.5 text-slate-400 dark:text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
               aria-hidden="true"
             />
             <input
@@ -223,14 +223,14 @@ export function AdministrationSidebar({
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Find office, head, or officer..."
               aria-label="Filter administration sidebar"
-              className="w-full pl-8 pr-8 py-2 text-xs bg-white border border-stone-300 rounded-lg text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-pust-700 transition-colors"
+              className="w-full pl-8 pr-8 py-2 text-xs bg-white dark:bg-zinc-900 border border-stone-300 dark:border-zinc-700 rounded-lg text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:outline-none focus:border-pust-700 dark:focus:border-emerald-500 transition-colors"
             />
             {query && (
               <button
                 type="button"
                 onClick={() => setQuery('')}
                 aria-label="Clear sidebar filter"
-                className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-700 cursor-pointer"
+                className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-slate-400 dark:text-zinc-500 hover:text-slate-700 dark:hover:text-zinc-200 cursor-pointer"
               >
                 <X className="w-3.5 h-3.5" aria-hidden="true" />
               </button>
@@ -242,13 +242,13 @@ export function AdministrationSidebar({
         <nav
           ref={navScrollRef}
           aria-label="Administration offices directory sidebar"
-          className={`min-h-0 overflow-y-auto divide-y divide-stone-200/80 [scrollbar-width:thin] [scrollbar-color:#cbd5e1_transparent] ${
+          className={`min-h-0 overflow-y-auto divide-y divide-stone-200/80 dark:divide-zinc-800 [scrollbar-width:thin] [scrollbar-color:#cbd5e1_transparent] dark:[scrollbar-color:#3f3f46_transparent] ${
             isMobile ? 'max-h-[56vh]' : 'flex-1'
           }`}
         >
           {/* Core Administration Views */}
           {!normalizedQuery && (
-            <div className="p-2.5 space-y-0.5 bg-white">
+            <div className="p-2.5 space-y-0.5 bg-white dark:bg-zinc-900">
               {QUICK_ROUTES.map((item) => {
                 const Icon = item.icon;
                 const isActive = activeRoute === item.href;
@@ -260,7 +260,7 @@ export function AdministrationSidebar({
                     className={`group flex items-center justify-between gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors ${
                       isActive
                         ? 'bg-pust-700 text-white font-semibold'
-                        : 'text-slate-800 font-medium hover:bg-[#F4F4F5] hover:text-pust-800'
+                        : 'text-slate-800 dark:text-zinc-200 font-medium hover:bg-[var(--app-surface-2)] hover:text-pust-800 dark:hover:text-emerald-300'
                     }`}
                   >
                     <span className="flex items-center gap-2.5 min-w-0">
@@ -268,7 +268,7 @@ export function AdministrationSidebar({
                         className={`w-3.5 h-3.5 shrink-0 ${
                           isActive
                             ? 'text-gold-300'
-                            : 'text-slate-400 group-hover:text-pust-800'
+                            : 'text-slate-400 dark:text-zinc-500 group-hover:text-pust-800 dark:group-hover:text-emerald-300'
                         }`}
                         aria-hidden="true"
                       />
@@ -277,7 +277,7 @@ export function AdministrationSidebar({
                     {item.href === '/administration/all-office' && (
                       <span
                         className={`font-mono text-[11px] tabular-nums shrink-0 ${
-                          isActive ? 'text-gold-300' : 'text-slate-400'
+                          isActive ? 'text-gold-300' : 'text-slate-400 dark:text-zinc-500'
                         }`}
                       >
                         {offices.length}
@@ -292,13 +292,13 @@ export function AdministrationSidebar({
           {/* Wing Accordions */}
           {groupedOffices.length === 0 ? (
             <div className="p-6 text-center space-y-2.5">
-              <p className="text-xs text-slate-600 text-center">
-                No office matched <span className="font-medium text-slate-900">“{query}”</span>.
+              <p className="text-xs text-slate-600 dark:text-zinc-400 text-center">
+                No office matched <span className="font-medium text-slate-900 dark:text-zinc-100">“{query}”</span>.
               </p>
               <button
                 type="button"
                 onClick={() => setQuery('')}
-                className="text-xs font-semibold text-pust-900 hover:underline cursor-pointer"
+                className="text-xs font-semibold text-pust-900 dark:text-emerald-400 hover:underline cursor-pointer"
               >
                 Reset Filter
               </button>
@@ -309,7 +309,7 @@ export function AdministrationSidebar({
               const hasActiveChild = group.offices.some((o) => o.route === activeRoute);
 
               return (
-                <div key={group.category} className="py-2 px-2.5 bg-white">
+                <div key={group.category} className="py-2 px-2.5 bg-white dark:bg-zinc-900">
                   <button
                     type="button"
                     onClick={() => toggleWing(group.category)}
@@ -317,7 +317,7 @@ export function AdministrationSidebar({
                     className={`w-full flex items-center justify-between gap-2 px-2.5 py-2 text-left rounded-lg transition-colors cursor-pointer ${
                       hasActiveChild && !expanded
                         ? group.activeBgClass
-                        : 'hover:bg-[#F4F4F5] text-slate-800'
+                        : 'hover:bg-[var(--app-surface-2)] text-slate-800 dark:text-zinc-200'
                     }`}
                   >
                     <span className="flex items-baseline gap-2 min-w-0">
@@ -331,11 +331,11 @@ export function AdministrationSidebar({
                       </span>
                     </span>
                     <span className="flex items-center gap-1.5 shrink-0">
-                      <span className="font-mono text-[11px] text-slate-400 tabular-nums">
+                      <span className="font-mono text-[11px] text-slate-400 dark:text-zinc-500 tabular-nums">
                         {group.offices.length}
                       </span>
                       <ChevronDown
-                        className={`w-3.5 h-3.5 text-slate-400 transition-transform duration-150 ${
+                        className={`w-3.5 h-3.5 text-slate-400 dark:text-zinc-500 transition-transform duration-150 ${
                           expanded ? 'rotate-180' : ''
                         }`}
                         aria-hidden="true"
@@ -357,7 +357,7 @@ export function AdministrationSidebar({
                               className={`flex items-start justify-between gap-2 px-2.5 py-2 rounded-lg transition-colors ${
                                 isActive
                                   ? `${group.activeBgClass} font-semibold`
-                                  : 'text-slate-700 hover:bg-[#F4F4F5] hover:text-slate-950'
+                                  : 'text-slate-700 dark:text-zinc-300 hover:bg-[var(--app-surface-2)] hover:text-slate-950 dark:hover:text-zinc-50'
                               }`}
                             >
                               <div className="min-w-0 flex-1 space-y-0.5">
@@ -365,7 +365,7 @@ export function AdministrationSidebar({
                                   {office.name}
                                 </span>
                                 {(normalizedQuery || isActive) && office.head && (
-                                  <span className="block text-[11px] leading-tight text-left truncate text-slate-600 font-normal">
+                                  <span className="block text-[11px] leading-tight text-left truncate text-slate-600 dark:text-zinc-400 font-normal">
                                     {office.head.name}
                                   </span>
                                 )}
@@ -389,35 +389,35 @@ export function AdministrationSidebar({
         </nav>
 
         {/* Sidebar Footer: Wing Toggle & Central Registrar Helpdesk */}
-        <div className="border-t border-stone-200 bg-[#F4F4F5] px-3.5 py-3 space-y-2.5 shrink-0">
+        <div className="border-t border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] px-3.5 py-3 space-y-2.5 shrink-0">
           {!normalizedQuery && (
             <div className="flex items-center justify-between gap-2">
-              <span className="font-mono text-[11px] text-slate-500 tabular-nums">
+              <span className="font-mono text-[11px] text-slate-500 dark:text-zinc-400 tabular-nums">
                 5 Wings · {offices.length} Offices
               </span>
               <button
                 type="button"
                 onClick={handleToggleAllWings}
-                className="text-xs font-semibold text-pust-800 hover:underline cursor-pointer"
+                className="text-xs font-semibold text-pust-800 dark:text-emerald-400 hover:underline cursor-pointer"
               >
                 {allExpanded ? 'Collapse all' : 'Expand all'}
               </button>
             </div>
           )}
 
-          <div className="pt-2 border-t border-stone-200 space-y-1 text-[11px]">
-            <p className="font-medium text-slate-500 text-left">Central Registry Desk</p>
+          <div className="pt-2 border-t border-stone-200 dark:border-zinc-800 space-y-1 text-[11px]">
+            <p className="font-medium text-slate-500 dark:text-zinc-400 text-left">Central Registry Desk</p>
             <div className="flex flex-wrap items-center justify-between gap-2 font-mono tabular-nums">
               <a
                 href="mailto:registrar@pust.ac.bd"
-                className="inline-flex items-center gap-1 text-pust-800 hover:underline truncate"
+                className="inline-flex items-center gap-1 text-pust-800 dark:text-emerald-400 hover:underline truncate"
               >
                 <Mail className="w-3 h-3 shrink-0" aria-hidden="true" />
                 registrar@pust.ac.bd
               </a>
               <a
                 href="tel:+8802588845193"
-                className="inline-flex items-center gap-1 text-slate-700 hover:text-slate-950 shrink-0"
+                className="inline-flex items-center gap-1 text-slate-700 dark:text-zinc-300 hover:text-slate-950 dark:hover:text-zinc-100 shrink-0"
               >
                 <Phone className="w-3 h-3 shrink-0" aria-hidden="true" />
                 +8802588845193
@@ -432,20 +432,20 @@ export function AdministrationSidebar({
   return (
     <>
       {/* Mobile / Tablet Collapsible Office Switcher */}
-      <div className="lg:hidden rounded-2xl border border-stone-200 bg-white overflow-hidden shadow-xs">
+      <div className="lg:hidden rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 overflow-hidden shadow-xs">
         <button
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-expanded={mobileOpen}
-          className="w-full px-4 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-[#F4F4F5] transition-colors cursor-pointer"
+          className="w-full px-4 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-[var(--app-surface-2)] transition-colors cursor-pointer"
         >
           <div className="flex items-center gap-2.5 min-w-0">
-            <Menu className="w-4 h-4 text-pust-700 shrink-0" aria-hidden="true" />
+            <Menu className="w-4 h-4 text-pust-700 dark:text-emerald-400 shrink-0" aria-hidden="true" />
             <div className="min-w-0">
-              <p className="text-[11px] font-medium text-slate-500 text-left">
+              <p className="text-[11px] font-medium text-slate-500 dark:text-zinc-400 text-left">
                 Administration Index · {offices.length} Offices
               </p>
-              <p className="text-xs font-semibold text-slate-950 truncate text-left">
+              <p className="text-xs font-semibold text-slate-950 dark:text-zinc-50 truncate text-left">
                 {activeOffice
                   ? activeOffice.name
                   : activeRoute === '/administration/all-office'
@@ -456,7 +456,7 @@ export function AdministrationSidebar({
               </p>
             </div>
           </div>
-          <span className="inline-flex items-center gap-1 text-xs font-semibold text-pust-800 shrink-0">
+          <span className="inline-flex items-center gap-1 text-xs font-semibold text-pust-800 dark:text-emerald-400 shrink-0">
             {mobileOpen ? 'Close' : 'Switch Office'}
             <ChevronDown
               className={`w-4 h-4 transition-transform duration-150 ${
@@ -468,7 +468,7 @@ export function AdministrationSidebar({
         </button>
 
         {mobileOpen && (
-          <div className="border-t border-stone-200 flex flex-col">
+          <div className="border-t border-stone-200 dark:border-zinc-800 flex flex-col">
             {renderBody(true)}
           </div>
         )}
@@ -477,16 +477,16 @@ export function AdministrationSidebar({
       {/* Desktop Sticky Archival Sidebar */}
       <aside
         aria-label="Administration navigation"
-        className="hidden lg:flex flex-col min-h-0 max-h-[calc(100vh-8.5rem)] rounded-2xl border border-stone-200 bg-white overflow-hidden shadow-xs"
+        className="hidden lg:flex flex-col min-h-0 max-h-[calc(100vh-8.5rem)] rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 overflow-hidden shadow-xs"
       >
-        <div className="px-4 py-3.5 border-b border-stone-200 bg-[#F4F4F5] flex items-center justify-between gap-2 shrink-0">
+        <div className="px-4 py-3.5 border-b border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] flex items-center justify-between gap-2 shrink-0">
           <div className="min-w-0">
-            <p className="text-[11px] font-semibold text-pust-800 text-left">PUST Governance</p>
-            <h2 className="font-serif text-[17px] font-semibold text-slate-950 text-left leading-tight">
+            <p className="text-[11px] font-semibold text-pust-800 dark:text-emerald-400 text-left">PUST Governance</p>
+            <h2 className="font-serif text-[17px] font-semibold text-slate-950 dark:text-zinc-50 text-left leading-tight">
               Administration Index
             </h2>
           </div>
-          <span className="font-mono text-xs font-semibold text-sage-700 tabular-nums shrink-0">
+          <span className="font-mono text-xs font-semibold text-sage-700 dark:text-emerald-400 tabular-nums shrink-0">
             {offices.length}
           </span>
         </div>

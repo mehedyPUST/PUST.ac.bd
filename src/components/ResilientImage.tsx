@@ -22,7 +22,7 @@ export function ResilientImage({
   caption,
   className = 'w-full h-full object-cover',
   containerClassName = '',
-  frameClassName = 'rounded-xl bg-[#F4F4F5] border border-stone-200',
+  frameClassName = 'rounded-xl bg-[var(--app-surface-2)] border border-stone-200 dark:border-zinc-800',
   fallbackMinHeightClassName = 'min-h-[240px]',
   priority = false,
 }: ResilientImageProps) {
@@ -56,16 +56,16 @@ export function ResilientImage({
           />
         ) : (
           <div
-            className={`w-full h-full ${fallbackMinHeightClassName} flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-pust-50 to-slate-100 text-pust-800`}
+            className={`w-full h-full ${fallbackMinHeightClassName} flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-pust-50 to-slate-100 dark:from-zinc-900 dark:to-zinc-800 text-pust-800 dark:text-emerald-400`}
           >
             <Building2 className="w-8 h-8 mb-2.5 opacity-75" strokeWidth={1.5} />
-            <p className="font-serif text-sm sm:text-base font-medium text-slate-900 max-w-xs">{alt}</p>
-            <p className="text-xs text-slate-600 mt-1">Pabna University of Science and Technology</p>
+            <p className="font-serif text-sm sm:text-base font-medium text-slate-900 dark:text-zinc-100 max-w-xs">{alt}</p>
+            <p className="text-xs text-slate-600 dark:text-zinc-400 mt-1">Pabna University of Science and Technology</p>
           </div>
         )}
       </div>
       {caption && (
-        <figcaption className="text-xs font-serif italic text-slate-600 mt-2.5 leading-relaxed">
+        <figcaption className="text-xs font-serif italic text-slate-600 dark:text-zinc-400 mt-2.5 leading-relaxed">
           {caption}
         </figcaption>
       )}

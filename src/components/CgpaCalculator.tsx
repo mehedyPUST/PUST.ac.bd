@@ -133,16 +133,16 @@ export function CgpaCalculator() {
   return (
     <div
       id="cgpa-calculator"
-      className="rounded-2xl border border-stone-200 bg-white shadow-xs overflow-hidden scroll-mt-28"
+      className="rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-xs overflow-hidden scroll-mt-28"
     >
-      <div className="px-6 py-4 border-b border-stone-200 bg-[#F4F4F5] flex flex-wrap items-center justify-between gap-3">
+      <div className="px-6 py-4 border-b border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
-          <Calculator className="w-5 h-5 text-pust-700 shrink-0" />
+          <Calculator className="w-5 h-5 text-pust-700 dark:text-emerald-400 shrink-0" />
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-wider text-pust-700">
+            <p className="font-mono text-[11px] uppercase tracking-wider text-pust-700 dark:text-emerald-400">
               Interactive Academic Tool · 4.00 Scale
             </p>
-            <h3 className="font-serif text-xl font-medium text-slate-900">
+            <h3 className="font-serif text-xl font-medium text-slate-900 dark:text-zinc-100">
               PUST SGPA &amp; Cumulative CGPA Calculator
             </h3>
           </div>
@@ -151,7 +151,7 @@ export function CgpaCalculator() {
           <button
             type="button"
             onClick={handleReset}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-stone-300 bg-white text-slate-700 hover:border-pust-700 hover:text-pust-800 whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-200 hover:border-pust-700 dark:hover:border-emerald-500 hover:text-pust-800 dark:hover:text-emerald-400 whitespace-nowrap shrink-0 cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             Reset
@@ -175,10 +175,10 @@ export function CgpaCalculator() {
               return (
                 <div
                   key={course.id}
-                  className="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center p-3 rounded-xl border border-stone-200 bg-[#F4F4F5]"
+                  className="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center p-3 rounded-xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)]"
                 >
                   <div className="sm:col-span-3">
-                    <label className="block text-[10px] font-mono uppercase tracking-wider text-slate-500 mb-1">
+                    <label className="block text-[10px] font-mono uppercase tracking-wider text-slate-500 dark:text-zinc-400 mb-1">
                       Course {idx + 1}
                     </label>
                     <input
@@ -186,12 +186,12 @@ export function CgpaCalculator() {
                       value={course.code}
                       onChange={(e) => updateCourse(course.id, { code: e.target.value })}
                       placeholder="e.g. CSE 3101"
-                      className="w-full px-2.5 py-1.5 text-xs font-mono rounded-lg border border-stone-300 bg-white focus:outline-none focus:border-pust-700"
+                      className="w-full px-2.5 py-1.5 text-xs font-mono rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:outline-none focus:border-pust-700 dark:focus:border-emerald-500"
                     />
                   </div>
 
                   <div className="sm:col-span-2">
-                    <label className="block text-[10px] font-mono uppercase tracking-wider text-slate-500 mb-1">
+                    <label className="block text-[10px] font-mono uppercase tracking-wider text-slate-500 dark:text-zinc-400 mb-1">
                       Credits
                     </label>
                     <input
@@ -201,12 +201,12 @@ export function CgpaCalculator() {
                       step="0.25"
                       value={course.credits}
                       onChange={(e) => updateCourse(course.id, { credits: e.target.value })}
-                      className="w-full px-2.5 py-1.5 text-xs font-mono tabular-nums rounded-lg border border-stone-300 bg-white focus:outline-none focus:border-pust-700"
+                      className="w-full px-2.5 py-1.5 text-xs font-mono tabular-nums rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:outline-none focus:border-pust-700 dark:focus:border-emerald-500"
                     />
                   </div>
 
                   <div className="sm:col-span-3">
-                    <label className="block text-[10px] font-mono uppercase tracking-wider text-slate-500 mb-1">
+                    <label className="block text-[10px] font-mono uppercase tracking-wider text-slate-500 dark:text-zinc-400 mb-1">
                       Input Mode
                     </label>
                     <select
@@ -216,7 +216,7 @@ export function CgpaCalculator() {
                           mode: e.target.value as 'grade' | 'marks',
                         })
                       }
-                      className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-stone-300 bg-white focus:outline-none focus:border-pust-700"
+                      className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:outline-none focus:border-pust-700 dark:focus:border-emerald-500"
                     >
                       <option value="grade">Letter Grade</option>
                       <option value="marks">Numerical Marks (%)</option>
@@ -224,7 +224,7 @@ export function CgpaCalculator() {
                   </div>
 
                   <div className="sm:col-span-3">
-                    <label className="block text-[10px] font-mono uppercase tracking-wider text-slate-500 mb-1">
+                    <label className="block text-[10px] font-mono uppercase tracking-wider text-slate-500 dark:text-zinc-400 mb-1">
                       {course.mode === 'marks' ? `Marks (${resolvedFromMarks.letter})` : 'Grade'}
                     </label>
                     {course.mode === 'grade' ? (
@@ -233,7 +233,7 @@ export function CgpaCalculator() {
                         onChange={(e) =>
                           updateCourse(course.id, { gradePoint: e.target.value })
                         }
-                        className="w-full px-2.5 py-1.5 text-xs font-mono rounded-lg border border-stone-300 bg-white focus:outline-none focus:border-pust-700"
+                        className="w-full px-2.5 py-1.5 text-xs font-mono rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:outline-none focus:border-pust-700 dark:focus:border-emerald-500"
                       >
                         {PUST_GRADES.map((g) => (
                           <option key={g.letter} value={g.gp}>
@@ -249,7 +249,7 @@ export function CgpaCalculator() {
                         step="1"
                         value={course.marks}
                         onChange={(e) => updateCourse(course.id, { marks: e.target.value })}
-                        className="w-full px-2.5 py-1.5 text-xs font-mono tabular-nums rounded-lg border border-stone-300 bg-white focus:outline-none focus:border-pust-700"
+                        className="w-full px-2.5 py-1.5 text-xs font-mono tabular-nums rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:outline-none focus:border-pust-700 dark:focus:border-emerald-500"
                       />
                     )}
                   </div>
@@ -260,7 +260,7 @@ export function CgpaCalculator() {
                       onClick={() => removeCourse(course.id)}
                       disabled={courses.length <= 1}
                       aria-label={`Remove ${course.code}`}
-                      className="p-1.5 rounded-lg text-slate-400 hover:text-red-700 hover:bg-red-50 disabled:opacity-40 cursor-pointer"
+                      className="p-1.5 rounded-lg text-slate-400 dark:text-zinc-500 hover:text-red-700 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 disabled:opacity-40 cursor-pointer"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
@@ -270,9 +270,9 @@ export function CgpaCalculator() {
             })}
           </div>
 
-          <div className="p-4 rounded-xl border border-stone-200 bg-[#F4F4F5] grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="p-4 rounded-xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-[11px] font-mono uppercase tracking-wider text-slate-600 mb-1">
+              <label className="block text-[11px] font-mono uppercase tracking-wider text-slate-600 dark:text-zinc-400 mb-1">
                 Prior Completed Credits (Optional)
               </label>
               <input
@@ -283,11 +283,11 @@ export function CgpaCalculator() {
                 value={priorCredits}
                 onChange={(e) => setPriorCredits(e.target.value)}
                 placeholder="e.g. 60.0"
-                className="w-full px-3 py-2 text-xs font-mono tabular-nums rounded-lg border border-stone-300 bg-white focus:outline-none focus:border-pust-700"
+                className="w-full px-3 py-2 text-xs font-mono tabular-nums rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:outline-none focus:border-pust-700 dark:focus:border-emerald-500"
               />
             </div>
             <div>
-              <label className="block text-[11px] font-mono uppercase tracking-wider text-slate-600 mb-1">
+              <label className="block text-[11px] font-mono uppercase tracking-wider text-slate-600 dark:text-zinc-400 mb-1">
                 Prior Cumulative CGPA (Optional)
               </label>
               <input
@@ -298,56 +298,56 @@ export function CgpaCalculator() {
                 value={priorCgpa}
                 onChange={(e) => setPriorCgpa(e.target.value)}
                 placeholder="e.g. 3.45"
-                className="w-full px-3 py-2 text-xs font-mono tabular-nums rounded-lg border border-stone-300 bg-white focus:outline-none focus:border-pust-700"
+                className="w-full px-3 py-2 text-xs font-mono tabular-nums rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:outline-none focus:border-pust-700 dark:focus:border-emerald-500"
               />
             </div>
           </div>
         </div>
 
-        <aside className="lg:col-span-4 rounded-2xl border border-stone-200 bg-[#F4F4F5] p-5 space-y-5">
+        <aside className="lg:col-span-4 rounded-2xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] p-5 space-y-5">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-wider text-pust-800 text-left">
+            <p className="font-mono text-[11px] uppercase tracking-wider text-pust-800 dark:text-emerald-400 text-left">
               Calculated Term Result
             </p>
             <div className="mt-2 flex items-baseline justify-between">
-              <span className="text-sm text-slate-600">Semester GPA (SGPA)</span>
-              <span className="font-mono text-3xl font-semibold text-pust-900 tabular-nums">
+              <span className="text-sm text-slate-600 dark:text-zinc-400">Semester GPA (SGPA)</span>
+              <span className="font-mono text-3xl font-semibold text-pust-900 dark:text-emerald-400 tabular-nums">
                 {summary.sgpa.toFixed(2)}
               </span>
             </div>
-            <p className="text-xs font-medium text-slate-700 mt-1 text-left">{summary.standing}</p>
+            <p className="text-xs font-medium text-slate-700 dark:text-zinc-300 mt-1 text-left">{summary.standing}</p>
           </div>
 
-          <dl className="border-t border-stone-200 pt-4 space-y-2.5 text-xs">
+          <dl className="border-t border-stone-200 dark:border-zinc-800 pt-4 space-y-2.5 text-xs">
             <div className="flex justify-between gap-2">
-              <dt className="text-slate-600">Attempted Credits (Term)</dt>
-              <dd className="font-mono font-medium text-slate-900 tabular-nums">
+              <dt className="text-slate-600 dark:text-zinc-400">Attempted Credits (Term)</dt>
+              <dd className="font-mono font-medium text-slate-900 dark:text-zinc-100 tabular-nums">
                 {summary.termAttemptedCredits.toFixed(2)}
               </dd>
             </div>
             <div className="flex justify-between gap-2">
-              <dt className="text-slate-600">Earned Credits (≥ D / 2.00)</dt>
-              <dd className="font-mono font-medium text-slate-900 tabular-nums">
+              <dt className="text-slate-600 dark:text-zinc-400">Earned Credits (≥ D / 2.00)</dt>
+              <dd className="font-mono font-medium text-slate-900 dark:text-zinc-100 tabular-nums">
                 {summary.termEarnedCredits.toFixed(2)}
               </dd>
             </div>
             <div className="flex justify-between gap-2">
-              <dt className="text-slate-600">Total Grade Points</dt>
-              <dd className="font-mono font-medium text-slate-900 tabular-nums">
+              <dt className="text-slate-600 dark:text-zinc-400">Total Grade Points</dt>
+              <dd className="font-mono font-medium text-slate-900 dark:text-zinc-100 tabular-nums">
                 {summary.termWeightedPoints.toFixed(2)}
               </dd>
             </div>
             {summary.hasPrior && (
               <>
-                <div className="pt-2 border-t border-stone-200 flex justify-between gap-2">
-                  <dt className="text-slate-700 font-medium">Total Cumulative Credits</dt>
-                  <dd className="font-mono font-semibold text-slate-900 tabular-nums">
+                <div className="pt-2 border-t border-stone-200 dark:border-zinc-800 flex justify-between gap-2">
+                  <dt className="text-slate-700 dark:text-zinc-300 font-medium">Total Cumulative Credits</dt>
+                  <dd className="font-mono font-semibold text-slate-900 dark:text-zinc-100 tabular-nums">
                     {summary.cumulativeCredits.toFixed(2)}
                   </dd>
                 </div>
                 <div className="flex justify-between gap-2 items-baseline">
-                  <dt className="text-slate-800 font-semibold">Projected CGPA</dt>
-                  <dd className="font-mono text-lg font-semibold text-pust-900 tabular-nums">
+                  <dt className="text-slate-800 dark:text-zinc-200 font-semibold">Projected CGPA</dt>
+                  <dd className="font-mono text-lg font-semibold text-pust-900 dark:text-emerald-400 tabular-nums">
                     {summary.cgpa.toFixed(2)}
                   </dd>
                 </div>
@@ -355,7 +355,7 @@ export function CgpaCalculator() {
             )}
           </dl>
 
-          <p className="text-[11px] text-slate-600 leading-relaxed border-t border-stone-200 pt-3 text-left">
+          <p className="text-[11px] text-slate-600 dark:text-zinc-400 leading-relaxed border-t border-stone-200 dark:border-zinc-800 pt-3 text-left">
             Computes weighted averages using PUST’s statutory 4.00 scale (A+ = 4.00, D = 2.00
             minimum pass, F = 0.00). Official transcripts are issued by the Controller of
             Examinations.

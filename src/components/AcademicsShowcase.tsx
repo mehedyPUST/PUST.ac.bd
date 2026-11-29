@@ -84,35 +84,35 @@ export function AcademicsShowcase({
     <div className="space-y-8">
       {isLanding && (
         <MotionReveal className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="p-4 rounded-xl border border-stone-200 bg-white">
-            <p className="font-mono text-[11px] uppercase tracking-wider text-slate-500">
+          <div className="p-4 rounded-xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900">
+            <p className="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-zinc-400">
               Faculties
             </p>
-            <p className="font-serif text-2xl font-medium text-pust-900 mt-1 tabular-nums">
+            <p className="font-serif text-2xl font-medium text-pust-900 dark:text-emerald-400 mt-1 tabular-nums">
               {profile?.facultiesCount ?? displayFaculties.length}
             </p>
           </div>
-          <div className="p-4 rounded-xl border border-stone-200 bg-[#F4F4F5]">
-            <p className="font-mono text-[11px] uppercase tracking-wider text-slate-500">
+          <div className="p-4 rounded-xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)]">
+            <p className="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-zinc-400">
               Departments
             </p>
-            <p className="font-serif text-2xl font-medium text-pust-900 mt-1 tabular-nums">
+            <p className="font-serif text-2xl font-medium text-pust-900 dark:text-emerald-400 mt-1 tabular-nums">
               {departments.length || profile?.departmentsCount || 21}
             </p>
           </div>
-          <div className="p-4 rounded-xl border border-stone-200 bg-white">
-            <p className="font-mono text-[11px] uppercase tracking-wider text-slate-500">
+          <div className="p-4 rounded-xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900">
+            <p className="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-zinc-400">
               Degree Levels
             </p>
-            <p className="font-serif text-2xl font-medium text-pust-900 mt-1 tabular-nums">
+            <p className="font-serif text-2xl font-medium text-pust-900 dark:text-emerald-400 mt-1 tabular-nums">
               {resolved.academicExtras.degreePrograms.length}
             </p>
           </div>
-          <div className="p-4 rounded-xl border border-stone-200 bg-[#F4F4F5]">
-            <p className="font-mono text-[11px] uppercase tracking-wider text-slate-500">
+          <div className="p-4 rounded-xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)]">
+            <p className="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-zinc-400">
               Faculty Members
             </p>
-            <p className="font-serif text-2xl font-medium text-pust-900 mt-1 tabular-nums">
+            <p className="font-serif text-2xl font-medium text-pust-900 dark:text-emerald-400 mt-1 tabular-nums">
               {profile?.facultyMembersCount ?? 185}+
             </p>
           </div>
@@ -120,16 +120,16 @@ export function AcademicsShowcase({
       )}
 
       {/* Search & Faculty Filter Toolbar */}
-      <div className="editable-region bg-white rounded-2xl border border-stone-200 p-4 sm:p-5 space-y-4">
+      <div className="editable-region bg-white dark:bg-zinc-900 rounded-2xl border border-stone-200 dark:border-zinc-800 p-4 sm:p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="relative flex-1 min-w-[220px]">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-4 h-4 text-slate-400 dark:text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="search"
               value={deptQuery}
               onChange={(e) => onDeptQueryChange(e.target.value)}
               placeholder="Search department code, name, or chairman..."
-              className="w-full pl-9 pr-3 py-2 text-xs sm:text-sm rounded-lg border border-stone-300 bg-[#F4F4F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-700"
+              className="w-full pl-9 pr-3 py-2 text-xs sm:text-sm rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:bg-white dark:focus:bg-zinc-950 focus:outline-none focus:border-pust-700 dark:focus:border-emerald-500"
             />
           </div>
           <EditTriggerButton
@@ -146,7 +146,7 @@ export function AcademicsShowcase({
             className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors cursor-pointer whitespace-nowrap ${
               selectedFaculty === 'All'
                 ? 'bg-pust-700 text-white border-pust-700'
-                : 'bg-[#F4F4F5] text-slate-700 border-stone-200 hover:border-pust-700'
+                : 'bg-[var(--app-surface-2)] text-slate-700 dark:text-zinc-300 border-stone-200 dark:border-zinc-700 hover:border-pust-700 dark:hover:border-emerald-500'
             }`}
           >
             All Faculties ({departments.length})
@@ -162,7 +162,7 @@ export function AcademicsShowcase({
                 className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors cursor-pointer whitespace-nowrap ${
                   active
                     ? 'bg-pust-700 text-white border-pust-700'
-                    : 'bg-[#F4F4F5] text-slate-700 border-stone-200 hover:border-pust-700'
+                    : 'bg-[var(--app-surface-2)] text-slate-700 dark:text-zinc-300 border-stone-200 dark:border-zinc-700 hover:border-pust-700 dark:hover:border-emerald-500'
                 }`}
               >
                 {shortLabel}
@@ -173,13 +173,13 @@ export function AcademicsShowcase({
       </div>
 
       {dataError && (
-        <div className="p-5 rounded-2xl border border-red-200 bg-red-50 flex flex-wrap items-center justify-between gap-3 text-sm text-red-900">
+        <div className="p-5 rounded-2xl border border-red-200 dark:border-red-900/50 bg-red-50 dark:bg-red-950/35 flex flex-wrap items-center justify-between gap-3 text-sm text-red-900 dark:text-red-200">
           <span>{dataError}</span>
           {onRetry && (
             <button
               type="button"
               onClick={onRetry}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-red-300 text-red-900 hover:bg-red-100 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-zinc-900 border border-red-300 dark:border-red-800 text-red-900 dark:text-red-200 hover:bg-red-100 dark:hover:bg-red-900/40 cursor-pointer"
             >
               <RefreshCw className="w-3.5 h-3.5" />
               Retry
@@ -193,23 +193,23 @@ export function AcademicsShowcase({
           {Array.from({ length: 6 }).map((_, idx) => (
             <div
               key={idx}
-              className="h-56 rounded-2xl border border-stone-200 bg-white animate-pulse"
+              className="h-56 rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 animate-pulse"
             />
           ))}
         </div>
       ) : groupedByFaculty.length === 0 ? (
-        <div className="p-8 rounded-2xl border border-stone-200 bg-[#F4F4F5] text-center text-sm text-slate-600">
+        <div className="p-8 rounded-2xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] text-center text-sm text-slate-600 dark:text-zinc-400">
           No departments matched your filter criteria.
         </div>
       ) : (
         <div ref={deptGroupsRef} className="space-y-8">
           {groupedByFaculty.map((group) => (
             <section key={group.faculty} className="space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 pb-2">
-                <h2 className="font-serif text-xl sm:text-2xl font-medium text-slate-950">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 dark:border-zinc-800 pb-2">
+                <h2 className="font-serif text-xl sm:text-2xl font-medium text-slate-950 dark:text-zinc-100">
                   {group.faculty}
                 </h2>
-                <span className="font-mono text-xs text-slate-500 tabular-nums">
+                <span className="font-mono text-xs text-slate-500 dark:text-zinc-400 tabular-nums">
                   {group.items.length} Department{group.items.length === 1 ? '' : 's'}
                 </span>
               </div>
@@ -224,12 +224,12 @@ export function AcademicsShowcase({
                     <MotionCard
                       key={dept.id}
                       delay={idx * 0.03}
-                      className={`rounded-2xl border border-stone-200 hover:border-pust-700/50 transition-colors overflow-hidden flex flex-col justify-between ${
-                        isEven ? 'bg-white' : 'bg-[#F4F4F5]'
+                      className={`rounded-2xl border border-stone-200 dark:border-zinc-800 hover:border-pust-700/50 dark:hover:border-emerald-500/50 transition-colors overflow-hidden flex flex-col justify-between ${
+                        isEven ? 'bg-white dark:bg-zinc-900' : 'bg-[var(--app-surface-2)]'
                       }`}
                     >
                       <div>
-                        <div className="h-32 w-full bg-stone-100 relative overflow-hidden">
+                        <div className="h-32 w-full bg-stone-100 dark:bg-zinc-800 relative overflow-hidden">
                           <img
                             src={cover}
                             alt={`Department of ${dept.name}`}
@@ -248,30 +248,30 @@ export function AcademicsShowcase({
                         </div>
 
                         <div className="p-4 sm:p-5 space-y-2.5">
-                          <h3 className="font-serif text-lg font-medium text-slate-950 leading-snug">
+                          <h3 className="font-serif text-lg font-medium text-slate-950 dark:text-zinc-100 leading-snug">
                             <Link
                               href={href}
                               onMouseEnter={() => prefetchDepartment(dept)}
                               onClick={() => onOpenDepartmentLink(dept)}
-                              className="hover:text-pust-900 hover:underline underline-offset-4"
+                              className="hover:text-pust-900 dark:hover:text-emerald-400 hover:underline underline-offset-4"
                             >
                               {dept.name}
                             </Link>
                           </h3>
-                          <p className="text-xs text-slate-600 line-clamp-2 leading-relaxed">
+                          <p className="text-xs text-slate-600 dark:text-zinc-400 line-clamp-2 leading-relaxed">
                             {dept.summary}
                           </p>
-                          <div className="pt-2 border-t border-stone-200/80 space-y-1 text-xs text-slate-700">
+                          <div className="pt-2 border-t border-stone-200/80 dark:border-zinc-800 space-y-1 text-xs text-slate-700 dark:text-zinc-300">
                             <p className="flex items-center gap-1.5 truncate">
-                              <Users className="w-3.5 h-3.5 text-pust-700 shrink-0" />
+                              <Users className="w-3.5 h-3.5 text-pust-700 dark:text-emerald-400 shrink-0" />
                               <span className="truncate">Chair: {dept.chairmanName}</span>
                             </p>
                             <p className="flex items-center gap-1.5 truncate">
-                              <Building2 className="w-3.5 h-3.5 text-slate-500 shrink-0" />
+                              <Building2 className="w-3.5 h-3.5 text-slate-500 dark:text-zinc-400 shrink-0" />
                               <span className="truncate">{dept.building}</span>
                             </p>
-                            <p className="flex items-center gap-1.5 font-mono text-[11px] text-slate-600 tabular-nums">
-                              <GraduationCap className="w-3.5 h-3.5 text-slate-500 shrink-0" />
+                            <p className="flex items-center gap-1.5 font-mono text-[11px] text-slate-600 dark:text-zinc-400 tabular-nums">
+                              <GraduationCap className="w-3.5 h-3.5 text-slate-500 dark:text-zinc-400 shrink-0" />
                               <span>
                                 Intake {dept.intakeSeats} · {dept.degrees.join(', ')}
                               </span>
@@ -290,7 +290,7 @@ export function AcademicsShowcase({
                           href={href}
                           onMouseEnter={() => prefetchDepartment(dept)}
                           onClick={() => onOpenDepartmentLink(dept)}
-                          className="ml-auto inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-white border border-pust-700/35 text-pust-800 hover:bg-pust-700 hover:text-white hover:border-pust-700 transition-colors whitespace-nowrap"
+                          className="ml-auto inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-white dark:bg-zinc-900 border border-pust-700/35 dark:border-emerald-500/40 text-pust-800 dark:text-emerald-400 hover:bg-pust-700 hover:text-white hover:border-pust-700 dark:hover:bg-emerald-600 dark:hover:text-white transition-colors whitespace-nowrap"
                         >
                           {isOpening ? (
                             <>

@@ -226,8 +226,8 @@ export function AdminOfficeEditor({
       </div>
 
       {/* Office Head */}
-      <div className="rounded-xl border border-stone-200 bg-[#F4F4F5] p-4 space-y-3">
-        <p className="font-mono text-xs font-semibold uppercase tracking-wider text-pust-800">
+      <div className="rounded-xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] p-4 space-y-3">
+        <p className="font-mono text-xs font-semibold uppercase tracking-wider text-pust-800 dark:text-emerald-400">
           Office Head / Director / Provost
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -281,13 +281,13 @@ export function AdminOfficeEditor({
       {/* Officers List */}
       <div className="space-y-3">
         <div className="flex items-center justify-between gap-2">
-          <p className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-700">
+          <p className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-zinc-300">
             Office Personnel ({currentOffice.officers.length})
           </p>
           <button
             type="button"
             onClick={handleAddOfficer}
-            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-900 border border-emerald-300 hover:bg-emerald-100 cursor-pointer"
+            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-900 border border-emerald-300 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/70 dark:hover:bg-emerald-900/50 cursor-pointer"
           >
             <Plus className="w-3.5 h-3.5" />
             Add Officer
@@ -298,18 +298,18 @@ export function AdminOfficeEditor({
           {currentOffice.officers.map((off, idx) => (
             <div
               key={off.id || idx}
-              className={`p-3.5 rounded-xl border border-stone-200 space-y-2.5 ${
-                idx % 2 === 0 ? 'bg-white' : 'bg-[#F4F4F5]'
+              className={`p-3.5 rounded-xl border border-stone-200 dark:border-zinc-800 space-y-2.5 ${
+                idx % 2 === 0 ? 'bg-white dark:bg-zinc-900' : 'bg-[var(--app-surface-2)]'
               }`}
             >
               <div className="flex items-center justify-between">
-                <span className="font-mono text-[11px] font-semibold text-slate-500">
+                <span className="font-mono text-[11px] font-semibold text-slate-500 dark:text-zinc-400">
                   Officer #{idx + 1}
                 </span>
                 <button
                   type="button"
                   onClick={() => handleRemoveOfficer(idx)}
-                  className="inline-flex items-center gap-1 text-xs text-red-700 hover:underline cursor-pointer"
+                  className="inline-flex items-center gap-1 text-xs text-red-700 dark:text-red-400 hover:underline cursor-pointer"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                   Remove

@@ -39,33 +39,33 @@ function getWingAccent(category: AdminOfficeCategory): {
   switch (category) {
     case 'Executive Leadership':
       return {
-        text: 'text-pust-800',
-        hoverBorder: 'hover:border-pust-600/50',
-        activeBg: 'bg-pust-50/70 border-pust-700',
+        text: 'text-pust-800 dark:text-emerald-400',
+        hoverBorder: 'hover:border-pust-600/50 dark:hover:border-emerald-500/50',
+        activeBg: 'bg-pust-50/70 dark:bg-emerald-950/40 border-pust-700 dark:border-emerald-500',
       };
     case 'Administrative Sections & Offices':
       return {
-        text: 'text-lapis-700',
-        hoverBorder: 'hover:border-lapis-600/50',
-        activeBg: 'bg-lapis-50/70 border-lapis-700',
+        text: 'text-lapis-700 dark:text-blue-400',
+        hoverBorder: 'hover:border-lapis-600/50 dark:hover:border-blue-500/50',
+        activeBg: 'bg-lapis-50/70 dark:bg-blue-950/40 border-lapis-700 dark:border-blue-500',
       };
     case 'Student Welfare & Campus Services':
       return {
-        text: 'text-sage-700',
-        hoverBorder: 'hover:border-sage-600/50',
-        activeBg: 'bg-sage-50/70 border-sage-700',
+        text: 'text-sage-700 dark:text-emerald-400',
+        hoverBorder: 'hover:border-sage-600/50 dark:hover:border-emerald-500/50',
+        activeBg: 'bg-sage-50/70 dark:bg-emerald-950/40 border-sage-700 dark:border-emerald-500',
       };
     case 'Residential Halls & Accommodation':
       return {
-        text: 'text-gold-700',
-        hoverBorder: 'hover:border-gold-600/50',
-        activeBg: 'bg-gold-50/75 border-gold-700',
+        text: 'text-gold-700 dark:text-orange-400',
+        hoverBorder: 'hover:border-gold-600/50 dark:hover:border-orange-500/50',
+        activeBg: 'bg-gold-50/75 dark:bg-orange-950/40 border-gold-700 dark:border-orange-500',
       };
     case 'Research, ICT & Quality Cells':
       return {
-        text: 'text-cerulean-700',
-        hoverBorder: 'hover:border-cerulean-600/50',
-        activeBg: 'bg-cerulean-50/75 border-cerulean-700',
+        text: 'text-cerulean-700 dark:text-sky-400',
+        hoverBorder: 'hover:border-cerulean-600/50 dark:hover:border-sky-500/50',
+        activeBg: 'bg-cerulean-50/75 dark:bg-sky-950/40 border-cerulean-700 dark:border-sky-500',
       };
   }
 }
@@ -78,8 +78,8 @@ function sanitizeTel(phone: string): string {
 function PersonnelEntry({
   person,
   isHead = false,
-  accentClass = 'text-pust-800',
-  surfaceClass = 'bg-[#F4F4F5] border-stone-200 hover:bg-white hover:border-stone-300',
+  accentClass = 'text-pust-800 dark:text-emerald-400',
+  surfaceClass = 'bg-[var(--app-surface-2)] border-stone-200 dark:border-zinc-800 hover:bg-white dark:hover:bg-zinc-900 hover:border-stone-300 dark:hover:border-zinc-700',
   copiedEmail,
   onCopyEmail,
 }: {
@@ -97,56 +97,56 @@ function PersonnelEntry({
     <article
       className={`h-full rounded-xl border p-5 sm:p-6 flex flex-col justify-between gap-5 text-left transition-colors duration-150 ${
         isHead
-          ? 'bg-[#F4F4F5] border-pust-800/35'
+          ? 'bg-[var(--app-surface-2)] border-pust-800/35 dark:border-emerald-500/40'
           : surfaceClass
       }`}
     >
       <div className="space-y-3">
-        <div className="flex items-center justify-between gap-3 border-b border-stone-200/80 pb-3">
+        <div className="flex items-center justify-between gap-3 border-b border-stone-200/80 dark:border-zinc-800 pb-3">
           <p className={`text-xs font-semibold tracking-wide ${accentClass}`}>
             {person.designation}
           </p>
           {isHead && (
-            <span className="font-mono text-[11px] text-slate-500 tabular-nums">
+            <span className="font-mono text-[11px] text-slate-500 dark:text-zinc-400 tabular-nums">
               Head of Office
             </span>
           )}
         </div>
 
-        <h3 className="font-serif text-xl font-medium text-slate-950 leading-snug text-left">
+        <h3 className="font-serif text-xl font-medium text-slate-950 dark:text-zinc-50 leading-snug text-left">
           {person.name}
         </h3>
 
         {person.qualification && (
-          <div className="flex items-start gap-2 text-[13px] text-slate-700 leading-relaxed">
+          <div className="flex items-start gap-2 text-[13px] text-slate-700 dark:text-zinc-300 leading-relaxed">
             <GraduationCap className={`w-4 h-4 shrink-0 mt-0.5 ${accentClass}`} aria-hidden="true" />
             <p className="text-left">{person.qualification}</p>
           </div>
         )}
 
         {person.researchArea && (
-          <p className="text-[13px] text-slate-600 leading-relaxed pt-1 text-left">
-            <span className="font-semibold text-slate-800">Research Focus:</span>{' '}
+          <p className="text-[13px] text-slate-600 dark:text-zinc-400 leading-relaxed pt-1 text-left">
+            <span className="font-semibold text-slate-800 dark:text-zinc-200">Research Focus:</span>{' '}
             {person.researchArea}
           </p>
         )}
       </div>
 
       {(phones.length > 0 || emails.length > 0) && (
-        <dl className="pt-4 border-t border-stone-200/90 space-y-2.5 text-xs font-mono tabular-nums">
+        <dl className="pt-4 border-t border-stone-200/90 dark:border-zinc-800 space-y-2.5 text-xs font-mono tabular-nums">
           {phones.map((p, idx) => (
             <div key={`${p.value}-${idx}`} className="flex items-center justify-between gap-3">
               <dt className="sr-only">{p.type} phone</dt>
               <dd className="min-w-0">
                 <a
                   href={`tel:${sanitizeTel(p.value)}`}
-                  className="inline-flex items-center gap-1.5 text-slate-900 hover:text-pust-900 transition-colors break-all"
+                  className="inline-flex items-center gap-1.5 text-slate-900 dark:text-zinc-100 hover:text-pust-900 dark:hover:text-emerald-300 transition-colors break-all"
                 >
                   <Phone className={`w-3.5 h-3.5 shrink-0 ${accentClass}`} aria-hidden="true" />
                   {p.value}
                 </a>
               </dd>
-              <span className="font-sans text-[11px] font-medium text-slate-500 shrink-0">
+              <span className="font-sans text-[11px] font-medium text-slate-500 dark:text-zinc-400 shrink-0">
                 {p.type}
               </span>
             </div>
@@ -160,25 +160,25 @@ function PersonnelEntry({
                 <dd className="min-w-0">
                   <a
                     href={`mailto:${em.value}`}
-                    className="inline-flex items-center gap-1.5 text-pust-900 hover:underline min-w-0 break-all"
+                    className="inline-flex items-center gap-1.5 text-pust-900 dark:text-emerald-300 hover:underline min-w-0 break-all"
                   >
                     <Mail className={`w-3.5 h-3.5 shrink-0 ${accentClass}`} aria-hidden="true" />
                     <span className="truncate sm:whitespace-normal">{em.value}</span>
                   </a>
                 </dd>
                 <div className="flex items-center gap-2 shrink-0">
-                  <span className="font-sans text-[11px] font-medium text-slate-500">
+                  <span className="font-sans text-[11px] font-medium text-slate-500 dark:text-zinc-400">
                     {em.type}
                   </span>
                   <button
                     type="button"
                     onClick={() => onCopyEmail(em.value)}
                     aria-label={`Copy ${em.value}`}
-                    className="inline-flex items-center gap-1 px-2 py-1 rounded-md border border-stone-200 bg-white text-[11px] font-sans font-medium text-slate-700 hover:border-pust-700 hover:text-pust-800 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                    className="inline-flex items-center gap-1 px-2 py-1 rounded-md border border-stone-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-[11px] font-sans font-medium text-slate-700 dark:text-zinc-300 hover:border-pust-700 dark:hover:border-emerald-500 hover:text-pust-800 dark:hover:text-emerald-300 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     {isCopied ? (
                       <>
-                        <Check className="w-3 h-3 text-sage-700" aria-hidden="true" />
+                        <Check className="w-3 h-3 text-sage-700 dark:text-emerald-400" aria-hidden="true" />
                         Copied
                       </>
                     ) : (
@@ -230,12 +230,12 @@ export function AdministrationOfficeDossier({
 
   return (
     <MotionReveal>
-      <section className="editable-region rounded-2xl border border-stone-200 bg-white p-6 sm:p-8 space-y-8">
+      <section className="editable-region rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 sm:p-8 space-y-8">
       {/* Office Accession Desk Header & Contact Strip */}
       <div className="space-y-6">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-stone-200 pb-6">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-stone-200 dark:border-zinc-800 pb-6">
           <div className="space-y-1.5">
-            <div className="flex flex-wrap items-center gap-2 text-xs text-slate-600">
+            <div className="flex flex-wrap items-center gap-2 text-xs text-slate-600 dark:text-zinc-400">
               <span className={`font-mono font-semibold tabular-nums ${accent.text}`}>
                 {office.code}
               </span>
@@ -244,13 +244,13 @@ export function AdministrationOfficeDossier({
               {totalPersonnel > 0 && (
                 <>
                   <span aria-hidden="true">·</span>
-                  <span className="font-mono tabular-nums text-slate-700">
+                  <span className="font-mono tabular-nums text-slate-700 dark:text-zinc-300">
                     {totalPersonnel} {totalPersonnel === 1 ? 'Listed Official' : 'Listed Officials'}
                   </span>
                 </>
               )}
             </div>
-            <h2 className="font-serif text-2xl sm:text-3xl font-medium text-slate-950 text-left">
+            <h2 className="font-serif text-2xl sm:text-3xl font-medium text-slate-950 dark:text-zinc-50 text-left">
               {office.name} — Office Desk &amp; Personnel Roster
             </h2>
           </div>
@@ -263,7 +263,7 @@ export function AdministrationOfficeDossier({
             />
             <Link
               href="/administration/all-office"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold bg-[#F4F4F5] border border-stone-300 text-slate-900 hover:border-pust-700 hover:text-pust-800 transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold bg-[var(--app-surface-2)] border border-stone-300 dark:border-zinc-700 text-slate-900 dark:text-zinc-100 hover:border-pust-700 dark:hover:border-emerald-500 hover:text-pust-800 dark:hover:text-emerald-300 transition-colors whitespace-nowrap shrink-0"
             >
               Browse All 33 Offices
               <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -272,11 +272,11 @@ export function AdministrationOfficeDossier({
         </div>
 
         {(office.officeEmail || office.officePhone || office.deskEmail || office.location) && (
-          <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-stone-200 rounded-xl bg-[#F4F4F5] divide-y sm:divide-y-0 sm:divide-x divide-stone-200">
+          <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-stone-200 dark:border-zinc-800 rounded-xl bg-[var(--app-surface-2)] divide-y sm:divide-y-0 sm:divide-x divide-stone-200 dark:divide-zinc-800">
             {office.officeEmail && (
               <div className="px-5 py-4 space-y-1">
-                <dt className="text-xs font-medium text-slate-500">Official Office Email</dt>
-                <dd className="font-mono text-xs font-semibold text-pust-900 break-all">
+                <dt className="text-xs font-medium text-slate-500 dark:text-zinc-400">Official Office Email</dt>
+                <dd className="font-mono text-xs font-semibold text-pust-900 dark:text-emerald-300 break-all">
                   <a href={`mailto:${office.officeEmail}`} className="hover:underline">
                     {office.officeEmail}
                   </a>
@@ -285,9 +285,9 @@ export function AdministrationOfficeDossier({
             )}
             {office.officePhone && (
               <div className="px-5 py-4 space-y-1">
-                <dt className="text-xs font-medium text-slate-500">Office Telephone</dt>
-                <dd className="font-mono text-xs font-semibold text-slate-950 tabular-nums">
-                  <a href={`tel:${sanitizeTel(office.officePhone)}`} className="hover:text-pust-900">
+                <dt className="text-xs font-medium text-slate-500 dark:text-zinc-400">Office Telephone</dt>
+                <dd className="font-mono text-xs font-semibold text-slate-950 dark:text-zinc-50 tabular-nums">
+                  <a href={`tel:${sanitizeTel(office.officePhone)}`} className="hover:text-pust-900 dark:hover:text-emerald-300">
                     {office.officePhone}
                   </a>
                 </dd>
@@ -295,8 +295,8 @@ export function AdministrationOfficeDossier({
             )}
             {office.deskEmail && office.deskEmail !== office.officeEmail && (
               <div className="px-5 py-4 space-y-1">
-                <dt className="text-xs font-medium text-slate-500">Front Desk Email</dt>
-                <dd className="font-mono text-xs font-semibold text-lapis-700 break-all">
+                <dt className="text-xs font-medium text-slate-500 dark:text-zinc-400">Front Desk Email</dt>
+                <dd className="font-mono text-xs font-semibold text-lapis-700 dark:text-blue-400 break-all">
                   <a href={`mailto:${office.deskEmail}`} className="hover:underline">
                     {office.deskEmail}
                   </a>
@@ -305,9 +305,9 @@ export function AdministrationOfficeDossier({
             )}
             {office.location && (
               <div className="px-5 py-4 space-y-1">
-                <dt className="text-xs font-medium text-slate-500">Campus Location</dt>
-                <dd className="text-xs font-medium text-slate-900 flex items-start gap-1.5">
-                  <MapPin className="w-3.5 h-3.5 text-sage-700 shrink-0 mt-0.5" aria-hidden="true" />
+                <dt className="text-xs font-medium text-slate-500 dark:text-zinc-400">Campus Location</dt>
+                <dd className="text-xs font-medium text-slate-900 dark:text-zinc-100 flex items-start gap-1.5">
+                  <MapPin className="w-3.5 h-3.5 text-sage-700 dark:text-emerald-400 shrink-0 mt-0.5" aria-hidden="true" />
                   <span>{office.location}</span>
                 </dd>
               </div>
@@ -319,9 +319,9 @@ export function AdministrationOfficeDossier({
       {/* Head of Office Section */}
       {office.head && (
         <div className="space-y-4">
-          <div className="border-b border-stone-200 pb-3">
+          <div className="border-b border-stone-200 dark:border-zinc-800 pb-3">
             <p className={`text-xs font-semibold ${accent.text}`}>Executive Lead</p>
-            <h3 className="font-serif text-xl font-medium text-slate-950 mt-0.5">
+            <h3 className="font-serif text-xl font-medium text-slate-950 dark:text-zinc-50 mt-0.5">
               Head of Office
             </h3>
           </div>
@@ -341,12 +341,12 @@ export function AdministrationOfficeDossier({
 
       {/* Officers Roster */}
       <div className="space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-stone-200 pb-4">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-stone-200 dark:border-zinc-800 pb-4">
           <div className="space-y-1">
             <p className={`text-xs font-semibold ${accent.text}`}>
               Administrative Staff &amp; Section Wing
             </p>
-            <h3 className="font-serif text-xl sm:text-2xl font-medium text-slate-950">
+            <h3 className="font-serif text-xl sm:text-2xl font-medium text-slate-950 dark:text-zinc-50">
               {office.officersLabel || 'Officers'} ({office.officers.length})
             </h3>
           </div>
@@ -354,7 +354,7 @@ export function AdministrationOfficeDossier({
           {office.officers.length > 4 && (
             <div className="w-full sm:w-72 relative">
               <Search
-                className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+                className="w-4 h-4 text-slate-400 dark:text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
                 aria-hidden="true"
               />
               <input
@@ -364,14 +364,14 @@ export function AdministrationOfficeDossier({
                 onChange={(e) => setRosterQuery(e.target.value)}
                 placeholder="Filter officers by name or role..."
                 aria-label="Filter office officers"
-                className="w-full pl-9 pr-8 py-2 text-xs bg-[#F4F4F5] border border-stone-300 rounded-lg text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-pust-700 focus:bg-white"
+                className="w-full pl-9 pr-8 py-2 text-xs bg-[var(--app-surface-2)] border border-stone-300 dark:border-zinc-700 rounded-lg text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:outline-none focus:border-pust-700 dark:focus:border-emerald-500 focus:bg-white dark:focus:bg-zinc-900"
               />
               {rosterQuery && (
                 <button
                   type="button"
                   onClick={() => setRosterQuery('')}
                   aria-label="Clear officer filter"
-                  className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-700 cursor-pointer"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-slate-400 dark:text-zinc-500 hover:text-slate-700 dark:hover:text-zinc-200 cursor-pointer"
                 >
                   <X className="w-3.5 h-3.5" aria-hidden="true" />
                 </button>
@@ -381,20 +381,20 @@ export function AdministrationOfficeDossier({
         </div>
 
         {office.officers.length === 0 ? (
-          <div className="rounded-xl border border-stone-200 bg-[#F4F4F5] p-6 text-sm text-slate-600">
+          <div className="rounded-xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] p-6 text-sm text-slate-600 dark:text-zinc-400">
             Official section desk inquiries for{' '}
-            <span className="font-medium text-slate-900">{office.name}</span> are coordinated
+            <span className="font-medium text-slate-900 dark:text-zinc-100">{office.name}</span> are coordinated
             through the office contact desk and the central Registrar Registry.
           </div>
         ) : filteredOfficers.length === 0 ? (
-          <div className="rounded-xl border border-stone-200 bg-[#F4F4F5] p-8 text-center space-y-3">
-            <p className="text-sm text-slate-600 text-center">
-              No officer matched <span className="font-medium text-slate-900">“{rosterQuery}”</span>.
+          <div className="rounded-xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] p-8 text-center space-y-3">
+            <p className="text-sm text-slate-600 dark:text-zinc-400 text-center">
+              No officer matched <span className="font-medium text-slate-900 dark:text-zinc-100">“{rosterQuery}”</span>.
             </p>
             <button
               type="button"
               onClick={() => setRosterQuery('')}
-              className="px-4 py-2 text-xs font-semibold rounded-lg border border-stone-300 bg-white text-pust-800 hover:border-pust-700 cursor-pointer"
+              className="px-4 py-2 text-xs font-semibold rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-pust-800 dark:text-emerald-400 hover:border-pust-700 dark:hover:border-emerald-500 cursor-pointer"
             >
               Reset Filter
             </button>
@@ -408,8 +408,8 @@ export function AdministrationOfficeDossier({
                   accentClass={accent.text}
                   surfaceClass={
                     idx % 2 === 0
-                      ? 'bg-white border-stone-200 hover:border-pust-700/45'
-                      : 'bg-[#F4F4F5] border-stone-200 hover:border-pust-700/45'
+                      ? 'bg-white dark:bg-zinc-900 border-stone-200 dark:border-zinc-800 hover:border-pust-700/45 dark:hover:border-emerald-500/45'
+                      : 'bg-[var(--app-surface-2)] border-stone-200 dark:border-zinc-800 hover:border-pust-700/45 dark:hover:border-emerald-500/45'
                   }
                   copiedEmail={copiedEmail}
                   onCopyEmail={onCopyEmail}
@@ -459,17 +459,17 @@ export function AllOfficesDirectory({
     <MotionReveal>
       <section
         id="all-offices-directory"
-        className="editable-region rounded-2xl border border-stone-200 bg-white p-6 sm:p-8 space-y-8"
+        className="editable-region rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 sm:p-8 space-y-8"
       >
-      <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-6 border-b border-stone-200 pb-6">
+      <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-6 border-b border-stone-200 dark:border-zinc-800 pb-6">
         <div className="space-y-1.5 max-w-2xl">
-          <p className="text-xs font-semibold text-pust-800 text-left">
+          <p className="text-xs font-semibold text-pust-800 dark:text-emerald-400 text-left">
             Complete Administrative Registry · {offices.length} Official Offices, Halls &amp; Cells
           </p>
-          <h2 className="font-serif text-2xl sm:text-3xl font-medium text-slate-950">
+          <h2 className="font-serif text-2xl sm:text-3xl font-medium text-slate-950 dark:text-zinc-50">
             Directory of All {offices.length} University Offices
           </h2>
-          <p className="text-sm text-slate-600 leading-relaxed">
+          <p className="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
             Select any administrative office, statutory section, residential hall, or specialized
             cell to inspect direct contact details, leadership, and full officer rosters.
           </p>
@@ -483,7 +483,7 @@ export function AllOfficesDirectory({
           />
           <div className="w-full lg:w-80 relative">
             <Search
-              className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+              className="w-4 h-4 text-slate-400 dark:text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
               aria-hidden="true"
             />
             <input
@@ -493,14 +493,14 @@ export function AllOfficesDirectory({
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search 33 offices, heads, or staff..."
               aria-label="Filter all 33 administration offices"
-              className="w-full pl-10 pr-9 py-2.5 text-sm bg-[#F4F4F5] border border-stone-300 rounded-lg text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-pust-700 focus:bg-white"
+              className="w-full pl-10 pr-9 py-2.5 text-sm bg-[var(--app-surface-2)] border border-stone-300 dark:border-zinc-700 rounded-lg text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:outline-none focus:border-pust-700 dark:focus:border-emerald-500 focus:bg-white dark:focus:bg-zinc-900"
             />
             {query && (
               <button
                 type="button"
                 onClick={() => setQuery('')}
                 aria-label="Clear directory search"
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-700 cursor-pointer"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 dark:text-zinc-500 hover:text-slate-700 dark:hover:text-zinc-200 cursor-pointer"
               >
                 <X className="w-3.5 h-3.5" aria-hidden="true" />
               </button>
@@ -511,7 +511,7 @@ export function AllOfficesDirectory({
 
       {/* Wing Segmented Filter Bar */}
       <div
-        className="flex overflow-x-auto no-scrollbar sm:flex-wrap gap-1 p-1 bg-[#F4F4F5] border border-stone-200 rounded-lg -mx-2 px-2 sm:mx-0 sm:px-1"
+        className="flex overflow-x-auto no-scrollbar sm:flex-wrap gap-1 p-1 bg-[var(--app-surface-2)] border border-stone-200 dark:border-zinc-800 rounded-lg -mx-2 px-2 sm:mx-0 sm:px-1"
         role="group"
         aria-label="Filter administration offices by wing"
       >
@@ -529,7 +529,7 @@ export function AllOfficesDirectory({
               className={`px-3.5 py-2 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 active
                   ? 'bg-pust-700 text-white font-semibold'
-                  : 'text-slate-600 hover:text-slate-950'
+                  : 'text-slate-600 dark:text-zinc-400 hover:text-slate-950 dark:hover:text-zinc-100'
               }`}
             >
               {cat} ({count})
@@ -539,9 +539,9 @@ export function AllOfficesDirectory({
       </div>
 
       {filtered.length === 0 ? (
-        <div className="rounded-xl border border-stone-200 bg-[#F4F4F5] p-10 text-center space-y-3">
-          <p className="text-sm text-slate-600 text-center">
-            No administration office matched <span className="font-medium text-slate-900">“{query}”</span>.
+        <div className="rounded-xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] p-10 text-center space-y-3">
+          <p className="text-sm text-slate-600 dark:text-zinc-400 text-center">
+            No administration office matched <span className="font-medium text-slate-900 dark:text-zinc-100">“{query}”</span>.
           </p>
           <button
             type="button"
@@ -549,7 +549,7 @@ export function AllOfficesDirectory({
               setQuery('');
               setCategory('All');
             }}
-            className="px-4 py-2 text-xs font-semibold rounded-lg border border-stone-300 bg-white text-pust-800 hover:border-pust-700 cursor-pointer"
+            className="px-4 py-2 text-xs font-semibold rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-pust-800 dark:text-emerald-400 hover:border-pust-700 dark:hover:border-emerald-500 cursor-pointer"
           >
             Show All {offices.length} Offices
           </button>
@@ -570,11 +570,11 @@ export function AllOfficesDirectory({
                   <Link
                     href={office.route}
                     className={`group h-full flex flex-col justify-between p-5 rounded-xl border transition-all duration-150 text-left ${
-                      isCurrent ? `${accent.activeBg} ring-1 ring-pust-800/20` : cardSurface
+                      isCurrent ? `${accent.activeBg} ring-1 ring-pust-800/20 dark:ring-emerald-500/25` : cardSurface
                     }`}
                   >
                     <div className="space-y-2.5">
-                      <div className="flex items-center justify-between gap-2 text-xs text-slate-600 font-mono tabular-nums">
+                      <div className="flex items-center justify-between gap-2 text-xs text-slate-600 dark:text-zinc-400 font-mono tabular-nums">
                         <span className={`font-semibold ${accent.text}`}>{office.code}</span>
                         <span>
                           {officerCount > 0
@@ -584,23 +584,23 @@ export function AllOfficesDirectory({
                             : 'Unit Desk'}
                         </span>
                       </div>
-                      <h3 className="font-serif text-lg font-medium text-slate-950 group-hover:text-pust-900 transition-colors leading-snug text-left">
+                      <h3 className="font-serif text-lg font-medium text-slate-950 dark:text-zinc-50 group-hover:text-pust-900 dark:group-hover:text-emerald-300 transition-colors leading-snug text-left">
                         {office.name}
                       </h3>
-                      <p className="text-xs text-slate-600 leading-relaxed line-clamp-2 text-left">
+                      <p className="text-xs text-slate-600 dark:text-zinc-400 leading-relaxed line-clamp-2 text-left">
                         {office.summary}
                       </p>
                     </div>
 
-                    <div className="pt-4 mt-5 border-t border-stone-200/80 space-y-2">
+                    <div className="pt-4 mt-5 border-t border-stone-200/80 dark:border-zinc-800 space-y-2">
                       {office.head && (
-                        <p className="text-xs font-medium text-slate-800 truncate text-left">
+                        <p className="text-xs font-medium text-slate-800 dark:text-zinc-200 truncate text-left">
                           {office.head.name} ·{' '}
-                          <span className="text-slate-600 font-normal">{office.head.designation}</span>
+                          <span className="text-slate-600 dark:text-zinc-400 font-normal">{office.head.designation}</span>
                         </p>
                       )}
                       <div className="flex items-center justify-between gap-2 text-xs">
-                        <span className="font-mono text-[11px] text-slate-600 truncate">
+                        <span className="font-mono text-[11px] text-slate-600 dark:text-zinc-400 truncate">
                           {office.officeEmail || office.officePhone || 'Rajapur Campus'}
                         </span>
                         <span

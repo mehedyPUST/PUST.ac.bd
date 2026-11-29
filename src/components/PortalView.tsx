@@ -23,6 +23,7 @@ import { getAvailableRoleContexts } from '../lib/roleContext';
 import { pustApi } from '../lib/api';
 import { AdminModeSwitch } from './AdminModeSwitch';
 import { PustCrest } from './PustCrest';
+import { ThemeSwitcher } from './ThemeSwitcher';
 import { usePust } from './PustContext';
 import { AdminAuditLogPanel } from './portal/AdminAuditLogPanel';
 import { AdminCmsPanel } from './portal/AdminCmsPanel';
@@ -144,6 +145,8 @@ export function PortalView({
     openCmsDirectory,
     loadStudentDashboard,
     profile,
+    theme,
+    setTheme,
   } = usePust();
 
   const [activeTab, setActiveTab] = useState<PortalTab>('overview');
@@ -154,35 +157,22 @@ export function PortalView({
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [refreshingWorkspace, setRefreshingWorkspace] = useState(false);
-  const [portalDark, setPortalDark] = useState(false);
+  const lastLightThemeRef = useRef<'basic' | 'standard'>('standard');
+  const portalDark = theme === 'dark';
 
   const workspaceTopRef = useRef<HTMLElement>(null);
   const navRailRef = useRef<HTMLElement>(null);
   const notificationsRef = useRef<HTMLDivElement>(null);
   const tabButtonRefs = useRef<Partial<Record<PortalTab, HTMLButtonElement | null>>>({});
 
-  // Restore saved portal dark mode preference safely on client mount
   useEffect(() => {
-    try {
-      const saved = window.localStorage.getItem('pust-portal-dark');
-      if (saved === 'true') {
-        setPortalDark(true);
-      }
-    } catch {
-      // Storage unavailable
+    if (theme === 'basic' || theme === 'standard') {
+      lastLightThemeRef.current = theme;
     }
-  }, []);
+  }, [theme]);
 
   function togglePortalDark() {
-    setPortalDark((prev) => {
-      const next = !prev;
-      try {
-        window.localStorage.setItem('pust-portal-dark', String(next));
-      } catch {
-        // Storage unavailable
-      }
-      return next;
-    });
+    setTheme(theme === 'dark' ? lastLightThemeRef.current : 'dark');
   }
 
   useEffect(() => {
@@ -719,7 +709,7 @@ export function PortalView({
   return (
     <section
       ref={workspaceTopRef}
-      className={`portal-shell flex-1 w-full bg-[#FAFAFA] dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors ${
+      className={`portal-shell flex-1 w-full bg-[var(--app-bg)] dark:bg-zinc-950 text-slate-900 dark:text-zinc-100 transition-colors ${
         portalDark ? 'dark' : ''
       }`}
     >
@@ -981,11 +971,15 @@ export function PortalView({
                 </button>
               )}
 
+              <div className="hidden md:flex items-center">
+                <ThemeSwitcher variant="surface" />
+              </div>
+
               <button
                 type="button"
                 onClick={togglePortalDark}
                 aria-label={portalDark ? 'Switch to light mode' : 'Switch to dark mode'}
-                className="h-8.5 w-8.5 inline-flex items-center justify-center rounded-md border border-stone-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-[#F4F4F5] dark:hover:bg-slate-700 transition-colors cursor-pointer shrink-0"
+                className="h-8.5 w-8.5 inline-flex items-center justify-center rounded-md border border-stone-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-slate-600 dark:text-zinc-300 hover:bg-[#F4F4F5] dark:hover:bg-zinc-700 transition-colors cursor-pointer shrink-0"
               >
                 {portalDark ? (
                   <Sun className="w-4 h-4 text-gold-400" />

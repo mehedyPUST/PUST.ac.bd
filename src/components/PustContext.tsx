@@ -23,6 +23,13 @@ import {
 } from '../lib/departmentNav';
 import { buildStudentClassSchedules } from '../lib/studentDashboard';
 import { getRouteSectionKey, parseRouteFromPath, type AppRoute } from '../lib/routes';
+import {
+  APP_THEME_STORAGE_KEY,
+  DEFAULT_APP_THEME,
+  applyAppTheme,
+  parseAppTheme,
+  type AppTheme,
+} from '../lib/theme';
 import { PageReveal } from './MotionPrimitives';
 import { OfflineIndicator, PwaRegistrar } from './PwaManager';
 import { GoToTopButton, ScrollMarkerBar } from './ScrollControls';
@@ -72,6 +79,8 @@ interface PustContextValue {
   loadingData: boolean;
   dataError: string | null;
   user: AuthUser | null;
+  theme: AppTheme;
+  setTheme: (nextTheme: AppTheme) => void;
   bookmarks: BookmarkRecord[];
   bookmarkedIds: Set<string>;
   bootstrapStatus: BootstrapStatus;
@@ -203,6 +212,7 @@ export function PustShell({
 
   const [activeDepartment, setActiveDepartment] = useState<DepartmentRecord | null>(null);
   const [activeNotice, setActiveNotice] = useState<NoticeRecord | null>(null);
+  const [theme, setThemeState] = useState<AppTheme>(DEFAULT_APP_THEME);
   const [editMode, setEditModeState] = useState(false);
   const [cmsDirectoryOpen, setCmsDirectoryOpen] = useState(false);
   const [editTarget, setEditTarget] = useState<EditModalTarget | null>(null);
@@ -238,6 +248,31 @@ export function PustShell({
       setBookmarks([]);
     }
   }, [userId]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    try {
+      const saved = parseAppTheme(window.localStorage.getItem(APP_THEME_STORAGE_KEY));
+      setThemeState(saved);
+      applyAppTheme(saved);
+    } catch {
+      applyAppTheme(DEFAULT_APP_THEME);
+    }
+  }, []);
+
+  const setTheme = useCallback((nextTheme: AppTheme) => {
+    const valid = parseAppTheme(nextTheme);
+    setThemeState(valid);
+    applyAppTheme(valid);
+    if (typeof window !== 'undefined') {
+      try {
+        window.localStorage.setItem(APP_THEME_STORAGE_KEY, valid);
+        window.localStorage.setItem('pust-portal-dark', String(valid === 'dark'));
+      } catch {
+        // Storage unavailable
+      }
+    }
+  }, []);
 
   const loadStudentDashboard = useCallback(async () => {
     if (!userId || userRole !== 'student') {
@@ -831,6 +866,8 @@ export function PustShell({
       loadingData,
       dataError,
       user,
+      theme,
+      setTheme,
       bookmarks,
       bookmarkedIds,
       bootstrapStatus,
@@ -884,6 +921,8 @@ export function PustShell({
       loadingData,
       dataError,
       user,
+      theme,
+      setTheme,
       bookmarks,
       bookmarkedIds,
       bootstrapStatus,
@@ -924,12 +963,21 @@ export function PustShell({
     ]
   );
 
+  const skeletonBaseColor =
+    theme === 'dark' ? '#27272A' : theme === 'basic' ? '#ECEBE6' : '#F4F4F5';
+  const skeletonHighlightColor =
+    theme === 'dark' ? '#3F3F46' : theme === 'basic' ? '#FAF9F6' : '#FFFFFF';
+
   return (
     <QueryClientProvider client={queryClient}>
-      <SkeletonTheme baseColor="#ECEBE6" highlightColor="#F4F4F5" borderRadius={8}>
+      <SkeletonTheme
+        baseColor={skeletonBaseColor}
+        highlightColor={skeletonHighlightColor}
+        borderRadius={8}
+      >
         <MotionConfig reducedMotion="user">
           <PustContext.Provider value={value}>
-          <div className="min-h-screen flex flex-col bg-transparent text-ink-900">
+          <div className="min-h-screen flex flex-col bg-transparent text-[var(--app-text)]">
             <AnimatePresence>
               {isNavigating && (
                 <motion.div

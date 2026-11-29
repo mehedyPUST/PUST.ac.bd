@@ -56,7 +56,7 @@ export function Footer({ onNavigate }: FooterProps) {
   return (
     <footer
       id="footer"
-      className="editable-region bg-gradient-to-b from-[#18181B] via-[#27272A] to-[#064E3B] text-zinc-100 border-t border-emerald-500/40 print:hidden"
+      className="editable-region bg-[linear-gradient(180deg,var(--app-footer-from),var(--app-footer-via),var(--app-footer-to))] text-zinc-100 border-t border-[var(--app-footer-border)] print:hidden"
     >
       <MotionReveal distance={18} className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8">
         {/* About PUST */}
@@ -219,7 +219,7 @@ export function Footer({ onNavigate }: FooterProps) {
         </div>
       </MotionReveal>
 
-      <div className="border-t border-white/10 bg-zinc-950/75">
+      <div className="border-t border-white/10 bg-[var(--app-footer-bottom)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-zinc-200">
           <p className="text-center sm:text-left">
             {profile ? footerConfig.copyrightText : 'Pabna University of Science and Technology'}

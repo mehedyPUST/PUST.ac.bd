@@ -128,29 +128,29 @@ function PersonProfileCard({
         <div className="flex items-start gap-4">
           <PersonThumbnail person={person} roleCategory={roleCategory} size="sm" />
           <div className="min-w-0 flex-1">
-            <h3 className="font-serif text-lg sm:text-xl font-medium text-slate-900 leading-snug">
+            <h3 className="font-serif text-lg sm:text-xl font-medium text-slate-900 dark:text-zinc-100 leading-snug">
               {onViewPerson ? (
                 <button
                   type="button"
                   onClick={() => onViewPerson(person, roleCategory)}
-                  className="text-left hover:text-pust-900 hover:underline underline-offset-4 cursor-pointer"
+                  className="text-left hover:text-pust-900 dark:hover:text-emerald-400 hover:underline underline-offset-4 cursor-pointer"
                 >
                   {person.name}
                 </button>
               ) : (
                 <Link
                   href={profileHref}
-                  className="hover:text-pust-900 hover:underline underline-offset-4"
+                  className="hover:text-pust-900 dark:hover:text-emerald-400 hover:underline underline-offset-4"
                 >
                   {person.name}
                 </Link>
               )}
             </h3>
-            <p className="text-xs sm:text-sm font-medium text-pust-900 mt-0.5 leading-snug">
+            <p className="text-xs sm:text-sm font-medium text-pust-900 dark:text-emerald-400 mt-0.5 leading-snug">
               {person.designation}
             </p>
             {person.onStudyLeave && (
-              <p className="font-mono text-[11px] text-amber-800 mt-1">
+              <p className="font-mono text-[11px] text-amber-800 dark:text-orange-400 mt-1">
                 Status · On Study Leave
               </p>
             )}
@@ -158,8 +158,8 @@ function PersonProfileCard({
         </div>
 
         {(person.phones.length > 0 || person.emails.length > 0) && (
-          <div className="pt-3 border-t border-slate-200/80 space-y-2">
-            <p className="font-mono text-[11px] uppercase tracking-wider text-slate-500">
+          <div className="pt-3 border-t border-slate-200/80 dark:border-zinc-800 space-y-2">
+            <p className="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-zinc-400">
               Contact Details
             </p>
             <div className="space-y-1.5 text-xs sm:text-[13px]">
@@ -167,12 +167,12 @@ function PersonProfileCard({
                 <div key={`${phone.value}-${idx}`} className="flex items-center justify-between gap-3">
                   <a
                     href={`tel:${sanitizeTelHref(phone.value)}`}
-                    className="inline-flex items-center gap-2 font-mono text-slate-800 hover:text-pust-900 hover:underline tabular-nums min-w-0 truncate"
+                    className="inline-flex items-center gap-2 font-mono text-slate-800 dark:text-zinc-200 hover:text-pust-900 dark:hover:text-emerald-400 hover:underline tabular-nums min-w-0 truncate"
                   >
-                    <Phone className="w-3.5 h-3.5 text-pust-700 shrink-0" />
+                    <Phone className="w-3.5 h-3.5 text-pust-700 dark:text-emerald-400 shrink-0" />
                     <span className="truncate">{phone.value}</span>
                   </a>
-                  <span className="font-mono text-[11px] text-slate-500 shrink-0">
+                  <span className="font-mono text-[11px] text-slate-500 dark:text-zinc-400 shrink-0">
                     ({phone.type})
                   </span>
                 </div>
@@ -181,12 +181,12 @@ function PersonProfileCard({
                 <div key={`${email.value}-${idx}`} className="flex items-center justify-between gap-3">
                   <a
                     href={`mailto:${email.value}`}
-                    className="inline-flex items-center gap-2 font-mono text-slate-800 hover:text-pust-900 hover:underline min-w-0 truncate"
+                    className="inline-flex items-center gap-2 font-mono text-slate-800 dark:text-zinc-200 hover:text-pust-900 dark:hover:text-emerald-400 hover:underline min-w-0 truncate"
                   >
-                    <Mail className="w-3.5 h-3.5 text-lapis-700 shrink-0" />
+                    <Mail className="w-3.5 h-3.5 text-lapis-700 dark:text-blue-400 shrink-0" />
                     <span className="truncate">{email.value}</span>
                   </a>
-                  <span className="font-mono text-[11px] text-slate-500 shrink-0">
+                  <span className="font-mono text-[11px] text-slate-500 dark:text-zinc-400 shrink-0">
                     ({email.type})
                   </span>
                 </div>
@@ -196,31 +196,31 @@ function PersonProfileCard({
         )}
 
         {hasPersonalInfo && (
-          <div className="pt-3 border-t border-slate-200/80 space-y-2">
-            <p className="font-mono text-[11px] uppercase tracking-wider text-slate-500">
+          <div className="pt-3 border-t border-slate-200/80 dark:border-zinc-800 space-y-2">
+            <p className="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-zinc-400">
               Academic &amp; Research Snapshot
             </p>
             <dl className="space-y-1.5 text-xs sm:text-[13px]">
               {person.qualification && (
                 <div className="flex flex-col sm:flex-row sm:justify-between gap-0.5 sm:gap-4">
-                  <dt className="text-slate-500 shrink-0">Qualification</dt>
-                  <dd className="text-slate-800 sm:text-right leading-relaxed line-clamp-2">
+                  <dt className="text-slate-500 dark:text-zinc-400 shrink-0">Qualification</dt>
+                  <dd className="text-slate-800 dark:text-zinc-200 sm:text-right leading-relaxed line-clamp-2">
                     {person.qualification}
                   </dd>
                 </div>
               )}
               {person.researchArea && (
                 <div className="flex flex-col sm:flex-row sm:justify-between gap-0.5 sm:gap-4">
-                  <dt className="text-slate-500 shrink-0">Research Area</dt>
-                  <dd className="text-slate-800 sm:text-right leading-relaxed line-clamp-2">
+                  <dt className="text-slate-500 dark:text-zinc-400 shrink-0">Research Area</dt>
+                  <dd className="text-slate-800 dark:text-zinc-200 sm:text-right leading-relaxed line-clamp-2">
                     {person.researchArea}
                   </dd>
                 </div>
               )}
               {person.totalPublications !== undefined && (
                 <div className="flex items-center justify-between gap-4 pt-1">
-                  <dt className="text-slate-500">Total Publications</dt>
-                  <dd className="font-mono font-semibold text-pust-900 tabular-nums">
+                  <dt className="text-slate-500 dark:text-zinc-400">Total Publications</dt>
+                  <dd className="font-mono font-semibold text-pust-900 dark:text-emerald-400 tabular-nums">
                     {person.totalPublications}
                   </dd>
                 </div>
@@ -230,8 +230,8 @@ function PersonProfileCard({
         )}
       </div>
 
-      <div className="pt-3 border-t border-slate-200/80 flex items-center justify-between gap-2.5">
-        <span className="font-mono text-[11px] text-slate-500 truncate">{roleCategory}</span>
+      <div className="pt-3 border-t border-slate-200/80 dark:border-zinc-800 flex items-center justify-between gap-2.5">
+        <span className="font-mono text-[11px] text-slate-500 dark:text-zinc-400 truncate">{roleCategory}</span>
         <div className="flex items-center gap-2 shrink-0 flex-wrap justify-end">
           {canEdit && onAddAsUser && (
             <button
@@ -258,7 +258,7 @@ function PersonProfileCard({
               onClick={() => onSharePerson(person, roleCategory)}
               aria-label={`Share ${person.name} profile QR code`}
               title="Share Profile & Save Contact QR"
-              className="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-lg text-xs font-medium bg-[#F4F4F5] border border-stone-300 text-slate-800 hover:border-pust-700 hover:text-pust-800 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-lg text-xs font-medium bg-[var(--app-surface-2)] border border-stone-300 dark:border-zinc-700 text-slate-800 dark:text-zinc-200 hover:border-pust-700 dark:hover:border-emerald-500 hover:text-pust-800 dark:hover:text-emerald-400 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <QrCode className="w-3.5 h-3.5 shrink-0" />
               <span className="hidden sm:inline">Share</span>
@@ -268,7 +268,7 @@ function PersonProfileCard({
             <button
               type="button"
               onClick={() => onViewPerson(person, roleCategory)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-white border border-pust-800/30 text-pust-900 hover:bg-pust-900 hover:text-white hover:border-pust-900 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-white dark:bg-zinc-900 border border-pust-800/30 dark:border-emerald-500/40 text-pust-900 dark:text-emerald-400 hover:bg-pust-900 hover:text-white hover:border-pust-900 dark:hover:bg-emerald-600 dark:hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <UserRound className="w-3.5 h-3.5 shrink-0" />
               View Profile
@@ -277,7 +277,7 @@ function PersonProfileCard({
           ) : (
             <Link
               href={profileHref}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-white border border-pust-800/30 text-pust-900 hover:bg-pust-900 hover:text-white hover:border-pust-900 transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-white dark:bg-zinc-900 border border-pust-800/30 dark:border-emerald-500/40 text-pust-900 dark:text-emerald-400 hover:bg-pust-900 hover:text-white hover:border-pust-900 dark:hover:bg-emerald-600 dark:hover:text-white transition-colors whitespace-nowrap shrink-0"
             >
               <UserRound className="w-3.5 h-3.5 shrink-0" />
               View Profile
@@ -443,10 +443,10 @@ export function DepartmentDetailView({
 
   if (!department) {
     return (
-      <main className="flex-1 bg-[#FAFAFA]">
+      <main className="flex-1 bg-[var(--app-bg)]">
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 text-center space-y-4">
-          <h1 className="font-serif text-3xl font-medium text-slate-900">Department Not Found</h1>
-          <p className="text-sm text-slate-600">
+          <h1 className="font-serif text-3xl font-medium text-slate-900 dark:text-zinc-100">Department Not Found</h1>
+          <p className="text-sm text-slate-600 dark:text-zinc-400">
             The requested department record ({normalizedCode}) is unavailable.
           </p>
           <Link
@@ -534,7 +534,7 @@ export function DepartmentDetailView({
   }
 
   return (
-    <main className="flex-1 bg-[#FAFAFA]">
+    <main className="flex-1 bg-[var(--app-bg)]">
       {activeTab === 'overview' ? (
         <>
           {/* 1. Architectural Departmental Hero Cover Banner */}
@@ -549,7 +549,7 @@ export function DepartmentDetailView({
                 className="w-full h-full object-cover opacity-45"
                 priority
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#190203]/95 via-[#2B0406]/82 to-[#190203]/68" />
+              <div className="absolute inset-0 bg-gradient-to-t from-pust-950/95 via-pust-950/82 to-pust-950/68" />
             </div>
 
             <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 lg:py-14 space-y-6">
@@ -627,55 +627,55 @@ export function DepartmentDetailView({
           </header>
 
           {/* 2. Full-Width 4-Column Departmental Key Fact Ribbon */}
-          <div className="bg-white border-b border-stone-200">
-            <dl className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-stone-200">
+          <div className="bg-white dark:bg-zinc-900 border-b border-stone-200 dark:border-zinc-800">
+            <dl className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-stone-200 dark:divide-zinc-800">
               <div className="py-4 pr-4 sm:px-5 first:sm:pl-0">
-                <dt className="font-mono text-[11px] uppercase tracking-wider text-slate-500">
+                <dt className="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-zinc-400">
                   Established
                 </dt>
-                <dd className="font-serif text-xl sm:text-2xl font-semibold text-slate-950 tabular-nums mt-0.5">
+                <dd className="font-serif text-xl sm:text-2xl font-semibold text-slate-950 dark:text-zinc-100 tabular-nums mt-0.5">
                   {department.established}
                 </dd>
-                <p className="font-mono text-[11px] text-pust-800 mt-0.5 tabular-nums">
+                <p className="font-mono text-[11px] text-pust-800 dark:text-emerald-400 mt-0.5 tabular-nums">
                   {department.officialCode ? `Code ${department.officialCode} · ` : ''}
                   {department.code}
                 </p>
               </div>
 
               <div className="py-4 pl-4 sm:px-5">
-                <dt className="font-mono text-[11px] uppercase tracking-wider text-slate-500">
+                <dt className="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-zinc-400">
                   Academic Personnel
                 </dt>
-                <dd className="font-serif text-xl sm:text-2xl font-semibold text-slate-950 tabular-nums mt-0.5">
+                <dd className="font-serif text-xl sm:text-2xl font-semibold text-slate-950 dark:text-zinc-100 tabular-nums mt-0.5">
                   {teacherTotal} Teachers
                 </dd>
-                <p className="font-mono text-[11px] text-lapis-800 mt-0.5 tabular-nums">
+                <p className="font-mono text-[11px] text-lapis-800 dark:text-blue-400 mt-0.5 tabular-nums">
                   {officers.length} Departmental {officers.length === 1 ? 'Officer' : 'Officers'}
                 </p>
               </div>
 
               <div className="py-4 pr-4 sm:px-5">
-                <dt className="font-mono text-[11px] uppercase tracking-wider text-slate-500">
+                <dt className="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-zinc-400">
                   Undergraduate Intake
                 </dt>
-                <dd className="font-serif text-xl sm:text-2xl font-semibold text-slate-950 tabular-nums mt-0.5">
+                <dd className="font-serif text-xl sm:text-2xl font-semibold text-slate-950 dark:text-zinc-100 tabular-nums mt-0.5">
                   {department.intakeSeats} Seats
                 </dd>
-                <p className="font-mono text-[11px] text-slate-600 mt-0.5 truncate">
+                <p className="font-mono text-[11px] text-slate-600 dark:text-zinc-400 mt-0.5 truncate">
                   {department.degrees.join(' · ')}
                 </p>
               </div>
 
               <div className="py-4 pl-4 sm:px-5">
-                <dt className="font-mono text-[11px] uppercase tracking-wider text-slate-500">
+                <dt className="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-zinc-400">
                   Research &amp; Laboratories
                 </dt>
-                <dd className="font-serif text-xl sm:text-2xl font-semibold text-slate-950 tabular-nums mt-0.5">
+                <dd className="font-serif text-xl sm:text-2xl font-semibold text-slate-950 dark:text-zinc-100 tabular-nums mt-0.5">
                   {department.researchTotal !== undefined
                     ? `${department.researchTotal.toLocaleString('en-US')} Works`
                     : `${deptPublications.length} Indexed`}
                 </dd>
-                <p className="font-mono text-[11px] text-sage-800 mt-0.5 tabular-nums">
+                <p className="font-mono text-[11px] text-sage-800 dark:text-emerald-400 mt-0.5 tabular-nums">
                   {department.laboratories.length} Academic Laboratories
                 </p>
               </div>
@@ -736,11 +736,11 @@ export function DepartmentDetailView({
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                 <div className="lg:col-span-8 space-y-8">
                   {/* Message from the Chairman */}
-                  <MotionReveal className="rounded-2xl border border-stone-200 bg-white overflow-hidden">
-                    <div className="px-6 py-4 bg-[#F4F4F5] border-b border-stone-200 flex flex-wrap items-center justify-between gap-3">
+                  <MotionReveal className="rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 overflow-hidden">
+                    <div className="px-6 py-4 bg-[var(--app-surface-2)] border-b border-stone-200 dark:border-zinc-800 flex flex-wrap items-center justify-between gap-3">
                       <div className="flex items-center gap-2">
-                        <UserRound className="w-4 h-4 text-pust-800 shrink-0" />
-                        <p className="font-mono text-xs uppercase tracking-widest font-semibold text-pust-800">
+                        <UserRound className="w-4 h-4 text-pust-800 dark:text-emerald-400 shrink-0" />
+                        <p className="font-mono text-xs uppercase tracking-widest font-semibold text-pust-800 dark:text-emerald-400">
                           From the Chairman&apos;s Desk
                         </p>
                       </div>
@@ -767,7 +767,7 @@ export function DepartmentDetailView({
                         <button
                           type="button"
                           onClick={() => setShareTarget({ person: chairman, roleCategory: 'Chairman' })}
-                          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-white border border-stone-300 text-slate-800 hover:border-pust-800 hover:text-pust-900 transition-colors cursor-pointer"
+                          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-zinc-800 border border-stone-300 dark:border-zinc-700 text-slate-800 dark:text-zinc-200 hover:border-pust-800 dark:hover:border-emerald-400 hover:text-pust-900 dark:hover:text-emerald-300 transition-colors cursor-pointer"
                         >
                           <QrCode className="w-3.5 h-3.5" />
                           Share QR
@@ -786,34 +786,34 @@ export function DepartmentDetailView({
                     </div>
 
                     <div className="p-6 sm:p-7 space-y-6">
-                      <div className="flex flex-col sm:flex-row sm:items-center gap-5 pb-5 border-b border-stone-200">
+                      <div className="flex flex-col sm:flex-row sm:items-center gap-5 pb-5 border-b border-stone-200 dark:border-zinc-800">
                         <PersonThumbnail person={chairman} roleCategory="Chairman" size="lg" />
                         <div className="min-w-0 space-y-1">
-                          <h2 className="font-serif text-xl sm:text-2xl font-semibold text-slate-950 leading-snug">
+                          <h2 className="font-serif text-xl sm:text-2xl font-semibold text-slate-950 dark:text-zinc-100 leading-snug">
                             <button
                               type="button"
                               onClick={() =>
                                 setProfileModalTarget({ person: chairman, roleCategory: 'Chairman' })
                               }
-                              className="text-left hover:text-pust-900 hover:underline underline-offset-4 cursor-pointer"
+                              className="text-left hover:text-pust-900 dark:hover:text-emerald-400 hover:underline underline-offset-4 cursor-pointer"
                             >
                               {chairman.name}
                             </button>
                           </h2>
-                          <p className="text-sm font-medium text-pust-900">
+                          <p className="text-sm font-medium text-pust-900 dark:text-emerald-400">
                             {chairman.designation}
                             {department.chairmanSince && (
-                              <span className="font-mono text-xs text-slate-600 font-normal ml-2 tabular-nums">
+                              <span className="font-mono text-xs text-slate-600 dark:text-zinc-400 font-normal ml-2 tabular-nums">
                                 · Since {department.chairmanSince}
                               </span>
                             )}
                           </p>
                           {chairman.qualification && (
-                            <p className="text-xs text-slate-600 leading-relaxed">
+                            <p className="text-xs text-slate-600 dark:text-zinc-400 leading-relaxed">
                               {chairman.qualification}
                             </p>
                           )}
-                          <div className="pt-1.5 flex flex-col gap-1.5 font-mono text-xs text-slate-700 tabular-nums">
+                          <div className="pt-1.5 flex flex-col gap-1.5 font-mono text-xs text-slate-700 dark:text-zinc-300 tabular-nums">
                             {(() => {
                               const emailList = chairman.emails || [];
                               const officialEmail =
@@ -834,12 +834,12 @@ export function DepartmentDetailView({
                                   {officialEmail ? (
                                     <a
                                       href={`mailto:${officialEmail}`}
-                                      className="inline-flex items-center gap-1.5 text-lapis-900 hover:text-pust-900 hover:underline w-fit max-w-full"
+                                      className="inline-flex items-center gap-1.5 text-lapis-900 dark:text-blue-400 hover:text-pust-900 dark:hover:text-emerald-300 hover:underline w-fit max-w-full"
                                       title="Official email — Chairman's Desk"
                                     >
                                       <Mail className="w-3.5 h-3.5 shrink-0" />
                                       <span className="truncate">
-                                        <span className="text-slate-500 font-sans text-[11px] mr-1.5 not-italic">
+                                        <span className="text-slate-500 dark:text-zinc-400 font-sans text-[11px] mr-1.5 not-italic">
                                           Official email
                                         </span>
                                         {officialEmail}
@@ -849,9 +849,9 @@ export function DepartmentDetailView({
                                   {officialPhone ? (
                                     <a
                                       href={`tel:${sanitizeTelHref(officialPhone)}`}
-                                      className="inline-flex items-center gap-1.5 hover:text-pust-900 hover:underline w-fit"
+                                      className="inline-flex items-center gap-1.5 hover:text-pust-900 dark:hover:text-emerald-300 hover:underline w-fit"
                                     >
-                                      <Phone className="w-3.5 h-3.5 text-pust-700 shrink-0" />
+                                      <Phone className="w-3.5 h-3.5 text-pust-700 dark:text-emerald-400 shrink-0" />
                                       {officialPhone}
                                     </a>
                                   ) : null}
@@ -863,7 +863,7 @@ export function DepartmentDetailView({
                       </div>
 
                       <div className="space-y-3.5">
-                        <h3 className="font-serif text-lg font-medium text-slate-950">
+                        <h3 className="font-serif text-lg font-medium text-slate-950 dark:text-zinc-100">
                           Message from the Chairman
                         </h3>
                         {chairmanMessageParagraphs.map((para, idx) => (
@@ -871,8 +871,8 @@ export function DepartmentDetailView({
                             key={idx}
                             className={`text-sm sm:text-[15px] leading-[1.76] prose-justify ${
                               idx === chairmanMessageParagraphs.length - 1
-                                ? 'font-serif italic font-medium text-pust-900 pt-1'
-                                : 'text-slate-700'
+                                ? 'font-serif italic font-medium text-pust-900 dark:text-emerald-400 pt-1'
+                                : 'text-slate-700 dark:text-zinc-300'
                             }`}
                           >
                             {para}
@@ -881,36 +881,36 @@ export function DepartmentDetailView({
                       </div>
 
                       {department.chairmanHistory && department.chairmanHistory.length > 0 && (
-                        <div className="pt-5 border-t border-stone-200 space-y-3">
+                        <div className="pt-5 border-t border-stone-200 dark:border-zinc-800 space-y-3">
                           <div className="flex flex-wrap items-center justify-between gap-2">
-                            <h3 className="font-serif text-base font-medium text-slate-950">
+                            <h3 className="font-serif text-base font-medium text-slate-950 dark:text-zinc-100">
                               Former Chairmen &amp; Tenure History
                             </h3>
-                            <span className="font-mono text-[11px] text-slate-500 tabular-nums">
+                            <span className="font-mono text-[11px] text-slate-500 dark:text-zinc-400 tabular-nums">
                               {department.chairmanHistory.length}{' '}
                               {department.chairmanHistory.length === 1 ? 'Record' : 'Records'}
                             </span>
                           </div>
-                          <div className="divide-y divide-stone-200 rounded-xl border border-stone-200 bg-[#F4F4F5]">
+                          <div className="divide-y divide-stone-200 dark:divide-zinc-800 rounded-xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)]">
                             {department.chairmanHistory.map((entry) => (
                               <div
                                 key={entry.id}
                                 className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs"
                               >
                                 <div className="min-w-0">
-                                  <p className="font-semibold text-slate-950">{entry.name}</p>
+                                  <p className="font-semibold text-slate-950 dark:text-zinc-100">{entry.name}</p>
                                   {entry.designation && (
-                                    <p className="text-[11px] text-slate-600">{entry.designation}</p>
+                                    <p className="text-[11px] text-slate-600 dark:text-zinc-400">{entry.designation}</p>
                                   )}
                                 </div>
                                 <div className="sm:text-right shrink-0">
-                                  <p className="font-mono text-[11px] font-medium text-pust-900 tabular-nums">
+                                  <p className="font-mono text-[11px] font-medium text-pust-900 dark:text-emerald-400 tabular-nums">
                                     {entry.startedAt
                                       ? `${entry.startedAt} — ${entry.endedAt}`
                                       : `Ended ${entry.endedAt}`}
                                   </p>
                                   {entry.note && (
-                                    <p className="text-[11px] text-slate-500">{entry.note}</p>
+                                    <p className="text-[11px] text-slate-500 dark:text-zinc-400">{entry.note}</p>
                                   )}
                                 </div>
                               </div>
@@ -922,13 +922,13 @@ export function DepartmentDetailView({
                   </MotionReveal>
 
                   {/* About & Vision / Mission */}
-                  <MotionReveal className="editable-region rounded-2xl border border-stone-200 bg-white p-6 sm:p-7 space-y-6">
-                    <div className="pb-3 border-b border-stone-200 flex flex-wrap items-center justify-between gap-2">
+                  <MotionReveal className="editable-region rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 sm:p-7 space-y-6">
+                    <div className="pb-3 border-b border-stone-200 dark:border-zinc-800 flex flex-wrap items-center justify-between gap-2">
                       <div>
-                        <p className="font-mono text-xs uppercase tracking-widest font-semibold text-lapis-800">
+                        <p className="font-mono text-xs uppercase tracking-widest font-semibold text-lapis-800 dark:text-blue-400">
                           Departmental Mandate &amp; Academic Scope
                         </p>
-                        <h2 className="font-serif text-2xl font-semibold text-slate-950 mt-0.5">
+                        <h2 className="font-serif text-2xl font-semibold text-slate-950 dark:text-zinc-100 mt-0.5">
                           About Department of {department.name}
                         </h2>
                       </div>
@@ -940,13 +940,13 @@ export function DepartmentDetailView({
                             onClick={() => openEditModal({ kind: 'department', department })}
                           />
                         )}
-                        <span className="font-mono text-xs text-slate-500 tabular-nums">
+                        <span className="font-mono text-xs text-slate-500 dark:text-zinc-400 tabular-nums">
                           Est. {department.established}
                         </span>
                       </div>
                     </div>
 
-                    <p className="flow-root prose-justify text-[15px] leading-[1.78] text-slate-800 first-letter:font-serif first-letter:text-5xl first-letter:font-semibold first-letter:float-left first-letter:mr-3 first-letter:leading-[0.86] first-letter:text-pust-800">
+                    <p className="flow-root prose-justify text-[15px] leading-[1.78] text-slate-800 dark:text-zinc-200 first-letter:font-serif first-letter:text-5xl first-letter:font-semibold first-letter:float-left first-letter:mr-3 first-letter:leading-[0.86] first-letter:text-pust-800 dark:first-letter:text-emerald-400">
                       {department.summary} Operating within the {department.faculty} at Pabna
                       University of Science and Technology, the department integrates structured
                       classroom instruction, laboratory experimentation, and supervised thesis
@@ -954,26 +954,26 @@ export function DepartmentDetailView({
                     </p>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 items-stretch">
-                      <div className="rounded-xl border border-stone-200 bg-[#F4F4F5] p-5 space-y-2.5 flex flex-col">
-                        <div className="flex items-center gap-2 text-pust-800">
+                      <div className="rounded-xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] p-5 space-y-2.5 flex flex-col">
+                        <div className="flex items-center gap-2 text-pust-800 dark:text-emerald-400">
                           <Compass className="w-4 h-4 shrink-0" />
                           <h3 className="font-mono text-xs uppercase tracking-widest font-semibold">
                             Vision
                           </h3>
                         </div>
-                        <p className="text-xs sm:text-[13.5px] text-slate-700 leading-relaxed prose-justify">
+                        <p className="text-xs sm:text-[13.5px] text-slate-700 dark:text-zinc-300 leading-relaxed prose-justify">
                           {visionStatement}
                         </p>
                       </div>
 
-                      <div className="rounded-xl border border-lapis-200/80 bg-[#F3F6FA] p-5 space-y-2.5 flex flex-col">
-                        <div className="flex items-center gap-2 text-lapis-800">
+                      <div className="rounded-xl border border-lapis-200/80 dark:border-blue-800/50 bg-lapis-50/70 dark:bg-blue-950/30 p-5 space-y-2.5 flex flex-col">
+                        <div className="flex items-center gap-2 text-lapis-800 dark:text-blue-400">
                           <Target className="w-4 h-4 shrink-0" />
                           <h3 className="font-mono text-xs uppercase tracking-widest font-semibold">
                             Mission
                           </h3>
                         </div>
-                        <ul className="space-y-2 text-xs sm:text-[13.5px] text-slate-700 leading-relaxed list-disc pl-4 prose-justify">
+                        <ul className="space-y-2 text-xs sm:text-[13.5px] text-slate-700 dark:text-zinc-300 leading-relaxed list-disc pl-4 prose-justify">
                           {missionPoints.map((point, idx) => (
                             <li key={idx}>{point}</li>
                           ))}
@@ -986,7 +986,7 @@ export function DepartmentDetailView({
                 {/* Right Sidebar: Departmental Notice Board + Department at a Glance + Quick Portal Links */}
                 <aside className="lg:col-span-4 space-y-6">
                   {/* Signature Right-Rail Notice Board */}
-                  <MotionReveal className="rounded-2xl border border-stone-200 bg-white overflow-hidden">
+                  <MotionReveal className="rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 overflow-hidden">
                     <div className="px-5 py-3.5 bg-pust-950 text-white flex items-center justify-between gap-3">
                       <div className="flex items-center gap-2">
                         <FileText className="w-4 h-4 text-gold-300 shrink-0" />
@@ -998,7 +998,7 @@ export function DepartmentDetailView({
                     </div>
 
                     {canAdminEdit && (
-                      <div className="px-5 py-2.5 bg-[#F4F4F5] border-b border-stone-200 flex justify-end">
+                      <div className="px-5 py-2.5 bg-[var(--app-surface-2)] border-b border-stone-200 dark:border-zinc-800 flex justify-end">
                         <EditTriggerButton
                           icon="add"
                           label="Post Department Notice"
@@ -1015,44 +1015,44 @@ export function DepartmentDetailView({
                     )}
 
                     {deptNotices.length === 0 ? (
-                      <div className="p-5 text-xs text-slate-600 leading-relaxed">
+                      <div className="p-5 text-xs text-slate-600 dark:text-zinc-400 leading-relaxed">
                         No active notices are currently published under {department.code}.
                       </div>
                     ) : (
-                      <div className="divide-y divide-stone-200">
+                      <div className="divide-y divide-stone-200 dark:divide-zinc-800">
                         {deptNotices.slice(0, 5).map((notice) => (
                           <button
                             key={notice.id}
                             type="button"
                             onClick={() => setActiveNotice(notice)}
-                            className="w-full text-left px-5 py-3.5 hover:bg-[#F4F4F5] transition-colors flex items-start justify-between gap-3 cursor-pointer group"
+                            className="w-full text-left px-5 py-3.5 hover:bg-[var(--app-surface-2)] transition-colors flex items-start justify-between gap-3 cursor-pointer group"
                           >
                             <div className="min-w-0 space-y-1">
-                              <p className="font-mono text-[11px] text-pust-800 tabular-nums text-left">
+                              <p className="font-mono text-[11px] text-pust-800 dark:text-emerald-400 tabular-nums text-left">
                                 {notice.publishedAt} · {notice.category}
                               </p>
-                              <h3 className="font-serif text-sm font-medium text-slate-900 group-hover:text-pust-900 leading-snug line-clamp-2 text-left [text-wrap:pretty]">
+                              <h3 className="font-serif text-sm font-medium text-slate-900 dark:text-zinc-100 group-hover:text-pust-900 dark:group-hover:text-emerald-300 leading-snug line-clamp-2 text-left [text-wrap:pretty]">
                                 {notice.title}
                               </h3>
                             </div>
-                            <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-pust-800 group-hover:translate-x-0.5 transition-all shrink-0 mt-1" />
+                            <ArrowRight className="w-3.5 h-3.5 text-slate-400 dark:text-zinc-500 group-hover:text-pust-800 dark:group-hover:text-emerald-400 group-hover:translate-x-0.5 transition-all shrink-0 mt-1" />
                           </button>
                         ))}
                       </div>
                     )}
 
-                    <div className="px-5 py-3 bg-[#F4F4F5] border-t border-stone-200 flex items-center justify-between gap-2 text-xs">
+                    <div className="px-5 py-3 bg-[var(--app-surface-2)] border-t border-stone-200 dark:border-zinc-800 flex items-center justify-between gap-2 text-xs">
                       <button
                         type="button"
                         onClick={() => switchDepartmentTab('notices')}
-                        className="font-semibold text-pust-900 hover:underline inline-flex items-center gap-1 cursor-pointer"
+                        className="font-semibold text-pust-900 dark:text-emerald-400 hover:underline inline-flex items-center gap-1 cursor-pointer"
                       >
                         All Dept Notices
                         <ArrowRight className="w-3.5 h-3.5" />
                       </button>
                       <Link
                         href="/notices"
-                        className="font-medium text-slate-600 hover:text-pust-900 hover:underline"
+                        className="font-medium text-slate-600 dark:text-zinc-400 hover:text-pust-900 dark:hover:text-emerald-400 hover:underline"
                       >
                         Central Board
                       </Link>
@@ -1062,29 +1062,29 @@ export function DepartmentDetailView({
                   {/* Department Contact & Quick Directory */}
                   <MotionReveal
                     delay={0.05}
-                    className="rounded-2xl border border-stone-200 bg-white p-5 space-y-4"
+                    className="rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 space-y-4"
                   >
-                    <div className="flex items-center gap-2 pb-2.5 border-b border-stone-200">
-                      <Building2 className="w-4 h-4 text-pust-800 shrink-0" />
-                      <h2 className="font-mono text-xs uppercase tracking-widest font-semibold text-pust-800">
+                    <div className="flex items-center gap-2 pb-2.5 border-b border-stone-200 dark:border-zinc-800">
+                      <Building2 className="w-4 h-4 text-pust-800 dark:text-emerald-400 shrink-0" />
+                      <h2 className="font-mono text-xs uppercase tracking-widest font-semibold text-pust-800 dark:text-emerald-400">
                         Department Office
                       </h2>
                     </div>
 
-                    <dl className="divide-y divide-stone-200 text-xs">
+                    <dl className="divide-y divide-stone-200 dark:divide-zinc-800 text-xs">
                       <div className="py-2.5 flex justify-between gap-3">
-                        <dt className="text-slate-600">Location</dt>
-                        <dd className="font-medium text-slate-900 text-right">
+                        <dt className="text-slate-600 dark:text-zinc-400">Location</dt>
+                        <dd className="font-medium text-slate-900 dark:text-zinc-100 text-right">
                           {department.building}, Rajapur
                         </dd>
                       </div>
                       {department.contactPhone && (
                         <div className="py-2.5 flex justify-between gap-3">
-                          <dt className="text-slate-600">Office Phone</dt>
-                          <dd className="font-mono font-semibold text-slate-900 tabular-nums text-right">
+                          <dt className="text-slate-600 dark:text-zinc-400">Office Phone</dt>
+                          <dd className="font-mono font-semibold text-slate-900 dark:text-zinc-100 tabular-nums text-right">
                             <a
                               href={`tel:${sanitizeTelHref(department.contactPhone)}`}
-                              className="hover:text-pust-800 hover:underline"
+                              className="hover:text-pust-800 dark:hover:text-emerald-400 hover:underline"
                             >
                               {department.contactPhone}
                             </a>
@@ -1094,15 +1094,15 @@ export function DepartmentDetailView({
                       {department.contactEmail && (
                         <div className="py-2.5 space-y-1.5">
                           <div className="flex items-center justify-between gap-2">
-                            <dt className="text-slate-600">Office Email</dt>
+                            <dt className="text-slate-600 dark:text-zinc-400">Office Email</dt>
                             <button
                               type="button"
                               onClick={() => handleCopyDeptEmail(department.contactEmail!)}
-                              className="inline-flex items-center gap-1 px-2 py-0.5 rounded border border-stone-200 bg-[#F4F4F5] text-[10px] font-medium text-slate-700 hover:border-pust-800 cursor-pointer"
+                              className="inline-flex items-center gap-1 px-2 py-0.5 rounded border border-stone-200 dark:border-zinc-700 bg-[var(--app-surface-2)] text-[10px] font-medium text-slate-700 dark:text-zinc-200 hover:border-pust-800 dark:hover:border-emerald-400 cursor-pointer"
                             >
                               {copiedEmail ? (
                                 <>
-                                  <Check className="w-3 h-3 text-emerald-700" />
+                                  <Check className="w-3 h-3 text-emerald-700 dark:text-emerald-400" />
                                   Copied
                                 </>
                               ) : (
@@ -1113,10 +1113,10 @@ export function DepartmentDetailView({
                               )}
                             </button>
                           </div>
-                          <dd className="font-mono font-semibold text-lapis-900 break-all">
+                          <dd className="font-mono font-semibold text-lapis-900 dark:text-blue-400 break-all">
                             <a
                               href={`mailto:${department.contactEmail}`}
-                              className="hover:text-pust-900 hover:underline"
+                              className="hover:text-pust-900 dark:hover:text-emerald-300 hover:underline"
                             >
                               {department.contactEmail}
                             </a>
@@ -1124,8 +1124,8 @@ export function DepartmentDetailView({
                         </div>
                       )}
                       <div className="py-2.5 flex justify-between gap-3">
-                        <dt className="text-slate-600">Degrees Offered</dt>
-                        <dd className="font-medium text-slate-900 text-right">
+                        <dt className="text-slate-600 dark:text-zinc-400">Degrees Offered</dt>
+                        <dd className="font-medium text-slate-900 dark:text-zinc-100 text-right">
                           {department.degrees.join(' · ')}
                         </dd>
                       </div>
@@ -1135,26 +1135,26 @@ export function DepartmentDetailView({
                       <button
                         type="button"
                         onClick={() => switchDepartmentTab('faculty')}
-                        className="w-full px-3.5 py-2.5 rounded-lg bg-[#F4F4F5] border border-stone-200 hover:border-pust-700/50 text-xs font-semibold text-slate-900 flex items-center justify-between cursor-pointer transition-colors"
+                        className="w-full px-3.5 py-2.5 rounded-lg bg-[var(--app-surface-2)] border border-stone-200 dark:border-zinc-700 hover:border-pust-700/50 dark:hover:border-emerald-500/50 text-xs font-semibold text-slate-900 dark:text-zinc-100 flex items-center justify-between cursor-pointer transition-colors"
                       >
                         <span>Faculty Directory ({totalRosterCount})</span>
-                        <ArrowRight className="w-3.5 h-3.5 text-pust-700" />
+                        <ArrowRight className="w-3.5 h-3.5 text-pust-700 dark:text-emerald-400" />
                       </button>
                       <button
                         type="button"
                         onClick={() => switchDepartmentTab('officers')}
-                        className="w-full px-3.5 py-2.5 rounded-lg bg-[#F4F4F5] border border-stone-200 hover:border-pust-700/50 text-xs font-semibold text-slate-900 flex items-center justify-between cursor-pointer transition-colors"
+                        className="w-full px-3.5 py-2.5 rounded-lg bg-[var(--app-surface-2)] border border-stone-200 dark:border-zinc-700 hover:border-pust-700/50 dark:hover:border-emerald-500/50 text-xs font-semibold text-slate-900 dark:text-zinc-100 flex items-center justify-between cursor-pointer transition-colors"
                       >
                         <span>Officers &amp; Technical Staff ({officers.length})</span>
-                        <ArrowRight className="w-3.5 h-3.5 text-pust-700" />
+                        <ArrowRight className="w-3.5 h-3.5 text-pust-700 dark:text-emerald-400" />
                       </button>
                       <button
                         type="button"
                         onClick={() => switchDepartmentTab('research')}
-                        className="w-full px-3.5 py-2.5 rounded-lg bg-[#F4F4F5] border border-stone-200 hover:border-pust-700/50 text-xs font-semibold text-slate-900 flex items-center justify-between cursor-pointer transition-colors"
+                        className="w-full px-3.5 py-2.5 rounded-lg bg-[var(--app-surface-2)] border border-stone-200 dark:border-zinc-700 hover:border-pust-700/50 dark:hover:border-emerald-500/50 text-xs font-semibold text-slate-900 dark:text-zinc-100 flex items-center justify-between cursor-pointer transition-colors"
                       >
                         <span>Laboratories &amp; Research ({department.laboratories.length})</span>
-                        <ArrowRight className="w-3.5 h-3.5 text-pust-700" />
+                        <ArrowRight className="w-3.5 h-3.5 text-pust-700 dark:text-emerald-400" />
                       </button>
                     </div>
                   </MotionReveal>
@@ -1162,13 +1162,13 @@ export function DepartmentDetailView({
               </div>
 
               {/* Faculty Spotlight Preview on Overview */}
-              <div className="space-y-5 pt-4 border-t border-stone-200">
+              <div className="space-y-5 pt-4 border-t border-stone-200 dark:border-zinc-800">
                 <MotionReveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
                   <div>
-                    <p className="font-mono text-xs uppercase tracking-widest font-semibold text-lapis-800">
+                    <p className="font-mono text-xs uppercase tracking-widest font-semibold text-lapis-800 dark:text-blue-400">
                       Academic Faculty Spotlight
                     </p>
-                    <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-slate-950 mt-0.5">
+                    <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-slate-950 dark:text-zinc-100 mt-0.5">
                       Teachers of Department of {department.name}
                     </h2>
                   </div>
@@ -1183,7 +1183,7 @@ export function DepartmentDetailView({
                 </MotionReveal>
 
                 {facultyMembers.length === 0 ? (
-                  <div className="p-6 rounded-2xl border border-stone-200 bg-white text-sm text-slate-600">
+                  <div className="p-6 rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-sm text-slate-600 dark:text-zinc-400">
                     Individual faculty profiles for the Department of {department.name} will appear
                     here once published. Departmental strength: {teacherTotal} teachers.
                   </div>
@@ -1198,8 +1198,8 @@ export function DepartmentDetailView({
                         delay={idx * 0.04}
                         accentClass={
                           idx % 2 === 0
-                            ? 'bg-white border-stone-200 hover:border-pust-700/45'
-                            : 'bg-[#F4F4F5] border-stone-200 hover:border-pust-700/45'
+                            ? 'bg-white dark:bg-zinc-900 border-stone-200 dark:border-zinc-800 hover:border-pust-700/45 dark:hover:border-emerald-500/45'
+                            : 'bg-[var(--app-surface-2)] border-stone-200 dark:border-zinc-800 hover:border-pust-700/45 dark:hover:border-emerald-500/45'
                         }
                         canEdit={canAdminEdit}
                         onViewPerson={(person, roleCategory) =>
@@ -1219,31 +1219,31 @@ export function DepartmentDetailView({
               </div>
 
               {/* Research Focus & Laboratories Preview */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-stone-200 items-stretch">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-stone-200 dark:border-zinc-800 items-stretch">
                 <MotionCard
                   delay={0}
-                  className="rounded-2xl border border-stone-200 bg-white p-6 space-y-4"
+                  className="rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 space-y-4"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
-                      <Sparkles className="w-4 h-4 text-pust-800 shrink-0" />
-                      <h2 className="font-mono text-xs uppercase tracking-widest font-semibold text-pust-900">
+                      <Sparkles className="w-4 h-4 text-pust-800 dark:text-emerald-400 shrink-0" />
+                      <h2 className="font-mono text-xs uppercase tracking-widest font-semibold text-pust-900 dark:text-emerald-400">
                         Research Priorities
                       </h2>
                     </div>
                     <button
                       type="button"
                       onClick={() => switchDepartmentTab('research')}
-                      className="text-xs font-semibold text-pust-800 hover:underline cursor-pointer"
+                      className="text-xs font-semibold text-pust-800 dark:text-emerald-400 hover:underline cursor-pointer"
                     >
                       Details →
                     </button>
                   </div>
-                  <ul className="space-y-2.5 text-sm text-slate-800 prose-justify">
+                  <ul className="space-y-2.5 text-sm text-slate-800 dark:text-zinc-200 prose-justify">
                     {department.researchFocus.map((topic) => (
                       <li
                         key={topic}
-                        className="pb-2.5 border-b border-stone-200 last:border-b-0 last:pb-0 leading-relaxed"
+                        className="pb-2.5 border-b border-stone-200 dark:border-zinc-800 last:border-b-0 last:pb-0 leading-relaxed"
                       >
                         {topic}
                       </li>
@@ -1253,24 +1253,24 @@ export function DepartmentDetailView({
 
                 <MotionCard
                   delay={0.05}
-                  className="rounded-2xl border border-lapis-200/80 bg-[#F3F6FA] p-6 space-y-4"
+                  className="rounded-2xl border border-lapis-200/80 dark:border-blue-800/50 bg-lapis-50/70 dark:bg-blue-950/30 p-6 space-y-4"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
-                      <FlaskConical className="w-4 h-4 text-lapis-800 shrink-0" />
-                      <h2 className="font-mono text-xs uppercase tracking-widest font-semibold text-lapis-900">
+                      <FlaskConical className="w-4 h-4 text-lapis-800 dark:text-blue-400 shrink-0" />
+                      <h2 className="font-mono text-xs uppercase tracking-widest font-semibold text-lapis-900 dark:text-blue-300">
                         Academic Laboratories
                       </h2>
                     </div>
-                    <span className="font-mono text-[11px] text-lapis-800 tabular-nums">
+                    <span className="font-mono text-[11px] text-lapis-800 dark:text-blue-400 tabular-nums">
                       {department.laboratories.length} Labs
                     </span>
                   </div>
-                  <ul className="space-y-2.5 text-sm text-slate-800 prose-justify">
+                  <ul className="space-y-2.5 text-sm text-slate-800 dark:text-zinc-200 prose-justify">
                     {department.laboratories.map((lab) => (
                       <li
                         key={lab}
-                        className="pb-2.5 border-b border-lapis-200/60 last:border-b-0 last:pb-0 leading-relaxed"
+                        className="pb-2.5 border-b border-lapis-200/60 dark:border-blue-800/40 last:border-b-0 last:pb-0 leading-relaxed"
                       >
                         {lab}
                       </li>
@@ -1287,10 +1287,10 @@ export function DepartmentDetailView({
               <div className="space-y-4">
                 <MotionReveal className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <p className="font-mono text-xs uppercase tracking-widest font-semibold text-pust-800">
+                    <p className="font-mono text-xs uppercase tracking-widest font-semibold text-pust-800 dark:text-emerald-400">
                       Department Leadership
                     </p>
-                    <h2 className="font-serif text-2xl font-semibold text-slate-950 mt-0.5">
+                    <h2 className="font-serif text-2xl font-semibold text-slate-950 dark:text-zinc-100 mt-0.5">
                       Chairman of the Department
                     </h2>
                   </div>
@@ -1307,7 +1307,7 @@ export function DepartmentDetailView({
                   person={chairman}
                   departmentCode={department.code}
                   roleCategory="Chairman"
-                  accentClass="bg-white border-stone-200 hover:border-pust-700/45"
+                  accentClass="bg-white dark:bg-zinc-900 border-stone-200 dark:border-zinc-800 hover:border-pust-700/45 dark:hover:border-emerald-500/45"
                   canEdit={canAdminEdit}
                   onViewPerson={(person, roleCategory) =>
                     setProfileModalTarget({ person, roleCategory })
@@ -1321,20 +1321,20 @@ export function DepartmentDetailView({
               </div>
 
               {/* Regular Faculty Roster with Search & Designation Filters */}
-              <div className="space-y-6 pt-4 border-t border-stone-200">
+              <div className="space-y-6 pt-4 border-t border-stone-200 dark:border-zinc-800">
                 <MotionReveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
                   <div className="space-y-1">
                     <div className="flex items-center gap-2">
-                      <Users className="w-4 h-4 text-lapis-800 shrink-0" />
-                      <p className="font-mono text-xs uppercase tracking-widest text-lapis-800 font-semibold">
+                      <Users className="w-4 h-4 text-lapis-800 dark:text-blue-400 shrink-0" />
+                      <p className="font-mono text-xs uppercase tracking-widest text-lapis-800 dark:text-blue-400 font-semibold">
                         Academic Roster
                       </p>
                     </div>
                     <div className="flex flex-wrap items-center gap-3">
-                      <h2 className="font-serif text-2xl sm:text-3xl font-medium text-slate-900">
+                      <h2 className="font-serif text-2xl sm:text-3xl font-medium text-slate-900 dark:text-zinc-100">
                         Faculty Members
                       </h2>
-                      <span className="font-mono text-xs text-slate-500 tabular-nums">
+                      <span className="font-mono text-xs text-slate-500 dark:text-zinc-400 tabular-nums">
                         ({filteredFaculty.length} of {facultyMembers.length})
                       </span>
                       {canAdminEdit && (
@@ -1360,7 +1360,7 @@ export function DepartmentDetailView({
                               className={`px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                                 designationFilter === roleOpt
                                   ? 'bg-pust-900 border-pust-900 text-white'
-                                  : 'bg-white border-stone-200 text-slate-700 hover:border-pust-700/50 hover:text-pust-900'
+                                  : 'bg-white dark:bg-zinc-900 border-stone-200 dark:border-zinc-700 text-slate-700 dark:text-zinc-300 hover:border-pust-700/50 dark:hover:border-emerald-500/50 hover:text-pust-900 dark:hover:text-emerald-300'
                               }`}
                             >
                               {roleOpt}
@@ -1370,14 +1370,14 @@ export function DepartmentDetailView({
                       )}
 
                       <div className="relative w-full sm:w-64">
-                        <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                        <Search className="w-3.5 h-3.5 text-slate-400 dark:text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                         <input
                           type="search"
                           value={memberQuery}
                           onChange={(e) => setMemberQuery(e.target.value)}
                           placeholder="Filter by name or research..."
                           aria-label="Filter faculty members"
-                          className="w-full pl-8 pr-3 py-1.5 text-xs rounded-lg border border-stone-300 bg-white focus:border-pust-700 focus:outline-none"
+                          className="w-full pl-8 pr-3 py-1.5 text-xs rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:border-pust-700 dark:focus:border-emerald-500 focus:outline-none"
                         />
                       </div>
                     </div>
@@ -1385,7 +1385,7 @@ export function DepartmentDetailView({
                 </MotionReveal>
 
                 {facultyMembers.length === 0 ? (
-                  <div className="p-8 rounded-2xl border border-stone-200 bg-white text-sm text-slate-600 prose-justify">
+                  <div className="p-8 rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-sm text-slate-600 dark:text-zinc-400 prose-justify">
                     Individual faculty profiles for the Department of {department.name} have not been
                     published yet.
                     {department.facultyCount
@@ -1393,8 +1393,8 @@ export function DepartmentDetailView({
                       : ''}
                   </div>
                 ) : filteredFaculty.length === 0 ? (
-                  <div className="p-8 rounded-2xl border border-stone-200 bg-white text-center space-y-3">
-                    <p className="text-sm text-slate-700">
+                  <div className="p-8 rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-center space-y-3">
+                    <p className="text-sm text-slate-700 dark:text-zinc-300">
                       No faculty members matched your current designation filter or search query.
                     </p>
                     <button
@@ -1419,8 +1419,8 @@ export function DepartmentDetailView({
                         delay={(idx % 6) * 0.03}
                         accentClass={
                           idx % 2 === 0
-                            ? 'bg-white border-stone-200 hover:border-pust-700/45'
-                            : 'bg-[#F4F4F5] border-stone-200 hover:border-pust-700/45'
+                            ? 'bg-white dark:bg-zinc-900 border-stone-200 dark:border-zinc-800 hover:border-pust-700/45 dark:hover:border-emerald-500/45'
+                            : 'bg-[var(--app-surface-2)] border-stone-200 dark:border-zinc-800 hover:border-pust-700/45 dark:hover:border-emerald-500/45'
                         }
                         canEdit={canAdminEdit}
                         onViewPerson={(person, roleCategory) =>
@@ -1440,11 +1440,11 @@ export function DepartmentDetailView({
               </div>
 
               {/* Contractual Faculty */}
-              <div className="space-y-4 pt-4 border-t border-stone-200">
+              <div className="space-y-4 pt-4 border-t border-stone-200 dark:border-zinc-800">
                 <MotionReveal className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-2.5">
-                    <GraduationCap className="w-4 h-4 text-gold-700 shrink-0" />
-                    <h2 className="font-serif text-xl sm:text-2xl font-medium text-slate-900">
+                    <GraduationCap className="w-4 h-4 text-gold-700 dark:text-orange-400 shrink-0" />
+                    <h2 className="font-serif text-xl sm:text-2xl font-medium text-slate-900 dark:text-zinc-100">
                       Faculty Members (Contractual)
                     </h2>
                     {canAdminEdit && (
@@ -1456,13 +1456,13 @@ export function DepartmentDetailView({
                       />
                     )}
                   </div>
-                  <span className="font-mono text-xs text-slate-500 tabular-nums">
+                  <span className="font-mono text-xs text-slate-500 dark:text-zinc-400 tabular-nums">
                     {contractualFaculty.length} Listed
                   </span>
                 </MotionReveal>
 
                 {contractualFaculty.length === 0 ? (
-                  <div className="px-5 py-4 rounded-xl border border-stone-200 bg-white text-xs sm:text-sm text-slate-600 prose-justify">
+                  <div className="px-5 py-4 rounded-xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-xs sm:text-sm text-slate-600 dark:text-zinc-400 prose-justify">
                     No contractual faculty members are currently listed for the Department of{' '}
                     {department.name}.
                   </div>
@@ -1477,8 +1477,8 @@ export function DepartmentDetailView({
                         delay={idx * 0.03}
                         accentClass={
                           idx % 2 === 0
-                            ? 'bg-white border-stone-200 hover:border-pust-700/45'
-                            : 'bg-[#F4F4F5] border-stone-200 hover:border-pust-700/45'
+                            ? 'bg-white dark:bg-zinc-900 border-stone-200 dark:border-zinc-800 hover:border-pust-700/45 dark:hover:border-emerald-500/45'
+                            : 'bg-[var(--app-surface-2)] border-stone-200 dark:border-zinc-800 hover:border-pust-700/45 dark:hover:border-emerald-500/45'
                         }
                         canEdit={canAdminEdit}
                         onViewPerson={(person, roleCategory) =>
@@ -1501,16 +1501,16 @@ export function DepartmentDetailView({
 
           {activeTab === 'officers' && (
             <div className="space-y-6">
-              <MotionReveal className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-stone-200">
+              <MotionReveal className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-stone-200 dark:border-zinc-800">
                 <div>
-                  <p className="font-mono text-xs uppercase tracking-widest font-semibold text-pust-800">
+                  <p className="font-mono text-xs uppercase tracking-widest font-semibold text-pust-800 dark:text-emerald-400">
                     Departmental Administration &amp; Laboratory Support
                   </p>
                   <div className="flex flex-wrap items-center gap-3 mt-0.5">
-                    <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-slate-950">
+                    <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-slate-950 dark:text-zinc-100">
                       Officers &amp; Technical Staff
                     </h2>
-                    <span className="font-mono text-xs text-slate-500 tabular-nums">
+                    <span className="font-mono text-xs text-slate-500 dark:text-zinc-400 tabular-nums">
                       ({officers.length})
                     </span>
                     {canAdminEdit && (
@@ -1527,14 +1527,14 @@ export function DepartmentDetailView({
                 <button
                   type="button"
                   onClick={() => switchDepartmentTab('faculty')}
-                  className="text-xs font-semibold text-pust-800 hover:underline cursor-pointer"
+                  className="text-xs font-semibold text-pust-800 dark:text-emerald-400 hover:underline cursor-pointer"
                 >
                   View Faculty Members →
                 </button>
               </MotionReveal>
 
               {officers.length === 0 ? (
-                <div className="px-6 py-8 rounded-2xl border border-stone-200 bg-white text-sm text-slate-600 prose-justify">
+                <div className="px-6 py-8 rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-sm text-slate-600 dark:text-zinc-400 prose-justify">
                   No departmental administrative or technical officers have been published for the
                   Department of {department.name} yet.
                 </div>
@@ -1549,8 +1549,8 @@ export function DepartmentDetailView({
                       delay={idx * 0.04}
                       accentClass={
                         idx % 2 === 0
-                          ? 'bg-white border-stone-200 hover:border-pust-700/45'
-                          : 'bg-[#F4F4F5] border-stone-200 hover:border-pust-700/45'
+                          ? 'bg-white dark:bg-zinc-900 border-stone-200 dark:border-zinc-800 hover:border-pust-700/45 dark:hover:border-emerald-500/45'
+                          : 'bg-[var(--app-surface-2)] border-stone-200 dark:border-zinc-800 hover:border-pust-700/45 dark:hover:border-emerald-500/45'
                       }
                       canEdit={canAdminEdit}
                       onViewPerson={(person, roleCategory) =>
@@ -1573,27 +1573,27 @@ export function DepartmentDetailView({
           {activeTab === 'research' && (
             <div className="space-y-10">
               {/* Academic Degree Programs & Academic Tools */}
-              <MotionReveal className="rounded-2xl border border-stone-200 bg-white p-6 sm:p-7 space-y-5">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-stone-200">
+              <MotionReveal className="rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 sm:p-7 space-y-5">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-stone-200 dark:border-zinc-800">
                   <div>
-                    <p className="font-mono text-xs uppercase tracking-widest font-semibold text-pust-800">
+                    <p className="font-mono text-xs uppercase tracking-widest font-semibold text-pust-800 dark:text-emerald-400">
                       Degree Pathways · {department.faculty}
                     </p>
-                    <h2 className="font-serif text-2xl font-semibold text-slate-950 mt-0.5">
+                    <h2 className="font-serif text-2xl font-semibold text-slate-950 dark:text-zinc-100 mt-0.5">
                       Academic Programs &amp; Curriculum
                     </h2>
                   </div>
                   <div className="flex flex-wrap gap-2">
                     <Link
                       href="/governance/academic-ordinance#cgpa-calculator"
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-pust-700/35 bg-[#F4F4F5] text-pust-800 hover:bg-pust-700 hover:text-white transition-colors"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-pust-700/35 dark:border-emerald-500/40 bg-[var(--app-surface-2)] text-pust-800 dark:text-emerald-400 hover:bg-pust-700 hover:text-white transition-colors"
                     >
                       <Calculator className="w-3.5 h-3.5" />
                       SGPA / CGPA Calculator
                     </Link>
                     <Link
                       href="/academics/calendar"
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-stone-300 bg-white text-slate-800 hover:border-pust-800 hover:text-pust-900 transition-colors"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-slate-800 dark:text-zinc-200 hover:border-pust-800 dark:hover:border-emerald-400 hover:text-pust-900 dark:hover:text-emerald-300 transition-colors"
                     >
                       <Calendar className="w-3.5 h-3.5" />
                       Academic Calendar
@@ -1607,15 +1607,15 @@ export function DepartmentDetailView({
                       key={degree}
                       className={`rounded-xl border p-4 space-y-1.5 ${
                         idx % 2 === 0
-                          ? 'bg-[#F4F4F5] border-stone-200'
-                          : 'bg-[#F3F6FA] border-lapis-200/80'
+                          ? 'bg-[var(--app-surface-2)] border-stone-200 dark:border-zinc-800'
+                          : 'bg-lapis-50/70 dark:bg-blue-950/30 border-lapis-200/80 dark:border-blue-800/50'
                       }`}
                     >
-                      <p className="font-mono text-[11px] uppercase tracking-wider font-semibold text-pust-800">
+                      <p className="font-mono text-[11px] uppercase tracking-wider font-semibold text-pust-800 dark:text-emerald-400">
                         Program Track {String(idx + 1).padStart(2, '0')}
                       </p>
-                      <h3 className="font-serif text-lg font-semibold text-slate-950">{degree}</h3>
-                      <p className="text-xs text-slate-600 leading-relaxed">
+                      <h3 className="font-serif text-lg font-semibold text-slate-950 dark:text-zinc-100">{degree}</h3>
+                      <p className="text-xs text-slate-600 dark:text-zinc-400 leading-relaxed">
                         {idx === 0
                           ? `Undergraduate admission via GST Merit Cluster (${department.intakeSeats} annual intake seats).`
                           : 'Postgraduate research & coursework governed by PUST Academic Council regulations.'}
@@ -1629,19 +1629,19 @@ export function DepartmentDetailView({
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
                 <MotionCard
                   delay={0}
-                  className="rounded-2xl border border-stone-200 bg-white p-6 space-y-4"
+                  className="rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 space-y-4"
                 >
                   <div className="flex items-center gap-2">
-                    <Sparkles className="w-4 h-4 text-pust-800 shrink-0" />
-                    <h2 className="font-mono text-xs uppercase tracking-widest font-semibold text-pust-900">
+                    <Sparkles className="w-4 h-4 text-pust-800 dark:text-emerald-400 shrink-0" />
+                    <h2 className="font-mono text-xs uppercase tracking-widest font-semibold text-pust-900 dark:text-emerald-400">
                       Research Priorities
                     </h2>
                   </div>
-                  <ul className="space-y-2.5 text-sm text-slate-800 prose-justify">
+                  <ul className="space-y-2.5 text-sm text-slate-800 dark:text-zinc-200 prose-justify">
                     {department.researchFocus.map((topic) => (
                       <li
                         key={topic}
-                        className="pb-2.5 border-b border-stone-200 last:border-b-0 last:pb-0 leading-relaxed"
+                        className="pb-2.5 border-b border-stone-200 dark:border-zinc-800 last:border-b-0 last:pb-0 leading-relaxed"
                       >
                         {topic}
                       </li>
@@ -1651,19 +1651,19 @@ export function DepartmentDetailView({
 
                 <MotionCard
                   delay={0.05}
-                  className="rounded-2xl border border-lapis-200/80 bg-[#F3F6FA] p-6 space-y-4"
+                  className="rounded-2xl border border-lapis-200/80 dark:border-blue-800/50 bg-lapis-50/70 dark:bg-blue-950/30 p-6 space-y-4"
                 >
                   <div className="flex items-center gap-2">
-                    <FlaskConical className="w-4 h-4 text-lapis-800 shrink-0" />
-                    <h2 className="font-mono text-xs uppercase tracking-widest font-semibold text-lapis-900">
+                    <FlaskConical className="w-4 h-4 text-lapis-800 dark:text-blue-400 shrink-0" />
+                    <h2 className="font-mono text-xs uppercase tracking-widest font-semibold text-lapis-900 dark:text-blue-300">
                       Academic Laboratories
                     </h2>
                   </div>
-                  <ul className="space-y-2.5 text-sm text-slate-800 prose-justify">
+                  <ul className="space-y-2.5 text-sm text-slate-800 dark:text-zinc-200 prose-justify">
                     {department.laboratories.map((lab) => (
                       <li
                         key={lab}
-                        className="pb-2.5 border-b border-lapis-200/60 last:border-b-0 last:pb-0 leading-relaxed"
+                        className="pb-2.5 border-b border-lapis-200/60 dark:border-blue-800/40 last:border-b-0 last:pb-0 leading-relaxed"
                       >
                         {lab}
                       </li>
@@ -1673,11 +1673,11 @@ export function DepartmentDetailView({
               </div>
 
               {/* Departmental Publications */}
-              <div className="editable-region space-y-4 pt-4 border-t border-stone-200">
+              <div className="editable-region space-y-4 pt-4 border-t border-stone-200 dark:border-zinc-800">
                 <MotionReveal className="flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-center gap-2">
-                    <BookOpen className="w-4 h-4 text-pust-800 shrink-0" />
-                    <h2 className="font-serif text-2xl font-medium text-slate-900">
+                    <BookOpen className="w-4 h-4 text-pust-800 dark:text-emerald-400 shrink-0" />
+                    <h2 className="font-serif text-2xl font-medium text-slate-900 dark:text-zinc-100">
                       Featured Research Output ({deptPublications.length})
                     </h2>
                   </div>
@@ -1692,7 +1692,7 @@ export function DepartmentDetailView({
                     )}
                     <Link
                       href="/academics/publications"
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-pust-900 hover:underline"
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-pust-900 dark:text-emerald-400 hover:underline"
                     >
                       Central Publications Index
                       <ArrowUpRight className="w-3.5 h-3.5" />
@@ -1701,7 +1701,7 @@ export function DepartmentDetailView({
                 </MotionReveal>
 
                 {deptPublications.length === 0 ? (
-                  <div className="p-6 rounded-2xl border border-stone-200 bg-white text-sm text-slate-600">
+                  <div className="p-6 rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-sm text-slate-600 dark:text-zinc-400">
                     Individual indexed publications can be browsed inside each faculty member&apos;s
                     dossier or in the central PUST research archive.
                   </div>
@@ -1714,11 +1714,11 @@ export function DepartmentDetailView({
                         <MotionCard
                           key={pub.id}
                           delay={(idx % 4) * 0.04}
-                          className="h-full p-5 rounded-2xl border border-stone-200 bg-white hover:border-pust-700/45 transition-colors flex flex-col justify-between gap-4"
+                          className="h-full p-5 rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:border-pust-700/45 dark:hover:border-emerald-500/45 transition-colors flex flex-col justify-between gap-4"
                         >
                           <div className="space-y-2">
-                            <div className="flex items-center justify-between gap-2 pb-2 border-b border-stone-200/80">
-                              <p className="font-mono text-[11px] font-semibold text-pust-800 tabular-nums text-left">
+                            <div className="flex items-center justify-between gap-2 pb-2 border-b border-stone-200/80 dark:border-zinc-800">
+                              <p className="font-mono text-[11px] font-semibold text-pust-800 dark:text-emerald-400 tabular-nums text-left">
                                 {pub.year} · {pub.domain}
                               </p>
                               {canAdminEdit && (
@@ -1729,16 +1729,16 @@ export function DepartmentDetailView({
                                 />
                               )}
                             </div>
-                            <h3 className="font-serif text-base font-medium text-slate-950 leading-snug text-left [text-wrap:pretty]">
+                            <h3 className="font-serif text-base font-medium text-slate-950 dark:text-zinc-100 leading-snug text-left [text-wrap:pretty]">
                               {pub.title}
                             </h3>
-                            <p className="text-xs text-slate-600 leading-relaxed text-left">
-                              <span className="text-slate-500">Authors:</span> {pub.authors}
+                            <p className="text-xs text-slate-600 dark:text-zinc-400 leading-relaxed text-left">
+                              <span className="text-slate-500 dark:text-zinc-500">Authors:</span> {pub.authors}
                             </p>
                           </div>
 
-                          <div className="pt-3 border-t border-stone-200/80 flex items-center justify-between gap-3 text-xs">
-                            <span className="text-slate-600 truncate min-w-0">
+                          <div className="pt-3 border-t border-stone-200/80 dark:border-zinc-800 flex items-center justify-between gap-3 text-xs">
+                            <span className="text-slate-600 dark:text-zinc-400 truncate min-w-0">
                               {pub.venue || `${pub.departmentCode} Research Archive`}
                             </span>
                             {externalUrl && (
@@ -1746,7 +1746,7 @@ export function DepartmentDetailView({
                                 href={externalUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1 font-mono font-semibold text-pust-900 hover:underline whitespace-nowrap shrink-0"
+                                className="inline-flex items-center gap-1 font-mono font-semibold text-pust-900 dark:text-emerald-400 hover:underline whitespace-nowrap shrink-0"
                               >
                                 {pub.doi ? 'DOI' : 'Paper'}
                                 <ArrowUpRight className="w-3.5 h-3.5" />
@@ -1764,19 +1764,19 @@ export function DepartmentDetailView({
 
           {activeTab === 'notices' && (
             <div className="space-y-5">
-              <MotionReveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-stone-200">
+              <MotionReveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-stone-200 dark:border-zinc-800">
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
-                    <FileText className="w-4 h-4 text-pust-800 shrink-0" />
-                    <p className="font-mono text-xs uppercase tracking-widest text-pust-800 font-semibold">
+                    <FileText className="w-4 h-4 text-pust-800 dark:text-emerald-400 shrink-0" />
+                    <p className="font-mono text-xs uppercase tracking-widest text-pust-800 dark:text-emerald-400 font-semibold">
                       Official Department Circulars · {department.code}
                     </p>
                   </div>
                   <div className="flex flex-wrap items-center gap-3">
-                    <h2 className="font-serif text-2xl sm:text-3xl font-medium text-slate-900">
+                    <h2 className="font-serif text-2xl sm:text-3xl font-medium text-slate-900 dark:text-zinc-100">
                       Departmental Notice Board
                     </h2>
-                    <span className="font-mono text-xs text-slate-500 tabular-nums">
+                    <span className="font-mono text-xs text-slate-500 dark:text-zinc-400 tabular-nums">
                       ({filteredNotices.length})
                     </span>
                     {canAdminEdit && (
@@ -1798,19 +1798,19 @@ export function DepartmentDetailView({
 
                 <div className="flex flex-wrap items-center gap-3">
                   <div className="relative w-full sm:w-64">
-                    <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <Search className="w-3.5 h-3.5 text-slate-400 dark:text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                     <input
                       type="search"
                       value={noticeQuery}
                       onChange={(e) => setNoticeQuery(e.target.value)}
                       placeholder="Search circulars or memo..."
                       aria-label="Search departmental notices"
-                      className="w-full pl-8 pr-3 py-1.5 text-xs rounded-lg border border-stone-300 bg-white focus:border-pust-700 focus:outline-none"
+                      className="w-full pl-8 pr-3 py-1.5 text-xs rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:border-pust-700 dark:focus:border-emerald-500 focus:outline-none"
                     />
                   </div>
                   <Link
                     href="/notices"
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-pust-900 hover:underline underline-offset-4 whitespace-nowrap shrink-0"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-pust-900 dark:text-emerald-400 hover:underline underline-offset-4 whitespace-nowrap shrink-0"
                   >
                     All University Notices
                     <ArrowUpRight className="w-3.5 h-3.5" />
@@ -1819,28 +1819,28 @@ export function DepartmentDetailView({
               </MotionReveal>
 
               {filteredNotices.length === 0 ? (
-                <div className="rounded-2xl border border-stone-200 bg-white px-6 py-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <p className="text-sm text-slate-600">
+                <div className="rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-6 py-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <p className="text-sm text-slate-600 dark:text-zinc-400">
                     {noticeQuery.trim()
                       ? 'No departmental circulars matched your search query.'
                       : `No department-specific circulars are currently posted for the Department of ${department.name}.`}
                   </p>
                   <Link
                     href="/notices"
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-pust-900 hover:underline underline-offset-4 whitespace-nowrap shrink-0"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-pust-900 dark:text-emerald-400 hover:underline underline-offset-4 whitespace-nowrap shrink-0"
                   >
                     Browse Central Notice Board
                     <ArrowUpRight className="w-3.5 h-3.5" />
                   </Link>
                 </div>
               ) : (
-                <MotionReveal className="rounded-2xl border border-stone-200 bg-white overflow-hidden">
-                  <div className="hidden lg:grid lg:grid-cols-12 lg:gap-6 px-6 py-3 bg-[#F4F4F5] border-b border-stone-200 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 items-center">
+                <MotionReveal className="rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 overflow-hidden">
+                  <div className="hidden lg:grid lg:grid-cols-12 lg:gap-6 px-6 py-3 bg-[var(--app-surface-2)] border-b border-stone-200 dark:border-zinc-800 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 dark:text-zinc-400 items-center">
                     <div className="lg:col-span-2">Date &amp; Category</div>
                     <div className="lg:col-span-7">Department Circular</div>
                     <div className="lg:col-span-3 text-right">Memo &amp; Action</div>
                   </div>
-                  <div className="divide-y divide-stone-200">
+                  <div className="divide-y divide-stone-200 dark:divide-zinc-800">
                     {filteredNotices.map((notice, idx) => (
                       <div
                         key={notice.id}
@@ -1853,15 +1853,15 @@ export function DepartmentDetailView({
                             setActiveNotice(notice);
                           }
                         }}
-                        className={`w-full text-left px-5 sm:px-6 py-5 hover:bg-[#F4F4F5] transition-colors grid grid-cols-1 lg:grid-cols-12 gap-y-3 lg:gap-x-6 items-start group cursor-pointer ${
-                          idx % 2 === 0 ? 'bg-white' : 'bg-[#F4F4F5]/65'
+                        className={`w-full text-left px-5 sm:px-6 py-5 hover:bg-[var(--app-surface-2)] transition-colors grid grid-cols-1 lg:grid-cols-12 gap-y-3 lg:gap-x-6 items-start group cursor-pointer ${
+                          idx % 2 === 0 ? 'bg-white dark:bg-zinc-900' : 'bg-[var(--app-surface-2)]/65 dark:bg-zinc-900/60'
                         }`}
                       >
                         <div className="lg:col-span-2 flex flex-row lg:flex-col items-center lg:items-start justify-between lg:justify-start gap-2 lg:gap-1 pt-0.5 font-mono text-xs tabular-nums">
-                          <span className="font-medium text-slate-700 whitespace-nowrap">
+                          <span className="font-medium text-slate-700 dark:text-zinc-300 whitespace-nowrap">
                             {notice.publishedAt}
                           </span>
-                          <span className="font-semibold text-pust-800 uppercase tracking-wide text-[11px] leading-tight">
+                          <span className="font-semibold text-pust-800 dark:text-emerald-400 uppercase tracking-wide text-[11px] leading-tight">
                             {notice.category}
                           </span>
                         </div>
@@ -1871,16 +1871,16 @@ export function DepartmentDetailView({
                             notice.visibility === 'registered' ||
                             notice.targetSession ||
                             notice.targetCourseCode) && (
-                            <p className="font-mono text-[11px] text-slate-500 tabular-nums flex flex-wrap items-center gap-x-2 gap-y-0.5 text-left">
+                            <p className="font-mono text-[11px] text-slate-500 dark:text-zinc-400 tabular-nums flex flex-wrap items-center gap-x-2 gap-y-0.5 text-left">
                               {notice.pinned && (
-                                <span className="uppercase tracking-wider font-semibold text-pust-900">
+                                <span className="uppercase tracking-wider font-semibold text-pust-900 dark:text-emerald-400">
                                   Pinned
                                 </span>
                               )}
                               {notice.visibility === 'registered' && (
                                 <>
                                   {notice.pinned && <span aria-hidden="true">·</span>}
-                                  <span className="uppercase tracking-wider font-semibold text-amber-800">
+                                  <span className="uppercase tracking-wider font-semibold text-amber-800 dark:text-orange-400">
                                     Registered Portal
                                   </span>
                                 </>
@@ -1903,16 +1903,16 @@ export function DepartmentDetailView({
                               )}
                             </p>
                           )}
-                          <h3 className="font-serif text-base sm:text-lg font-medium text-slate-950 group-hover:text-pust-900 transition-colors leading-snug text-left [text-wrap:pretty]">
+                          <h3 className="font-serif text-base sm:text-lg font-medium text-slate-950 dark:text-zinc-100 group-hover:text-pust-900 dark:group-hover:text-emerald-300 transition-colors leading-snug text-left [text-wrap:pretty]">
                             {notice.title}
                           </h3>
-                          <p className="text-xs sm:text-sm text-slate-600 line-clamp-2 leading-relaxed text-left max-w-3xl">
+                          <p className="text-xs sm:text-sm text-slate-600 dark:text-zinc-400 line-clamp-2 leading-relaxed text-left max-w-3xl">
                             {notice.summary}
                           </p>
                         </div>
 
-                        <div className="lg:col-span-3 min-w-0 self-stretch pt-3 border-t border-stone-200/80 lg:border-0 lg:pt-0.5 flex flex-row lg:flex-col items-center lg:items-end justify-between gap-2 font-mono text-xs tabular-nums">
-                          <span className="text-slate-600 font-medium lg:text-right break-words">
+                        <div className="lg:col-span-3 min-w-0 self-stretch pt-3 border-t border-stone-200/80 dark:border-zinc-800 lg:border-0 lg:pt-0.5 flex flex-row lg:flex-col items-center lg:items-end justify-between gap-2 font-mono text-xs tabular-nums">
+                          <span className="text-slate-600 dark:text-zinc-400 font-medium lg:text-right break-words">
                             {notice.referenceNo}
                           </span>
                           <div
@@ -1928,7 +1928,7 @@ export function DepartmentDetailView({
                             )}
                             <span
                               onClick={() => setActiveNotice(notice)}
-                              className="inline-flex items-center gap-1 font-sans text-xs font-semibold text-pust-900 group-hover:translate-x-0.5 transition-transform whitespace-nowrap"
+                              className="inline-flex items-center gap-1 font-sans text-xs font-semibold text-pust-900 dark:text-emerald-400 group-hover:translate-x-0.5 transition-transform whitespace-nowrap"
                             >
                               Read Circular
                               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -1945,31 +1945,31 @@ export function DepartmentDetailView({
 
           {activeTab === 'contact' && (
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-              <MotionReveal className="lg:col-span-7 rounded-2xl border border-stone-200 bg-white p-6 sm:p-7 space-y-5">
-                <div className="pb-3 border-b border-stone-200">
-                  <p className="font-mono text-xs uppercase tracking-widest font-semibold text-pust-800">
+              <MotionReveal className="lg:col-span-7 rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 sm:p-7 space-y-5">
+                <div className="pb-3 border-b border-stone-200 dark:border-zinc-800">
+                  <p className="font-mono text-xs uppercase tracking-widest font-semibold text-pust-800 dark:text-emerald-400">
                     Official Address &amp; Correspondence
                   </p>
-                  <h2 className="font-serif text-2xl font-semibold text-slate-950 mt-0.5">
+                  <h2 className="font-serif text-2xl font-semibold text-slate-950 dark:text-zinc-100 mt-0.5">
                     Contact Department of {department.name}
                   </h2>
                 </div>
 
-                <dl className="divide-y divide-stone-200 text-sm">
+                <dl className="divide-y divide-stone-200 dark:divide-zinc-800 text-sm">
                   <div className="py-3.5 flex flex-col sm:flex-row sm:justify-between gap-1 sm:gap-4">
-                    <dt className="text-slate-600 font-medium inline-flex items-center gap-2">
-                      <Building2 className="w-4 h-4 text-pust-800 shrink-0" />
+                    <dt className="text-slate-600 dark:text-zinc-400 font-medium inline-flex items-center gap-2">
+                      <Building2 className="w-4 h-4 text-pust-800 dark:text-emerald-400 shrink-0" />
                       Department Office
                     </dt>
-                    <dd className="text-slate-950 font-medium sm:text-right">
+                    <dd className="text-slate-950 dark:text-zinc-100 font-medium sm:text-right">
                       {department.building}, Pabna University of Science and Technology, Rajapur,
                       Pabna-6600
                     </dd>
                   </div>
 
                   <div className="py-3.5 flex flex-col sm:flex-row sm:justify-between gap-1 sm:gap-4">
-                    <dt className="text-slate-600 font-medium inline-flex items-center gap-2">
-                      <UserRound className="w-4 h-4 text-pust-800 shrink-0" />
+                    <dt className="text-slate-600 dark:text-zinc-400 font-medium inline-flex items-center gap-2">
+                      <UserRound className="w-4 h-4 text-pust-800 dark:text-emerald-400 shrink-0" />
                       Chairman
                     </dt>
                     <dd className="sm:text-right">
@@ -1978,7 +1978,7 @@ export function DepartmentDetailView({
                         onClick={() =>
                           setProfileModalTarget({ person: chairman, roleCategory: 'Chairman' })
                         }
-                        className="font-semibold text-pust-900 hover:underline cursor-pointer"
+                        className="font-semibold text-pust-900 dark:text-emerald-400 hover:underline cursor-pointer"
                       >
                         {chairman.name}
                       </button>
@@ -1987,14 +1987,14 @@ export function DepartmentDetailView({
 
                   {department.contactPhone && (
                     <div className="py-3.5 flex flex-col sm:flex-row sm:justify-between gap-1 sm:gap-4">
-                      <dt className="text-slate-600 font-medium inline-flex items-center gap-2">
-                        <Phone className="w-4 h-4 text-pust-800 shrink-0" />
+                      <dt className="text-slate-600 dark:text-zinc-400 font-medium inline-flex items-center gap-2">
+                        <Phone className="w-4 h-4 text-pust-800 dark:text-emerald-400 shrink-0" />
                         Telephone / PABX
                       </dt>
-                      <dd className="font-mono font-semibold text-slate-950 tabular-nums sm:text-right">
+                      <dd className="font-mono font-semibold text-slate-950 dark:text-zinc-100 tabular-nums sm:text-right">
                         <a
                           href={`tel:${sanitizeTelHref(department.contactPhone)}`}
-                          className="hover:text-pust-800 hover:underline"
+                          className="hover:text-pust-800 dark:hover:text-emerald-400 hover:underline"
                         >
                           {department.contactPhone}
                         </a>
@@ -2004,25 +2004,25 @@ export function DepartmentDetailView({
 
                   {department.contactEmail && (
                     <div className="py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-4">
-                      <dt className="text-slate-600 font-medium inline-flex items-center gap-2">
-                        <Mail className="w-4 h-4 text-lapis-800 shrink-0" />
+                      <dt className="text-slate-600 dark:text-zinc-400 font-medium inline-flex items-center gap-2">
+                        <Mail className="w-4 h-4 text-lapis-800 dark:text-blue-400 shrink-0" />
                         Official Email
                       </dt>
-                      <dd className="flex flex-wrap items-center gap-2 font-mono font-semibold text-lapis-900">
+                      <dd className="flex flex-wrap items-center gap-2 font-mono font-semibold text-lapis-900 dark:text-blue-400">
                         <a
                           href={`mailto:${department.contactEmail}`}
-                          className="hover:text-pust-900 hover:underline break-all"
+                          className="hover:text-pust-900 dark:hover:text-emerald-300 hover:underline break-all"
                         >
                           {department.contactEmail}
                         </a>
                         <button
                           type="button"
                           onClick={() => handleCopyDeptEmail(department.contactEmail!)}
-                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-stone-200 bg-[#F4F4F5] text-xs font-sans font-medium text-slate-700 hover:border-pust-800 cursor-pointer"
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-stone-200 dark:border-zinc-700 bg-[var(--app-surface-2)] text-xs font-sans font-medium text-slate-700 dark:text-zinc-200 hover:border-pust-800 dark:hover:border-emerald-400 cursor-pointer"
                         >
                           {copiedEmail ? (
                             <>
-                              <Check className="w-3 h-3 text-emerald-700" />
+                              <Check className="w-3 h-3 text-emerald-700 dark:text-emerald-400" />
                               Copied
                             </>
                           ) : (
@@ -2037,11 +2037,11 @@ export function DepartmentDetailView({
                   )}
 
                   <div className="py-3.5 flex flex-col sm:flex-row sm:justify-between gap-1 sm:gap-4">
-                    <dt className="text-slate-600 font-medium inline-flex items-center gap-2">
-                      <Clock className="w-4 h-4 text-slate-500 shrink-0" />
+                    <dt className="text-slate-600 dark:text-zinc-400 font-medium inline-flex items-center gap-2">
+                      <Clock className="w-4 h-4 text-slate-500 dark:text-zinc-400 shrink-0" />
                       Office Hours
                     </dt>
-                    <dd className="font-mono text-slate-800 tabular-nums sm:text-right">
+                    <dd className="font-mono text-slate-800 dark:text-zinc-200 tabular-nums sm:text-right">
                       Sunday – Thursday · 09:00 AM – 05:00 PM
                     </dd>
                   </div>
@@ -2050,15 +2050,15 @@ export function DepartmentDetailView({
 
               <MotionReveal
                 delay={0.08}
-                className="lg:col-span-5 rounded-2xl border border-lapis-200/80 bg-[#F3F6FA] p-6 sm:p-7 space-y-4"
+                className="lg:col-span-5 rounded-2xl border border-lapis-200/80 dark:border-blue-800/50 bg-lapis-50/70 dark:bg-blue-950/30 p-6 sm:p-7 space-y-4"
               >
-                <p className="font-mono text-xs uppercase tracking-widest font-semibold text-lapis-800">
+                <p className="font-mono text-xs uppercase tracking-widest font-semibold text-lapis-800 dark:text-blue-400">
                   Student &amp; Academic Services
                 </p>
-                <h3 className="font-serif text-xl font-semibold text-slate-950">
+                <h3 className="font-serif text-xl font-semibold text-slate-950 dark:text-zinc-100">
                   Quick University Links
                 </h3>
-                <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                <p className="text-xs sm:text-sm text-slate-700 dark:text-zinc-300 leading-relaxed">
                   Submit an admission inquiry, download prescribed university forms, verify issued
                   academic documents, or access the PUST Digital Campus Portal.
                 </p>
@@ -2066,24 +2066,24 @@ export function DepartmentDetailView({
                 <div className="space-y-2.5 pt-1">
                   <Link
                     href="/admissions/undergraduate#admission-inquiry-form"
-                    className="w-full px-4 py-2.5 rounded-lg bg-white border border-lapis-200/80 hover:border-pust-700 text-xs font-semibold text-slate-900 flex items-center justify-between transition-colors"
+                    className="w-full px-4 py-2.5 rounded-lg bg-white dark:bg-zinc-900 border border-lapis-200/80 dark:border-zinc-700 hover:border-pust-700 dark:hover:border-emerald-500 text-xs font-semibold text-slate-900 dark:text-zinc-100 flex items-center justify-between transition-colors"
                   >
                     <span>Admission Inquiry Desk</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-pust-800" />
+                    <ArrowRight className="w-3.5 h-3.5 text-pust-800 dark:text-emerald-400" />
                   </Link>
                   <Link
                     href="/academics/forms-download"
-                    className="w-full px-4 py-2.5 rounded-lg bg-white border border-lapis-200/80 hover:border-pust-700 text-xs font-semibold text-slate-900 flex items-center justify-between transition-colors"
+                    className="w-full px-4 py-2.5 rounded-lg bg-white dark:bg-zinc-900 border border-lapis-200/80 dark:border-zinc-700 hover:border-pust-700 dark:hover:border-emerald-500 text-xs font-semibold text-slate-900 dark:text-zinc-100 flex items-center justify-between transition-colors"
                   >
                     <span>Academic &amp; Exam Forms Download</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-pust-800" />
+                    <ArrowRight className="w-3.5 h-3.5 text-pust-800 dark:text-emerald-400" />
                   </Link>
                   <Link
                     href="/verify"
-                    className="w-full px-4 py-2.5 rounded-lg bg-white border border-lapis-200/80 hover:border-pust-700 text-xs font-semibold text-slate-900 flex items-center justify-between transition-colors"
+                    className="w-full px-4 py-2.5 rounded-lg bg-white dark:bg-zinc-900 border border-lapis-200/80 dark:border-zinc-700 hover:border-pust-700 dark:hover:border-emerald-500 text-xs font-semibold text-slate-900 dark:text-zinc-100 flex items-center justify-between transition-colors"
                   >
                     <span>Certificate &amp; Receipt Verification</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-pust-800" />
+                    <ArrowRight className="w-3.5 h-3.5 text-pust-800 dark:text-emerald-400" />
                   </Link>
                   <Link
                     href="/portal"
