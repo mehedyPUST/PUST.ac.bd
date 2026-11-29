@@ -1850,21 +1850,24 @@ export function Navbar({
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ type: 'spring', stiffness: 360, damping: 36, mass: 0.9 }}
-              className="fixed inset-y-0 right-0 z-[56] w-[min(78vw,310px)] h-dvh drawer-surface-gradient border-l border-[var(--app-border)] shadow-2xl flex flex-col"
+              className="fixed inset-y-0 right-0 z-[56] w-[min(82vw,320px)] h-dvh bg-[var(--app-surface)] border-l border-[var(--app-border)] shadow-2xl flex flex-col"
             >
               {/* Drawer Institutional Header */}
-              <div className="shrink-0 bg-[linear-gradient(90deg,var(--app-header-from),var(--app-header-via),var(--app-header-to))] text-white px-3.5 py-2.5 border-b border-[var(--app-header-border)] flex items-center justify-between gap-2.5">
+              <div className="shrink-0 bg-[var(--app-surface-2)]/70 px-4 py-3 border-b border-[var(--app-border)] flex items-center justify-between gap-2.5">
                 <Link
                   href="/"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="flex items-center gap-2 min-w-0 flex-1 text-left"
+                  className="flex items-center gap-2.5 min-w-0 flex-1 text-left"
                 >
-                  <span className="shrink-0 rounded-md bg-white p-1 flex items-center justify-center">
+                  <span className="w-8 h-8 shrink-0 rounded-lg bg-[var(--app-chip-primary-bg)] border border-[var(--app-chip-primary-border)] flex items-center justify-center">
                     <PustCrest size={22} />
                   </span>
                   <div className="min-w-0">
-                    <p className="font-serif text-[12px] font-medium leading-tight text-white text-left">
+                    <p className="font-serif text-[12.5px] font-semibold leading-tight text-[var(--app-text)] truncate text-left">
                       Pabna University of Science and Technology
+                    </p>
+                    <p className="text-[11px] font-medium text-[var(--app-text-muted)] leading-tight text-left">
+                      Campus Navigation
                     </p>
                   </div>
                 </Link>
@@ -1872,14 +1875,14 @@ export function Navbar({
                   type="button"
                   onClick={() => setMobileMenuOpen(false)}
                   aria-label="Close navigation drawer"
-                  className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-lg text-white/90 hover:text-white hover:bg-white/10 transition-colors shrink-0 cursor-pointer"
+                  className="w-9 h-9 inline-flex items-center justify-center rounded-lg border border-[var(--app-border)] bg-[var(--app-surface)] text-[var(--app-text-muted)] hover:text-[var(--app-text)] hover:border-[var(--app-border-strong)] transition-colors shrink-0 cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
               </div>
 
               {/* Drawer Search Strip */}
-              <div className="shrink-0 relative z-30 px-3.5 py-2.5 card-surface-gradient-alt border-b border-[var(--app-border)]">
+              <div className="shrink-0 relative z-30 px-4 py-2.5 bg-[var(--app-surface)] border-b border-[var(--app-border)]">
                 <GlobalSearchBar
                   variant="mobile"
                   onActionComplete={() => setMobileMenuOpen(false)}
@@ -1889,16 +1892,22 @@ export function Navbar({
               {/* Scrollable Navigation Sections */}
               <nav
                 aria-label="Mobile navigation"
-                className="relative z-10 flex-1 min-h-0 overflow-y-auto overscroll-contain px-3 py-1.5 space-y-0.5 text-[13.5px]"
+                className="relative z-10 flex-1 min-h-0 overflow-y-auto overscroll-contain px-3 py-3 space-y-1 text-[13.5px]"
               >
                 {/* Home */}
-                <div className="border-b border-[var(--app-border)]">
-                  <div className="flex items-center justify-between gap-1">
+                <div>
+                  <div
+                    className={`flex items-center justify-between gap-1 rounded-lg transition-colors ${
+                      route === '/'
+                        ? 'bg-[var(--app-chip-primary-bg)] text-[var(--app-chip-primary-fg)]'
+                        : 'hover:bg-[var(--app-surface-2)]'
+                    }`}
+                  >
                     <button
                       type="button"
                       onClick={() => go('/')}
-                      className={`flex-1 min-h-[44px] text-left py-2.5 px-2 font-medium cursor-pointer ${
-                        route === '/' ? 'text-[var(--app-accent-text)] font-semibold' : 'text-[var(--app-text)] hover:text-[var(--app-accent-text)]'
+                      className={`flex-1 min-h-[42px] text-left py-2 px-2.5 font-medium cursor-pointer ${
+                        route === '/' ? 'text-[var(--app-chip-primary-fg)] font-semibold' : 'text-[var(--app-text)]'
                       }`}
                     >
                       Home
@@ -1908,7 +1917,7 @@ export function Navbar({
                       aria-label="Toggle Home sections"
                       aria-expanded={mobileExpanded === 'home'}
                       onClick={() => setMobileExpanded(mobileExpanded === 'home' ? null : 'home')}
-                      className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center text-[var(--app-text-muted)] hover:text-[var(--app-accent-text)] cursor-pointer shrink-0"
+                      className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center text-[var(--app-text-muted)] hover:text-[var(--app-accent-text)] cursor-pointer shrink-0"
                     >
                       <ChevronDown
                         className={`w-4 h-4 transition-transform ${
@@ -1918,13 +1927,13 @@ export function Navbar({
                     </button>
                   </div>
                   {mobileExpanded === 'home' && (
-                    <div className="pl-2.5 pr-2 py-2 space-y-1 bg-[var(--app-surface-2)] border border-[var(--app-border)] rounded-lg mb-2.5">
+                    <div className="ml-3 pl-3 my-1 border-l border-[var(--app-border)] space-y-0.5 py-0.5">
                       {HOME_SUBTOPICS.map((item) => (
                         <Link
                           key={item.href}
                           href={item.href}
                           onClick={() => setMobileMenuOpen(false)}
-                          className="flex items-center min-h-[40px] w-full text-left py-2 px-2.5 text-[13px] leading-snug rounded-md text-[var(--app-text-secondary)] hover:text-[var(--app-accent-text)] hover:bg-[var(--app-surface)] transition-colors"
+                          className="flex items-center min-h-[38px] w-full text-left py-1.5 px-2.5 text-[13px] leading-snug rounded-md text-[var(--app-text-secondary)] hover:text-[var(--app-accent-text)] hover:bg-[var(--app-surface-2)] transition-colors"
                         >
                           {item.fullLabel}
                         </Link>
@@ -1951,16 +1960,22 @@ export function Navbar({
                   const groupFullLabel = MOBILE_GROUP_FULL_LABELS[group.id] || group.label;
 
                   return (
-                    <div key={group.id}>
-                      <div className="border-b border-[var(--app-border)]">
-                        <div className="flex items-center justify-between gap-1">
+                    <div key={group.id} className="space-y-1">
+                      <div>
+                        <div
+                          className={`flex items-center justify-between gap-1 rounded-lg transition-colors ${
+                            isGroupActive
+                              ? 'bg-[var(--app-chip-primary-bg)] text-[var(--app-chip-primary-fg)]'
+                              : 'hover:bg-[var(--app-surface-2)]'
+                          }`}
+                        >
                           <button
                             type="button"
                             onClick={() => go(group.defaultRoute)}
-                            className={`flex-1 min-h-[44px] text-left py-2.5 px-2 font-medium leading-snug cursor-pointer ${
+                            className={`flex-1 min-h-[42px] text-left py-2 px-2.5 font-medium leading-snug cursor-pointer ${
                               isGroupActive
-                                ? 'text-[var(--app-accent-text)] font-semibold'
-                                : 'text-[var(--app-text)] hover:text-[var(--app-accent-text)]'
+                                ? 'text-[var(--app-chip-primary-fg)] font-semibold'
+                                : 'text-[var(--app-text)]'
                             }`}
                           >
                             {groupFullLabel}
@@ -1970,7 +1985,7 @@ export function Navbar({
                             aria-label={`Toggle ${groupFullLabel}`}
                             aria-expanded={expanded}
                             onClick={() => setMobileExpanded(expanded ? null : group.id)}
-                            className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center text-[var(--app-text-muted)] hover:text-[var(--app-accent-text)] cursor-pointer shrink-0"
+                            className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center text-[var(--app-text-muted)] hover:text-[var(--app-accent-text)] cursor-pointer shrink-0"
                           >
                             <ChevronDown
                               className={`w-4 h-4 transition-transform ${expanded ? 'rotate-180' : ''}`}
@@ -1979,54 +1994,52 @@ export function Navbar({
                         </div>
 
                         {expanded && (
-                          <div className="pl-2.5 pr-2 py-2 space-y-1 bg-[var(--app-surface-2)] border border-[var(--app-border)] rounded-lg mb-2.5">
+                          <div className="ml-3 pl-3 my-1 border-l border-[var(--app-border)] space-y-0.5 py-0.5">
                             {group.id === 'academic' && (
                               <button
                                 type="button"
                                 onClick={() => go('/academics')}
-                                  className={`flex items-center min-h-[40px] w-full text-left py-2 px-2.5 text-[13px] leading-snug rounded-md cursor-pointer transition-colors ${
-                                    pathname === '/academics'
-                                      ? 'text-[var(--app-accent-text)] font-semibold bg-[var(--app-accent-dim)] border border-[var(--app-accent-border)]'
-                                      : 'text-[var(--app-text-secondary)] hover:text-[var(--app-accent-text)] hover:bg-[var(--app-surface)]'
+                                className={`flex items-center min-h-[38px] w-full text-left py-1.5 px-2.5 text-[13px] leading-snug rounded-md cursor-pointer transition-colors ${
+                                  pathname === '/academics'
+                                    ? 'text-[var(--app-accent-text)] font-semibold bg-[var(--app-accent-dim)]'
+                                    : 'text-[var(--app-text-secondary)] hover:text-[var(--app-accent-text)] hover:bg-[var(--app-surface-2)]'
+                                }`}
+                              >
+                                {MOBILE_ROUTE_FULL_LABELS['/academics']}
+                              </button>
+                            )}
+
+                            {group.items.map((item) => {
+                              const fullLabel = MOBILE_ROUTE_FULL_LABELS[item.route] || item.label;
+                              const isItemActive =
+                                route === item.route ||
+                                (route === '/governance/university-act' &&
+                                  item.route === '/governance/pust-act');
+                              return (
+                                <button
+                                  key={item.route}
+                                  type="button"
+                                  onClick={() => go(item.route)}
+                                  className={`flex items-center min-h-[38px] w-full text-left py-1.5 px-2.5 text-[13px] leading-snug rounded-md cursor-pointer transition-colors ${
+                                    isItemActive
+                                      ? 'text-[var(--app-accent-text)] font-semibold bg-[var(--app-accent-dim)]'
+                                      : 'text-[var(--app-text-secondary)] hover:text-[var(--app-accent-text)] hover:bg-[var(--app-surface-2)]'
                                   }`}
                                 >
-                                  {MOBILE_ROUTE_FULL_LABELS['/academics']}
+                                  {fullLabel}
                                 </button>
-                              )}
+                              );
+                            })}
 
-                              {group.items.map((item) => {
-                                const fullLabel = MOBILE_ROUTE_FULL_LABELS[item.route] || item.label;
-                                const isItemActive =
-                                  route === item.route ||
-                                  (route === '/governance/university-act' &&
-                                    item.route === '/governance/pust-act');
-                                return (
-                                  <button
-                                    key={item.route}
-                                    type="button"
-                                    onClick={() => go(item.route)}
-                                    className={`flex items-center min-h-[40px] w-full text-left py-2 px-2.5 text-[13px] leading-snug rounded-md cursor-pointer transition-colors ${
-                                      isItemActive
-                                        ? 'text-[var(--app-accent-text)] font-semibold bg-[var(--app-accent-dim)] border border-[var(--app-accent-border)]'
-                                        : 'text-[var(--app-text-secondary)] hover:text-[var(--app-accent-text)] hover:bg-[var(--app-surface)]'
-                                    }`}
-                                  >
-                                    {fullLabel}
-                                  </button>
-                                );
-                              })}
-
-                              {group.id === 'academic' && departments.length > 0 && (
-                                <button
-                                  type="button"
-                                  onClick={() => setMobileExpanded('departments')}
-                                  className="mt-1.5 flex items-center justify-between gap-2 min-h-[42px] w-full text-left py-2 px-2.5 text-[13px] font-semibold rounded-md bg-[var(--app-surface)] border border-[var(--app-border-strong)] text-[var(--app-accent-text)] hover:border-[var(--app-accent-border)] transition-all cursor-pointer"
-                                >
+                            {group.id === 'academic' && departments.length > 0 && (
+                              <button
+                                type="button"
+                                onClick={() => setMobileExpanded('departments')}
+                                className="mt-1 flex items-center justify-between gap-2 min-h-[38px] w-full text-left py-1.5 px-2.5 text-[13px] font-semibold rounded-md bg-[var(--app-surface-2)] text-[var(--app-accent-text)] hover:bg-[var(--app-chip-primary-bg)] transition-colors cursor-pointer"
+                              >
                                 <span className="inline-flex items-center gap-2 min-w-0">
                                   <GraduationCap className="w-4 h-4 shrink-0 text-[var(--app-accent-text)]" />
-                                  <span>
-                                    Browse All {departments.length} Departments
-                                  </span>
+                                  <span>Browse All {departments.length} Departments</span>
                                 </span>
                                 <ChevronRight className="w-4 h-4 shrink-0 text-[var(--app-accent-text)]" />
                               </button>
@@ -2037,15 +2050,21 @@ export function Navbar({
 
                       {/* Full-Form Academic Departments Directory right under Academic */}
                       {group.id === 'academic' && departments.length > 0 && (
-                        <div className="border-b border-[var(--app-border)]">
-                          <div className="flex items-center justify-between gap-1">
+                        <div>
+                          <div
+                            className={`flex items-center justify-between gap-1 rounded-lg transition-colors ${
+                              pathname.startsWith('/academics/departments')
+                                ? 'bg-[var(--app-chip-primary-bg)] text-[var(--app-chip-primary-fg)]'
+                                : 'hover:bg-[var(--app-surface-2)]'
+                            }`}
+                          >
                             <button
                               type="button"
                               onClick={() => go('/academics/departments')}
-                              className={`flex-1 min-h-[44px] text-left py-2.5 px-2 font-medium leading-snug cursor-pointer flex items-center justify-between gap-2 ${
+                              className={`flex-1 min-h-[42px] text-left py-2 px-2.5 font-medium leading-snug cursor-pointer flex items-center justify-between gap-2 ${
                                 pathname.startsWith('/academics/departments')
-                                  ? 'text-[var(--app-accent-text)] font-semibold'
-                                  : 'text-[var(--app-text)] hover:text-[var(--app-accent-text)]'
+                                  ? 'text-[var(--app-chip-primary-fg)] font-semibold'
+                                  : 'text-[var(--app-text)]'
                               }`}
                             >
                               <span>Departments</span>
@@ -2062,7 +2081,7 @@ export function Navbar({
                                   mobileExpanded === 'departments' ? null : 'departments'
                                 )
                               }
-                              className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center text-[var(--app-text-muted)] hover:text-[var(--app-accent-text)] cursor-pointer shrink-0"
+                              className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center text-[var(--app-text-muted)] hover:text-[var(--app-accent-text)] cursor-pointer shrink-0"
                             >
                               <ChevronDown
                                 className={`w-4 h-4 transition-transform ${
@@ -2073,10 +2092,10 @@ export function Navbar({
                           </div>
 
                           {mobileExpanded === 'departments' && (
-                            <div className="pl-2.5 pr-2 py-2.5 space-y-3 bg-[var(--app-surface-2)] border border-[var(--app-border)] rounded-lg mb-2.5">
+                            <div className="ml-3 pl-3 my-1 border-l border-[var(--app-border)] space-y-2.5 py-1">
                               {groupedDepartments.map((facultyGroup) => (
-                                <div key={facultyGroup.faculty} className="space-y-1">
-                                  <p className="px-2 pt-1 pb-1 text-[10px] font-mono uppercase tracking-[0.12em] text-[var(--app-accent-text)] border-b border-[var(--app-border)] text-left">
+                                <div key={facultyGroup.faculty} className="space-y-0.5">
+                                  <p className="px-2 pt-1 pb-0.5 text-[11px] font-semibold text-[var(--app-accent-text)] text-left">
                                     {facultyGroup.faculty}
                                   </p>
                                   {facultyGroup.items.map((dept) => {
@@ -2090,10 +2109,10 @@ export function Navbar({
                                         key={dept.id}
                                         type="button"
                                         onClick={() => go(deptHref)}
-                                        className={`flex items-start justify-between gap-2 min-h-[40px] w-full text-left py-2 px-2.5 text-[13px] leading-snug rounded-md cursor-pointer transition-colors ${
+                                        className={`flex items-start justify-between gap-2 min-h-[38px] w-full text-left py-1.5 px-2.5 text-[13px] leading-snug rounded-md cursor-pointer transition-colors ${
                                           isDeptActive
-                                            ? 'text-[var(--app-accent-text)] font-semibold bg-[var(--app-accent-dim)] border border-[var(--app-accent-border)]'
-                                            : 'text-[var(--app-text-secondary)] hover:text-[var(--app-accent-text)] hover:bg-[var(--app-surface)]'
+                                            ? 'text-[var(--app-accent-text)] font-semibold bg-[var(--app-accent-dim)]'
+                                            : 'text-[var(--app-text-secondary)] hover:text-[var(--app-accent-text)] hover:bg-[var(--app-surface-2)]'
                                         }`}
                                       >
                                         <span className="min-w-0 text-left">
@@ -2115,43 +2134,45 @@ export function Navbar({
                   );
                 })}
 
-                {/* Standalone Links */}
-                <button
-                  type="button"
-                  onClick={() => go('/verify')}
-                  className={`w-full min-h-[44px] text-left py-2.5 px-2 border-b border-[var(--app-border)] font-medium leading-snug cursor-pointer ${
-                    route === '/verify'
-                      ? 'text-[var(--app-accent-text)] font-semibold'
-                      : 'text-[var(--app-text)] hover:text-[var(--app-accent-text)]'
-                  }`}
-                >
-                  Document Verification
-                </button>
-                <button
-                  type="button"
-                  onClick={() => go('/gallery')}
-                  className={`w-full min-h-[44px] text-left py-2.5 px-2 font-medium leading-snug cursor-pointer ${
-                    route === '/gallery'
-                      ? 'text-[var(--app-accent-text)] font-semibold'
-                      : 'text-[var(--app-text)] hover:text-[var(--app-accent-text)]'
-                  }`}
-                >
-                  News &amp; Events Gallery
-                </button>
+                <div className="pt-2 mt-2 border-t border-[var(--app-border)] space-y-1">
+                  {/* Standalone Links */}
+                  <button
+                    type="button"
+                    onClick={() => go('/verify')}
+                    className={`w-full min-h-[42px] text-left py-2 px-2.5 rounded-lg font-medium leading-snug cursor-pointer transition-colors ${
+                      route === '/verify'
+                        ? 'bg-[var(--app-chip-primary-bg)] text-[var(--app-chip-primary-fg)] font-semibold'
+                        : 'text-[var(--app-text)] hover:bg-[var(--app-surface-2)]'
+                    }`}
+                  >
+                    Document Verification
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => go('/gallery')}
+                    className={`w-full min-h-[42px] text-left py-2 px-2.5 rounded-lg font-medium leading-snug cursor-pointer transition-colors ${
+                      route === '/gallery'
+                        ? 'bg-[var(--app-chip-primary-bg)] text-[var(--app-chip-primary-fg)] font-semibold'
+                        : 'text-[var(--app-text)] hover:bg-[var(--app-surface-2)]'
+                    }`}
+                  >
+                    News &amp; Events Gallery
+                  </button>
+                </div>
               </nav>
 
               {/* Drawer Pinned Footer Actions */}
-              <div className="shrink-0 px-3.5 py-2.5 card-surface-gradient-alt border-t border-[var(--app-border)] space-y-2.5">
+              <div className="shrink-0 px-4 py-3 bg-[var(--app-surface-2)]/65 border-t border-[var(--app-border)] space-y-2.5">
                 <ThemeSwitcher variant="drawer" />
                 {user?.role === 'admin' && (
-                  <div className="flex items-center gap-2 pb-1">
+                  <div className="flex items-center gap-2">
                     {onToggleEditMode && (
                       <button
                         type="button"
                         role="switch"
                         aria-checked={editMode}
                         onClick={onToggleEditMode}
-                        className={`flex-1 min-h-[40px] inline-flex items-center justify-between gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all cursor-pointer ${
+                        className={`flex-1 min-h-[38px] inline-flex items-center justify-between gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all cursor-pointer ${
                           editMode
                             ? 'bg-[var(--app-warning-bg)] border-[var(--app-warning-border)] text-[var(--app-warning-text)]'
                             : 'bg-[var(--app-surface)] border-[var(--app-border)] text-[var(--app-text)] hover:border-[var(--app-border-strong)]'
@@ -2179,7 +2200,7 @@ export function Navbar({
                           setMobileMenuOpen(false);
                           onOpenCmsDirectory();
                         }}
-                        className="min-h-[40px] inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--app-surface)] border border-[var(--app-border)] text-[var(--app-text)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-accent-text)] transition-all cursor-pointer shrink-0"
+                        className="min-h-[38px] inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--app-surface)] border border-[var(--app-border)] text-[var(--app-text)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-accent-text)] transition-all cursor-pointer shrink-0"
                       >
                         <LayoutGrid className="w-3.5 h-3.5" />
                         CMS
@@ -2190,7 +2211,7 @@ export function Navbar({
                 <Link
                   href={route === '/portal' ? '/' : '/portal'}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="w-full min-h-[42px] inline-flex items-center justify-center px-3.5 py-2 rounded-lg text-[13px] font-semibold btn-primary-sheen transition-all"
+                  className="w-full min-h-[40px] inline-flex items-center justify-center px-3.5 py-2 rounded-lg text-[13px] font-semibold btn-primary-sheen transition-all"
                 >
                   {route === '/portal'
                     ? 'Public Website'

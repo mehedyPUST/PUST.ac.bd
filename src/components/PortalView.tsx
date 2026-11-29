@@ -6,8 +6,6 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import {
   BadgeCheck,
   Bell,
-  ChevronLeft,
-  ChevronRight,
   Home,
   Landmark,
   LayoutGrid,
@@ -15,6 +13,8 @@ import {
   LogOut,
   Menu,
   Moon,
+  PanelLeftClose,
+  PanelLeftOpen,
   RefreshCw,
   ShieldCheck,
   Sun,
@@ -553,9 +553,9 @@ export function PortalView({
   function renderNavGroup(title: string, items: PortalTabItem[], collapsed: boolean) {
     if (items.length === 0) return null;
     return (
-      <div className="space-y-0.5">
+      <div className="space-y-1">
         {!collapsed && (
-          <p className={`px-2.5 pt-1 pb-1 text-[10px] font-semibold uppercase tracking-wider text-left ${PORTAL_ROLE.secondary}`}>
+          <p className={`px-2.5 pt-1 pb-0.5 text-[11px] font-semibold text-left opacity-75 ${PORTAL_ROLE.secondary}`}>
             {title}
           </p>
         )}
@@ -573,11 +573,11 @@ export function PortalView({
               disabled={isLocked}
               title={collapsed ? tab.label : undefined}
               onClick={() => selectTab(tab.id)}
-              className={`w-full flex items-center gap-2.5 rounded-lg text-[13px] transition-all text-left ${
-                collapsed ? 'justify-center px-1 py-1.5' : 'px-2.5 py-1.5'
+              className={`relative w-full flex items-center gap-2.5 rounded-lg text-[13px] transition-colors text-left ${
+                collapsed ? 'justify-center h-9 px-0' : 'min-h-[38px] px-2.5 py-1.5'
               } ${
                 isActive
-                  ? `${PORTAL_ROLE.navItemActive} font-semibold cursor-pointer shadow-2xs`
+                  ? `${PORTAL_ROLE.navItemActive} font-semibold cursor-pointer`
                   : isLocked
                   ? `${PORTAL_ROLE.navItem} opacity-50 cursor-not-allowed`
                   : `${PORTAL_ROLE.navItem} font-medium cursor-pointer`
@@ -608,74 +608,65 @@ export function PortalView({
 
   function renderSidebarFooter(collapsed: boolean) {
     if (!user) return null;
+    const currentThemeIdx = APP_THEMES.findIndex((t) => t.id === theme);
+    const nextTheme = APP_THEMES[(currentThemeIdx + 1) % APP_THEMES.length];
+    const ActiveThemeIcon =
+      theme === 'basic' ? Landmark : theme === 'dark' ? Moon : Sun;
+    const currentThemeMeta = APP_THEMES[Math.max(0, currentThemeIdx)];
+
     return (
       <div
-        className={`shrink-0 border-t border-[var(--color-border-default)] space-y-1.5 ${
-          collapsed ? 'p-1.5' : 'p-2'
+        className={`shrink-0 border-t border-[var(--color-border-default)] bg-[var(--color-surface-subtle)]/55 space-y-2.5 ${
+          collapsed ? 'p-2' : 'p-3'
         }`}
       >
-        {/* User Profile Card (Emerald-950 elevated dark card + Violet-500 role avatar) */}
-        <div
-          className={`rounded-xl border ${PORTAL_ROLE.card} ${
-            collapsed ? 'p-1 flex justify-center' : 'p-2.5 space-y-1.5'
-          }`}
-        >
-          <div className={`flex items-center gap-2.5 ${collapsed ? 'justify-center' : ''}`}>
-            <span
-              title={`${user.name} (${ROLE_LABELS[user.role]})`}
-              className={`rounded-full font-bold flex items-center justify-center shrink-0 ${PORTAL_ROLE.badgeHonor} ${
-                collapsed ? 'w-7 h-7 text-[11px]' : 'w-8 h-8 text-xs'
-              }`}
-            >
-              {getInitials(user.name)}
-            </span>
-            {!collapsed && (
-              <div className="min-w-0 flex-1">
-                <div className="flex items-center gap-1 min-w-0">
-                  <p className={`text-xs font-bold truncate text-left ${PORTAL_ROLE.heading}`}>
-                    {user.name}
-                  </p>
-                  <BadgeCheck className={`w-3.5 h-3.5 shrink-0 ${PORTAL_ROLE.iconBrand}`} />
-                </div>
-                <p className={`text-[11px] font-mono truncate text-left tabular-nums ${PORTAL_ROLE.secondary}`}>
-                  {ROLE_LABELS[user.role]} · {user.academicId}
+        {/* User Identity Row */}
+        <div className={`flex items-center gap-2.5 ${collapsed ? 'justify-center' : 'px-0.5'}`}>
+          <span
+            title={`${user.name} (${ROLE_LABELS[user.role]})`}
+            className={`rounded-full font-bold flex items-center justify-center shrink-0 ${PORTAL_ROLE.badgeHonor} ${
+              collapsed ? 'w-8 h-8 text-[11px]' : 'w-8 h-8 text-xs'
+            }`}
+          >
+            {getInitials(user.name)}
+          </span>
+          {!collapsed && (
+            <div className="min-w-0 flex-1">
+              <div className="flex items-center gap-1 min-w-0">
+                <p className={`text-xs font-bold truncate text-left ${PORTAL_ROLE.heading}`}>
+                  {user.name}
                 </p>
+                <BadgeCheck className={`w-3.5 h-3.5 shrink-0 ${PORTAL_ROLE.iconBrand}`} />
               </div>
-            )}
-          </div>
-
-          {!collapsed && roleContexts.length > 1 && (
-            <RoleSwitcherControl
-              variant="sidebar"
-              contexts={roleContexts}
-              activeKey={activeRoleKey}
-              switching={switchingRole}
-              disabled={mustChangePassword}
-              onSwitch={handleSwitchRole}
-            />
+              <p className={`text-[11px] font-mono truncate text-left tabular-nums ${PORTAL_ROLE.secondary}`}>
+                {ROLE_LABELS[user.role]} · {user.academicId}
+              </p>
+            </div>
           )}
         </div>
 
-        {/* Sidebar Theme Switcher */}
+        {!collapsed && roleContexts.length > 1 && (
+          <RoleSwitcherControl
+            variant="sidebar"
+            contexts={roleContexts}
+            activeKey={activeRoleKey}
+            switching={switchingRole}
+            disabled={mustChangePassword}
+            onSwitch={handleSwitchRole}
+          />
+        )}
+
+        {/* Theme Switcher */}
         {collapsed ? (
-          (() => {
-            const currentIdx = APP_THEMES.findIndex((t) => t.id === theme);
-            const nextTheme = APP_THEMES[(currentIdx + 1) % APP_THEMES.length];
-            const ActiveThemeIcon =
-              theme === 'basic' ? Landmark : theme === 'dark' ? Moon : Sun;
-            const currentMeta = APP_THEMES[Math.max(0, currentIdx)];
-            return (
-              <button
-                type="button"
-                title={`Theme: ${currentMeta.label} (click for ${nextTheme.label})`}
-                aria-label={`Current theme ${currentMeta.label}, switch to ${nextTheme.label}`}
-                onClick={() => setTheme(nextTheme.id)}
-                className={`w-full rounded-lg py-1.5 px-1 flex items-center justify-center cursor-pointer ${PORTAL_ROLE.chromeBtn}`}
-              >
-                <ActiveThemeIcon className="w-3.5 h-3.5 shrink-0" />
-              </button>
-            );
-          })()
+          <button
+            type="button"
+            title={`Theme: ${currentThemeMeta.label} (click for ${nextTheme.label})`}
+            aria-label={`Current theme ${currentThemeMeta.label}, switch to ${nextTheme.label}`}
+            onClick={() => setTheme(nextTheme.id)}
+            className={`w-full h-9 rounded-lg flex items-center justify-center cursor-pointer ${PORTAL_ROLE.chromeBtn}`}
+          >
+            <ActiveThemeIcon className="w-4 h-4 shrink-0" />
+          </button>
         ) : (
           <ThemeSwitcher variant="drawer" />
         )}
@@ -685,8 +676,8 @@ export function PortalView({
           type="button"
           title={collapsed ? 'Sign Out' : undefined}
           onClick={handleLogout}
-          className={`w-full rounded-lg py-1.5 flex items-center justify-center gap-2 text-xs font-semibold cursor-pointer whitespace-nowrap ${PORTAL_ROLE.btnDanger} ${
-            collapsed ? 'px-1' : 'px-3'
+          className={`w-full min-h-[36px] rounded-lg flex items-center justify-center gap-2 text-xs font-semibold cursor-pointer whitespace-nowrap border border-[var(--app-danger-border)]/80 bg-[var(--app-danger-bg)]/70 text-[var(--app-danger-text)] hover:bg-[var(--app-danger-bg)] hover:border-[var(--app-danger-border)] transition-colors ${
+            collapsed ? 'px-0 h-9' : 'px-3 py-1.5'
           }`}
         >
           <LogOut className="w-3.5 h-3.5 shrink-0" />
@@ -701,60 +692,61 @@ export function PortalView({
       ref={workspaceTopRef}
       className={`portal-shell flex-1 w-full transition-colors ${PORTAL_ROLE.canvas}`}
     >
-      <div className="max-w-[1600px] mx-auto px-3 sm:px-4 lg:pl-[60px] min-[1720px]:pl-4 pb-4 min-h-screen flex flex-col lg:flex-row gap-3 items-stretch">
-        {/* Left Sidebar Column (Desktop — Sticky Grid 1 & Grid 3) */}
+      <div className="max-w-[1600px] mx-auto px-3 sm:px-4 pb-4 min-h-screen flex flex-col lg:flex-row gap-3 items-stretch">
+        {/* Unified Desktop Sidebar Rail */}
         <div
-          className={`hidden lg:flex flex-col gap-3 shrink-0 transition-all duration-200 lg:sticky lg:top-0 lg:pt-3 lg:pb-3 lg:self-start lg:h-dvh ${
-            sidebarCollapsed ? 'w-[56px]' : 'w-[252px]'
+          className={`hidden lg:flex shrink-0 transition-[width] duration-200 lg:sticky lg:top-2.5 lg:self-start lg:h-[calc(100dvh-1.25rem)] ${
+            sidebarCollapsed ? 'w-[64px]' : 'w-[256px]'
           }`}
         >
-          {/* Grid 1: Floating Brand Card */}
-          <div
-            data-portal-grid="user-dashboard"
-            className={`shrink-0 rounded-xl py-2.5 h-[60px] flex items-center border ${PORTAL_ROLE.card} ${
-              sidebarCollapsed ? 'justify-center px-1.5' : 'gap-2.5 px-3'
-            }`}
-          >
-            <div className="w-8 h-8 rounded-lg bg-[var(--app-chip-primary-bg)] border border-[var(--app-chip-primary-border)] flex items-center justify-center shrink-0">
-              <PustCrest size={24} />
-            </div>
-            {!sidebarCollapsed && (
-              <div className="min-w-0">
-                <p className={`text-sm font-bold leading-tight truncate text-left ${PORTAL_ROLE.heading}`}>
-                  PUST Portal
-                </p>
-                <p className={`text-[11px] font-semibold leading-tight truncate text-left ${PORTAL_ROLE.secondary}`}>
-                  University Workspace
-                </p>
-              </div>
-            )}
-          </div>
-
-          {/* Grid 3: Floating Sidebar Navigation Card */}
           <aside
             data-portal-grid="sidebar-links"
             aria-label="Portal workspace navigation"
-            className={`relative flex-1 min-h-0 flex flex-col rounded-xl border overflow-hidden ${PORTAL_ROLE.chrome}`}
+            className={`w-full h-full flex flex-col rounded-xl border overflow-hidden shadow-2xs ${PORTAL_ROLE.chrome}`}
           >
-            {/* Floating Collapse Edge Toggle */}
-            <button
-              type="button"
-              onClick={() => setSidebarCollapsed((v) => !v)}
-              aria-label={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-              className={`hidden lg:flex absolute -right-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full shadow-xs items-center justify-center z-20 cursor-pointer ${PORTAL_ROLE.btnOutline}`}
+            {/* Unified Sidebar Header + Integrated Collapse Control */}
+            <div
+              data-portal-grid="user-dashboard"
+              className={`min-h-[58px] shrink-0 border-b border-[var(--color-border-default)] bg-[var(--color-surface-subtle)]/45 flex items-center ${
+                sidebarCollapsed ? 'justify-center px-2' : 'justify-between gap-2 px-3'
+              }`}
             >
-              {sidebarCollapsed ? (
-                <ChevronRight className="w-3.5 h-3.5" />
-              ) : (
-                <ChevronLeft className="w-3.5 h-3.5" />
+              {!sidebarCollapsed && (
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <div className="w-8 h-8 rounded-lg bg-[var(--app-chip-primary-bg)] border border-[var(--app-chip-primary-border)] flex items-center justify-center shrink-0">
+                    <PustCrest size={22} />
+                  </div>
+                  <div className="min-w-0">
+                    <p className={`text-sm font-bold leading-tight truncate text-left ${PORTAL_ROLE.heading}`}>
+                      PUST Portal
+                    </p>
+                    <p className={`text-[11px] font-medium leading-tight truncate text-left ${PORTAL_ROLE.secondary}`}>
+                      University Workspace
+                    </p>
+                  </div>
+                </div>
               )}
-            </button>
+
+              <button
+                type="button"
+                onClick={() => setSidebarCollapsed((v) => !v)}
+                aria-label={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+                title={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+                className={`w-8 h-8 rounded-lg inline-flex items-center justify-center shrink-0 cursor-pointer ${PORTAL_ROLE.chromeBtn}`}
+              >
+                {sidebarCollapsed ? (
+                  <PanelLeftOpen className="w-4 h-4" />
+                ) : (
+                  <PanelLeftClose className="w-4 h-4" />
+                )}
+              </button>
+            </div>
 
             <nav
               ref={navRailRef}
               aria-label="Campus portal workspace modules"
               className={`flex-1 min-h-0 overflow-y-auto no-scrollbar ${
-                sidebarCollapsed ? 'px-1.5 py-2 space-y-1.5' : 'px-2.5 py-2 space-y-2'
+                sidebarCollapsed ? 'px-2 py-2.5 space-y-2' : 'px-2.5 py-3 space-y-4'
               }`}
             >
               {renderNavGroup('Academics & Services', primaryGroupTabs, sidebarCollapsed)}
@@ -765,7 +757,7 @@ export function PortalView({
           </aside>
         </div>
 
-        {/* Mobile Drawer (Emerald-900 chrome) */}
+        {/* Mobile Portal Drawer */}
         <AnimatePresence>
           {mobileMenuOpen && (
             <div className="fixed inset-0 z-50 lg:hidden flex">
@@ -784,16 +776,16 @@ export function PortalView({
                 aria-label="Mobile portal navigation"
                 className={`relative z-10 w-[280px] max-w-[85vw] h-full border-r flex flex-col shadow-xl ${PORTAL_ROLE.chrome}`}
               >
-                <div className="px-4 py-3.5 border-b border-[var(--color-border-default)] bg-[var(--color-surface-subtle)] flex items-center justify-between gap-2">
+                <div className="min-h-[58px] px-3.5 border-b border-[var(--color-border-default)] bg-[var(--color-surface-subtle)]/55 flex items-center justify-between gap-2 shrink-0">
                   <div className="flex items-center gap-2.5 min-w-0">
                     <div className="w-8 h-8 rounded-lg bg-[var(--app-chip-primary-bg)] border border-[var(--app-chip-primary-border)] flex items-center justify-center shrink-0">
-                      <PustCrest size={24} />
+                      <PustCrest size={22} />
                     </div>
                     <div className="min-w-0">
-                      <p className={`text-sm font-bold truncate ${PORTAL_ROLE.heading}`}>
+                      <p className={`text-sm font-bold truncate leading-tight ${PORTAL_ROLE.heading}`}>
                         PUST Portal
                       </p>
-                      <p className={`text-[11px] font-semibold ${PORTAL_ROLE.secondary}`}>
+                      <p className={`text-[11px] font-medium leading-tight ${PORTAL_ROLE.secondary}`}>
                         University Workspace
                       </p>
                     </div>
@@ -802,7 +794,7 @@ export function PortalView({
                     type="button"
                     onClick={() => setMobileMenuOpen(false)}
                     aria-label="Close portal menu"
-                    className={`p-1.5 rounded-lg cursor-pointer ${PORTAL_ROLE.chromeBtn}`}
+                    className={`w-9 h-9 inline-flex items-center justify-center rounded-lg cursor-pointer shrink-0 ${PORTAL_ROLE.chromeBtn}`}
                   >
                     <X className="w-4 h-4" />
                   </button>

@@ -24,8 +24,8 @@ export function ThemeSwitcher({
   if (variant === 'drawer') {
     return (
       <div className={`space-y-1.5 ${className}`}>
-        <p className="text-[10px] font-mono uppercase tracking-[0.14em] text-[var(--app-text-faint)]">
-          Color Theme
+        <p className="px-0.5 text-[11px] font-medium text-[var(--app-text-muted)] text-left">
+          Appearance
         </p>
         <div
           role="group"
@@ -42,10 +42,10 @@ export function ThemeSwitcher({
                 aria-pressed={active}
                 title={option.description}
                 onClick={() => setTheme(option.id)}
-                className={`min-h-[38px] inline-flex items-center justify-center gap-1 px-1.5 py-1.5 rounded-md text-[11px] font-semibold transition-all whitespace-nowrap cursor-pointer ${
+                className={`min-h-[34px] inline-flex items-center justify-center gap-1 px-1.5 py-1 rounded-md text-[11px] font-semibold transition-all whitespace-nowrap cursor-pointer ${
                   active
-                    ? 'btn-primary-sheen text-white shadow-2xs'
-                    : 'text-[var(--app-text-secondary)] hover:bg-[var(--app-surface)] hover:text-[var(--app-text)]'
+                    ? 'bg-[var(--app-surface)] text-[var(--app-accent-text)] border border-[var(--app-border-strong)] shadow-2xs'
+                    : 'border border-transparent text-[var(--app-text-secondary)] hover:bg-[var(--app-surface)]/70 hover:text-[var(--app-text)]'
                 }`}
               >
                 <Icon className="w-3.5 h-3.5 shrink-0" />

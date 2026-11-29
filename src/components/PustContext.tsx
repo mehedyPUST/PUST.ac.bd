@@ -1027,7 +1027,7 @@ export function PustShell({
                 {children}
               </PageReveal>
             </div>
-            {!(pathname === '/portal' && Boolean(user)) && <Footer onNavigate={navigateTo} />}
+            {pathname === '/' && <Footer onNavigate={navigateTo} />}
           </div>
 
           <DepartmentModal

@@ -87,10 +87,10 @@ export function ScrollMarkerBar() {
       aria-valuemax={100}
       aria-valuenow={percent}
       data-scroll-marker="true"
-      className="pointer-events-none fixed bottom-0 inset-x-0 z-50 h-[3px] bg-transparent overflow-hidden print:hidden"
+      className="pointer-events-none fixed top-0 inset-x-0 z-[45] h-[2px] bg-transparent overflow-hidden print:hidden"
     >
       <div
-        className="h-full w-full bg-gradient-to-r from-[var(--app-accent)] via-[var(--app-highlight)] to-[var(--app-accent-hover)] transition-opacity duration-150"
+        className="h-full w-full bg-[var(--app-accent)]/80 transition-opacity duration-150"
         style={{
           transform: `scaleX(${isScrollable ? progress : 0})`,
           transformOrigin: 'left center',
@@ -102,7 +102,10 @@ export function ScrollMarkerBar() {
 }
 
 export function GoToTopButton() {
-  const { percent, showGoToTop } = useScrollMetrics(260);
+  const { progress, percent, showGoToTop } = useScrollMetrics(300);
+  const radius = 19;
+  const circumference = 2 * Math.PI * radius;
+  const dashOffset = circumference * (1 - progress);
 
   function handleScrollToTop() {
     if (typeof window === 'undefined') return;
@@ -117,29 +120,50 @@ export function GoToTopButton() {
     <button
       type="button"
       onClick={handleScrollToTop}
-      aria-label="Go to top"
+      title={`Back to top (${percent}%)`}
+      aria-label={`Back to top, scrolled ${percent}%`}
       aria-hidden={!showGoToTop}
       tabIndex={showGoToTop ? 0 : -1}
       data-go-to-top="true"
-      className={`fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-30 print:hidden group min-h-[40px] inline-flex items-center gap-2 overflow-hidden rounded-xl border border-[var(--app-border-strong)] bg-[var(--app-panel-bg)] backdrop-blur-sm px-3.5 py-2 text-xs font-semibold text-[var(--app-text)] shadow-[var(--app-shadow)] hover:border-[var(--app-accent)] hover:bg-[var(--app-accent)] hover:text-[var(--app-accent-ink)] transition-all duration-200 cursor-pointer ${
+      className={`fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-30 print:hidden group w-11 h-11 rounded-full border border-[var(--app-border)] bg-[var(--app-surface)]/88 backdrop-blur-md text-[var(--app-text)] shadow-sm hover:shadow-md hover:border-[var(--app-accent-border)] transition-all duration-200 flex items-center justify-center cursor-pointer ${
         showGoToTop
-          ? 'opacity-100 translate-y-0 pointer-events-auto'
-          : 'opacity-0 translate-y-3 pointer-events-none'
+          ? 'opacity-90 hover:opacity-100 translate-y-0 scale-100 pointer-events-auto'
+          : 'opacity-0 translate-y-2 scale-95 pointer-events-none'
       }`}
     >
-      <ArrowUp className="w-3.5 h-3.5 text-[var(--app-accent-text)] group-hover:text-current transition-colors shrink-0" />
-      <span>Top</span>
-      <span className="font-mono text-[11px] text-[var(--app-text-faint)] group-hover:text-current tabular-nums border-l border-[var(--app-border)] group-hover:border-white/25 pl-2">
-        {percent}%
-      </span>
-      <span
+      <svg
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-[var(--app-accent)] group-hover:bg-[var(--app-highlight)] transition-colors"
-        style={{
-          transform: `scaleX(${percent / 100})`,
-          transformOrigin: 'left center',
-        }}
-      />
+        viewBox="0 0 44 44"
+        className="pointer-events-none absolute inset-0 w-full h-full -rotate-90"
+      >
+        <circle
+          cx="22"
+          cy="22"
+          r={radius}
+          fill="none"
+          stroke="var(--app-border)"
+          strokeWidth="1.75"
+          opacity="0.45"
+        />
+        <circle
+          cx="22"
+          cy="22"
+          r={radius}
+          fill="none"
+          stroke="var(--app-accent)"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeDasharray={circumference}
+          strokeDashoffset={dashOffset}
+          className="transition-[stroke-dashoffset] duration-100 ease-out"
+        />
+      </svg>
+      <span className="relative z-10 flex flex-col items-center justify-center leading-none gap-0.5">
+        <ArrowUp className="w-3 h-3 text-[var(--app-accent-text)] group-hover:-translate-y-0.5 transition-transform duration-150 shrink-0" />
+        <span className="font-mono text-[9px] font-semibold tabular-nums text-[var(--app-text-muted)] group-hover:text-[var(--app-accent-text)] transition-colors">
+          {percent}%
+        </span>
+      </span>
     </button>
   );
 }
