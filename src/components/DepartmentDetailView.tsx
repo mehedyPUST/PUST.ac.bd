@@ -736,7 +736,7 @@ export function DepartmentDetailView({
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                 <div className="lg:col-span-8 space-y-8">
                   {/* Message from the Chairman */}
-                  <MotionReveal className="rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 overflow-hidden">
+                  <MotionReveal className="rounded-2xl border border-stone-200 dark:border-zinc-800 card-surface-gradient overflow-hidden">
                     <div className="px-6 py-4 bg-[var(--app-surface-2)] border-b border-stone-200 dark:border-zinc-800 flex flex-wrap items-center justify-between gap-3">
                       <div className="flex items-center gap-2">
                         <UserRound className="w-4 h-4 text-pust-800 dark:text-emerald-400 shrink-0" />
@@ -922,7 +922,7 @@ export function DepartmentDetailView({
                   </MotionReveal>
 
                   {/* About & Vision / Mission */}
-                  <MotionReveal className="editable-region rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 sm:p-7 space-y-6">
+                  <MotionReveal className="editable-region rounded-2xl border border-stone-200 dark:border-zinc-800 card-surface-gradient p-6 sm:p-7 space-y-6">
                     <div className="pb-3 border-b border-stone-200 dark:border-zinc-800 flex flex-wrap items-center justify-between gap-2">
                       <div>
                         <p className="font-mono text-xs uppercase tracking-widest font-semibold text-lapis-800 dark:text-blue-400">
@@ -954,7 +954,7 @@ export function DepartmentDetailView({
                     </p>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 items-stretch">
-                      <div className="rounded-xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] p-5 space-y-2.5 flex flex-col">
+                      <div className="rounded-xl border border-stone-200 dark:border-zinc-800 card-surface-gradient-alt p-5 space-y-2.5 flex flex-col">
                         <div className="flex items-center gap-2 text-pust-800 dark:text-emerald-400">
                           <Compass className="w-4 h-4 shrink-0" />
                           <h3 className="font-mono text-xs uppercase tracking-widest font-semibold">
@@ -986,7 +986,7 @@ export function DepartmentDetailView({
                 {/* Right Sidebar: Departmental Notice Board + Department at a Glance + Quick Portal Links */}
                 <aside className="lg:col-span-4 space-y-6">
                   {/* Signature Right-Rail Notice Board */}
-                  <MotionReveal className="rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 overflow-hidden">
+                  <MotionReveal className="rounded-2xl border border-stone-200 dark:border-zinc-800 card-surface-gradient overflow-hidden">
                     <div className="px-5 py-3.5 bg-pust-950 text-white flex items-center justify-between gap-3">
                       <div className="flex items-center gap-2">
                         <FileText className="w-4 h-4 text-gold-300 shrink-0" />
@@ -1062,7 +1062,7 @@ export function DepartmentDetailView({
                   {/* Department Contact & Quick Directory */}
                   <MotionReveal
                     delay={0.05}
-                    className="rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 space-y-4"
+                    className="rounded-2xl border border-stone-200 dark:border-zinc-800 card-surface-gradient-alt p-5 space-y-4"
                   >
                     <div className="flex items-center gap-2 pb-2.5 border-b border-stone-200 dark:border-zinc-800">
                       <Building2 className="w-4 h-4 text-pust-800 dark:text-emerald-400 shrink-0" />
@@ -1183,7 +1183,7 @@ export function DepartmentDetailView({
                 </MotionReveal>
 
                 {facultyMembers.length === 0 ? (
-                  <div className="p-6 rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-sm text-slate-600 dark:text-zinc-400">
+                  <div className="p-6 rounded-2xl border border-stone-200 dark:border-zinc-800 card-surface-gradient text-sm text-slate-600 dark:text-zinc-400">
                     Individual faculty profiles for the Department of {department.name} will appear
                     here once published. Departmental strength: {teacherTotal} teachers.
                   </div>
@@ -1198,8 +1198,8 @@ export function DepartmentDetailView({
                         delay={idx * 0.04}
                         accentClass={
                           idx % 2 === 0
-                            ? 'bg-white dark:bg-zinc-900 border-stone-200 dark:border-zinc-800 hover:border-pust-700/45 dark:hover:border-emerald-500/45'
-                            : 'bg-[var(--app-surface-2)] border-stone-200 dark:border-zinc-800 hover:border-pust-700/45 dark:hover:border-emerald-500/45'
+                            ? 'card-surface-gradient border-stone-200 dark:border-zinc-800 hover:border-pust-700/45 dark:hover:border-emerald-500/45'
+                            : 'card-surface-gradient-alt border-stone-200 dark:border-zinc-800 hover:border-pust-700/45 dark:hover:border-emerald-500/45'
                         }
                         canEdit={canAdminEdit}
                         onViewPerson={(person, roleCategory) =>
@@ -1222,7 +1222,7 @@ export function DepartmentDetailView({
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-stone-200 dark:border-zinc-800 items-stretch">
                 <MotionCard
                   delay={0}
-                  className="rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 space-y-4"
+                  className="rounded-2xl border border-stone-200 dark:border-zinc-800 card-surface-gradient p-6 space-y-4"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
@@ -1307,7 +1307,7 @@ export function DepartmentDetailView({
                   person={chairman}
                   departmentCode={department.code}
                   roleCategory="Chairman"
-                  accentClass="bg-white dark:bg-zinc-900 border-stone-200 dark:border-zinc-800 hover:border-pust-700/45 dark:hover:border-emerald-500/45"
+                  accentClass="card-surface-gradient border-stone-200 dark:border-zinc-800 hover:border-pust-700/45 dark:hover:border-emerald-500/45"
                   canEdit={canAdminEdit}
                   onViewPerson={(person, roleCategory) =>
                     setProfileModalTarget({ person, roleCategory })
@@ -1385,7 +1385,7 @@ export function DepartmentDetailView({
                 </MotionReveal>
 
                 {facultyMembers.length === 0 ? (
-                  <div className="p-8 rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-sm text-slate-600 dark:text-zinc-400 prose-justify">
+                  <div className="p-8 rounded-2xl border border-stone-200 dark:border-zinc-800 card-surface-gradient text-sm text-slate-600 dark:text-zinc-400 prose-justify">
                     Individual faculty profiles for the Department of {department.name} have not been
                     published yet.
                     {department.facultyCount
@@ -1393,7 +1393,7 @@ export function DepartmentDetailView({
                       : ''}
                   </div>
                 ) : filteredFaculty.length === 0 ? (
-                  <div className="p-8 rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-center space-y-3">
+                  <div className="p-8 rounded-2xl border border-stone-200 dark:border-zinc-800 card-surface-gradient text-center space-y-3">
                     <p className="text-sm text-slate-700 dark:text-zinc-300">
                       No faculty members matched your current designation filter or search query.
                     </p>
@@ -1419,8 +1419,8 @@ export function DepartmentDetailView({
                         delay={(idx % 6) * 0.03}
                         accentClass={
                           idx % 2 === 0
-                            ? 'bg-white dark:bg-zinc-900 border-stone-200 dark:border-zinc-800 hover:border-pust-700/45 dark:hover:border-emerald-500/45'
-                            : 'bg-[var(--app-surface-2)] border-stone-200 dark:border-zinc-800 hover:border-pust-700/45 dark:hover:border-emerald-500/45'
+                            ? 'card-surface-gradient border-stone-200 dark:border-zinc-800 hover:border-pust-700/45 dark:hover:border-emerald-500/45'
+                            : 'card-surface-gradient-alt border-stone-200 dark:border-zinc-800 hover:border-pust-700/45 dark:hover:border-emerald-500/45'
                         }
                         canEdit={canAdminEdit}
                         onViewPerson={(person, roleCategory) =>
@@ -1462,7 +1462,7 @@ export function DepartmentDetailView({
                 </MotionReveal>
 
                 {contractualFaculty.length === 0 ? (
-                  <div className="px-5 py-4 rounded-xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-xs sm:text-sm text-slate-600 dark:text-zinc-400 prose-justify">
+                  <div className="px-5 py-4 rounded-xl border border-stone-200 dark:border-zinc-800 card-surface-gradient text-xs sm:text-sm text-slate-600 dark:text-zinc-400 prose-justify">
                     No contractual faculty members are currently listed for the Department of{' '}
                     {department.name}.
                   </div>
@@ -1477,8 +1477,8 @@ export function DepartmentDetailView({
                         delay={idx * 0.03}
                         accentClass={
                           idx % 2 === 0
-                            ? 'bg-white dark:bg-zinc-900 border-stone-200 dark:border-zinc-800 hover:border-pust-700/45 dark:hover:border-emerald-500/45'
-                            : 'bg-[var(--app-surface-2)] border-stone-200 dark:border-zinc-800 hover:border-pust-700/45 dark:hover:border-emerald-500/45'
+                            ? 'card-surface-gradient border-stone-200 dark:border-zinc-800 hover:border-pust-700/45 dark:hover:border-emerald-500/45'
+                            : 'card-surface-gradient-alt border-stone-200 dark:border-zinc-800 hover:border-pust-700/45 dark:hover:border-emerald-500/45'
                         }
                         canEdit={canAdminEdit}
                         onViewPerson={(person, roleCategory) =>
@@ -1534,7 +1534,7 @@ export function DepartmentDetailView({
               </MotionReveal>
 
               {officers.length === 0 ? (
-                <div className="px-6 py-8 rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-sm text-slate-600 dark:text-zinc-400 prose-justify">
+                <div className="px-6 py-8 rounded-2xl border border-stone-200 dark:border-zinc-800 card-surface-gradient text-sm text-slate-600 dark:text-zinc-400 prose-justify">
                   No departmental administrative or technical officers have been published for the
                   Department of {department.name} yet.
                 </div>
@@ -1549,8 +1549,8 @@ export function DepartmentDetailView({
                       delay={idx * 0.04}
                       accentClass={
                         idx % 2 === 0
-                          ? 'bg-white dark:bg-zinc-900 border-stone-200 dark:border-zinc-800 hover:border-pust-700/45 dark:hover:border-emerald-500/45'
-                          : 'bg-[var(--app-surface-2)] border-stone-200 dark:border-zinc-800 hover:border-pust-700/45 dark:hover:border-emerald-500/45'
+                          ? 'card-surface-gradient border-stone-200 dark:border-zinc-800 hover:border-pust-700/45 dark:hover:border-emerald-500/45'
+                          : 'card-surface-gradient-alt border-stone-200 dark:border-zinc-800 hover:border-pust-700/45 dark:hover:border-emerald-500/45'
                       }
                       canEdit={canAdminEdit}
                       onViewPerson={(person, roleCategory) =>
@@ -1573,7 +1573,7 @@ export function DepartmentDetailView({
           {activeTab === 'research' && (
             <div className="space-y-10">
               {/* Academic Degree Programs & Academic Tools */}
-              <MotionReveal className="rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 sm:p-7 space-y-5">
+              <MotionReveal className="rounded-2xl border border-stone-200 dark:border-zinc-800 card-surface-gradient p-6 sm:p-7 space-y-5">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-stone-200 dark:border-zinc-800">
                   <div>
                     <p className="font-mono text-xs uppercase tracking-widest font-semibold text-pust-800 dark:text-emerald-400">
@@ -1629,7 +1629,7 @@ export function DepartmentDetailView({
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
                 <MotionCard
                   delay={0}
-                  className="rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 space-y-4"
+                  className="rounded-2xl border border-stone-200 dark:border-zinc-800 card-surface-gradient p-6 space-y-4"
                 >
                   <div className="flex items-center gap-2">
                     <Sparkles className="w-4 h-4 text-pust-800 dark:text-emerald-400 shrink-0" />
@@ -1701,7 +1701,7 @@ export function DepartmentDetailView({
                 </MotionReveal>
 
                 {deptPublications.length === 0 ? (
-                  <div className="p-6 rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-sm text-slate-600 dark:text-zinc-400">
+                  <div className="p-6 rounded-2xl border border-stone-200 dark:border-zinc-800 card-surface-gradient text-sm text-slate-600 dark:text-zinc-400">
                     Individual indexed publications can be browsed inside each faculty member&apos;s
                     dossier or in the central PUST research archive.
                   </div>
@@ -1714,7 +1714,9 @@ export function DepartmentDetailView({
                         <MotionCard
                           key={pub.id}
                           delay={(idx % 4) * 0.04}
-                          className="h-full p-5 rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:border-pust-700/45 dark:hover:border-emerald-500/45 transition-colors flex flex-col justify-between gap-4"
+                          className={`h-full p-5 rounded-2xl border border-stone-200 dark:border-zinc-800 ${
+                            idx % 2 === 0 ? 'card-surface-gradient' : 'card-surface-gradient-alt'
+                          } hover:border-pust-700/45 dark:hover:border-emerald-500/45 transition-colors flex flex-col justify-between gap-4`}
                         >
                           <div className="space-y-2">
                             <div className="flex items-center justify-between gap-2 pb-2 border-b border-stone-200/80 dark:border-zinc-800">
@@ -1819,7 +1821,7 @@ export function DepartmentDetailView({
               </MotionReveal>
 
               {filteredNotices.length === 0 ? (
-                <div className="rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-6 py-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="rounded-2xl border border-stone-200 dark:border-zinc-800 card-surface-gradient px-6 py-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <p className="text-sm text-slate-600 dark:text-zinc-400">
                     {noticeQuery.trim()
                       ? 'No departmental circulars matched your search query.'
@@ -1834,7 +1836,7 @@ export function DepartmentDetailView({
                   </Link>
                 </div>
               ) : (
-                <MotionReveal className="rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 overflow-hidden">
+                <MotionReveal className="rounded-2xl border border-stone-200 dark:border-zinc-800 card-surface-gradient overflow-hidden">
                   <div className="hidden lg:grid lg:grid-cols-12 lg:gap-6 px-6 py-3 bg-[var(--app-surface-2)] border-b border-stone-200 dark:border-zinc-800 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 dark:text-zinc-400 items-center">
                     <div className="lg:col-span-2">Date &amp; Category</div>
                     <div className="lg:col-span-7">Department Circular</div>
@@ -1945,7 +1947,7 @@ export function DepartmentDetailView({
 
           {activeTab === 'contact' && (
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-              <MotionReveal className="lg:col-span-7 rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 sm:p-7 space-y-5">
+              <MotionReveal className="lg:col-span-7 rounded-2xl border border-stone-200 dark:border-zinc-800 card-surface-gradient p-6 sm:p-7 space-y-5">
                 <div className="pb-3 border-b border-stone-200 dark:border-zinc-800">
                   <p className="font-mono text-xs uppercase tracking-widest font-semibold text-pust-800 dark:text-emerald-400">
                     Official Address &amp; Correspondence

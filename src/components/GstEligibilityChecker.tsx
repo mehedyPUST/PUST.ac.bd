@@ -106,7 +106,7 @@ export function GstEligibilityChecker({
   return (
     <div
       id="gst-eligibility-checker"
-      className="rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 overflow-hidden scroll-mt-28"
+      className="rounded-2xl border border-stone-200 dark:border-zinc-800 card-surface-gradient overflow-hidden scroll-mt-28"
     >
       <div className="px-6 py-4 border-b border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
@@ -182,7 +182,7 @@ export function GstEligibilityChecker({
             </div>
           </div>
 
-          <div className="p-3.5 rounded-xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] space-y-2 text-xs">
+          <div className="p-3.5 rounded-xl border border-stone-200 dark:border-zinc-800 card-surface-gradient-alt space-y-2 text-xs">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-slate-600 dark:text-zinc-400">Combined SSC + HSC GPA</span>
               <span className="font-mono font-semibold text-slate-900 dark:text-zinc-100 tabular-nums">
@@ -270,9 +270,9 @@ export function GstEligibilityChecker({
                 const statusOcc = eligible ? eligibleIdx++ : ineligibleIdx++;
                 const cardSurface = eligible
                   ? statusOcc % 2 === 0
-                    ? 'bg-white dark:bg-zinc-900 border-stone-200 dark:border-zinc-800 hover:border-pust-700/45 dark:hover:border-emerald-500/50'
-                    : 'bg-[var(--app-surface-2)] border-stone-200 dark:border-zinc-800 hover:border-pust-700/45 dark:hover:border-emerald-500/50'
-                  : 'border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] opacity-70';
+                    ? 'card-surface-gradient border-stone-200 dark:border-zinc-800 hover:border-pust-700/45 dark:hover:border-emerald-500/50'
+                    : 'card-surface-gradient-alt border-stone-200 dark:border-zinc-800 hover:border-pust-700/45 dark:hover:border-emerald-500/50'
+                  : 'border-stone-200 dark:border-zinc-800 card-surface-gradient-alt opacity-70';
 
                 return (
                   <div

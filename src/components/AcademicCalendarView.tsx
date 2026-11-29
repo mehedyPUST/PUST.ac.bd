@@ -398,7 +398,7 @@ export function AcademicCalendarView({ items }: AcademicCalendarViewProps) {
                 ? focusEventOnCalendar(nextHighlights.exam)
                 : setCategoryFilter('exam')
             }
-            className="h-full w-full text-left p-4 sm:p-5 rounded-2xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] hover:border-pust-700/55 dark:hover:border-emerald-500/55 hover:bg-white dark:hover:bg-zinc-900 transition-colors space-y-1.5 cursor-pointer group"
+            className="h-full w-full text-left p-4 sm:p-5 rounded-2xl border border-stone-200 dark:border-zinc-800 card-surface-gradient-alt hover:border-pust-700/55 dark:hover:border-emerald-500/55 transition-colors space-y-1.5 cursor-pointer group"
           >
             <div className="flex items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-pust-800 dark:text-emerald-400 font-semibold">
@@ -434,7 +434,7 @@ export function AcademicCalendarView({ items }: AcademicCalendarViewProps) {
                 ? focusEventOnCalendar(nextHighlights.holiday)
                 : setCategoryFilter('holiday')
             }
-            className="h-full w-full text-left p-4 sm:p-5 rounded-2xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] hover:border-emerald-700/50 dark:hover:border-emerald-500/55 hover:bg-white dark:hover:bg-zinc-900 transition-colors space-y-1.5 cursor-pointer group"
+            className="h-full w-full text-left p-4 sm:p-5 rounded-2xl border border-stone-200 dark:border-zinc-800 card-surface-gradient hover:border-emerald-700/50 dark:hover:border-emerald-500/55 transition-colors space-y-1.5 cursor-pointer group"
           >
             <div className="flex items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-emerald-800 dark:text-emerald-400 font-semibold">
@@ -470,7 +470,7 @@ export function AcademicCalendarView({ items }: AcademicCalendarViewProps) {
                 ? focusEventOnCalendar(nextHighlights.deadline)
                 : setCategoryFilter('deadline')
             }
-            className="h-full w-full text-left p-4 sm:p-5 rounded-2xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] hover:border-amber-700/50 dark:hover:border-orange-500/55 hover:bg-white dark:hover:bg-zinc-900 transition-colors space-y-1.5 cursor-pointer group"
+            className="h-full w-full text-left p-4 sm:p-5 rounded-2xl border border-stone-200 dark:border-zinc-800 card-surface-gradient-alt hover:border-amber-700/50 dark:hover:border-orange-500/55 transition-colors space-y-1.5 cursor-pointer group"
           >
             <div className="flex items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-amber-800 dark:text-orange-400 font-semibold">
@@ -668,7 +668,7 @@ export function AcademicCalendarView({ items }: AcademicCalendarViewProps) {
 
       {/* Empty State */}
       {visibleItems.length === 0 ? (
-        <div className="p-8 sm:p-10 rounded-2xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] text-center space-y-3">
+        <div className="p-8 sm:p-10 rounded-2xl border border-stone-200 dark:border-zinc-800 card-surface-gradient-alt text-center space-y-3">
           <p className="text-sm text-slate-700 dark:text-zinc-300">
             No academic calendar events match your current filters.
           </p>
@@ -691,7 +691,7 @@ export function AcademicCalendarView({ items }: AcademicCalendarViewProps) {
       ) : viewMode === 'month' ? (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Interactive Monthly Grid */}
-          <MotionReveal className="lg:col-span-7 rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 overflow-hidden">
+          <MotionReveal className="lg:col-span-7 rounded-2xl border border-stone-200 dark:border-zinc-800 card-surface-gradient overflow-hidden">
             <div className="px-4 sm:px-5 py-3.5 bg-[var(--app-surface-2)] border-b border-stone-200 dark:border-zinc-800 flex items-center justify-between gap-2">
               <div className="flex items-center gap-2 min-w-0">
                 <h2 className="font-serif text-lg sm:text-xl font-medium text-slate-900 dark:text-zinc-100 truncate">
@@ -861,7 +861,7 @@ export function AcademicCalendarView({ items }: AcademicCalendarViewProps) {
           </MotionReveal>
 
           {/* Right Column: Selected Day / Monthly Schedule Inspector */}
-          <MotionReveal delay={0.07} className="lg:col-span-5 rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 overflow-hidden">
+          <MotionReveal delay={0.07} className="lg:col-span-5 rounded-2xl border border-stone-200 dark:border-zinc-800 card-surface-gradient-alt overflow-hidden">
             <div className="px-5 py-3.5 bg-[var(--app-surface-2)] border-b border-stone-200 dark:border-zinc-800 flex items-center justify-between gap-2">
               <div className="min-w-0">
                 <p className="font-mono text-[11px] uppercase tracking-wider text-pust-800 dark:text-emerald-400 font-semibold text-left">
@@ -1008,7 +1008,7 @@ export function AcademicCalendarView({ items }: AcademicCalendarViewProps) {
                 </span>
               </div>
 
-              <div className="rounded-2xl divide-y divide-stone-200 dark:divide-zinc-800 border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 overflow-hidden">
+              <div className="rounded-2xl divide-y divide-stone-200 dark:divide-zinc-800 border border-stone-200 dark:border-zinc-800 card-surface-gradient overflow-hidden">
                 {groupItems.map((row) => {
                   const meta = CATEGORY_META[row.resolvedCategory];
                   const rel = getRelativeDayLabel(row.date, row.effectiveEndDate, todayIso);
@@ -1182,7 +1182,9 @@ export function AcademicCalendarHighlights({ items }: { items: AcademicCalendarI
             <MotionCard
               key={item.id}
               delay={idx * 0.04}
-              className="h-full p-4 sm:p-5 rounded-2xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] flex flex-col justify-between gap-2.5"
+              className={`h-full p-4 sm:p-5 rounded-2xl border border-stone-200 dark:border-zinc-800 ${
+                idx % 2 === 0 ? 'card-surface-gradient' : 'card-surface-gradient-alt'
+              } flex flex-col justify-between gap-2.5`}
             >
               <div className="space-y-1">
                 <div className="flex items-center justify-between gap-2 text-xs">

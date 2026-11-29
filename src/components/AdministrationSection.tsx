@@ -17,7 +17,6 @@ import { getAlternatingUnitCardClass } from '../lib/cardTheme';
 import { resolveUniversityContent } from '../lib/cmsDefaults';
 import type { AppRoute } from '../lib/routes';
 import { AdministrationOfficeDossier, AllOfficesDirectory } from './AdministrationOfficeDossier';
-import { AdministrationSidebar } from './AdministrationSidebar';
 import { EditTriggerButton } from './EditTriggerButton';
 import { MotionCard, MotionReveal, SubPagePanel } from './MotionPrimitives';
 import { usePust } from './PustContext';
@@ -252,17 +251,42 @@ export function AdministrationSection({
   }
 
   return (
-    <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
-      <div className="grid grid-cols-1 lg:grid-cols-[276px_minmax(0,1fr)] xl:grid-cols-[296px_minmax(0,1fr)] gap-6 lg:gap-8 items-start">
-        {/* Left Column: Persistent Sticky Administration Sidebar */}
-        <div className="min-w-0 lg:sticky lg:top-28 lg:self-start">
-          <AdministrationSidebar offices={adminOffices} activeRoute={route} />
-        </div>
+    <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 space-y-8 lg:space-y-10">
+      {/* Horizontal Quick Navigation Strip for Principal Administration Offices */}
+      <nav
+        aria-label="Administration offices navigation"
+        className="flex overflow-x-auto no-scrollbar sm:flex-wrap gap-2 -mx-4 px-4 sm:mx-0 sm:px-0 pb-1"
+      >
+        <Link
+          href="/administration"
+          className={`px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 ${
+            route === '/administration'
+              ? 'bg-pust-700 text-white border border-pust-700'
+              : 'card-surface-gradient border border-stone-200 dark:border-zinc-800 text-slate-800 dark:text-zinc-200 hover:border-pust-700/50 dark:hover:border-emerald-500/50 hover:text-pust-800 dark:hover:text-emerald-300'
+          }`}
+        >
+          Overview
+        </Link>
+        {OFFICE_SUBROUTES.map((item) => {
+          const isActive = route === item.route;
+          return (
+            <Link
+              key={item.route}
+              href={item.route}
+              className={`px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 ${
+                isActive
+                  ? 'bg-pust-700 text-white border border-pust-700'
+                  : 'card-surface-gradient border border-stone-200 dark:border-zinc-800 text-slate-800 dark:text-zinc-200 hover:border-pust-700/50 dark:hover:border-emerald-500/50 hover:text-pust-800 dark:hover:text-emerald-300'
+              }`}
+            >
+              {item.label}
+            </Link>
+          );
+        })}
+      </nav>
 
-        {/* Right Column: Main Editorial & Office Dossier Workspace */}
-        <div className="min-w-0 space-y-8 lg:space-y-10">
-          {/* Band 1: Institutional Masthead, Architectural Frame & Operational Ribbon */}
-          <section className="editable-region rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 sm:p-8 space-y-6 lg:space-y-8">
+      {/* Band 1: Institutional Masthead, Architectural Frame & Operational Ribbon */}
+      <section className="editable-region rounded-2xl border border-stone-200 dark:border-zinc-800 card-surface-gradient p-6 sm:p-8 space-y-6 lg:space-y-8">
             <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 lg:gap-8 items-stretch">
               <div className="xl:col-span-7 flex flex-col justify-between gap-6">
                 <SubPagePanel subKey={route} className="space-y-5">
@@ -435,10 +459,10 @@ export function AdministrationSection({
             <section className="space-y-6">
               {currentVc ? (
                 <MotionReveal>
-                  <article className="editable-region rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 overflow-hidden">
+                  <article className="editable-region rounded-2xl border border-stone-200 dark:border-zinc-800 card-surface-gradient overflow-hidden">
                   <div className="grid grid-cols-1 xl:grid-cols-12 items-stretch">
                     {/* VC Portrait & Desk Accession Column */}
-                    <div className="xl:col-span-4 bg-[var(--app-surface-2)] border-b xl:border-b-0 xl:border-r border-stone-200 dark:border-zinc-800 p-6 flex flex-col justify-between gap-6">
+                    <div className="xl:col-span-4 card-surface-gradient-alt border-b xl:border-b-0 xl:border-r border-stone-200 dark:border-zinc-800 p-6 flex flex-col justify-between gap-6">
                       <div className="max-w-[240px] mx-auto xl:max-w-none w-full">
                         <ResilientImage
                           src={currentVc.photoUrl || ''}
@@ -493,7 +517,7 @@ export function AdministrationSection({
                     </div>
 
                     {/* Long-Form Editorial Welcome Address */}
-                    <div className="xl:col-span-8 p-6 sm:p-8 space-y-6 flex flex-col justify-between bg-white dark:bg-zinc-900">
+                    <div className="xl:col-span-8 p-6 sm:p-8 space-y-6 flex flex-col justify-between">
                       <div className="space-y-6">
                         <header className="space-y-2 border-b border-slate-200 dark:border-zinc-800 pb-5">
                           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -545,7 +569,7 @@ export function AdministrationSection({
                 </MotionReveal>
               ) : (
                 <MotionReveal>
-                  <div className="rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-8 flex flex-wrap items-center justify-between gap-4">
+                  <div className="rounded-2xl border border-stone-200 dark:border-zinc-800 card-surface-gradient p-8 flex flex-wrap items-center justify-between gap-4">
                     <div className="space-y-1">
                       <h2 className="font-serif text-xl font-medium text-slate-900 dark:text-zinc-100">
                         Vice-Chancellor Profile Not Configured
@@ -566,7 +590,7 @@ export function AdministrationSection({
 
               {/* Vice-Chancellor Chronological Archive */}
               <MotionReveal>
-                <div className="editable-region rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 overflow-hidden">
+                <div className="editable-region rounded-2xl border border-stone-200 dark:border-zinc-800 card-surface-gradient overflow-hidden">
                 <div className="px-6 py-4 border-b border-stone-200 dark:border-zinc-800 flex flex-wrap items-center justify-between gap-3">
                   <div>
                     <p className="font-mono text-xs font-semibold text-lapis-700 dark:text-blue-400 tabular-nums">
@@ -615,7 +639,7 @@ export function AdministrationSection({
                           <article
                             key={vc.id}
                             className={`h-full rounded-xl border border-stone-200 dark:border-zinc-800 hover:border-pust-700/45 dark:hover:border-emerald-500/45 p-5 space-y-2 flex flex-col justify-between transition-colors ${
-                              isEven ? 'bg-white dark:bg-zinc-900' : 'bg-[var(--app-surface-2)]'
+                              isEven ? 'card-surface-gradient' : 'card-surface-gradient-alt'
                             }`}
                           >
                             <div className="space-y-1.5">
@@ -655,7 +679,7 @@ export function AdministrationSection({
 
           {/* Band 4: Executive Administration Ledger (Principal Officers & Desks) */}
           <MotionReveal>
-            <section className="rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 sm:p-8 space-y-6">
+            <section className="rounded-2xl border border-stone-200 dark:border-zinc-800 card-surface-gradient p-6 sm:p-8 space-y-6">
             <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-4 border-b border-stone-200 dark:border-zinc-800 pb-6">
               <div className="space-y-1">
                 <p className="text-xs font-semibold text-pust-800 dark:text-emerald-400 text-left">
@@ -809,7 +833,7 @@ export function AdministrationSection({
           <section className="space-y-8">
             {(route === '/administration/apa' || route === '/administration') && (
               <MotionReveal>
-                <div className="editable-region rounded-2xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] p-6 sm:p-8 space-y-8">
+                <div className="editable-region rounded-2xl border border-stone-200 dark:border-zinc-800 card-surface-gradient-alt p-6 sm:p-8 space-y-8">
                 <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-stone-200 dark:border-zinc-800 pb-5">
                   <div className="space-y-1">
                     <p className="text-xs font-semibold text-gold-700 dark:text-orange-400 text-left">
@@ -856,7 +880,7 @@ export function AdministrationSection({
             )}
 
             <MotionReveal>
-              <div className="rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 sm:p-8 space-y-8">
+              <div className="rounded-2xl border border-stone-200 dark:border-zinc-800 card-surface-gradient p-6 sm:p-8 space-y-8">
               <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-5 border-b border-stone-200 dark:border-zinc-800 pb-6">
                 <div className="space-y-1 max-w-2xl">
                   <p className="text-xs font-semibold text-pust-800 dark:text-emerald-400 text-left">
@@ -968,8 +992,6 @@ export function AdministrationSection({
               </div>
             </MotionReveal>
           </section>
-        </div>
-      </div>
     </section>
   );
 }

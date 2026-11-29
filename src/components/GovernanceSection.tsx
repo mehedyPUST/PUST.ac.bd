@@ -172,7 +172,7 @@ export function GovernanceSection({ route }: GovernanceSectionProps) {
                 <p className="text-[15.5px] leading-[1.78] text-slate-800 dark:text-zinc-200">
                   {governanceContent.actIntro}
                 </p>
-                <div className="rounded-2xl divide-y divide-stone-200 dark:divide-zinc-800 border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 overflow-hidden">
+                <div className="rounded-2xl divide-y divide-stone-200 dark:divide-zinc-800 border border-stone-200 dark:border-zinc-800 card-surface-gradient overflow-hidden">
                   {governanceContent.actClauses.map((item, idx) => (
                     <div key={`${item.clause}-${idx}`} className="p-5 space-y-1.5 hover:bg-[var(--app-surface-2)] transition-colors">
                       <p className="font-mono text-xs font-semibold text-pust-800 dark:text-emerald-400 text-left">{item.clause}</p>
@@ -183,7 +183,7 @@ export function GovernanceSection({ route }: GovernanceSectionProps) {
               </MotionReveal>
 
               <MotionReveal delay={0.05} className="lg:col-span-5">
-                <aside className="bg-[var(--app-surface-2)] rounded-2xl border border-stone-200 dark:border-zinc-800 overflow-hidden">
+                <aside className="card-surface-gradient-alt rounded-2xl border border-stone-200 dark:border-zinc-800 overflow-hidden">
                   <div className="p-6 space-y-5">
                     <p className="font-mono text-xs font-semibold uppercase tracking-widest text-pust-800 dark:text-emerald-400 text-left">
                       Official Bangladesh Laws Citation
@@ -230,7 +230,7 @@ export function GovernanceSection({ route }: GovernanceSectionProps) {
             {/* Live Embedded Preview of Official Bangladesh Laws Page */}
             {showActPreview && governanceContent.officialActUrl && (
               <MotionReveal>
-                <div className="rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 overflow-hidden">
+                <div className="rounded-2xl border border-stone-200 dark:border-zinc-800 card-surface-gradient overflow-hidden">
                 <div className="px-5 py-3.5 border-b border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div>
                     <p className="font-mono text-[11px] uppercase tracking-wider text-pust-800 dark:text-emerald-400 text-left">
@@ -292,7 +292,7 @@ export function GovernanceSection({ route }: GovernanceSectionProps) {
         {activeRoute === '/governance/regent-board' && (
           <div className="space-y-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-              <MotionReveal className="lg:col-span-7 rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 overflow-hidden">
+              <MotionReveal className="lg:col-span-7 rounded-2xl border border-stone-200 dark:border-zinc-800 card-surface-gradient overflow-hidden">
                 <div className="px-5 py-4 border-b border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)]">
                   <h2 className="font-serif text-xl font-medium text-slate-900 dark:text-zinc-100">
                     Composition of the Regent Board
@@ -316,7 +316,7 @@ export function GovernanceSection({ route }: GovernanceSectionProps) {
                 </div>
               </MotionReveal>
 
-              <MotionReveal className="lg:col-span-5 space-y-4 bg-[var(--app-surface-2)] rounded-2xl border border-stone-200 dark:border-zinc-800 p-6">
+              <MotionReveal className="lg:col-span-5 space-y-4 card-surface-gradient-alt rounded-2xl border border-stone-200 dark:border-zinc-800 p-6">
                 <h2 className="font-serif text-xl font-semibold text-slate-950 dark:text-zinc-50">
                   Core Executive Functions
                 </h2>
@@ -347,7 +347,7 @@ export function GovernanceSection({ route }: GovernanceSectionProps) {
                     key={`${card.title}-${idx}`}
                     delay={idx * 0.04}
                     className={`h-full flex flex-col p-5 rounded-2xl border border-stone-200 dark:border-zinc-800 hover:border-pust-700/45 dark:hover:border-emerald-500/45 space-y-1.5 transition-colors ${
-                      idx % 2 === 0 ? 'bg-white dark:bg-zinc-900' : 'bg-[var(--app-surface-2)]'
+                      idx % 2 === 0 ? 'card-surface-gradient' : 'card-surface-gradient-alt'
                     }`}
                   >
                     <h3 className="font-serif text-lg font-semibold text-slate-950 dark:text-zinc-50 text-left">{card.title}</h3>
@@ -357,7 +357,7 @@ export function GovernanceSection({ route }: GovernanceSectionProps) {
               </div>
             </div>
 
-            <MotionReveal delay={0.05} className="lg:col-span-5 rounded-2xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] p-6 space-y-4">
+            <MotionReveal delay={0.05} className="lg:col-span-5 rounded-2xl border border-stone-200 dark:border-zinc-800 card-surface-gradient-alt p-6 space-y-4">
               <p className="font-mono text-xs font-semibold uppercase tracking-widest text-pust-800 dark:text-emerald-400 text-left">
                 Council Structure
               </p>
@@ -391,7 +391,7 @@ export function GovernanceSection({ route }: GovernanceSectionProps) {
               <p className="text-[15.5px] leading-[1.78] text-slate-800 dark:text-zinc-200">
                 {governanceContent.financeCommitteeIntro}
               </p>
-              <div className="rounded-2xl divide-y divide-stone-200 dark:divide-zinc-800 border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 overflow-hidden">
+              <div className="rounded-2xl divide-y divide-stone-200 dark:divide-zinc-800 border border-stone-200 dark:border-zinc-800 card-surface-gradient overflow-hidden">
                 {governanceContent.financeCommitteeScopes.map((item, idx) => (
                   <div key={`${item.scope}-${idx}`} className="p-5 space-y-1 hover:bg-[var(--app-surface-2)] transition-colors">
                     <p className="font-serif text-lg font-semibold text-slate-950 dark:text-zinc-50 text-left">{item.scope}</p>
@@ -401,7 +401,7 @@ export function GovernanceSection({ route }: GovernanceSectionProps) {
               </div>
             </MotionReveal>
 
-            <MotionReveal delay={0.05} className="lg:col-span-5 bg-[var(--app-surface-2)] rounded-2xl border border-stone-200 dark:border-zinc-800 p-6 space-y-4">
+            <MotionReveal delay={0.05} className="lg:col-span-5 card-surface-gradient-alt rounded-2xl border border-stone-200 dark:border-zinc-800 p-6 space-y-4">
               <p className="font-mono text-xs font-semibold uppercase tracking-widest text-pust-800 dark:text-emerald-400 text-left">
                 Committee Leadership
               </p>
@@ -431,7 +431,7 @@ export function GovernanceSection({ route }: GovernanceSectionProps) {
                   {governanceContent.ordinanceIntro}
                 </p>
 
-                <div className="rounded-xl divide-y divide-stone-200 dark:divide-zinc-800 border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] text-sm overflow-hidden">
+                <div className="rounded-xl divide-y divide-stone-200 dark:divide-zinc-800 border border-stone-200 dark:border-zinc-800 card-surface-gradient-alt text-sm overflow-hidden">
                   {governanceContent.ordinanceRules.map((rule, idx) => (
                     <div
                       key={`${rule.label}-${idx}`}
@@ -446,7 +446,7 @@ export function GovernanceSection({ route }: GovernanceSectionProps) {
                 </div>
               </MotionReveal>
 
-              <MotionReveal delay={0.05} className="lg:col-span-6 rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 overflow-hidden">
+              <MotionReveal delay={0.05} className="lg:col-span-6 rounded-2xl border border-stone-200 dark:border-zinc-800 card-surface-gradient overflow-hidden">
                 <div className="px-5 py-3.5 border-b border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)]">
                   <h3 className="font-serif text-lg font-semibold text-slate-950 dark:text-zinc-50">
                     PUST Official Letter Grade &amp; Grade Point Table

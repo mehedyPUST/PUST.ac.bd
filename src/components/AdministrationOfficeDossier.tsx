@@ -79,7 +79,7 @@ function PersonnelEntry({
   person,
   isHead = false,
   accentClass = 'text-pust-800 dark:text-emerald-400',
-  surfaceClass = 'bg-[var(--app-surface-2)] border-stone-200 dark:border-zinc-800 hover:bg-white dark:hover:bg-zinc-900 hover:border-stone-300 dark:hover:border-zinc-700',
+  surfaceClass = 'card-surface-gradient-alt border-stone-200 dark:border-zinc-800 hover:border-stone-300 dark:hover:border-zinc-700',
   copiedEmail,
   onCopyEmail,
 }: {
@@ -97,7 +97,7 @@ function PersonnelEntry({
     <article
       className={`h-full rounded-xl border p-5 sm:p-6 flex flex-col justify-between gap-5 text-left transition-colors duration-150 ${
         isHead
-          ? 'bg-[var(--app-surface-2)] border-pust-800/35 dark:border-emerald-500/40'
+          ? 'card-surface-gradient-alt border-pust-800/35 dark:border-emerald-500/40'
           : surfaceClass
       }`}
     >
@@ -230,7 +230,7 @@ export function AdministrationOfficeDossier({
 
   return (
     <MotionReveal>
-      <section className="editable-region rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 sm:p-8 space-y-8">
+      <section className="editable-region rounded-2xl border border-stone-200 dark:border-zinc-800 card-surface-gradient p-6 sm:p-8 space-y-8">
       {/* Office Accession Desk Header & Contact Strip */}
       <div className="space-y-6">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-stone-200 dark:border-zinc-800 pb-6">
@@ -408,8 +408,8 @@ export function AdministrationOfficeDossier({
                   accentClass={accent.text}
                   surfaceClass={
                     idx % 2 === 0
-                      ? 'bg-white dark:bg-zinc-900 border-stone-200 dark:border-zinc-800 hover:border-pust-700/45 dark:hover:border-emerald-500/45'
-                      : 'bg-[var(--app-surface-2)] border-stone-200 dark:border-zinc-800 hover:border-pust-700/45 dark:hover:border-emerald-500/45'
+                      ? 'card-surface-gradient border-stone-200 dark:border-zinc-800 hover:border-pust-700/45 dark:hover:border-emerald-500/45'
+                      : 'card-surface-gradient-alt border-stone-200 dark:border-zinc-800 hover:border-pust-700/45 dark:hover:border-emerald-500/45'
                   }
                   copiedEmail={copiedEmail}
                   onCopyEmail={onCopyEmail}
@@ -459,7 +459,7 @@ export function AllOfficesDirectory({
     <MotionReveal>
       <section
         id="all-offices-directory"
-        className="editable-region rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 sm:p-8 space-y-8"
+        className="editable-region rounded-2xl border border-stone-200 dark:border-zinc-800 card-surface-gradient p-6 sm:p-8 space-y-8"
       >
       <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-6 border-b border-stone-200 dark:border-zinc-800 pb-6">
         <div className="space-y-1.5 max-w-2xl">

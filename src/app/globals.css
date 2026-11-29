@@ -40,6 +40,8 @@ html[data-theme="standard"] {
   --app-shadow-lg: 0 12px 28px -6px rgba(39, 39, 42, 0.10), 0 4px 10px -4px rgba(39, 39, 42, 0.05);
   --app-hover-shadow: 0 12px 26px -10px rgba(5, 150, 105, 0.2);
   --app-radial: rgba(5, 150, 105, 0.045);
+  --app-card-grad: linear-gradient(155deg, #ffffff 0%, #f3fbf7 100%);
+  --app-card-grad-alt: linear-gradient(155deg, #fbfdfc 0%, #eaf7f0 100%);
   --app-selection: #059669;
   --app-focus: #059669;
   --app-scroll-thumb: linear-gradient(180deg, #e4e4e7, #d4d4d8);
@@ -295,6 +297,8 @@ html[data-theme="basic"] {
   --app-shadow-lg: 0 12px 28px -10px rgba(28, 25, 23, 0.16);
   --app-hover-shadow: 0 8px 20px -14px rgba(28, 25, 23, 0.14);
   --app-radial: rgba(114, 14, 19, 0.03);
+  --app-card-grad: linear-gradient(155deg, #ffffff 0%, #fcf6f6 100%);
+  --app-card-grad-alt: linear-gradient(155deg, #fdfafa 0%, #f7ebeb 100%);
   --app-selection: #720e13;
   --app-focus: #720e13;
   --app-scroll-thumb: linear-gradient(180deg, #d6d3d1, #a8a29e);
@@ -496,6 +500,8 @@ html[data-theme="dark"] {
   --app-shadow-lg: 0 16px 34px -8px rgba(0, 0, 0, 0.60);
   --app-hover-shadow: 0 14px 28px -10px rgba(16, 185, 129, 0.22);
   --app-radial: rgba(16, 185, 129, 0.08);
+  --app-card-grad: linear-gradient(155deg, #18181b 0%, #14221d 100%);
+  --app-card-grad-alt: linear-gradient(155deg, #1d1d22 0%, #162922 100%);
   --app-selection: #10b981;
   --app-focus: #34d399;
   --app-scroll-thumb: linear-gradient(180deg, #3f3f46, #52525b);
@@ -642,7 +648,8 @@ html[data-theme="dark"] {
   line-height: 1.72;
 }
 
-/* ── Adaptive Theme Surfaces ── */
+/* ── Adaptive Theme Surfaces (Lightweight 1-Colored Gradients) ── */
+.card-surface-gradient,
 .card-gradient-crimson,
 .card-gradient-gold,
 .card-gradient-lapis,
@@ -651,12 +658,13 @@ html[data-theme="dark"] {
 .card-gradient-emerald,
 .card-gradient-teal,
 .card-gradient-rose {
-  background: var(--app-surface);
+  background: var(--app-card-grad);
 }
 
+.card-surface-gradient-alt,
 .card-gradient-parchment,
 .card-gradient-violet {
-  background: var(--app-surface-2);
+  background: var(--app-card-grad-alt);
 }
 
 .card-hover-lift {

@@ -216,7 +216,7 @@ export function ResearchSection({
         focus === 'journals' ? 'lg:col-span-6 space-y-6' : 'lg:col-span-8 space-y-6'
       }
     >
-      <div className="editable-region rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 sm:p-6 space-y-4">
+      <div className="editable-region rounded-2xl border border-stone-200 dark:border-zinc-800 card-surface-gradient p-5 sm:p-6 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-stone-200 dark:border-zinc-800 pb-4">
           <div className="space-y-1">
             <p className="font-mono text-[11px] font-semibold uppercase tracking-widest text-pust-800 dark:text-emerald-400 text-left">
@@ -309,7 +309,7 @@ export function ResearchSection({
       </div>
 
       {visiblePubs.length === 0 ? (
-        <div className="p-8 rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 space-y-3">
+        <div className="p-8 rounded-2xl border border-stone-200 dark:border-zinc-800 card-surface-gradient space-y-3">
           <p className="text-sm text-slate-700 dark:text-zinc-300 text-left">
             No highlighted publication matched{' '}
             <span className="font-mono font-semibold">{selectedDeptFilter}</span>
@@ -343,7 +343,7 @@ export function ResearchSection({
       ) : (
         <div className="space-y-5">
           {featuredPub && (
-            <article className="rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 sm:p-6 space-y-4">
+            <article className="rounded-2xl border border-stone-200 dark:border-zinc-800 card-surface-gradient p-5 sm:p-6 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-stone-200/80 dark:border-zinc-800">
                 <p className="font-mono text-xs font-semibold text-pust-800 dark:text-emerald-400 tabular-nums text-left">
                   01 · Featured Study · {featuredPub.departmentCode} · {featuredPub.domain} ·{' '}
@@ -384,7 +384,7 @@ export function ResearchSection({
           )}
 
           {catalogPubs.length > 0 && (
-            <div className="rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 overflow-hidden">
+            <div className="rounded-2xl border border-stone-200 dark:border-zinc-800 card-surface-gradient overflow-hidden">
               <div className="hidden sm:grid sm:grid-cols-12 sm:gap-5 px-6 py-3 bg-[var(--app-surface-2)] border-b border-stone-200 dark:border-zinc-800 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 dark:text-zinc-400 items-center">
                 <div className="sm:col-span-2">Index &amp; Year</div>
                 <div className="sm:col-span-10">Publication Details &amp; Citations</div>
@@ -459,7 +459,7 @@ export function ResearchSection({
         focus === 'journals' ? 'lg:col-span-6' : 'lg:col-span-4'
       } space-y-6`}
     >
-      <div className="editable-region bg-[var(--app-surface-2)] rounded-2xl border border-stone-200 dark:border-zinc-800 p-6 space-y-5">
+      <div className="editable-region card-surface-gradient-alt rounded-2xl border border-stone-200 dark:border-zinc-800 p-6 space-y-5">
         <div className="border-b border-stone-200 dark:border-zinc-800 pb-4 flex items-end justify-between gap-3">
           <div>
             <p className="font-mono text-[11px] font-semibold uppercase tracking-widest text-gold-700 dark:text-orange-400 text-left">
@@ -563,7 +563,7 @@ export function ResearchSection({
     <div id="research" className="space-y-12">
       {/* 1. Institutional Scholarship Ledger */}
       <MotionReveal>
-        <div className="rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 overflow-hidden">
+        <div className="rounded-2xl border border-stone-200 dark:border-zinc-800 card-surface-gradient overflow-hidden">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-stone-200 dark:divide-zinc-800">
             <div className="p-5 sm:p-6 space-y-1.5">
               <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-pust-800 dark:text-emerald-400 text-left">
@@ -621,7 +621,7 @@ export function ResearchSection({
       {/* 2. Departmental Research Output Index */}
       {deptResearchList.length > 0 && (
         <MotionReveal>
-          <section className="rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 sm:p-6 space-y-5">
+          <section className="rounded-2xl border border-stone-200 dark:border-zinc-800 card-surface-gradient p-5 sm:p-6 space-y-5">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-stone-200 dark:border-zinc-800 pb-4">
               <div className="space-y-1">
                 <p className="font-mono text-[11px] font-semibold uppercase tracking-widest text-pust-800 dark:text-emerald-400 flex items-center gap-1.5 text-left">
@@ -778,7 +778,7 @@ export function ResearchSection({
       {/* 4. Compact Research Access & Lab Pathways */}
       {!showInfrastructure && (
         <MotionReveal>
-          <section className="rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 overflow-hidden">
+          <section className="rounded-2xl border border-stone-200 dark:border-zinc-800 card-surface-gradient overflow-hidden">
             <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-stone-200 dark:divide-zinc-800">
               <div className="p-6 space-y-2">
                 <div className="flex items-center justify-between text-pust-800 dark:text-emerald-400">
@@ -880,8 +880,8 @@ export function ResearchSection({
             {academicExtras.researchInfraCards.map((card, idx) => {
               const surfaceClass =
                 idx % 2 === 0
-                  ? 'bg-white dark:bg-zinc-900 border-stone-200 dark:border-zinc-800 hover:border-pust-700/45 dark:hover:border-emerald-500/45'
-                  : 'bg-[var(--app-surface-2)] border-stone-200 dark:border-zinc-800 hover:border-pust-700/45 dark:hover:border-emerald-500/45';
+                  ? 'card-surface-gradient border-stone-200 dark:border-zinc-800 hover:border-pust-700/45 dark:hover:border-emerald-500/45'
+                  : 'card-surface-gradient-alt border-stone-200 dark:border-zinc-800 hover:border-pust-700/45 dark:hover:border-emerald-500/45';
 
               return (
                 <MotionCard

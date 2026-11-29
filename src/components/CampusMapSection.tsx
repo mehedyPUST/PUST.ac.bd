@@ -159,7 +159,7 @@ export function CampusMapSection() {
     return (
       <section id="campus-map" className="bg-[var(--app-bg)] border-t border-stone-200 dark:border-zinc-800 py-14 lg:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="rounded-2xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface)] p-8 flex flex-wrap items-center justify-between gap-4">
+          <div className="rounded-2xl border border-stone-200 dark:border-zinc-800 card-surface-gradient p-8 flex flex-wrap items-center justify-between gap-4">
             <div className="space-y-1">
               <p className="font-mono text-xs uppercase tracking-widest text-pust-800 dark:text-emerald-400">
                 {campusMapMeta.eyebrow}
@@ -292,7 +292,7 @@ export function CampusMapSection() {
 
         {/* Unified Architectural Folio: Interactive Blueprint (7) + Building Guide Monograph (5) */}
         <MotionReveal distance={32} delay={0.06}>
-          <div className="rounded-2xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface)] overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch">
+          <div className="rounded-2xl border border-stone-200 dark:border-zinc-800 card-surface-gradient overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch">
           {/* Left Column: Architectural Drafting Sheet & Building Directory */}
           <div
             style={{ backgroundColor: mapColors.paperBg }}

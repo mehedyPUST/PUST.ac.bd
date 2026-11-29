@@ -194,7 +194,7 @@ export function CareerView() {
             <MotionCard
               delay={0}
               data-gsap-career-kpi
-              className="rounded-xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-5 py-4"
+              className="rounded-xl border border-stone-200 dark:border-zinc-800 card-surface-gradient px-5 py-4"
             >
               <p className="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-zinc-400">
                 Appointing Authority
@@ -209,7 +209,7 @@ export function CareerView() {
             <MotionCard
               delay={0.05}
               data-gsap-career-kpi
-              className="rounded-xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-5 py-4"
+              className="rounded-xl border border-stone-200 dark:border-zinc-800 card-surface-gradient-alt px-5 py-4"
             >
               <p className="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-zinc-400">
                 Compensation Framework
@@ -224,7 +224,7 @@ export function CareerView() {
             <MotionCard
               delay={0.1}
               data-gsap-career-kpi
-              className="rounded-xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-5 py-4"
+              className="rounded-xl border border-stone-200 dark:border-zinc-800 card-surface-gradient px-5 py-4"
             >
               <p className="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-zinc-400">
                 Recruitment Inquiry Desk
@@ -310,7 +310,7 @@ export function CareerView() {
               </button>
             </div>
           ) : careerNotices.length === 0 ? (
-            <div className="py-10 px-6 rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-center space-y-3">
+            <div className="py-10 px-6 rounded-2xl border border-stone-200 dark:border-zinc-800 card-surface-gradient text-center space-y-3">
               <p className="text-center text-sm text-slate-700 dark:text-zinc-300">
                 No recruitment or tender circulars match your current filter.
               </p>
@@ -329,7 +329,7 @@ export function CareerView() {
             <MotionReveal>
               <div
                 ref={circularListRef}
-                className="rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 overflow-hidden"
+                className="rounded-2xl border border-stone-200 dark:border-zinc-800 card-surface-gradient overflow-hidden"
               >
                 <div className="hidden lg:grid lg:grid-cols-12 lg:gap-6 px-6 py-3 bg-[var(--app-surface-2)] border-b border-stone-200 dark:border-zinc-800 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 dark:text-zinc-400 items-center">
                   <div className="lg:col-span-1">S.N</div>
@@ -441,7 +441,7 @@ export function CareerView() {
                   delay={idx * 0.05}
                   data-gsap-career-track
                   className={`h-full rounded-2xl border border-stone-200 dark:border-zinc-800 p-6 flex flex-col justify-between gap-4 ${
-                    isEven ? 'bg-white dark:bg-zinc-900' : 'bg-[var(--app-surface-2)]'
+                    isEven ? 'card-surface-gradient' : 'card-surface-gradient-alt'
                   }`}
                 >
                   <div className="space-y-2.5">
@@ -470,7 +470,7 @@ export function CareerView() {
           aria-labelledby="application-forms-heading"
           className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start scroll-mt-28"
         >
-          <MotionReveal className="lg:col-span-6 rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 sm:p-7 space-y-5">
+          <MotionReveal className="lg:col-span-6 rounded-2xl border border-stone-200 dark:border-zinc-800 card-surface-gradient p-6 sm:p-7 space-y-5">
             <div className="pb-3 border-b border-stone-200 dark:border-zinc-800">
               <p className="font-mono text-xs font-semibold uppercase tracking-widest text-pust-800 dark:text-emerald-400 text-left">
                 Statutory Procedure
@@ -505,7 +505,7 @@ export function CareerView() {
 
           <MotionReveal
             delay={0.08}
-            className="editable-region lg:col-span-6 rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 sm:p-7 space-y-5"
+            className="editable-region lg:col-span-6 rounded-2xl border border-stone-200 dark:border-zinc-800 card-surface-gradient-alt p-6 sm:p-7 space-y-5"
           >
             <div className="flex items-start justify-between gap-4 pb-3 border-b border-stone-200 dark:border-zinc-800">
               <div>

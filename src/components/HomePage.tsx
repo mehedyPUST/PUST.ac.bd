@@ -477,8 +477,8 @@ export function HomePage({
           {/* Operational Utility Ribbon (1-Column Stack) */}
           {profile && (
             <MotionReveal distance={22} delay={0.04}>
-              <dl className="mt-8 grid grid-cols-1 divide-y divide-stone-200 dark:divide-zinc-800 rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 overflow-hidden">
-                <div className="bg-white dark:bg-zinc-900 px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4">
+              <dl className="mt-8 grid grid-cols-1 divide-y divide-stone-200 dark:divide-zinc-800 rounded-2xl border border-stone-200 dark:border-zinc-800 card-surface-gradient overflow-hidden">
+                <div className="px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4">
                   <dt className="text-[11px] uppercase tracking-[0.14em] text-stone-500 dark:text-zinc-400 font-semibold">
                     Established
                   </dt>
@@ -486,7 +486,7 @@ export function HomePage({
                     {profile.establishedYear} · Act No. 43 of 2001
                   </dd>
                 </div>
-                <div className="bg-white dark:bg-zinc-900 px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4">
+                <div className="px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4">
                   <dt className="text-[11px] uppercase tracking-[0.14em] text-stone-500 dark:text-zinc-400 font-semibold">
                     Academic Scope
                   </dt>
@@ -494,7 +494,7 @@ export function HomePage({
                     {profile.facultiesCount} Faculties · {profile.departmentsCount} Departments
                   </dd>
                 </div>
-                <div className="bg-white dark:bg-zinc-900 px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4">
+                <div className="px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4">
                   <dt className="text-[11px] uppercase tracking-[0.14em] text-stone-500 dark:text-zinc-400 font-semibold">
                     Community
                   </dt>
@@ -534,9 +534,9 @@ export function HomePage({
             <HeroSummarySkeleton />
           ) : currentVc ? (
             <MotionReveal>
-              <article className="editable-region rounded-2xl bg-[var(--app-surface)] border border-stone-200 dark:border-zinc-800 overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch">
+              <article className="editable-region rounded-2xl card-surface-gradient border border-stone-200 dark:border-zinc-800 overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch">
                 {/* Left: Portrait & Chancellery Dossier */}
-                <div className="lg:col-span-4 bg-[var(--app-surface-2)] border-b lg:border-b-0 lg:border-r border-stone-200 dark:border-zinc-800 p-6 sm:p-8 flex flex-col justify-between gap-6">
+                <div className="lg:col-span-4 card-surface-gradient-alt border-b lg:border-b-0 lg:border-r border-stone-200 dark:border-zinc-800 p-6 sm:p-8 flex flex-col justify-between gap-6">
                   <div className="space-y-5">
                     <div className="max-w-[240px] mx-auto lg:max-w-none overflow-hidden rounded-xl border border-stone-200 dark:border-zinc-700 bg-white dark:bg-zinc-900">
                       <ResilientImage
@@ -609,7 +609,7 @@ export function HomePage({
                 </div>
 
                 {/* Right: Editorial Welcome Address */}
-                <div className="lg:col-span-8 p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-8 bg-[var(--app-surface)]">
+                <div className="lg:col-span-8 p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-8">
                   <div className="space-y-6">
                     <header className="pb-5 border-b border-stone-200 dark:border-zinc-800 space-y-2">
                       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -690,7 +690,7 @@ export function HomePage({
 
           {/* Vice-Chancellor History (Directly below the VC Picture & Message Card) */}
           <MotionReveal delay={0.04}>
-            <div className="editable-region rounded-2xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] overflow-hidden">
+            <div className="editable-region rounded-2xl border border-stone-200 dark:border-zinc-800 card-surface-gradient-alt overflow-hidden">
               <div className="px-6 py-4 bg-[var(--app-surface)] border-b border-stone-200 dark:border-zinc-800 flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <p className="font-mono text-xs font-semibold uppercase tracking-widest text-stone-500 dark:text-zinc-400">
@@ -742,7 +742,7 @@ export function HomePage({
                         <MotionCard
                           key={vc.id}
                           delay={idx * 0.05}
-                          className="rounded-xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:border-pust-700/45 dark:hover:border-emerald-500/45 p-6 space-y-2 flex flex-col justify-between transition-colors"
+                          className="rounded-xl border border-stone-200 dark:border-zinc-800 card-surface-gradient hover:border-pust-700/45 dark:hover:border-emerald-500/45 p-6 space-y-2 flex flex-col justify-between transition-colors"
                         >
                           <div className="space-y-1.5">
                             <div className="flex items-start justify-between gap-2">
@@ -776,7 +776,7 @@ export function HomePage({
 
           {/* About PUST Brief & Sub-Topic Links (1-Column Stack) */}
           <MotionReveal>
-            <div className="editable-region rounded-2xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] p-6 sm:p-8 grid grid-cols-1 gap-5">
+            <div className="editable-region rounded-2xl border border-stone-200 dark:border-zinc-800 card-surface-gradient-alt p-6 sm:p-8 grid grid-cols-1 gap-5">
               <div className="space-y-3">
                 <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                   <div>
@@ -905,7 +905,7 @@ export function HomePage({
               <NoticeListSkeleton rows={4} />
             ) : (
               <MotionReveal key={`notice-list-${noticeCategory}`} distance={26} delay={0.04}>
-                <div className="rounded-2xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface)] overflow-hidden">
+                <div className="rounded-2xl border border-stone-200 dark:border-zinc-800 card-surface-gradient overflow-hidden">
                   {featuredNotices.length > 0 && (
                     <div className="hidden lg:grid lg:grid-cols-12 lg:gap-6 px-6 py-3 bg-[var(--app-surface-2)] border-b border-stone-200 dark:border-zinc-800 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 dark:text-zinc-400 items-center">
                       <div className="lg:col-span-2">Date &amp; Category</div>
@@ -1048,7 +1048,7 @@ export function HomePage({
               </div>
             ) : (
               <MotionReveal distance={24} delay={0.04}>
-                <div className="rounded-2xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface)] overflow-hidden">
+                <div className="rounded-2xl border border-stone-200 dark:border-zinc-800 card-surface-gradient overflow-hidden">
                   <div className="divide-y divide-stone-200 dark:divide-zinc-800">
                     {institutionalLinks.map((item, idx) => (
                       <MotionReveal key={item.id} distance={16} delay={idx * 0.045}>
@@ -1137,7 +1137,7 @@ export function HomePage({
             </MotionReveal>
 
             <MotionReveal key={`pub-list-${pubDeptFilter}`} distance={26} delay={0.04}>
-              <div className="rounded-2xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface)] overflow-hidden">
+              <div className="rounded-2xl border border-stone-200 dark:border-zinc-800 card-surface-gradient overflow-hidden">
                 {visiblePublications.length > 0 && (
                   <div className="hidden lg:grid lg:grid-cols-12 lg:gap-6 px-6 py-3 bg-[var(--app-surface-2)] border-b border-stone-200 dark:border-zinc-800 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 dark:text-zinc-400 items-center">
                     <div className="lg:col-span-2">Year &amp; Dept</div>
@@ -1258,7 +1258,7 @@ export function HomePage({
             </MotionReveal>
 
             <MotionReveal distance={24} delay={0.04}>
-              <div className="rounded-2xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface)] overflow-hidden divide-y divide-stone-200 dark:divide-zinc-800">
+              <div className="rounded-2xl border border-stone-200 dark:border-zinc-800 card-surface-gradient overflow-hidden divide-y divide-stone-200 dark:divide-zinc-800">
                 {loadingData && !profile ? (
                   <div className="p-6">
                     <NoticeListSkeleton rows={3} />
@@ -1447,7 +1447,7 @@ export function HomePage({
 
           {/* Scheduled University Seminars & Milestones */}
           <MotionReveal distance={26} delay={0.04}>
-            <div className="editable-region rounded-2xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface)] overflow-hidden">
+            <div className="editable-region rounded-2xl border border-stone-200 dark:border-zinc-800 card-surface-gradient overflow-hidden">
               <div className="px-6 py-4 bg-[var(--app-surface-2)] border-b border-stone-200 dark:border-zinc-800 flex flex-wrap items-center justify-between gap-2">
                 <p className="font-mono text-xs font-semibold uppercase tracking-widest text-pust-700 dark:text-emerald-400">
                   Upcoming Seminars, Workshops &amp; Academic Milestones

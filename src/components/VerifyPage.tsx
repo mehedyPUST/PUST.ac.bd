@@ -139,7 +139,7 @@ export function VerifyPage({ onNavigate }: { onNavigate?: (route: string) => voi
       </header>
 
       {/* Search & Quick Examples */}
-      <MotionReveal className="bg-white dark:bg-zinc-900 rounded-2xl border border-stone-200 dark:border-zinc-800 p-6 sm:p-8 space-y-5 print:hidden">
+      <MotionReveal className="card-surface-gradient rounded-2xl border border-stone-200 dark:border-zinc-800 p-6 sm:p-8 space-y-5 print:hidden">
         <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3">
           <div className="relative flex-1">
             <Search className="w-4 h-4 text-slate-500 dark:text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -207,7 +207,7 @@ export function VerifyPage({ onNavigate }: { onNavigate?: (route: string) => voi
 
       {!loading && result && (
         <MotionReveal>
-          <article className="print-only-document bg-white dark:bg-zinc-900 rounded-2xl border border-stone-200 dark:border-zinc-800 overflow-hidden">
+          <article className="print-only-document card-surface-gradient rounded-2xl border border-stone-200 dark:border-zinc-800 overflow-hidden">
           <div className="px-6 py-4 bg-gradient-to-r from-pust-900 via-pust-800 to-pust-700 text-white flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
               <CheckCircle2 className="w-5 h-5 text-emerald-300 shrink-0" />
@@ -359,7 +359,7 @@ export function VerifyPage({ onNavigate }: { onNavigate?: (route: string) => voi
         <div className="editable-region grid grid-cols-1 sm:grid-cols-2 gap-4 print:hidden items-stretch">
           <MotionCard
             delay={0}
-            className="h-full bg-white dark:bg-zinc-900 rounded-xl border border-stone-200 dark:border-zinc-800 p-5 space-y-2"
+            className="h-full card-surface-gradient rounded-xl border border-stone-200 dark:border-zinc-800 p-5 space-y-2"
           >
             <FileCheck2 className="w-5 h-5 text-pust-800 dark:text-emerald-400" />
             <h3 className="font-serif text-lg font-medium text-slate-900 dark:text-zinc-100 text-left">
@@ -371,7 +371,7 @@ export function VerifyPage({ onNavigate }: { onNavigate?: (route: string) => voi
           </MotionCard>
           <MotionCard
             delay={0.06}
-            className="h-full bg-white dark:bg-zinc-900 rounded-xl border border-stone-200 dark:border-zinc-800 p-5 flex flex-col justify-between gap-3"
+            className="h-full card-surface-gradient-alt rounded-xl border border-stone-200 dark:border-zinc-800 p-5 flex flex-col justify-between gap-3"
           >
             <div className="space-y-1.5">
               <h3 className="font-serif text-lg font-medium text-slate-900 dark:text-zinc-100 text-left">

@@ -133,7 +133,7 @@ export function CgpaCalculator() {
   return (
     <div
       id="cgpa-calculator"
-      className="rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-xs overflow-hidden scroll-mt-28"
+      className="rounded-2xl border border-stone-200 dark:border-zinc-800 card-surface-gradient shadow-xs overflow-hidden scroll-mt-28"
     >
       <div className="px-6 py-4 border-b border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
@@ -175,7 +175,7 @@ export function CgpaCalculator() {
               return (
                 <div
                   key={course.id}
-                  className="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center p-3 rounded-xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)]"
+                  className="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center p-3 rounded-xl border border-stone-200 dark:border-zinc-800 card-surface-gradient-alt"
                 >
                   <div className="sm:col-span-3">
                     <label className="block text-[10px] font-mono uppercase tracking-wider text-slate-500 dark:text-zinc-400 mb-1">
@@ -270,7 +270,7 @@ export function CgpaCalculator() {
             })}
           </div>
 
-          <div className="p-4 rounded-xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="p-4 rounded-xl border border-stone-200 dark:border-zinc-800 card-surface-gradient-alt grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-[11px] font-mono uppercase tracking-wider text-slate-600 dark:text-zinc-400 mb-1">
                 Prior Completed Credits (Optional)
@@ -304,7 +304,7 @@ export function CgpaCalculator() {
           </div>
         </div>
 
-        <aside className="lg:col-span-4 rounded-2xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] p-5 space-y-5">
+        <aside className="lg:col-span-4 rounded-2xl border border-stone-200 dark:border-zinc-800 card-surface-gradient-alt p-5 space-y-5">
           <div>
             <p className="font-mono text-[11px] uppercase tracking-wider text-pust-800 dark:text-emerald-400 text-left">
               Calculated Term Result

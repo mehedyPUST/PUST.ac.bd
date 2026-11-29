@@ -153,7 +153,7 @@ export function PersonProfileView({
 
   return (
     <>
-      <div className="bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800 p-6 sm:p-8 space-y-6 shadow-xs">
+      <div className="card-surface-gradient rounded-2xl border border-zinc-200 dark:border-zinc-800 p-6 sm:p-8 space-y-6 shadow-xs">
         <div className="flex flex-col sm:flex-row sm:items-center gap-5 pb-6 border-b border-zinc-200 dark:border-zinc-800">
           <PersonThumbnail person={person} roleCategory={roleCategory} size="lg" />
           <div className="min-w-0 space-y-1.5 flex-1">
@@ -211,7 +211,7 @@ export function PersonProfileView({
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-              className="rounded-xl border border-pust-200 dark:border-emerald-800/60 bg-[var(--app-surface-2)] p-5 flex flex-col sm:flex-row items-center gap-5"
+              className="rounded-xl border border-pust-200 dark:border-emerald-800/60 card-surface-gradient-alt p-5 flex flex-col sm:flex-row items-center gap-5"
             >
               <div
                 ref={qrBoxRef}

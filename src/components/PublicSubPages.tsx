@@ -598,7 +598,7 @@ export function PublicSubPages({
                         <h2 className="font-serif text-2xl font-semibold text-slate-950 dark:text-zinc-100">
                           Our Vision
                         </h2>
-                        <blockquote className="rounded-2xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] p-6 font-serif text-lg sm:text-xl italic leading-relaxed text-slate-950 dark:text-zinc-100 text-left">
+                        <blockquote className="rounded-2xl border border-stone-200 dark:border-zinc-800 card-surface-gradient-alt p-6 font-serif text-lg sm:text-xl italic leading-relaxed text-slate-950 dark:text-zinc-100 text-left">
                           {visionPart}
                         </blockquote>
                       </MotionReveal>
@@ -633,7 +633,7 @@ export function PublicSubPages({
                       priority
                     />
                   </div>
-                  <dl className="rounded-2xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] divide-y divide-stone-200 dark:divide-zinc-800 text-sm overflow-hidden">
+                  <dl className="rounded-2xl border border-stone-200 dark:border-zinc-800 card-surface-gradient-alt divide-y divide-stone-200 dark:divide-zinc-800 text-sm overflow-hidden">
                     <div className="px-4 py-3 flex flex-col sm:flex-row sm:justify-between gap-1 sm:gap-4">
                       <dt className="text-slate-700 dark:text-zinc-300 font-medium">Established</dt>
                       <dd className="font-mono font-semibold text-slate-950 dark:text-zinc-100 sm:text-right">
@@ -673,7 +673,7 @@ export function PublicSubPages({
               </MotionReveal>
 
               <MotionReveal delay={0.08} className="lg:col-span-5 space-y-5">
-                <div className="rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 overflow-hidden">
+                <div className="rounded-2xl border border-stone-200 dark:border-zinc-800 card-surface-gradient overflow-hidden">
                   <div className="px-5 py-3.5 border-b border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)]">
                     <p className="font-mono text-[11px] font-semibold uppercase tracking-widest text-pust-800 dark:text-emerald-400 text-left">
                       Founding Charter &amp; Key Dates
@@ -726,7 +726,7 @@ export function PublicSubPages({
                 </p>
               </MotionReveal>
               <MotionReveal delay={0.08} className="lg:col-span-5">
-                <div className="rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 overflow-hidden">
+                <div className="rounded-2xl border border-stone-200 dark:border-zinc-800 card-surface-gradient overflow-hidden">
                   <div className="px-5 py-3.5 border-b border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)]">
                     <p className="font-mono text-[11px] font-semibold uppercase tracking-widest text-pust-800 dark:text-emerald-400 text-left">
                       Strategic Priorities
@@ -774,8 +774,8 @@ export function PublicSubPages({
                   {resolved.aboutExtras.milestones.map((m, idx) => {
                     const milestoneStyle =
                       idx % 2 === 0
-                        ? 'bg-white dark:bg-zinc-900 border-stone-200 dark:border-zinc-800 hover:border-pust-700/45 dark:hover:border-emerald-500/45'
-                        : 'bg-[var(--app-surface-2)] border-stone-200 dark:border-zinc-800 hover:border-pust-700/45 dark:hover:border-emerald-500/45';
+                        ? 'card-surface-gradient border-stone-200 dark:border-zinc-800 hover:border-pust-700/45 dark:hover:border-emerald-500/45'
+                        : 'card-surface-gradient-alt border-stone-200 dark:border-zinc-800 hover:border-pust-700/45 dark:hover:border-emerald-500/45';
                     return (
                       <MotionCard
                         key={`${m.year}-${idx}`}
@@ -1036,7 +1036,7 @@ export function PublicSubPages({
                       key={`${prog.level}-${idx}`}
                       delay={idx * 0.04}
                       className={`h-full flex flex-col justify-between p-6 rounded-2xl border border-stone-200 dark:border-zinc-800 hover:border-pust-700/45 dark:hover:border-emerald-500/45 space-y-4 transition-colors ${
-                        idx % 2 === 0 ? 'bg-white dark:bg-zinc-900' : 'bg-[var(--app-surface-2)]'
+                        idx % 2 === 0 ? 'card-surface-gradient' : 'card-surface-gradient-alt'
                       }`}
                     >
                       <div className="space-y-2.5">
@@ -1064,7 +1064,7 @@ export function PublicSubPages({
               )}
 
               {/* Official PUST Specialized Institute (IIED) */}
-              <MotionReveal className="bg-[var(--app-surface-2)] rounded-2xl border border-stone-200 dark:border-zinc-800 p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+              <MotionReveal className="card-surface-gradient-alt rounded-2xl border border-stone-200 dark:border-zinc-800 p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
                 <div className="space-y-1.5 max-w-3xl">
                   <p className="font-mono text-xs uppercase tracking-widest text-pust-800 dark:text-emerald-400 text-left">
                     University Institute · pust.ac.bd/academic/Institute
@@ -1089,7 +1089,7 @@ export function PublicSubPages({
                 </a>
               </MotionReveal>
 
-              <MotionReveal delay={0.05} className="flex flex-wrap items-center justify-between gap-4 p-5 rounded-xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900">
+              <MotionReveal delay={0.05} className="flex flex-wrap items-center justify-between gap-4 p-5 rounded-xl border border-stone-200 dark:border-zinc-800 card-surface-gradient">
                 <p className="text-sm text-slate-700 dark:text-zinc-300">
                   All degree programs operate under the Outcome-Based Education (OBE) framework and
                   4.00 grading ordinance.
@@ -1152,8 +1152,8 @@ export function PublicSubPages({
                 const isCopied = copiedContact === fac.email;
                 const facSurface =
                   idx % 2 === 0
-                    ? 'bg-white dark:bg-zinc-900 border-stone-200 dark:border-zinc-800'
-                    : 'bg-[var(--app-surface-2)] border-stone-200 dark:border-zinc-800';
+                    ? 'card-surface-gradient border-stone-200 dark:border-zinc-800'
+                    : 'card-surface-gradient-alt border-stone-200 dark:border-zinc-800';
 
                 return (
                   <MotionCard
@@ -1301,7 +1301,7 @@ export function PublicSubPages({
 
               return (
                 <div className="editable-region space-y-8">
-                  <MotionReveal className="p-5 rounded-2xl bg-[var(--app-bg)] border border-slate-200 dark:border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <MotionReveal className="p-5 rounded-2xl card-surface-gradient-alt border border-slate-200 dark:border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div>
                       <p className="font-mono text-xs uppercase tracking-wider text-pust-800 dark:text-emerald-400">
                         100% Paperless &amp; Official Download Hub
@@ -1338,7 +1338,7 @@ export function PublicSubPages({
                         No interactive fillable forms are currently configured.
                       </div>
                     ) : (
-                      <div className="rounded-2xl divide-y divide-slate-200 dark:divide-zinc-800 border border-slate-200 dark:border-zinc-800 overflow-hidden bg-white dark:bg-zinc-900 shadow-xs">
+                      <div className="rounded-2xl divide-y divide-slate-200 dark:divide-zinc-800 border border-slate-200 dark:border-zinc-800 overflow-hidden card-surface-gradient shadow-xs">
                         {resolved.academicExtras.downloadForms.map((form) => (
                         <div
                           key={form.code}
@@ -1458,7 +1458,7 @@ export function PublicSubPages({
                           </button>
                         </div>
                       ) : (
-                        <div className="rounded-2xl divide-y divide-stone-200 dark:divide-zinc-800 border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 overflow-hidden">
+                        <div className="rounded-2xl divide-y divide-stone-200 dark:divide-zinc-800 border border-stone-200 dark:border-zinc-800 card-surface-gradient overflow-hidden">
                           {visibleOfficialForms.map((item) => (
                             <div
                               key={`${item.serial}-${item.title}`}
@@ -1507,7 +1507,7 @@ export function PublicSubPages({
             })()
           ) : route === '/academics/calendar' ? (
             <div className="space-y-6">
-              <MotionReveal className="bg-[var(--app-surface-2)] rounded-2xl border border-stone-200 dark:border-zinc-800 p-5 sm:p-6 space-y-4">
+              <MotionReveal className="card-surface-gradient-alt rounded-2xl border border-stone-200 dark:border-zinc-800 p-5 sm:p-6 space-y-4">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div>
                     <p className="font-mono text-xs uppercase tracking-widest text-pust-800 dark:text-emerald-400 text-left">
@@ -1570,7 +1570,7 @@ export function PublicSubPages({
                       key={`${s.title}-${idx}`}
                       delay={idx * 0.04}
                       className={`h-full flex flex-col p-6 rounded-2xl border border-stone-200 dark:border-zinc-800 hover:border-pust-700/45 dark:hover:border-emerald-500/45 space-y-2 transition-colors ${
-                        idx % 2 === 0 ? 'bg-white dark:bg-zinc-900' : 'bg-[var(--app-surface-2)]'
+                        idx % 2 === 0 ? 'card-surface-gradient' : 'card-surface-gradient-alt'
                       }`}
                     >
                       <h2 className="font-serif text-xl font-medium text-slate-900 dark:text-zinc-100 text-left">{s.title}</h2>
@@ -1579,7 +1579,7 @@ export function PublicSubPages({
                   ))}
                 </div>
               )}
-              <MotionReveal className="p-5 rounded-2xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs">
+              <MotionReveal className="p-5 rounded-2xl border border-stone-200 dark:border-zinc-800 card-surface-gradient-alt flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs">
                 <div className="space-y-1">
                   <p className="font-mono uppercase tracking-wider text-pust-800 dark:text-emerald-400 font-semibold">
                     Scholarship &amp; Financial Aid Coordination
@@ -1646,7 +1646,7 @@ export function PublicSubPages({
                         key={sem.id}
                         delay={idx * 0.04}
                         className={`p-5 sm:p-6 rounded-2xl border border-stone-200 dark:border-zinc-800 hover:border-pust-700/45 dark:hover:border-emerald-500/45 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
-                          isEven ? 'bg-white dark:bg-zinc-900' : 'bg-[var(--app-surface-2)]'
+                          isEven ? 'card-surface-gradient' : 'card-surface-gradient-alt'
                         }`}
                       >
                         <div className="space-y-1">
@@ -1921,7 +1921,7 @@ export function PublicSubPages({
                   )}
                 </div>
               ) : admissionNotices.length === 0 ? (
-                <div className="p-8 rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-center space-y-3">
+                <div className="p-8 rounded-2xl border border-stone-200 dark:border-zinc-800 card-surface-gradient text-center space-y-3">
                   <p className="text-sm text-slate-600 dark:text-zinc-400">
                     No active admission circulars are published right now.
                   </p>
@@ -1934,7 +1934,7 @@ export function PublicSubPages({
                   </button>
                 </div>
               ) : (
-                <MotionReveal className="rounded-2xl divide-y divide-stone-200 dark:divide-zinc-800 border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 overflow-hidden">
+                <MotionReveal className="rounded-2xl divide-y divide-stone-200 dark:divide-zinc-800 border border-stone-200 dark:border-zinc-800 card-surface-gradient overflow-hidden">
                   {admissionNotices.map((n, idx) => (
                     <div
                       key={n.id}
@@ -2008,7 +2008,7 @@ export function PublicSubPages({
                     key={`${unit.unitLabel}-${idx}`}
                     delay={idx * 0.04}
                     className={`h-full flex flex-col p-6 space-y-1.5 rounded-2xl border border-stone-200 dark:border-zinc-800 hover:border-pust-700/45 dark:hover:border-emerald-500/45 transition-colors ${
-                      idx % 2 === 0 ? 'bg-white dark:bg-zinc-900' : 'bg-[var(--app-surface-2)]'
+                      idx % 2 === 0 ? 'card-surface-gradient' : 'card-surface-gradient-alt'
                     }`}
                   >
                     <p className="font-mono text-xs text-pust-800 dark:text-emerald-400 text-left">{unit.unitLabel}</p>
@@ -2049,7 +2049,7 @@ export function PublicSubPages({
                       : resolved.admissionsConfig.undergradText}
                   </p>
 
-                  <dl className="rounded-xl divide-y divide-stone-200 dark:divide-zinc-800 border border-stone-200 dark:border-zinc-800 text-sm bg-white dark:bg-zinc-900 px-5 overflow-hidden">
+                  <dl className="rounded-xl divide-y divide-stone-200 dark:divide-zinc-800 border border-stone-200 dark:border-zinc-800 text-sm card-surface-gradient px-5 overflow-hidden">
                     <div className="py-3.5 flex flex-col sm:flex-row sm:justify-between gap-1 sm:gap-4">
                       <dt className="text-slate-600 dark:text-zinc-400">Total Undergraduate Intake</dt>
                       <dd className="font-mono tabular-nums font-medium text-slate-900 dark:text-zinc-100 sm:text-right">
@@ -2096,7 +2096,7 @@ export function PublicSubPages({
                   </button>
 
                   {/* Pre-Login Public Inquiry & Account Application Status Tracker */}
-                  <div className="bg-white dark:bg-zinc-900 rounded-2xl border border-stone-200 dark:border-zinc-800 p-5 sm:p-6 space-y-4">
+                  <div className="card-surface-gradient-alt rounded-2xl border border-stone-200 dark:border-zinc-800 p-5 sm:p-6 space-y-4">
                     <div>
                       <p className="font-mono text-[11px] uppercase tracking-wider text-pust-800 dark:text-emerald-400 text-left">
                         Live Status Tracker
@@ -2164,7 +2164,7 @@ export function PublicSubPages({
                 <MotionReveal delay={0.08} className="lg:col-span-7">
                   <div
                     id="admission-inquiry-form"
-                    className="bg-white dark:bg-zinc-900 rounded-2xl border border-stone-200 dark:border-zinc-800 p-6 sm:p-8 scroll-mt-28"
+                    className="card-surface-gradient rounded-2xl border border-stone-200 dark:border-zinc-800 p-6 sm:p-8 scroll-mt-28"
                   >
                     <h2 className="font-serif text-2xl font-medium text-slate-900 dark:text-zinc-100">
                     Submit an Admission Inquiry
@@ -2407,7 +2407,7 @@ export function PublicSubPages({
             <MotionReveal className="lg:col-span-6 space-y-6">
               <p className="text-base leading-relaxed text-slate-700 dark:text-zinc-300">{currentFac.body}</p>
 
-              <dl className="rounded-2xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] divide-y divide-stone-200 dark:divide-zinc-800 text-sm overflow-hidden">
+              <dl className="rounded-2xl border border-stone-200 dark:border-zinc-800 card-surface-gradient-alt divide-y divide-stone-200 dark:divide-zinc-800 text-sm overflow-hidden">
                 <div className="px-4 py-3 flex flex-col sm:flex-row sm:justify-between gap-1 sm:gap-4">
                   <dt className="text-slate-600 dark:text-zinc-400">Service Hours</dt>
                   <dd className="font-mono font-medium text-slate-900 dark:text-zinc-100 sm:text-right">{currentFac.hours}</dd>
@@ -2864,7 +2864,7 @@ export function PublicSubPages({
             )}
           </div>
         ) : filteredNotices.length === 0 ? (
-          <div className="py-12 px-6 text-sm text-slate-700 dark:text-zinc-300 bg-white dark:bg-zinc-900 rounded-2xl border border-stone-200 dark:border-zinc-800 mt-6 text-center space-y-3">
+          <div className="py-12 px-6 text-sm text-slate-700 dark:text-zinc-300 card-surface-gradient rounded-2xl border border-stone-200 dark:border-zinc-800 mt-6 text-center space-y-3">
             <p className="text-center">No notices match the selected filter criteria.</p>
             <button
               type="button"
@@ -2886,7 +2886,7 @@ export function PublicSubPages({
           <MotionReveal>
             <div
               ref={noticesBoardRef}
-              className="editable-region rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 mt-6 overflow-hidden"
+              className="editable-region rounded-2xl border border-stone-200 dark:border-zinc-800 card-surface-gradient mt-6 overflow-hidden"
             >
             <div className="hidden lg:grid lg:grid-cols-12 lg:gap-6 px-6 py-3 bg-[var(--app-surface-2)] border-b border-stone-200 dark:border-zinc-800 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 dark:text-zinc-400 items-center">
               <div className="lg:col-span-1">S.N</div>

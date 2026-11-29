@@ -84,7 +84,7 @@ export function AcademicsShowcase({
     <div className="space-y-8">
       {isLanding && (
         <MotionReveal className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="p-4 rounded-xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900">
+          <div className="p-4 rounded-xl border border-stone-200 dark:border-zinc-800 card-surface-gradient">
             <p className="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-zinc-400">
               Faculties
             </p>
@@ -92,7 +92,7 @@ export function AcademicsShowcase({
               {profile?.facultiesCount ?? displayFaculties.length}
             </p>
           </div>
-          <div className="p-4 rounded-xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)]">
+          <div className="p-4 rounded-xl border border-stone-200 dark:border-zinc-800 card-surface-gradient-alt">
             <p className="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-zinc-400">
               Departments
             </p>
@@ -100,7 +100,7 @@ export function AcademicsShowcase({
               {departments.length || profile?.departmentsCount || 21}
             </p>
           </div>
-          <div className="p-4 rounded-xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900">
+          <div className="p-4 rounded-xl border border-stone-200 dark:border-zinc-800 card-surface-gradient">
             <p className="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-zinc-400">
               Degree Levels
             </p>
@@ -108,7 +108,7 @@ export function AcademicsShowcase({
               {resolved.academicExtras.degreePrograms.length}
             </p>
           </div>
-          <div className="p-4 rounded-xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)]">
+          <div className="p-4 rounded-xl border border-stone-200 dark:border-zinc-800 card-surface-gradient-alt">
             <p className="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-zinc-400">
               Faculty Members
             </p>
@@ -120,7 +120,7 @@ export function AcademicsShowcase({
       )}
 
       {/* Search & Faculty Filter Toolbar */}
-      <div className="editable-region bg-white dark:bg-zinc-900 rounded-2xl border border-stone-200 dark:border-zinc-800 p-4 sm:p-5 space-y-4">
+      <div className="editable-region card-surface-gradient rounded-2xl border border-stone-200 dark:border-zinc-800 p-4 sm:p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="relative flex-1 min-w-[220px]">
             <Search className="w-4 h-4 text-slate-400 dark:text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -225,7 +225,7 @@ export function AcademicsShowcase({
                       key={dept.id}
                       delay={idx * 0.03}
                       className={`rounded-2xl border border-stone-200 dark:border-zinc-800 hover:border-pust-700/50 dark:hover:border-emerald-500/50 transition-colors overflow-hidden flex flex-col justify-between ${
-                        isEven ? 'bg-white dark:bg-zinc-900' : 'bg-[var(--app-surface-2)]'
+                        isEven ? 'card-surface-gradient' : 'card-surface-gradient-alt'
                       }`}
                     >
                       <div>

@@ -5,13 +5,28 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { AnimatePresence, motion } from 'motion/react';
 import {
+  ArrowRight,
+  Award,
+  BookOpen,
+  Building2,
+  Calendar,
   ChevronDown,
   ChevronRight,
+  Compass,
+  FileText,
   GraduationCap,
+  Landmark,
   LayoutGrid,
+  Library,
+  Megaphone,
   Menu,
+  Microscope,
   Pencil,
   Plus,
+  Scale,
+  ShieldCheck,
+  Sparkles,
+  Users,
   X,
 } from 'lucide-react';
 import { DEFAULT_NAVBAR_TAGLINE, resolveContextualEditTarget } from '../lib/cmsDefaults';
@@ -43,12 +58,360 @@ interface NavbarProps {
   onNavigate: (route: AppRoute | string) => void;
 }
 
-const HOME_SUBTOPICS = [
-  { label: 'Vice-Chancellor’s Message', fullLabel: 'Vice-Chancellor’s Message', href: '/#vc-message' },
-  { label: 'Notice Board', fullLabel: 'Notice Board', href: '/#notice-board' },
-  { label: 'Recent Publications', fullLabel: 'Recent Publications', href: '/#recent-publications' },
-  { label: 'News and Events', fullLabel: 'News & Events', href: '/#news-events' },
-  { label: 'Campus Map', fullLabel: 'Campus Map', href: '/#campus-map' },
+type NavIconKey =
+  | 'award'
+  | 'book'
+  | 'building'
+  | 'calendar'
+  | 'compass'
+  | 'file'
+  | 'graduation'
+  | 'landmark'
+  | 'library'
+  | 'megaphone'
+  | 'microscope'
+  | 'scale'
+  | 'shield'
+  | 'sparkles'
+  | 'users';
+
+function NavMenuIcon({ icon, className = 'w-3.5 h-3.5' }: { icon: NavIconKey; className?: string }) {
+  switch (icon) {
+    case 'award':
+      return <Award className={className} />;
+    case 'book':
+      return <BookOpen className={className} />;
+    case 'building':
+      return <Building2 className={className} />;
+    case 'calendar':
+      return <Calendar className={className} />;
+    case 'compass':
+      return <Compass className={className} />;
+    case 'file':
+      return <FileText className={className} />;
+    case 'graduation':
+      return <GraduationCap className={className} />;
+    case 'landmark':
+      return <Landmark className={className} />;
+    case 'library':
+      return <Library className={className} />;
+    case 'megaphone':
+      return <Megaphone className={className} />;
+    case 'microscope':
+      return <Microscope className={className} />;
+    case 'scale':
+      return <Scale className={className} />;
+    case 'shield':
+      return <ShieldCheck className={className} />;
+    case 'sparkles':
+      return <Sparkles className={className} />;
+    case 'users':
+      return <Users className={className} />;
+  }
+}
+
+const DROPDOWN_MOTION = {
+  initial: { opacity: 0, y: 6 },
+  animate: { opacity: 1, y: 0 },
+  exit: { opacity: 0, y: 4 },
+  transition: { duration: 0.16, ease: [0.16, 1, 0.3, 1] as const },
+};
+
+const HOME_SUBTOPICS: Array<{
+  label: string;
+  fullLabel: string;
+  href: string;
+  description: string;
+  icon: NavIconKey;
+}> = [
+  {
+    label: 'Vice-Chancellor’s Message',
+    fullLabel: 'Vice-Chancellor’s Message',
+    href: '/#vc-message',
+    description: 'Executive vision and academic priorities for PUST',
+    icon: 'landmark',
+  },
+  {
+    label: 'Notice Board',
+    fullLabel: 'Notice Board',
+    href: '/#notice-board',
+    description: 'Latest official circulars, dates, and schedules',
+    icon: 'megaphone',
+  },
+  {
+    label: 'Recent Publications',
+    fullLabel: 'Recent Publications',
+    href: '/#recent-publications',
+    description: 'Peer-reviewed research and faculty highlights',
+    icon: 'microscope',
+  },
+  {
+    label: 'News and Events',
+    fullLabel: 'News & Events',
+    href: '/#news-events',
+    description: 'Convocations, seminars, and campus milestones',
+    icon: 'sparkles',
+  },
+  {
+    label: 'Campus Map',
+    fullLabel: 'Campus Map',
+    href: '/#campus-map',
+    description: 'Interactive guide to Rajapur academic blocks',
+    icon: 'compass',
+  },
+];
+
+const DESKTOP_MENU_META: Record<
+  'home' | 'governance' | 'about' | 'administration' | 'academic' | 'facilities' | 'notices' | 'admission',
+  {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    overviewHref: AppRoute;
+    overviewLabel: string;
+  }
+> = {
+  home: {
+    eyebrow: 'Campus Frontpage',
+    title: 'University Highlights',
+    subtitle: 'Jump directly to key sections on the main landing page',
+    overviewHref: '/',
+    overviewLabel: 'Home',
+  },
+  governance: {
+    eyebrow: 'Statutory Charter',
+    title: 'University Governance',
+    subtitle: 'Parliamentary Act, statutory bodies, and academic ordinances',
+    overviewHref: '/governance',
+    overviewLabel: 'Overview',
+  },
+  about: {
+    eyebrow: 'Institutional Profile',
+    title: 'About PUST',
+    subtitle: 'Heritage, mission, and long-term campus development plans',
+    overviewHref: '/about',
+    overviewLabel: 'Overview',
+  },
+  administration: {
+    eyebrow: 'Central Directorate',
+    title: 'University Administration',
+    subtitle: 'Executive offices, campus directorates, residential halls, and specialized cells',
+    overviewHref: '/administration',
+    overviewLabel: 'All Administration',
+  },
+  academic: {
+    eyebrow: 'Faculties & Research',
+    title: 'Academic Directory',
+    subtitle: '5 faculties, 21 departments, degree programs, and academic schedules',
+    overviewHref: '/academics',
+    overviewLabel: 'Academic Home',
+  },
+  facilities: {
+    eyebrow: 'Student & Campus Life',
+    title: 'Campus Facilities',
+    subtitle: 'Library, medical center, residential halls, transport, and ICT services',
+    overviewHref: '/facilities',
+    overviewLabel: 'Overview',
+  },
+  notices: {
+    eyebrow: 'Official Gazette',
+    title: 'Notices & Circulars',
+    subtitle: 'Academic notices, recruitment, tenders, NOCs, and results',
+    overviewHref: '/notices',
+    overviewLabel: 'All Notices',
+  },
+  admission: {
+    eyebrow: 'Enrollment Portal',
+    title: 'Admissions & Entry',
+    subtitle: 'GST undergraduate intake, graduate study, and executive programs',
+    overviewHref: '/admissions',
+    overviewLabel: 'Admissions Home',
+  },
+};
+
+const ROUTE_NAV_DETAILS: Partial<Record<AppRoute, { description: string; icon: NavIconKey }>> = {
+  '/governance/pust-act': {
+    description: 'Act No. 43 of 2001 establishing PUST',
+    icon: 'scale',
+  },
+  '/governance/regent-board': {
+    description: 'Supreme executive and policy-making body',
+    icon: 'landmark',
+  },
+  '/governance/academic-council': {
+    description: 'Curriculum, degrees, and academic standards',
+    icon: 'graduation',
+  },
+  '/governance/finance-committee': {
+    description: 'Annual budget, audit, and fiscal oversight',
+    icon: 'file',
+  },
+  '/governance/academic-ordinance': {
+    description: 'Grading rules, credits, and exam regulations',
+    icon: 'book',
+  },
+  '/about/our-university': {
+    description: '30-acre Rajapur campus facts and leadership',
+    icon: 'landmark',
+  },
+  '/about/mission-vision': {
+    description: 'Core educational pillars and scientific ethos',
+    icon: 'compass',
+  },
+  '/about/history': {
+    description: 'Founding timeline from 2001 Act to today',
+    icon: 'book',
+  },
+  '/about/plans': {
+    description: 'Master plan, infrastructure, and research roadmap',
+    icon: 'sparkles',
+  },
+  '/academics/programs': {
+    description: 'Undergraduate, Master’s, MPhil, and PhD degrees',
+    icon: 'graduation',
+  },
+  '/academics/faculty': {
+    description: 'Five academic faculties and Dean leadership',
+    icon: 'users',
+  },
+  '/academics/departments': {
+    description: 'Browse all 21 academic departments',
+    icon: 'building',
+  },
+  '/academics/calendar': {
+    description: 'Semester dates, holidays, and exam windows',
+    icon: 'calendar',
+  },
+  '/academics/forms-download': {
+    description: 'Transcript, migration, and clearance forms',
+    icon: 'file',
+  },
+  '/academics/scholarship': {
+    description: 'Merit stipends, waivers, and research grants',
+    icon: 'award',
+  },
+  '/academics/seminars': {
+    description: 'Colloquia, workshops, and guest lectures',
+    icon: 'sparkles',
+  },
+  '/academics/publications': {
+    description: 'PUST journals and peer-reviewed output',
+    icon: 'microscope',
+  },
+  '/facilities/library': {
+    description: 'Central reading rooms and digital archives',
+    icon: 'library',
+  },
+  '/facilities/transport': {
+    description: 'Scheduled student and staff bus routes',
+    icon: 'compass',
+  },
+  '/facilities/residence': {
+    description: 'Four student halls and residential life',
+    icon: 'building',
+  },
+  '/facilities/medical': {
+    description: 'On-campus health clinic and emergency care',
+    icon: 'shield',
+  },
+  '/facilities/ict-sheba': {
+    description: 'Campus network, eduroam, and portal helpdesk',
+    icon: 'sparkles',
+  },
+  '/notices/general': {
+    description: 'University-wide circulars and announcements',
+    icon: 'megaphone',
+  },
+  '/notices/job': {
+    description: 'Faculty recruitment, staff, and tender notices',
+    icon: 'file',
+  },
+  '/notices/press-release': {
+    description: 'Official press briefings and statements',
+    icon: 'book',
+  },
+  '/notices/noc': {
+    description: 'Passport NOCs and official office orders',
+    icon: 'shield',
+  },
+  '/notices/result': {
+    description: 'Published semester and degree results',
+    icon: 'award',
+  },
+  '/admissions/undergraduate': {
+    description: 'GST cluster intake, units, and eligibility check',
+    icon: 'graduation',
+  },
+  '/admissions/graduate': {
+    description: 'MSc, MA, MBA, MPhil, and PhD admissions',
+    icon: 'microscope',
+  },
+  '/admissions/evening-programs': {
+    description: 'Professional and weekend postgraduate tracks',
+    icon: 'calendar',
+  },
+  '/admissions/notice': {
+    description: 'Latest merit lists, seat plans, and circulars',
+    icon: 'megaphone',
+  },
+};
+
+const ADMIN_MENU_WINGS: Array<{
+  title: string;
+  icon: NavIconKey;
+  routes: AppRoute[];
+}> = [
+  {
+    title: 'Executive & Central Offices',
+    icon: 'landmark',
+    routes: [
+      '/administration/vc-office',
+      '/administration/pro-vc-office',
+      '/administration/treasurer-office',
+      '/administration/registrar-office',
+      '/administration/establishment-council',
+      '/administration/academic-section',
+      '/administration/controller-office',
+      '/administration/finance-accounts',
+      '/administration/planning-development',
+      '/administration/public-relations',
+    ],
+  },
+  {
+    title: 'Campus Services & Welfare',
+    icon: 'building',
+    routes: [
+      '/administration/proctor-office',
+      '/administration/student-advisor-office',
+      '/administration/central-library',
+      '/administration/medical-section',
+      '/administration/engineering-office',
+      '/administration/transportation-pool',
+      '/administration/central-cafeteria',
+      '/administration/central-store',
+      '/administration/security-section',
+      '/administration/estate-section',
+      '/administration/central-mosque',
+      '/administration/physical-education',
+    ],
+  },
+  {
+    title: 'Residential Halls & Cells',
+    icon: 'shield',
+    routes: [
+      '/administration/male-hall-1',
+      '/administration/female-hall-1',
+      '/administration/male-hall-2',
+      '/administration/female-hall-2',
+      '/administration/dormitory',
+      '/administration/guest-house',
+      '/administration/ict-cell',
+      '/administration/iqac',
+      '/administration/iied',
+      '/administration/rttc',
+      '/administration/collaboration-cell',
+    ],
+  },
 ];
 
 const FACULTY_DISPLAY_ORDER: FacultyName[] = [
@@ -364,13 +727,19 @@ export function Navbar({
             <div className="hidden lg:flex h-10 pl-4 pr-0 lg:pl-5 lg:pr-0 xl:pl-6 xl:pr-0 bg-white dark:bg-zinc-900 items-center justify-between gap-4">
               <nav
                 aria-label="Primary navigation"
-                className="flex items-center gap-3.5 xl:gap-5 2xl:gap-6 text-[clamp(0.8125rem,0.75rem+0.12vw,0.9rem)] font-medium text-slate-900 dark:text-zinc-100"
+                className="flex items-center gap-2.5 lg:gap-3 xl:gap-4 2xl:gap-5 text-[clamp(0.8125rem,0.75rem+0.12vw,0.9rem)] font-medium text-slate-900 dark:text-zinc-100"
               >
                 {/* Home */}
                 <div
                   className="relative"
                   onMouseEnter={() => setHoveredGroup('home')}
                   onMouseLeave={() => setHoveredGroup((prev) => (prev === 'home' ? null : prev))}
+                  onFocusCapture={() => setHoveredGroup('home')}
+                  onBlurCapture={(e) => {
+                    if (!e.currentTarget.contains(e.relatedTarget as Node)) {
+                      setHoveredGroup((prev) => (prev === 'home' ? null : prev));
+                    }
+                  }}
                 >
                   <Link
                     href="/"
@@ -383,24 +752,66 @@ export function Navbar({
                         : 'border-b-transparent hover:text-pust-900 dark:hover:text-emerald-300 hover:border-b-pust-200 dark:hover:border-b-emerald-800'
                     }`}
                   >
-                    Home
+                    <span>Home</span>
+                    <ChevronDown
+                      className={`w-3 h-3 ml-1 opacity-55 transition-transform duration-150 ${
+                        hoveredGroup === 'home' ? 'rotate-180 opacity-90' : ''
+                      }`}
+                    />
                   </Link>
-                  {hoveredGroup === 'home' && (
-                    <div className="absolute left-0 top-full pt-1 w-60 z-50">
-                      <div className="bg-white dark:bg-zinc-900 rounded-xl border border-stone-200 dark:border-zinc-800 shadow-[0_14px_32px_-12px_rgba(28,25,23,0.16)] dark:shadow-2xl p-1.5 space-y-0.5">
-                        {HOME_SUBTOPICS.map((item) => (
-                          <Link
-                            key={item.href}
-                            href={item.href}
-                            onClick={() => setHoveredGroup(null)}
-                            className="block rounded-lg px-3 py-2 text-xs text-slate-700 dark:text-zinc-300 hover:bg-[var(--app-surface-2)] hover:text-pust-900 dark:hover:text-emerald-300 transition-colors"
-                          >
-                            {item.label}
-                          </Link>
-                        ))}
-                      </div>
-                    </div>
-                  )}
+                  <AnimatePresence>
+                    {hoveredGroup === 'home' && (
+                      <motion.div
+                        key="desktop-menu-home"
+                        {...DROPDOWN_MOTION}
+                        className="absolute left-0 top-full pt-1.5 w-[320px] z-50"
+                      >
+                        <div className="rounded-xl border border-stone-200/95 dark:border-zinc-800 bg-[var(--app-surface)] shadow-[0_18px_44px_-12px_rgba(24,24,27,0.18)] dark:shadow-[0_24px_52px_-12px_rgba(0,0,0,0.72)] overflow-hidden">
+                          <div className="card-surface-gradient-alt border-b border-stone-200/80 dark:border-zinc-800 px-4 py-3 flex items-center justify-between gap-3">
+                            <div className="min-w-0">
+                              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-pust-800 dark:text-emerald-400 font-semibold">
+                                {DESKTOP_MENU_META.home.eyebrow}
+                              </p>
+                              <p className="font-serif text-sm font-semibold text-slate-900 dark:text-zinc-100 truncate mt-0.5">
+                                {DESKTOP_MENU_META.home.title}
+                              </p>
+                            </div>
+                            <Link
+                              href={DESKTOP_MENU_META.home.overviewHref}
+                              onClick={() => setHoveredGroup(null)}
+                              className="inline-flex items-center gap-1 text-[11px] font-semibold text-pust-800 dark:text-emerald-400 hover:underline shrink-0"
+                            >
+                              {DESKTOP_MENU_META.home.overviewLabel}
+                              <ArrowRight className="w-3 h-3" />
+                            </Link>
+                          </div>
+                          <div className="p-2 space-y-0.5">
+                            {HOME_SUBTOPICS.map((item) => (
+                              <Link
+                                key={item.href}
+                                href={item.href}
+                                onClick={() => setHoveredGroup(null)}
+                                className="group flex items-start gap-2.5 rounded-lg px-2.5 py-2 text-slate-700 dark:text-zinc-300 hover:bg-[var(--app-surface-2)] transition-colors"
+                              >
+                                <span className="w-7 h-7 rounded-md border border-stone-200/80 dark:border-zinc-800 bg-[var(--app-surface-2)] flex items-center justify-center shrink-0 text-pust-800 dark:text-emerald-400 group-hover:border-pust-300 dark:group-hover:border-emerald-800">
+                                  <NavMenuIcon icon={item.icon} className="w-3.5 h-3.5" />
+                                </span>
+                                <span className="min-w-0 flex-1">
+                                  <span className="flex items-center justify-between gap-2 text-xs font-semibold text-slate-900 dark:text-zinc-100 group-hover:text-pust-900 dark:group-hover:text-emerald-300">
+                                    <span className="truncate">{item.label}</span>
+                                    <ArrowRight className="w-3 h-3 opacity-0 -translate-x-1 group-hover:opacity-75 group-hover:translate-x-0 transition-all shrink-0" />
+                                  </span>
+                                  <span className="block text-[11px] text-slate-500 dark:text-zinc-400 truncate mt-0.5">
+                                    {item.description}
+                                  </span>
+                                </span>
+                              </Link>
+                            ))}
+                          </div>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </div>
 
                 {/* Governance */}
@@ -410,6 +821,12 @@ export function Navbar({
                   onMouseLeave={() =>
                     setHoveredGroup((prev) => (prev === 'governance' ? null : prev))
                   }
+                  onFocusCapture={() => setHoveredGroup('governance')}
+                  onBlurCapture={(e) => {
+                    if (!e.currentTarget.contains(e.relatedTarget as Node)) {
+                      setHoveredGroup((prev) => (prev === 'governance' ? null : prev));
+                    }
+                  }}
                 >
                   <Link
                     href="/governance"
@@ -422,30 +839,91 @@ export function Navbar({
                         : 'border-b-transparent hover:text-pust-900 dark:hover:text-emerald-300 hover:border-b-pust-200 dark:hover:border-b-emerald-800'
                     }`}
                   >
-                    Governance
+                    <span>Governance</span>
+                    <ChevronDown
+                      className={`w-3 h-3 ml-1 opacity-55 transition-transform duration-150 ${
+                        hoveredGroup === 'governance' ? 'rotate-180 opacity-90' : ''
+                      }`}
+                    />
                   </Link>
-                  {hoveredGroup === 'governance' && (
-                    <div className="absolute left-0 top-full pt-1 w-60 z-50">
-                      <div className="bg-white dark:bg-zinc-900 rounded-xl border border-stone-200 dark:border-zinc-800 shadow-[0_14px_32px_-12px_rgba(28,25,23,0.16)] dark:shadow-2xl p-1.5 space-y-0.5">
-                        {governanceGroup.items.map((item) => (
-                          <Link
-                            key={item.route}
-                            href={item.route}
-                            onClick={() => setHoveredGroup(null)}
-                            className={`block rounded-lg px-3 py-2 text-xs transition-colors ${
-                              route === item.route ||
-                              (route === '/governance/university-act' &&
-                                item.route === '/governance/pust-act')
-                                ? 'bg-[var(--app-surface-2)] text-pust-900 dark:text-emerald-300 font-semibold'
-                                : 'text-slate-700 dark:text-zinc-300 hover:bg-[var(--app-surface-2)] hover:text-pust-900 dark:hover:text-emerald-300'
-                            }`}
-                          >
-                            {item.label}
-                          </Link>
-                        ))}
-                      </div>
-                    </div>
-                  )}
+                  <AnimatePresence>
+                    {hoveredGroup === 'governance' && (
+                      <motion.div
+                        key="desktop-menu-governance"
+                        {...DROPDOWN_MOTION}
+                        className="absolute left-0 top-full pt-1.5 w-[340px] z-50"
+                      >
+                        <div className="rounded-xl border border-stone-200/95 dark:border-zinc-800 bg-[var(--app-surface)] shadow-[0_18px_44px_-12px_rgba(24,24,27,0.18)] dark:shadow-[0_24px_52px_-12px_rgba(0,0,0,0.72)] overflow-hidden">
+                          <div className="card-surface-gradient-alt border-b border-stone-200/80 dark:border-zinc-800 px-4 py-3 flex items-center justify-between gap-3">
+                            <div className="min-w-0">
+                              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-pust-800 dark:text-emerald-400 font-semibold">
+                                {DESKTOP_MENU_META.governance.eyebrow}
+                              </p>
+                              <p className="font-serif text-sm font-semibold text-slate-900 dark:text-zinc-100 truncate mt-0.5">
+                                {DESKTOP_MENU_META.governance.title}
+                              </p>
+                            </div>
+                            <Link
+                              href={DESKTOP_MENU_META.governance.overviewHref}
+                              onClick={() => setHoveredGroup(null)}
+                              className="inline-flex items-center gap-1 text-[11px] font-semibold text-pust-800 dark:text-emerald-400 hover:underline shrink-0"
+                            >
+                              {DESKTOP_MENU_META.governance.overviewLabel}
+                              <ArrowRight className="w-3 h-3" />
+                            </Link>
+                          </div>
+                          <div className="p-2 space-y-0.5">
+                            {governanceGroup.items.map((item) => {
+                              const isActive =
+                                route === item.route ||
+                                (route === '/governance/university-act' &&
+                                  item.route === '/governance/pust-act');
+                              const meta = ROUTE_NAV_DETAILS[item.route];
+                              return (
+                                <Link
+                                  key={item.route}
+                                  href={item.route}
+                                  onClick={() => setHoveredGroup(null)}
+                                  className={`group flex items-start gap-2.5 rounded-lg px-2.5 py-2 transition-colors ${
+                                    isActive
+                                      ? 'bg-[var(--app-surface-2)] text-pust-900 dark:text-emerald-300'
+                                      : 'text-slate-700 dark:text-zinc-300 hover:bg-[var(--app-surface-2)]'
+                                  }`}
+                                >
+                                  <span
+                                    className={`w-7 h-7 rounded-md border flex items-center justify-center shrink-0 ${
+                                      isActive
+                                        ? 'border-pust-300 dark:border-emerald-700 bg-white dark:bg-zinc-900 text-pust-800 dark:text-emerald-300'
+                                        : 'border-stone-200/80 dark:border-zinc-800 bg-[var(--app-surface-2)] text-pust-800 dark:text-emerald-400 group-hover:border-pust-300 dark:group-hover:border-emerald-800'
+                                    }`}
+                                  >
+                                    <NavMenuIcon icon={meta?.icon ?? 'scale'} className="w-3.5 h-3.5" />
+                                  </span>
+                                  <span className="min-w-0 flex-1">
+                                    <span className="flex items-center justify-between gap-2 text-xs font-semibold text-slate-900 dark:text-zinc-100 group-hover:text-pust-900 dark:group-hover:text-emerald-300">
+                                      <span className="truncate">{item.label}</span>
+                                      <ArrowRight
+                                        className={`w-3 h-3 transition-all shrink-0 ${
+                                          isActive
+                                            ? 'opacity-80 text-pust-800 dark:text-emerald-300'
+                                            : 'opacity-0 -translate-x-1 group-hover:opacity-75 group-hover:translate-x-0'
+                                        }`}
+                                      />
+                                    </span>
+                                    {meta?.description && (
+                                      <span className="block text-[11px] text-slate-500 dark:text-zinc-400 truncate mt-0.5">
+                                        {meta.description}
+                                      </span>
+                                    )}
+                                  </span>
+                                </Link>
+                              );
+                            })}
+                          </div>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </div>
 
                 {/* About */}
@@ -453,6 +931,12 @@ export function Navbar({
                   className="relative"
                   onMouseEnter={() => setHoveredGroup('about')}
                   onMouseLeave={() => setHoveredGroup((prev) => (prev === 'about' ? null : prev))}
+                  onFocusCapture={() => setHoveredGroup('about')}
+                  onBlurCapture={(e) => {
+                    if (!e.currentTarget.contains(e.relatedTarget as Node)) {
+                      setHoveredGroup((prev) => (prev === 'about' ? null : prev));
+                    }
+                  }}
                 >
                   <Link
                     href="/about"
@@ -465,28 +949,88 @@ export function Navbar({
                         : 'border-b-transparent hover:text-pust-900 dark:hover:text-emerald-300 hover:border-b-pust-200 dark:hover:border-b-emerald-800'
                     }`}
                   >
-                    About
+                    <span>About</span>
+                    <ChevronDown
+                      className={`w-3 h-3 ml-1 opacity-55 transition-transform duration-150 ${
+                        hoveredGroup === 'about' ? 'rotate-180 opacity-90' : ''
+                      }`}
+                    />
                   </Link>
-                  {hoveredGroup === 'about' && (
-                    <div className="absolute left-0 top-full pt-1 w-56 z-50">
-                      <div className="bg-white dark:bg-zinc-900 rounded-xl border border-stone-200 dark:border-zinc-800 shadow-[0_14px_32px_-12px_rgba(28,25,23,0.16)] dark:shadow-2xl p-1.5 space-y-0.5">
-                        {aboutGroup.items.map((item) => (
-                          <Link
-                            key={item.route}
-                            href={item.route}
-                            onClick={() => setHoveredGroup(null)}
-                            className={`block rounded-lg px-3 py-2 text-xs transition-colors ${
-                              route === item.route
-                                ? 'bg-[var(--app-surface-2)] text-pust-900 dark:text-emerald-300 font-semibold'
-                                : 'text-slate-700 dark:text-zinc-300 hover:bg-[var(--app-surface-2)] hover:text-pust-900 dark:hover:text-emerald-300'
-                            }`}
-                          >
-                            {item.label}
-                          </Link>
-                        ))}
-                      </div>
-                    </div>
-                  )}
+                  <AnimatePresence>
+                    {hoveredGroup === 'about' && (
+                      <motion.div
+                        key="desktop-menu-about"
+                        {...DROPDOWN_MOTION}
+                        className="absolute left-0 top-full pt-1.5 w-[320px] z-50"
+                      >
+                        <div className="rounded-xl border border-stone-200/95 dark:border-zinc-800 bg-[var(--app-surface)] shadow-[0_18px_44px_-12px_rgba(24,24,27,0.18)] dark:shadow-[0_24px_52px_-12px_rgba(0,0,0,0.72)] overflow-hidden">
+                          <div className="card-surface-gradient-alt border-b border-stone-200/80 dark:border-zinc-800 px-4 py-3 flex items-center justify-between gap-3">
+                            <div className="min-w-0">
+                              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-pust-800 dark:text-emerald-400 font-semibold">
+                                {DESKTOP_MENU_META.about.eyebrow}
+                              </p>
+                              <p className="font-serif text-sm font-semibold text-slate-900 dark:text-zinc-100 truncate mt-0.5">
+                                {DESKTOP_MENU_META.about.title}
+                              </p>
+                            </div>
+                            <Link
+                              href={DESKTOP_MENU_META.about.overviewHref}
+                              onClick={() => setHoveredGroup(null)}
+                              className="inline-flex items-center gap-1 text-[11px] font-semibold text-pust-800 dark:text-emerald-400 hover:underline shrink-0"
+                            >
+                              {DESKTOP_MENU_META.about.overviewLabel}
+                              <ArrowRight className="w-3 h-3" />
+                            </Link>
+                          </div>
+                          <div className="p-2 space-y-0.5">
+                            {aboutGroup.items.map((item) => {
+                              const isActive = route === item.route;
+                              const meta = ROUTE_NAV_DETAILS[item.route];
+                              return (
+                                <Link
+                                  key={item.route}
+                                  href={item.route}
+                                  onClick={() => setHoveredGroup(null)}
+                                  className={`group flex items-start gap-2.5 rounded-lg px-2.5 py-2 transition-colors ${
+                                    isActive
+                                      ? 'bg-[var(--app-surface-2)] text-pust-900 dark:text-emerald-300'
+                                      : 'text-slate-700 dark:text-zinc-300 hover:bg-[var(--app-surface-2)]'
+                                  }`}
+                                >
+                                  <span
+                                    className={`w-7 h-7 rounded-md border flex items-center justify-center shrink-0 ${
+                                      isActive
+                                        ? 'border-pust-300 dark:border-emerald-700 bg-white dark:bg-zinc-900 text-pust-800 dark:text-emerald-300'
+                                        : 'border-stone-200/80 dark:border-zinc-800 bg-[var(--app-surface-2)] text-pust-800 dark:text-emerald-400 group-hover:border-pust-300 dark:group-hover:border-emerald-800'
+                                    }`}
+                                  >
+                                    <NavMenuIcon icon={meta?.icon ?? 'landmark'} className="w-3.5 h-3.5" />
+                                  </span>
+                                  <span className="min-w-0 flex-1">
+                                    <span className="flex items-center justify-between gap-2 text-xs font-semibold text-slate-900 dark:text-zinc-100 group-hover:text-pust-900 dark:group-hover:text-emerald-300">
+                                      <span className="truncate">{item.label}</span>
+                                      <ArrowRight
+                                        className={`w-3 h-3 transition-all shrink-0 ${
+                                          isActive
+                                            ? 'opacity-80 text-pust-800 dark:text-emerald-300'
+                                            : 'opacity-0 -translate-x-1 group-hover:opacity-75 group-hover:translate-x-0'
+                                        }`}
+                                      />
+                                    </span>
+                                    {meta?.description && (
+                                      <span className="block text-[11px] text-slate-500 dark:text-zinc-400 truncate mt-0.5">
+                                        {meta.description}
+                                      </span>
+                                    )}
+                                  </span>
+                                </Link>
+                              );
+                            })}
+                          </div>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </div>
 
                 {/* Administration */}
@@ -496,6 +1040,12 @@ export function Navbar({
                   onMouseLeave={() =>
                     setHoveredGroup((prev) => (prev === 'administration' ? null : prev))
                   }
+                  onFocusCapture={() => setHoveredGroup('administration')}
+                  onBlurCapture={(e) => {
+                    if (!e.currentTarget.contains(e.relatedTarget as Node)) {
+                      setHoveredGroup((prev) => (prev === 'administration' ? null : prev));
+                    }
+                  }}
                 >
                   <Link
                     href="/administration"
@@ -508,28 +1058,132 @@ export function Navbar({
                         : 'border-b-transparent hover:text-pust-900 dark:hover:text-emerald-300 hover:border-b-pust-200 dark:hover:border-b-emerald-800'
                     }`}
                   >
-                    Administration
+                    <span>Administration</span>
+                    <ChevronDown
+                      className={`w-3 h-3 ml-1 opacity-55 transition-transform duration-150 ${
+                        hoveredGroup === 'administration' ? 'rotate-180 opacity-90' : ''
+                      }`}
+                    />
                   </Link>
-                  {hoveredGroup === 'administration' && (
-                    <div className="absolute left-0 xl:-left-24 top-full pt-1 w-[680px] xl:w-[780px] max-w-[calc(100vw-2rem)] z-50">
-                      <div className="bg-white dark:bg-zinc-900 rounded-xl border border-stone-200 dark:border-zinc-800 shadow-[0_14px_32px_-12px_rgba(28,25,23,0.16)] dark:shadow-2xl p-2.5 max-h-[75vh] overflow-y-auto grid grid-cols-2 lg:grid-cols-3 gap-1">
-                        {adminGroup.items.map((item) => (
-                          <Link
-                            key={item.route}
-                            href={item.route}
-                            onClick={() => setHoveredGroup(null)}
-                            className={`block rounded-lg px-2.5 py-2 text-[11.5px] leading-snug transition-colors ${
-                              route === item.route
-                                ? 'bg-[var(--app-surface-2)] text-pust-900 dark:text-emerald-300 font-semibold'
-                                : 'text-slate-700 dark:text-zinc-300 hover:bg-[var(--app-surface-2)] hover:text-pust-900 dark:hover:text-emerald-300'
-                            }`}
-                          >
-                            {item.label}
-                          </Link>
-                        ))}
-                      </div>
-                    </div>
-                  )}
+                  <AnimatePresence>
+                    {hoveredGroup === 'administration' && (
+                      <motion.div
+                        key="desktop-menu-administration"
+                        {...DROPDOWN_MOTION}
+                        className="absolute left-0 lg:-left-20 xl:-left-28 top-full pt-1.5 w-[780px] xl:w-[860px] max-w-[calc(100vw-2rem)] z-50"
+                      >
+                        <div className="rounded-xl border border-stone-200/95 dark:border-zinc-800 bg-[var(--app-surface)] shadow-[0_18px_44px_-12px_rgba(24,24,27,0.18)] dark:shadow-[0_24px_52px_-12px_rgba(0,0,0,0.72)] overflow-hidden">
+                          <div className="card-surface-gradient-alt border-b border-stone-200/80 dark:border-zinc-800 px-5 py-3 flex items-center justify-between gap-4">
+                            <div className="min-w-0">
+                              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-pust-800 dark:text-emerald-400 font-semibold">
+                                {DESKTOP_MENU_META.administration.eyebrow}
+                              </p>
+                              <div className="flex items-baseline gap-2.5 mt-0.5 flex-wrap">
+                                <p className="font-serif text-sm font-semibold text-slate-900 dark:text-zinc-100">
+                                  {DESKTOP_MENU_META.administration.title}
+                                </p>
+                                <span className="text-[11px] text-slate-500 dark:text-zinc-400 truncate">
+                                  {DESKTOP_MENU_META.administration.subtitle}
+                                </span>
+                              </div>
+                            </div>
+                            <Link
+                              href={DESKTOP_MENU_META.administration.overviewHref}
+                              onClick={() => setHoveredGroup(null)}
+                              className="inline-flex items-center gap-1 text-[11px] font-semibold text-pust-800 dark:text-emerald-400 hover:underline shrink-0"
+                            >
+                              {DESKTOP_MENU_META.administration.overviewLabel}
+                              <ArrowRight className="w-3 h-3" />
+                            </Link>
+                          </div>
+
+                          <div className="p-4 max-h-[68vh] overflow-y-auto grid grid-cols-1 lg:grid-cols-3 gap-5">
+                            {ADMIN_MENU_WINGS.map((wing) => {
+                              const wingItems = wing.routes
+                                .map((targetRoute) =>
+                                  adminGroup.items.find((entry) => entry.route === targetRoute)
+                                )
+                                .filter((entry): entry is NonNullable<typeof entry> => Boolean(entry));
+
+                              return (
+                                <div key={wing.title} className="min-w-0">
+                                  <div className="flex items-center gap-2 pb-2 mb-2 border-b border-stone-200/80 dark:border-zinc-800">
+                                    <span className="text-pust-800 dark:text-emerald-400">
+                                      <NavMenuIcon icon={wing.icon} className="w-3.5 h-3.5" />
+                                    </span>
+                                    <span className="font-mono text-[10px] uppercase tracking-[0.14em] font-semibold text-slate-700 dark:text-zinc-300">
+                                      {wing.title}
+                                    </span>
+                                  </div>
+                                  <div className="space-y-0.5">
+                                    {wingItems.map((item) => {
+                                      const isActive = route === item.route;
+                                      return (
+                                        <Link
+                                          key={item.route}
+                                          href={item.route}
+                                          onClick={() => setHoveredGroup(null)}
+                                          className={`group flex items-center justify-between gap-2 rounded-md px-2 py-1.5 text-[11.5px] leading-snug transition-colors ${
+                                            isActive
+                                              ? 'bg-[var(--app-surface-2)] text-pust-900 dark:text-emerald-300 font-semibold'
+                                              : 'text-slate-700 dark:text-zinc-300 hover:bg-[var(--app-surface-2)] hover:text-pust-900 dark:hover:text-emerald-300'
+                                          }`}
+                                        >
+                                          <span className="truncate">{item.label}</span>
+                                          <ArrowRight
+                                            className={`w-3 h-3 shrink-0 transition-all ${
+                                              isActive
+                                                ? 'opacity-75'
+                                                : 'opacity-0 -translate-x-1 group-hover:opacity-65 group-hover:translate-x-0'
+                                            }`}
+                                          />
+                                        </Link>
+                                      );
+                                    })}
+                                  </div>
+                                </div>
+                              );
+                            })}
+                          </div>
+
+                          <div className="border-t border-stone-200/80 dark:border-zinc-800 bg-[var(--app-surface-2)] px-5 py-2.5 flex items-center justify-between gap-4">
+                            <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-slate-500 dark:text-zinc-400">
+                              Directory &amp; Governance Compliance
+                            </span>
+                            <div className="flex items-center gap-4">
+                              <Link
+                                href="/administration/all-office"
+                                onClick={() => setHoveredGroup(null)}
+                                className={`inline-flex items-center gap-1.5 text-xs font-semibold transition-colors ${
+                                  route === '/administration/all-office'
+                                    ? 'text-pust-900 dark:text-emerald-300 underline'
+                                    : 'text-slate-700 dark:text-zinc-200 hover:text-pust-800 dark:hover:text-emerald-300'
+                                }`}
+                              >
+                                <Building2 className="w-3.5 h-3.5 text-pust-800 dark:text-emerald-400" />
+                                All Offices Directory
+                              </Link>
+                              <span className="text-stone-300 dark:text-zinc-700" aria-hidden="true">
+                                ·
+                              </span>
+                              <Link
+                                href="/administration/apa"
+                                onClick={() => setHoveredGroup(null)}
+                                className={`inline-flex items-center gap-1.5 text-xs font-semibold transition-colors ${
+                                  route === '/administration/apa'
+                                    ? 'text-pust-900 dark:text-emerald-300 underline'
+                                    : 'text-slate-700 dark:text-zinc-200 hover:text-pust-800 dark:hover:text-emerald-300'
+                                }`}
+                              >
+                                <FileText className="w-3.5 h-3.5 text-pust-800 dark:text-emerald-400" />
+                                Annual Performance Agreement (APA)
+                              </Link>
+                            </div>
+                          </div>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </div>
 
                 {/* Academic */}
@@ -539,6 +1193,12 @@ export function Navbar({
                   onMouseLeave={() =>
                     setHoveredGroup((prev) => (prev === 'academic' ? null : prev))
                   }
+                  onFocusCapture={() => setHoveredGroup('academic')}
+                  onBlurCapture={(e) => {
+                    if (!e.currentTarget.contains(e.relatedTarget as Node)) {
+                      setHoveredGroup((prev) => (prev === 'academic' ? null : prev));
+                    }
+                  }}
                 >
                   <Link
                     href="/academics"
@@ -551,28 +1211,111 @@ export function Navbar({
                         : 'border-b-transparent hover:text-pust-900 dark:hover:text-emerald-300 hover:border-b-pust-200 dark:hover:border-b-emerald-800'
                     }`}
                   >
-                    Academic
+                    <span>Academic</span>
+                    <ChevronDown
+                      className={`w-3 h-3 ml-1 opacity-55 transition-transform duration-150 ${
+                        hoveredGroup === 'academic' ? 'rotate-180 opacity-90' : ''
+                      }`}
+                    />
                   </Link>
-                  {hoveredGroup === 'academic' && (
-                    <div className="absolute left-0 top-full pt-1 w-[420px] max-w-[calc(100vw-2rem)] z-50">
-                      <div className="bg-white dark:bg-zinc-900 rounded-xl border border-stone-200 dark:border-zinc-800 shadow-[0_14px_32px_-12px_rgba(28,25,23,0.16)] dark:shadow-2xl p-2 grid grid-cols-2 gap-1">
-                        {academicGroup.items.map((item) => (
-                          <Link
-                            key={item.route}
-                            href={item.route}
-                            onClick={() => setHoveredGroup(null)}
-                            className={`block rounded-lg px-3 py-2 text-xs transition-colors ${
-                              route === item.route
-                                ? 'bg-[var(--app-surface-2)] text-pust-900 dark:text-emerald-300 font-semibold'
-                                : 'text-slate-700 dark:text-zinc-300 hover:bg-[var(--app-surface-2)] hover:text-pust-900 dark:hover:text-emerald-300'
-                            }`}
-                          >
-                            {item.label}
-                          </Link>
-                        ))}
-                      </div>
-                    </div>
-                  )}
+                  <AnimatePresence>
+                    {hoveredGroup === 'academic' && (
+                      <motion.div
+                        key="desktop-menu-academic"
+                        {...DROPDOWN_MOTION}
+                        className="absolute left-0 lg:-left-16 top-full pt-1.5 w-[540px] max-w-[calc(100vw-2rem)] z-50"
+                      >
+                        <div className="rounded-xl border border-stone-200/95 dark:border-zinc-800 bg-[var(--app-surface)] shadow-[0_18px_44px_-12px_rgba(24,24,27,0.18)] dark:shadow-[0_24px_52px_-12px_rgba(0,0,0,0.72)] overflow-hidden">
+                          <div className="card-surface-gradient-alt border-b border-stone-200/80 dark:border-zinc-800 px-4 py-3 flex items-center justify-between gap-3">
+                            <div className="min-w-0">
+                              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-pust-800 dark:text-emerald-400 font-semibold">
+                                {DESKTOP_MENU_META.academic.eyebrow}
+                              </p>
+                              <p className="font-serif text-sm font-semibold text-slate-900 dark:text-zinc-100 truncate mt-0.5">
+                                {DESKTOP_MENU_META.academic.title}
+                              </p>
+                            </div>
+                            <Link
+                              href={DESKTOP_MENU_META.academic.overviewHref}
+                              onClick={() => setHoveredGroup(null)}
+                              className="inline-flex items-center gap-1 text-[11px] font-semibold text-pust-800 dark:text-emerald-400 hover:underline shrink-0"
+                            >
+                              {DESKTOP_MENU_META.academic.overviewLabel}
+                              <ArrowRight className="w-3 h-3" />
+                            </Link>
+                          </div>
+
+                          <div className="p-2.5 grid grid-cols-2 gap-1">
+                            {academicGroup.items.map((item) => {
+                              const isActive = route === item.route;
+                              const meta = ROUTE_NAV_DETAILS[item.route];
+                              return (
+                                <Link
+                                  key={item.route}
+                                  href={item.route}
+                                  onClick={() => setHoveredGroup(null)}
+                                  className={`group flex items-start gap-2.5 rounded-lg px-2.5 py-2 transition-colors ${
+                                    isActive
+                                      ? 'bg-[var(--app-surface-2)] text-pust-900 dark:text-emerald-300'
+                                      : 'text-slate-700 dark:text-zinc-300 hover:bg-[var(--app-surface-2)]'
+                                  }`}
+                                >
+                                  <span
+                                    className={`w-7 h-7 rounded-md border flex items-center justify-center shrink-0 ${
+                                      isActive
+                                        ? 'border-pust-300 dark:border-emerald-700 bg-white dark:bg-zinc-900 text-pust-800 dark:text-emerald-300'
+                                        : 'border-stone-200/80 dark:border-zinc-800 bg-[var(--app-surface-2)] text-pust-800 dark:text-emerald-400 group-hover:border-pust-300 dark:group-hover:border-emerald-800'
+                                    }`}
+                                  >
+                                    <NavMenuIcon
+                                      icon={meta?.icon ?? 'graduation'}
+                                      className="w-3.5 h-3.5"
+                                    />
+                                  </span>
+                                  <span className="min-w-0 flex-1">
+                                    <span className="flex items-center justify-between gap-2 text-xs font-semibold text-slate-900 dark:text-zinc-100 group-hover:text-pust-900 dark:group-hover:text-emerald-300">
+                                      <span className="truncate">{item.label}</span>
+                                      <ArrowRight
+                                        className={`w-3 h-3 transition-all shrink-0 ${
+                                          isActive
+                                            ? 'opacity-80 text-pust-800 dark:text-emerald-300'
+                                            : 'opacity-0 -translate-x-1 group-hover:opacity-75 group-hover:translate-x-0'
+                                        }`}
+                                      />
+                                    </span>
+                                    {meta?.description && (
+                                      <span className="block text-[11px] text-slate-500 dark:text-zinc-400 truncate mt-0.5">
+                                        {meta.description}
+                                      </span>
+                                    )}
+                                  </span>
+                                </Link>
+                              );
+                            })}
+                          </div>
+
+                          <div className="border-t border-stone-200/80 dark:border-zinc-800 bg-[var(--app-surface-2)] px-4 py-2.5 flex items-center justify-between gap-3">
+                            <Link
+                              href="/academics/departments"
+                              onClick={() => setHoveredGroup(null)}
+                              className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 dark:text-zinc-200 hover:text-pust-800 dark:hover:text-emerald-300 transition-colors"
+                            >
+                              <Building2 className="w-3.5 h-3.5 text-pust-800 dark:text-emerald-400" />
+                              Browse All {departments.length || 21} Departments
+                            </Link>
+                            <Link
+                              href="/governance/academic-ordinance"
+                              onClick={() => setHoveredGroup(null)}
+                              className="inline-flex items-center gap-1 text-[11px] font-semibold text-pust-800 dark:text-emerald-400 hover:underline shrink-0"
+                            >
+                              SGPA / CGPA Calculator
+                              <ArrowRight className="w-3 h-3" />
+                            </Link>
+                          </div>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </div>
 
                 {/* Facilities */}
@@ -582,6 +1325,12 @@ export function Navbar({
                   onMouseLeave={() =>
                     setHoveredGroup((prev) => (prev === 'facilities' ? null : prev))
                   }
+                  onFocusCapture={() => setHoveredGroup('facilities')}
+                  onBlurCapture={(e) => {
+                    if (!e.currentTarget.contains(e.relatedTarget as Node)) {
+                      setHoveredGroup((prev) => (prev === 'facilities' ? null : prev));
+                    }
+                  }}
                 >
                   <Link
                     href="/facilities"
@@ -594,28 +1343,88 @@ export function Navbar({
                         : 'border-b-transparent hover:text-pust-900 dark:hover:text-emerald-300 hover:border-b-pust-200 dark:hover:border-b-emerald-800'
                     }`}
                   >
-                    Facilities
+                    <span>Facilities</span>
+                    <ChevronDown
+                      className={`w-3 h-3 ml-1 opacity-55 transition-transform duration-150 ${
+                        hoveredGroup === 'facilities' ? 'rotate-180 opacity-90' : ''
+                      }`}
+                    />
                   </Link>
-                  {hoveredGroup === 'facilities' && (
-                    <div className="absolute right-0 top-full pt-1 w-56 z-50">
-                      <div className="bg-white dark:bg-zinc-900 rounded-xl border border-stone-200 dark:border-zinc-800 shadow-[0_14px_32px_-12px_rgba(28,25,23,0.16)] dark:shadow-2xl p-1.5 space-y-0.5">
-                        {facilitiesGroup.items.map((item) => (
-                          <Link
-                            key={item.route}
-                            href={item.route}
-                            onClick={() => setHoveredGroup(null)}
-                            className={`block rounded-lg px-3 py-2 text-xs transition-colors ${
-                              route === item.route
-                                ? 'bg-[var(--app-surface-2)] text-pust-900 dark:text-emerald-300 font-semibold'
-                                : 'text-slate-700 dark:text-zinc-300 hover:bg-[var(--app-surface-2)] hover:text-pust-900 dark:hover:text-emerald-300'
-                            }`}
-                          >
-                            {item.label}
-                          </Link>
-                        ))}
-                      </div>
-                    </div>
-                  )}
+                  <AnimatePresence>
+                    {hoveredGroup === 'facilities' && (
+                      <motion.div
+                        key="desktop-menu-facilities"
+                        {...DROPDOWN_MOTION}
+                        className="absolute right-0 top-full pt-1.5 w-[330px] z-50"
+                      >
+                        <div className="rounded-xl border border-stone-200/95 dark:border-zinc-800 bg-[var(--app-surface)] shadow-[0_18px_44px_-12px_rgba(24,24,27,0.18)] dark:shadow-[0_24px_52px_-12px_rgba(0,0,0,0.72)] overflow-hidden">
+                          <div className="card-surface-gradient-alt border-b border-stone-200/80 dark:border-zinc-800 px-4 py-3 flex items-center justify-between gap-3">
+                            <div className="min-w-0">
+                              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-pust-800 dark:text-emerald-400 font-semibold">
+                                {DESKTOP_MENU_META.facilities.eyebrow}
+                              </p>
+                              <p className="font-serif text-sm font-semibold text-slate-900 dark:text-zinc-100 truncate mt-0.5">
+                                {DESKTOP_MENU_META.facilities.title}
+                              </p>
+                            </div>
+                            <Link
+                              href={DESKTOP_MENU_META.facilities.overviewHref}
+                              onClick={() => setHoveredGroup(null)}
+                              className="inline-flex items-center gap-1 text-[11px] font-semibold text-pust-800 dark:text-emerald-400 hover:underline shrink-0"
+                            >
+                              {DESKTOP_MENU_META.facilities.overviewLabel}
+                              <ArrowRight className="w-3 h-3" />
+                            </Link>
+                          </div>
+                          <div className="p-2 space-y-0.5">
+                            {facilitiesGroup.items.map((item) => {
+                              const isActive = route === item.route;
+                              const meta = ROUTE_NAV_DETAILS[item.route];
+                              return (
+                                <Link
+                                  key={item.route}
+                                  href={item.route}
+                                  onClick={() => setHoveredGroup(null)}
+                                  className={`group flex items-start gap-2.5 rounded-lg px-2.5 py-2 transition-colors ${
+                                    isActive
+                                      ? 'bg-[var(--app-surface-2)] text-pust-900 dark:text-emerald-300'
+                                      : 'text-slate-700 dark:text-zinc-300 hover:bg-[var(--app-surface-2)]'
+                                  }`}
+                                >
+                                  <span
+                                    className={`w-7 h-7 rounded-md border flex items-center justify-center shrink-0 ${
+                                      isActive
+                                        ? 'border-pust-300 dark:border-emerald-700 bg-white dark:bg-zinc-900 text-pust-800 dark:text-emerald-300'
+                                        : 'border-stone-200/80 dark:border-zinc-800 bg-[var(--app-surface-2)] text-pust-800 dark:text-emerald-400 group-hover:border-pust-300 dark:group-hover:border-emerald-800'
+                                    }`}
+                                  >
+                                    <NavMenuIcon icon={meta?.icon ?? 'library'} className="w-3.5 h-3.5" />
+                                  </span>
+                                  <span className="min-w-0 flex-1">
+                                    <span className="flex items-center justify-between gap-2 text-xs font-semibold text-slate-900 dark:text-zinc-100 group-hover:text-pust-900 dark:group-hover:text-emerald-300">
+                                      <span className="truncate">{item.label}</span>
+                                      <ArrowRight
+                                        className={`w-3 h-3 transition-all shrink-0 ${
+                                          isActive
+                                            ? 'opacity-80 text-pust-800 dark:text-emerald-300'
+                                            : 'opacity-0 -translate-x-1 group-hover:opacity-75 group-hover:translate-x-0'
+                                        }`}
+                                      />
+                                    </span>
+                                    {meta?.description && (
+                                      <span className="block text-[11px] text-slate-500 dark:text-zinc-400 truncate mt-0.5">
+                                        {meta.description}
+                                      </span>
+                                    )}
+                                  </span>
+                                </Link>
+                              );
+                            })}
+                          </div>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </div>
 
                 {/* Notices */}
@@ -625,6 +1434,12 @@ export function Navbar({
                   onMouseLeave={() =>
                     setHoveredGroup((prev) => (prev === 'notices' ? null : prev))
                   }
+                  onFocusCapture={() => setHoveredGroup('notices')}
+                  onBlurCapture={(e) => {
+                    if (!e.currentTarget.contains(e.relatedTarget as Node)) {
+                      setHoveredGroup((prev) => (prev === 'notices' ? null : prev));
+                    }
+                  }}
                 >
                   <Link
                     href="/notices"
@@ -637,28 +1452,91 @@ export function Navbar({
                         : 'border-b-transparent hover:text-pust-900 dark:hover:text-emerald-300 hover:border-b-pust-200 dark:hover:border-b-emerald-800'
                     }`}
                   >
-                    Notices
+                    <span>Notices</span>
+                    <ChevronDown
+                      className={`w-3 h-3 ml-1 opacity-55 transition-transform duration-150 ${
+                        hoveredGroup === 'notices' ? 'rotate-180 opacity-90' : ''
+                      }`}
+                    />
                   </Link>
-                  {hoveredGroup === 'notices' && (
-                    <div className="absolute right-0 top-full pt-1 w-56 z-50">
-                      <div className="bg-white dark:bg-zinc-900 rounded-xl border border-stone-200 dark:border-zinc-800 shadow-[0_14px_32px_-12px_rgba(28,25,23,0.16)] dark:shadow-2xl p-1.5 space-y-0.5">
-                        {noticesGroup.items.map((item) => (
-                          <Link
-                            key={item.route}
-                            href={item.route}
-                            onClick={() => setHoveredGroup(null)}
-                            className={`block rounded-lg px-3 py-2 text-xs transition-colors ${
-                              route === item.route
-                                ? 'bg-[var(--app-surface-2)] text-pust-900 dark:text-emerald-300 font-semibold'
-                                : 'text-slate-700 dark:text-zinc-300 hover:bg-[var(--app-surface-2)] hover:text-pust-900 dark:hover:text-emerald-300'
-                            }`}
-                          >
-                            {item.label}
-                          </Link>
-                        ))}
-                      </div>
-                    </div>
-                  )}
+                  <AnimatePresence>
+                    {hoveredGroup === 'notices' && (
+                      <motion.div
+                        key="desktop-menu-notices"
+                        {...DROPDOWN_MOTION}
+                        className="absolute right-0 top-full pt-1.5 w-[330px] z-50"
+                      >
+                        <div className="rounded-xl border border-stone-200/95 dark:border-zinc-800 bg-[var(--app-surface)] shadow-[0_18px_44px_-12px_rgba(24,24,27,0.18)] dark:shadow-[0_24px_52px_-12px_rgba(0,0,0,0.72)] overflow-hidden">
+                          <div className="card-surface-gradient-alt border-b border-stone-200/80 dark:border-zinc-800 px-4 py-3 flex items-center justify-between gap-3">
+                            <div className="min-w-0">
+                              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-pust-800 dark:text-emerald-400 font-semibold">
+                                {DESKTOP_MENU_META.notices.eyebrow}
+                              </p>
+                              <p className="font-serif text-sm font-semibold text-slate-900 dark:text-zinc-100 truncate mt-0.5">
+                                {DESKTOP_MENU_META.notices.title}
+                              </p>
+                            </div>
+                            <Link
+                              href={DESKTOP_MENU_META.notices.overviewHref}
+                              onClick={() => setHoveredGroup(null)}
+                              className="inline-flex items-center gap-1 text-[11px] font-semibold text-pust-800 dark:text-emerald-400 hover:underline shrink-0"
+                            >
+                              {DESKTOP_MENU_META.notices.overviewLabel}
+                              <ArrowRight className="w-3 h-3" />
+                            </Link>
+                          </div>
+                          <div className="p-2 space-y-0.5">
+                            {noticesGroup.items.map((item) => {
+                              const isActive = route === item.route;
+                              const meta = ROUTE_NAV_DETAILS[item.route];
+                              return (
+                                <Link
+                                  key={item.route}
+                                  href={item.route}
+                                  onClick={() => setHoveredGroup(null)}
+                                  className={`group flex items-start gap-2.5 rounded-lg px-2.5 py-2 transition-colors ${
+                                    isActive
+                                      ? 'bg-[var(--app-surface-2)] text-pust-900 dark:text-emerald-300'
+                                      : 'text-slate-700 dark:text-zinc-300 hover:bg-[var(--app-surface-2)]'
+                                  }`}
+                                >
+                                  <span
+                                    className={`w-7 h-7 rounded-md border flex items-center justify-center shrink-0 ${
+                                      isActive
+                                        ? 'border-pust-300 dark:border-emerald-700 bg-white dark:bg-zinc-900 text-pust-800 dark:text-emerald-300'
+                                        : 'border-stone-200/80 dark:border-zinc-800 bg-[var(--app-surface-2)] text-pust-800 dark:text-emerald-400 group-hover:border-pust-300 dark:group-hover:border-emerald-800'
+                                    }`}
+                                  >
+                                    <NavMenuIcon
+                                      icon={meta?.icon ?? 'megaphone'}
+                                      className="w-3.5 h-3.5"
+                                    />
+                                  </span>
+                                  <span className="min-w-0 flex-1">
+                                    <span className="flex items-center justify-between gap-2 text-xs font-semibold text-slate-900 dark:text-zinc-100 group-hover:text-pust-900 dark:group-hover:text-emerald-300">
+                                      <span className="truncate">{item.label}</span>
+                                      <ArrowRight
+                                        className={`w-3 h-3 transition-all shrink-0 ${
+                                          isActive
+                                            ? 'opacity-80 text-pust-800 dark:text-emerald-300'
+                                            : 'opacity-0 -translate-x-1 group-hover:opacity-75 group-hover:translate-x-0'
+                                        }`}
+                                      />
+                                    </span>
+                                    {meta?.description && (
+                                      <span className="block text-[11px] text-slate-500 dark:text-zinc-400 truncate mt-0.5">
+                                        {meta.description}
+                                      </span>
+                                    )}
+                                  </span>
+                                </Link>
+                              );
+                            })}
+                          </div>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </div>
 
                 {/* Admission */}
@@ -668,6 +1546,12 @@ export function Navbar({
                   onMouseLeave={() =>
                     setHoveredGroup((prev) => (prev === 'admission' ? null : prev))
                   }
+                  onFocusCapture={() => setHoveredGroup('admission')}
+                  onBlurCapture={(e) => {
+                    if (!e.currentTarget.contains(e.relatedTarget as Node)) {
+                      setHoveredGroup((prev) => (prev === 'admission' ? null : prev));
+                    }
+                  }}
                 >
                   <Link
                     href="/admissions"
@@ -680,28 +1564,91 @@ export function Navbar({
                         : 'border-b-transparent hover:text-pust-900 dark:hover:text-emerald-300 hover:border-b-pust-200 dark:hover:border-b-emerald-800'
                     }`}
                   >
-                    Admission
+                    <span>Admission</span>
+                    <ChevronDown
+                      className={`w-3 h-3 ml-1 opacity-55 transition-transform duration-150 ${
+                        hoveredGroup === 'admission' ? 'rotate-180 opacity-90' : ''
+                      }`}
+                    />
                   </Link>
-                  {hoveredGroup === 'admission' && (
-                    <div className="absolute right-0 top-full pt-1 w-56 z-50">
-                      <div className="bg-white dark:bg-zinc-900 rounded-xl border border-stone-200 dark:border-zinc-800 shadow-[0_14px_32px_-12px_rgba(28,25,23,0.16)] dark:shadow-2xl p-1.5 space-y-0.5">
-                        {admissionGroup.items.map((item) => (
-                          <Link
-                            key={item.route}
-                            href={item.route}
-                            onClick={() => setHoveredGroup(null)}
-                            className={`block rounded-lg px-3 py-2 text-xs transition-colors ${
-                              route === item.route
-                                ? 'bg-[var(--app-surface-2)] text-pust-900 dark:text-emerald-300 font-semibold'
-                                : 'text-slate-700 dark:text-zinc-300 hover:bg-[var(--app-surface-2)] hover:text-pust-900 dark:hover:text-emerald-300'
-                            }`}
-                          >
-                            {item.label}
-                          </Link>
-                        ))}
-                      </div>
-                    </div>
-                  )}
+                  <AnimatePresence>
+                    {hoveredGroup === 'admission' && (
+                      <motion.div
+                        key="desktop-menu-admission"
+                        {...DROPDOWN_MOTION}
+                        className="absolute right-0 top-full pt-1.5 w-[340px] z-50"
+                      >
+                        <div className="rounded-xl border border-stone-200/95 dark:border-zinc-800 bg-[var(--app-surface)] shadow-[0_18px_44px_-12px_rgba(24,24,27,0.18)] dark:shadow-[0_24px_52px_-12px_rgba(0,0,0,0.72)] overflow-hidden">
+                          <div className="card-surface-gradient-alt border-b border-stone-200/80 dark:border-zinc-800 px-4 py-3 flex items-center justify-between gap-3">
+                            <div className="min-w-0">
+                              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-pust-800 dark:text-emerald-400 font-semibold">
+                                {DESKTOP_MENU_META.admission.eyebrow}
+                              </p>
+                              <p className="font-serif text-sm font-semibold text-slate-900 dark:text-zinc-100 truncate mt-0.5">
+                                {DESKTOP_MENU_META.admission.title}
+                              </p>
+                            </div>
+                            <Link
+                              href={DESKTOP_MENU_META.admission.overviewHref}
+                              onClick={() => setHoveredGroup(null)}
+                              className="inline-flex items-center gap-1 text-[11px] font-semibold text-pust-800 dark:text-emerald-400 hover:underline shrink-0"
+                            >
+                              {DESKTOP_MENU_META.admission.overviewLabel}
+                              <ArrowRight className="w-3 h-3" />
+                            </Link>
+                          </div>
+                          <div className="p-2 space-y-0.5">
+                            {admissionGroup.items.map((item) => {
+                              const isActive = route === item.route;
+                              const meta = ROUTE_NAV_DETAILS[item.route];
+                              return (
+                                <Link
+                                  key={item.route}
+                                  href={item.route}
+                                  onClick={() => setHoveredGroup(null)}
+                                  className={`group flex items-start gap-2.5 rounded-lg px-2.5 py-2 transition-colors ${
+                                    isActive
+                                      ? 'bg-[var(--app-surface-2)] text-pust-900 dark:text-emerald-300'
+                                      : 'text-slate-700 dark:text-zinc-300 hover:bg-[var(--app-surface-2)]'
+                                  }`}
+                                >
+                                  <span
+                                    className={`w-7 h-7 rounded-md border flex items-center justify-center shrink-0 ${
+                                      isActive
+                                        ? 'border-pust-300 dark:border-emerald-700 bg-white dark:bg-zinc-900 text-pust-800 dark:text-emerald-300'
+                                        : 'border-stone-200/80 dark:border-zinc-800 bg-[var(--app-surface-2)] text-pust-800 dark:text-emerald-400 group-hover:border-pust-300 dark:group-hover:border-emerald-800'
+                                    }`}
+                                  >
+                                    <NavMenuIcon
+                                      icon={meta?.icon ?? 'graduation'}
+                                      className="w-3.5 h-3.5"
+                                    />
+                                  </span>
+                                  <span className="min-w-0 flex-1">
+                                    <span className="flex items-center justify-between gap-2 text-xs font-semibold text-slate-900 dark:text-zinc-100 group-hover:text-pust-900 dark:group-hover:text-emerald-300">
+                                      <span className="truncate">{item.label}</span>
+                                      <ArrowRight
+                                        className={`w-3 h-3 transition-all shrink-0 ${
+                                          isActive
+                                            ? 'opacity-80 text-pust-800 dark:text-emerald-300'
+                                            : 'opacity-0 -translate-x-1 group-hover:opacity-75 group-hover:translate-x-0'
+                                        }`}
+                                      />
+                                    </span>
+                                    {meta?.description && (
+                                      <span className="block text-[11px] text-slate-500 dark:text-zinc-400 truncate mt-0.5">
+                                        {meta.description}
+                                      </span>
+                                    )}
+                                  </span>
+                                </Link>
+                              );
+                            })}
+                          </div>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </div>
 
                 {/* Verify */}
@@ -710,8 +1657,8 @@ export function Navbar({
                   onClick={() => setHoveredGroup(null)}
                   className={`h-10 inline-flex items-center border-y-2 border-t-transparent transition-colors whitespace-nowrap shrink-0 ${
                     route === '/verify'
-                      ? 'border-b-pust-800 text-pust-800 font-semibold'
-                      : 'border-b-transparent hover:text-pust-900 hover:border-b-pust-200'
+                      ? 'border-b-pust-800 dark:border-b-emerald-400 text-pust-800 dark:text-emerald-300 font-semibold'
+                      : 'border-b-transparent hover:text-pust-900 dark:hover:text-emerald-300 hover:border-b-pust-200 dark:hover:border-b-emerald-800'
                   }`}
                 >
                   Verify
