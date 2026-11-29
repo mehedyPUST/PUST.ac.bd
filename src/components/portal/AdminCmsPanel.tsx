@@ -793,28 +793,28 @@ export function AdminCmsPanel({
   return (
     <div className="space-y-6">
       {/* Role-Specific Governance Header Card */}
-      <div className="bg-white dark:bg-zinc-900 rounded-lg border border-slate-200 dark:border-zinc-800 shadow-xs p-6 space-y-5">
+      <div className="portal-surface-gradient rounded-lg border border-stone-200 dark:border-zinc-800 shadow-2xs p-6 space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="space-y-1">
-            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-pust-800 dark:text-emerald-400">
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-amber-700 dark:text-amber-300">
               {headerMeta.kicker}
             </p>
-            <h2 className="font-serif text-2xl font-medium text-slate-900 dark:text-zinc-100">{headerMeta.title}</h2>
+            <h2 className="font-serif text-2xl font-medium text-slate-950 dark:text-zinc-100">{headerMeta.title}</h2>
             <p className="text-xs text-slate-600 dark:text-zinc-400 max-w-2xl">{headerMeta.subtitle}</p>
           </div>
           {(user.role === 'admin' || user.role === 'chairman') && (
             <div className="flex flex-wrap items-center gap-3 text-xs font-mono tabular-nums">
-              <div className="px-3.5 py-2 rounded-xl bg-[var(--app-surface-2)] border border-slate-200 dark:border-zinc-800">
-                <span className="block text-[10px] uppercase tracking-wider text-slate-500 dark:text-zinc-400">
+              <div className="px-3.5 py-2 rounded-xl border grad-surface-amber">
+                <span className="block text-[10px] uppercase tracking-wider text-amber-800 dark:text-amber-300">
                   Pending Approvals
                 </span>
-                <span className="text-base font-semibold text-amber-800 dark:text-amber-300">{pendingUsersCount}</span>
+                <span className="text-base font-semibold text-amber-900 dark:text-amber-200">{pendingUsersCount}</span>
               </div>
-              <div className="px-3.5 py-2 rounded-xl bg-[var(--app-surface-2)] border border-slate-200 dark:border-zinc-800">
-                <span className="block text-[10px] uppercase tracking-wider text-slate-500 dark:text-zinc-400">
+              <div className="px-3.5 py-2 rounded-xl border grad-surface-violet">
+                <span className="block text-[10px] uppercase tracking-wider text-violet-800 dark:text-violet-300">
                   Active Tokens
                 </span>
-                <span className="text-base font-semibold text-pust-800 dark:text-emerald-400">
+                <span className="text-base font-semibold text-violet-900 dark:text-violet-200">
                   {tokens.filter((t) => !t.used).length}
                 </span>
               </div>
@@ -824,7 +824,7 @@ export function AdminCmsPanel({
 
         {/* Sub-workspace navigation tabs */}
         {availableTabs.length > 1 && (
-          <div className="flex flex-wrap items-center gap-2 border-t border-slate-200 dark:border-zinc-800 pt-4">
+          <div className="flex flex-wrap items-center gap-2 border-t border-stone-200 dark:border-zinc-800 pt-4">
             {availableTabs.map((tab) => {
               const active = activeSubTab === tab.id;
               return (
@@ -836,10 +836,10 @@ export function AdminCmsPanel({
                     setError(null);
                     setFeedback(null);
                   }}
-                  className={`px-3.5 py-2 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`px-3.5 py-2 text-xs font-medium rounded-lg border transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                     active
-                      ? 'border-pust-900 bg-pust-900 text-white'
-                      : 'border-slate-200 dark:border-zinc-700 bg-[var(--app-surface-2)] text-slate-700 dark:text-zinc-300 hover:border-pust-700 hover:text-pust-900 dark:hover:text-emerald-400'
+                      ? 'btn-primary-sheen border-amber-700 text-white shadow-xs'
+                      : 'card-surface-gradient-alt border-stone-200 dark:border-zinc-700 text-slate-700 dark:text-zinc-200 hover:border-amber-500/70'
                   }`}
                 >
                   {tab.label}
@@ -862,20 +862,20 @@ export function AdminCmsPanel({
 
       {/* Teacher Assigned Courses & Sessions Context */}
       {user.role === 'teacher' && (
-        <div className="bg-white dark:bg-zinc-900 rounded-lg border border-slate-200 dark:border-zinc-800 p-4 flex flex-wrap items-center justify-between gap-3 text-xs shadow-xs">
+        <div className="rounded-lg border grad-surface-amber p-4 flex flex-wrap items-center justify-between gap-3 text-xs shadow-2xs">
           <div className="flex items-center gap-2.5">
-            <BookOpen className="w-4 h-4 text-pust-800 dark:text-emerald-400 shrink-0" />
+            <BookOpen className="w-4 h-4 text-amber-700 dark:text-amber-300 shrink-0" />
             <div>
-              <p className="font-semibold text-slate-900 dark:text-zinc-100">Your Assigned Teaching Scope</p>
-              <p className="font-mono text-slate-600 dark:text-zinc-400 mt-0.5">
+              <p className="font-semibold text-amber-900 dark:text-amber-200">Your Assigned Teaching Scope</p>
+              <p className="font-mono text-slate-700 dark:text-zinc-300 mt-0.5">
                 Courses:{' '}
-                <span className="text-slate-900 dark:text-zinc-100 font-medium">
+                <span className="text-slate-950 dark:text-zinc-100 font-medium">
                   {(user.assignedCourses || []).length > 0
                     ? user.assignedCourses!.join(', ')
                     : 'Not yet assigned by Chairman'}
                 </span>{' '}
                 · Sessions:{' '}
-                <span className="text-slate-900 dark:text-zinc-100 font-medium tabular-nums">
+                <span className="text-slate-950 dark:text-zinc-100 font-medium tabular-nums">
                   {(user.assignedSessions || []).length > 0
                     ? user.assignedSessions!.join(', ')
                     : 'All department sessions'}
@@ -887,12 +887,12 @@ export function AdminCmsPanel({
       )}
 
       {error && (
-        <div className="p-3.5 rounded-xl border border-red-200 dark:border-red-900/50 bg-red-50 dark:bg-red-950/30 text-sm text-red-900 dark:text-red-300">
+        <div className="p-3.5 rounded-xl border grad-surface-rose text-sm text-rose-900 dark:text-rose-200">
           {error}
         </div>
       )}
       {feedback && (
-        <div className="p-3.5 rounded-xl border border-emerald-200 dark:border-emerald-800/60 bg-emerald-50 dark:bg-emerald-950/30 text-sm text-emerald-900 dark:text-emerald-300">
+        <div className="p-3.5 rounded-xl border grad-surface-emerald text-sm text-emerald-900 dark:text-emerald-200">
           {feedback}
         </div>
       )}
@@ -928,11 +928,11 @@ export function AdminCmsPanel({
           <div className="space-y-6">
             <form
               onSubmit={handleCreateNotice}
-              className="bg-white dark:bg-zinc-900 rounded-lg border border-slate-200 dark:border-zinc-800 shadow-xs p-6 space-y-4"
+              className="portal-surface-gradient rounded-lg border border-stone-200 dark:border-zinc-800 shadow-2xs p-6 space-y-4"
             >
-              <div className="border-b border-slate-200 dark:border-zinc-800 pb-3 flex flex-wrap items-center justify-between gap-2">
+              <div className="border-b border-stone-200 dark:border-zinc-800 pb-3 flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <h3 className="font-serif text-lg font-medium text-slate-900 dark:text-zinc-100">{noticeHeading}</h3>
+                  <h3 className="font-serif text-lg font-medium text-slate-950 dark:text-zinc-100">{noticeHeading}</h3>
                   <p className="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">
                     Published circulars appear immediately on the University Notice Board and targeted member portals.
                   </p>
@@ -950,7 +950,7 @@ export function AdminCmsPanel({
                     value={noticeRef}
                     onChange={(e) => setNoticeRef(e.target.value)}
                     placeholder="PUST/REG/2026/..."
-                    className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 text-xs rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                   />
                 </div>
                 <div>
@@ -970,7 +970,7 @@ export function AdminCmsPanel({
                         }
                       }
                     }}
-                    className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 text-xs rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                   >
                     {['admin', 'registrar', 'vc', 'proctor', 'library', 'hall'].includes(user.role) && (
                       <option value="central">Central Notice Board</option>
@@ -990,7 +990,7 @@ export function AdminCmsPanel({
                   <select
                     value={noticeVisibility}
                     onChange={(e) => setNoticeVisibility(e.target.value as NoticeVisibility)}
-                    className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 text-xs rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                   >
                     <option value="public">Public (Everyone)</option>
                     <option value="registered">Registered Members Only</option>
@@ -1003,7 +1003,7 @@ export function AdminCmsPanel({
                   <select
                     value={noticeCat}
                     onChange={(e) => setNoticeCat(e.target.value as NoticeCategory)}
-                    className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 text-xs rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                   >
                     {(
                       [
@@ -1037,7 +1037,7 @@ export function AdminCmsPanel({
                     value={noticeTitle}
                     onChange={(e) => setNoticeTitle(e.target.value)}
                     placeholder="Official Circular Title"
-                    className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 text-xs rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                   />
                 </div>
                 <div>
@@ -1048,7 +1048,7 @@ export function AdminCmsPanel({
                     <select
                       value={noticeDept}
                       onChange={(e) => setNoticeDept(e.target.value)}
-                      className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:outline-none focus:border-pust-800"
+                      className="w-full px-3 py-2 text-xs rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                     >
                       {departments.map((d) => (
                         <option key={d.id} value={d.code}>
@@ -1065,7 +1065,7 @@ export function AdminCmsPanel({
                       value={noticeDept}
                       onChange={(e) => setNoticeDept(e.target.value)}
                       placeholder="Unit / Dept Code (e.g. REG, ADMIN, CSE)"
-                      className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 disabled:opacity-75 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                      className="w-full px-3 py-2 text-xs rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 disabled:opacity-75 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                     />
                   )}
                 </div>
@@ -1077,7 +1077,7 @@ export function AdminCmsPanel({
                     value={noticeTargetSession}
                     onChange={(e) => setNoticeTargetSession(e.target.value)}
                     placeholder="Optional Target Session (e.g. 2022-23)"
-                    className="px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                    className="px-3 py-2 text-xs rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                   />
                   <input
                     type="text"
@@ -1085,7 +1085,7 @@ export function AdminCmsPanel({
                     value={noticeTargetCourse}
                     onChange={(e) => setNoticeTargetCourse(e.target.value)}
                     placeholder="Target Course Code (required for Course scope)"
-                    className="px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                    className="px-3 py-2 text-xs rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                   />
                 </div>
               )}
@@ -1100,10 +1100,10 @@ export function AdminCmsPanel({
                   value={noticeSummary}
                   onChange={(e) => setNoticeSummary(e.target.value)}
                   placeholder="One-line executive summary shown on notice cards"
-                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                  className="w-full px-3 py-2 text-xs rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                 />
               </div>
-              <div className="rounded-xl border border-slate-200 dark:border-zinc-800 bg-[var(--app-bg)] p-4 space-y-3">
+              <div className="rounded-xl border border-stone-200 dark:border-zinc-800 card-surface-gradient-alt p-4 space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2.5">
                   <div>
                     <p className="font-mono text-[10px] uppercase tracking-wider text-slate-600 dark:text-zinc-300 font-semibold">
@@ -1113,14 +1113,14 @@ export function AdminCmsPanel({
                       Upload a circular image/PDF to ImageKit.io or add a direct image/PDF link.
                     </p>
                   </div>
-                  <div className="inline-flex rounded-lg border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 p-0.5 text-[11px] font-medium shrink-0">
+                  <div className="inline-flex rounded-lg border border-stone-300 dark:border-zinc-700 portal-surface-gradient p-0.5 text-[11px] font-medium shrink-0">
                     <button
                       type="button"
                       onClick={() => setNoticeAttachMode('upload')}
-                      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md transition-colors cursor-pointer whitespace-nowrap ${
+                      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md transition-all cursor-pointer whitespace-nowrap ${
                         noticeAttachMode === 'upload'
-                          ? 'bg-pust-900 text-white'
-                          : 'text-slate-700 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-zinc-100'
+                          ? 'btn-primary-sheen text-white'
+                          : 'text-slate-700 dark:text-zinc-300 hover:text-slate-950 dark:hover:text-zinc-100'
                       }`}
                     >
                       <Upload className="w-3 h-3" />
@@ -1129,10 +1129,10 @@ export function AdminCmsPanel({
                     <button
                       type="button"
                       onClick={() => setNoticeAttachMode('link')}
-                      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md transition-colors cursor-pointer whitespace-nowrap ${
+                      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md transition-all cursor-pointer whitespace-nowrap ${
                         noticeAttachMode === 'link'
-                          ? 'bg-pust-900 text-white'
-                          : 'text-slate-700 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-zinc-100'
+                          ? 'btn-primary-sheen text-white'
+                          : 'text-slate-700 dark:text-zinc-300 hover:text-slate-950 dark:hover:text-zinc-100'
                       }`}
                     >
                       <Link2 className="w-3 h-3" />
@@ -1143,8 +1143,8 @@ export function AdminCmsPanel({
 
                 {noticeAttachMode === 'upload' ? (
                   <div className="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center">
-                    <label className="sm:col-span-5 inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-lg text-xs font-medium bg-white dark:bg-zinc-900 border border-dashed border-slate-400 dark:border-zinc-600 text-slate-800 dark:text-zinc-200 hover:border-pust-800 hover:text-pust-900 dark:hover:text-emerald-400 cursor-pointer whitespace-nowrap">
-                      <Upload className="w-3.5 h-3.5 text-pust-800 dark:text-emerald-400" />
+                    <label className="sm:col-span-5 inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-lg text-xs font-medium portal-surface-gradient border border-dashed border-amber-500/60 dark:border-amber-500/40 text-amber-800 dark:text-amber-300 hover:border-amber-600 cursor-pointer whitespace-nowrap transition-colors">
+                      <Upload className="w-3.5 h-3.5 text-amber-700 dark:text-amber-300" />
                       {uploadingNoticeFile ? 'Uploading to ImageKit.io...' : 'Choose Image or PDF File'}
                       <input
                         type="file"
@@ -1159,7 +1159,7 @@ export function AdminCmsPanel({
                       value={noticeAttachment}
                       onChange={(e) => setNoticeAttachment(e.target.value)}
                       placeholder="Display Label (e.g. Exam-Schedule-2026.pdf)"
-                      className="sm:col-span-7 w-full px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:outline-none focus:border-pust-800"
+                      className="sm:col-span-7 w-full px-3 py-2 text-xs rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                     />
                   </div>
                 ) : (
@@ -1178,7 +1178,7 @@ export function AdminCmsPanel({
                           setNoticeAttachmentType(detected);
                         }}
                         placeholder="https://example.edu/circular.pdf or https://.../photo.jpg"
-                        className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:outline-none focus:border-pust-800"
+                        className="w-full px-3 py-2 text-xs rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                       />
                     </div>
                     <div className="sm:col-span-3">
@@ -1201,7 +1201,7 @@ export function AdminCmsPanel({
                           }
                         }}
                         aria-label="Direct link attachment format"
-                        className="w-full px-2.5 py-2 text-xs rounded-lg border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:outline-none focus:border-pust-800"
+                        className="w-full px-2.5 py-2 text-xs rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                       >
                         <option value="auto">Auto-detect (.pdf / .jpg)</option>
                         <option value="image">Image (JPG / PNG / WebP)</option>
@@ -1217,20 +1217,20 @@ export function AdminCmsPanel({
                         value={noticeAttachment}
                         onChange={(e) => setNoticeAttachment(e.target.value)}
                         placeholder="e.g. Exam-Circular.pdf"
-                        className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:outline-none focus:border-pust-800"
+                        className="w-full px-3 py-2 text-xs rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                       />
                     </div>
                   </div>
                 )}
 
                 {noticeAttachmentUrl.trim() && !isSafeMediaUrl(noticeAttachmentUrl) && (
-                  <p className="text-[11px] font-mono text-red-700 dark:text-red-400">
+                  <p className="text-[11px] font-mono text-rose-700 dark:text-rose-400">
                     Enter a valid direct link starting with https://, http://, or a local / path.
                   </p>
                 )}
 
                 {(noticeAttachment || noticeAttachmentUrl) && (
-                  <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-2.5 text-[11px] font-mono text-slate-700 dark:text-zinc-300">
+                  <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-stone-200 dark:border-zinc-800 portal-surface-gradient p-2.5 text-[11px] font-mono text-slate-700 dark:text-zinc-300">
                     <div className="flex items-center gap-2.5 min-w-0 flex-1">
                       {(() => {
                         const effectiveType =
@@ -1247,11 +1247,11 @@ export function AdminCmsPanel({
                               src={safeUrl}
                               alt={noticeAttachment || 'Attachment preview'}
                               referrerPolicy="no-referrer"
-                              className="w-12 h-9 rounded object-cover border border-slate-200 dark:border-zinc-700 bg-slate-100 dark:bg-zinc-800 shrink-0"
+                              className="w-12 h-9 rounded object-cover border border-stone-200 dark:border-zinc-700 bg-stone-100 dark:bg-zinc-800 shrink-0"
                             />
                           );
                         }
-                        return <FileText className="w-4 h-4 text-pust-800 dark:text-emerald-400 shrink-0" />;
+                        return <FileText className="w-4 h-4 text-amber-700 dark:text-amber-300 shrink-0" />;
                       })()}
                       <div className="min-w-0">
                         <p className="truncate font-semibold text-slate-900 dark:text-zinc-100">
@@ -1272,7 +1272,7 @@ export function AdminCmsPanel({
                           href={noticeAttachmentUrl.trim()}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 text-pust-800 dark:text-emerald-400 hover:underline"
+                          className="inline-flex items-center gap-1 text-amber-700 dark:text-amber-300 hover:underline"
                         >
                           <ExternalLink className="w-3 h-3" />
                           Open
@@ -1286,7 +1286,7 @@ export function AdminCmsPanel({
                           setNoticeAttachmentType('');
                           setNoticeTypeOverride('auto');
                         }}
-                        className="text-red-700 dark:text-red-400 hover:underline cursor-pointer"
+                        className="text-rose-700 dark:text-rose-400 hover:underline cursor-pointer"
                       >
                         Clear
                       </button>
@@ -1305,7 +1305,7 @@ export function AdminCmsPanel({
                   value={noticeBody}
                   onChange={(e) => setNoticeBody(e.target.value)}
                   placeholder="Full circular details and instructions..."
-                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                  className="w-full px-3 py-2 text-xs rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                 />
               </div>
               <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
@@ -1315,6 +1315,7 @@ export function AdminCmsPanel({
                       type="checkbox"
                       checked={noticePinned}
                       onChange={(e) => setNoticePinned(e.target.checked)}
+                      className="accent-amber-600"
                     />
                     Pin circular to top of Notice Board
                   </label>
@@ -1324,7 +1325,7 @@ export function AdminCmsPanel({
                 <button
                   type="submit"
                   disabled={publishingNotice}
-                  className="px-5 py-2 text-xs font-semibold rounded-lg bg-pust-900 text-white hover:bg-pust-950 disabled:opacity-60 cursor-pointer whitespace-nowrap shrink-0"
+                  className="px-5 py-2 text-xs font-semibold rounded-lg btn-primary-sheen text-white transition-all disabled:opacity-60 cursor-pointer whitespace-nowrap shrink-0"
                 >
                   {publishingNotice ? 'Publishing Circular...' : 'Publish Official Circular'}
                 </button>
@@ -1332,10 +1333,10 @@ export function AdminCmsPanel({
             </form>
 
             {/* Published Circulars Registry & Management */}
-            <div className="bg-white dark:bg-zinc-900 rounded-lg border border-slate-200 dark:border-zinc-800 shadow-xs p-6 space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-zinc-800 pb-3">
+            <div className="portal-surface-gradient rounded-lg border border-stone-200 dark:border-zinc-800 shadow-2xs p-6 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 dark:border-zinc-800 pb-3">
                 <div>
-                  <h3 className="font-serif text-lg font-medium text-slate-900 dark:text-zinc-100 tabular-nums">
+                  <h3 className="font-serif text-lg font-medium text-slate-950 dark:text-zinc-100 tabular-nums">
                     Published Circulars ({managedNotices.length})
                   </h3>
                   <p className="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">
@@ -1347,22 +1348,22 @@ export function AdminCmsPanel({
                   value={noticeFilterQuery}
                   onChange={(e) => setNoticeFilterQuery(e.target.value)}
                   placeholder="Filter by title, memo ref, or unit..."
-                  className="px-3 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800 w-full sm:w-64"
+                  className="px-3 py-1.5 text-xs rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400 w-full sm:w-64"
                 />
               </div>
 
               {managedNotices.length === 0 ? (
-                <p className="text-xs text-slate-600 dark:text-zinc-400 p-4 rounded-xl border border-slate-200 dark:border-zinc-800 bg-[var(--app-bg)]">
+                <p className="text-xs text-slate-600 dark:text-zinc-400 p-4 rounded-xl border border-stone-200 dark:border-zinc-800 card-surface-gradient-alt">
                   No circulars match your current filter.
                 </p>
               ) : (
-                <div className="rounded-xl border border-slate-200 dark:border-zinc-800 overflow-hidden text-xs max-h-[420px] overflow-y-auto overscroll-contain">
-                  <div className="hidden sm:grid sm:grid-cols-12 gap-3 px-3.5 py-2 bg-[var(--app-surface-2)] border-b border-slate-200 dark:border-zinc-800 font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-zinc-400">
+                <div className="rounded-xl border border-stone-200 dark:border-zinc-800 portal-surface-gradient shadow-2xs overflow-hidden text-xs max-h-[420px] overflow-y-auto overscroll-contain">
+                  <div className="hidden sm:grid sm:grid-cols-12 gap-3 px-3.5 py-2 card-surface-gradient-alt border-b border-stone-200 dark:border-zinc-800 font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-600 dark:text-zinc-400">
                     <div className="sm:col-span-1">S.N</div>
                     <div className="sm:col-span-8">Circular Details</div>
                     <div className="sm:col-span-3 text-right">Actions</div>
                   </div>
-                  <div className="divide-y divide-slate-200 dark:divide-zinc-800">
+                  <div className="divide-y divide-stone-200 dark:divide-zinc-800">
                     {managedNotices.map((n, idx) => {
                       const canManage =
                         user.role === 'admin' ||
@@ -1375,8 +1376,8 @@ export function AdminCmsPanel({
                       return (
                         <div
                           key={n.id}
-                          className={`p-3.5 grid grid-cols-1 sm:grid-cols-12 sm:items-center gap-3 hover:bg-[var(--app-bg)]/60 transition-colors ${
-                            idx % 2 === 0 ? 'bg-white dark:bg-zinc-900' : 'bg-[var(--app-surface-2)]/60'
+                          className={`p-3.5 grid grid-cols-1 sm:grid-cols-12 sm:items-center gap-3 hover:bg-amber-50/40 dark:hover:bg-zinc-800/50 transition-colors ${
+                            idx % 2 === 0 ? 'portal-surface-gradient' : 'card-surface-gradient-alt'
                           }`}
                         >
                           <div className="sm:col-span-1 font-mono text-xs font-semibold text-slate-500 dark:text-zinc-400 tabular-nums">
@@ -1386,14 +1387,14 @@ export function AdminCmsPanel({
                             {String(idx + 1).padStart(2, '0')}
                           </div>
                           <div className="sm:col-span-8 space-y-1 min-w-0">
-                            <p className="font-mono text-[11px] text-pust-800 dark:text-emerald-400 tabular-nums flex flex-wrap items-center gap-1.5">
+                            <p className="font-mono text-[11px] text-amber-700 dark:text-amber-300 tabular-nums flex flex-wrap items-center gap-1.5">
                               <span>{n.publishedAt}</span>
                               <span>· {n.referenceNo}</span>
                               <span>· {n.category}</span>
                               <span>· {n.departmentCode}</span>
                               <span className="uppercase">· {n.boardScope}</span>
                               {n.visibility === 'registered' && (
-                                <span className="font-semibold text-amber-800 dark:text-amber-300">· REGISTERED ONLY</span>
+                                <span className="font-semibold text-orange-700 dark:text-orange-300">· REGISTERED ONLY</span>
                               )}
                               {(n.attachmentName || n.attachmentUrl) && (
                                 <span className="text-slate-600 dark:text-zinc-400">
@@ -1401,12 +1402,12 @@ export function AdminCmsPanel({
                                 </span>
                               )}
                               {n.pinned && (
-                                <span className="px-1.5 py-0.5 rounded bg-pust-50 dark:bg-emerald-950/50 border border-pust-200 dark:border-emerald-800 text-pust-900 dark:text-emerald-300 font-semibold">
+                                <span className="px-1.5 py-0.5 rounded border grad-surface-amber text-amber-900 dark:text-amber-200 font-semibold">
                                   PINNED
                                 </span>
                               )}
                             </p>
-                            <p className="font-medium text-sm text-slate-900 dark:text-zinc-100">{n.title}</p>
+                            <p className="font-medium text-sm text-slate-950 dark:text-zinc-100">{n.title}</p>
                             <p className="text-slate-600 dark:text-zinc-400 line-clamp-1">{n.summary}</p>
                           </div>
 
@@ -1417,7 +1418,7 @@ export function AdminCmsPanel({
                                 type="button"
                                 disabled={busy}
                                 onClick={() => handleTogglePinNotice(n)}
-                                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-300 hover:border-pust-800 hover:text-pust-900 dark:hover:text-emerald-400 disabled:opacity-50 cursor-pointer whitespace-nowrap"
+                                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg card-surface-gradient-alt border border-stone-300 dark:border-zinc-700 text-slate-700 dark:text-zinc-200 hover:border-amber-500/70 transition-colors disabled:opacity-50 cursor-pointer whitespace-nowrap"
                               >
                                 {n.pinned ? (
                                   <>
@@ -1437,7 +1438,7 @@ export function AdminCmsPanel({
                                 type="button"
                                 disabled={busy}
                                 onClick={() => handleDeleteNotice(n)}
-                                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-red-200 dark:border-red-900/60 bg-white dark:bg-zinc-900 text-red-700 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/30 disabled:opacity-50 cursor-pointer whitespace-nowrap"
+                                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border grad-surface-rose text-rose-800 dark:text-rose-200 hover:brightness-95 dark:hover:brightness-110 transition-all disabled:opacity-50 cursor-pointer whitespace-nowrap"
                               >
                                 <Trash2 className="w-3.5 h-3.5" />
                                 Delete
@@ -1459,9 +1460,9 @@ export function AdminCmsPanel({
       {/* 2. Student Portal Signup Tokens & User Approvals (Admin & Chairman) */}
       {activeSubTab === 'approvals' && (user.role === 'admin' || user.role === 'chairman') && (
         <div className="space-y-6">
-          <div className="bg-white dark:bg-zinc-900 rounded-lg border border-slate-200 dark:border-zinc-800 shadow-xs p-6 space-y-4">
-            <div className="border-b border-slate-200 dark:border-zinc-800 pb-3">
-              <h3 className="font-serif text-lg font-medium text-slate-900 dark:text-zinc-100">
+          <div className="portal-surface-gradient rounded-lg border border-stone-200 dark:border-zinc-800 shadow-2xs p-6 space-y-4">
+            <div className="border-b border-stone-200 dark:border-zinc-800 pb-3">
+              <h3 className="font-serif text-lg font-medium text-slate-950 dark:text-zinc-100">
                 Generate Unique Student Portal Signup Token
               </h3>
               <p className="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">
@@ -1475,7 +1476,7 @@ export function AdminCmsPanel({
                 value={tokName}
                 onChange={(e) => setTokName(e.target.value)}
                 placeholder="Admitted Student Name"
-                className="px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                className="px-3 py-2 text-xs rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
               />
               <input
                 type="email"
@@ -1483,7 +1484,7 @@ export function AdminCmsPanel({
                 value={tokEmail}
                 onChange={(e) => setTokEmail(e.target.value)}
                 placeholder="Student Email"
-                className="px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                className="px-3 py-2 text-xs rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
               />
               <input
                 type="tel"
@@ -1491,7 +1492,7 @@ export function AdminCmsPanel({
                 value={tokPhone}
                 onChange={(e) => setTokPhone(e.target.value)}
                 placeholder="Phone (+880...)"
-                className="px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                className="px-3 py-2 text-xs rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
               />
               <input
                 type="text"
@@ -1499,13 +1500,13 @@ export function AdminCmsPanel({
                 value={tokAcademicId}
                 onChange={(e) => setTokAcademicId(e.target.value)}
                 placeholder="Academic ID (e.g. 250112)"
-                className="px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                className="px-3 py-2 text-xs rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
               />
               <select
                 value={tokDept}
                 disabled={user.role === 'chairman'}
                 onChange={(e) => setTokDept(e.target.value)}
-                className="px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 disabled:opacity-75 focus:outline-none focus:border-pust-800"
+                className="px-3 py-2 text-xs rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 disabled:opacity-75 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
               >
                 {departments.map((d) => (
                   <option key={d.id} value={d.code}>
@@ -1519,12 +1520,12 @@ export function AdminCmsPanel({
                 value={tokSession}
                 onChange={(e) => setTokSession(e.target.value)}
                 placeholder="Session (e.g. 2025-26)"
-                className="px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                className="px-3 py-2 text-xs rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
               />
               <select
                 value={tokHall}
                 onChange={(e) => setTokHall(e.target.value)}
-                className="px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:outline-none focus:border-pust-800"
+                className="px-3 py-2 text-xs rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
               >
                 {HALL_OPTIONS.map((h) => (
                   <option key={h} value={h}>
@@ -1534,31 +1535,33 @@ export function AdminCmsPanel({
               </select>
               <button
                 type="submit"
-                className="px-4 py-2 text-xs font-semibold rounded-lg bg-pust-900 text-white hover:bg-pust-950 cursor-pointer whitespace-nowrap shrink-0"
+                className="px-4 py-2 text-xs font-semibold rounded-lg btn-primary-sheen text-white transition-all cursor-pointer whitespace-nowrap shrink-0"
               >
                 Generate Signup Token
               </button>
             </form>
 
             {tokens.length > 0 && (
-              <div className="divide-y divide-slate-200 dark:divide-zinc-800 rounded-xl border border-slate-200 dark:border-zinc-800 overflow-hidden text-xs">
-                {tokens.map((t) => (
+              <div className="divide-y divide-stone-200 dark:divide-zinc-800 rounded-xl border border-stone-200 dark:border-zinc-800 portal-surface-gradient shadow-2xs overflow-hidden text-xs">
+                {tokens.map((t, idx) => (
                   <div
                     key={t.id}
-                    className="p-3 flex flex-wrap items-center justify-between gap-2 bg-[var(--app-bg)]/60"
+                    className={`p-3 flex flex-wrap items-center justify-between gap-2 ${
+                      idx % 2 === 0 ? 'portal-surface-gradient' : 'card-surface-gradient-alt'
+                    }`}
                   >
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-mono font-semibold text-pust-800 dark:text-emerald-400 tabular-nums">
+                      <span className="font-mono font-semibold text-amber-700 dark:text-amber-300 tabular-nums">
                         {t.token}
                       </span>
                       <button
                         type="button"
                         onClick={() => handleCopyToken(t.id, t.token)}
-                        className="inline-flex items-center gap-1 px-2 py-0.5 text-[11px] rounded-md border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-300 hover:border-pust-700 hover:text-pust-800 dark:hover:text-emerald-400 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                        className="inline-flex items-center gap-1 px-2 py-0.5 text-[11px] rounded-md card-surface-gradient-alt border border-stone-300 dark:border-zinc-700 text-slate-700 dark:text-zinc-200 hover:border-amber-500/70 transition-colors cursor-pointer whitespace-nowrap shrink-0"
                       >
                         {copiedTokenId === t.id ? (
                           <>
-                            <Check className="w-3 h-3 text-pust-700 dark:text-emerald-400" />
+                            <Check className="w-3 h-3 text-emerald-700 dark:text-emerald-400" />
                             Copied
                           </>
                         ) : (
@@ -1574,7 +1577,7 @@ export function AdminCmsPanel({
                     </div>
                     <p className="font-mono text-slate-500 dark:text-zinc-400">
                       <span
-                        className={t.used ? 'text-slate-500 dark:text-zinc-500' : 'text-pust-800 dark:text-emerald-400 font-semibold'}
+                        className={t.used ? 'text-slate-500 dark:text-zinc-500' : 'text-emerald-700 dark:text-emerald-400 font-semibold'}
                       >
                         {t.used ? 'USED' : 'ACTIVE'}
                       </span>{' '}
@@ -1587,9 +1590,9 @@ export function AdminCmsPanel({
           </div>
 
           {/* Account Approvals */}
-          <div className="bg-white dark:bg-zinc-900 rounded-lg border border-slate-200 dark:border-zinc-800 shadow-xs p-6 space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-zinc-800 pb-3">
-              <h3 className="font-serif text-lg font-medium text-slate-900 dark:text-zinc-100">
+          <div className="portal-surface-gradient rounded-lg border border-stone-200 dark:border-zinc-800 shadow-2xs p-6 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 dark:border-zinc-800 pb-3">
+              <h3 className="font-serif text-lg font-medium text-slate-950 dark:text-zinc-100">
                 Account Approvals (
                 {user.role === 'admin'
                   ? 'All University Officers'
@@ -1608,10 +1611,10 @@ export function AdminCmsPanel({
                     key={tab.id}
                     type="button"
                     onClick={() => setApprovalFilter(tab.id)}
-                    className={`px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer tabular-nums ${
+                    className={`px-3 py-1.5 text-xs font-medium rounded-lg border transition-all whitespace-nowrap shrink-0 cursor-pointer tabular-nums ${
                       approvalFilter === tab.id
-                        ? 'border-pust-900 bg-pust-900 text-white'
-                        : 'border-slate-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-700 dark:text-zinc-300 hover:border-pust-700'
+                        ? 'btn-primary-sheen border-amber-700 text-white shadow-xs'
+                        : 'card-surface-gradient-alt border-stone-300 dark:border-zinc-700 text-slate-700 dark:text-zinc-200 hover:border-amber-500/70'
                     }`}
                   >
                     {tab.label}
@@ -1621,12 +1624,12 @@ export function AdminCmsPanel({
             </div>
 
             {filteredUsers.length === 0 ? (
-              <p className="text-xs text-slate-600 dark:text-zinc-400 p-4 rounded-xl border border-slate-200 dark:border-zinc-800 bg-[var(--app-bg)]">
+              <p className="text-xs text-slate-600 dark:text-zinc-400 p-4 rounded-xl border border-stone-200 dark:border-zinc-800 card-surface-gradient-alt">
                 No accounts match this approval status filter.
               </p>
             ) : (
-              <div className="divide-y divide-slate-200 dark:divide-zinc-800 rounded-xl border border-slate-200 dark:border-zinc-800 overflow-hidden text-xs">
-                {filteredUsers.map((u) => {
+              <div className="divide-y divide-stone-200 dark:divide-zinc-800 rounded-xl border border-stone-200 dark:border-zinc-800 portal-surface-gradient shadow-2xs overflow-hidden text-xs">
+                {filteredUsers.map((u, idx) => {
                   const assignVal = teacherAssigns[u.id] || {
                     courses: (u.assignedCourses || []).join(', '),
                     sessions: (u.assignedSessions || []).join(', '),
@@ -1634,22 +1637,24 @@ export function AdminCmsPanel({
                   return (
                     <div
                       key={u.id}
-                      className="p-3.5 space-y-2 bg-white dark:bg-zinc-900 hover:bg-[var(--app-bg)]/60 transition-colors"
+                      className={`p-3.5 space-y-2 hover:bg-amber-50/40 dark:hover:bg-zinc-800/50 transition-colors ${
+                        idx % 2 === 0 ? 'portal-surface-gradient' : 'card-surface-gradient-alt'
+                      }`}
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div>
-                          <p className="font-medium text-sm text-slate-900 dark:text-zinc-100">
+                          <p className="font-medium text-sm text-slate-950 dark:text-zinc-100">
                             {u.name} ·{' '}
-                            <span className="font-mono text-pust-800 dark:text-emerald-400 uppercase">{u.role}</span>
+                            <span className="font-mono text-amber-700 dark:text-amber-300 uppercase">{u.role}</span>
                           </p>
                           <p className="font-mono text-slate-500 dark:text-zinc-400 tabular-nums">
                             {u.email} · {u.departmentCode} · ID {u.academicId} ·{' '}
                             <span
                               className={`font-semibold uppercase ${
                                 u.approvalStatus === 'approved'
-                                  ? 'text-pust-800 dark:text-emerald-400'
+                                  ? 'text-emerald-700 dark:text-emerald-400'
                                   : u.approvalStatus === 'rejected'
-                                  ? 'text-red-700 dark:text-red-400'
+                                  ? 'text-rose-700 dark:text-rose-400'
                                   : 'text-amber-800 dark:text-amber-300'
                               }`}
                             >
@@ -1663,7 +1668,7 @@ export function AdminCmsPanel({
                             <button
                               type="button"
                               onClick={() => handleUserApproval(u.id, 'approved')}
-                              className="px-3 py-1.5 font-medium rounded-lg bg-pust-900 text-white hover:bg-pust-950 cursor-pointer whitespace-nowrap shrink-0"
+                              className="px-3 py-1.5 font-medium rounded-lg btn-primary-sheen text-white transition-all cursor-pointer whitespace-nowrap shrink-0"
                             >
                               Approve
                             </button>
@@ -1671,7 +1676,7 @@ export function AdminCmsPanel({
                               <button
                                 type="button"
                                 onClick={() => handleUserApproval(u.id, 'rejected')}
-                                className="px-3 py-1.5 font-medium rounded-lg border border-red-300 dark:border-red-900/60 bg-white dark:bg-zinc-900 text-red-700 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/30 cursor-pointer whitespace-nowrap shrink-0"
+                                className="px-3 py-1.5 font-medium rounded-lg border grad-surface-rose text-rose-800 dark:text-rose-200 hover:brightness-95 dark:hover:brightness-110 transition-all cursor-pointer whitespace-nowrap shrink-0"
                               >
                                 Reject
                               </button>
@@ -1692,7 +1697,7 @@ export function AdminCmsPanel({
                               }))
                             }
                             placeholder="Courses (comma-separated, e.g. CSE-3201, CSE-3203)"
-                            className="px-2.5 py-2 rounded-lg border border-slate-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 w-full sm:w-auto sm:flex-1 sm:min-w-[200px] focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                            className="px-2.5 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 w-full sm:w-auto sm:flex-1 sm:min-w-[200px] focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                           />
                           <input
                             type="text"
@@ -1704,12 +1709,12 @@ export function AdminCmsPanel({
                               }))
                             }
                             placeholder="Sessions (e.g. 2022-23, 2023-24)"
-                            className="px-2.5 py-2 rounded-lg border border-slate-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 w-full sm:w-52 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                            className="px-2.5 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 w-full sm:w-52 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                           />
                           <button
                             type="button"
                             onClick={() => handleSaveTeacherAssign(u.id)}
-                            className="px-3 py-1.5 rounded-lg border border-pust-800 dark:border-emerald-700 bg-white dark:bg-zinc-900 text-pust-800 dark:text-emerald-400 hover:bg-pust-900 hover:text-white dark:hover:bg-pust-900 dark:hover:text-white cursor-pointer whitespace-nowrap shrink-0"
+                            className="px-3 py-1.5 rounded-lg border grad-surface-violet text-violet-800 dark:text-violet-300 font-medium hover:brightness-95 dark:hover:brightness-110 transition-all cursor-pointer whitespace-nowrap shrink-0"
                           >
                             Assign Courses/Sessions
                           </button>
@@ -1742,9 +1747,9 @@ export function AdminCmsPanel({
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <form
               onSubmit={handleSaveAbout}
-              className="bg-white dark:bg-zinc-900 rounded-lg border border-slate-200 dark:border-zinc-800 shadow-xs p-6 space-y-3"
+              className="portal-surface-gradient rounded-lg border border-stone-200 dark:border-zinc-800 shadow-2xs p-6 space-y-3"
             >
-              <h3 className="font-serif text-lg font-medium text-slate-900 dark:text-zinc-100">
+              <h3 className="font-serif text-lg font-medium text-slate-950 dark:text-zinc-100">
                 Edit About PUST Content (CMS)
               </h3>
               <select
@@ -1756,7 +1761,7 @@ export function AdminCmsPanel({
                   setAboutTitle(found?.title || '');
                   setAboutBody(found?.body || '');
                 }}
-                className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:outline-none focus:border-pust-800"
+                className="w-full px-3 py-2 text-xs rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
               >
                 <option value="our-university">Our University</option>
                 <option value="history">History</option>
@@ -1768,18 +1773,18 @@ export function AdminCmsPanel({
                 required
                 value={aboutTitle}
                 onChange={(e) => setAboutTitle(e.target.value)}
-                className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                className="w-full px-3 py-2 text-xs rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
               />
               <textarea
                 rows={4}
                 required
                 value={aboutBody}
                 onChange={(e) => setAboutBody(e.target.value)}
-                className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                className="w-full px-3 py-2 text-xs rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
               />
               <button
                 type="submit"
-                className="px-4 py-2 text-xs font-semibold rounded-lg bg-pust-900 text-white hover:bg-pust-950 cursor-pointer whitespace-nowrap shrink-0"
+                className="px-4 py-2 text-xs font-semibold rounded-lg btn-primary-sheen text-white transition-all cursor-pointer whitespace-nowrap shrink-0"
               >
                 Save About Section
               </button>
@@ -1787,9 +1792,9 @@ export function AdminCmsPanel({
 
             <form
               onSubmit={handleSaveVc}
-              className="bg-white dark:bg-zinc-900 rounded-lg border border-slate-200 dark:border-zinc-800 shadow-xs p-6 space-y-3"
+              className="portal-surface-gradient rounded-lg border border-stone-200 dark:border-zinc-800 shadow-2xs p-6 space-y-3"
             >
-              <h3 className="font-serif text-lg font-medium text-slate-900 dark:text-zinc-100">
+              <h3 className="font-serif text-lg font-medium text-slate-950 dark:text-zinc-100">
                 Vice-Chancellor CMS &amp; Archive Promotion
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -1799,7 +1804,7 @@ export function AdminCmsPanel({
                   value={vcName}
                   onChange={(e) => setVcName(e.target.value)}
                   placeholder="VC Name"
-                  className="px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                  className="px-3 py-2 text-xs rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                 />
                 <input
                   type="text"
@@ -1807,21 +1812,21 @@ export function AdminCmsPanel({
                   value={vcTenure}
                   onChange={(e) => setVcTenure(e.target.value)}
                   placeholder="Tenure"
-                  className="px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                  className="px-3 py-2 text-xs rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                 />
                 <input
                   type="email"
                   required
                   value={vcEmail}
                   onChange={(e) => setVcEmail(e.target.value)}
-                  className="px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                  className="px-3 py-2 text-xs rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                 />
                 <input
                   type="text"
                   required
                   value={vcPhone}
                   onChange={(e) => setVcPhone(e.target.value)}
-                  className="px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                  className="px-3 py-2 text-xs rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                 />
               </div>
               <textarea
@@ -1829,19 +1834,20 @@ export function AdminCmsPanel({
                 required
                 value={vcMsg}
                 onChange={(e) => setVcMsg(e.target.value)}
-                className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                className="w-full px-3 py-2 text-xs rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
               />
               <label className="flex items-center gap-2 text-xs text-slate-700 dark:text-zinc-300 cursor-pointer">
                 <input
                   type="checkbox"
                   checked={promoteNewVc}
                   onChange={(e) => setPromoteNewVc(e.target.checked)}
+                  className="accent-amber-600"
                 />
                 Appoint as new Vice-Chancellor (moves current VC into Former VCs Archive)
               </label>
               <button
                 type="submit"
-                className="px-4 py-2 text-xs font-semibold rounded-lg bg-pust-900 text-white hover:bg-pust-950 cursor-pointer whitespace-nowrap shrink-0"
+                className="px-4 py-2 text-xs font-semibold rounded-lg btn-primary-sheen text-white transition-all cursor-pointer whitespace-nowrap shrink-0"
               >
                 Update Vice-Chancellor Record
               </button>
@@ -1849,24 +1855,24 @@ export function AdminCmsPanel({
           </div>
 
           {/* Homepage Hero Banner Carousel Manager */}
-          <div className="bg-white dark:bg-zinc-900 rounded-lg border border-slate-200 dark:border-zinc-800 shadow-xs p-6 space-y-4">
-            <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-200 dark:border-zinc-800 pb-3">
+          <div className="portal-surface-gradient rounded-lg border border-stone-200 dark:border-zinc-800 shadow-2xs p-6 space-y-4">
+            <div className="flex flex-wrap items-start justify-between gap-3 border-b border-stone-200 dark:border-zinc-800 pb-3">
               <div>
-                <h3 className="font-serif text-lg font-medium text-slate-900 dark:text-zinc-100">
+                <h3 className="font-serif text-lg font-medium text-slate-950 dark:text-zinc-100">
                   Homepage Banner Carousel &amp; Photo Captions
                 </h3>
                 <p className="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">
                   Upload banner photos to ImageKit.io or add a direct image link. Multiple slides auto-slide on the homepage with captions.
                 </p>
               </div>
-              <div className="inline-flex rounded-lg border border-slate-300 dark:border-zinc-700 bg-[var(--app-bg)] p-0.5 text-[11px] font-medium shrink-0">
+              <div className="inline-flex rounded-lg border border-stone-300 dark:border-zinc-700 card-surface-gradient-alt p-0.5 text-[11px] font-medium shrink-0">
                 <button
                   type="button"
                   onClick={() => setBannerSourceMode('upload')}
-                  className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md transition-colors cursor-pointer whitespace-nowrap ${
+                  className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md transition-all cursor-pointer whitespace-nowrap ${
                     bannerSourceMode === 'upload'
-                      ? 'bg-pust-900 text-white'
-                      : 'text-slate-700 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-zinc-100'
+                      ? 'btn-primary-sheen text-white'
+                      : 'text-slate-700 dark:text-zinc-300 hover:text-slate-950 dark:hover:text-zinc-100'
                   }`}
                 >
                   <Upload className="w-3 h-3" />
@@ -1875,10 +1881,10 @@ export function AdminCmsPanel({
                 <button
                   type="button"
                   onClick={() => setBannerSourceMode('link')}
-                  className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md transition-colors cursor-pointer whitespace-nowrap ${
+                  className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md transition-all cursor-pointer whitespace-nowrap ${
                     bannerSourceMode === 'link'
-                      ? 'bg-pust-900 text-white'
-                      : 'text-slate-700 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-zinc-100'
+                      ? 'btn-primary-sheen text-white'
+                      : 'text-slate-700 dark:text-zinc-300 hover:text-slate-950 dark:hover:text-zinc-100'
                   }`}
                 >
                   <Link2 className="w-3 h-3" />
@@ -1897,7 +1903,7 @@ export function AdminCmsPanel({
                   </label>
                   {bannerSourceMode === 'upload' ? (
                     <div className="flex items-center gap-2">
-                      <label className="flex-1 inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-lg text-xs font-medium border border-dashed border-pust-800 dark:border-emerald-700 bg-[var(--app-bg)] text-pust-900 dark:text-emerald-400 hover:bg-pust-900 hover:text-white dark:hover:bg-pust-900 dark:hover:text-white transition-colors cursor-pointer whitespace-nowrap">
+                      <label className="flex-1 inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-lg text-xs font-medium border border-dashed border-amber-500/60 dark:border-amber-500/40 card-surface-gradient-alt text-amber-800 dark:text-amber-300 hover:border-amber-600 transition-colors cursor-pointer whitespace-nowrap">
                         <Upload className="w-3.5 h-3.5" />
                         {uploadingBanner
                           ? 'Uploading to ImageKit...'
@@ -1920,7 +1926,7 @@ export function AdminCmsPanel({
                       value={bannerUrl}
                       onChange={(e) => setBannerUrl(e.target.value)}
                       placeholder="https://example.edu/images/campus-banner.jpg"
-                      className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                      className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                     />
                   )}
                 </div>
@@ -1935,20 +1941,20 @@ export function AdminCmsPanel({
                     value={bannerCaption}
                     onChange={(e) => setBannerCaption(e.target.value)}
                     placeholder="e.g. Fig. 5 — Academic Building & Campus Quadrangle"
-                    className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                   />
                 </div>
               </div>
 
               {bannerUrl.trim() && (
-                <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 dark:border-zinc-800 bg-[var(--app-bg)] p-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-stone-200 dark:border-zinc-800 card-surface-gradient-alt p-2.5">
                   {isSafeMediaUrl(bannerUrl) ? (
                     <div className="flex items-center gap-3 min-w-0 flex-1">
                       <img
                         src={bannerUrl.trim()}
                         alt={bannerAlt || bannerCaption || 'Banner preview'}
                         referrerPolicy="no-referrer"
-                        className="w-20 h-12 rounded-lg object-cover border border-slate-200 dark:border-zinc-700 bg-slate-100 dark:bg-zinc-800 shrink-0"
+                        className="w-20 h-12 rounded-lg object-cover border border-stone-200 dark:border-zinc-700 bg-stone-100 dark:bg-zinc-800 shrink-0"
                       />
                       <div className="min-w-0 font-mono text-[11px]">
                         <p className="text-emerald-800 dark:text-emerald-400 font-semibold">Banner image ready</p>
@@ -1956,14 +1962,14 @@ export function AdminCmsPanel({
                       </div>
                     </div>
                   ) : (
-                    <p className="text-[11px] font-mono text-red-700 dark:text-red-400">
+                    <p className="text-[11px] font-mono text-rose-700 dark:text-rose-400">
                       Enter a valid image URL starting with https://, http://, or a local / path.
                     </p>
                   )}
                   <button
                     type="button"
                     onClick={() => setBannerUrl('')}
-                    className="text-[11px] font-mono text-red-700 dark:text-red-400 hover:underline cursor-pointer shrink-0"
+                    className="text-[11px] font-mono text-rose-700 dark:text-rose-400 hover:underline cursor-pointer shrink-0"
                   >
                     Clear Image
                   </button>
@@ -1976,30 +1982,32 @@ export function AdminCmsPanel({
                   value={bannerAlt}
                   onChange={(e) => setBannerAlt(e.target.value)}
                   placeholder="Optional accessibility alt description"
-                  className="w-full sm:w-auto sm:flex-1 sm:min-w-[220px] px-3 py-2 rounded-lg border border-slate-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                  className="w-full sm:w-auto sm:flex-1 sm:min-w-[220px] px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                 />
                 <button
                   type="submit"
                   disabled={savingBanner || uploadingBanner}
-                  className="px-4 py-2 font-semibold rounded-lg bg-pust-900 text-white hover:bg-pust-950 disabled:opacity-60 cursor-pointer whitespace-nowrap shrink-0"
+                  className="px-4 py-2 font-semibold rounded-lg btn-primary-sheen text-white transition-all disabled:opacity-60 cursor-pointer whitespace-nowrap shrink-0"
                 >
                   {savingBanner ? 'Saving Slide...' : 'Add Banner Slide'}
                 </button>
               </div>
             </form>
 
-            <div className="divide-y divide-slate-200 dark:divide-zinc-800 rounded-xl border border-slate-200 dark:border-zinc-800 overflow-hidden text-xs">
+            <div className="divide-y divide-stone-200 dark:divide-zinc-800 rounded-xl border border-stone-200 dark:border-zinc-800 portal-surface-gradient shadow-2xs overflow-hidden text-xs">
               {bannerSlides.length === 0 ? (
-                <p className="p-4 text-slate-600 dark:text-zinc-400 bg-[var(--app-bg)]">
+                <p className="p-4 text-slate-600 dark:text-zinc-400 card-surface-gradient-alt">
                   No custom slides configured; homepage uses default institutional banner.
                 </p>
               ) : (
                 bannerSlides.map((slide, idx) => (
                   <div
                     key={slide.id}
-                    className="p-3.5 flex flex-col sm:flex-row sm:items-center gap-3 bg-white dark:bg-zinc-900"
+                    className={`p-3.5 flex flex-col sm:flex-row sm:items-center gap-3 hover:bg-amber-50/40 dark:hover:bg-zinc-800/50 transition-colors ${
+                      idx % 2 === 0 ? 'portal-surface-gradient' : 'card-surface-gradient-alt'
+                    }`}
                   >
-                    <div className="w-24 h-14 rounded-lg overflow-hidden border border-slate-200 dark:border-zinc-700 bg-slate-100 dark:bg-zinc-800 shrink-0">
+                    <div className="w-24 h-14 rounded-lg overflow-hidden border border-stone-200 dark:border-zinc-700 bg-stone-100 dark:bg-zinc-800 shrink-0">
                       <img
                         src={slide.imageUrl}
                         alt={slide.alt || slide.caption}
@@ -2022,12 +2030,12 @@ export function AdminCmsPanel({
                               [slide.id]: e.target.value,
                             }))
                           }
-                          className="w-full sm:w-auto sm:flex-1 sm:min-w-[200px] px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                          className="w-full sm:w-auto sm:flex-1 sm:min-w-[200px] px-2.5 py-1.5 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                         />
                         <button
                           type="button"
                           onClick={() => handleSaveBannerCaption(slide)}
-                          className="px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-800 dark:text-zinc-200 hover:border-pust-800 hover:text-pust-900 dark:hover:text-emerald-400 cursor-pointer whitespace-nowrap shrink-0"
+                          className="px-2.5 py-1.5 rounded-lg card-surface-gradient-alt border border-stone-300 dark:border-zinc-700 text-slate-800 dark:text-zinc-200 hover:border-amber-500/70 transition-colors cursor-pointer whitespace-nowrap shrink-0"
                         >
                           Save Caption
                         </button>
@@ -2039,7 +2047,7 @@ export function AdminCmsPanel({
                         disabled={idx === 0}
                         onClick={() => handleMoveBannerSlide(idx, -1)}
                         aria-label={`Move slide ${idx + 1} up`}
-                        className="p-1.5 rounded-lg border border-slate-200 dark:border-zinc-700 text-slate-700 dark:text-zinc-300 hover:border-pust-800 disabled:opacity-40 cursor-pointer"
+                        className="p-1.5 rounded-lg card-surface-gradient-alt border border-stone-200 dark:border-zinc-700 text-slate-700 dark:text-zinc-300 hover:border-amber-500/70 disabled:opacity-40 cursor-pointer"
                       >
                         <ArrowUp className="w-3.5 h-3.5" />
                       </button>
@@ -2048,7 +2056,7 @@ export function AdminCmsPanel({
                         disabled={idx === bannerSlides.length - 1}
                         onClick={() => handleMoveBannerSlide(idx, 1)}
                         aria-label={`Move slide ${idx + 1} down`}
-                        className="p-1.5 rounded-lg border border-slate-200 dark:border-zinc-700 text-slate-700 dark:text-zinc-300 hover:border-pust-800 disabled:opacity-40 cursor-pointer"
+                        className="p-1.5 rounded-lg card-surface-gradient-alt border border-stone-200 dark:border-zinc-700 text-slate-700 dark:text-zinc-300 hover:border-amber-500/70 disabled:opacity-40 cursor-pointer"
                       >
                         <ArrowDown className="w-3.5 h-3.5" />
                       </button>
@@ -2066,7 +2074,7 @@ export function AdminCmsPanel({
                           }
                         }}
                         aria-label={`Delete slide ${idx + 1}`}
-                        className="p-1.5 rounded-lg text-red-700 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/30 cursor-pointer"
+                        className="p-1.5 rounded-lg border grad-surface-rose text-rose-700 dark:text-rose-300 hover:brightness-95 dark:hover:brightness-110 transition-all cursor-pointer"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
@@ -2078,10 +2086,10 @@ export function AdminCmsPanel({
           </div>
 
           {/* News & Events / Gallery CMS (Photos via ImageKit.io, YouTube Videos, Public/Registered Privacy) */}
-          <div className="bg-white dark:bg-zinc-900 rounded-lg border border-slate-200 dark:border-zinc-800 shadow-xs p-6 space-y-4">
-            <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-200 dark:border-zinc-800 pb-3">
+          <div className="portal-surface-gradient rounded-lg border border-stone-200 dark:border-zinc-800 shadow-2xs p-6 space-y-4">
+            <div className="flex flex-wrap items-start justify-between gap-3 border-b border-stone-200 dark:border-zinc-800 pb-3">
               <div>
-                <h3 className="font-serif text-lg font-medium text-slate-900 dark:text-zinc-100">
+                <h3 className="font-serif text-lg font-medium text-slate-950 dark:text-zinc-100">
                   News &amp; Events CMS (Photos, YouTube Videos &amp; Privacy)
                 </h3>
                 <p className="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">
@@ -2089,14 +2097,14 @@ export function AdminCmsPanel({
                 </p>
               </div>
               {galType === 'photo' && (
-                <div className="inline-flex rounded-lg border border-slate-300 dark:border-zinc-700 bg-[var(--app-bg)] p-0.5 text-[11px] font-medium shrink-0">
+                <div className="inline-flex rounded-lg border border-stone-300 dark:border-zinc-700 card-surface-gradient-alt p-0.5 text-[11px] font-medium shrink-0">
                   <button
                     type="button"
                     onClick={() => setGalPhotoSourceMode('upload')}
-                    className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md transition-colors cursor-pointer whitespace-nowrap ${
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md transition-all cursor-pointer whitespace-nowrap ${
                       galPhotoSourceMode === 'upload'
-                        ? 'bg-pust-900 text-white'
-                        : 'text-slate-700 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-zinc-100'
+                        ? 'btn-primary-sheen text-white'
+                        : 'text-slate-700 dark:text-zinc-300 hover:text-slate-950 dark:hover:text-zinc-100'
                     }`}
                   >
                     <Upload className="w-3 h-3" />
@@ -2105,10 +2113,10 @@ export function AdminCmsPanel({
                   <button
                     type="button"
                     onClick={() => setGalPhotoSourceMode('link')}
-                    className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md transition-colors cursor-pointer whitespace-nowrap ${
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md transition-all cursor-pointer whitespace-nowrap ${
                       galPhotoSourceMode === 'link'
-                        ? 'bg-pust-900 text-white'
-                        : 'text-slate-700 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-zinc-100'
+                        ? 'btn-primary-sheen text-white'
+                        : 'text-slate-700 dark:text-zinc-300 hover:text-slate-950 dark:hover:text-zinc-100'
                     }`}
                   >
                     <Link2 className="w-3 h-3" />
@@ -2126,12 +2134,12 @@ export function AdminCmsPanel({
                   value={galTitle}
                   onChange={(e) => setGalTitle(e.target.value)}
                   placeholder="News / Event Title"
-                  className="sm:col-span-2 px-3 py-2 rounded-lg border border-slate-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                  className="sm:col-span-2 px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                 />
                 <select
                   value={galCat}
                   onChange={(e) => setGalCat(e.target.value as GalleryItemRecord['category'])}
-                  className="px-2.5 py-2 rounded-lg border border-slate-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:outline-none focus:border-pust-800"
+                  className="px-2.5 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                 >
                   <option value="Festival">Festival</option>
                   <option value="Academic Event">Academic Event</option>
@@ -2149,7 +2157,7 @@ export function AdminCmsPanel({
                       setGalUrl('https://i.ibb.co.com/chBZ45sr/pust-campus-hero-1795431408503.jpg');
                     }
                   }}
-                  className="px-2.5 py-2 rounded-lg border border-slate-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:outline-none focus:border-pust-800"
+                  className="px-2.5 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                 >
                   <option value="photo">Photo</option>
                   <option value="video">YouTube Video</option>
@@ -2158,7 +2166,7 @@ export function AdminCmsPanel({
                   value={galVisibility}
                   onChange={(e) => setGalVisibility(e.target.value as 'public' | 'registered')}
                   aria-label="News and Events Privacy"
-                  className="px-2.5 py-2 rounded-lg border border-slate-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:outline-none focus:border-pust-800"
+                  className="px-2.5 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                 >
                   <option value="public">Public (Everyone)</option>
                   <option value="registered">Registered Users Only</option>
@@ -2167,7 +2175,7 @@ export function AdminCmsPanel({
 
               <div className="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center">
                 {galType === 'photo' && galPhotoSourceMode === 'upload' ? (
-                  <label className="sm:col-span-5 inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-lg text-xs font-medium border border-dashed border-pust-800 dark:border-emerald-700 bg-[var(--app-bg)] text-pust-900 dark:text-emerald-400 hover:bg-pust-900 hover:text-white dark:hover:bg-pust-900 dark:hover:text-white transition-colors cursor-pointer whitespace-nowrap">
+                  <label className="sm:col-span-5 inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-lg text-xs font-medium border border-dashed border-amber-500/60 dark:border-amber-500/40 card-surface-gradient-alt text-amber-800 dark:text-amber-300 hover:border-amber-600 transition-colors cursor-pointer whitespace-nowrap">
                     <Upload className="w-3.5 h-3.5" />
                     {uploadingGalleryPhoto ? 'Uploading Photo...' : 'Upload Photo to ImageKit.io'}
                     <input
@@ -2189,7 +2197,7 @@ export function AdminCmsPanel({
                         ? 'YouTube Link (https://www.youtube.com/watch?v=... or https://youtu.be/...)'
                         : 'https://example.edu/images/event-photo.jpg'
                     }
-                    className="sm:col-span-5 px-3 py-2 rounded-lg border border-slate-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                    className="sm:col-span-5 px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                   />
                 )}
                 <input
@@ -2198,25 +2206,25 @@ export function AdminCmsPanel({
                   value={galDesc}
                   onChange={(e) => setGalDesc(e.target.value)}
                   placeholder="Event summary / description"
-                  className="sm:col-span-5 px-3 py-2 rounded-lg border border-slate-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                  className="sm:col-span-5 px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                 />
                 <input
                   type="date"
                   value={galDate}
                   onChange={(e) => setGalDate(e.target.value)}
-                  className="sm:col-span-2 px-2.5 py-2 rounded-lg border border-slate-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:outline-none focus:border-pust-800"
+                  className="sm:col-span-2 px-2.5 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                 />
               </div>
 
               {galType === 'photo' && galUrl.trim() && (
-                <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 dark:border-zinc-800 bg-[var(--app-bg)] p-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-stone-200 dark:border-zinc-800 card-surface-gradient-alt p-2.5">
                   {isSafeMediaUrl(galUrl) ? (
                     <div className="flex items-center gap-3 min-w-0 flex-1">
                       <img
                         src={galUrl.trim()}
                         alt={galTitle || 'Event photo preview'}
                         referrerPolicy="no-referrer"
-                        className="w-16 h-11 rounded-lg object-cover border border-slate-200 dark:border-zinc-700 bg-slate-100 dark:bg-zinc-800 shrink-0"
+                        className="w-16 h-11 rounded-lg object-cover border border-stone-200 dark:border-zinc-700 bg-stone-100 dark:bg-zinc-800 shrink-0"
                       />
                       <div className="min-w-0 font-mono text-[11px]">
                         <p className="text-emerald-800 dark:text-emerald-400 font-semibold">Event photo ready</p>
@@ -2224,14 +2232,14 @@ export function AdminCmsPanel({
                       </div>
                     </div>
                   ) : (
-                    <p className="text-[11px] font-mono text-red-700 dark:text-red-400">
+                    <p className="text-[11px] font-mono text-rose-700 dark:text-rose-400">
                       Enter a valid image link starting with https://, http://, or a local / path.
                     </p>
                   )}
                   <button
                     type="button"
                     onClick={() => setGalUrl('')}
-                    className="text-[11px] font-mono text-red-700 dark:text-red-400 hover:underline cursor-pointer shrink-0"
+                    className="text-[11px] font-mono text-rose-700 dark:text-rose-400 hover:underline cursor-pointer shrink-0"
                   >
                     Clear
                   </button>
@@ -2255,21 +2263,26 @@ export function AdminCmsPanel({
               <button
                 type="submit"
                 disabled={uploadingGalleryPhoto}
-                className="px-4 py-2 font-semibold rounded-lg bg-pust-900 text-white hover:bg-pust-950 disabled:opacity-60 cursor-pointer whitespace-nowrap shrink-0"
+                className="px-4 py-2 font-semibold rounded-lg btn-primary-sheen text-white transition-all disabled:opacity-60 cursor-pointer whitespace-nowrap shrink-0"
               >
                 Publish to News &amp; Events
               </button>
             </form>
 
-            <div className="divide-y divide-slate-200 dark:divide-zinc-800 rounded-xl border border-slate-200 dark:border-zinc-800 overflow-hidden text-xs max-h-72 overflow-y-auto overscroll-contain">
-              {galleryItems.map((item) => {
+            <div className="divide-y divide-stone-200 dark:divide-zinc-800 rounded-xl border border-stone-200 dark:border-zinc-800 portal-surface-gradient shadow-2xs overflow-hidden text-xs max-h-72 overflow-y-auto overscroll-contain">
+              {galleryItems.map((item, idx) => {
                 const ytId = item.mediaType === 'video' ? parseYouTubeVideoId(item.mediaUrl) : null;
                 const thumbUrl = ytId ? getYouTubeThumbnailUrl(ytId) : item.mediaUrl;
                 const isRegisteredOnly = item.visibility === 'registered';
                 return (
-                  <div key={item.id} className="p-3 flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-zinc-900">
+                  <div
+                    key={item.id}
+                    className={`p-3 flex flex-wrap items-center justify-between gap-3 hover:bg-amber-50/40 dark:hover:bg-zinc-800/50 transition-colors ${
+                      idx % 2 === 0 ? 'portal-surface-gradient' : 'card-surface-gradient-alt'
+                    }`}
+                  >
                     <div className="flex items-center gap-3 min-w-0 flex-1">
-                      <div className="w-16 h-11 rounded-lg overflow-hidden border border-slate-200 dark:border-zinc-700 bg-slate-100 dark:bg-zinc-800 shrink-0 flex items-center justify-center">
+                      <div className="w-16 h-11 rounded-lg overflow-hidden border border-stone-200 dark:border-zinc-700 bg-stone-100 dark:bg-zinc-800 shrink-0 flex items-center justify-center">
                         <img
                           src={thumbUrl}
                           alt={item.title}
@@ -2278,13 +2291,13 @@ export function AdminCmsPanel({
                         />
                       </div>
                       <div className="min-w-0">
-                        <p className="font-medium text-slate-900 dark:text-zinc-100 truncate">{item.title}</p>
+                        <p className="font-medium text-slate-950 dark:text-zinc-100 truncate">{item.title}</p>
                         <p className="font-mono text-slate-500 dark:text-zinc-400 flex flex-wrap items-center gap-1.5">
                           <span className="inline-flex items-center gap-1">
                             {item.mediaType === 'video' ? (
-                              <Video className="w-3 h-3 text-pust-800 dark:text-emerald-400" />
+                              <Video className="w-3 h-3 text-amber-700 dark:text-amber-300" />
                             ) : (
-                              <ImageIcon className="w-3 h-3 text-pust-800 dark:text-emerald-400" />
+                              <ImageIcon className="w-3 h-3 text-amber-700 dark:text-amber-300" />
                             )}
                             {ytId ? 'YOUTUBE' : item.mediaType.toUpperCase()}
                           </span>
@@ -2292,7 +2305,7 @@ export function AdminCmsPanel({
                           <span>· {item.eventDate}</span>
                           <span
                             className={`font-semibold ${
-                              isRegisteredOnly ? 'text-amber-800 dark:text-amber-300' : 'text-emerald-800 dark:text-emerald-400'
+                              isRegisteredOnly ? 'text-orange-700 dark:text-orange-300' : 'text-emerald-800 dark:text-emerald-400'
                             }`}
                           >
                             · {isRegisteredOnly ? 'REGISTERED ONLY' : 'PUBLIC'}
@@ -2319,7 +2332,7 @@ export function AdminCmsPanel({
                             setError(err instanceof Error ? err.message : 'Unable to update gallery visibility.');
                           }
                         }}
-                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-800 dark:text-zinc-200 hover:border-pust-800 hover:text-pust-900 dark:hover:text-emerald-400 cursor-pointer whitespace-nowrap"
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg card-surface-gradient-alt border border-stone-300 dark:border-zinc-700 text-slate-800 dark:text-zinc-200 hover:border-amber-500/70 transition-colors cursor-pointer whitespace-nowrap"
                       >
                         <Lock className="w-3 h-3" />
                         {isRegisteredOnly ? 'Make Public' : 'Set Reg. Only'}
@@ -2337,7 +2350,7 @@ export function AdminCmsPanel({
                             setError(err instanceof Error ? err.message : 'Unable to remove gallery item.');
                           }
                         }}
-                        className="p-1.5 rounded-lg text-red-700 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/30 cursor-pointer"
+                        className="p-1.5 rounded-lg border grad-surface-rose text-rose-700 dark:text-rose-300 hover:brightness-95 dark:hover:brightness-110 transition-all cursor-pointer"
                         aria-label={`Remove ${item.title}`}
                       >
                         <Trash2 className="w-3.5 h-3.5" />
@@ -2353,20 +2366,25 @@ export function AdminCmsPanel({
 
       {/* 4. Payment Gateways & Fee Schedule */}
       {activeSubTab === 'finance' && user.role === 'admin' && (
-        <div className="bg-white dark:bg-zinc-900 rounded-lg border border-slate-200 dark:border-zinc-800 shadow-xs p-6 space-y-5">
+        <div className="portal-surface-gradient rounded-lg border border-stone-200 dark:border-zinc-800 shadow-2xs p-6 space-y-5">
           <div>
-            <h3 className="font-serif text-lg font-medium text-slate-900 dark:text-zinc-100">
+            <h3 className="font-serif text-lg font-medium text-slate-950 dark:text-zinc-100">
               Digital Payment Gateways &amp; University Fee Schedule
             </h3>
             <p className="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">
               Enable/disable checkout channels displayed in the unified Student Payment modal and configure fees.
             </p>
           </div>
-          <div className="divide-y divide-slate-200 dark:divide-zinc-800 rounded-xl border border-slate-200 dark:border-zinc-800 overflow-hidden text-xs">
-            {gateways.map((g) => (
-              <div key={g.id} className="p-3.5 flex items-center justify-between gap-3 bg-white dark:bg-zinc-900">
+          <div className="divide-y divide-stone-200 dark:divide-zinc-800 rounded-xl border border-stone-200 dark:border-zinc-800 portal-surface-gradient shadow-2xs overflow-hidden text-xs">
+            {gateways.map((g, idx) => (
+              <div
+                key={g.id}
+                className={`p-3.5 flex items-center justify-between gap-3 ${
+                  idx % 2 === 0 ? 'portal-surface-gradient' : 'card-surface-gradient-alt'
+                }`}
+              >
                 <div>
-                  <p className="font-medium text-slate-900 dark:text-zinc-100">
+                  <p className="font-medium text-slate-950 dark:text-zinc-100">
                     {g.name} <span className="font-mono text-slate-500 dark:text-zinc-400">({g.code})</span>
                   </p>
                   <p className="text-slate-500 dark:text-zinc-400 mt-0.5">{g.instructions}</p>
@@ -2374,10 +2392,10 @@ export function AdminCmsPanel({
                 <button
                   type="button"
                   onClick={() => handleToggleGateway(g)}
-                  className={`px-3.5 py-1.5 font-medium rounded-lg cursor-pointer whitespace-nowrap shrink-0 ${
+                  className={`px-3.5 py-1.5 font-medium rounded-lg transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                     g.enabled
-                      ? 'bg-pust-900 text-white hover:bg-pust-950'
-                      : 'bg-[var(--app-bg)] border border-slate-300 dark:border-zinc-700 text-slate-700 dark:text-zinc-300 hover:border-slate-400 dark:hover:border-zinc-500'
+                      ? 'btn-primary-sheen text-white shadow-xs'
+                      : 'card-surface-gradient-alt border border-stone-300 dark:border-zinc-700 text-slate-700 dark:text-zinc-200 hover:border-amber-500/70'
                   }`}
                 >
                   {g.enabled ? 'Enabled' : 'Disabled'}
@@ -2398,7 +2416,7 @@ export function AdminCmsPanel({
                     certificateFeeBdt: Number(e.target.value),
                   }))
                 }
-                className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 tabular-nums focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 tabular-nums focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
               />
             </div>
             <div>
@@ -2412,12 +2430,12 @@ export function AdminCmsPanel({
                     defaultExamFeeBdt: Number(e.target.value),
                   }))
                 }
-                className="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 tabular-nums focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 tabular-nums focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
               />
             </div>
             <button
               type="submit"
-              className="px-4 py-2 font-semibold rounded-lg bg-pust-900 text-white hover:bg-pust-950 cursor-pointer whitespace-nowrap shrink-0"
+              className="px-4 py-2 font-semibold rounded-lg btn-primary-sheen text-white transition-all cursor-pointer whitespace-nowrap shrink-0"
             >
               Save Fee Configuration
             </button>
@@ -2430,9 +2448,9 @@ export function AdminCmsPanel({
         (user.role === 'admin' || user.role === 'registrar' || user.role === 'vc') && (
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {(user.role === 'admin' || user.role === 'registrar') && (
-              <div className="bg-white dark:bg-zinc-900 rounded-lg border border-slate-200 dark:border-zinc-800 shadow-xs p-6 space-y-4">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-zinc-800 pb-3">
-                  <h3 className="font-serif text-lg font-medium text-slate-900 dark:text-zinc-100 tabular-nums">
+              <div className="portal-surface-gradient rounded-lg border border-stone-200 dark:border-zinc-800 shadow-2xs p-6 space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 dark:border-zinc-800 pb-3">
+                  <h3 className="font-serif text-lg font-medium text-slate-950 dark:text-zinc-100 tabular-nums">
                     Admission Inquiries ({inquiries.length})
                   </h3>
                   <div className="flex items-center gap-1">
@@ -2447,10 +2465,10 @@ export function AdminCmsPanel({
                         key={tab.id}
                         type="button"
                         onClick={() => setInquiryFilter(tab.id)}
-                        className={`px-2.5 py-1 text-[11px] font-medium rounded-lg border cursor-pointer whitespace-nowrap shrink-0 ${
+                        className={`px-2.5 py-1 text-[11px] font-medium rounded-lg border transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                           inquiryFilter === tab.id
-                            ? 'border-pust-900 bg-pust-900 text-white'
-                            : 'border-slate-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-700 dark:text-zinc-300 hover:border-pust-700'
+                            ? 'btn-primary-sheen border-amber-700 text-white shadow-xs'
+                            : 'card-surface-gradient-alt border-stone-300 dark:border-zinc-700 text-slate-700 dark:text-zinc-200 hover:border-amber-500/70'
                         }`}
                       >
                         {tab.label}
@@ -2461,14 +2479,19 @@ export function AdminCmsPanel({
                 {filteredInquiries.length === 0 ? (
                   <p className="text-xs text-slate-600 dark:text-zinc-400">No inquiries match the selected status.</p>
                 ) : (
-                  <div className="divide-y divide-slate-200 dark:divide-zinc-800 rounded-xl border border-slate-200 dark:border-zinc-800 overflow-hidden text-xs max-h-96 overflow-y-auto overscroll-contain">
-                    {filteredInquiries.map((inq) => (
-                      <div key={inq.id} className="p-3.5 space-y-2 bg-white dark:bg-zinc-900">
+                  <div className="divide-y divide-stone-200 dark:divide-zinc-800 rounded-xl border border-stone-200 dark:border-zinc-800 portal-surface-gradient shadow-2xs overflow-hidden text-xs max-h-96 overflow-y-auto overscroll-contain">
+                    {filteredInquiries.map((inq, idx) => (
+                      <div
+                        key={inq.id}
+                        className={`p-3.5 space-y-2 ${
+                          idx % 2 === 0 ? 'portal-surface-gradient' : 'card-surface-gradient-alt'
+                        }`}
+                      >
                         <div className="flex flex-wrap items-center justify-between gap-2">
-                          <p className="font-medium text-slate-900 dark:text-zinc-100">
+                          <p className="font-medium text-slate-950 dark:text-zinc-100">
                             {inq.fullName} · {inq.departmentCode} ({inq.programLevel})
                           </p>
-                          <span className="font-mono text-[11px] bg-slate-100 dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700 rounded-md px-2 py-0.5 text-slate-700 dark:text-zinc-300">
+                          <span className="font-mono text-[11px] border grad-surface-amber rounded-md px-2 py-0.5 text-amber-900 dark:text-amber-200">
                             {inq.referenceCode}
                           </span>
                         </div>
@@ -2479,7 +2502,7 @@ export function AdminCmsPanel({
                             className={
                               inq.status === 'Received'
                                 ? 'text-amber-800 dark:text-amber-300 font-semibold'
-                                : 'text-pust-800 dark:text-emerald-400 font-semibold'
+                                : 'text-emerald-700 dark:text-emerald-400 font-semibold'
                             }
                           >
                             {inq.status}
@@ -2487,7 +2510,7 @@ export function AdminCmsPanel({
                         </p>
 
                         {inq.status === 'Reviewed' && inq.responseNote && (
-                          <div className="p-2.5 rounded-lg bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 text-emerald-950 dark:text-emerald-200">
+                          <div className="p-2.5 rounded-lg border grad-surface-emerald text-emerald-950 dark:text-emerald-200">
                             <p className="font-semibold text-[11px]">
                               Registrar Response ({inq.respondedBy || 'Office'} ·{' '}
                               {inq.respondedAt || inq.createdAt.slice(0, 10)})
@@ -2508,12 +2531,12 @@ export function AdminCmsPanel({
                                 }))
                               }
                               placeholder="Official response / applicant guidance..."
-                              className="flex-1 px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                              className="flex-1 px-2.5 py-1.5 text-xs rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                             />
                             <button
                               type="button"
                               onClick={() => handleReviewInquiry(inq)}
-                              className="px-3 py-1.5 rounded-lg bg-pust-900 text-white hover:bg-pust-950 cursor-pointer whitespace-nowrap shrink-0 font-medium"
+                              className="px-3 py-1.5 rounded-lg btn-primary-sheen text-white transition-all cursor-pointer whitespace-nowrap shrink-0 font-medium"
                             >
                               Mark Reviewed &amp; Save Response
                             </button>
@@ -2527,19 +2550,24 @@ export function AdminCmsPanel({
             )}
 
             <div
-              className={`bg-white dark:bg-zinc-900 rounded-lg border border-slate-200 dark:border-zinc-800 shadow-xs p-6 space-y-3 ${
+              className={`portal-surface-gradient rounded-lg border border-stone-200 dark:border-zinc-800 shadow-2xs p-6 space-y-3 ${
                 user.role === 'vc' ? 'lg:col-span-2' : ''
               }`}
             >
-              <div className="border-b border-slate-200 dark:border-zinc-800 pb-3">
-                <h3 className="font-serif text-lg font-medium text-slate-900 dark:text-zinc-100 tabular-nums">
+              <div className="border-b border-stone-200 dark:border-zinc-800 pb-3">
+                <h3 className="font-serif text-lg font-medium text-slate-950 dark:text-zinc-100 tabular-nums">
                   University Audit Trail ({auditLogs.length})
                 </h3>
               </div>
-              <div className="divide-y divide-slate-200 dark:divide-zinc-800 rounded-xl border border-slate-200 dark:border-zinc-800 overflow-hidden text-xs max-h-96 overflow-y-auto overscroll-contain">
-                {auditLogs.map((log) => (
-                  <div key={log.id} className="p-3 font-mono bg-white dark:bg-zinc-900 text-slate-800 dark:text-zinc-200">
-                    <span className="text-pust-800 dark:text-emerald-400 font-semibold">{log.action}</span> —{' '}
+              <div className="divide-y divide-stone-200 dark:divide-zinc-800 rounded-xl border border-stone-200 dark:border-zinc-800 portal-surface-gradient shadow-2xs overflow-hidden text-xs max-h-96 overflow-y-auto overscroll-contain">
+                {auditLogs.map((log, idx) => (
+                  <div
+                    key={log.id}
+                    className={`p-3 font-mono text-slate-800 dark:text-zinc-200 ${
+                      idx % 2 === 0 ? 'portal-surface-gradient' : 'card-surface-gradient-alt'
+                    }`}
+                  >
+                    <span className="text-amber-700 dark:text-amber-300 font-semibold">{log.action}</span> —{' '}
                     {log.target}
                     <span className="block text-slate-500 dark:text-zinc-400 tabular-nums mt-0.5">
                       {log.actorName} ({log.actorRole}) ·{' '}

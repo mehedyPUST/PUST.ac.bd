@@ -85,7 +85,7 @@ const UNIT_CATEGORIES: AdministrativeUnit['category'][] = [
 ];
 
 const INPUT_CLASS =
-  'w-full px-3.5 py-2 text-sm rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] text-slate-900 dark:text-zinc-100 focus:outline-none focus:border-pust-700 dark:focus:border-emerald-500 focus:bg-white dark:focus:bg-zinc-900';
+  'w-full px-3.5 py-2 text-sm rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400 focus:bg-white dark:focus:bg-zinc-900';
 const LABEL_CLASS = 'block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-zinc-400 mb-1.5';
 
 export function AdminEditModal({
@@ -908,19 +908,19 @@ export function AdminEditModal({
 
   return (
     <div
-      className="fixed inset-0 z-[60] flex items-center justify-center bg-slate-950/60 p-4 sm:p-6"
+      className="fixed inset-0 z-[60] flex items-center justify-center bg-zinc-950/65 backdrop-blur-[2px] p-4 sm:p-6"
       role="dialog"
       aria-modal="true"
       aria-labelledby="admin-edit-modal-title"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-3xl rounded-2xl bg-white dark:bg-zinc-900 border border-stone-200 dark:border-zinc-800 shadow-2xl max-h-[92vh] flex flex-col overflow-hidden"
+        className="w-full max-w-3xl rounded-2xl modal-surface-gradient border border-stone-200 dark:border-zinc-800 shadow-2xl max-h-[92vh] flex flex-col overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-start justify-between gap-3 sm:gap-4 px-4 sm:px-6 py-4 border-b border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)]">
+        <div className="flex items-start justify-between gap-3 sm:gap-4 px-4 sm:px-6 py-4 border-b grad-surface-amber">
           <div className="min-w-0">
-            <p className="font-mono text-[11px] uppercase tracking-widest text-amber-800 dark:text-orange-400 font-semibold">
+            <p className="font-mono text-[11px] uppercase tracking-widest text-amber-800 dark:text-amber-300 font-semibold">
               Admin Edit Mode · Live CMS Editor
             </p>
             <h2
@@ -934,7 +934,7 @@ export function AdminEditModal({
             type="button"
             onClick={onClose}
             aria-label="Close editor"
-            className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-lg text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-100 hover:bg-stone-200/70 dark:hover:bg-zinc-800 transition-colors cursor-pointer shrink-0"
+            className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-lg text-amber-900 dark:text-amber-200 hover:bg-amber-900/10 dark:hover:bg-white/10 transition-colors cursor-pointer shrink-0"
           >
             <X className="w-5 h-5" />
           </button>
@@ -943,7 +943,7 @@ export function AdminEditModal({
         {isModularTarget ? (
           <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5">
             {error && (
-              <div className="p-3.5 rounded-lg border border-red-200 dark:border-red-900/50 bg-red-50 dark:bg-red-950/30 text-sm text-red-900 dark:text-red-300">
+              <div className="p-3.5 rounded-xl border grad-surface-rose text-sm text-rose-900 dark:text-rose-200">
                 {error}
               </div>
             )}
@@ -1025,7 +1025,7 @@ export function AdminEditModal({
         ) : (
         <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5">
           {error && (
-            <div className="p-3.5 rounded-lg border border-red-200 dark:border-red-900/50 bg-red-50 dark:bg-red-950/30 text-sm text-red-900 dark:text-red-300">
+            <div className="p-3.5 rounded-xl border grad-surface-rose text-sm text-rose-900 dark:text-rose-200">
               {error}
             </div>
           )}
@@ -1159,8 +1159,8 @@ export function AdminEditModal({
                       onClick={() => switchBannerSlide(s.id)}
                       className={`px-3 py-1.5 rounded-lg text-xs font-mono cursor-pointer border ${
                         bannerMode === 'edit' && selectedSlideId === s.id
-                          ? 'bg-pust-700 text-white border-pust-700'
-                          : 'bg-[var(--app-surface-2)] text-slate-700 dark:text-zinc-300 border-stone-200 dark:border-zinc-700 hover:border-pust-700 dark:hover:border-emerald-500'
+                          ? 'btn-primary-sheen text-white border-transparent'
+                          : 'card-surface-gradient-alt text-slate-700 dark:text-zinc-300 border-stone-200 dark:border-zinc-700 hover:border-amber-500/70 dark:hover:border-amber-400/70'
                       }`}
                     >
                       Slide {idx + 1}
@@ -1176,8 +1176,8 @@ export function AdminEditModal({
                     }}
                     className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer border ${
                       bannerMode === 'create'
-                        ? 'bg-emerald-700 text-white border-emerald-700'
-                        : 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-300 border-emerald-300 dark:border-emerald-800/70 hover:bg-emerald-100 dark:hover:bg-emerald-900/50'
+                        ? 'btn-primary-sheen text-white border-transparent'
+                        : 'grad-surface-emerald text-emerald-900 dark:text-emerald-200 hover:brightness-95 dark:hover:brightness-110'
                     }`}
                   >
                     <Plus className="w-3.5 h-3.5" />
@@ -1192,7 +1192,7 @@ export function AdminEditModal({
                       disabled={saving}
                       onClick={() => handleMoveBanner(-1)}
                       title="Move slide earlier"
-                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-slate-700 dark:text-zinc-200 hover:bg-[var(--app-surface-2)] cursor-pointer"
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs border border-stone-300 dark:border-zinc-700 portal-surface-gradient text-slate-700 dark:text-zinc-200 hover:border-amber-500/70 cursor-pointer"
                     >
                       <ArrowUp className="w-3.5 h-3.5" />
                       Earlier
@@ -1202,7 +1202,7 @@ export function AdminEditModal({
                       disabled={saving}
                       onClick={() => handleMoveBanner(1)}
                       title="Move slide later"
-                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-slate-700 dark:text-zinc-200 hover:bg-[var(--app-surface-2)] cursor-pointer"
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs border border-stone-300 dark:border-zinc-700 portal-surface-gradient text-slate-700 dark:text-zinc-200 hover:border-amber-500/70 cursor-pointer"
                     >
                       <ArrowDown className="w-3.5 h-3.5" />
                       Later
@@ -1216,7 +1216,7 @@ export function AdminEditModal({
                   <label className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-zinc-400">
                     Banner Image URL
                   </label>
-                  <label className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-zinc-800 hover:bg-slate-200 dark:hover:bg-zinc-700 text-slate-800 dark:text-zinc-200 cursor-pointer">
+                  <label className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium portal-surface-gradient border border-stone-300 dark:border-zinc-700 hover:border-amber-500/70 text-slate-800 dark:text-zinc-200 cursor-pointer">
                     <Upload className="w-3.5 h-3.5" />
                     {uploading ? 'Uploading...' : 'Upload Image'}
                     <input
@@ -1314,7 +1314,7 @@ export function AdminEditModal({
                   <label className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-zinc-400">
                     Portrait Photo URL (Optional)
                   </label>
-                  <label className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-zinc-800 hover:bg-slate-200 dark:hover:bg-zinc-700 text-slate-800 dark:text-zinc-200 cursor-pointer">
+                  <label className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium portal-surface-gradient border border-stone-300 dark:border-zinc-700 hover:border-amber-500/70 text-slate-800 dark:text-zinc-200 cursor-pointer">
                     <Upload className="w-3.5 h-3.5" />
                     {uploading ? 'Uploading...' : 'Upload Portrait'}
                     <input
@@ -1353,12 +1353,12 @@ export function AdminEditModal({
               </div>
 
               {!isCreatingFormerVc && !isEditingFormerVc && (
-                <label className="flex items-center gap-2.5 text-xs text-slate-700 dark:text-orange-200 bg-amber-50 dark:bg-orange-950/30 border border-amber-200 dark:border-orange-800/60 rounded-lg p-3 cursor-pointer">
+                <label className="flex items-center gap-2.5 text-xs text-amber-950 dark:text-amber-200 grad-surface-amber border rounded-lg p-3 cursor-pointer">
                   <input
                     type="checkbox"
                     checked={vcPromoteNew}
                     onChange={(e) => setVcPromoteNew(e.target.checked)}
-                    className="rounded border-slate-300 dark:border-zinc-700"
+                    className="rounded border-stone-300 dark:border-zinc-700 accent-amber-600"
                   />
                   <span>
                     Appoint as a <strong>new Vice-Chancellor</strong> and archive the current VC into
@@ -1389,8 +1389,8 @@ export function AdminEditModal({
                       onClick={() => switchAboutSlug(item.slug)}
                       className={`px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer border ${
                         aboutSlug === item.slug
-                          ? 'bg-pust-700 text-white border-pust-700'
-                          : 'bg-[var(--app-surface-2)] text-slate-700 dark:text-zinc-300 border-stone-200 dark:border-zinc-700'
+                          ? 'btn-primary-sheen text-white border-transparent'
+                          : 'card-surface-gradient-alt text-slate-700 dark:text-zinc-200 border-stone-200 dark:border-zinc-700 hover:border-amber-500/70'
                       }`}
                     >
                       {item.label}
@@ -1502,6 +1502,7 @@ export function AdminEditModal({
                       type="checkbox"
                       checked={noticePinned}
                       onChange={(e) => setNoticePinned(e.target.checked)}
+                      className="rounded border-stone-300 dark:border-zinc-700 accent-amber-600"
                     />
                     Pin to top of Notice Board
                   </label>
@@ -1571,7 +1572,7 @@ export function AdminEditModal({
                     <label className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-zinc-400">
                       Attachment URL (PDF / Image)
                     </label>
-                    <label className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-medium bg-slate-100 dark:bg-zinc-800 hover:bg-slate-200 dark:hover:bg-zinc-700 text-slate-800 dark:text-zinc-200 cursor-pointer">
+                    <label className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-medium portal-surface-gradient border border-stone-300 dark:border-zinc-700 hover:border-amber-500/70 text-slate-800 dark:text-zinc-200 cursor-pointer">
                       <Upload className="w-3 h-3" />
                       {uploading ? 'Uploading...' : 'Upload'}
                       <input
@@ -1672,7 +1673,7 @@ export function AdminEditModal({
                     Media URL (Image, MP4, or YouTube Link)
                   </label>
                   {galMediaType === 'photo' && (
-                    <label className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-zinc-800 hover:bg-slate-200 dark:hover:bg-zinc-700 text-slate-800 dark:text-zinc-200 cursor-pointer">
+                    <label className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium portal-surface-gradient border border-stone-300 dark:border-zinc-700 hover:border-amber-500/70 text-slate-800 dark:text-zinc-200 cursor-pointer">
                       <Upload className="w-3.5 h-3.5" />
                       {uploading ? 'Uploading...' : 'Upload Photo'}
                       <input
@@ -1825,7 +1826,7 @@ export function AdminEditModal({
                       },
                     ])
                   }
-                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800/70 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 cursor-pointer"
+                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold grad-surface-emerald text-emerald-900 dark:text-emerald-200 border hover:brightness-95 dark:hover:brightness-110 cursor-pointer"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   Add Journal
@@ -1835,10 +1836,10 @@ export function AdminEditModal({
                 {journalsList.map((j, idx) => (
                   <div
                     key={j.id}
-                    className="p-4 rounded-xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] space-y-3"
+                    className="p-4 rounded-xl border border-stone-200 dark:border-zinc-800 card-surface-gradient-alt space-y-3"
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-xs font-semibold text-pust-800 dark:text-emerald-400">
+                      <span className="font-mono text-xs font-semibold text-amber-800 dark:text-amber-300">
                         Periodical #{idx + 1}
                       </span>
                       {journalsList.length > 1 && (
@@ -1847,7 +1848,7 @@ export function AdminEditModal({
                           onClick={() =>
                             setJournalsList((prev) => prev.filter((_, i) => i !== idx))
                           }
-                          className="inline-flex items-center gap-1 text-xs text-red-700 dark:text-red-400 hover:underline cursor-pointer"
+                          className="inline-flex items-center gap-1 text-xs text-rose-700 dark:text-rose-400 hover:underline cursor-pointer"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                           Remove
@@ -2112,8 +2113,8 @@ export function AdminEditModal({
                       onClick={() => setSelectedOfficerIdx(idx)}
                       className={`px-2.5 py-1 rounded-lg text-xs cursor-pointer border ${
                         selectedOfficerIdx === idx
-                          ? 'bg-pust-700 text-white border-pust-700'
-                          : 'bg-[var(--app-surface-2)] text-slate-700 dark:text-zinc-300 border-stone-200 dark:border-zinc-700'
+                          ? 'btn-primary-sheen text-white border-transparent'
+                          : 'card-surface-gradient-alt text-slate-700 dark:text-zinc-200 border-stone-200 dark:border-zinc-700 hover:border-amber-500/70'
                       }`}
                     >
                       {officer.role}
@@ -2136,7 +2137,7 @@ export function AdminEditModal({
                     ]);
                     setSelectedOfficerIdx(nextIdx);
                   }}
-                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800/70 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 cursor-pointer shrink-0"
+                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold grad-surface-emerald text-emerald-900 dark:text-emerald-200 border hover:brightness-95 dark:hover:brightness-110 cursor-pointer shrink-0"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   Add Officer
@@ -2234,7 +2235,7 @@ export function AdminEditModal({
                         setLeadershipList((prev) => prev.filter((_, i) => i !== selectedOfficerIdx));
                         setSelectedOfficerIdx(0);
                       }}
-                      className="inline-flex items-center gap-1 text-xs font-medium text-red-700 dark:text-red-400 hover:underline cursor-pointer"
+                      className="inline-flex items-center gap-1 text-xs font-medium text-rose-700 dark:text-rose-400 hover:underline cursor-pointer"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                       Remove This Officer Entry
@@ -2257,8 +2258,8 @@ export function AdminEditModal({
                       onClick={() => setSelectedUnitIdx(idx)}
                       className={`px-2.5 py-1 rounded-lg text-xs font-mono cursor-pointer border ${
                         selectedUnitIdx === idx
-                          ? 'bg-pust-700 text-white border-pust-700'
-                          : 'bg-[var(--app-surface-2)] text-slate-700 dark:text-zinc-300 border-stone-200 dark:border-zinc-700'
+                          ? 'btn-primary-sheen text-white border-transparent'
+                          : 'card-surface-gradient-alt text-slate-700 dark:text-zinc-200 border-stone-200 dark:border-zinc-700 hover:border-amber-500/70'
                       }`}
                     >
                       {u.code}
@@ -2280,7 +2281,7 @@ export function AdminEditModal({
                     ]);
                     setSelectedUnitIdx(nextIdx);
                   }}
-                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800/70 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 cursor-pointer shrink-0"
+                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold grad-surface-emerald text-emerald-900 dark:text-emerald-200 border hover:brightness-95 dark:hover:brightness-110 cursor-pointer shrink-0"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   Add Unit
@@ -2371,7 +2372,7 @@ export function AdminEditModal({
                         setUnitsList((prev) => prev.filter((_, i) => i !== selectedUnitIdx));
                         setSelectedUnitIdx(0);
                       }}
-                      className="inline-flex items-center gap-1 text-xs font-medium text-red-700 dark:text-red-400 hover:underline cursor-pointer"
+                      className="inline-flex items-center gap-1 text-xs font-medium text-rose-700 dark:text-rose-400 hover:underline cursor-pointer"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                       Remove This Unit
@@ -2390,7 +2391,7 @@ export function AdminEditModal({
                   type="button"
                   disabled={saving}
                   onClick={() => setConfirmDelete(true)}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold border border-red-300 dark:border-red-800/70 text-red-700 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold border grad-surface-rose text-rose-800 dark:text-rose-300 hover:brightness-95 dark:hover:brightness-110 cursor-pointer"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                   Delete
@@ -2402,7 +2403,7 @@ export function AdminEditModal({
                     type="button"
                     disabled={saving}
                     onClick={handleDeleteEntity}
-                    className="px-3.5 py-2 rounded-lg text-xs font-semibold bg-red-700 text-white hover:bg-red-800 cursor-pointer"
+                    className="px-3.5 py-2 rounded-lg text-xs font-semibold bg-rose-700 text-white hover:bg-rose-800 cursor-pointer"
                   >
                     Confirm Delete
                   </button>
@@ -2410,7 +2411,7 @@ export function AdminEditModal({
                     type="button"
                     disabled={saving}
                     onClick={() => setConfirmDelete(false)}
-                    className="px-2.5 py-2 rounded-lg text-xs text-slate-600 dark:text-zinc-400 hover:bg-stone-100 dark:hover:bg-zinc-800 cursor-pointer"
+                    className="px-2.5 py-2 rounded-lg text-xs text-slate-600 dark:text-zinc-300 card-surface-gradient-alt border border-stone-300 dark:border-zinc-700 cursor-pointer"
                   >
                     Cancel
                   </button>
@@ -2423,14 +2424,14 @@ export function AdminEditModal({
                 type="button"
                 onClick={onClose}
                 disabled={saving}
-                className="px-4 py-2 rounded-lg text-sm font-medium border border-stone-300 dark:border-zinc-700 text-slate-700 dark:text-zinc-200 hover:bg-[var(--app-surface-2)] cursor-pointer"
+                className="px-4 py-2 rounded-lg text-sm font-medium border border-stone-300 dark:border-zinc-700 card-surface-gradient-alt text-slate-700 dark:text-zinc-200 hover:border-amber-500/70 cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={saving || uploading}
-                className="inline-flex items-center gap-1.5 px-5 py-2 rounded-lg text-sm font-semibold bg-pust-700 text-white hover:bg-pust-800 disabled:opacity-60 cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-5 py-2 rounded-lg text-sm font-semibold btn-primary-sheen text-white disabled:opacity-60 cursor-pointer"
               >
                 <Save className="w-4 h-4" />
                 {saving ? 'Saving...' : 'Save Changes'}

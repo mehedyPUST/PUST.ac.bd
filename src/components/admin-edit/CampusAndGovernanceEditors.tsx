@@ -160,8 +160,8 @@ export function CampusAndGovernanceEditors({
 
     return (
       <form onSubmit={submitCampusMap} className="space-y-5">
-        <div className="p-4 rounded-xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] space-y-3">
-          <p className="font-mono text-xs font-semibold uppercase tracking-wider text-pust-800 dark:text-emerald-400">
+        <div className="p-4 rounded-xl border grad-surface-amber space-y-3">
+          <p className="font-mono text-xs font-semibold uppercase tracking-wider text-amber-800 dark:text-amber-300">
             Campus Map Header &amp; Coordinates
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -217,8 +217,8 @@ export function CampusAndGovernanceEditors({
                 onClick={() => setSelectedBuildingIdx(idx)}
                 className={`px-2.5 py-1 rounded-lg text-xs font-mono cursor-pointer border ${
                   selectedBuildingIdx === idx
-                    ? 'bg-pust-700 text-white border-pust-700'
-                    : 'bg-[var(--app-surface-2)] text-slate-700 dark:text-zinc-300 border-stone-200 dark:border-zinc-700 hover:text-slate-950 dark:hover:text-zinc-100'
+                    ? 'btn-primary-sheen text-white border-transparent'
+                    : 'card-surface-gradient-alt text-slate-700 dark:text-zinc-300 border-stone-200 dark:border-zinc-700 hover:text-slate-950 dark:hover:text-zinc-100'
                 }`}
               >
                 {b.code} · {b.shortName}
@@ -252,7 +252,7 @@ export function CampusAndGovernanceEditors({
               ]);
               setSelectedBuildingIdx(nextIdx);
             }}
-            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-900 border border-emerald-300 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/70 dark:hover:bg-emerald-900/50 cursor-pointer shrink-0"
+            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold grad-surface-emerald border text-emerald-900 dark:text-emerald-200 hover:brightness-95 dark:hover:brightness-110 transition-all cursor-pointer shrink-0"
           >
             <Plus className="w-3.5 h-3.5" />
             Add Building
@@ -559,8 +559,8 @@ export function CampusAndGovernanceEditors({
               onClick={() => setGovTab(t.id)}
               className={`px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer border ${
                 govTab === t.id
-                  ? 'bg-pust-700 text-white border-pust-700'
-                  : 'bg-[var(--app-surface-2)] text-slate-700 dark:text-zinc-300 border-stone-200 dark:border-zinc-700 hover:text-slate-950 dark:hover:text-zinc-100'
+                  ? 'btn-primary-sheen text-white border-transparent'
+                  : 'card-surface-gradient-alt text-slate-700 dark:text-zinc-300 border-stone-200 dark:border-zinc-700 hover:text-slate-950 dark:hover:text-zinc-100'
               }`}
             >
               {t.label}
@@ -604,13 +604,13 @@ export function CampusAndGovernanceEditors({
                       ],
                     }))
                   }
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-semibold bg-emerald-50 text-emerald-900 border border-emerald-300 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/70 dark:hover:bg-emerald-900/50 cursor-pointer"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-semibold grad-surface-emerald border text-emerald-900 dark:text-emerald-200 hover:brightness-95 dark:hover:brightness-110 transition-all cursor-pointer"
                 >
                   <Plus className="w-3 h-3" /> Add Clause
                 </button>
               </div>
               {gov.actClauses.map((c, idx) => (
-                <div key={idx} className="p-3 rounded-lg border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] space-y-2">
+                <div key={idx} className="p-3 rounded-lg border border-stone-200 dark:border-zinc-800 card-surface-gradient-alt space-y-2">
                   <div className="flex items-center justify-between gap-2">
                     <input
                       type="text"
@@ -669,7 +669,7 @@ export function CampusAndGovernanceEditors({
                       actCitations: [...prev.actCitations, { label: 'Reference', value: 'Value' }],
                     }))
                   }
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-semibold bg-emerald-50 text-emerald-900 border border-emerald-300 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/70 dark:hover:bg-emerald-900/50 cursor-pointer"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-semibold grad-surface-emerald border text-emerald-900 dark:text-emerald-200 hover:brightness-95 dark:hover:brightness-110 transition-all cursor-pointer"
                 >
                   <Plus className="w-3 h-3" /> Add Row
                 </button>
@@ -740,7 +740,7 @@ export function CampusAndGovernanceEditors({
                       ],
                     }))
                   }
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-semibold bg-emerald-50 text-emerald-900 border border-emerald-300 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/70 dark:hover:bg-emerald-900/50 cursor-pointer"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-semibold grad-surface-emerald border text-emerald-900 dark:text-emerald-200 hover:brightness-95 dark:hover:brightness-110 transition-all cursor-pointer"
                 >
                   <Plus className="w-3 h-3" /> Add Member
                 </button>
@@ -850,13 +850,13 @@ export function CampusAndGovernanceEditors({
                       ],
                     }))
                   }
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-semibold bg-emerald-50 text-emerald-900 border border-emerald-300 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/70 dark:hover:bg-emerald-900/50 cursor-pointer"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-semibold grad-surface-emerald border text-emerald-900 dark:text-emerald-200 hover:brightness-95 dark:hover:brightness-110 transition-all cursor-pointer"
                 >
                   <Plus className="w-3 h-3" /> Add Card
                 </button>
               </div>
               {gov.academicCouncilCards.map((c, idx) => (
-                <div key={idx} className="p-3 rounded-lg border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] space-y-2">
+                <div key={idx} className="p-3 rounded-lg border border-stone-200 dark:border-zinc-800 card-surface-gradient-alt space-y-2">
                   <div className="flex items-center justify-between gap-2">
                     <input
                       type="text"
@@ -968,13 +968,13 @@ export function CampusAndGovernanceEditors({
                       ],
                     }))
                   }
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-semibold bg-emerald-50 text-emerald-900 border border-emerald-300 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/70 dark:hover:bg-emerald-900/50 cursor-pointer"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-semibold grad-surface-emerald border text-emerald-900 dark:text-emerald-200 hover:brightness-95 dark:hover:brightness-110 transition-all cursor-pointer"
                 >
                   <Plus className="w-3 h-3" /> Add Scope
                 </button>
               </div>
               {gov.financeCommitteeScopes.map((s, idx) => (
-                <div key={idx} className="p-3 rounded-lg border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] space-y-2">
+                <div key={idx} className="p-3 rounded-lg border border-stone-200 dark:border-zinc-800 card-surface-gradient-alt space-y-2">
                   <div className="flex items-center justify-between gap-2">
                     <input
                       type="text"
@@ -1251,13 +1251,13 @@ export function CampusAndGovernanceEditors({
                 ],
               }))
             }
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-semibold bg-emerald-50 text-emerald-900 border border-emerald-300 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/70 dark:hover:bg-emerald-900/50 cursor-pointer"
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-semibold grad-surface-emerald border text-emerald-900 dark:text-emerald-200 hover:brightness-95 dark:hover:brightness-110 transition-all cursor-pointer"
           >
             <Plus className="w-3 h-3" /> Add Benchmark
           </button>
         </div>
         {showcase.apaBenchmarks.map((item, idx) => (
-          <div key={idx} className="p-3 rounded-xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] space-y-2">
+          <div key={idx} className="p-3 rounded-xl border border-stone-200 dark:border-zinc-800 card-surface-gradient-alt space-y-2">
             <div className="flex items-center justify-between gap-2">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 flex-1">
                 <input

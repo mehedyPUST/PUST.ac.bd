@@ -322,29 +322,35 @@ export function AssignAdditionalRolesModal({
 
   return (
     <div
-      className="fixed inset-0 z-[60] flex items-center justify-center bg-slate-950/65 backdrop-blur-[2px] p-4 overflow-y-auto"
+      className="fixed inset-0 z-[60] flex items-center justify-center bg-zinc-950/65 backdrop-blur-[2px] p-4 overflow-y-auto"
       role="dialog"
       aria-modal="true"
       aria-labelledby="assign-roles-title"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-xl bg-white dark:bg-zinc-900 rounded-2xl border border-stone-200 dark:border-zinc-800 shadow-2xl overflow-hidden my-auto max-h-[94vh] flex flex-col"
+        className="w-full max-w-xl modal-surface-gradient rounded-2xl border border-stone-200 dark:border-zinc-800 shadow-2xl overflow-hidden my-auto max-h-[94vh] flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="bg-gradient-to-br from-pust-900 via-pust-800 to-pust-700 text-white px-5 py-4 flex items-start justify-between gap-3 shrink-0">
+        <div
+          style={{
+            background:
+              'linear-gradient(135deg, var(--app-header-from) 0%, var(--app-header-via) 55%, var(--app-header-to) 100%)',
+          }}
+          className="text-white px-5 py-4 flex items-start justify-between gap-3 shrink-0 border-b border-white/15"
+        >
           <div className="min-w-0 space-y-1">
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-pust-200">
+            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-amber-200">
               Additional duty · office appointment
             </p>
             <h2
               id="assign-roles-title"
               className="font-serif text-lg sm:text-xl font-medium text-white leading-snug flex items-center gap-2"
             >
-              <Shield className="w-5 h-5 shrink-0 text-pust-200" />
+              <Shield className="w-5 h-5 shrink-0 text-amber-200" />
               Administrative appointments
             </h2>
-            <p className="text-xs text-pust-100/90 truncate">
+            <p className="text-xs text-white/85 truncate">
               {user.name} · primary {user.role} · home dept {user.departmentCode}
             </p>
           </div>
@@ -359,14 +365,14 @@ export function AssignAdditionalRolesModal({
         </div>
 
         <div className="flex-1 overflow-y-auto p-5 space-y-4 text-xs">
-          <div className="rounded-xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] px-3.5 py-3 text-slate-700 dark:text-zinc-300 leading-relaxed space-y-1.5">
+          <div className="rounded-xl border grad-surface-amber px-3.5 py-3 text-slate-700 dark:text-zinc-200 leading-relaxed space-y-1.5">
             <p>
               <strong>Professional model:</strong> one portal identity per teacher. Home
               department and primary role stay fixed. Chairman, hall provost, proctor, student
               advisor, dean, and similar duties are recorded as <em>time-bound appointments</em>{' '}
               (as on VC/office orders), not as a second login account.
             </p>
-            <p className="text-[11px] text-slate-500 dark:text-zinc-400">
+            <p className="text-[11px] text-amber-900/80 dark:text-amber-300/85">
               Typical terms: Hall / Student Advisor ~1 year; Chairman / Dean ~2–3 years; or
               “until further orders.”
             </p>
@@ -375,35 +381,35 @@ export function AssignAdditionalRolesModal({
           {error && (
             <div
               role="alert"
-              className="rounded-xl border border-red-200 dark:border-red-900/50 bg-red-50 dark:bg-red-950/30 px-3 py-2.5 text-red-800 dark:text-red-300 flex items-start gap-2"
+              className="rounded-xl border grad-surface-rose px-3 py-2.5 text-rose-900 dark:text-rose-200 flex items-start gap-2"
             >
-              <XCircle className="w-4 h-4 shrink-0 mt-0.5" />
+              <XCircle className="w-4 h-4 shrink-0 mt-0.5 text-rose-600 dark:text-rose-400" />
               <span>{error}</span>
             </div>
           )}
           {feedback && (
             <div
               role="status"
-              className="rounded-xl border border-emerald-200 dark:border-emerald-800/60 bg-emerald-50 dark:bg-emerald-950/30 px-3 py-2.5 text-emerald-900 dark:text-emerald-200 flex items-start gap-2"
+              className="rounded-xl border grad-surface-emerald px-3 py-2.5 text-emerald-900 dark:text-emerald-200 flex items-start gap-2"
             >
-              <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
+              <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-emerald-600 dark:text-emerald-400" />
               <span>{feedback}</span>
             </div>
           )}
 
-          <div className="rounded-xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-3 space-y-2">
-            <p className="font-semibold text-slate-800 dark:text-zinc-200 flex items-center gap-1.5">
-              <Building2 className="w-3.5 h-3.5" />
+          <div className="rounded-xl border grad-surface-violet p-3.5 space-y-2.5">
+            <p className="font-semibold text-violet-950 dark:text-violet-200 flex items-center gap-1.5">
+              <Building2 className="w-3.5 h-3.5 text-violet-700 dark:text-violet-300" />
               Current appointments ({activeCount} active)
             </p>
             {assignments.length === 0 ? (
-              <p className="text-slate-500 dark:text-zinc-400">No additional duties yet.</p>
+              <p className="text-slate-600 dark:text-zinc-400">No additional duties yet.</p>
             ) : (
               <ul className="space-y-2">
                 {assignments.map((a) => (
                   <li
                     key={a.id}
-                    className="flex items-start justify-between gap-2 rounded-lg border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] px-3 py-2.5"
+                    className="flex items-start justify-between gap-2 rounded-lg border border-violet-200/70 dark:border-violet-800/60 portal-surface-gradient px-3 py-2.5"
                   >
                     <div className="min-w-0 space-y-0.5">
                       <p className="font-semibold text-slate-900 dark:text-zinc-100">{a.title}</p>
@@ -429,7 +435,7 @@ export function AssignAdditionalRolesModal({
                       type="button"
                       onClick={() => handleRemove(a.id)}
                       disabled={removingId === a.id}
-                      className="h-8 px-2 rounded-lg border border-red-200 dark:border-red-800/70 text-red-700 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 transition-colors cursor-pointer shrink-0 inline-flex items-center gap-1 disabled:opacity-60"
+                      className="h-8 px-2 rounded-lg border grad-surface-rose text-rose-800 dark:text-rose-300 hover:brightness-95 dark:hover:brightness-110 transition-all cursor-pointer shrink-0 inline-flex items-center gap-1 disabled:opacity-60"
                     >
                       {removingId === a.id ? (
                         <RefreshCw className="w-3.5 h-3.5 animate-spin" />
@@ -457,7 +463,7 @@ export function AssignAdditionalRolesModal({
                 onChange={(e) =>
                   applyCatalogDefaults(e.target.value as RoleAssignment['appointmentType'])
                 }
-                className="w-full h-9 px-3 rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-slate-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-pust-800/30 dark:focus:ring-emerald-500/30 focus:border-pust-800 dark:focus:border-emerald-500"
+                className="w-full h-9 px-3 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
               >
                 {APPOINTMENT_CATALOG.map((opt) => (
                   <option key={opt.appointmentType} value={opt.appointmentType}>
@@ -475,7 +481,7 @@ export function AssignAdditionalRolesModal({
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 required
-                className="w-full h-9 px-3 rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-slate-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-pust-800/30 dark:focus:ring-emerald-500/30 focus:border-pust-800 dark:focus:border-emerald-500"
+                className="w-full h-9 px-3 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
               />
             </label>
 
@@ -486,7 +492,7 @@ export function AssignAdditionalRolesModal({
                   value={scopeCode}
                   onChange={(e) => applyDepartmentScope(e.target.value)}
                   required
-                  className="w-full h-9 px-3 rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-slate-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-pust-800/30 dark:focus:ring-emerald-500/30 focus:border-pust-800 dark:focus:border-emerald-500"
+                  className="w-full h-9 px-3 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                 >
                   <option value="">Select department…</option>
                   {departments.map((d) => (
@@ -507,7 +513,7 @@ export function AssignAdditionalRolesModal({
                   value={scopeCode}
                   onChange={(e) => applyHallScope(e.target.value)}
                   required
-                  className="w-full h-9 px-3 rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-slate-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-pust-800/30 dark:focus:ring-emerald-500/30 focus:border-pust-800 dark:focus:border-emerald-500"
+                  className="w-full h-9 px-3 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                 >
                   <option value="">Select hall…</option>
                   {HALL_OPTIONS.map((h) => (
@@ -525,7 +531,7 @@ export function AssignAdditionalRolesModal({
                   value={scopeCode}
                   onChange={(e) => applyFacultyScope(e.target.value)}
                   required
-                  className="w-full h-9 px-3 rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-slate-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-pust-800/30 dark:focus:ring-emerald-500/30 focus:border-pust-800 dark:focus:border-emerald-500"
+                  className="w-full h-9 px-3 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                 >
                   <option value="">Select faculty…</option>
                   {FACULTY_OPTIONS.map((f) => (
@@ -551,7 +557,7 @@ export function AssignAdditionalRolesModal({
                   placeholder={
                     scopeType === 'office' ? 'e.g. Central Laboratory' : 'University-wide'
                   }
-                  className="w-full h-9 px-3 rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-slate-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-pust-800/30 dark:focus:ring-emerald-500/30 focus:border-pust-800 dark:focus:border-emerald-500"
+                  className="w-full h-9 px-3 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                 />
               </label>
             )}
@@ -564,7 +570,7 @@ export function AssignAdditionalRolesModal({
                   value={effectiveFrom}
                   onChange={(e) => setEffectiveFrom(e.target.value)}
                   required
-                  className="w-full h-9 px-3 rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-slate-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-pust-800/30 dark:focus:ring-emerald-500/30 focus:border-pust-800 dark:focus:border-emerald-500"
+                  className="w-full h-9 px-3 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                 />
               </label>
               <label className="block space-y-1">
@@ -577,7 +583,7 @@ export function AssignAdditionalRolesModal({
                     setUntilFurtherOrders(false);
                   }}
                   disabled={untilFurtherOrders}
-                  className="w-full h-9 px-3 rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-slate-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-pust-800/30 dark:focus:ring-emerald-500/30 focus:border-pust-800 dark:focus:border-emerald-500 disabled:bg-stone-100 dark:disabled:bg-zinc-800/50 disabled:opacity-60"
+                  className="w-full h-9 px-3 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400 disabled:bg-stone-100 dark:disabled:bg-zinc-800/50 disabled:opacity-60"
                 />
               </label>
             </div>
@@ -589,7 +595,7 @@ export function AssignAdditionalRolesModal({
                   setUntilFurtherOrders(e.target.checked);
                   if (e.target.checked) setEffectiveUntil('');
                 }}
-                className="rounded border-stone-300 dark:border-zinc-700 text-pust-900 dark:text-emerald-500 focus:ring-pust-800 dark:focus:ring-emerald-500"
+                className="rounded border-stone-300 dark:border-zinc-700 accent-amber-600"
               />
               <span className="text-slate-700 dark:text-zinc-300">Until further orders (no fixed end date)</span>
             </label>
@@ -601,7 +607,7 @@ export function AssignAdditionalRolesModal({
                 value={orderReference}
                 onChange={(e) => setOrderReference(e.target.value)}
                 placeholder="e.g. PUST/Reg/Admin/2026/…"
-                className="w-full h-9 px-3 rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 font-mono text-slate-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-pust-800/30 dark:focus:ring-emerald-500/30 focus:border-pust-800 dark:focus:border-emerald-500"
+                className="w-full h-9 px-3 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 font-mono text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
               />
             </label>
             <label className="block space-y-1">
@@ -611,7 +617,7 @@ export function AssignAdditionalRolesModal({
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder="Internal note for admin record"
-                className="w-full h-9 px-3 rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-slate-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-pust-800/30 dark:focus:ring-emerald-500/30 focus:border-pust-800 dark:focus:border-emerald-500"
+                className="w-full h-9 px-3 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
               />
             </label>
 
@@ -619,14 +625,14 @@ export function AssignAdditionalRolesModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="h-9 px-3.5 rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-slate-700 dark:text-zinc-200 hover:bg-stone-50 dark:hover:bg-zinc-700 transition-colors cursor-pointer"
+                className="h-9 px-3.5 rounded-lg border border-stone-300 dark:border-zinc-700 card-surface-gradient-alt text-slate-700 dark:text-zinc-200 hover:border-stone-400 dark:hover:border-zinc-600 transition-colors cursor-pointer"
               >
                 Done
               </button>
               <button
                 type="submit"
                 disabled={submitting}
-                className="h-9 px-4 rounded-lg bg-pust-700 text-white font-semibold hover:bg-pust-800 disabled:opacity-60 transition-colors cursor-pointer inline-flex items-center gap-1.5"
+                className="h-9 px-4 rounded-lg btn-primary-sheen text-white font-semibold disabled:opacity-60 transition-all cursor-pointer inline-flex items-center gap-1.5"
               >
                 {submitting ? (
                   <>

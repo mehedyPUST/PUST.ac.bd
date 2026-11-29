@@ -223,13 +223,13 @@ export function AcademicAndFacilitiesEditors({
                 ],
               }))
             }
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-semibold bg-emerald-50 text-emerald-900 border border-emerald-300 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/70 dark:hover:bg-emerald-900/50 cursor-pointer"
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-semibold grad-surface-emerald border text-emerald-900 dark:text-emerald-200 hover:brightness-95 dark:hover:brightness-110 transition-all cursor-pointer"
           >
             <Plus className="w-3 h-3" /> Add Milestone
           </button>
         </div>
         {aboutExtras.milestones.map((m, idx) => (
-          <div key={idx} className="p-3 rounded-xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] space-y-2">
+          <div key={idx} className="p-3 rounded-xl border border-stone-200 dark:border-zinc-800 card-surface-gradient-alt space-y-2">
             <div className="flex items-center justify-between gap-2">
               <span className="font-mono text-xs font-semibold text-pust-800 dark:text-emerald-400">
                 Milestone #{idx + 1}
@@ -244,7 +244,7 @@ export function AcademicAndFacilitiesEditors({
                       milestones: moveArrayItem(prev.milestones, idx, -1),
                     }))
                   }
-                  className="p-1 rounded border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-200 disabled:opacity-40 cursor-pointer"
+                  className="p-1 rounded border border-stone-300 dark:border-zinc-700 portal-surface-gradient text-slate-700 dark:text-zinc-200 hover:border-amber-500/70 disabled:opacity-40 cursor-pointer"
                 >
                   <ArrowUp className="w-3 h-3" />
                 </button>
@@ -257,7 +257,7 @@ export function AcademicAndFacilitiesEditors({
                       milestones: moveArrayItem(prev.milestones, idx, 1),
                     }))
                   }
-                  className="p-1 rounded border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-200 disabled:opacity-40 cursor-pointer"
+                  className="p-1 rounded border border-stone-300 dark:border-zinc-700 portal-surface-gradient text-slate-700 dark:text-zinc-200 hover:border-amber-500/70 disabled:opacity-40 cursor-pointer"
                 >
                   <ArrowDown className="w-3 h-3" />
                 </button>
@@ -357,13 +357,13 @@ export function AcademicAndFacilitiesEditors({
                 },
               ])
             }
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-semibold bg-emerald-50 text-emerald-900 border border-emerald-300 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/70 dark:hover:bg-emerald-900/50 cursor-pointer"
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-semibold grad-surface-emerald border text-emerald-900 dark:text-emerald-200 hover:brightness-95 dark:hover:brightness-110 transition-all cursor-pointer"
           >
             <Plus className="w-3 h-3" /> Add Program
           </button>
         </div>
         {programs.map((p, idx) => (
-          <div key={idx} className="p-4 rounded-xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] space-y-2.5">
+          <div key={idx} className="p-4 rounded-xl border border-stone-200 dark:border-zinc-800 card-surface-gradient-alt space-y-2.5">
             <div className="flex items-center justify-between gap-2">
               <span className="font-mono text-xs font-semibold text-pust-800 dark:text-emerald-400">Track #{idx + 1}</span>
               {programs.length > 1 && (
@@ -460,7 +460,7 @@ export function AcademicAndFacilitiesEditors({
           Update the 5 Faculty Deans, office emails, and department summaries shown on Academics → Faculty &amp; All Dean.
         </p>
         {deans.map((d, idx) => (
-          <div key={idx} className="p-4 rounded-xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] space-y-2.5">
+          <div key={idx} className="p-4 rounded-xl border border-stone-200 dark:border-zinc-800 card-surface-gradient-alt space-y-2.5">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <div>
                 <label className={LABEL_CLASS}>Faculty</label>
@@ -647,13 +647,13 @@ export function AcademicAndFacilitiesEditors({
                 },
               ])
             }
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-semibold bg-emerald-50 text-emerald-900 border border-emerald-300 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/70 dark:hover:bg-emerald-900/50 whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-semibold grad-surface-emerald border text-emerald-900 dark:text-emerald-200 hover:brightness-95 dark:hover:brightness-110 whitespace-nowrap shrink-0 transition-all cursor-pointer"
           >
             <Plus className="w-3 h-3" /> Add Date
           </button>
         </div>
         {calendar.map((row, idx) => (
-          <div key={idx} className="p-3.5 rounded-xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] space-y-2.5">
+          <div key={idx} className="p-3.5 rounded-xl border border-stone-200 dark:border-zinc-800 card-surface-gradient-alt space-y-2.5">
             <div className="flex items-center justify-between gap-2">
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 flex-1">
                 <input
@@ -795,13 +795,13 @@ export function AcademicAndFacilitiesEditors({
                 { title: 'New Fellowship / Stipend', detail: 'Eligibility and award details.' },
               ])
             }
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-semibold bg-emerald-50 text-emerald-900 border border-emerald-300 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/70 dark:hover:bg-emerald-900/50 cursor-pointer"
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-semibold grad-surface-emerald border text-emerald-900 dark:text-emerald-200 hover:brightness-95 dark:hover:brightness-110 transition-all cursor-pointer"
           >
             <Plus className="w-3 h-3" /> Add Program
           </button>
         </div>
         {scholarships.map((s, idx) => (
-          <div key={idx} className="p-3 rounded-xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] space-y-2">
+          <div key={idx} className="p-3 rounded-xl border border-stone-200 dark:border-zinc-800 card-surface-gradient-alt space-y-2">
             <div className="flex items-center justify-between gap-2">
               <input
                 type="text"
@@ -864,12 +864,12 @@ export function AcademicAndFacilitiesEditors({
         className="space-y-4"
       >
         <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-stone-200 dark:border-zinc-800">
-          <div className="inline-flex p-1 rounded-lg bg-[var(--app-surface-2)] border border-stone-200 dark:border-zinc-700 gap-1">
+          <div className="inline-flex p-1 rounded-lg card-surface-gradient-alt border border-stone-200 dark:border-zinc-700 gap-1">
             <button
               type="button"
               onClick={() => setFormsTab('digital')}
               className={`px-3 py-1.5 rounded-md text-xs font-semibold cursor-pointer ${
-                formsTab === 'digital' ? 'bg-pust-700 text-white' : 'text-slate-700 dark:text-zinc-300 hover:text-slate-950 dark:hover:text-zinc-100'
+                formsTab === 'digital' ? 'btn-primary-sheen text-white' : 'text-slate-700 dark:text-zinc-300 hover:text-slate-950 dark:hover:text-zinc-100'
               }`}
             >
               Interactive Portal Forms ({forms.length})
@@ -878,7 +878,7 @@ export function AcademicAndFacilitiesEditors({
               type="button"
               onClick={() => setFormsTab('official')}
               className={`px-3 py-1.5 rounded-md text-xs font-semibold cursor-pointer ${
-                formsTab === 'official' ? 'bg-pust-700 text-white' : 'text-slate-700 dark:text-zinc-300 hover:text-slate-950 dark:hover:text-zinc-100'
+                formsTab === 'official' ? 'btn-primary-sheen text-white' : 'text-slate-700 dark:text-zinc-300 hover:text-slate-950 dark:hover:text-zinc-100'
               }`}
             >
               Official PDF / DOCX Archive ({officialForms.length})
@@ -902,7 +902,7 @@ export function AcademicAndFacilitiesEditors({
                   },
                 ])
               }
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-semibold bg-emerald-50 text-emerald-900 border border-emerald-300 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/70 dark:hover:bg-emerald-900/50 cursor-pointer"
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-semibold grad-surface-emerald border text-emerald-900 dark:text-emerald-200 hover:brightness-95 dark:hover:brightness-110 transition-all cursor-pointer"
             >
               <Plus className="w-3 h-3" /> Add Interactive Form
             </button>
@@ -921,7 +921,7 @@ export function AcademicAndFacilitiesEditors({
                   },
                 ])
               }
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-semibold bg-emerald-50 text-emerald-900 border border-emerald-300 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/70 dark:hover:bg-emerald-900/50 cursor-pointer"
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-semibold grad-surface-emerald border text-emerald-900 dark:text-emerald-200 hover:brightness-95 dark:hover:brightness-110 transition-all cursor-pointer"
             >
               <Plus className="w-3 h-3" /> Add Official Form
             </button>
@@ -934,7 +934,7 @@ export function AcademicAndFacilitiesEditors({
               Manage interactive printable &amp; digital portal forms on Academics → Forms Download.
             </p>
             {forms.map((f, idx) => (
-              <div key={idx} className="p-4 rounded-xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] space-y-2.5">
+              <div key={idx} className="p-4 rounded-xl border border-stone-200 dark:border-zinc-800 card-surface-gradient-alt space-y-2.5">
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-mono text-xs font-semibold text-pust-800 dark:text-emerald-400">{f.code}</span>
                   {forms.length > 1 && (
@@ -1050,7 +1050,7 @@ export function AcademicAndFacilitiesEditors({
               Manage downloadable PDF/DOCX forms shown on Academics → Forms Download and the Career Recruitment Portal.
             </p>
             {officialForms.map((ofItem, idx) => (
-              <div key={idx} className="p-3.5 rounded-xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] space-y-2.5">
+              <div key={idx} className="p-3.5 rounded-xl border border-stone-200 dark:border-zinc-800 card-surface-gradient-alt space-y-2.5">
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-mono text-xs font-semibold text-lapis-800 dark:text-blue-400">
                     Form #{ofItem.serial}
@@ -1192,13 +1192,13 @@ export function AcademicAndFacilitiesEditors({
                 },
               ])
             }
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-semibold bg-emerald-50 text-emerald-900 border border-emerald-300 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/70 dark:hover:bg-emerald-900/50 cursor-pointer"
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-semibold grad-surface-emerald border text-emerald-900 dark:text-emerald-200 hover:brightness-95 dark:hover:brightness-110 transition-all cursor-pointer"
           >
             <Plus className="w-3 h-3" /> Add Card
           </button>
         </div>
         {infraCards.map((c, idx) => (
-          <div key={c.id || idx} className="p-4 rounded-xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] space-y-2.5">
+          <div key={c.id || idx} className="p-4 rounded-xl border border-stone-200 dark:border-zinc-800 card-surface-gradient-alt space-y-2.5">
             <div className="flex items-center justify-between gap-2">
               <span className="font-mono text-xs font-semibold text-pust-800 dark:text-emerald-400">Card #{idx + 1}</span>
               {infraCards.length > 1 && (
@@ -1331,7 +1331,7 @@ export function AcademicAndFacilitiesEditors({
         <div className="space-y-2.5 pt-2 border-t border-stone-200 dark:border-zinc-800">
           <label className={LABEL_CLASS}>GST Admission Unit Cards</label>
           {admissions.gstUnits.map((u, idx) => (
-            <div key={idx} className="p-3 rounded-xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] space-y-2">
+            <div key={idx} className="p-3 rounded-xl border border-stone-200 dark:border-zinc-800 card-surface-gradient-alt space-y-2">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 <input
                   type="text"
@@ -1431,8 +1431,8 @@ export function AcademicAndFacilitiesEditors({
               onClick={() => setSelectedFacIdx(idx)}
               className={`px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer border ${
                 selectedFacIdx === idx
-                  ? 'bg-pust-700 text-white border-pust-700'
-                  : 'bg-[var(--app-surface-2)] text-slate-700 dark:text-zinc-300 border-stone-200 dark:border-zinc-700 hover:text-slate-950 dark:hover:text-zinc-100'
+                  ? 'btn-primary-sheen text-white border-transparent'
+                  : 'card-surface-gradient-alt text-slate-700 dark:text-zinc-300 border-stone-200 dark:border-zinc-700 hover:text-slate-950 dark:hover:text-zinc-100'
               }`}
             >
               {f.label}
@@ -1459,7 +1459,7 @@ export function AcademicAndFacilitiesEditors({
             ]);
             setSelectedFacIdx(nextIdx);
           }}
-          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-900 border border-emerald-300 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/70 dark:hover:bg-emerald-900/50 cursor-pointer shrink-0"
+          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold grad-surface-emerald border text-emerald-900 dark:text-emerald-200 hover:brightness-95 dark:hover:brightness-110 transition-all cursor-pointer shrink-0"
         >
           <Plus className="w-3.5 h-3.5" /> Add Facility
         </button>

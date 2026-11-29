@@ -612,7 +612,7 @@ export function Navbar({
     <>
       <header
         ref={navRef}
-        className="sticky top-0 z-40 bg-white dark:bg-zinc-900 shadow-[0_1px_4px_-1px_rgba(24,24,27,0.1)] dark:shadow-[0_1px_6px_rgba(0,0,0,0.45)] print:hidden"
+        className="sticky top-0 z-40 drawer-surface-gradient shadow-[0_1px_4px_-1px_rgba(24,24,27,0.1)] dark:shadow-[0_1px_6px_rgba(0,0,0,0.45)] print:hidden"
       >
       <div className="relative z-10">
         {/* Full-bleed upper institutional title band backdrop */}
@@ -648,11 +648,11 @@ export function Navbar({
                     setHoveredGroup(null);
                     setMobileMenuOpen(false);
                   }}
-                  className="block font-serif text-[clamp(0.78rem,3.1vw,0.94rem)] leading-[1.16] sm:text-[15px] md:text-base lg:text-[clamp(1.15rem,0.95rem+0.45vw,1.45rem)] sm:leading-tight font-medium tracking-tight text-white hover:text-gold-200 transition-colors line-clamp-2 sm:line-clamp-none sm:truncate"
+                  className="block font-serif text-[clamp(0.78rem,3.1vw,0.94rem)] leading-[1.16] sm:text-[15px] md:text-base lg:text-[clamp(1.15rem,0.95rem+0.45vw,1.45rem)] sm:leading-tight font-medium tracking-tight text-white hover:text-amber-200 transition-colors line-clamp-2 sm:line-clamp-none sm:truncate"
                 >
                   Pabna University of Science and Technology
                 </Link>
-                <span className="hidden md:block text-[11px] font-medium tracking-wider text-gold-300/95 leading-tight mt-0.5 truncate">
+                <span className="hidden md:block text-[11px] font-medium tracking-wider text-amber-300/95 leading-tight mt-0.5 truncate">
                   {profile?.navbarTagline?.trim() || DEFAULT_NAVBAR_TAGLINE}
                 </span>
               </div>
@@ -664,7 +664,7 @@ export function Navbar({
                     onClick={() => onOpenEditModal({ kind: 'hero-profile' })}
                     aria-label="Edit navbar tagline and hero profile"
                     title="Edit Tagline & Profile"
-                    className="hidden lg:inline-flex items-center gap-1 px-2 py-1 rounded bg-amber-400 text-slate-950 text-[10px] font-semibold hover:bg-amber-300 cursor-pointer"
+                    className="hidden lg:inline-flex items-center gap-1 px-2 py-1 rounded grad-surface-orange border text-orange-950 dark:text-orange-100 text-[10px] font-semibold hover:brightness-95 cursor-pointer"
                   >
                     <Pencil className="w-2.5 h-2.5" />
                     Edit Title
@@ -695,7 +695,7 @@ export function Navbar({
                     setHoveredGroup(null);
                     setMobileMenuOpen(false);
                   }}
-                  className="lg:hidden min-h-[30px] inline-flex items-center px-2 sm:px-3 py-1 rounded-md text-[11px] sm:text-xs font-semibold bg-white text-pust-800 hover:bg-gold-50 shadow-xs transition-colors whitespace-nowrap shrink-0"
+                  className="lg:hidden min-h-[30px] inline-flex items-center px-2 sm:px-3 py-1 rounded-md text-[11px] sm:text-xs font-semibold portal-surface-gradient text-amber-950 dark:text-amber-100 hover:brightness-95 shadow-xs transition-all whitespace-nowrap shrink-0"
                 >
                   {route === '/portal' ? (
                     'Public Site'
@@ -715,7 +715,7 @@ export function Navbar({
                   aria-expanded={mobileMenuOpen}
                   aria-controls="mobile-off-canvas-drawer"
                   className={`lg:hidden w-8 h-8 sm:w-9 sm:h-9 inline-flex items-center justify-center rounded-lg transition-colors cursor-pointer ${
-                    mobileMenuOpen ? 'bg-pust-800 text-white' : 'text-white hover:bg-pust-700'
+                    mobileMenuOpen ? 'bg-black/25 text-white' : 'text-white hover:bg-white/15'
                   }`}
                 >
                   {mobileMenuOpen ? <X className="w-[18px] h-[18px]" /> : <Menu className="w-[18px] h-[18px]" />}
@@ -724,7 +724,7 @@ export function Navbar({
             </div>
 
             {/* Tier 2: Desktop Navigation Links Strip + Portal */}
-            <div className="hidden lg:flex h-10 pl-4 pr-0 lg:pl-5 lg:pr-0 xl:pl-6 xl:pr-0 bg-white dark:bg-zinc-900 items-center justify-between gap-4">
+            <div className="hidden lg:flex h-10 pl-4 pr-0 lg:pl-5 lg:pr-0 xl:pl-6 xl:pr-0 drawer-surface-gradient items-center justify-between gap-4">
               <nav
                 aria-label="Primary navigation"
                 className="flex items-center gap-2.5 lg:gap-3 xl:gap-4 2xl:gap-5 text-[clamp(0.8125rem,0.75rem+0.12vw,0.9rem)] font-medium text-slate-900 dark:text-zinc-100"
@@ -766,10 +766,10 @@ export function Navbar({
                         {...DROPDOWN_MOTION}
                         className="absolute left-0 top-full pt-1.5 w-[320px] z-50"
                       >
-                        <div className="rounded-xl border border-stone-200/95 dark:border-zinc-800 bg-[var(--app-surface)] shadow-[0_18px_44px_-12px_rgba(24,24,27,0.18)] dark:shadow-[0_24px_52px_-12px_rgba(0,0,0,0.72)] overflow-hidden">
-                          <div className="card-surface-gradient-alt border-b border-stone-200/80 dark:border-zinc-800 px-4 py-3 flex items-center justify-between gap-3">
+                        <div className="rounded-xl border border-stone-200/95 dark:border-zinc-800 drawer-surface-gradient shadow-[0_18px_44px_-12px_rgba(24,24,27,0.18)] dark:shadow-[0_24px_52px_-12px_rgba(0,0,0,0.72)] overflow-hidden">
+                          <div className="grad-surface-emerald border-b border-emerald-200/70 dark:border-emerald-800/40 px-4 py-3 flex items-center justify-between gap-3">
                             <div className="min-w-0">
-                              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-pust-800 dark:text-emerald-400 font-semibold">
+                              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-emerald-700 dark:text-emerald-300 font-semibold">
                                 {DESKTOP_MENU_META.home.eyebrow}
                               </p>
                               <p className="font-serif text-sm font-semibold text-slate-900 dark:text-zinc-100 truncate mt-0.5">
@@ -779,7 +779,7 @@ export function Navbar({
                             <Link
                               href={DESKTOP_MENU_META.home.overviewHref}
                               onClick={() => setHoveredGroup(null)}
-                              className="inline-flex items-center gap-1 text-[11px] font-semibold text-pust-800 dark:text-emerald-400 hover:underline shrink-0"
+                              className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300 hover:underline shrink-0"
                             >
                               {DESKTOP_MENU_META.home.overviewLabel}
                               <ArrowRight className="w-3 h-3" />
@@ -791,13 +791,13 @@ export function Navbar({
                                 key={item.href}
                                 href={item.href}
                                 onClick={() => setHoveredGroup(null)}
-                                className="group flex items-start gap-2.5 rounded-lg px-2.5 py-2 text-slate-700 dark:text-zinc-300 hover:bg-[var(--app-surface-2)] transition-colors"
+                                className="group flex items-start gap-2.5 rounded-lg px-2.5 py-2 text-slate-700 dark:text-zinc-300 hover:bg-black/[0.035] dark:hover:bg-white/[0.05] transition-colors"
                               >
-                                <span className="w-7 h-7 rounded-md border border-stone-200/80 dark:border-zinc-800 bg-[var(--app-surface-2)] flex items-center justify-center shrink-0 text-pust-800 dark:text-emerald-400 group-hover:border-pust-300 dark:group-hover:border-emerald-800">
+                                <span className="w-7 h-7 rounded-md border grad-surface-emerald flex items-center justify-center shrink-0 text-emerald-700 dark:text-emerald-300">
                                   <NavMenuIcon icon={item.icon} className="w-3.5 h-3.5" />
                                 </span>
                                 <span className="min-w-0 flex-1">
-                                  <span className="flex items-center justify-between gap-2 text-xs font-semibold text-slate-900 dark:text-zinc-100 group-hover:text-pust-900 dark:group-hover:text-emerald-300">
+                                  <span className="flex items-center justify-between gap-2 text-xs font-semibold text-slate-900 dark:text-zinc-100 group-hover:text-emerald-800 dark:group-hover:text-emerald-300">
                                     <span className="truncate">{item.label}</span>
                                     <ArrowRight className="w-3 h-3 opacity-0 -translate-x-1 group-hover:opacity-75 group-hover:translate-x-0 transition-all shrink-0" />
                                   </span>
@@ -853,10 +853,10 @@ export function Navbar({
                         {...DROPDOWN_MOTION}
                         className="absolute left-0 top-full pt-1.5 w-[340px] z-50"
                       >
-                        <div className="rounded-xl border border-stone-200/95 dark:border-zinc-800 bg-[var(--app-surface)] shadow-[0_18px_44px_-12px_rgba(24,24,27,0.18)] dark:shadow-[0_24px_52px_-12px_rgba(0,0,0,0.72)] overflow-hidden">
-                          <div className="card-surface-gradient-alt border-b border-stone-200/80 dark:border-zinc-800 px-4 py-3 flex items-center justify-between gap-3">
+                        <div className="rounded-xl border border-stone-200/95 dark:border-zinc-800 drawer-surface-gradient shadow-[0_18px_44px_-12px_rgba(24,24,27,0.18)] dark:shadow-[0_24px_52px_-12px_rgba(0,0,0,0.72)] overflow-hidden">
+                          <div className="grad-surface-violet border-b border-violet-200/70 dark:border-violet-800/40 px-4 py-3 flex items-center justify-between gap-3">
                             <div className="min-w-0">
-                              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-pust-800 dark:text-emerald-400 font-semibold">
+                              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-violet-700 dark:text-violet-300 font-semibold">
                                 {DESKTOP_MENU_META.governance.eyebrow}
                               </p>
                               <p className="font-serif text-sm font-semibold text-slate-900 dark:text-zinc-100 truncate mt-0.5">
@@ -866,7 +866,7 @@ export function Navbar({
                             <Link
                               href={DESKTOP_MENU_META.governance.overviewHref}
                               onClick={() => setHoveredGroup(null)}
-                              className="inline-flex items-center gap-1 text-[11px] font-semibold text-pust-800 dark:text-emerald-400 hover:underline shrink-0"
+                              className="inline-flex items-center gap-1 text-[11px] font-semibold text-violet-700 dark:text-violet-300 hover:underline shrink-0"
                             >
                               {DESKTOP_MENU_META.governance.overviewLabel}
                               <ArrowRight className="w-3 h-3" />
@@ -886,26 +886,26 @@ export function Navbar({
                                   onClick={() => setHoveredGroup(null)}
                                   className={`group flex items-start gap-2.5 rounded-lg px-2.5 py-2 transition-colors ${
                                     isActive
-                                      ? 'bg-[var(--app-surface-2)] text-pust-900 dark:text-emerald-300'
-                                      : 'text-slate-700 dark:text-zinc-300 hover:bg-[var(--app-surface-2)]'
+                                      ? 'grad-surface-violet border text-violet-900 dark:text-violet-200'
+                                      : 'text-slate-700 dark:text-zinc-300 hover:bg-black/[0.035] dark:hover:bg-white/[0.05]'
                                   }`}
                                 >
                                   <span
                                     className={`w-7 h-7 rounded-md border flex items-center justify-center shrink-0 ${
                                       isActive
-                                        ? 'border-pust-300 dark:border-emerald-700 bg-white dark:bg-zinc-900 text-pust-800 dark:text-emerald-300'
-                                        : 'border-stone-200/80 dark:border-zinc-800 bg-[var(--app-surface-2)] text-pust-800 dark:text-emerald-400 group-hover:border-pust-300 dark:group-hover:border-emerald-800'
+                                        ? 'grad-surface-violet text-violet-800 dark:text-violet-200'
+                                        : 'grad-surface-violet text-violet-700 dark:text-violet-300'
                                     }`}
                                   >
                                     <NavMenuIcon icon={meta?.icon ?? 'scale'} className="w-3.5 h-3.5" />
                                   </span>
                                   <span className="min-w-0 flex-1">
-                                    <span className="flex items-center justify-between gap-2 text-xs font-semibold text-slate-900 dark:text-zinc-100 group-hover:text-pust-900 dark:group-hover:text-emerald-300">
+                                    <span className="flex items-center justify-between gap-2 text-xs font-semibold text-slate-900 dark:text-zinc-100 group-hover:text-violet-800 dark:group-hover:text-violet-300">
                                       <span className="truncate">{item.label}</span>
                                       <ArrowRight
                                         className={`w-3 h-3 transition-all shrink-0 ${
                                           isActive
-                                            ? 'opacity-80 text-pust-800 dark:text-emerald-300'
+                                            ? 'opacity-80 text-violet-700 dark:text-violet-300'
                                             : 'opacity-0 -translate-x-1 group-hover:opacity-75 group-hover:translate-x-0'
                                         }`}
                                       />
@@ -963,10 +963,10 @@ export function Navbar({
                         {...DROPDOWN_MOTION}
                         className="absolute left-0 top-full pt-1.5 w-[320px] z-50"
                       >
-                        <div className="rounded-xl border border-stone-200/95 dark:border-zinc-800 bg-[var(--app-surface)] shadow-[0_18px_44px_-12px_rgba(24,24,27,0.18)] dark:shadow-[0_24px_52px_-12px_rgba(0,0,0,0.72)] overflow-hidden">
-                          <div className="card-surface-gradient-alt border-b border-stone-200/80 dark:border-zinc-800 px-4 py-3 flex items-center justify-between gap-3">
+                        <div className="rounded-xl border border-stone-200/95 dark:border-zinc-800 drawer-surface-gradient shadow-[0_18px_44px_-12px_rgba(24,24,27,0.18)] dark:shadow-[0_24px_52px_-12px_rgba(0,0,0,0.72)] overflow-hidden">
+                          <div className="grad-surface-amber border-b border-amber-200/70 dark:border-amber-800/40 px-4 py-3 flex items-center justify-between gap-3">
                             <div className="min-w-0">
-                              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-pust-800 dark:text-emerald-400 font-semibold">
+                              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-amber-800 dark:text-amber-300 font-semibold">
                                 {DESKTOP_MENU_META.about.eyebrow}
                               </p>
                               <p className="font-serif text-sm font-semibold text-slate-900 dark:text-zinc-100 truncate mt-0.5">
@@ -976,7 +976,7 @@ export function Navbar({
                             <Link
                               href={DESKTOP_MENU_META.about.overviewHref}
                               onClick={() => setHoveredGroup(null)}
-                              className="inline-flex items-center gap-1 text-[11px] font-semibold text-pust-800 dark:text-emerald-400 hover:underline shrink-0"
+                              className="inline-flex items-center gap-1 text-[11px] font-semibold text-amber-800 dark:text-amber-300 hover:underline shrink-0"
                             >
                               {DESKTOP_MENU_META.about.overviewLabel}
                               <ArrowRight className="w-3 h-3" />
@@ -993,26 +993,20 @@ export function Navbar({
                                   onClick={() => setHoveredGroup(null)}
                                   className={`group flex items-start gap-2.5 rounded-lg px-2.5 py-2 transition-colors ${
                                     isActive
-                                      ? 'bg-[var(--app-surface-2)] text-pust-900 dark:text-emerald-300'
-                                      : 'text-slate-700 dark:text-zinc-300 hover:bg-[var(--app-surface-2)]'
+                                      ? 'grad-surface-amber border text-amber-900 dark:text-amber-200'
+                                      : 'text-slate-700 dark:text-zinc-300 hover:bg-black/[0.035] dark:hover:bg-white/[0.05]'
                                   }`}
                                 >
-                                  <span
-                                    className={`w-7 h-7 rounded-md border flex items-center justify-center shrink-0 ${
-                                      isActive
-                                        ? 'border-pust-300 dark:border-emerald-700 bg-white dark:bg-zinc-900 text-pust-800 dark:text-emerald-300'
-                                        : 'border-stone-200/80 dark:border-zinc-800 bg-[var(--app-surface-2)] text-pust-800 dark:text-emerald-400 group-hover:border-pust-300 dark:group-hover:border-emerald-800'
-                                    }`}
-                                  >
+                                  <span className="w-7 h-7 rounded-md border grad-surface-amber flex items-center justify-center shrink-0 text-amber-800 dark:text-amber-300">
                                     <NavMenuIcon icon={meta?.icon ?? 'landmark'} className="w-3.5 h-3.5" />
                                   </span>
                                   <span className="min-w-0 flex-1">
-                                    <span className="flex items-center justify-between gap-2 text-xs font-semibold text-slate-900 dark:text-zinc-100 group-hover:text-pust-900 dark:group-hover:text-emerald-300">
+                                    <span className="flex items-center justify-between gap-2 text-xs font-semibold text-slate-900 dark:text-zinc-100 group-hover:text-amber-900 dark:group-hover:text-amber-300">
                                       <span className="truncate">{item.label}</span>
                                       <ArrowRight
                                         className={`w-3 h-3 transition-all shrink-0 ${
                                           isActive
-                                            ? 'opacity-80 text-pust-800 dark:text-emerald-300'
+                                            ? 'opacity-80 text-amber-700 dark:text-amber-300'
                                             : 'opacity-0 -translate-x-1 group-hover:opacity-75 group-hover:translate-x-0'
                                         }`}
                                       />
@@ -1072,10 +1066,10 @@ export function Navbar({
                         {...DROPDOWN_MOTION}
                         className="absolute left-0 lg:-left-20 xl:-left-28 top-full pt-1.5 w-[780px] xl:w-[860px] max-w-[calc(100vw-2rem)] z-50"
                       >
-                        <div className="rounded-xl border border-stone-200/95 dark:border-zinc-800 bg-[var(--app-surface)] shadow-[0_18px_44px_-12px_rgba(24,24,27,0.18)] dark:shadow-[0_24px_52px_-12px_rgba(0,0,0,0.72)] overflow-hidden">
-                          <div className="card-surface-gradient-alt border-b border-stone-200/80 dark:border-zinc-800 px-5 py-3 flex items-center justify-between gap-4">
+                        <div className="rounded-xl border border-stone-200/95 dark:border-zinc-800 drawer-surface-gradient shadow-[0_18px_44px_-12px_rgba(24,24,27,0.18)] dark:shadow-[0_24px_52px_-12px_rgba(0,0,0,0.72)] overflow-hidden">
+                          <div className="grad-surface-blue border-b border-blue-200/70 dark:border-blue-800/40 px-5 py-3 flex items-center justify-between gap-4">
                             <div className="min-w-0">
-                              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-pust-800 dark:text-emerald-400 font-semibold">
+                              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-blue-700 dark:text-blue-300 font-semibold">
                                 {DESKTOP_MENU_META.administration.eyebrow}
                               </p>
                               <div className="flex items-baseline gap-2.5 mt-0.5 flex-wrap">
@@ -1090,28 +1084,40 @@ export function Navbar({
                             <Link
                               href={DESKTOP_MENU_META.administration.overviewHref}
                               onClick={() => setHoveredGroup(null)}
-                              className="inline-flex items-center gap-1 text-[11px] font-semibold text-pust-800 dark:text-emerald-400 hover:underline shrink-0"
+                              className="inline-flex items-center gap-1 text-[11px] font-semibold text-blue-700 dark:text-blue-300 hover:underline shrink-0"
                             >
                               {DESKTOP_MENU_META.administration.overviewLabel}
                               <ArrowRight className="w-3 h-3" />
                             </Link>
                           </div>
 
-                          <div className="p-4 max-h-[68vh] overflow-y-auto grid grid-cols-1 lg:grid-cols-3 gap-5">
-                            {ADMIN_MENU_WINGS.map((wing) => {
+                          <div className="p-4 max-h-[68vh] overflow-y-auto grid grid-cols-1 lg:grid-cols-3 gap-4">
+                            {ADMIN_MENU_WINGS.map((wing, wingIdx) => {
                               const wingItems = wing.routes
                                 .map((targetRoute) =>
                                   adminGroup.items.find((entry) => entry.route === targetRoute)
                                 )
                                 .filter((entry): entry is NonNullable<typeof entry> => Boolean(entry));
+                              const wingSurface =
+                                wingIdx === 0
+                                  ? 'grad-surface-amber'
+                                  : wingIdx === 1
+                                  ? 'grad-surface-violet'
+                                  : 'grad-surface-teal';
+                              const wingText =
+                                wingIdx === 0
+                                  ? 'text-amber-700 dark:text-amber-300'
+                                  : wingIdx === 1
+                                  ? 'text-violet-700 dark:text-violet-300'
+                                  : 'text-teal-700 dark:text-teal-300';
 
                               return (
-                                <div key={wing.title} className="min-w-0">
-                                  <div className="flex items-center gap-2 pb-2 mb-2 border-b border-stone-200/80 dark:border-zinc-800">
-                                    <span className="text-pust-800 dark:text-emerald-400">
+                                <div key={wing.title} className={`min-w-0 rounded-lg border p-2.5 ${wingSurface}`}>
+                                  <div className="flex items-center gap-2 pb-2 mb-2 border-b border-black/10 dark:border-white/10">
+                                    <span className={wingText}>
                                       <NavMenuIcon icon={wing.icon} className="w-3.5 h-3.5" />
                                     </span>
-                                    <span className="font-mono text-[10px] uppercase tracking-[0.14em] font-semibold text-slate-700 dark:text-zinc-300">
+                                    <span className={`font-mono text-[10px] uppercase tracking-[0.14em] font-semibold ${wingText}`}>
                                       {wing.title}
                                     </span>
                                   </div>
@@ -1125,8 +1131,8 @@ export function Navbar({
                                           onClick={() => setHoveredGroup(null)}
                                           className={`group flex items-center justify-between gap-2 rounded-md px-2 py-1.5 text-[11.5px] leading-snug transition-colors ${
                                             isActive
-                                              ? 'bg-[var(--app-surface-2)] text-pust-900 dark:text-emerald-300 font-semibold'
-                                              : 'text-slate-700 dark:text-zinc-300 hover:bg-[var(--app-surface-2)] hover:text-pust-900 dark:hover:text-emerald-300'
+                                              ? 'portal-surface-gradient shadow-2xs text-slate-950 dark:text-white font-semibold'
+                                              : 'text-slate-700 dark:text-zinc-200 hover:bg-white/80 dark:hover:bg-zinc-900/80 hover:text-slate-950 dark:hover:text-white'
                                           }`}
                                         >
                                           <span className="truncate">{item.label}</span>
@@ -1146,7 +1152,7 @@ export function Navbar({
                             })}
                           </div>
 
-                          <div className="border-t border-stone-200/80 dark:border-zinc-800 bg-[var(--app-surface-2)] px-5 py-2.5 flex items-center justify-between gap-4">
+                          <div className="border-t border-stone-200/80 dark:border-zinc-800 card-surface-gradient-alt px-5 py-2.5 flex items-center justify-between gap-4">
                             <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-slate-500 dark:text-zinc-400">
                               Directory &amp; Governance Compliance
                             </span>
@@ -1225,10 +1231,10 @@ export function Navbar({
                         {...DROPDOWN_MOTION}
                         className="absolute left-0 lg:-left-16 top-full pt-1.5 w-[540px] max-w-[calc(100vw-2rem)] z-50"
                       >
-                        <div className="rounded-xl border border-stone-200/95 dark:border-zinc-800 bg-[var(--app-surface)] shadow-[0_18px_44px_-12px_rgba(24,24,27,0.18)] dark:shadow-[0_24px_52px_-12px_rgba(0,0,0,0.72)] overflow-hidden">
-                          <div className="card-surface-gradient-alt border-b border-stone-200/80 dark:border-zinc-800 px-4 py-3 flex items-center justify-between gap-3">
+                        <div className="rounded-xl border border-stone-200/95 dark:border-zinc-800 drawer-surface-gradient shadow-[0_18px_44px_-12px_rgba(24,24,27,0.18)] dark:shadow-[0_24px_52px_-12px_rgba(0,0,0,0.72)] overflow-hidden">
+                          <div className="grad-surface-violet border-b border-violet-200/70 dark:border-violet-800/40 px-4 py-3 flex items-center justify-between gap-3">
                             <div className="min-w-0">
-                              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-pust-800 dark:text-emerald-400 font-semibold">
+                              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-violet-700 dark:text-violet-300 font-semibold">
                                 {DESKTOP_MENU_META.academic.eyebrow}
                               </p>
                               <p className="font-serif text-sm font-semibold text-slate-900 dark:text-zinc-100 truncate mt-0.5">
@@ -1238,7 +1244,7 @@ export function Navbar({
                             <Link
                               href={DESKTOP_MENU_META.academic.overviewHref}
                               onClick={() => setHoveredGroup(null)}
-                              className="inline-flex items-center gap-1 text-[11px] font-semibold text-pust-800 dark:text-emerald-400 hover:underline shrink-0"
+                              className="inline-flex items-center gap-1 text-[11px] font-semibold text-violet-700 dark:text-violet-300 hover:underline shrink-0"
                             >
                               {DESKTOP_MENU_META.academic.overviewLabel}
                               <ArrowRight className="w-3 h-3" />
@@ -1256,29 +1262,23 @@ export function Navbar({
                                   onClick={() => setHoveredGroup(null)}
                                   className={`group flex items-start gap-2.5 rounded-lg px-2.5 py-2 transition-colors ${
                                     isActive
-                                      ? 'bg-[var(--app-surface-2)] text-pust-900 dark:text-emerald-300'
-                                      : 'text-slate-700 dark:text-zinc-300 hover:bg-[var(--app-surface-2)]'
+                                      ? 'grad-surface-violet border text-violet-900 dark:text-violet-200'
+                                      : 'text-slate-700 dark:text-zinc-300 hover:bg-black/[0.035] dark:hover:bg-white/[0.05]'
                                   }`}
                                 >
-                                  <span
-                                    className={`w-7 h-7 rounded-md border flex items-center justify-center shrink-0 ${
-                                      isActive
-                                        ? 'border-pust-300 dark:border-emerald-700 bg-white dark:bg-zinc-900 text-pust-800 dark:text-emerald-300'
-                                        : 'border-stone-200/80 dark:border-zinc-800 bg-[var(--app-surface-2)] text-pust-800 dark:text-emerald-400 group-hover:border-pust-300 dark:group-hover:border-emerald-800'
-                                    }`}
-                                  >
+                                  <span className="w-7 h-7 rounded-md border grad-surface-violet flex items-center justify-center shrink-0 text-violet-700 dark:text-violet-300">
                                     <NavMenuIcon
                                       icon={meta?.icon ?? 'graduation'}
                                       className="w-3.5 h-3.5"
                                     />
                                   </span>
                                   <span className="min-w-0 flex-1">
-                                    <span className="flex items-center justify-between gap-2 text-xs font-semibold text-slate-900 dark:text-zinc-100 group-hover:text-pust-900 dark:group-hover:text-emerald-300">
+                                    <span className="flex items-center justify-between gap-2 text-xs font-semibold text-slate-900 dark:text-zinc-100 group-hover:text-violet-800 dark:group-hover:text-violet-300">
                                       <span className="truncate">{item.label}</span>
                                       <ArrowRight
                                         className={`w-3 h-3 transition-all shrink-0 ${
                                           isActive
-                                            ? 'opacity-80 text-pust-800 dark:text-emerald-300'
+                                            ? 'opacity-80 text-violet-700 dark:text-violet-300'
                                             : 'opacity-0 -translate-x-1 group-hover:opacity-75 group-hover:translate-x-0'
                                         }`}
                                       />
@@ -1294,19 +1294,19 @@ export function Navbar({
                             })}
                           </div>
 
-                          <div className="border-t border-stone-200/80 dark:border-zinc-800 bg-[var(--app-surface-2)] px-4 py-2.5 flex items-center justify-between gap-3">
+                          <div className="border-t border-stone-200/80 dark:border-zinc-800 card-surface-gradient-alt px-4 py-2.5 flex items-center justify-between gap-3">
                             <Link
                               href="/academics/departments"
                               onClick={() => setHoveredGroup(null)}
-                              className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 dark:text-zinc-200 hover:text-pust-800 dark:hover:text-emerald-300 transition-colors"
+                              className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 dark:text-zinc-200 hover:text-violet-700 dark:hover:text-violet-300 transition-colors"
                             >
-                              <Building2 className="w-3.5 h-3.5 text-pust-800 dark:text-emerald-400" />
+                              <Building2 className="w-3.5 h-3.5 text-violet-700 dark:text-violet-300" />
                               Browse All {departments.length || 21} Departments
                             </Link>
                             <Link
                               href="/governance/academic-ordinance"
                               onClick={() => setHoveredGroup(null)}
-                              className="inline-flex items-center gap-1 text-[11px] font-semibold text-pust-800 dark:text-emerald-400 hover:underline shrink-0"
+                              className="inline-flex items-center gap-1 text-[11px] font-semibold text-violet-700 dark:text-violet-300 hover:underline shrink-0"
                             >
                               SGPA / CGPA Calculator
                               <ArrowRight className="w-3 h-3" />
@@ -1357,10 +1357,10 @@ export function Navbar({
                         {...DROPDOWN_MOTION}
                         className="absolute right-0 top-full pt-1.5 w-[330px] z-50"
                       >
-                        <div className="rounded-xl border border-stone-200/95 dark:border-zinc-800 bg-[var(--app-surface)] shadow-[0_18px_44px_-12px_rgba(24,24,27,0.18)] dark:shadow-[0_24px_52px_-12px_rgba(0,0,0,0.72)] overflow-hidden">
-                          <div className="card-surface-gradient-alt border-b border-stone-200/80 dark:border-zinc-800 px-4 py-3 flex items-center justify-between gap-3">
+                        <div className="rounded-xl border border-stone-200/95 dark:border-zinc-800 drawer-surface-gradient shadow-[0_18px_44px_-12px_rgba(24,24,27,0.18)] dark:shadow-[0_24px_52px_-12px_rgba(0,0,0,0.72)] overflow-hidden">
+                          <div className="grad-surface-teal border-b border-teal-200/70 dark:border-teal-800/40 px-4 py-3 flex items-center justify-between gap-3">
                             <div className="min-w-0">
-                              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-pust-800 dark:text-emerald-400 font-semibold">
+                              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-teal-700 dark:text-teal-300 font-semibold">
                                 {DESKTOP_MENU_META.facilities.eyebrow}
                               </p>
                               <p className="font-serif text-sm font-semibold text-slate-900 dark:text-zinc-100 truncate mt-0.5">
@@ -1370,7 +1370,7 @@ export function Navbar({
                             <Link
                               href={DESKTOP_MENU_META.facilities.overviewHref}
                               onClick={() => setHoveredGroup(null)}
-                              className="inline-flex items-center gap-1 text-[11px] font-semibold text-pust-800 dark:text-emerald-400 hover:underline shrink-0"
+                              className="inline-flex items-center gap-1 text-[11px] font-semibold text-teal-700 dark:text-teal-300 hover:underline shrink-0"
                             >
                               {DESKTOP_MENU_META.facilities.overviewLabel}
                               <ArrowRight className="w-3 h-3" />
@@ -1387,26 +1387,20 @@ export function Navbar({
                                   onClick={() => setHoveredGroup(null)}
                                   className={`group flex items-start gap-2.5 rounded-lg px-2.5 py-2 transition-colors ${
                                     isActive
-                                      ? 'bg-[var(--app-surface-2)] text-pust-900 dark:text-emerald-300'
-                                      : 'text-slate-700 dark:text-zinc-300 hover:bg-[var(--app-surface-2)]'
+                                      ? 'grad-surface-teal border text-teal-900 dark:text-teal-200'
+                                      : 'text-slate-700 dark:text-zinc-300 hover:bg-black/[0.035] dark:hover:bg-white/[0.05]'
                                   }`}
                                 >
-                                  <span
-                                    className={`w-7 h-7 rounded-md border flex items-center justify-center shrink-0 ${
-                                      isActive
-                                        ? 'border-pust-300 dark:border-emerald-700 bg-white dark:bg-zinc-900 text-pust-800 dark:text-emerald-300'
-                                        : 'border-stone-200/80 dark:border-zinc-800 bg-[var(--app-surface-2)] text-pust-800 dark:text-emerald-400 group-hover:border-pust-300 dark:group-hover:border-emerald-800'
-                                    }`}
-                                  >
+                                  <span className="w-7 h-7 rounded-md border grad-surface-teal flex items-center justify-center shrink-0 text-teal-700 dark:text-teal-300">
                                     <NavMenuIcon icon={meta?.icon ?? 'library'} className="w-3.5 h-3.5" />
                                   </span>
                                   <span className="min-w-0 flex-1">
-                                    <span className="flex items-center justify-between gap-2 text-xs font-semibold text-slate-900 dark:text-zinc-100 group-hover:text-pust-900 dark:group-hover:text-emerald-300">
+                                    <span className="flex items-center justify-between gap-2 text-xs font-semibold text-slate-900 dark:text-zinc-100 group-hover:text-teal-800 dark:group-hover:text-teal-300">
                                       <span className="truncate">{item.label}</span>
                                       <ArrowRight
                                         className={`w-3 h-3 transition-all shrink-0 ${
                                           isActive
-                                            ? 'opacity-80 text-pust-800 dark:text-emerald-300'
+                                            ? 'opacity-80 text-teal-700 dark:text-teal-300'
                                             : 'opacity-0 -translate-x-1 group-hover:opacity-75 group-hover:translate-x-0'
                                         }`}
                                       />
@@ -1466,10 +1460,10 @@ export function Navbar({
                         {...DROPDOWN_MOTION}
                         className="absolute right-0 top-full pt-1.5 w-[330px] z-50"
                       >
-                        <div className="rounded-xl border border-stone-200/95 dark:border-zinc-800 bg-[var(--app-surface)] shadow-[0_18px_44px_-12px_rgba(24,24,27,0.18)] dark:shadow-[0_24px_52px_-12px_rgba(0,0,0,0.72)] overflow-hidden">
-                          <div className="card-surface-gradient-alt border-b border-stone-200/80 dark:border-zinc-800 px-4 py-3 flex items-center justify-between gap-3">
+                        <div className="rounded-xl border border-stone-200/95 dark:border-zinc-800 drawer-surface-gradient shadow-[0_18px_44px_-12px_rgba(24,24,27,0.18)] dark:shadow-[0_24px_52px_-12px_rgba(0,0,0,0.72)] overflow-hidden">
+                          <div className="grad-surface-orange border-b border-orange-200/70 dark:border-orange-800/40 px-4 py-3 flex items-center justify-between gap-3">
                             <div className="min-w-0">
-                              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-pust-800 dark:text-emerald-400 font-semibold">
+                              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-orange-700 dark:text-orange-300 font-semibold">
                                 {DESKTOP_MENU_META.notices.eyebrow}
                               </p>
                               <p className="font-serif text-sm font-semibold text-slate-900 dark:text-zinc-100 truncate mt-0.5">
@@ -1479,7 +1473,7 @@ export function Navbar({
                             <Link
                               href={DESKTOP_MENU_META.notices.overviewHref}
                               onClick={() => setHoveredGroup(null)}
-                              className="inline-flex items-center gap-1 text-[11px] font-semibold text-pust-800 dark:text-emerald-400 hover:underline shrink-0"
+                              className="inline-flex items-center gap-1 text-[11px] font-semibold text-orange-700 dark:text-orange-300 hover:underline shrink-0"
                             >
                               {DESKTOP_MENU_META.notices.overviewLabel}
                               <ArrowRight className="w-3 h-3" />
@@ -1496,29 +1490,23 @@ export function Navbar({
                                   onClick={() => setHoveredGroup(null)}
                                   className={`group flex items-start gap-2.5 rounded-lg px-2.5 py-2 transition-colors ${
                                     isActive
-                                      ? 'bg-[var(--app-surface-2)] text-pust-900 dark:text-emerald-300'
-                                      : 'text-slate-700 dark:text-zinc-300 hover:bg-[var(--app-surface-2)]'
+                                      ? 'grad-surface-orange border text-orange-900 dark:text-orange-200'
+                                      : 'text-slate-700 dark:text-zinc-300 hover:bg-black/[0.035] dark:hover:bg-white/[0.05]'
                                   }`}
                                 >
-                                  <span
-                                    className={`w-7 h-7 rounded-md border flex items-center justify-center shrink-0 ${
-                                      isActive
-                                        ? 'border-pust-300 dark:border-emerald-700 bg-white dark:bg-zinc-900 text-pust-800 dark:text-emerald-300'
-                                        : 'border-stone-200/80 dark:border-zinc-800 bg-[var(--app-surface-2)] text-pust-800 dark:text-emerald-400 group-hover:border-pust-300 dark:group-hover:border-emerald-800'
-                                    }`}
-                                  >
+                                  <span className="w-7 h-7 rounded-md border grad-surface-orange flex items-center justify-center shrink-0 text-orange-700 dark:text-orange-300">
                                     <NavMenuIcon
                                       icon={meta?.icon ?? 'megaphone'}
                                       className="w-3.5 h-3.5"
                                     />
                                   </span>
                                   <span className="min-w-0 flex-1">
-                                    <span className="flex items-center justify-between gap-2 text-xs font-semibold text-slate-900 dark:text-zinc-100 group-hover:text-pust-900 dark:group-hover:text-emerald-300">
+                                    <span className="flex items-center justify-between gap-2 text-xs font-semibold text-slate-900 dark:text-zinc-100 group-hover:text-orange-800 dark:group-hover:text-orange-300">
                                       <span className="truncate">{item.label}</span>
                                       <ArrowRight
                                         className={`w-3 h-3 transition-all shrink-0 ${
                                           isActive
-                                            ? 'opacity-80 text-pust-800 dark:text-emerald-300'
+                                            ? 'opacity-80 text-orange-700 dark:text-orange-300'
                                             : 'opacity-0 -translate-x-1 group-hover:opacity-75 group-hover:translate-x-0'
                                         }`}
                                       />
@@ -1578,10 +1566,10 @@ export function Navbar({
                         {...DROPDOWN_MOTION}
                         className="absolute right-0 top-full pt-1.5 w-[340px] z-50"
                       >
-                        <div className="rounded-xl border border-stone-200/95 dark:border-zinc-800 bg-[var(--app-surface)] shadow-[0_18px_44px_-12px_rgba(24,24,27,0.18)] dark:shadow-[0_24px_52px_-12px_rgba(0,0,0,0.72)] overflow-hidden">
-                          <div className="card-surface-gradient-alt border-b border-stone-200/80 dark:border-zinc-800 px-4 py-3 flex items-center justify-between gap-3">
+                        <div className="rounded-xl border border-stone-200/95 dark:border-zinc-800 drawer-surface-gradient shadow-[0_18px_44px_-12px_rgba(24,24,27,0.18)] dark:shadow-[0_24px_52px_-12px_rgba(0,0,0,0.72)] overflow-hidden">
+                          <div className="grad-surface-amber border-b border-amber-200/70 dark:border-amber-800/40 px-4 py-3 flex items-center justify-between gap-3">
                             <div className="min-w-0">
-                              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-pust-800 dark:text-emerald-400 font-semibold">
+                              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-amber-800 dark:text-amber-300 font-semibold">
                                 {DESKTOP_MENU_META.admission.eyebrow}
                               </p>
                               <p className="font-serif text-sm font-semibold text-slate-900 dark:text-zinc-100 truncate mt-0.5">
@@ -1591,7 +1579,7 @@ export function Navbar({
                             <Link
                               href={DESKTOP_MENU_META.admission.overviewHref}
                               onClick={() => setHoveredGroup(null)}
-                              className="inline-flex items-center gap-1 text-[11px] font-semibold text-pust-800 dark:text-emerald-400 hover:underline shrink-0"
+                              className="inline-flex items-center gap-1 text-[11px] font-semibold text-amber-800 dark:text-amber-300 hover:underline shrink-0"
                             >
                               {DESKTOP_MENU_META.admission.overviewLabel}
                               <ArrowRight className="w-3 h-3" />
@@ -1608,29 +1596,23 @@ export function Navbar({
                                   onClick={() => setHoveredGroup(null)}
                                   className={`group flex items-start gap-2.5 rounded-lg px-2.5 py-2 transition-colors ${
                                     isActive
-                                      ? 'bg-[var(--app-surface-2)] text-pust-900 dark:text-emerald-300'
-                                      : 'text-slate-700 dark:text-zinc-300 hover:bg-[var(--app-surface-2)]'
+                                      ? 'grad-surface-amber border text-amber-900 dark:text-amber-200'
+                                      : 'text-slate-700 dark:text-zinc-300 hover:bg-black/[0.035] dark:hover:bg-white/[0.05]'
                                   }`}
                                 >
-                                  <span
-                                    className={`w-7 h-7 rounded-md border flex items-center justify-center shrink-0 ${
-                                      isActive
-                                        ? 'border-pust-300 dark:border-emerald-700 bg-white dark:bg-zinc-900 text-pust-800 dark:text-emerald-300'
-                                        : 'border-stone-200/80 dark:border-zinc-800 bg-[var(--app-surface-2)] text-pust-800 dark:text-emerald-400 group-hover:border-pust-300 dark:group-hover:border-emerald-800'
-                                    }`}
-                                  >
+                                  <span className="w-7 h-7 rounded-md border grad-surface-amber flex items-center justify-center shrink-0 text-amber-800 dark:text-amber-300">
                                     <NavMenuIcon
                                       icon={meta?.icon ?? 'graduation'}
                                       className="w-3.5 h-3.5"
                                     />
                                   </span>
                                   <span className="min-w-0 flex-1">
-                                    <span className="flex items-center justify-between gap-2 text-xs font-semibold text-slate-900 dark:text-zinc-100 group-hover:text-pust-900 dark:group-hover:text-emerald-300">
+                                    <span className="flex items-center justify-between gap-2 text-xs font-semibold text-slate-900 dark:text-zinc-100 group-hover:text-amber-900 dark:group-hover:text-amber-300">
                                       <span className="truncate">{item.label}</span>
                                       <ArrowRight
                                         className={`w-3 h-3 transition-all shrink-0 ${
                                           isActive
-                                            ? 'opacity-80 text-pust-800 dark:text-emerald-300'
+                                            ? 'opacity-80 text-amber-700 dark:text-amber-300'
                                             : 'opacity-0 -translate-x-1 group-hover:opacity-75 group-hover:translate-x-0'
                                         }`}
                                       />
@@ -1755,7 +1737,7 @@ export function Navbar({
         }
 
         return (
-          <div className="relative z-10 border-t border-amber-300/90 dark:border-amber-700/60 bg-amber-50/95 dark:bg-amber-950/95 backdrop-blur-xs text-amber-950 dark:text-amber-100 shadow-[0_2px_10px_-4px_rgba(180,83,9,0.18)]">
+          <div className="relative z-10 border-t border-amber-300/90 dark:border-amber-700/60 grad-surface-amber backdrop-blur-xs text-amber-950 dark:text-amber-100 shadow-[0_2px_10px_-4px_rgba(180,83,9,0.18)]">
             <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-1.5 md:py-2 flex flex-col md:flex-row md:items-center md:justify-between gap-1.5 md:gap-2 text-xs">
               <div className="hidden md:flex items-center gap-2 shrink-0">
                 <Pencil className="w-3.5 h-3.5 text-amber-800 dark:text-amber-300 shrink-0" />
@@ -1772,7 +1754,7 @@ export function Navbar({
                   <button
                     type="button"
                     onClick={onOpenCmsDirectory}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-pust-900 text-white font-semibold hover:bg-pust-950 whitespace-nowrap shrink-0 cursor-pointer"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md btn-primary-sheen text-white font-semibold whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     <LayoutGrid className="w-3 h-3" />
                     CMS Directory
@@ -1784,7 +1766,7 @@ export function Navbar({
                       <button
                         type="button"
                         onClick={openContextual}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-amber-400 border border-amber-500 text-slate-950 font-semibold hover:bg-amber-300 whitespace-nowrap shrink-0 cursor-pointer"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md grad-surface-orange border text-orange-950 dark:text-orange-100 font-semibold hover:brightness-95 whitespace-nowrap shrink-0 cursor-pointer"
                       >
                         <Pencil className="w-3 h-3" />
                         {contextual.label}
@@ -1793,7 +1775,7 @@ export function Navbar({
                     <button
                       type="button"
                       onClick={() => onOpenEditModal({ kind: 'hero-profile' })}
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-white dark:bg-zinc-900 border border-amber-400 dark:border-amber-700 text-amber-950 dark:text-amber-200 font-semibold hover:bg-amber-100 dark:hover:bg-amber-900/60 whitespace-nowrap shrink-0 cursor-pointer"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md portal-surface-gradient border border-amber-400/80 dark:border-amber-700 text-amber-950 dark:text-amber-200 font-semibold hover:brightness-97 dark:hover:brightness-110 whitespace-nowrap shrink-0 cursor-pointer"
                     >
                       <Pencil className="w-3 h-3" />
                       Hero &amp; Tagline
@@ -1801,7 +1783,7 @@ export function Navbar({
                     <button
                       type="button"
                       onClick={() => onOpenEditModal({ kind: 'banner' })}
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-white dark:bg-zinc-900 border border-amber-400 dark:border-amber-700 text-amber-950 dark:text-amber-200 font-semibold hover:bg-amber-100 dark:hover:bg-amber-900/60 whitespace-nowrap shrink-0 cursor-pointer"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md portal-surface-gradient border border-amber-400/80 dark:border-amber-700 text-amber-950 dark:text-amber-200 font-semibold hover:brightness-97 dark:hover:brightness-110 whitespace-nowrap shrink-0 cursor-pointer"
                     >
                       <Pencil className="w-3 h-3" />
                       Banners
@@ -1809,7 +1791,7 @@ export function Navbar({
                     <button
                       type="button"
                       onClick={() => onOpenEditModal({ kind: 'notice', notice: null })}
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-white dark:bg-zinc-900 border border-amber-400 dark:border-amber-700 text-amber-950 dark:text-amber-200 font-semibold hover:bg-amber-100 dark:hover:bg-amber-900/60 whitespace-nowrap shrink-0 cursor-pointer"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md portal-surface-gradient border border-amber-400/80 dark:border-amber-700 text-amber-950 dark:text-amber-200 font-semibold hover:brightness-97 dark:hover:brightness-110 whitespace-nowrap shrink-0 cursor-pointer"
                     >
                       <Plus className="w-3 h-3" />
                       New Notice
@@ -1817,7 +1799,7 @@ export function Navbar({
                     <button
                       type="button"
                       onClick={() => onOpenEditModal({ kind: 'campus-building' })}
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-white dark:bg-zinc-900 border border-amber-400 dark:border-amber-700 text-amber-950 dark:text-amber-200 font-semibold hover:bg-amber-100 dark:hover:bg-amber-900/60 whitespace-nowrap shrink-0 cursor-pointer"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md portal-surface-gradient border border-amber-400/80 dark:border-amber-700 text-amber-950 dark:text-amber-200 font-semibold hover:brightness-97 dark:hover:brightness-110 whitespace-nowrap shrink-0 cursor-pointer"
                     >
                       <Pencil className="w-3 h-3" />
                       Campus Map
@@ -1825,7 +1807,7 @@ export function Navbar({
                     <button
                       type="button"
                       onClick={() => onOpenEditModal({ kind: 'footer-config' })}
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-white dark:bg-zinc-900 border border-amber-400 dark:border-amber-700 text-amber-950 dark:text-amber-200 font-semibold hover:bg-amber-100 dark:hover:bg-amber-900/60 whitespace-nowrap shrink-0 cursor-pointer"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md portal-surface-gradient border border-amber-400/80 dark:border-amber-700 text-amber-950 dark:text-amber-200 font-semibold hover:brightness-97 dark:hover:brightness-110 whitespace-nowrap shrink-0 cursor-pointer"
                     >
                       <Pencil className="w-3 h-3" />
                       Footer
@@ -1836,7 +1818,7 @@ export function Navbar({
                   <button
                     type="button"
                     onClick={onToggleEditMode}
-                    className="px-2.5 py-1 rounded-md bg-slate-900 text-white font-semibold hover:bg-slate-800 whitespace-nowrap shrink-0 cursor-pointer"
+                    className="px-2.5 py-1 rounded-md bg-zinc-900 dark:bg-zinc-800 text-white font-semibold hover:bg-zinc-800 dark:hover:bg-zinc-700 border border-zinc-700 whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     Done Editing
                   </button>
@@ -1848,7 +1830,7 @@ export function Navbar({
       })()}
 
       {/* Always-Expanded Mobile Search Strip (< sm) */}
-      <div className="sm:hidden relative z-10 border-b border-stone-200 dark:border-zinc-800 bg-[var(--app-surface)] px-4 py-2">
+      <div className="sm:hidden relative z-10 border-b border-stone-200 dark:border-zinc-800 drawer-surface-gradient px-4 py-2">
         <GlobalSearchBar variant="mobile" />
       </div>
       </header>
@@ -1864,7 +1846,7 @@ export function Navbar({
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2 }}
               onClick={() => setMobileMenuOpen(false)}
-              className="fixed inset-0 z-[55] bg-slate-950/55 backdrop-blur-[2px]"
+              className="fixed inset-0 z-[55] bg-zinc-950/65 backdrop-blur-[2px]"
             />
 
             <motion.aside
@@ -1877,7 +1859,7 @@ export function Navbar({
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ type: 'spring', stiffness: 360, damping: 36, mass: 0.9 }}
-              className="fixed inset-y-0 right-0 z-[56] w-[min(78vw,310px)] h-dvh bg-white dark:bg-zinc-900 border-l border-stone-200 dark:border-zinc-800 shadow-2xl flex flex-col"
+              className="fixed inset-y-0 right-0 z-[56] w-[min(78vw,310px)] h-dvh drawer-surface-gradient border-l border-stone-200 dark:border-zinc-800 shadow-2xl flex flex-col"
             >
               {/* Drawer Institutional Header */}
               <div className="shrink-0 bg-[linear-gradient(90deg,var(--app-header-from),var(--app-header-via),var(--app-header-to))] text-white px-3.5 py-2.5 border-b border-[var(--app-header-border)] flex items-center justify-between gap-2.5">
@@ -1893,7 +1875,7 @@ export function Navbar({
                     <p className="font-serif text-[12px] font-medium leading-tight text-white text-left">
                       Pabna University of Science and Technology
                     </p>
-                    <p className="text-[10.5px] text-gold-300 font-medium mt-0.5 text-left truncate">
+                    <p className="text-[10.5px] text-amber-300 font-medium mt-0.5 text-left truncate">
                       {profile?.navbarTagline?.trim() || DEFAULT_NAVBAR_TAGLINE}
                     </p>
                   </div>
@@ -1909,7 +1891,7 @@ export function Navbar({
               </div>
 
               {/* Drawer Search Strip */}
-              <div className="shrink-0 relative z-30 px-3.5 py-2.5 bg-[var(--app-surface-2)] border-b border-stone-200 dark:border-zinc-800">
+              <div className="shrink-0 relative z-30 px-3.5 py-2.5 card-surface-gradient-alt border-b border-stone-200 dark:border-zinc-800">
                 <GlobalSearchBar
                   variant="mobile"
                   onActionComplete={() => setMobileMenuOpen(false)}
@@ -1948,13 +1930,13 @@ export function Navbar({
                     </button>
                   </div>
                   {mobileExpanded === 'home' && (
-                    <div className="pl-2.5 pr-2 py-2 space-y-1 bg-[var(--app-surface-2)] border border-stone-200/80 dark:border-zinc-800 rounded-lg mb-2.5">
+                    <div className="pl-2.5 pr-2 py-2 space-y-1 grad-surface-emerald border rounded-lg mb-2.5">
                       {HOME_SUBTOPICS.map((item) => (
                         <Link
                           key={item.href}
                           href={item.href}
                           onClick={() => setMobileMenuOpen(false)}
-                          className="flex items-center min-h-[40px] w-full text-left py-2 px-2.5 text-[13px] leading-snug rounded-md text-slate-700 dark:text-zinc-300 hover:text-pust-900 dark:hover:text-emerald-300 hover:bg-white dark:hover:bg-zinc-900 transition-colors"
+                          className="flex items-center min-h-[40px] w-full text-left py-2 px-2.5 text-[13px] leading-snug rounded-md text-slate-700 dark:text-zinc-300 hover:text-pust-900 dark:hover:text-emerald-300 hover:bg-white/80 dark:hover:bg-zinc-900/80 transition-colors"
                         >
                           {item.fullLabel}
                         </Link>
@@ -2009,49 +1991,61 @@ export function Navbar({
                         </div>
 
                         {expanded && (
-                          <div className="pl-2.5 pr-2 py-2 space-y-1 bg-[var(--app-surface-2)] border border-stone-200/80 dark:border-zinc-800 rounded-lg mb-2.5">
+                          <div
+                            className={`pl-2.5 pr-2 py-2 space-y-1 border rounded-lg mb-2.5 ${
+                              group.id === 'governance' || group.id === 'academic'
+                                ? 'grad-surface-violet'
+                                : group.id === 'notices'
+                                ? 'grad-surface-orange'
+                                : group.id === 'about' || group.id === 'admission'
+                                ? 'grad-surface-amber'
+                                : group.id === 'facilities'
+                                ? 'grad-surface-teal'
+                                : 'grad-surface-blue'
+                            }`}
+                          >
                             {group.id === 'academic' && (
                               <button
                                 type="button"
                                 onClick={() => go('/academics')}
-                                className={`flex items-center min-h-[40px] w-full text-left py-2 px-2.5 text-[13px] leading-snug rounded-md cursor-pointer transition-colors ${
-                                  pathname === '/academics'
-                                    ? 'text-pust-900 dark:text-emerald-300 font-semibold bg-white dark:bg-zinc-900 border border-stone-200 dark:border-zinc-700'
-                                    : 'text-slate-700 dark:text-zinc-300 hover:text-pust-900 dark:hover:text-emerald-300 hover:bg-white dark:hover:bg-zinc-900'
-                                }`}
-                              >
-                                {MOBILE_ROUTE_FULL_LABELS['/academics']}
-                              </button>
-                            )}
-
-                            {group.items.map((item) => {
-                              const fullLabel = MOBILE_ROUTE_FULL_LABELS[item.route] || item.label;
-                              const isItemActive =
-                                route === item.route ||
-                                (route === '/governance/university-act' &&
-                                  item.route === '/governance/pust-act');
-                              return (
-                                <button
-                                  key={item.route}
-                                  type="button"
-                                  onClick={() => go(item.route)}
                                   className={`flex items-center min-h-[40px] w-full text-left py-2 px-2.5 text-[13px] leading-snug rounded-md cursor-pointer transition-colors ${
-                                    isItemActive
-                                      ? 'text-pust-900 dark:text-emerald-300 font-semibold bg-white dark:bg-zinc-900 border border-stone-200 dark:border-zinc-700'
-                                      : 'text-slate-700 dark:text-zinc-300 hover:text-pust-900 dark:hover:text-emerald-300 hover:bg-white dark:hover:bg-zinc-900'
+                                    pathname === '/academics'
+                                      ? 'text-pust-900 dark:text-emerald-300 font-semibold portal-surface-gradient border border-stone-200 dark:border-zinc-700'
+                                      : 'text-slate-700 dark:text-zinc-300 hover:text-pust-900 dark:hover:text-emerald-300 hover:bg-white/80 dark:hover:bg-zinc-900/80'
                                   }`}
                                 >
-                                  {fullLabel}
+                                  {MOBILE_ROUTE_FULL_LABELS['/academics']}
                                 </button>
-                              );
-                            })}
+                              )}
 
-                            {group.id === 'academic' && departments.length > 0 && (
-                              <button
-                                type="button"
-                                onClick={() => setMobileExpanded('departments')}
-                                className="mt-1.5 flex items-center justify-between gap-2 min-h-[42px] w-full text-left py-2 px-2.5 text-[13px] font-semibold rounded-md bg-white dark:bg-zinc-900 border border-stone-200 dark:border-zinc-700 text-pust-900 dark:text-emerald-300 hover:bg-pust-50 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
-                              >
+                              {group.items.map((item) => {
+                                const fullLabel = MOBILE_ROUTE_FULL_LABELS[item.route] || item.label;
+                                const isItemActive =
+                                  route === item.route ||
+                                  (route === '/governance/university-act' &&
+                                    item.route === '/governance/pust-act');
+                                return (
+                                  <button
+                                    key={item.route}
+                                    type="button"
+                                    onClick={() => go(item.route)}
+                                    className={`flex items-center min-h-[40px] w-full text-left py-2 px-2.5 text-[13px] leading-snug rounded-md cursor-pointer transition-colors ${
+                                      isItemActive
+                                        ? 'text-pust-900 dark:text-emerald-300 font-semibold portal-surface-gradient border border-stone-200 dark:border-zinc-700'
+                                        : 'text-slate-700 dark:text-zinc-300 hover:text-pust-900 dark:hover:text-emerald-300 hover:bg-white/80 dark:hover:bg-zinc-900/80'
+                                    }`}
+                                  >
+                                    {fullLabel}
+                                  </button>
+                                );
+                              })}
+
+                              {group.id === 'academic' && departments.length > 0 && (
+                                <button
+                                  type="button"
+                                  onClick={() => setMobileExpanded('departments')}
+                                  className="mt-1.5 flex items-center justify-between gap-2 min-h-[42px] w-full text-left py-2 px-2.5 text-[13px] font-semibold rounded-md portal-surface-gradient border border-stone-200 dark:border-zinc-700 text-pust-900 dark:text-emerald-300 hover:brightness-97 dark:hover:brightness-110 transition-all cursor-pointer"
+                                >
                                 <span className="inline-flex items-center gap-2 min-w-0">
                                   <GraduationCap className="w-4 h-4 shrink-0 text-pust-800 dark:text-emerald-400" />
                                   <span>
@@ -2103,7 +2097,7 @@ export function Navbar({
                           </div>
 
                           {mobileExpanded === 'departments' && (
-                            <div className="pl-2.5 pr-2 py-2.5 space-y-3 bg-[var(--app-surface-2)] border border-stone-200/80 dark:border-zinc-800 rounded-lg mb-2.5">
+                            <div className="pl-2.5 pr-2 py-2.5 space-y-3 grad-surface-violet border rounded-lg mb-2.5">
                               {groupedDepartments.map((facultyGroup) => (
                                 <div key={facultyGroup.faculty} className="space-y-1">
                                   <p className="px-2 pt-1 pb-1 text-[10px] font-mono uppercase tracking-[0.12em] text-pust-800 dark:text-emerald-400 border-b border-stone-200 dark:border-zinc-800 text-left">
@@ -2122,8 +2116,8 @@ export function Navbar({
                                         onClick={() => go(deptHref)}
                                         className={`flex items-start justify-between gap-2 min-h-[40px] w-full text-left py-2 px-2.5 text-[13px] leading-snug rounded-md cursor-pointer transition-colors ${
                                           isDeptActive
-                                            ? 'text-pust-900 dark:text-emerald-300 font-semibold bg-white dark:bg-zinc-900 border border-stone-200 dark:border-zinc-700'
-                                            : 'text-slate-800 dark:text-zinc-200 hover:text-pust-900 dark:hover:text-emerald-300 hover:bg-white dark:hover:bg-zinc-900'
+                                            ? 'text-pust-900 dark:text-emerald-300 font-semibold portal-surface-gradient border border-stone-200 dark:border-zinc-700'
+                                            : 'text-slate-800 dark:text-zinc-200 hover:text-pust-900 dark:hover:text-emerald-300 hover:bg-white/80 dark:hover:bg-zinc-900/80'
                                         }`}
                                       >
                                         <span className="min-w-0 text-left">
@@ -2171,7 +2165,7 @@ export function Navbar({
               </nav>
 
               {/* Drawer Pinned Footer Actions */}
-              <div className="shrink-0 px-3.5 py-2.5 bg-[var(--app-surface-2)] border-t border-stone-200 dark:border-zinc-800 space-y-2.5">
+              <div className="shrink-0 px-3.5 py-2.5 card-surface-gradient-alt border-t border-stone-200 dark:border-zinc-800 space-y-2.5">
                 <ThemeSwitcher variant="drawer" />
                 {user?.role === 'admin' && (
                   <div className="flex items-center gap-2 pb-1">
@@ -2181,17 +2175,17 @@ export function Navbar({
                         role="switch"
                         aria-checked={editMode}
                         onClick={onToggleEditMode}
-                        className={`flex-1 min-h-[38px] inline-flex items-center justify-between gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors cursor-pointer ${
+                        className={`flex-1 min-h-[38px] inline-flex items-center justify-between gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all cursor-pointer ${
                           editMode
-                            ? 'bg-amber-400 border-amber-500 text-slate-950'
-                            : 'bg-amber-50 border-amber-300 text-amber-950 hover:bg-amber-100'
+                            ? 'grad-surface-orange text-orange-950 dark:text-orange-100'
+                            : 'grad-surface-amber text-amber-950 dark:text-amber-200 hover:brightness-97'
                         }`}
                       >
                         <span>Admin Mode</span>
                         <span
                           aria-hidden="true"
                           className={`relative inline-flex h-4 w-7 shrink-0 items-center rounded-full p-0.5 transition-colors ${
-                            editMode ? 'bg-slate-950' : 'bg-amber-200 border border-amber-400'
+                            editMode ? 'bg-zinc-950' : 'bg-amber-200 border border-amber-400'
                           }`}
                         >
                           <span
@@ -2209,7 +2203,7 @@ export function Navbar({
                           setMobileMenuOpen(false);
                           onOpenCmsDirectory();
                         }}
-                        className="min-h-[38px] inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-pust-900 text-white hover:bg-pust-950 transition-colors cursor-pointer shrink-0"
+                        className="min-h-[38px] inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold grad-surface-violet border text-violet-900 dark:text-violet-200 hover:brightness-95 transition-all cursor-pointer shrink-0"
                       >
                         <LayoutGrid className="w-3.5 h-3.5" />
                         CMS

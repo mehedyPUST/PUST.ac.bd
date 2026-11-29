@@ -142,7 +142,7 @@ export function DigitalCheckoutModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-[2px] flex items-center justify-center p-4 overflow-y-auto overscroll-contain"
+      className="fixed inset-0 z-50 bg-zinc-950/65 backdrop-blur-[2px] flex items-center justify-center p-4 overflow-y-auto overscroll-contain"
       role="dialog"
       aria-modal="true"
       aria-labelledby="checkout-modal-title"
@@ -151,13 +151,13 @@ export function DigitalCheckoutModal({
       }}
     >
       <div
-        className="bg-white dark:bg-slate-900 w-full max-w-lg rounded-lg border border-stone-200 dark:border-slate-800 shadow-2xl overflow-hidden my-auto"
+        className="modal-surface-gradient w-full max-w-lg rounded-xl border border-stone-200 dark:border-zinc-800 shadow-2xl overflow-hidden my-auto"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="px-4 sm:px-6 py-3.5 sm:py-4 bg-[#F4F4F5] dark:bg-slate-800/80 border-b border-stone-200 dark:border-slate-800 flex items-center justify-between gap-3">
+        <div className="px-4 sm:px-6 py-3.5 sm:py-4 grad-surface-amber border-b flex items-center justify-between gap-3">
           <div className="flex items-center gap-2 min-w-0">
-            <Lock className="w-4 h-4 text-pust-800 dark:text-gold-300 shrink-0" />
-            <span className="text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-200 truncate">
+            <Lock className="w-4 h-4 text-amber-800 dark:text-amber-300 shrink-0" />
+            <span className="text-xs font-semibold uppercase tracking-wider text-amber-950 dark:text-amber-100 truncate">
               PUST Digital Payment Checkout
             </span>
           </div>
@@ -165,7 +165,7 @@ export function DigitalCheckoutModal({
             type="button"
             onClick={onClose}
             aria-label="Close checkout"
-            className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-lg text-slate-500 dark:text-slate-400 hover:bg-stone-200 dark:hover:bg-slate-700 hover:text-slate-800 dark:hover:text-slate-100 shrink-0 cursor-pointer"
+            className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-lg text-amber-900 dark:text-amber-200 hover:bg-amber-900/10 dark:hover:bg-white/10 shrink-0 cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -174,7 +174,7 @@ export function DigitalCheckoutModal({
         <div className="p-4 sm:p-6 space-y-5">
           {receipt ? (
             <div className="space-y-4">
-              <div className="p-4 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 flex items-start gap-3">
+              <div className="p-4 rounded-xl grad-surface-emerald border flex items-start gap-3">
                 <CheckCircle2 className="w-5 h-5 text-emerald-700 dark:text-emerald-400 shrink-0 mt-0.5" />
                 <div>
                   <h3 className="font-semibold text-sm text-emerald-950 dark:text-emerald-100">
@@ -206,26 +206,26 @@ export function DigitalCheckoutModal({
                 </div>
               </div>
 
-              <div className="rounded-lg border border-stone-200 dark:border-slate-800 divide-y divide-stone-200 dark:divide-slate-800 text-xs">
+              <div className="rounded-xl card-surface-gradient-alt border border-stone-200 dark:border-zinc-800 divide-y divide-stone-200 dark:divide-zinc-800 text-xs overflow-hidden">
                 <div className="px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-slate-500 dark:text-slate-400">Receipt No.</span>
-                  <span className="font-mono font-semibold text-pust-800 dark:text-gold-300 break-all">
+                  <span className="text-slate-500 dark:text-zinc-400">Receipt No.</span>
+                  <span className="font-mono font-semibold text-pust-800 dark:text-emerald-300 break-all">
                     {receipt.receiptNo}
                   </span>
                 </div>
                 <div className="px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-slate-500 dark:text-slate-400">Transaction ID</span>
-                  <span className="font-mono text-slate-800 dark:text-slate-200 break-all">
+                  <span className="text-slate-500 dark:text-zinc-400">Transaction ID</span>
+                  <span className="font-mono text-slate-800 dark:text-zinc-200 break-all">
                     {receipt.transactionId}
                   </span>
                 </div>
                 <div className="px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-slate-500 dark:text-slate-400">Gateway</span>
-                  <span className="text-slate-800 dark:text-slate-200">{receipt.gatewayName}</span>
+                  <span className="text-slate-500 dark:text-zinc-400">Gateway</span>
+                  <span className="text-slate-800 dark:text-zinc-200">{receipt.gatewayName}</span>
                 </div>
                 <div className="px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-slate-500 dark:text-slate-400">Amount Paid</span>
-                  <span className="font-semibold text-slate-900 dark:text-slate-100 tabular-nums">
+                  <span className="text-slate-500 dark:text-zinc-400">Amount Paid</span>
+                  <span className="font-semibold text-slate-900 dark:text-zinc-100 tabular-nums">
                     BDT {receipt.amountBdt.toLocaleString('en-US')}
                   </span>
                 </div>
@@ -234,42 +234,42 @@ export function DigitalCheckoutModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="w-full py-2.5 min-h-[44px] rounded-lg bg-pust-700 text-white text-xs font-semibold hover:bg-pust-800 cursor-pointer"
+                className="w-full py-2.5 min-h-[44px] rounded-lg btn-primary-sheen text-white text-xs font-semibold cursor-pointer"
               >
                 Done &amp; Return to Portal
               </button>
             </div>
           ) : (
             <form onSubmit={handleConfirmPayment} className="space-y-5">
-              <div className="p-4 rounded-lg bg-[#F4F4F5] dark:bg-slate-800/80 border border-stone-200 dark:border-slate-700 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 sm:gap-4">
+              <div className="p-4 rounded-xl grad-surface-orange border flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 sm:gap-4">
                 <div className="min-w-0">
-                  <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-orange-800 dark:text-orange-300">
                     Payment Item
                   </p>
                   <h2
                     id="checkout-modal-title"
-                    className="font-serif text-lg font-medium text-slate-900 dark:text-slate-100 mt-0.5"
+                    className="font-serif text-lg font-medium text-slate-900 dark:text-zinc-100 mt-0.5"
                   >
                     {target.title}
                   </h2>
-                  <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">{target.subtitle}</p>
+                  <p className="text-xs text-slate-600 dark:text-zinc-300 mt-0.5">{target.subtitle}</p>
                 </div>
                 <div className="sm:text-right shrink-0">
-                  <p className="text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Payable</p>
-                  <p className="font-mono text-lg font-semibold text-pust-800 dark:text-gold-300 tabular-nums">
+                  <p className="text-[11px] uppercase tracking-wider text-orange-800 dark:text-orange-300">Payable</p>
+                  <p className="font-mono text-lg font-semibold text-orange-700 dark:text-orange-300 tabular-nums">
                     ৳{target.amountBdt.toLocaleString('en-US')}
                   </p>
                 </div>
               </div>
 
               {enabledGateways.length === 0 ? (
-                <div className="p-4 rounded-lg bg-amber-50 dark:bg-amber-950/35 border border-amber-200 dark:border-amber-800 text-xs text-amber-900 dark:text-amber-200">
+                <div className="p-4 rounded-xl grad-surface-amber border text-xs text-amber-900 dark:text-amber-200">
                   No digital payment gateways are currently enabled by the Admin Office.
                 </div>
               ) : (
                 <>
                   <div className="space-y-2">
-                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-200">
+                    <label className="block text-xs font-semibold text-slate-700 dark:text-zinc-200">
                       Select Payment Channel
                     </label>
                     <div className="grid grid-cols-1 gap-2">
@@ -281,20 +281,20 @@ export function DigitalCheckoutModal({
                             key={gw.id}
                             type="button"
                             onClick={() => setSelectedCode(gw.code)}
-                            className={`text-left p-3 rounded-lg border transition-colors flex items-start gap-3 cursor-pointer ${
+                            className={`text-left p-3 rounded-xl border transition-all flex items-start gap-3 cursor-pointer ${
                               active
-                                ? 'border-pust-700 dark:border-gold-400 bg-pust-50/70 dark:bg-slate-800'
-                                : 'border-stone-200 dark:border-slate-700 hover:border-stone-300 dark:hover:border-slate-600 bg-white dark:bg-slate-900'
+                                ? 'grad-surface-emerald shadow-sm'
+                                : 'card-surface-gradient-alt border-stone-200 dark:border-zinc-800 hover:border-stone-300 dark:hover:border-zinc-700'
                             }`}
                           >
                             <Icon
                               className={`w-4 h-4 mt-0.5 shrink-0 ${
-                                active ? 'text-pust-800 dark:text-gold-300' : 'text-slate-500 dark:text-slate-400'
+                                active ? 'text-emerald-700 dark:text-emerald-300' : 'text-slate-500 dark:text-zinc-400'
                               }`}
                             />
                             <div className="min-w-0">
-                              <p className="text-xs font-semibold text-slate-900 dark:text-slate-100">{gw.name}</p>
-                              <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5">{gw.instructions}</p>
+                              <p className="text-xs font-semibold text-slate-900 dark:text-zinc-100">{gw.name}</p>
+                              <p className="text-[11px] text-slate-600 dark:text-zinc-400 mt-0.5">{gw.instructions}</p>
                             </div>
                           </button>
                         );
@@ -303,19 +303,19 @@ export function DigitalCheckoutModal({
                   </div>
 
                   {activeGateway?.code === 'BANGLA_QR' && !useManualRef && (
-                    <div className="p-4 rounded-lg border border-stone-200 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800/80 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                    <div className="p-4 rounded-xl border grad-surface-teal flex flex-col sm:flex-row items-start sm:items-center gap-4">
                       <VerificationQrSvg
                         seed={`PUST-BQR-${target.targetType}-${target.targetId || target.amountBdt}`}
                         size={76}
                       />
                       <div className="text-xs space-y-1 min-w-0">
-                        <p className="font-semibold text-slate-900 dark:text-slate-100">
+                        <p className="font-semibold text-teal-950 dark:text-teal-100">
                           Scan Merchant QR via Bangla QR
                         </p>
-                        <p className="text-slate-600 dark:text-slate-300 break-all">
+                        <p className="text-teal-900/80 dark:text-teal-200 break-all">
                           Merchant ID: <span className="font-mono">PUST.GOV.BD.FIN</span>
                         </p>
-                        <p className="text-[11px] text-pust-800 dark:text-gold-300">
+                        <p className="text-[11px] text-teal-800 dark:text-teal-300">
                           Click &ldquo;Pay &amp; Generate Receipt&rdquo; after confirming in your app.
                         </p>
                       </div>
@@ -324,7 +324,7 @@ export function DigitalCheckoutModal({
 
                   <div className="space-y-3">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <label className="text-xs font-medium text-slate-700 dark:text-slate-200">
+                      <label className="text-xs font-medium text-slate-700 dark:text-zinc-200">
                         {useManualRef
                           ? 'Pre-Paid Bank / MFS Transaction ID'
                           : 'Account / Wallet Reference (optional)'}
@@ -332,7 +332,7 @@ export function DigitalCheckoutModal({
                       <button
                         type="button"
                         onClick={() => setUseManualRef(!useManualRef)}
-                        className="text-[11px] font-medium text-pust-800 dark:text-gold-300 hover:underline cursor-pointer"
+                        className="text-[11px] font-medium text-amber-800 dark:text-amber-300 hover:underline cursor-pointer"
                       >
                         {useManualRef ? 'Use Instant Checkout' : 'Have Existing TXN Ref?'}
                       </button>
@@ -344,7 +344,7 @@ export function DigitalCheckoutModal({
                         onChange={(e) => setManualRef(e.target.value)}
                         placeholder="e.g. TXN-902184 or Bank Scroll Ref"
                         required
-                        className="w-full px-3.5 py-2.5 text-sm font-mono rounded-lg border border-stone-300 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-pust-700/20 focus:border-pust-700 dark:focus:border-gold-400"
+                        className="w-full px-3.5 py-2.5 text-sm font-mono rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:ring-2 focus:ring-amber-500/25 focus:border-amber-600 dark:focus:border-amber-400"
                       />
                     ) : (
                       <input
@@ -355,7 +355,7 @@ export function DigitalCheckoutModal({
                             ? 'Wallet e.g. 017••••1234'
                             : 'Card / Account last 4 digits (optional)'
                         }
-                        className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-stone-300 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-pust-700/20 focus:border-pust-700 dark:focus:border-gold-400"
+                        className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:ring-2 focus:ring-amber-500/25 focus:border-amber-600 dark:focus:border-amber-400"
                       />
                     )}
                   </div>
@@ -363,7 +363,7 @@ export function DigitalCheckoutModal({
               )}
 
               {error && (
-                <p className="text-xs text-red-700 dark:text-red-300 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 rounded-lg px-3 py-2">
+                <p className="text-xs text-rose-900 dark:text-rose-200 grad-surface-rose border rounded-lg px-3 py-2">
                   {error}
                 </p>
               )}
@@ -372,14 +372,14 @@ export function DigitalCheckoutModal({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="px-4 py-2 text-xs font-medium rounded-lg border border-stone-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:border-pust-700 dark:hover:border-gold-400 cursor-pointer"
+                  className="px-4 py-2 text-xs font-medium rounded-lg border border-stone-300 dark:border-zinc-700 card-surface-gradient-alt text-slate-700 dark:text-zinc-200 hover:border-stone-400 dark:hover:border-zinc-600 transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={processing || enabledGateways.length === 0}
-                  className="inline-flex items-center gap-2 px-5 py-2 text-xs font-semibold rounded-lg bg-pust-700 text-white hover:bg-pust-800 disabled:opacity-50 cursor-pointer"
+                  className="inline-flex items-center gap-2 px-5 py-2 text-xs font-semibold rounded-lg btn-primary-sheen text-white disabled:opacity-50 cursor-pointer"
                 >
                   {processing ? (
                     <Loader2 className="w-3.5 h-3.5 animate-spin" />

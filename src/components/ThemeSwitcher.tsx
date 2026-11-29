@@ -30,7 +30,7 @@ export function ThemeSwitcher({
         <div
           role="group"
           aria-label="Select application theme"
-          className="grid grid-cols-3 gap-1 p-1 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900"
+          className="grid grid-cols-3 gap-1 p-1 rounded-lg border border-zinc-200 dark:border-zinc-700 portal-surface-gradient"
         >
           {APP_THEMES.map((option) => {
             const Icon = getThemeIcon(option.id);
@@ -42,10 +42,10 @@ export function ThemeSwitcher({
                 aria-pressed={active}
                 title={option.description}
                 onClick={() => setTheme(option.id)}
-                className={`min-h-[36px] inline-flex items-center justify-center gap-1.5 px-2 py-1.5 rounded-md text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
+                className={`min-h-[36px] inline-flex items-center justify-center gap-1.5 px-2 py-1.5 rounded-md text-xs font-semibold transition-all whitespace-nowrap cursor-pointer ${
                   active
-                    ? 'bg-pust-700 text-white shadow-2xs'
-                    : 'text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800'
+                    ? 'btn-primary-sheen text-white shadow-2xs'
+                    : 'text-zinc-700 dark:text-zinc-300 hover:bg-black/[0.04] dark:hover:bg-white/[0.06]'
                 }`}
               >
                 <Icon className="w-3.5 h-3.5 shrink-0" />
@@ -94,7 +94,7 @@ export function ThemeSwitcher({
     <div
       role="group"
       aria-label="Select application theme"
-      className={`inline-flex items-center gap-0.5 p-0.5 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-[var(--app-surface-2)] ${className}`}
+      className={`inline-flex items-center gap-0.5 p-0.5 rounded-lg border border-zinc-200 dark:border-zinc-700 card-surface-gradient-alt ${className}`}
     >
       {APP_THEMES.map((option) => {
         const Icon = getThemeIcon(option.id);
@@ -106,10 +106,10 @@ export function ThemeSwitcher({
             aria-pressed={active}
             title={`${option.label} theme — ${option.description}`}
             onClick={() => setTheme(option.id)}
-            className={`h-7 inline-flex items-center gap-1 px-2 rounded-md text-[11px] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+            className={`h-7 inline-flex items-center gap-1 px-2 rounded-md text-[11px] font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer ${
               active
-                ? 'bg-pust-700 text-white shadow-2xs'
-                : 'text-zinc-700 dark:text-zinc-300 hover:bg-white dark:hover:bg-zinc-800'
+                ? 'btn-primary-sheen text-white shadow-2xs'
+                : 'text-zinc-700 dark:text-zinc-300 hover:bg-white/80 dark:hover:bg-zinc-800'
             }`}
           >
             <Icon className="w-3 h-3 shrink-0" />

@@ -226,8 +226,8 @@ export function AdminOfficeEditor({
       </div>
 
       {/* Office Head */}
-      <div className="rounded-xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] p-4 space-y-3">
-        <p className="font-mono text-xs font-semibold uppercase tracking-wider text-pust-800 dark:text-emerald-400">
+      <div className="rounded-xl border grad-surface-violet p-4 space-y-3">
+        <p className="font-mono text-xs font-semibold uppercase tracking-wider text-violet-800 dark:text-violet-300">
           Office Head / Director / Provost
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -287,7 +287,7 @@ export function AdminOfficeEditor({
           <button
             type="button"
             onClick={handleAddOfficer}
-            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-900 border border-emerald-300 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/70 dark:hover:bg-emerald-900/50 cursor-pointer"
+            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold grad-surface-emerald border text-emerald-900 dark:text-emerald-200 hover:brightness-95 dark:hover:brightness-110 transition-all cursor-pointer"
           >
             <Plus className="w-3.5 h-3.5" />
             Add Officer
@@ -299,7 +299,7 @@ export function AdminOfficeEditor({
             <div
               key={off.id || idx}
               className={`p-3.5 rounded-xl border border-stone-200 dark:border-zinc-800 space-y-2.5 ${
-                idx % 2 === 0 ? 'bg-white dark:bg-zinc-900' : 'bg-[var(--app-surface-2)]'
+                idx % 2 === 0 ? 'portal-surface-gradient' : 'card-surface-gradient-alt'
               }`}
             >
               <div className="flex items-center justify-between">

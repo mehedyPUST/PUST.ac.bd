@@ -83,12 +83,12 @@ export function ShareProfileModal({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-md bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800 shadow-2xl overflow-hidden"
+        className="w-full max-w-md modal-surface-gradient rounded-2xl border border-zinc-200 dark:border-zinc-800 shadow-2xl overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="px-5 py-4 border-b border-zinc-200 dark:border-zinc-800 bg-[var(--app-surface-2)] flex items-center justify-between gap-3">
+        <div className="px-5 py-4 border-b border-teal-200/70 dark:border-teal-800/40 grad-surface-teal flex items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <QrCode className="w-4 h-4 text-pust-700 dark:text-emerald-400" />
+            <QrCode className="w-4 h-4 text-teal-700 dark:text-teal-300" />
             <h2 id="share-profile-title" className="font-serif text-lg font-medium text-zinc-900 dark:text-zinc-100">
               Share Profile &amp; Contact QR
             </h2>
@@ -97,22 +97,22 @@ export function ShareProfileModal({
             type="button"
             onClick={onClose}
             aria-label="Close share dialog"
-            className="p-1.5 rounded-lg text-zinc-500 dark:text-zinc-400 hover:bg-zinc-200/80 dark:hover:bg-zinc-800 hover:text-zinc-900 dark:hover:text-zinc-100 cursor-pointer"
+            className="p-1.5 rounded-lg text-zinc-500 dark:text-zinc-400 hover:bg-black/10 dark:hover:bg-white/10 hover:text-zinc-900 dark:hover:text-zinc-100 cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
         <div className="p-5 space-y-4">
-          <div className="p-4 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-[var(--app-surface-2)] space-y-1">
-            <p className="font-mono text-[11px] uppercase tracking-wider text-pust-800 dark:text-emerald-400 font-semibold">
+          <div className="p-4 rounded-xl border grad-surface-violet space-y-1">
+            <p className="font-mono text-[11px] uppercase tracking-wider text-violet-700 dark:text-violet-300 font-semibold">
               {department.code} · {roleCategory}
             </p>
             <p className="font-serif text-lg font-medium text-zinc-900 dark:text-zinc-100">{person.name}</p>
             <p className="text-xs text-zinc-600 dark:text-zinc-400">{person.designation}</p>
           </div>
 
-          <div className="p-4 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-[var(--app-bg)] flex flex-col items-center gap-3 text-center">
+          <div className="p-4 rounded-xl border border-zinc-200 dark:border-zinc-800 card-surface-gradient-alt flex flex-col items-center gap-3 text-center">
             {qrGenerated ? (
               <>
                 <div
@@ -135,7 +135,7 @@ export function ShareProfileModal({
                   <button
                     type="button"
                     onClick={handleDownloadQrSvg}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 hover:border-pust-700 dark:hover:border-emerald-500 hover:text-pust-800 dark:hover:text-emerald-400 cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-zinc-300 dark:border-zinc-700 portal-surface-gradient text-zinc-800 dark:text-zinc-200 hover:border-teal-500/70 dark:hover:border-teal-400 hover:text-teal-800 dark:hover:text-teal-300 transition-colors cursor-pointer"
                   >
                     <Download className="w-3.5 h-3.5" />
                     Save QR (.svg)
@@ -143,7 +143,7 @@ export function ShareProfileModal({
                   <button
                     type="button"
                     onClick={() => setQrGenerated(true)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-zinc-700 dark:text-zinc-200 hover:border-pust-700 dark:hover:border-emerald-500 hover:text-pust-800 dark:hover:text-emerald-400 cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-zinc-300 dark:border-zinc-700 portal-surface-gradient text-zinc-700 dark:text-zinc-200 hover:border-teal-500/70 dark:hover:border-teal-400 hover:text-teal-800 dark:hover:text-teal-300 transition-colors cursor-pointer"
                   >
                     <RefreshCw className="w-3.5 h-3.5" />
                     Regenerate QR
@@ -154,7 +154,7 @@ export function ShareProfileModal({
               <button
                 type="button"
                 onClick={() => setQrGenerated(true)}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-xs font-semibold bg-pust-700 text-white hover:bg-pust-800 cursor-pointer"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-xs font-semibold btn-primary-sheen text-white cursor-pointer"
               >
                 <QrCode className="w-4 h-4" />
                 Generate QR Code
@@ -177,7 +177,7 @@ export function ShareProfileModal({
               <button
                 type="button"
                 onClick={handleCopyLink}
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-pust-700 text-white hover:bg-pust-800 cursor-pointer whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold btn-primary-sheen text-white cursor-pointer whitespace-nowrap shrink-0"
               >
                 {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                 {copied ? 'Copied' : 'Copy'}
@@ -189,7 +189,7 @@ export function ShareProfileModal({
             <button
               type="button"
               onClick={() => downloadPersonVCard(person, department, fullUrl)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 hover:border-pust-700 dark:hover:border-emerald-500 hover:text-pust-800 dark:hover:text-emerald-400 cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium border border-zinc-300 dark:border-zinc-700 card-surface-gradient-alt text-zinc-800 dark:text-zinc-200 hover:border-teal-500/70 dark:hover:border-teal-400 hover:text-teal-800 dark:hover:text-teal-300 transition-colors cursor-pointer whitespace-nowrap"
             >
               <Download className="w-3.5 h-3.5" />
               Save Contact (.vcf)
@@ -197,7 +197,7 @@ export function ShareProfileModal({
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 rounded-lg text-xs font-semibold bg-zinc-100 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 hover:bg-zinc-200 dark:hover:bg-zinc-700 cursor-pointer"
+              className="px-4 py-2 rounded-lg text-xs font-semibold border border-zinc-300 dark:border-zinc-700 card-surface-gradient-alt text-zinc-800 dark:text-zinc-200 hover:border-amber-500/70 dark:hover:border-amber-400 transition-colors cursor-pointer"
             >
               Done
             </button>

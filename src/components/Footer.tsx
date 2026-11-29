@@ -62,10 +62,12 @@ export function Footer({ onNavigate }: FooterProps) {
         {/* About PUST */}
         <div className="lg:col-span-4 space-y-3">
           <div className="flex items-center gap-3">
-            <PustCrest size={42} variant="light" className="shrink-0" />
+            <span className="shrink-0 rounded-lg border border-white/15 bg-white/[0.06] p-1.5 flex items-center justify-center">
+              <PustCrest size={38} variant="light" className="shrink-0" />
+            </span>
             <div>
               {profile && (
-                <p className="text-xs font-semibold uppercase tracking-widest text-gold-300">
+                <p className="text-xs font-semibold uppercase tracking-widest text-amber-300">
                   {footerConfig.tagline}
                 </p>
               )}
@@ -75,7 +77,7 @@ export function Footer({ onNavigate }: FooterProps) {
             </div>
           </div>
           {profile ? (
-            <p className="text-sm text-slate-200 leading-relaxed text-left">{resolvedDescription}</p>
+            <p className="text-sm text-zinc-200 leading-relaxed text-left">{resolvedDescription}</p>
           ) : loadingData ? (
             <div className="space-y-2 py-1">
               <div className="h-3 w-5/6 rounded bg-white/10 animate-pulse" />
@@ -95,14 +97,14 @@ export function Footer({ onNavigate }: FooterProps) {
             />
           </div>
           {profile && footerConfig.socialLinks.length > 0 && (
-            <div className="pt-2 flex flex-wrap gap-4 text-xs text-slate-200">
+            <div className="pt-2 flex flex-wrap gap-4 text-xs text-zinc-200">
               {footerConfig.socialLinks.map((social) => (
                 <a
                   key={`${social.label}-${social.url}`}
                   href={social.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="hover:text-gold-300 hover:underline underline-offset-4 transition-colors"
+                  className="hover:text-amber-300 hover:underline underline-offset-4 transition-colors"
                 >
                   {social.label}
                 </a>
@@ -116,7 +118,7 @@ export function Footer({ onNavigate }: FooterProps) {
 
         {/* Quick Links & About */}
         <div className="lg:col-span-2 space-y-2 text-sm">
-          <p className="text-xs font-semibold uppercase tracking-widest text-gold-300 mb-2">
+          <p className="text-xs font-semibold uppercase tracking-widest text-amber-300 mb-2">
             Quick Links
           </p>
           <ul className="space-y-1.5 text-xs sm:text-sm">
@@ -125,7 +127,7 @@ export function Footer({ onNavigate }: FooterProps) {
                 <Link
                   href={item.route}
                   onClick={(e) => handleLinkClick(e, item.route)}
-                  className="text-slate-200 hover:text-white hover:underline underline-offset-4 transition-colors"
+                  className="text-zinc-200 hover:text-white hover:underline underline-offset-4 transition-colors"
                 >
                   {item.label}
                 </Link>
@@ -136,7 +138,7 @@ export function Footer({ onNavigate }: FooterProps) {
 
         {/* Administration & Governance */}
         <div className="lg:col-span-2 space-y-2 text-sm">
-          <p className="text-xs font-semibold uppercase tracking-widest text-gold-300 mb-2">
+          <p className="text-xs font-semibold uppercase tracking-widest text-amber-300 mb-2">
             Governance &amp; Admin
           </p>
           <ul className="space-y-1.5 text-xs sm:text-sm">
@@ -145,7 +147,7 @@ export function Footer({ onNavigate }: FooterProps) {
                 <Link
                   href={item.route}
                   onClick={(e) => handleLinkClick(e, item.route)}
-                  className="text-slate-200 hover:text-white hover:underline underline-offset-4 transition-colors"
+                  className="text-zinc-200 hover:text-white hover:underline underline-offset-4 transition-colors"
                 >
                   {item.label}
                 </Link>
@@ -156,7 +158,7 @@ export function Footer({ onNavigate }: FooterProps) {
 
         {/* Academic & Student Services */}
         <div className="lg:col-span-2 space-y-2 text-sm">
-          <p className="text-xs font-semibold uppercase tracking-widest text-gold-300 mb-2">
+          <p className="text-xs font-semibold uppercase tracking-widest text-amber-300 mb-2">
             Digital Services
           </p>
           <ul className="space-y-1.5 text-xs sm:text-sm">
@@ -165,7 +167,7 @@ export function Footer({ onNavigate }: FooterProps) {
                 <Link
                   href={item.route}
                   onClick={(e) => handleLinkClick(e, item.route)}
-                  className="text-slate-200 hover:text-white hover:underline underline-offset-4 transition-colors"
+                  className="text-zinc-200 hover:text-white hover:underline underline-offset-4 transition-colors"
                 >
                   {item.label}
                 </Link>
@@ -175,13 +177,13 @@ export function Footer({ onNavigate }: FooterProps) {
         </div>
 
         {/* Contact Information */}
-        <div className="lg:col-span-2 space-y-2 text-xs text-slate-200">
-          <p className="text-xs font-semibold uppercase tracking-widest text-gold-300 mb-2">
+        <div className="lg:col-span-2 space-y-2 text-xs text-zinc-200">
+          <p className="text-xs font-semibold uppercase tracking-widest text-amber-300 mb-2">
             Contact
           </p>
           {profile ? (
             <>
-              <p className="leading-relaxed text-slate-200 text-left">
+              <p className="leading-relaxed text-zinc-200 text-left">
                 {footerConfig.addressLines.map((line, idx) => (
                   <span key={`${line}-${idx}`}>
                     {idx > 0 && <br />}
@@ -197,14 +199,14 @@ export function Footer({ onNavigate }: FooterProps) {
                   {c.label}:{' '}
                   <a
                     href={`tel:${c.phone.replace(/\s+/g, '')}`}
-                    className="hover:text-gold-300 transition-colors"
+                    className="hover:text-amber-300 transition-colors"
                   >
                     {c.phone}
                   </a>
                   <br />
                   <a
                     href={`mailto:${c.email}`}
-                    className="hover:text-gold-300 underline decoration-slate-400 hover:decoration-gold-300 transition-colors break-all"
+                    className="hover:text-amber-300 underline decoration-zinc-400 hover:decoration-amber-300 transition-colors break-all"
                   >
                     {c.email}
                   </a>
@@ -212,7 +214,7 @@ export function Footer({ onNavigate }: FooterProps) {
               ))}
             </>
           ) : (
-            <p className="text-slate-300 text-left">
+            <p className="text-zinc-300 text-left">
               {loadingData ? 'Loading directory contacts...' : 'Contact directory unavailable.'}
             </p>
           )}

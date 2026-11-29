@@ -623,8 +623,8 @@ export function GlobalSearchBar({
           }
           className={`w-full pl-8 pr-8 text-xs rounded-lg border transition-colors focus:outline-none ${
             variant === 'desktop'
-              ? 'py-1.5 bg-white dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 border-white dark:border-zinc-700 shadow-xs focus:ring-2 focus:ring-white/30 dark:focus:ring-emerald-500/40'
-              : 'py-2 bg-[var(--app-surface-2)] text-slate-900 dark:text-zinc-100 placeholder:text-slate-500 dark:placeholder:text-zinc-400 border-stone-300 dark:border-zinc-700 focus:bg-white dark:focus:bg-zinc-900 focus:border-pust-700 dark:focus:border-emerald-500'
+              ? 'py-1.5 portal-surface-gradient text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 border-stone-200 dark:border-zinc-700 shadow-xs focus:border-amber-500 dark:focus:border-amber-400 focus:ring-2 focus:ring-white/30 dark:focus:ring-amber-500/30'
+              : 'py-2 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 placeholder:text-slate-500 dark:placeholder:text-zinc-400 border-stone-300 dark:border-zinc-700 focus:bg-white dark:focus:bg-zinc-900 focus:border-amber-600 dark:focus:border-amber-400'
           }`}
         />
 
@@ -660,14 +660,14 @@ export function GlobalSearchBar({
             id={listboxId}
             role="listbox"
             aria-label="Site-wide search results"
-            className={`absolute z-50 mt-2 rounded-xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-xl dark:shadow-2xl overflow-hidden ${
+            className={`absolute z-50 mt-2 rounded-xl border border-stone-200 dark:border-zinc-800 drawer-surface-gradient shadow-xl dark:shadow-2xl overflow-hidden ${
               variant === 'desktop'
                 ? 'right-0 w-[min(92vw,480px)]'
                 : 'left-0 right-0 w-full'
             }`}
           >
-            <div className="px-3.5 py-2 border-b border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] flex items-center justify-between gap-2">
-              <span className="font-mono text-[10px] uppercase tracking-widest text-pust-700 dark:text-emerald-400">
+            <div className="px-3.5 py-2 border-b border-stone-200 dark:border-zinc-800 card-surface-gradient-alt flex items-center justify-between gap-2">
+              <span className="font-mono text-[10px] uppercase tracking-widest text-amber-800 dark:text-amber-300 font-semibold">
                 {query.trim() ? `Matches for "${query.trim()}"` : 'Quick Academic & Campus Access'}
               </span>
               <span className="font-mono text-[10px] text-slate-500 dark:text-zinc-400 tabular-nums">
@@ -690,7 +690,7 @@ export function GlobalSearchBar({
                         navigateTo('/academics/departments');
                         onActionComplete?.();
                       }}
-                      className="px-3 py-1.5 rounded-lg text-xs font-medium border border-stone-200 dark:border-zinc-700 text-pust-800 dark:text-emerald-300 hover:bg-pust-50 dark:hover:bg-zinc-800 cursor-pointer"
+                      className="px-3 py-1.5 rounded-lg text-xs font-medium portal-surface-gradient border border-stone-200 dark:border-zinc-700 text-amber-800 dark:text-amber-300 hover:border-amber-500/70 cursor-pointer"
                     >
                       Browse 21 Departments
                     </button>
@@ -701,7 +701,7 @@ export function GlobalSearchBar({
                         navigateTo('/notices');
                         onActionComplete?.();
                       }}
-                      className="px-3 py-1.5 rounded-lg text-xs font-medium border border-stone-200 dark:border-zinc-700 text-pust-800 dark:text-emerald-300 hover:bg-pust-50 dark:hover:bg-zinc-800 cursor-pointer"
+                      className="px-3 py-1.5 rounded-lg text-xs font-medium portal-surface-gradient border border-stone-200 dark:border-zinc-700 text-amber-800 dark:text-amber-300 hover:border-amber-500/70 cursor-pointer"
                     >
                       All Official Notices
                     </button>
@@ -756,7 +756,7 @@ export function GlobalSearchBar({
                           onMouseEnter={() => setActiveIndex(itemIdx)}
                           onClick={() => selectEntry(entry)}
                           className={`w-full text-left px-3.5 py-2 flex items-start gap-2.5 transition-colors cursor-pointer ${
-                            isActive ? 'bg-pust-50/80 dark:bg-emerald-950/60' : 'hover:bg-slate-50 dark:hover:bg-zinc-800/70'
+                            isActive ? 'grad-surface-amber' : 'hover:bg-black/[0.03] dark:hover:bg-white/[0.04]'
                           }`}
                         >
                           <span className="mt-0.5">{renderIcon(entry.group)}</span>
@@ -770,7 +770,7 @@ export function GlobalSearchBar({
                           </div>
                           <ArrowRight
                             className={`w-3.5 h-3.5 mt-1 shrink-0 transition-colors ${
-                              isActive ? 'text-pust-800 dark:text-emerald-400' : 'text-slate-300 dark:text-zinc-600'
+                              isActive ? 'text-amber-700 dark:text-amber-300' : 'text-slate-300 dark:text-zinc-600'
                             }`}
                           />
                         </button>
@@ -781,7 +781,7 @@ export function GlobalSearchBar({
               )}
             </div>
 
-            <div className="px-3.5 py-2 border-t border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono text-slate-500 dark:text-zinc-400">
+            <div className="px-3.5 py-2 border-t border-stone-200 dark:border-zinc-800 card-surface-gradient-alt flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono text-slate-500 dark:text-zinc-400">
               <span className="inline-flex items-center gap-2">
                 <span className="inline-flex items-center gap-1">
                   <Building2 className="w-3 h-3" /> Depts

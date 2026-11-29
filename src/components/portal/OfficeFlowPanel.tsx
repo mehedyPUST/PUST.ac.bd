@@ -184,7 +184,7 @@ export function OfficeFlowPanel({ user, onOpenTab }: OfficeFlowPanelProps) {
 
   if (loading && !overview) {
     return (
-      <div className="bg-white dark:bg-slate-900 rounded-lg border border-stone-200 dark:border-slate-800 p-6 shadow-xs">
+      <div className="portal-surface-gradient rounded-lg border border-stone-200 dark:border-zinc-800 p-6 shadow-2xs">
         <PortalRecordsSkeleton rows={4} />
       </div>
     );
@@ -193,18 +193,18 @@ export function OfficeFlowPanel({ user, onOpenTab }: OfficeFlowPanelProps) {
   return (
     <div className="space-y-6">
       {/* Header Banner */}
-      <div className="bg-white dark:bg-slate-900 rounded-lg border border-stone-200 dark:border-slate-800 p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div className="portal-surface-gradient rounded-lg border border-stone-200 dark:border-zinc-800 p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-2xs">
         <div className="space-y-1">
-          <p className="font-mono text-xs uppercase tracking-widest text-pust-800 dark:text-gold-300 flex items-center gap-1.5 text-left">
+          <p className="font-mono text-xs uppercase tracking-widest text-amber-700 dark:text-amber-300 flex items-center gap-1.5 text-left">
             <Workflow className="w-3.5 h-3.5 shrink-0" />
             Automated Cross-Office Orchestration
           </p>
-          <h2 className="font-serif text-2xl font-medium text-slate-900 dark:text-slate-100">
+          <h2 className="font-serif text-2xl font-medium text-slate-900 dark:text-zinc-100">
             {user.role === 'student'
               ? 'Automated Campus Clearance & Service Readiness'
               : 'Automated Office Flow & Batch Queue Center'}
           </h2>
-          <p className="text-sm text-slate-600 dark:text-slate-300 max-w-2xl text-left">
+          <p className="text-sm text-slate-600 dark:text-zinc-300 max-w-2xl text-left">
             {user.role === 'student'
               ? 'Live prerequisite checks across Residential Hall, Central Library, Proctorial Standing, Examinations, and 4-Office Graduation Clearances.'
               : 'Evaluate live inter-office prerequisites, advance eligible approvals in one click, or run an automated sweep across your authorized queues.'}
@@ -216,7 +216,7 @@ export function OfficeFlowPanel({ user, onOpenTab }: OfficeFlowPanelProps) {
             type="button"
             onClick={refresh}
             disabled={loading}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-lg border border-stone-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:border-pust-700 dark:hover:border-gold-400 hover:text-pust-800 dark:hover:text-gold-300 disabled:opacity-50 cursor-pointer whitespace-nowrap"
+            className="card-surface-gradient-alt inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-lg border border-stone-300 dark:border-zinc-700 text-slate-700 dark:text-zinc-200 hover:border-amber-500 dark:hover:border-amber-400 hover:text-amber-800 dark:hover:text-amber-300 disabled:opacity-50 cursor-pointer whitespace-nowrap"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
             Refresh State
@@ -227,7 +227,7 @@ export function OfficeFlowPanel({ user, onOpenTab }: OfficeFlowPanelProps) {
               type="button"
               onClick={handleRunSweep}
               disabled={sweeping || (overview?.counts.ready ?? 0) === 0}
-              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-lg bg-pust-700 text-white hover:bg-pust-800 disabled:opacity-45 cursor-pointer whitespace-nowrap"
+              className="btn-primary-sheen inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-lg text-white disabled:opacity-45 cursor-pointer whitespace-nowrap"
             >
               <Play className="w-3.5 h-3.5" />
               {sweeping
@@ -239,14 +239,14 @@ export function OfficeFlowPanel({ user, onOpenTab }: OfficeFlowPanelProps) {
       </div>
 
       {error && (
-        <div className="p-3.5 rounded-xl border border-red-200 dark:border-red-800 bg-red-50 dark:bg-red-950/40 text-sm text-red-900 dark:text-red-200 flex items-start gap-2.5">
-          <AlertCircle className="w-4 h-4 text-red-700 dark:text-red-400 shrink-0 mt-0.5" />
+        <div className="grad-surface-rose p-3.5 rounded-xl border text-sm text-rose-900 dark:text-rose-200 flex items-start gap-2.5">
+          <AlertCircle className="w-4 h-4 text-rose-700 dark:text-rose-400 shrink-0 mt-0.5" />
           <span>{error}</span>
         </div>
       )}
 
       {feedback && (
-        <div className="p-3.5 rounded-xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/40 text-sm text-emerald-900 dark:text-emerald-200 flex items-start gap-2.5">
+        <div className="grad-surface-emerald p-3.5 rounded-xl border text-sm text-emerald-900 dark:text-emerald-200 flex items-start gap-2.5">
           <CheckCircle2 className="w-4 h-4 text-emerald-700 dark:text-emerald-400 shrink-0 mt-0.5" />
           <span>{feedback}</span>
         </div>
@@ -320,18 +320,18 @@ export function OfficeFlowPanel({ user, onOpenTab }: OfficeFlowPanelProps) {
                 key={card.title}
                 className={`rounded-lg border p-5 flex flex-col justify-between gap-4 ${
                   card.passed
-                    ? 'bg-white dark:bg-slate-900 border-stone-200 dark:border-slate-800'
-                    : 'bg-[#F4F4F5] dark:bg-amber-950/20 border-amber-300/80 dark:border-amber-800/70'
+                    ? 'portal-surface-gradient border-stone-200 dark:border-zinc-800'
+                    : 'grad-surface-amber'
                 }`}
               >
                 <div className="space-y-2">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-serif text-base font-medium text-slate-900 dark:text-slate-100">
+                    <span className="font-serif text-base font-medium text-slate-900 dark:text-zinc-100">
                       {card.title}
                     </span>
                     <span
                       className={`inline-flex items-center gap-1 font-mono text-[11px] font-semibold whitespace-nowrap shrink-0 ${
-                        card.passed ? 'text-emerald-800 dark:text-emerald-400' : 'text-amber-800 dark:text-amber-300'
+                        card.passed ? 'text-emerald-700 dark:text-emerald-400' : 'text-amber-700 dark:text-amber-300'
                       }`}
                     >
                       {card.passed ? (
@@ -342,13 +342,13 @@ export function OfficeFlowPanel({ user, onOpenTab }: OfficeFlowPanelProps) {
                       {card.passed ? 'CLEARED' : 'ACTION NEEDED'}
                     </span>
                   </div>
-                  <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed text-left">{card.detail}</p>
+                  <p className="text-xs text-slate-600 dark:text-zinc-300 leading-relaxed text-left">{card.detail}</p>
                 </div>
 
                 <button
                   type="button"
                   onClick={() => onOpenTab(card.tab)}
-                  className="inline-flex items-center justify-between gap-2 px-3 py-2 text-xs font-medium rounded-lg border border-stone-300 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800 text-slate-800 dark:text-slate-200 hover:border-pust-700 dark:hover:border-gold-400 hover:text-pust-800 dark:hover:text-gold-300 cursor-pointer"
+                  className="card-surface-gradient-alt inline-flex items-center justify-between gap-2 px-3 py-2 text-xs font-medium rounded-lg border border-stone-300 dark:border-zinc-700 text-slate-800 dark:text-zinc-200 hover:border-amber-500 dark:hover:border-amber-400 hover:text-amber-800 dark:hover:text-amber-300 cursor-pointer"
                 >
                   <span>{card.cta}</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -364,35 +364,35 @@ export function OfficeFlowPanel({ user, onOpenTab }: OfficeFlowPanelProps) {
         <>
           {/* KPI Strip */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
-            <div className="bg-white dark:bg-slate-900 rounded-lg border border-stone-200 dark:border-slate-800 p-4">
-              <p className="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 text-left">
+            <div className="grad-surface-blue rounded-lg border p-4">
+              <p className="font-mono text-[11px] uppercase tracking-wider text-blue-800 dark:text-blue-300 text-left">
                 Total Active Items
               </p>
-              <p className="font-serif text-2xl font-medium text-slate-900 dark:text-slate-100 mt-1 tabular-nums text-left">
+              <p className="font-serif text-2xl font-medium text-slate-900 dark:text-zinc-100 mt-1 tabular-nums text-left">
                 {overview.counts.total}
               </p>
             </div>
-            <div className="bg-white dark:bg-slate-900 rounded-lg border border-stone-200 dark:border-slate-800 p-4">
-              <p className="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 text-left">
+            <div className="grad-surface-emerald rounded-lg border p-4">
+              <p className="font-mono text-[11px] uppercase tracking-wider text-emerald-800 dark:text-emerald-300 text-left">
                 Auto-Ready
               </p>
-              <p className="font-serif text-2xl font-medium text-emerald-800 dark:text-emerald-400 mt-1 tabular-nums text-left">
+              <p className="font-serif text-2xl font-medium text-emerald-800 dark:text-emerald-200 mt-1 tabular-nums text-left">
                 {overview.counts.ready}
               </p>
             </div>
-            <div className="bg-white dark:bg-slate-900 rounded-lg border border-stone-200 dark:border-slate-800 p-4">
-              <p className="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 text-left">
+            <div className="grad-surface-amber rounded-lg border p-4">
+              <p className="font-mono text-[11px] uppercase tracking-wider text-amber-800 dark:text-amber-300 text-left">
                 Held by Checks
               </p>
-              <p className="font-serif text-2xl font-medium text-amber-800 dark:text-amber-300 mt-1 tabular-nums text-left">
+              <p className="font-serif text-2xl font-medium text-amber-800 dark:text-amber-200 mt-1 tabular-nums text-left">
                 {overview.counts.held}
               </p>
             </div>
-            <div className="bg-white dark:bg-slate-900 rounded-lg border border-stone-200 dark:border-slate-800 p-4">
-              <p className="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 text-left">
+            <div className="grad-surface-violet rounded-lg border p-4">
+              <p className="font-mono text-[11px] uppercase tracking-wider text-violet-800 dark:text-violet-300 text-left">
                 Manual Desk Review
               </p>
-              <p className="font-serif text-2xl font-medium text-slate-900 dark:text-slate-100 mt-1 tabular-nums text-left">
+              <p className="font-serif text-2xl font-medium text-violet-900 dark:text-violet-200 mt-1 tabular-nums text-left">
                 {overview.counts.manual}
               </p>
             </div>
@@ -400,42 +400,42 @@ export function OfficeFlowPanel({ user, onOpenTab }: OfficeFlowPanelProps) {
 
           {/* Sweep Execution Report */}
           {sweepReport && (
-            <div className="bg-white dark:bg-slate-900 rounded-lg border border-pust-700/35 dark:border-gold-400/35 p-5 space-y-3">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 dark:border-slate-800 pb-3">
+            <div className="grad-surface-violet rounded-lg border p-5 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-violet-200/80 dark:border-violet-500/25 pb-3">
                 <div>
-                  <p className="font-mono text-[11px] uppercase tracking-wider text-pust-800 dark:text-gold-300 text-left">
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-violet-800 dark:text-violet-300 text-left">
                     Sweep Execution Report · {new Date(sweepReport.ranAt).toLocaleTimeString('en-US')}
                   </p>
-                  <h3 className="font-serif text-lg font-medium text-slate-900 dark:text-slate-100">
+                  <h3 className="font-serif text-lg font-medium text-slate-900 dark:text-zinc-100">
                     {sweepReport.processedCount} Advanced · {sweepReport.heldCount} Held
                   </h3>
                 </div>
                 <button
                   type="button"
                   onClick={() => setSweepReport(null)}
-                  className="text-xs text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 cursor-pointer"
+                  className="text-xs text-slate-500 dark:text-zinc-400 hover:text-slate-800 dark:hover:text-zinc-200 cursor-pointer"
                 >
                   Dismiss Report
                 </button>
               </div>
               {sweepReport.actions.length === 0 ? (
-                <p className="text-xs text-slate-600 dark:text-slate-300 text-left">
+                <p className="text-xs text-slate-600 dark:text-zinc-300 text-left">
                   No automated items required processing during this sweep.
                 </p>
               ) : (
-                <div className="divide-y divide-stone-200 dark:divide-slate-800 rounded-xl border border-stone-200 dark:border-slate-800 overflow-hidden text-xs">
+                <div className="divide-y divide-stone-200 dark:divide-zinc-800 rounded-xl border border-stone-200 dark:border-zinc-800 overflow-hidden text-xs">
                   {sweepReport.actions.map((act, idx) => (
                     <div
                       key={`${act.flowType}-${idx}`}
-                      className="px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 bg-white dark:bg-slate-900"
+                      className="portal-surface-gradient px-4 py-2.5 flex flex-wrap items-center justify-between gap-2"
                     >
                       <div className="min-w-0">
-                        <p className="font-medium text-slate-900 dark:text-slate-100 truncate text-left">{act.target}</p>
-                        <p className="text-slate-600 dark:text-slate-300 text-left">{act.detail}</p>
+                        <p className="font-medium text-slate-900 dark:text-zinc-100 truncate text-left">{act.target}</p>
+                        <p className="text-slate-600 dark:text-zinc-300 text-left">{act.detail}</p>
                       </div>
                       <span
                         className={`font-mono text-[11px] font-semibold uppercase whitespace-nowrap shrink-0 ${
-                          act.outcome === 'processed' ? 'text-emerald-800 dark:text-emerald-400' : 'text-amber-800 dark:text-amber-300'
+                          act.outcome === 'processed' ? 'text-emerald-700 dark:text-emerald-400' : 'text-amber-700 dark:text-amber-300'
                         }`}
                       >
                         {act.outcome}
@@ -448,9 +448,9 @@ export function OfficeFlowPanel({ user, onOpenTab }: OfficeFlowPanelProps) {
           )}
 
           {/* Unified Cross-Office Queue */}
-          <div className="bg-white dark:bg-slate-900 rounded-lg border border-stone-200 dark:border-slate-800 p-6 space-y-4">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-stone-200 dark:border-slate-800 pb-4">
-              <div className="inline-flex flex-wrap gap-1 p-1 rounded-lg bg-[#F4F4F5] dark:bg-slate-800 border border-stone-200/80 dark:border-slate-700">
+          <div className="portal-surface-gradient rounded-lg border border-stone-200 dark:border-zinc-800 p-6 space-y-4 shadow-2xs">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-stone-200 dark:border-zinc-800 pb-4">
+              <div className="card-surface-gradient-alt inline-flex flex-wrap gap-1 p-1 rounded-lg border border-stone-200/80 dark:border-zinc-700">
                 {(
                   [
                     { id: 'all', label: `All (${overview.counts.total})` },
@@ -465,8 +465,8 @@ export function OfficeFlowPanel({ user, onOpenTab }: OfficeFlowPanelProps) {
                     onClick={() => setFilterMode(tab.id)}
                     className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap tabular-nums ${
                       filterMode === tab.id
-                        ? 'bg-pust-700 text-white shadow-xs'
-                        : 'text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white'
+                        ? 'btn-primary-sheen text-white shadow-2xs'
+                        : 'text-slate-600 dark:text-zinc-300 hover:text-slate-950 dark:hover:text-white'
                     }`}
                   >
                     {tab.label}
@@ -475,13 +475,13 @@ export function OfficeFlowPanel({ user, onOpenTab }: OfficeFlowPanelProps) {
               </div>
 
               <div className="relative">
-                <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                <Search className="w-3.5 h-3.5 text-slate-400 dark:text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
                   type="search"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Filter by student, ID, or office..."
-                  className="w-full md:w-64 pl-8 pr-3 py-1.5 text-xs rounded-lg border border-stone-300 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:border-pust-700 dark:focus:border-gold-400 focus:outline-none"
+                  className="w-full md:w-64 pl-8 pr-3 py-1.5 text-xs rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:border-amber-600 dark:focus:border-amber-400 focus:outline-none"
                 />
               </div>
             </div>
@@ -489,35 +489,35 @@ export function OfficeFlowPanel({ user, onOpenTab }: OfficeFlowPanelProps) {
             {filteredQueue.length === 0 ? (
               <div className="py-10 text-center space-y-1.5">
                 <CheckCircle2 className="w-7 h-7 text-emerald-700 dark:text-emerald-400 mx-auto" />
-                <p className="font-serif text-lg text-slate-900 dark:text-slate-100">Office Flow Queue Clear</p>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <p className="font-serif text-lg text-slate-900 dark:text-zinc-100">Office Flow Queue Clear</p>
+                <p className="text-xs text-slate-500 dark:text-zinc-400">
                   No pending cross-office items match the selected filter for your role scope.
                 </p>
               </div>
             ) : (
-              <div className="divide-y divide-stone-200 dark:divide-slate-800 rounded-xl border border-stone-200 dark:border-slate-800 overflow-hidden">
+              <div className="divide-y divide-stone-200 dark:divide-zinc-800 rounded-xl border border-stone-200 dark:border-zinc-800 overflow-hidden">
                 {filteredQueue.map((item) => {
                   const isBusy = busyId === item.id;
                   return (
                     <div
                       key={item.id}
-                      className="p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-white dark:bg-slate-900 hover:bg-[#F4F4F5] dark:hover:bg-slate-800/70 transition-colors"
+                      className="p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4 hover:bg-amber-50/40 dark:hover:bg-zinc-800/50 transition-colors"
                     >
                       <div className="space-y-1 min-w-0">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-pust-800 dark:text-gold-300">
+                          <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-amber-700 dark:text-amber-300">
                             {item.officeLabel}
                           </span>
-                          <span className="text-stone-300 dark:text-slate-600">·</span>
-                          <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400">{item.stage}</span>
-                          <span className="text-stone-300 dark:text-slate-600">·</span>
+                          <span className="text-stone-300 dark:text-zinc-600">·</span>
+                          <span className="font-mono text-[11px] text-slate-500 dark:text-zinc-400">{item.stage}</span>
+                          <span className="text-stone-300 dark:text-zinc-600">·</span>
                           <span
                             className={`inline-flex items-center gap-1 font-mono text-[11px] font-semibold uppercase ${
                               item.eligibility === 'ready'
-                                ? 'text-emerald-800 dark:text-emerald-400'
+                                ? 'text-emerald-700 dark:text-emerald-400'
                                 : item.eligibility === 'held'
-                                ? 'text-amber-800 dark:text-amber-300'
-                                : 'text-slate-600 dark:text-slate-400'
+                                ? 'text-amber-700 dark:text-amber-300'
+                                : 'text-slate-600 dark:text-zinc-400'
                             }`}
                           >
                             {item.eligibility === 'ready'
@@ -527,11 +527,11 @@ export function OfficeFlowPanel({ user, onOpenTab }: OfficeFlowPanelProps) {
                               : 'Manual Review'}
                           </span>
                         </div>
-                        <p className="font-medium text-sm text-slate-900 dark:text-slate-100 text-left">{item.title}</p>
-                        <p className="text-xs text-slate-600 dark:text-slate-300 text-left">{item.subtitle}</p>
+                        <p className="font-medium text-sm text-slate-900 dark:text-zinc-100 text-left">{item.title}</p>
+                        <p className="text-xs text-slate-600 dark:text-zinc-300 text-left">{item.subtitle}</p>
                         <p
                           className={`text-xs text-left ${
-                            item.eligibility === 'held' ? 'text-amber-800 dark:text-amber-300' : 'text-emerald-800 dark:text-emerald-400'
+                            item.eligibility === 'held' ? 'text-amber-700 dark:text-amber-300' : 'text-emerald-700 dark:text-emerald-400'
                           }`}
                         >
                           {item.eligibilityReason}
@@ -542,7 +542,7 @@ export function OfficeFlowPanel({ user, onOpenTab }: OfficeFlowPanelProps) {
                         <button
                           type="button"
                           onClick={() => onOpenTab(item.portalTab)}
-                          className="px-3 py-1.5 text-xs font-medium rounded-lg border border-stone-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:border-pust-700 dark:hover:border-gold-400 hover:text-pust-800 dark:hover:text-gold-300 cursor-pointer whitespace-nowrap"
+                          className="card-surface-gradient-alt px-3 py-1.5 text-xs font-medium rounded-lg border border-stone-300 dark:border-zinc-700 text-slate-700 dark:text-zinc-200 hover:border-amber-500 dark:hover:border-amber-400 hover:text-amber-800 dark:hover:text-amber-300 cursor-pointer whitespace-nowrap"
                         >
                           Open Module
                         </button>
@@ -551,7 +551,7 @@ export function OfficeFlowPanel({ user, onOpenTab }: OfficeFlowPanelProps) {
                             type="button"
                             disabled={isBusy || item.eligibility === 'held'}
                             onClick={() => handleAdvanceSingle(item)}
-                            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-pust-700 text-white hover:bg-pust-800 disabled:opacity-45 cursor-pointer whitespace-nowrap"
+                            className="btn-primary-sheen inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold rounded-lg text-white disabled:opacity-45 cursor-pointer whitespace-nowrap"
                           >
                             <ShieldCheck className="w-3.5 h-3.5" />
                             {isBusy ? 'Processing...' : item.actionLabel}
@@ -569,15 +569,15 @@ export function OfficeFlowPanel({ user, onOpenTab }: OfficeFlowPanelProps) {
 
       {/* Automation Policy Rules Grid */}
       {overview && (
-        <div className="bg-white dark:bg-slate-900 rounded-lg border border-stone-200 dark:border-slate-800 p-6 space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 dark:border-slate-800 pb-3">
+        <div className="portal-surface-gradient rounded-lg border border-stone-200 dark:border-zinc-800 p-6 space-y-4 shadow-2xs">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200 dark:border-zinc-800 pb-3">
             <div className="flex items-center gap-2">
-              <Sliders className="w-4 h-4 text-pust-800 dark:text-gold-300" />
-              <h3 className="font-serif text-lg font-medium text-slate-900 dark:text-slate-100">
+              <Sliders className="w-4 h-4 text-amber-700 dark:text-amber-300" />
+              <h3 className="font-serif text-lg font-medium text-slate-900 dark:text-zinc-100">
                 Institutional Automation Policy Rules
               </h3>
             </div>
-            <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
+            <span className="font-mono text-[11px] text-slate-500 dark:text-zinc-400">
               {user.role === 'admin'
                 ? 'Admin Office may toggle live triggers below'
                 : 'Managed by Central Admin Office'}
@@ -591,11 +591,11 @@ export function OfficeFlowPanel({ user, onOpenTab }: OfficeFlowPanelProps) {
               return (
                 <div
                   key={rule.key}
-                  className="p-4 rounded-xl border border-stone-200 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800/75 flex items-start justify-between gap-4"
+                  className="card-surface-gradient-alt p-4 rounded-xl border border-stone-200 dark:border-zinc-700 flex items-start justify-between gap-4"
                 >
                   <div className="space-y-1">
-                    <p className="text-sm font-medium text-slate-900 dark:text-slate-100 text-left">{rule.label}</p>
-                    <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed text-left">
+                    <p className="text-sm font-medium text-slate-900 dark:text-zinc-100 text-left">{rule.label}</p>
+                    <p className="text-xs text-slate-600 dark:text-zinc-300 leading-relaxed text-left">
                       {rule.description}
                     </p>
                   </div>
@@ -608,8 +608,8 @@ export function OfficeFlowPanel({ user, onOpenTab }: OfficeFlowPanelProps) {
                       aria-pressed={enabled}
                       className={`px-3 py-1 rounded-lg font-mono text-[11px] font-semibold shrink-0 cursor-pointer transition-colors ${
                         enabled
-                          ? 'bg-pust-700 text-white hover:bg-pust-800'
-                          : 'bg-stone-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 hover:bg-stone-300 dark:hover:bg-slate-600'
+                          ? 'btn-primary-sheen text-white'
+                          : 'bg-stone-200 dark:bg-zinc-700 text-slate-700 dark:text-zinc-200 hover:bg-stone-300 dark:hover:bg-zinc-600'
                       }`}
                     >
                       {isSaving ? '...' : enabled ? 'ENABLED' : 'PAUSED'}
@@ -617,7 +617,7 @@ export function OfficeFlowPanel({ user, onOpenTab }: OfficeFlowPanelProps) {
                   ) : (
                     <span
                       className={`font-mono text-[11px] font-semibold shrink-0 ${
-                        enabled ? 'text-emerald-800 dark:text-emerald-400' : 'text-slate-500 dark:text-slate-400'
+                        enabled ? 'text-emerald-700 dark:text-emerald-400' : 'text-slate-500 dark:text-zinc-400'
                       }`}
                     >
                       {enabled ? 'ACTIVE' : 'MANUAL'}
@@ -632,24 +632,24 @@ export function OfficeFlowPanel({ user, onOpenTab }: OfficeFlowPanelProps) {
 
       {/* Recent Automated & Office Activity Feed */}
       {overview && overview.recentAuditLogs.length > 0 && (
-        <div className="bg-white dark:bg-slate-900 rounded-lg border border-stone-200 dark:border-slate-800 p-6 space-y-4">
-          <div className="flex items-center gap-2 border-b border-stone-200 dark:border-slate-800 pb-3">
-            <Activity className="w-4 h-4 text-pust-800 dark:text-gold-300" />
-            <h3 className="font-serif text-lg font-medium text-slate-900 dark:text-slate-100">
+        <div className="portal-surface-gradient rounded-lg border border-stone-200 dark:border-zinc-800 p-6 space-y-4 shadow-2xs">
+          <div className="flex items-center gap-2 border-b border-stone-200 dark:border-zinc-800 pb-3">
+            <Activity className="w-4 h-4 text-violet-700 dark:text-violet-300" />
+            <h3 className="font-serif text-lg font-medium text-slate-900 dark:text-zinc-100">
               Recent Campus Office Activity Feed
             </h3>
           </div>
-          <div className="divide-y divide-stone-200 dark:divide-slate-800 rounded-xl border border-stone-200 dark:border-slate-800 overflow-hidden text-xs">
+          <div className="divide-y divide-stone-200 dark:divide-zinc-800 rounded-xl border border-stone-200 dark:border-zinc-800 overflow-hidden text-xs">
             {overview.recentAuditLogs.slice(0, 8).map((log) => (
               <div
                 key={log.id}
-                className="px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 bg-white dark:bg-slate-900"
+                className="px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 hover:bg-amber-50/40 dark:hover:bg-zinc-800/50 transition-colors"
               >
                 <div className="min-w-0">
-                  <span className="font-medium text-slate-900 dark:text-slate-100">{log.action}</span>
-                  <span className="text-slate-500 dark:text-slate-400"> — {log.target}</span>
+                  <span className="font-medium text-slate-900 dark:text-zinc-100">{log.action}</span>
+                  <span className="text-slate-500 dark:text-zinc-400"> — {log.target}</span>
                 </div>
-                <span className="font-mono text-slate-500 dark:text-slate-400 tabular-nums shrink-0">
+                <span className="font-mono text-slate-500 dark:text-zinc-400 tabular-nums shrink-0">
                   {log.actorName} ({log.actorRole})
                 </span>
               </div>

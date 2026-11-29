@@ -831,7 +831,7 @@ export function DepartmentPeoplePanel({
       {feedback && (
         <div
           role="status"
-          className="px-4 py-3 rounded-xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/40 text-xs font-medium text-emerald-900 dark:text-emerald-200 flex items-center justify-between gap-3"
+          className="px-4 py-3 rounded-xl border grad-surface-emerald text-xs font-medium text-emerald-900 dark:text-emerald-200 flex items-center justify-between gap-3"
         >
           <span className="flex items-center gap-2">
             <CheckCircle2 className="w-4 h-4 text-emerald-700 dark:text-emerald-400 shrink-0" />
@@ -851,7 +851,7 @@ export function DepartmentPeoplePanel({
       {issuedCredentialNotice && (
         <div
           role="status"
-          className="px-4 py-3.5 rounded-xl border border-amber-300 dark:border-amber-800 bg-[#FBF6EE] dark:bg-amber-950/35 text-xs text-amber-950 dark:text-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+          className="px-4 py-3.5 rounded-xl border grad-surface-amber text-xs text-amber-950 dark:text-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
         >
           <div className="space-y-1 min-w-0">
             <p className="font-semibold flex items-center gap-1.5">
@@ -874,7 +874,7 @@ export function DepartmentPeoplePanel({
             <button
               type="button"
               onClick={() => void handleCopyIssuedCredential()}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-amber-300 dark:border-amber-700 bg-white dark:bg-zinc-900 text-xs font-semibold text-amber-950 dark:text-amber-200 hover:border-amber-500 cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border card-surface-gradient-alt border-amber-300 dark:border-amber-700 text-xs font-semibold text-amber-950 dark:text-amber-200 hover:border-amber-500 transition-colors cursor-pointer whitespace-nowrap"
             >
               <Copy className="w-3.5 h-3.5" />
               <span>{copiedCredential ? 'Copied' : 'Copy Credentials'}</span>
@@ -894,16 +894,16 @@ export function DepartmentPeoplePanel({
       {error && (
         <div
           role="alert"
-          className="px-4 py-3 rounded-xl border border-red-200 dark:border-red-900/60 bg-red-50 dark:bg-red-950/40 text-xs font-medium text-red-900 dark:text-red-200 flex items-center justify-between gap-3"
+          className="px-4 py-3 rounded-xl border grad-surface-rose text-xs font-medium text-rose-900 dark:text-rose-200 flex items-center justify-between gap-3"
         >
           <span className="flex items-center gap-2">
-            <AlertTriangle className="w-4 h-4 text-red-700 dark:text-red-400 shrink-0" />
+            <AlertTriangle className="w-4 h-4 text-rose-700 dark:text-rose-400 shrink-0" />
             <span>{error}</span>
           </span>
           <button
             type="button"
             onClick={() => setError(null)}
-            className="text-red-700 dark:text-red-400 hover:text-red-950 dark:hover:text-red-200 cursor-pointer shrink-0"
+            className="text-rose-700 dark:text-rose-400 hover:text-rose-950 dark:hover:text-rose-200 cursor-pointer shrink-0"
             aria-label="Dismiss error"
           >
             <X className="w-4 h-4" />
@@ -912,10 +912,10 @@ export function DepartmentPeoplePanel({
       )}
 
       {/* Header + 4-Column KPI Strip + Segmented Section Switcher */}
-      <div className="bg-white dark:bg-zinc-900 rounded-lg border border-stone-200 dark:border-zinc-800 p-5 sm:p-6 space-y-5">
+      <div className="portal-surface-gradient rounded-lg border border-stone-200 dark:border-zinc-800 shadow-2xs p-5 sm:p-6 space-y-5">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-stone-200 dark:border-zinc-800 pb-4">
           <div className="space-y-1">
-            <p className="font-mono text-[11px] font-semibold text-pust-800 dark:text-emerald-400 uppercase tracking-wider">
+            <p className="font-mono text-[11px] font-semibold text-amber-700 dark:text-amber-300 uppercase tracking-wider">
               Department Account Governance · {deptTitle}
             </p>
             <h2 className="font-serif text-xl sm:text-2xl font-medium text-slate-950 dark:text-zinc-100">
@@ -933,7 +933,7 @@ export function DepartmentPeoplePanel({
               if (activeSection === 'activity') void loadLogs();
             }}
             disabled={loading}
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium border border-stone-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-700 dark:text-zinc-300 hover:border-pust-800 dark:hover:border-emerald-500 hover:text-slate-950 dark:hover:text-zinc-100 transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50 self-start lg:self-auto"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium card-surface-gradient-alt border border-stone-300 dark:border-zinc-700 text-slate-700 dark:text-zinc-200 hover:border-amber-500/70 transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50 self-start lg:self-auto"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
             <span>Refresh {deptCode} Directory</span>
@@ -941,36 +941,36 @@ export function DepartmentPeoplePanel({
         </div>
 
         <dl className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-          <div className="rounded-xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] px-4 py-3">
-            <dt className="text-[11px] font-medium text-slate-600 dark:text-zinc-400">Department Teachers</dt>
-            <dd className="font-mono text-2xl font-semibold text-slate-950 dark:text-zinc-100 tabular-nums mt-0.5">
+          <div className="rounded-xl border grad-surface-amber px-4 py-3">
+            <dt className="text-[11px] font-medium text-amber-800 dark:text-amber-300">Department Teachers</dt>
+            <dd className="font-mono text-2xl font-semibold text-amber-900 dark:text-amber-200 tabular-nums mt-0.5">
               {teachers.length}
             </dd>
             {existingProfilesSummary.total > 0 && (
               <button
                 type="button"
                 onClick={() => setActiveSection('existing-profiles')}
-                className="text-[11px] font-medium text-pust-800 dark:text-emerald-400 hover:underline mt-0.5 cursor-pointer text-left tabular-nums"
+                className="text-[11px] font-medium text-amber-800 dark:text-amber-300 hover:underline mt-0.5 cursor-pointer text-left tabular-nums"
               >
                 {existingProfilesSummary.total} existing profiles ({existingProfilesSummary.unclaimed} unclaimed)
               </button>
             )}
           </div>
-          <div className="rounded-xl border border-stone-200 dark:border-zinc-800 bg-[#FBF6EE] dark:bg-orange-950/30 px-4 py-3">
-            <dt className="text-[11px] font-medium text-slate-600 dark:text-zinc-400">Pending Profile Edits</dt>
-            <dd className="font-mono text-2xl font-semibold text-amber-800 dark:text-amber-300 tabular-nums mt-0.5">
+          <div className="rounded-xl border grad-surface-orange px-4 py-3">
+            <dt className="text-[11px] font-medium text-orange-800 dark:text-orange-300">Pending Profile Edits</dt>
+            <dd className="font-mono text-2xl font-semibold text-orange-900 dark:text-orange-200 tabular-nums mt-0.5">
               {pendingFacultyCount}
             </dd>
           </div>
-          <div className="rounded-xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] px-4 py-3">
-            <dt className="text-[11px] font-medium text-slate-600 dark:text-zinc-400">Department Students</dt>
-            <dd className="font-mono text-2xl font-semibold text-pust-900 dark:text-emerald-400 tabular-nums mt-0.5">
+          <div className="rounded-xl border grad-surface-violet px-4 py-3">
+            <dt className="text-[11px] font-medium text-violet-800 dark:text-violet-300">Department Students</dt>
+            <dd className="font-mono text-2xl font-semibold text-violet-900 dark:text-violet-200 tabular-nums mt-0.5">
               {students.length}
             </dd>
           </div>
-          <div className="rounded-xl border border-stone-200 dark:border-zinc-800 bg-[#F5F7FA] dark:bg-blue-950/30 px-4 py-3">
-            <dt className="text-[11px] font-medium text-slate-600 dark:text-zinc-400">Pending Account Approvals</dt>
-            <dd className="font-mono text-2xl font-semibold text-slate-950 dark:text-zinc-100 tabular-nums mt-0.5">
+          <div className="rounded-xl border grad-surface-emerald px-4 py-3">
+            <dt className="text-[11px] font-medium text-emerald-800 dark:text-emerald-300">Pending Account Approvals</dt>
+            <dd className="font-mono text-2xl font-semibold text-emerald-900 dark:text-emerald-200 tabular-nums mt-0.5">
               {pendingAccountsCount}
             </dd>
           </div>
@@ -978,13 +978,13 @@ export function DepartmentPeoplePanel({
 
         {/* Sub-view Switcher */}
         <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-          <div className="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl bg-stone-100 dark:bg-zinc-800/80 border border-stone-200 dark:border-zinc-700">
+          <div className="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl card-surface-gradient-alt border border-stone-200 dark:border-zinc-700">
             <button
               type="button"
               onClick={() => setActiveSection('teachers')}
-              className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-lg transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                 activeSection === 'teachers'
-                  ? 'bg-white dark:bg-zinc-900 text-slate-950 dark:text-zinc-100 shadow-sm'
+                  ? 'btn-primary-sheen text-white shadow-sm'
                   : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-100'
               }`}
             >
@@ -994,9 +994,9 @@ export function DepartmentPeoplePanel({
             <button
               type="button"
               onClick={() => setActiveSection('existing-profiles')}
-              className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-lg transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                 activeSection === 'existing-profiles'
-                  ? 'bg-white dark:bg-zinc-900 text-slate-950 dark:text-zinc-100 shadow-sm'
+                  ? 'btn-primary-sheen text-white shadow-sm'
                   : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-100'
               }`}
             >
@@ -1006,9 +1006,9 @@ export function DepartmentPeoplePanel({
             <button
               type="button"
               onClick={() => setActiveSection('faculty-requests')}
-              className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-lg transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                 activeSection === 'faculty-requests'
-                  ? 'bg-white dark:bg-zinc-900 text-slate-950 dark:text-zinc-100 shadow-sm'
+                  ? 'btn-primary-sheen text-white shadow-sm'
                   : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-100'
               }`}
             >
@@ -1021,9 +1021,9 @@ export function DepartmentPeoplePanel({
             <button
               type="button"
               onClick={() => setActiveSection('students')}
-              className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-lg transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                 activeSection === 'students'
-                  ? 'bg-white dark:bg-zinc-900 text-slate-950 dark:text-zinc-100 shadow-sm'
+                  ? 'btn-primary-sheen text-white shadow-sm'
                   : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-100'
               }`}
             >
@@ -1033,9 +1033,9 @@ export function DepartmentPeoplePanel({
             <button
               type="button"
               onClick={() => setActiveSection('activity')}
-              className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-lg transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                 activeSection === 'activity'
-                  ? 'bg-white dark:bg-zinc-900 text-slate-950 dark:text-zinc-100 shadow-sm'
+                  ? 'btn-primary-sheen text-white shadow-sm'
                   : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-100'
               }`}
             >
@@ -1048,7 +1048,7 @@ export function DepartmentPeoplePanel({
 
       {/* SECTION 1: TEACHERS */}
       {activeSection === 'teachers' && (
-        <div className="bg-white dark:bg-zinc-900 rounded-lg border border-stone-200 dark:border-zinc-800 p-5 sm:p-6 space-y-4">
+        <div className="portal-surface-gradient rounded-lg border border-stone-200 dark:border-zinc-800 shadow-2xs p-5 sm:p-6 space-y-4">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-stone-200 dark:border-zinc-800 pb-4">
             <div className="flex flex-wrap items-center gap-2.5 flex-1">
               <div className="relative w-full sm:w-80">
@@ -1058,11 +1058,11 @@ export function DepartmentPeoplePanel({
                   value={teacherSearch}
                   onChange={(e) => setTeacherSearch(e.target.value)}
                   placeholder={`Search ${deptCode} teachers by name, email, ID, course...`}
-                  className="w-full pl-9 pr-3 py-2 text-xs rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800 dark:focus:border-emerald-500"
+                  className="w-full pl-9 pr-3 py-2 text-xs rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                 />
               </div>
 
-              <div className="inline-flex items-center gap-1 p-1 rounded-lg bg-stone-100 dark:bg-zinc-800/80 border border-stone-200 dark:border-zinc-700">
+              <div className="inline-flex items-center gap-1 p-1 rounded-lg card-surface-gradient-alt border border-stone-200 dark:border-zinc-700">
                 {(
                   [
                     { id: 'all', label: 'All' },
@@ -1075,9 +1075,9 @@ export function DepartmentPeoplePanel({
                     key={item.id}
                     type="button"
                     onClick={() => setTeacherStatusFilter(item.id)}
-                    className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                    className={`px-2.5 py-1 text-xs font-medium rounded-md transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                       teacherStatusFilter === item.id
-                        ? 'bg-white dark:bg-zinc-900 text-slate-950 dark:text-zinc-100 shadow-xs'
+                        ? 'btn-primary-sheen text-white shadow-xs'
                         : 'text-slate-600 dark:text-zinc-400 hover:text-slate-950 dark:hover:text-zinc-100'
                     }`}
                   >
@@ -1090,7 +1090,7 @@ export function DepartmentPeoplePanel({
             <button
               type="button"
               onClick={openCreateTeacher}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold bg-pust-900 text-white hover:bg-pust-950 transition-colors whitespace-nowrap shrink-0 cursor-pointer self-start lg:self-auto"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold btn-primary-sheen text-white transition-all whitespace-nowrap shrink-0 cursor-pointer self-start lg:self-auto"
             >
               <UserPlus className="w-4 h-4" />
               <span>Add {deptCode} Teacher</span>
@@ -1098,8 +1098,8 @@ export function DepartmentPeoplePanel({
           </div>
 
           {existingProfilesSummary.total > 0 && (
-            <div className="rounded-xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
-              <p className="text-slate-700 dark:text-zinc-300">
+            <div className="rounded-xl border grad-surface-amber px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <p className="text-slate-700 dark:text-zinc-200">
                 <strong className="text-slate-950 dark:text-zinc-100 tabular-nums">
                   {existingProfilesSummary.total}
                 </strong>{' '}
@@ -1115,7 +1115,7 @@ export function DepartmentPeoplePanel({
               <button
                 type="button"
                 onClick={() => setActiveSection('existing-profiles')}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-pust-900 dark:text-emerald-400 font-semibold hover:border-pust-800 dark:hover:border-emerald-500 cursor-pointer whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg portal-surface-gradient border border-stone-300 dark:border-zinc-700 text-amber-800 dark:text-amber-300 font-semibold hover:border-amber-500/70 transition-colors cursor-pointer whitespace-nowrap"
               >
                 <Users className="w-3.5 h-3.5" />
                 <span>View Existing Profiles ({existingProfilesSummary.total})</span>
@@ -1128,12 +1128,12 @@ export function DepartmentPeoplePanel({
               {[1, 2, 3].map((row) => (
                 <div
                   key={row}
-                  className="h-12 rounded-xl bg-stone-100 dark:bg-zinc-800 animate-pulse border border-stone-200 dark:border-zinc-700"
+                  className="h-12 rounded-xl card-surface-gradient-alt animate-pulse border border-stone-200 dark:border-zinc-800"
                 />
               ))}
             </div>
           ) : filteredTeachers.length === 0 ? (
-            <div className="rounded-xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] p-8 text-center space-y-2">
+            <div className="rounded-xl border border-stone-200 dark:border-zinc-800 card-surface-gradient-alt p-8 text-center space-y-2">
               <Users className="w-6 h-6 text-slate-400 dark:text-zinc-500 mx-auto" />
               <p className="text-sm font-medium text-slate-900 dark:text-zinc-100">
                 No {deptCode} teacher accounts match the current filter
@@ -1143,10 +1143,10 @@ export function DepartmentPeoplePanel({
               </p>
             </div>
           ) : (
-            <div className="overflow-x-auto rounded-xl border border-stone-200 dark:border-zinc-800">
+            <div className="overflow-x-auto rounded-xl border border-stone-200 dark:border-zinc-800 portal-surface-gradient shadow-2xs">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="bg-[var(--app-bg)] border-b border-stone-200 dark:border-zinc-800 text-slate-600 dark:text-zinc-400 font-semibold">
+                  <tr className="card-surface-gradient-alt border-b border-stone-200 dark:border-zinc-800 text-slate-600 dark:text-zinc-400 font-semibold">
                     <th className="py-2.5 px-3 w-12 font-mono">S.N</th>
                     <th className="py-2.5 px-3">Teacher &amp; Contact</th>
                     <th className="py-2.5 px-3">ID &amp; Directory Link</th>
@@ -1161,7 +1161,7 @@ export function DepartmentPeoplePanel({
                     return (
                       <tr
                         key={t.id}
-                        className={idx % 2 === 0 ? 'bg-white dark:bg-zinc-900' : 'bg-[var(--app-surface-2)]'}
+                        className={`${idx % 2 === 0 ? 'portal-surface-gradient' : 'card-surface-gradient-alt'} hover:bg-amber-50/40 dark:hover:bg-zinc-800/50 transition-colors`}
                       >
                         <td className="py-3 px-3 font-mono text-slate-500 dark:text-zinc-400 tabular-nums align-top">
                           {idx + 1}
@@ -1210,7 +1210,7 @@ export function DepartmentPeoplePanel({
                               <span>Pending</span>
                             </span>
                           ) : (
-                            <span className="inline-flex items-center gap-1 font-semibold text-red-700 dark:text-red-400">
+                            <span className="inline-flex items-center gap-1 font-semibold text-rose-700 dark:text-rose-400">
                               <XCircle className="w-3.5 h-3.5" />
                               <span>Suspended</span>
                             </span>
@@ -1228,7 +1228,7 @@ export function DepartmentPeoplePanel({
                                 type="button"
                                 disabled={isBusy}
                                 onClick={() => void handleQuickStatus(t, 'approved')}
-                                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-pust-900 text-white font-medium hover:bg-pust-950 disabled:opacity-50 cursor-pointer whitespace-nowrap"
+                                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg btn-primary-sheen text-white font-medium transition-all disabled:opacity-50 cursor-pointer whitespace-nowrap"
                               >
                                 <Check className="w-3.5 h-3.5" />
                                 <span>Approve</span>
@@ -1239,7 +1239,7 @@ export function DepartmentPeoplePanel({
                                 type="button"
                                 disabled={isBusy}
                                 onClick={() => void handleQuickStatus(t, 'rejected')}
-                                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-red-200 dark:border-red-900/60 bg-white dark:bg-zinc-900 text-red-700 dark:text-red-400 font-medium hover:bg-red-50 dark:hover:bg-red-950/40 disabled:opacity-50 cursor-pointer whitespace-nowrap"
+                                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border grad-surface-rose text-rose-800 dark:text-rose-200 font-medium hover:brightness-95 dark:hover:brightness-110 transition-all disabled:opacity-50 cursor-pointer whitespace-nowrap"
                               >
                                 <XCircle className="w-3.5 h-3.5" />
                                 <span>Suspend</span>
@@ -1249,7 +1249,7 @@ export function DepartmentPeoplePanel({
                               type="button"
                               disabled={isBusy}
                               onClick={() => openEditModal(t)}
-                              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-300 hover:border-pust-800 dark:hover:border-emerald-500 hover:text-pust-900 dark:hover:text-emerald-400 disabled:opacity-50 cursor-pointer whitespace-nowrap"
+                              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg card-surface-gradient-alt border border-stone-300 dark:border-zinc-700 text-slate-700 dark:text-zinc-200 hover:border-amber-500/70 transition-colors disabled:opacity-50 cursor-pointer whitespace-nowrap"
                             >
                               <Edit3 className="w-3.5 h-3.5" />
                               <span>Edit / Assign</span>
@@ -1264,7 +1264,7 @@ export function DepartmentPeoplePanel({
                                 setShowResetPassword(false);
                                 setResetMustChange(true);
                               }}
-                              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-300 hover:border-pust-800 dark:hover:border-emerald-500 hover:text-pust-900 dark:hover:text-emerald-400 disabled:opacity-50 cursor-pointer whitespace-nowrap"
+                              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg card-surface-gradient-alt border border-stone-300 dark:border-zinc-700 text-slate-700 dark:text-zinc-200 hover:border-amber-500/70 transition-colors disabled:opacity-50 cursor-pointer whitespace-nowrap"
                             >
                               <KeyRound className="w-3.5 h-3.5" />
                               <span>Password</span>
@@ -1283,7 +1283,7 @@ export function DepartmentPeoplePanel({
 
       {/* SECTION 1B: EXISTING DEPARTMENT FACULTY PROFILES & CLAIM STATUS */}
       {activeSection === 'existing-profiles' && (
-        <div className="bg-white dark:bg-zinc-900 rounded-lg border border-stone-200 dark:border-zinc-800 p-5 sm:p-6 space-y-5">
+        <div className="portal-surface-gradient rounded-lg border border-stone-200 dark:border-zinc-800 shadow-2xs p-5 sm:p-6 space-y-5">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-stone-200 dark:border-zinc-800 pb-4">
             <div className="space-y-1">
               <h3 className="font-serif text-lg sm:text-xl font-medium text-slate-950 dark:text-zinc-100">
@@ -1313,7 +1313,7 @@ export function DepartmentPeoplePanel({
                   value={existingSearch}
                   onChange={(e) => setExistingSearch(e.target.value)}
                   placeholder={`Search ${deptCode} profiles by name, email, office...`}
-                  className="w-full h-9 pl-9 pr-3 text-xs rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800 dark:focus:border-emerald-500"
+                  className="w-full h-9 pl-9 pr-3 text-xs rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                 />
               </div>
 
@@ -1325,7 +1325,7 @@ export function DepartmentPeoplePanel({
                   )
                 }
                 aria-label="Filter existing profiles by group"
-                className="h-9 px-3 text-xs rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800 dark:focus:border-emerald-500"
+                className="h-9 px-3 text-xs rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
               >
                 <option value="all">All Profiles (Faculty &amp; Officers)</option>
                 <option value="faculty">Regular Faculty</option>
@@ -1333,7 +1333,7 @@ export function DepartmentPeoplePanel({
                 <option value="officer">Department Officers</option>
               </select>
 
-              <div className="inline-flex items-center gap-1 p-1 rounded-lg bg-stone-100 dark:bg-zinc-800/80 border border-stone-200 dark:border-zinc-700">
+              <div className="inline-flex items-center gap-1 p-1 rounded-lg card-surface-gradient-alt border border-stone-200 dark:border-zinc-700">
                 {(
                   [
                     { id: 'all', label: `All (${existingProfilesSummary.total})` },
@@ -1345,9 +1345,9 @@ export function DepartmentPeoplePanel({
                     key={item.id}
                     type="button"
                     onClick={() => setExistingClaimFilter(item.id)}
-                    className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer tabular-nums ${
+                    className={`px-2.5 py-1 text-xs font-medium rounded-md transition-all whitespace-nowrap shrink-0 cursor-pointer tabular-nums ${
                       existingClaimFilter === item.id
-                        ? 'bg-white dark:bg-zinc-900 text-slate-950 dark:text-zinc-100 shadow-xs'
+                        ? 'btn-primary-sheen text-white shadow-xs'
                         : 'text-slate-600 dark:text-zinc-400 hover:text-slate-950 dark:hover:text-zinc-100'
                     }`}
                   >
@@ -1367,12 +1367,12 @@ export function DepartmentPeoplePanel({
               {[1, 2, 3].map((row) => (
                 <div
                   key={row}
-                  className="h-12 rounded-xl bg-stone-100 dark:bg-zinc-800 animate-pulse border border-stone-200 dark:border-zinc-700"
+                  className="h-12 rounded-xl card-surface-gradient-alt animate-pulse border border-stone-200 dark:border-zinc-800"
                 />
               ))}
             </div>
           ) : filteredExistingProfiles.length === 0 ? (
-            <div className="rounded-xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] p-8 text-center space-y-2">
+            <div className="rounded-xl border border-stone-200 dark:border-zinc-800 card-surface-gradient-alt p-8 text-center space-y-2">
               <Users className="w-6 h-6 text-slate-400 dark:text-zinc-500 mx-auto" />
               <p className="text-sm font-medium text-slate-900 dark:text-zinc-100">
                 No {deptCode} existing profiles match the current filter
@@ -1382,10 +1382,10 @@ export function DepartmentPeoplePanel({
               </p>
             </div>
           ) : (
-            <div className="overflow-x-auto rounded-xl border border-stone-200 dark:border-zinc-800">
+            <div className="overflow-x-auto rounded-xl border border-stone-200 dark:border-zinc-800 portal-surface-gradient shadow-2xs">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="bg-[var(--app-bg)] border-b border-stone-200 dark:border-zinc-800 text-slate-600 dark:text-zinc-400 font-semibold">
+                  <tr className="card-surface-gradient-alt border-b border-stone-200 dark:border-zinc-800 text-slate-600 dark:text-zinc-400 font-semibold">
                     <th className="py-2.5 px-3 w-12 font-mono">S.N</th>
                     <th className="py-2.5 px-3">Person &amp; Contact</th>
                     <th className="py-2.5 px-3">Group &amp; Office</th>
@@ -1400,14 +1400,14 @@ export function DepartmentPeoplePanel({
                     return (
                       <tr
                         key={entry.key}
-                        className={idx % 2 === 0 ? 'bg-white dark:bg-zinc-900' : 'bg-[var(--app-surface-2)]'}
+                        className={`${idx % 2 === 0 ? 'portal-surface-gradient' : 'card-surface-gradient-alt'} hover:bg-amber-50/40 dark:hover:bg-zinc-800/50 transition-colors`}
                       >
                         <td className="py-3 px-3 font-mono text-slate-500 dark:text-zinc-400 tabular-nums align-top">
                           {idx + 1}
                         </td>
                         <td className="py-3 px-3 align-top">
                           <div className="flex items-start gap-2.5 min-w-[200px]">
-                            <div className="w-9 h-9 rounded-full bg-pust-50 dark:bg-emerald-950/50 border border-stone-200 dark:border-zinc-700 text-pust-900 dark:text-emerald-300 flex items-center justify-center font-serif text-xs font-semibold shrink-0 overflow-hidden">
+                            <div className="w-9 h-9 rounded-full border grad-surface-amber text-amber-900 dark:text-amber-200 flex items-center justify-center font-serif text-xs font-semibold shrink-0 overflow-hidden">
                               {entry.member.photoUrl && isSafeMediaUrl(entry.member.photoUrl) ? (
                                 <img
                                   src={entry.member.photoUrl}
@@ -1466,7 +1466,7 @@ export function DepartmentPeoplePanel({
                             <button
                               type="button"
                               onClick={() => setPreviewProfile(entry)}
-                              className="h-8 inline-flex items-center gap-1 px-2.5 rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-300 hover:border-pust-800 dark:hover:border-emerald-500 hover:text-pust-900 dark:hover:text-emerald-400 cursor-pointer"
+                              className="h-8 inline-flex items-center gap-1 px-2.5 rounded-lg card-surface-gradient-alt border border-stone-300 dark:border-zinc-700 text-slate-700 dark:text-zinc-200 hover:border-amber-500/70 transition-colors cursor-pointer"
                             >
                               <Eye className="w-3.5 h-3.5" />
                               <span>View</span>
@@ -1475,7 +1475,7 @@ export function DepartmentPeoplePanel({
                               <button
                                 type="button"
                                 onClick={() => openEditModal(entry.claimedBy!)}
-                                className="h-8 inline-flex items-center gap-1 px-3 rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-800 dark:text-zinc-200 font-medium hover:border-pust-800 dark:hover:border-emerald-500 hover:text-pust-900 dark:hover:text-emerald-400 cursor-pointer"
+                                className="h-8 inline-flex items-center gap-1 px-3 rounded-lg card-surface-gradient-alt border border-stone-300 dark:border-zinc-700 text-slate-800 dark:text-zinc-200 font-medium hover:border-amber-500/70 transition-colors cursor-pointer"
                               >
                                 <Edit3 className="w-3.5 h-3.5" />
                                 <span>Manage Account</span>
@@ -1484,7 +1484,7 @@ export function DepartmentPeoplePanel({
                               <button
                                 type="button"
                                 onClick={() => openAddPeopleFromProfile(entry)}
-                                className="h-8 inline-flex items-center gap-1 px-3 rounded-lg bg-pust-900 text-white font-semibold hover:bg-pust-950 transition-colors cursor-pointer"
+                                className="h-8 inline-flex items-center gap-1 px-3 rounded-lg btn-primary-sheen text-white font-semibold transition-all cursor-pointer"
                               >
                                 <UserPlus className="w-3.5 h-3.5" />
                                 <span>Add as People</span>
@@ -1518,7 +1518,7 @@ export function DepartmentPeoplePanel({
       {/* SECTION 3: STUDENTS & ONBOARDING TOKENS */}
       {activeSection === 'students' && (
         <div className="space-y-6">
-          <div className="bg-white dark:bg-zinc-900 rounded-lg border border-stone-200 dark:border-zinc-800 p-5 sm:p-6 space-y-4">
+          <div className="portal-surface-gradient rounded-lg border border-stone-200 dark:border-zinc-800 shadow-2xs p-5 sm:p-6 space-y-4">
             <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-3 border-b border-stone-200 dark:border-zinc-800 pb-4">
               <div className="flex flex-wrap items-center gap-2.5 flex-1">
                 <div className="relative w-full sm:w-72">
@@ -1528,7 +1528,7 @@ export function DepartmentPeoplePanel({
                     value={studentSearch}
                     onChange={(e) => setStudentSearch(e.target.value)}
                     placeholder={`Search ${deptCode} students, ID, or token...`}
-                    className="w-full pl-9 pr-3 py-2 text-xs rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800 dark:focus:border-emerald-500"
+                    className="w-full h-9 pl-9 pr-3 text-xs rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                   />
                 </div>
 
@@ -1536,7 +1536,7 @@ export function DepartmentPeoplePanel({
                   value={studentSessionFilter}
                   onChange={(e) => setStudentSessionFilter(e.target.value)}
                   aria-label="Filter by session"
-                  className="px-3 py-2 text-xs rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800 dark:focus:border-emerald-500"
+                  className="h-9 px-3 text-xs rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                 >
                   <option value="ALL">All Sessions</option>
                   {availableSessions.map((sess) => (
@@ -1546,7 +1546,7 @@ export function DepartmentPeoplePanel({
                   ))}
                 </select>
 
-                <div className="inline-flex items-center gap-1 p-1 rounded-lg bg-stone-100 dark:bg-zinc-800/80 border border-stone-200 dark:border-zinc-700">
+                <div className="inline-flex items-center gap-1 p-1 rounded-lg card-surface-gradient-alt border border-stone-200 dark:border-zinc-700">
                   {(
                     [
                       { id: 'all', label: 'All' },
@@ -1559,9 +1559,9 @@ export function DepartmentPeoplePanel({
                       key={item.id}
                       type="button"
                       onClick={() => setStudentStatusFilter(item.id)}
-                      className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      className={`px-2.5 py-1 text-xs font-medium rounded-md transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                         studentStatusFilter === item.id
-                          ? 'bg-white dark:bg-zinc-900 text-slate-950 dark:text-zinc-100 shadow-xs'
+                          ? 'btn-primary-sheen text-white shadow-xs'
                           : 'text-slate-600 dark:text-zinc-400 hover:text-slate-950 dark:hover:text-zinc-100'
                       }`}
                     >
@@ -1575,7 +1575,7 @@ export function DepartmentPeoplePanel({
                 <button
                   type="button"
                   onClick={openIssueToken}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold border border-pust-900 dark:border-emerald-600 bg-white dark:bg-zinc-900 text-pust-900 dark:text-emerald-400 hover:bg-pust-900 dark:hover:bg-emerald-700 hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  className="h-9 inline-flex items-center gap-1.5 px-3.5 rounded-lg text-xs font-semibold border grad-surface-violet text-violet-800 dark:text-violet-300 hover:brightness-95 dark:hover:brightness-110 transition-all whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   <Ticket className="w-3.5 h-3.5" />
                   <span>Issue Signup Token</span>
@@ -1583,7 +1583,7 @@ export function DepartmentPeoplePanel({
                 <button
                   type="button"
                   onClick={openCreateStudent}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold bg-pust-900 text-white hover:bg-pust-950 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  className="h-9 inline-flex items-center gap-1.5 px-4 rounded-lg text-xs font-semibold btn-primary-sheen text-white transition-all whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   <UserPlus className="w-4 h-4" />
                   <span>Create Student Account</span>
@@ -1596,12 +1596,12 @@ export function DepartmentPeoplePanel({
                 {[1, 2, 3].map((row) => (
                   <div
                     key={row}
-                    className="h-12 rounded-xl bg-stone-100 dark:bg-zinc-800 animate-pulse border border-stone-200 dark:border-zinc-700"
+                    className="h-12 rounded-xl card-surface-gradient-alt animate-pulse border border-stone-200 dark:border-zinc-800"
                   />
                 ))}
               </div>
             ) : filteredStudents.length === 0 ? (
-              <div className="rounded-xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] p-8 text-center space-y-2">
+              <div className="rounded-xl border border-stone-200 dark:border-zinc-800 card-surface-gradient-alt p-8 text-center space-y-2">
                 <GraduationCap className="w-6 h-6 text-slate-400 dark:text-zinc-500 mx-auto" />
                 <p className="text-sm font-medium text-slate-900 dark:text-zinc-100">
                   No {deptCode} student accounts match the current filter
@@ -1611,10 +1611,10 @@ export function DepartmentPeoplePanel({
                 </p>
               </div>
             ) : (
-              <div className="overflow-x-auto rounded-xl border border-stone-200 dark:border-zinc-800">
+              <div className="overflow-x-auto rounded-xl border border-stone-200 dark:border-zinc-800 portal-surface-gradient shadow-2xs">
                 <table className="w-full text-left border-collapse text-xs">
                   <thead>
-                    <tr className="bg-[var(--app-bg)] border-b border-stone-200 dark:border-zinc-800 text-slate-600 dark:text-zinc-400 font-semibold">
+                    <tr className="card-surface-gradient-alt border-b border-stone-200 dark:border-zinc-800 text-slate-600 dark:text-zinc-400 font-semibold">
                       <th className="py-2.5 px-3 w-12 font-mono">S.N</th>
                       <th className="py-2.5 px-3">Student &amp; Email</th>
                       <th className="py-2.5 px-3">Academic ID &amp; Session</th>
@@ -1629,7 +1629,7 @@ export function DepartmentPeoplePanel({
                       return (
                         <tr
                           key={s.id}
-                          className={idx % 2 === 0 ? 'bg-white dark:bg-zinc-900' : 'bg-[var(--app-surface-2)]'}
+                          className={`${idx % 2 === 0 ? 'portal-surface-gradient' : 'card-surface-gradient-alt'} hover:bg-amber-50/40 dark:hover:bg-zinc-800/50 transition-colors`}
                         >
                           <td className="py-3 px-3 font-mono text-slate-500 dark:text-zinc-400 tabular-nums align-top">
                             {idx + 1}
@@ -1676,7 +1676,7 @@ export function DepartmentPeoplePanel({
                                   type="button"
                                   disabled={isBusy}
                                   onClick={() => void handleQuickStatus(s, 'approved')}
-                                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-pust-900 text-white font-medium hover:bg-pust-950 disabled:opacity-50 cursor-pointer whitespace-nowrap"
+                                  className="h-8 inline-flex items-center gap-1 px-2.5 rounded-lg btn-primary-sheen text-white font-medium transition-all disabled:opacity-50 cursor-pointer whitespace-nowrap"
                                 >
                                   <Check className="w-3.5 h-3.5" />
                                   <span>Approve</span>
@@ -1687,7 +1687,7 @@ export function DepartmentPeoplePanel({
                                   type="button"
                                   disabled={isBusy}
                                   onClick={() => void handleQuickStatus(s, 'rejected')}
-                                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-red-200 dark:border-red-900/60 bg-white dark:bg-zinc-900 text-red-700 dark:text-red-400 font-medium hover:bg-red-50 dark:hover:bg-red-950/40 disabled:opacity-50 cursor-pointer whitespace-nowrap"
+                                  className="h-8 inline-flex items-center gap-1 px-2.5 rounded-lg border grad-surface-rose text-rose-800 dark:text-rose-200 font-medium hover:brightness-95 dark:hover:brightness-110 transition-all disabled:opacity-50 cursor-pointer whitespace-nowrap"
                                 >
                                   <XCircle className="w-3.5 h-3.5" />
                                   <span>Suspend</span>
@@ -1697,7 +1697,7 @@ export function DepartmentPeoplePanel({
                                 type="button"
                                 disabled={isBusy}
                                 onClick={() => openEditModal(s)}
-                                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-300 hover:border-pust-800 dark:hover:border-emerald-500 hover:text-pust-900 dark:hover:text-emerald-400 disabled:opacity-50 cursor-pointer whitespace-nowrap"
+                                className="h-8 inline-flex items-center gap-1 px-2.5 rounded-lg card-surface-gradient-alt border border-stone-300 dark:border-zinc-700 text-slate-700 dark:text-zinc-200 hover:border-amber-500/70 transition-colors disabled:opacity-50 cursor-pointer whitespace-nowrap"
                               >
                                 <Edit3 className="w-3.5 h-3.5" />
                                 <span>Edit</span>
@@ -1711,7 +1711,7 @@ export function DepartmentPeoplePanel({
                                   setNewPassword('');
                                   setShowResetPassword(false);
                                 }}
-                                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-300 hover:border-pust-800 dark:hover:border-emerald-500 hover:text-pust-900 dark:hover:text-emerald-400 disabled:opacity-50 cursor-pointer whitespace-nowrap"
+                                className="h-8 inline-flex items-center gap-1 px-2.5 rounded-lg card-surface-gradient-alt border border-stone-300 dark:border-zinc-700 text-slate-700 dark:text-zinc-200 hover:border-amber-500/70 transition-colors disabled:opacity-50 cursor-pointer whitespace-nowrap"
                               >
                                 <KeyRound className="w-3.5 h-3.5" />
                                 <span>Password</span>
@@ -1728,7 +1728,7 @@ export function DepartmentPeoplePanel({
           </div>
 
           {/* Single-Use Student Onboarding Tokens Ledger */}
-          <div className="bg-white dark:bg-zinc-900 rounded-lg border border-stone-200 dark:border-zinc-800 p-5 sm:p-6 space-y-4">
+          <div className="portal-surface-gradient rounded-lg border border-stone-200 dark:border-zinc-800 shadow-2xs p-5 sm:p-6 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 dark:border-zinc-800 pb-3">
               <div>
                 <h3 className="font-serif text-lg font-medium text-slate-950 dark:text-zinc-100">
@@ -1741,7 +1741,7 @@ export function DepartmentPeoplePanel({
               <button
                 type="button"
                 onClick={openIssueToken}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-stone-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-800 dark:text-zinc-200 hover:border-pust-800 dark:hover:border-emerald-500 hover:text-pust-900 dark:hover:text-emerald-400 cursor-pointer whitespace-nowrap"
+                className="h-8 inline-flex items-center gap-1.5 px-3 rounded-lg text-xs font-semibold border grad-surface-violet text-violet-800 dark:text-violet-300 hover:brightness-95 dark:hover:brightness-110 transition-all cursor-pointer whitespace-nowrap"
               >
                 <Ticket className="w-3.5 h-3.5" />
                 <span>Generate Token</span>
@@ -1753,10 +1753,10 @@ export function DepartmentPeoplePanel({
                 No {deptCode} signup tokens issued for the active filter.
               </p>
             ) : (
-              <div className="overflow-x-auto rounded-xl border border-stone-200 dark:border-zinc-800">
+              <div className="overflow-x-auto rounded-xl border border-stone-200 dark:border-zinc-800 portal-surface-gradient shadow-2xs">
                 <table className="w-full text-left border-collapse text-xs">
                   <thead>
-                    <tr className="bg-[var(--app-bg)] border-b border-stone-200 dark:border-zinc-800 text-slate-600 dark:text-zinc-400 font-semibold">
+                    <tr className="card-surface-gradient-alt border-b border-stone-200 dark:border-zinc-800 text-slate-600 dark:text-zinc-400 font-semibold">
                       <th className="py-2.5 px-3 w-12 font-mono">S.N</th>
                       <th className="py-2.5 px-3">Signup Token</th>
                       <th className="py-2.5 px-3">Student &amp; Email</th>
@@ -1769,21 +1769,21 @@ export function DepartmentPeoplePanel({
                     {filteredTokens.map((tok, idx) => (
                       <tr
                         key={tok.id}
-                        className={idx % 2 === 0 ? 'bg-white dark:bg-zinc-900' : 'bg-[var(--app-surface-2)]'}
+                        className={`${idx % 2 === 0 ? 'portal-surface-gradient' : 'card-surface-gradient-alt'} hover:bg-amber-50/40 dark:hover:bg-zinc-800/50 transition-colors`}
                       >
                         <td className="py-2.5 px-3 font-mono text-slate-500 dark:text-zinc-400 tabular-nums">
                           {idx + 1}
                         </td>
                         <td className="py-2.5 px-3 whitespace-nowrap">
                           <div className="inline-flex items-center gap-2">
-                            <span className="font-mono font-semibold text-pust-900 dark:text-emerald-400">
+                            <span className="font-mono font-semibold text-amber-700 dark:text-amber-300">
                               {tok.token}
                             </span>
                             <button
                               type="button"
                               onClick={() => void handleCopyToken(tok)}
                               aria-label={`Copy token ${tok.token}`}
-                              className="inline-flex items-center gap-1 px-2 py-1 rounded border border-stone-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-[11px] text-slate-600 dark:text-zinc-300 hover:border-pust-800 dark:hover:border-emerald-500 hover:text-pust-900 dark:hover:text-emerald-400 cursor-pointer"
+                              className="inline-flex items-center gap-1 px-2 py-1 rounded card-surface-gradient-alt border border-stone-300 dark:border-zinc-700 text-[11px] text-slate-700 dark:text-zinc-200 hover:border-amber-500/70 transition-colors cursor-pointer"
                             >
                               <Copy className="w-3 h-3" />
                               <span>{copiedTokenId === tok.id ? 'Copied' : 'Copy'}</span>
@@ -1824,7 +1824,7 @@ export function DepartmentPeoplePanel({
 
       {/* SECTION 4: DEPARTMENT ACTIVITY LOG */}
       {activeSection === 'activity' && (
-        <div className="bg-white dark:bg-zinc-900 rounded-lg border border-stone-200 dark:border-zinc-800 p-5 sm:p-6 space-y-4">
+        <div className="portal-surface-gradient rounded-lg border border-stone-200 dark:border-zinc-800 shadow-2xs p-5 sm:p-6 space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-stone-200 dark:border-zinc-800 pb-4">
             <div>
               <h3 className="font-serif text-lg font-medium text-slate-950 dark:text-zinc-100">
@@ -1842,14 +1842,14 @@ export function DepartmentPeoplePanel({
                   value={activitySearch}
                   onChange={(e) => setActivitySearch(e.target.value)}
                   placeholder="Filter activity log..."
-                  className="w-full pl-9 pr-3 py-2 text-xs rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800 dark:focus:border-emerald-500"
+                  className="w-full h-9 pl-9 pr-3 text-xs rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                 />
               </div>
               <button
                 type="button"
                 onClick={() => void loadLogs()}
                 disabled={loadingLogs}
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium border border-stone-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-700 dark:text-zinc-300 hover:border-pust-800 dark:hover:border-emerald-500 cursor-pointer whitespace-nowrap shrink-0"
+                className="h-9 inline-flex items-center gap-1.5 px-3 rounded-lg text-xs font-medium card-surface-gradient-alt border border-stone-300 dark:border-zinc-700 text-slate-700 dark:text-zinc-200 hover:border-amber-500/70 transition-colors cursor-pointer whitespace-nowrap shrink-0"
               >
                 <RefreshCw className={`w-3.5 h-3.5 ${loadingLogs ? 'animate-spin' : ''}`} />
                 <span>Reload</span>
@@ -1862,7 +1862,7 @@ export function DepartmentPeoplePanel({
               {[1, 2, 3].map((row) => (
                 <div
                   key={row}
-                  className="h-11 rounded-lg bg-stone-100 dark:bg-zinc-800 animate-pulse border border-stone-200 dark:border-zinc-700"
+                  className="h-11 rounded-lg card-surface-gradient-alt animate-pulse border border-stone-200 dark:border-zinc-800"
                 />
               ))}
             </div>
@@ -1871,10 +1871,10 @@ export function DepartmentPeoplePanel({
               No {deptCode} activity records match your filter.
             </p>
           ) : (
-            <div className="overflow-x-auto rounded-xl border border-stone-200 dark:border-zinc-800">
+            <div className="overflow-x-auto rounded-xl border border-stone-200 dark:border-zinc-800 portal-surface-gradient shadow-2xs">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="bg-[var(--app-bg)] border-b border-stone-200 dark:border-zinc-800 text-slate-600 dark:text-zinc-400 font-semibold">
+                  <tr className="card-surface-gradient-alt border-b border-stone-200 dark:border-zinc-800 text-slate-600 dark:text-zinc-400 font-semibold">
                     <th className="py-2.5 px-3 w-12 font-mono">S.N</th>
                     <th className="py-2.5 px-3">Timestamp</th>
                     <th className="py-2.5 px-3">Actor</th>
@@ -1887,7 +1887,7 @@ export function DepartmentPeoplePanel({
                   {filteredLogs.map((entry, idx) => (
                     <tr
                       key={entry.id}
-                      className={idx % 2 === 0 ? 'bg-white dark:bg-zinc-900' : 'bg-[var(--app-surface-2)]'}
+                      className={`${idx % 2 === 0 ? 'portal-surface-gradient' : 'card-surface-gradient-alt'} hover:bg-amber-50/40 dark:hover:bg-zinc-800/50 transition-colors`}
                     >
                       <td className="py-2.5 px-3 font-mono text-slate-500 dark:text-zinc-400 tabular-nums align-top">
                         {idx + 1}
@@ -1928,15 +1928,15 @@ export function DepartmentPeoplePanel({
             setLinkingProfile(null);
             setError(null);
           }}
-          className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-[2px] flex items-center justify-center p-4 overflow-y-auto"
+          className="fixed inset-0 z-50 bg-zinc-950/65 backdrop-blur-[2px] flex items-center justify-center p-4 overflow-y-auto"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-xl bg-white dark:bg-zinc-900 rounded-lg border border-stone-200 dark:border-zinc-800 shadow-2xl overflow-hidden my-auto"
+            className="w-full max-w-xl modal-surface-gradient rounded-lg border border-stone-200 dark:border-zinc-800 shadow-2xl overflow-hidden my-auto"
           >
-            <div className="px-6 py-4 border-b border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] flex items-center justify-between gap-3">
+            <div className="px-6 py-4 border-b border-stone-200 dark:border-zinc-800 card-surface-gradient-alt flex items-center justify-between gap-3">
               <div>
-                <p className="font-mono text-[11px] font-semibold text-pust-800 dark:text-emerald-400">
+                <p className="font-mono text-[11px] font-semibold text-amber-700 dark:text-amber-300">
                   Scoped to {deptTitle}
                 </p>
                 <h3 className="font-serif text-lg font-medium text-slate-950 dark:text-zinc-100">
@@ -1963,22 +1963,22 @@ export function DepartmentPeoplePanel({
               {error && (
                 <div
                   role="alert"
-                  className="p-3 rounded-xl border border-red-200 dark:border-red-900/60 bg-red-50 dark:bg-red-950/40 text-xs text-red-900 dark:text-red-200"
+                  className="p-3 rounded-xl border grad-surface-rose text-xs text-rose-900 dark:text-rose-200"
                 >
                   {error}
                 </div>
               )}
               {linkingProfile && (
-                <div className="rounded-xl border border-pust-800/20 dark:border-emerald-800/40 bg-pust-50/70 dark:bg-emerald-950/40 px-3.5 py-2.5 flex items-start justify-between gap-3">
+                <div className="rounded-xl border grad-surface-violet px-3.5 py-2.5 flex items-start justify-between gap-3">
                   <div className="space-y-0.5">
-                    <p className="font-semibold text-pust-900 dark:text-emerald-300">
+                    <p className="font-semibold text-violet-900 dark:text-violet-200">
                       Linking existing {deptCode} directory profile
                     </p>
                     <p className="text-[11px] text-slate-700 dark:text-zinc-300">
                       {linkingProfile.member.name} · {linkingProfile.member.designation} ({linkingProfile.groupLabel})
                     </p>
                   </div>
-                  <span className="font-mono text-[11px] font-semibold text-pust-800 dark:text-emerald-400 shrink-0">
+                  <span className="font-mono text-[11px] font-semibold text-violet-800 dark:text-violet-300 shrink-0">
                     Auto-Claim
                   </span>
                 </div>
@@ -1993,7 +1993,7 @@ export function DepartmentPeoplePanel({
                     value={tName}
                     onChange={(e) => setTName(e.target.value)}
                     placeholder="e.g. Dr. Farhana Yasmin"
-                    className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                   />
                 </div>
                 <div>
@@ -2003,7 +2003,7 @@ export function DepartmentPeoplePanel({
                     value={tDesignation}
                     onChange={(e) => setTDesignation(e.target.value)}
                     placeholder="Lecturer / Assistant Professor"
-                    className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                   />
                 </div>
                 <div>
@@ -2016,7 +2016,7 @@ export function DepartmentPeoplePanel({
                     value={tEmail}
                     onChange={(e) => setTEmail(e.target.value)}
                     placeholder="teacher@pust.ac.bd"
-                    className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                   />
                 </div>
                 <div>
@@ -2030,7 +2030,7 @@ export function DepartmentPeoplePanel({
                     value={tAcademicId}
                     onChange={(e) => setTAcademicId(e.target.value)}
                     placeholder={`e.g. PUST-${deptCode}-FAC-12`}
-                    className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                   />
                 </div>
                 <div>
@@ -2042,7 +2042,7 @@ export function DepartmentPeoplePanel({
                     required
                     value={tBuilding}
                     onChange={(e) => setTBuilding(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                   />
                 </div>
                 <div>
@@ -2050,7 +2050,7 @@ export function DepartmentPeoplePanel({
                   <select
                     value={tStatus}
                     onChange={(e) => setTStatus(e.target.value as ApprovalStatus)}
-                    className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                   >
                     <option value="approved">Approved (Active Immediately)</option>
                     <option value="pending">Pending Review</option>
@@ -2071,7 +2071,7 @@ export function DepartmentPeoplePanel({
                           setShowTPassword(true);
                           setTMustChangePassword(true);
                         }}
-                        className="text-[11px] font-semibold text-pust-800 dark:text-emerald-400 hover:underline cursor-pointer"
+                        className="text-[11px] font-semibold text-amber-700 dark:text-amber-300 hover:underline cursor-pointer"
                       >
                         Generate Temp Token
                       </button>
@@ -2081,7 +2081,7 @@ export function DepartmentPeoplePanel({
                           setTPassword(generateStrongPassword());
                           setShowTPassword(true);
                         }}
-                        className="text-[11px] font-medium text-slate-600 dark:text-zinc-400 hover:text-pust-900 dark:hover:text-emerald-400 hover:underline cursor-pointer"
+                        className="text-[11px] font-medium text-slate-600 dark:text-zinc-400 hover:text-amber-700 dark:hover:text-amber-300 hover:underline cursor-pointer"
                       >
                         Generate Strong
                       </button>
@@ -2095,7 +2095,7 @@ export function DepartmentPeoplePanel({
                       value={tPassword}
                       onChange={(e) => setTPassword(e.target.value)}
                       placeholder="Enter temporary password/token (min 8 chars)"
-                      className="w-full pr-9 pl-3 py-2 font-mono rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                      className="w-full pr-9 pl-3 py-2 font-mono rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                     />
                     <button
                       type="button"
@@ -2111,7 +2111,7 @@ export function DepartmentPeoplePanel({
                       type="checkbox"
                       checked={tMustChangePassword}
                       onChange={(e) => setTMustChangePassword(e.target.checked)}
-                      className="mt-0.5 rounded border-stone-300 dark:border-zinc-600 text-pust-900 focus:ring-pust-800"
+                      className="mt-0.5 rounded border-stone-300 dark:border-zinc-600 accent-amber-600"
                     />
                     <span>
                       Require user to change this temporary password/token from their profile on first login
@@ -2127,7 +2127,7 @@ export function DepartmentPeoplePanel({
                     value={tCourses}
                     onChange={(e) => setTCourses(e.target.value)}
                     placeholder={`e.g. ${deptCode}-3101, ${deptCode}-3103`}
-                    className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                   />
                   {deptCourses.length > 0 && (
                     <div className="mt-1.5 flex flex-wrap gap-1.5">
@@ -2151,10 +2151,10 @@ export function DepartmentPeoplePanel({
                                   : [...cur, code];
                                 setTCourses(next.join(', '));
                               }}
-                              className={`px-2 py-0.5 font-mono text-[11px] rounded border cursor-pointer ${
+                              className={`px-2 py-0.5 font-mono text-[11px] rounded border transition-all cursor-pointer ${
                                 selected
-                                  ? 'bg-pust-900 text-white border-pust-900'
-                                  : 'bg-[var(--app-bg)] text-slate-700 dark:text-zinc-300 border-stone-300 dark:border-zinc-700 hover:border-pust-700 dark:hover:border-emerald-500'
+                                  ? 'btn-primary-sheen text-white border-amber-700'
+                                  : 'card-surface-gradient-alt text-slate-700 dark:text-zinc-200 border-stone-300 dark:border-zinc-700 hover:border-amber-500/70'
                               }`}
                             >
                               {selected ? '✓ ' : '+ '}
@@ -2175,7 +2175,7 @@ export function DepartmentPeoplePanel({
                     value={tSessions}
                     onChange={(e) => setTSessions(e.target.value)}
                     placeholder="e.g. 2022-23, 2023-24"
-                    className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                   />
                 </div>
               </div>
@@ -2188,14 +2188,14 @@ export function DepartmentPeoplePanel({
                     setLinkingProfile(null);
                     setError(null);
                   }}
-                  className="px-4 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-300 font-medium hover:text-slate-950 dark:hover:text-zinc-100 cursor-pointer"
+                  className="px-4 py-2 rounded-lg card-surface-gradient-alt border border-stone-300 dark:border-zinc-700 text-slate-700 dark:text-zinc-200 font-medium hover:border-amber-500/70 transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={creatingTeacher}
-                  className="px-5 py-2 rounded-lg bg-pust-900 text-white font-semibold hover:bg-pust-950 disabled:opacity-60 cursor-pointer"
+                  className="px-5 py-2 rounded-lg btn-primary-sheen text-white font-semibold transition-all disabled:opacity-60 cursor-pointer"
                 >
                   {creatingTeacher
                     ? 'Saving Account...'
@@ -2219,15 +2219,15 @@ export function DepartmentPeoplePanel({
             setShowCreateStudentModal(false);
             setError(null);
           }}
-          className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-[2px] flex items-center justify-center p-4 overflow-y-auto"
+          className="fixed inset-0 z-50 bg-zinc-950/65 backdrop-blur-[2px] flex items-center justify-center p-4 overflow-y-auto"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-xl bg-white dark:bg-zinc-900 rounded-lg border border-stone-200 dark:border-zinc-800 shadow-2xl overflow-hidden my-auto"
+            className="w-full max-w-xl modal-surface-gradient rounded-lg border border-stone-200 dark:border-zinc-800 shadow-2xl overflow-hidden my-auto"
           >
-            <div className="px-6 py-4 border-b border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] flex items-center justify-between gap-3">
+            <div className="px-6 py-4 border-b border-stone-200 dark:border-zinc-800 card-surface-gradient-alt flex items-center justify-between gap-3">
               <div>
-                <p className="font-mono text-[11px] font-semibold text-pust-800 dark:text-emerald-400">
+                <p className="font-mono text-[11px] font-semibold text-amber-700 dark:text-amber-300">
                   Scoped to {deptTitle}
                 </p>
                 <h3 className="font-serif text-lg font-medium text-slate-950 dark:text-zinc-100">
@@ -2251,7 +2251,7 @@ export function DepartmentPeoplePanel({
               {error && (
                 <div
                   role="alert"
-                  className="p-3 rounded-xl border border-red-200 dark:border-red-900/60 bg-red-50 dark:bg-red-950/40 text-xs text-red-900 dark:text-red-200"
+                  className="p-3 rounded-xl border grad-surface-rose text-xs text-rose-900 dark:text-rose-200"
                 >
                   {error}
                 </div>
@@ -2266,7 +2266,7 @@ export function DepartmentPeoplePanel({
                     value={sName}
                     onChange={(e) => setSName(e.target.value)}
                     placeholder="e.g. Tasnim Tabassum"
-                    className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                   />
                 </div>
                 <div>
@@ -2277,7 +2277,7 @@ export function DepartmentPeoplePanel({
                     value={sEmail}
                     onChange={(e) => setSEmail(e.target.value)}
                     placeholder="student@pust.ac.bd"
-                    className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                   />
                 </div>
                 <div>
@@ -2289,7 +2289,7 @@ export function DepartmentPeoplePanel({
                     value={sAcademicId}
                     onChange={(e) => setSAcademicId(e.target.value)}
                     placeholder="e.g. 220105"
-                    className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                   />
                 </div>
                 <div>
@@ -2301,7 +2301,7 @@ export function DepartmentPeoplePanel({
                     value={sSession}
                     onChange={(e) => setSSession(e.target.value)}
                     placeholder="e.g. 2025-26"
-                    className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                   />
                 </div>
                 <div>
@@ -2309,7 +2309,7 @@ export function DepartmentPeoplePanel({
                   <select
                     value={sHall}
                     onChange={(e) => setSHall(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                   >
                     {PUST_HALL_OPTIONS.map((hall) => (
                       <option key={hall} value={hall}>
@@ -2323,7 +2323,7 @@ export function DepartmentPeoplePanel({
                   <select
                     value={sStatus}
                     onChange={(e) => setSStatus(e.target.value as ApprovalStatus)}
-                    className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                   >
                     <option value="approved">Approved (Active Immediately)</option>
                     <option value="pending">Pending Review</option>
@@ -2338,7 +2338,7 @@ export function DepartmentPeoplePanel({
                         setSPassword(generateStrongPassword());
                         setShowSPassword(true);
                       }}
-                      className="text-[11px] font-medium text-pust-800 dark:text-emerald-400 hover:underline cursor-pointer"
+                      className="text-[11px] font-medium text-amber-700 dark:text-amber-300 hover:underline cursor-pointer"
                     >
                       Generate Strong
                     </button>
@@ -2351,7 +2351,7 @@ export function DepartmentPeoplePanel({
                       value={sPassword}
                       onChange={(e) => setSPassword(e.target.value)}
                       placeholder="Minimum 8 characters"
-                      className="w-full pr-9 pl-3 py-2 font-mono rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                      className="w-full pr-9 pl-3 py-2 font-mono rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                     />
                     <button
                       type="button"
@@ -2372,14 +2372,14 @@ export function DepartmentPeoplePanel({
                     setShowCreateStudentModal(false);
                     setError(null);
                   }}
-                  className="px-4 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-300 font-medium hover:text-slate-950 dark:hover:text-zinc-100 cursor-pointer"
+                  className="px-4 py-2 rounded-lg card-surface-gradient-alt border border-stone-300 dark:border-zinc-700 text-slate-700 dark:text-zinc-200 font-medium hover:border-amber-500/70 transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={creatingStudent}
-                  className="px-5 py-2 rounded-lg bg-pust-900 text-white font-semibold hover:bg-pust-950 disabled:opacity-60 cursor-pointer"
+                  className="px-5 py-2 rounded-lg btn-primary-sheen text-white font-semibold transition-all disabled:opacity-60 cursor-pointer"
                 >
                   {creatingStudent ? 'Creating Student...' : `Create ${deptCode} Student`}
                 </button>
@@ -2399,15 +2399,15 @@ export function DepartmentPeoplePanel({
             setShowTokenModal(false);
             setError(null);
           }}
-          className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-[2px] flex items-center justify-center p-4 overflow-y-auto"
+          className="fixed inset-0 z-50 bg-zinc-950/65 backdrop-blur-[2px] flex items-center justify-center p-4 overflow-y-auto"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-xl bg-white dark:bg-zinc-900 rounded-lg border border-stone-200 dark:border-zinc-800 shadow-2xl overflow-hidden my-auto"
+            className="w-full max-w-xl modal-surface-gradient rounded-lg border border-stone-200 dark:border-zinc-800 shadow-2xl overflow-hidden my-auto"
           >
-            <div className="px-6 py-4 border-b border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] flex items-center justify-between gap-3">
+            <div className="px-6 py-4 border-b border-stone-200 dark:border-zinc-800 card-surface-gradient-alt flex items-center justify-between gap-3">
               <div>
-                <p className="font-mono text-[11px] font-semibold text-pust-800 dark:text-emerald-400">
+                <p className="font-mono text-[11px] font-semibold text-violet-700 dark:text-violet-300">
                   Single-Use Onboarding · {deptCode}
                 </p>
                 <h3 className="font-serif text-lg font-medium text-slate-950 dark:text-zinc-100">
@@ -2431,7 +2431,7 @@ export function DepartmentPeoplePanel({
               {error && (
                 <div
                   role="alert"
-                  className="p-3 rounded-xl border border-red-200 dark:border-red-900/60 bg-red-50 dark:bg-red-950/40 text-xs text-red-900 dark:text-red-200"
+                  className="p-3 rounded-xl border grad-surface-rose text-xs text-rose-900 dark:text-rose-200"
                 >
                   {error}
                 </div>
@@ -2446,7 +2446,7 @@ export function DepartmentPeoplePanel({
                     value={tokName}
                     onChange={(e) => setTokName(e.target.value)}
                     placeholder="e.g. Nabil Hasan"
-                    className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                   />
                 </div>
                 <div>
@@ -2457,7 +2457,7 @@ export function DepartmentPeoplePanel({
                     value={tokEmail}
                     onChange={(e) => setTokEmail(e.target.value)}
                     placeholder="student@pust.ac.bd"
-                    className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                   />
                 </div>
                 <div>
@@ -2469,7 +2469,7 @@ export function DepartmentPeoplePanel({
                     value={tokPhone}
                     onChange={(e) => setTokPhone(e.target.value)}
                     placeholder="+880-17XX-XXXXXX"
-                    className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                   />
                 </div>
                 <div>
@@ -2481,7 +2481,7 @@ export function DepartmentPeoplePanel({
                     value={tokAcademicId}
                     onChange={(e) => setTokAcademicId(e.target.value)}
                     placeholder="e.g. 250112"
-                    className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                   />
                 </div>
                 <div>
@@ -2493,7 +2493,7 @@ export function DepartmentPeoplePanel({
                     value={tokSession}
                     onChange={(e) => setTokSession(e.target.value)}
                     placeholder="e.g. 2025-26"
-                    className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                   />
                 </div>
                 <div>
@@ -2501,7 +2501,7 @@ export function DepartmentPeoplePanel({
                   <select
                     value={tokHall}
                     onChange={(e) => setTokHall(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                   >
                     {PUST_HALL_OPTIONS.map((hall) => (
                       <option key={hall} value={hall}>
@@ -2519,14 +2519,14 @@ export function DepartmentPeoplePanel({
                     setShowTokenModal(false);
                     setError(null);
                   }}
-                  className="px-4 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-300 font-medium hover:text-slate-950 dark:hover:text-zinc-100 cursor-pointer"
+                  className="px-4 py-2 rounded-lg card-surface-gradient-alt border border-stone-300 dark:border-zinc-700 text-slate-700 dark:text-zinc-200 font-medium hover:border-amber-500/70 transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={creatingToken}
-                  className="px-5 py-2 rounded-lg bg-pust-900 text-white font-semibold hover:bg-pust-950 disabled:opacity-60 cursor-pointer"
+                  className="px-5 py-2 rounded-lg btn-primary-sheen text-white font-semibold transition-all disabled:opacity-60 cursor-pointer"
                 >
                   {creatingToken ? 'Issuing Token...' : 'Issue Signup Token'}
                 </button>
@@ -2546,15 +2546,15 @@ export function DepartmentPeoplePanel({
             setEditingUser(null);
             setError(null);
           }}
-          className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-[2px] flex items-center justify-center p-4 overflow-y-auto"
+          className="fixed inset-0 z-50 bg-zinc-950/65 backdrop-blur-[2px] flex items-center justify-center p-4 overflow-y-auto"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-xl bg-white dark:bg-zinc-900 rounded-lg border border-stone-200 dark:border-zinc-800 shadow-2xl overflow-hidden my-auto"
+            className="w-full max-w-xl modal-surface-gradient rounded-lg border border-stone-200 dark:border-zinc-800 shadow-2xl overflow-hidden my-auto"
           >
-            <div className="px-6 py-4 border-b border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] flex items-center justify-between gap-3">
+            <div className="px-6 py-4 border-b border-stone-200 dark:border-zinc-800 card-surface-gradient-alt flex items-center justify-between gap-3">
               <div>
-                <p className="font-mono text-[11px] font-semibold text-pust-800 dark:text-emerald-400 uppercase">
+                <p className="font-mono text-[11px] font-semibold text-amber-700 dark:text-amber-300 uppercase">
                   {deptCode} {editingUser.role} · ID {editingUser.academicId}
                 </p>
                 <h3 className="font-serif text-lg font-medium text-slate-950 dark:text-zinc-100">
@@ -2578,13 +2578,13 @@ export function DepartmentPeoplePanel({
               {error && (
                 <div
                   role="alert"
-                  className="p-3 rounded-xl border border-red-200 dark:border-red-900/60 bg-red-50 dark:bg-red-950/40 text-xs text-red-900 dark:text-red-200"
+                  className="p-3 rounded-xl border grad-surface-rose text-xs text-rose-900 dark:text-rose-200"
                 >
                   {error}
                 </div>
               )}
-              <div className="rounded-xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] px-3.5 py-2.5 text-[11px] text-slate-600 dark:text-zinc-400">
-                Department (<span className="font-mono font-semibold text-slate-900 dark:text-zinc-100">{deptCode}</span>) and role (<span className="font-mono font-semibold text-slate-900 dark:text-zinc-100 uppercase">{editingUser.role}</span>) are locked to department governance. Role changes or department transfers require Central University Admin.
+              <div className="rounded-xl border grad-surface-amber px-3.5 py-2.5 text-[11px] text-amber-900 dark:text-amber-200">
+                Department (<span className="font-mono font-semibold text-slate-950 dark:text-zinc-100">{deptCode}</span>) and role (<span className="font-mono font-semibold text-slate-950 dark:text-zinc-100 uppercase">{editingUser.role}</span>) are locked to department governance. Role changes or department transfers require Central University Admin.
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
@@ -2596,7 +2596,7 @@ export function DepartmentPeoplePanel({
                     minLength={2}
                     value={editName}
                     onChange={(e) => setEditName(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                   />
                 </div>
                 <div>
@@ -2606,7 +2606,7 @@ export function DepartmentPeoplePanel({
                     required
                     value={editEmail}
                     onChange={(e) => setEditEmail(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                   />
                 </div>
                 <div>
@@ -2616,7 +2616,7 @@ export function DepartmentPeoplePanel({
                     required
                     value={editAcademicId}
                     onChange={(e) => setEditAcademicId(e.target.value)}
-                    className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                   />
                 </div>
                 <div>
@@ -2624,7 +2624,7 @@ export function DepartmentPeoplePanel({
                   <select
                     value={editStatus}
                     onChange={(e) => setEditStatus(e.target.value as ApprovalStatus)}
-                    className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                   >
                     <option value="approved">Approved</option>
                     <option value="pending">Pending</option>
@@ -2640,7 +2640,7 @@ export function DepartmentPeoplePanel({
                         type="text"
                         value={editDesignation}
                         onChange={(e) => setEditDesignation(e.target.value)}
-                        className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                        className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                       />
                     </div>
                     <div>
@@ -2650,7 +2650,7 @@ export function DepartmentPeoplePanel({
                         required
                         value={editHall}
                         onChange={(e) => setEditHall(e.target.value)}
-                        className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                        className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                       />
                     </div>
                     <div className="sm:col-span-2">
@@ -2662,7 +2662,7 @@ export function DepartmentPeoplePanel({
                         value={editCourses}
                         onChange={(e) => setEditCourses(e.target.value)}
                         placeholder={`e.g. ${deptCode}-3101, ${deptCode}-3205`}
-                        className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                        className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                       />
                       {deptCourses.length > 0 && (
                         <div className="mt-1.5 flex flex-wrap gap-1.5">
@@ -2686,10 +2686,10 @@ export function DepartmentPeoplePanel({
                                       : [...cur, code];
                                     setEditCourses(next.join(', '));
                                   }}
-                                  className={`px-2 py-0.5 font-mono text-[11px] rounded border cursor-pointer ${
+                                  className={`px-2 py-0.5 font-mono text-[11px] rounded border transition-all cursor-pointer ${
                                     selected
-                                      ? 'bg-pust-900 text-white border-pust-900'
-                                      : 'bg-[var(--app-bg)] text-slate-700 dark:text-zinc-300 border-stone-300 dark:border-zinc-700 hover:border-pust-700 dark:hover:border-emerald-500'
+                                      ? 'btn-primary-sheen text-white border-amber-700'
+                                      : 'card-surface-gradient-alt text-slate-700 dark:text-zinc-200 border-stone-300 dark:border-zinc-700 hover:border-amber-500/70'
                                   }`}
                                 >
                                   {selected ? '✓ ' : '+ '}
@@ -2710,7 +2710,7 @@ export function DepartmentPeoplePanel({
                         value={editSessions}
                         onChange={(e) => setEditSessions(e.target.value)}
                         placeholder="e.g. 2022-23, 2023-24"
-                        className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                        className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                       />
                     </div>
                   </>
@@ -2723,7 +2723,7 @@ export function DepartmentPeoplePanel({
                         value={editSession}
                         onChange={(e) => setEditSession(e.target.value)}
                         placeholder="e.g. 2025-26"
-                        className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                        className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                       />
                     </div>
                     <div>
@@ -2733,7 +2733,7 @@ export function DepartmentPeoplePanel({
                         onChange={(e) => {
                           if (e.target.value !== '__custom') setEditHall(e.target.value);
                         }}
-                        className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                        className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                       >
                         {PUST_HALL_OPTIONS.map((hall) => (
                           <option key={hall} value={hall}>
@@ -2756,14 +2756,14 @@ export function DepartmentPeoplePanel({
                     setEditingUser(null);
                     setError(null);
                   }}
-                  className="px-4 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-300 font-medium hover:text-slate-950 dark:hover:text-zinc-100 cursor-pointer"
+                  className="px-4 py-2 rounded-lg card-surface-gradient-alt border border-stone-300 dark:border-zinc-700 text-slate-700 dark:text-zinc-200 font-medium hover:border-amber-500/70 transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={savingEdit}
-                  className="px-5 py-2 rounded-lg bg-pust-900 text-white font-semibold hover:bg-pust-950 disabled:opacity-60 cursor-pointer"
+                  className="px-5 py-2 rounded-lg btn-primary-sheen text-white font-semibold transition-all disabled:opacity-60 cursor-pointer"
                 >
                   {savingEdit ? 'Saving...' : 'Save Changes'}
                 </button>
@@ -2783,15 +2783,15 @@ export function DepartmentPeoplePanel({
             setPasswordTarget(null);
             setError(null);
           }}
-          className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-[2px] flex items-center justify-center p-4 overflow-y-auto"
+          className="fixed inset-0 z-50 bg-zinc-950/65 backdrop-blur-[2px] flex items-center justify-center p-4 overflow-y-auto"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-md bg-white dark:bg-zinc-900 rounded-lg border border-stone-200 dark:border-zinc-800 shadow-2xl overflow-hidden my-auto"
+            className="w-full max-w-md modal-surface-gradient rounded-lg border border-stone-200 dark:border-zinc-800 shadow-2xl overflow-hidden my-auto"
           >
-            <div className="px-6 py-4 border-b border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] flex items-center justify-between gap-3">
+            <div className="px-6 py-4 border-b border-stone-200 dark:border-zinc-800 card-surface-gradient-alt flex items-center justify-between gap-3">
               <div className="flex items-center gap-2">
-                <KeyRound className="w-4 h-4 text-pust-900 dark:text-emerald-400" />
+                <KeyRound className="w-4 h-4 text-amber-700 dark:text-amber-300" />
                 <h3 className="font-serif text-lg font-medium text-slate-950 dark:text-zinc-100">Reset Password</h3>
               </div>
               <button
@@ -2810,7 +2810,7 @@ export function DepartmentPeoplePanel({
               {error && (
                 <div
                   role="alert"
-                  className="p-3 rounded-xl border border-red-200 dark:border-red-900/60 bg-red-50 dark:bg-red-950/40 text-xs text-red-900 dark:text-red-200"
+                  className="p-3 rounded-xl border grad-surface-rose text-xs text-rose-900 dark:text-rose-200"
                 >
                   {error}
                 </div>
@@ -2831,7 +2831,7 @@ export function DepartmentPeoplePanel({
                         setShowResetPassword(true);
                         setResetMustChange(true);
                       }}
-                      className="text-[11px] font-semibold text-pust-800 dark:text-emerald-400 hover:underline cursor-pointer"
+                      className="text-[11px] font-semibold text-amber-700 dark:text-amber-300 hover:underline cursor-pointer"
                     >
                       Generate Temp Token
                     </button>
@@ -2841,7 +2841,7 @@ export function DepartmentPeoplePanel({
                         setNewPassword(generateStrongPassword());
                         setShowResetPassword(true);
                       }}
-                      className="text-[11px] font-medium text-slate-600 dark:text-zinc-400 hover:text-pust-900 dark:hover:text-emerald-400 hover:underline cursor-pointer"
+                      className="text-[11px] font-medium text-slate-600 dark:text-zinc-400 hover:text-amber-700 dark:hover:text-amber-300 hover:underline cursor-pointer"
                     >
                       Generate Strong
                     </button>
@@ -2855,7 +2855,7 @@ export function DepartmentPeoplePanel({
                     value={newPassword}
                     onChange={(e) => setNewPassword(e.target.value)}
                     placeholder="Minimum 8 characters"
-                    className="w-full pr-9 pl-3 py-2 font-mono rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                    className="w-full pr-9 pl-3 py-2 font-mono rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                   />
                   <button
                     type="button"
@@ -2875,7 +2875,7 @@ export function DepartmentPeoplePanel({
                     type="checkbox"
                     checked={resetMustChange}
                     onChange={(e) => setResetMustChange(e.target.checked)}
-                    className="mt-0.5 rounded border-stone-300 dark:border-zinc-600 text-pust-900 focus:ring-pust-800"
+                    className="mt-0.5 rounded border-stone-300 dark:border-zinc-600 accent-amber-600"
                   />
                   <span>
                     Require user to replace this temporary credential from My Profile on next login
@@ -2889,14 +2889,14 @@ export function DepartmentPeoplePanel({
                     setPasswordTarget(null);
                     setError(null);
                   }}
-                  className="px-4 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-300 font-medium hover:text-slate-950 dark:hover:text-zinc-100 cursor-pointer"
+                  className="px-4 py-2 rounded-lg card-surface-gradient-alt border border-stone-300 dark:border-zinc-700 text-slate-700 dark:text-zinc-200 font-medium hover:border-amber-500/70 transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={savingPassword}
-                  className="px-5 py-2 rounded-lg bg-pust-900 text-white font-semibold hover:bg-pust-950 disabled:opacity-60 cursor-pointer"
+                  className="px-5 py-2 rounded-lg btn-primary-sheen text-white font-semibold transition-all disabled:opacity-60 cursor-pointer"
                 >
                   {savingPassword ? 'Updating...' : 'Update Password'}
                 </button>
@@ -2913,15 +2913,15 @@ export function DepartmentPeoplePanel({
           aria-modal="true"
           aria-label="Existing Faculty Profile Details"
           onClick={() => setPreviewProfile(null)}
-          className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-[2px] flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-zinc-950/65 backdrop-blur-[2px] flex items-center justify-center p-4"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="bg-white dark:bg-zinc-900 rounded-lg border border-stone-200 dark:border-zinc-800 shadow-2xl w-full max-w-2xl max-h-[85vh] flex flex-col overflow-hidden"
+            className="modal-surface-gradient rounded-lg border border-stone-200 dark:border-zinc-800 shadow-2xl w-full max-w-2xl max-h-[85vh] flex flex-col overflow-hidden"
           >
-            <div className="px-6 py-4 border-b border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] flex items-start justify-between gap-4 shrink-0">
+            <div className="px-6 py-4 border-b border-stone-200 dark:border-zinc-800 card-surface-gradient-alt flex items-start justify-between gap-4 shrink-0">
               <div className="flex items-center gap-3 min-w-0">
-                <div className="w-12 h-12 rounded-xl bg-pust-900 text-white flex items-center justify-center font-serif text-base font-semibold shrink-0 overflow-hidden">
+                <div className="w-12 h-12 rounded-xl border grad-surface-amber text-amber-900 dark:text-amber-200 flex items-center justify-center font-serif text-base font-semibold shrink-0 overflow-hidden">
                   {previewProfile.member.photoUrl &&
                   isSafeMediaUrl(previewProfile.member.photoUrl) ? (
                     <img
@@ -2935,7 +2935,7 @@ export function DepartmentPeoplePanel({
                   )}
                 </div>
                 <div className="min-w-0">
-                  <p className="font-mono text-[11px] text-pust-800 dark:text-emerald-400 font-semibold">
+                  <p className="font-mono text-[11px] text-amber-700 dark:text-amber-300 font-semibold">
                     {deptCode} · {previewProfile.groupLabel}
                   </p>
                   <h3 className="font-serif text-lg font-medium text-slate-950 dark:text-zinc-100 truncate">
@@ -2950,23 +2950,27 @@ export function DepartmentPeoplePanel({
                 type="button"
                 onClick={() => setPreviewProfile(null)}
                 aria-label="Close preview modal"
-                className="p-2 rounded-lg border border-stone-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-600 dark:text-zinc-400 hover:text-slate-950 dark:hover:text-zinc-100 cursor-pointer shrink-0"
+                className="p-2 rounded-lg portal-surface-gradient border border-stone-200 dark:border-zinc-700 text-slate-600 dark:text-zinc-400 hover:text-slate-950 dark:hover:text-zinc-100 cursor-pointer shrink-0"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             <div className="p-6 overflow-y-auto space-y-4 text-xs flex-1">
-              <div className="rounded-xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] px-4 py-3 flex flex-wrap items-center justify-between gap-2">
-                <span className="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-zinc-400">
+              <div
+                className={`rounded-xl border px-4 py-3 flex flex-wrap items-center justify-between gap-2 ${
+                  previewProfile.claimedBy ? 'grad-surface-emerald' : 'grad-surface-amber'
+                }`}
+              >
+                <span className="font-mono text-[11px] uppercase tracking-wider text-slate-600 dark:text-zinc-400">
                   Portal Claim Status
                 </span>
                 {previewProfile.claimedBy ? (
-                  <span className="font-medium text-emerald-700 dark:text-emerald-400">
+                  <span className="font-medium text-emerald-800 dark:text-emerald-300">
                     Claimed by {previewProfile.claimedBy.name} ({previewProfile.claimedBy.email})
                   </span>
                 ) : (
-                  <span className="font-semibold text-amber-800 dark:text-amber-300">
+                  <span className="font-semibold text-amber-900 dark:text-amber-200">
                     Unclaimed — Not yet linked to a portal account
                   </span>
                 )}
@@ -3030,11 +3034,11 @@ export function DepartmentPeoplePanel({
               )}
             </div>
 
-            <div className="px-6 py-4 border-t border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] flex items-center justify-between gap-3 shrink-0">
+            <div className="px-6 py-4 border-t border-stone-200 dark:border-zinc-800 card-surface-gradient-alt flex items-center justify-between gap-3 shrink-0">
               <button
                 type="button"
                 onClick={() => setPreviewProfile(null)}
-                className="px-4 py-2 rounded-lg text-xs font-medium border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-300 hover:border-pust-800 dark:hover:border-emerald-500 cursor-pointer"
+                className="px-4 py-2 rounded-lg text-xs font-medium portal-surface-gradient border border-stone-300 dark:border-zinc-700 text-slate-700 dark:text-zinc-200 hover:border-amber-500/70 transition-colors cursor-pointer"
               >
                 Close
               </button>
@@ -3046,7 +3050,7 @@ export function DepartmentPeoplePanel({
                     setPreviewProfile(null);
                     openEditModal(target);
                   }}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-800 dark:text-zinc-200 hover:border-pust-800 dark:hover:border-emerald-500 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold portal-surface-gradient border border-stone-300 dark:border-zinc-700 text-slate-800 dark:text-zinc-200 hover:border-amber-500/70 transition-colors cursor-pointer"
                 >
                   <Edit3 className="w-3.5 h-3.5" />
                   <span>Manage Linked Account</span>
@@ -3055,7 +3059,7 @@ export function DepartmentPeoplePanel({
                 <button
                   type="button"
                   onClick={() => openAddPeopleFromProfile(previewProfile)}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold bg-pust-900 text-white hover:bg-pust-950 transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold btn-primary-sheen text-white transition-all cursor-pointer"
                 >
                   <UserPlus className="w-3.5 h-3.5" />
                   <span>Add as People</span>

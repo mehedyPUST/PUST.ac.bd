@@ -84,7 +84,7 @@ export function NoticeModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 backdrop-blur-[2px] p-4 sm:p-6"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/65 backdrop-blur-[2px] p-4 sm:p-6"
       role="dialog"
       aria-modal="true"
       aria-labelledby="notice-modal-title"
@@ -96,12 +96,12 @@ export function NoticeModal({
         initial={{ opacity: 0, y: 10, scale: 0.99 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-        className="w-full max-w-2xl rounded-2xl bg-white dark:bg-zinc-900 border border-stone-200 dark:border-zinc-800 shadow-2xl max-h-[90vh] overflow-y-auto"
+        className="w-full max-w-2xl rounded-2xl modal-surface-gradient border border-stone-200 dark:border-zinc-800 shadow-2xl max-h-[90vh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-start justify-between gap-6 px-6 py-5 border-b border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)]">
+        <div className="flex items-start justify-between gap-6 px-6 py-5 border-b border-orange-200/70 dark:border-orange-800/40 grad-surface-orange">
           <div>
-            <p className="font-mono text-xs tracking-wider uppercase text-pust-700 dark:text-emerald-400 tabular-nums">
+            <p className="font-mono text-xs tracking-wider uppercase text-orange-700 dark:text-orange-300 tabular-nums font-semibold">
               {notice.referenceNo} · {notice.category} · {notice.publishedAt}
             </p>
             <h3
@@ -116,7 +116,7 @@ export function NoticeModal({
             disabled={deleting}
             onClick={onClose}
             aria-label="Close circular"
-            className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-lg text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-100 hover:bg-stone-200/70 dark:hover:bg-zinc-800 transition-colors cursor-pointer shrink-0 disabled:opacity-50"
+            className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-lg text-slate-600 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-zinc-100 hover:bg-black/10 dark:hover:bg-white/10 transition-colors cursor-pointer shrink-0 disabled:opacity-50"
           >
             <X className="w-5 h-5" />
           </button>
@@ -152,10 +152,10 @@ export function NoticeModal({
           </p>
 
           {(notice.attachmentName || safeAttachmentUrl) && (
-            <div className="rounded-xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] p-4 space-y-3">
+            <div className="rounded-xl border grad-surface-teal p-4 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-2 min-w-0">
-                  <FileText className="w-4 h-4 text-pust-700 dark:text-emerald-400 shrink-0" />
+                  <FileText className="w-4 h-4 text-teal-700 dark:text-teal-300 shrink-0" />
                   <div className="min-w-0">
                     <p className="text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-zinc-400">
                       Official Attachment{attachmentKind === 'pdf' ? ' (PDF)' : attachmentKind === 'image' ? ' (Image)' : ''}
@@ -171,7 +171,7 @@ export function NoticeModal({
                       <button
                         type="button"
                         onClick={() => setShowInlinePdf((prev) => !prev)}
-                        className="px-3 py-1.5 rounded-lg text-xs font-medium border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-slate-800 dark:text-zinc-200 hover:border-pust-700 dark:hover:border-emerald-500 hover:text-pust-800 dark:hover:text-emerald-400 cursor-pointer whitespace-nowrap"
+                        className="px-3 py-1.5 rounded-lg text-xs font-medium border border-stone-300 dark:border-zinc-700 portal-surface-gradient text-slate-800 dark:text-zinc-200 hover:border-teal-600 dark:hover:border-teal-400 hover:text-teal-800 dark:hover:text-teal-300 transition-colors cursor-pointer whitespace-nowrap"
                       >
                         {showInlinePdf ? 'Hide Preview' : 'Preview PDF'}
                       </button>
@@ -180,7 +180,7 @@ export function NoticeModal({
                       href={safeAttachmentUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-pust-700 text-white hover:bg-pust-800 whitespace-nowrap"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium btn-primary-sheen text-white whitespace-nowrap"
                     >
                       {attachmentKind === 'pdf' ? (
                         <>
@@ -199,7 +199,7 @@ export function NoticeModal({
               </div>
 
               {safeAttachmentUrl && attachmentKind === 'image' && (
-                <div className="rounded-lg border border-stone-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 overflow-hidden">
+                <div className="rounded-lg border border-stone-200 dark:border-zinc-700 card-surface-gradient-alt overflow-hidden">
                   <img
                     src={safeAttachmentUrl}
                     alt={notice.attachmentName || notice.title}
@@ -222,7 +222,7 @@ export function NoticeModal({
           {deleteError && (
             <div
               role="alert"
-              className="px-3.5 py-2.5 rounded-xl border border-red-200 dark:border-red-900/50 bg-red-50 dark:bg-red-950/30 text-xs font-medium text-red-900 dark:text-red-300"
+              className="px-3.5 py-2.5 rounded-xl border grad-surface-rose text-xs font-medium text-rose-900 dark:text-rose-200"
             >
               {deleteError}
             </div>
@@ -234,7 +234,7 @@ export function NoticeModal({
                 <button
                   type="button"
                   onClick={() => onToggleBookmark(notice)}
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium border border-pust-700 dark:border-emerald-600 text-pust-800 dark:text-emerald-300 hover:bg-pust-700 hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium border grad-surface-violet text-violet-900 dark:text-violet-200 hover:brightness-95 dark:hover:brightness-110 transition-all whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   {isBookmarked ? <Check className="w-4 h-4" /> : <Bookmark className="w-4 h-4" />}
                   {isBookmarked ? 'Saved' : 'Save Circular'}
@@ -246,7 +246,7 @@ export function NoticeModal({
                     onClose();
                     onOpenPortal();
                   }}
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium border border-stone-300 dark:border-zinc-700 text-slate-700 dark:text-zinc-300 hover:border-pust-700 dark:hover:border-emerald-500 hover:text-pust-800 dark:hover:text-emerald-400 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium border border-stone-300 dark:border-zinc-700 card-surface-gradient-alt text-slate-700 dark:text-zinc-200 hover:border-amber-500/70 dark:hover:border-amber-400 hover:text-amber-900 dark:hover:text-amber-200 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   <Bookmark className="w-4 h-4" />
                   Sign in to Save
@@ -260,7 +260,7 @@ export function NoticeModal({
                     onClose();
                     onEditNotice(notice);
                   }}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold border border-amber-400 dark:border-orange-700/70 bg-amber-50 dark:bg-orange-950/60 text-amber-950 dark:text-orange-200 hover:bg-amber-100 dark:hover:bg-orange-900/70 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold border grad-surface-amber text-amber-950 dark:text-amber-200 hover:brightness-95 transition-all whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   <Pencil className="w-4 h-4" />
                   Edit Circular
@@ -280,7 +280,7 @@ export function NoticeModal({
                       type="button"
                       disabled={deleting}
                       onClick={() => void handleConfirmDeleteClick()}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold bg-red-700 text-white hover:bg-red-800 transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-60"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold bg-rose-700 text-white hover:bg-rose-800 transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-60"
                     >
                       <Trash2 className="w-4 h-4" />
                       {deleting ? 'Removing...' : 'Confirm Remove'}
@@ -292,7 +292,7 @@ export function NoticeModal({
                         setConfirmDelete(false);
                         setDeleteError(null);
                       }}
-                      className="px-3 py-2 rounded-lg text-sm font-medium border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-slate-700 dark:text-zinc-200 hover:text-slate-950 dark:hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-60"
+                      className="px-3 py-2 rounded-lg text-sm font-medium border border-stone-300 dark:border-zinc-700 card-surface-gradient-alt text-slate-700 dark:text-zinc-200 hover:text-slate-950 dark:hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-60"
                     >
                       Cancel
                     </button>
@@ -304,7 +304,7 @@ export function NoticeModal({
                       setConfirmDelete(true);
                       setDeleteError(null);
                     }}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium border border-red-300 dark:border-red-800/70 text-red-700 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium border grad-surface-rose text-rose-800 dark:text-rose-300 hover:brightness-95 dark:hover:brightness-110 transition-all whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     <Trash2 className="w-4 h-4" />
                     Remove
@@ -317,7 +317,7 @@ export function NoticeModal({
               type="button"
               disabled={deleting}
               onClick={onClose}
-              className="px-5 py-2 rounded-lg text-sm font-medium bg-pust-700 text-white hover:bg-pust-800 transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-60"
+              className="px-5 py-2 rounded-lg text-sm font-medium btn-primary-sheen text-white transition-all whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-60"
             >
               Done Reading
             </button>

@@ -1151,14 +1151,14 @@ export function AdminUserDirectoryPanel({
   return (
     <div className="space-y-6">
       {/* Workspace Mode Switcher: Accounts Directory vs Existing Profiles vs Faculty Profile Approvals */}
-      <div className="bg-white dark:bg-zinc-900 rounded-lg border border-stone-200 dark:border-zinc-800 p-3 flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl bg-stone-100 dark:bg-zinc-800/80 border border-stone-200 dark:border-zinc-700">
+      <div className="portal-surface-gradient rounded-lg border border-stone-200 dark:border-zinc-800 p-3 flex flex-wrap items-center justify-between gap-3 shadow-2xs">
+        <div className="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl card-surface-gradient-alt border border-stone-200 dark:border-zinc-700">
           <button
             type="button"
             onClick={() => setActiveSection('accounts')}
             className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
               activeSection === 'accounts'
-                ? 'bg-white dark:bg-zinc-900 text-slate-950 dark:text-zinc-100 shadow-sm'
+                ? 'btn-primary-sheen text-white shadow-sm'
                 : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-100'
             }`}
           >
@@ -1170,7 +1170,7 @@ export function AdminUserDirectoryPanel({
             onClick={() => setActiveSection('existing-profiles')}
             className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
               activeSection === 'existing-profiles'
-                ? 'bg-white dark:bg-zinc-900 text-slate-950 dark:text-zinc-100 shadow-sm'
+                ? 'btn-primary-sheen text-white shadow-sm'
                 : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-100'
             }`}
           >
@@ -1184,7 +1184,7 @@ export function AdminUserDirectoryPanel({
             onClick={() => setActiveSection('faculty-requests')}
             className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
               activeSection === 'faculty-requests'
-                ? 'bg-white dark:bg-zinc-900 text-slate-950 dark:text-zinc-100 shadow-sm'
+                ? 'btn-primary-sheen text-white shadow-sm'
                 : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-100'
             }`}
           >
@@ -1217,7 +1217,7 @@ export function AdminUserDirectoryPanel({
           {feedback && (
             <div
               role="status"
-              className="px-4 py-3 rounded-xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/40 text-xs font-medium text-emerald-900 dark:text-emerald-200 flex items-center justify-between gap-3"
+              className="grad-surface-emerald px-4 py-3 rounded-xl border text-xs font-medium text-emerald-900 dark:text-emerald-200 flex items-center justify-between gap-3"
             >
               <span>{feedback}</span>
               <button
@@ -1233,7 +1233,7 @@ export function AdminUserDirectoryPanel({
           {issuedCredentialNotice && (
             <div
               role="status"
-              className="px-4 py-3.5 rounded-xl border border-amber-300 dark:border-amber-800 bg-[#FBF6EE] dark:bg-amber-950/35 text-xs text-amber-950 dark:text-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+              className="grad-surface-amber px-4 py-3.5 rounded-xl border text-xs text-amber-950 dark:text-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
             >
               <div className="space-y-1 min-w-0">
                 <p className="font-semibold flex items-center gap-1.5">
@@ -1254,7 +1254,7 @@ export function AdminUserDirectoryPanel({
                 <button
                   type="button"
                   onClick={() => void handleCopyIssuedCredential()}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-amber-300 dark:border-amber-700 bg-white dark:bg-zinc-900 text-xs font-semibold text-amber-950 dark:text-amber-200 hover:border-amber-500 cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg portal-surface-gradient border border-amber-300 dark:border-amber-700 text-xs font-semibold text-amber-950 dark:text-amber-200 hover:border-amber-500 cursor-pointer whitespace-nowrap"
                 >
                   <Copy className="w-3.5 h-3.5" />
                   <span>{copiedCredential ? 'Copied' : 'Copy Credentials'}</span>
@@ -1273,13 +1273,13 @@ export function AdminUserDirectoryPanel({
           {error && (
             <div
               role="alert"
-              className="px-4 py-3 rounded-xl border border-red-200 dark:border-red-900/60 bg-red-50 dark:bg-red-950/40 text-xs font-medium text-red-900 dark:text-red-200 flex items-center justify-between gap-3"
+              className="grad-surface-rose px-4 py-3 rounded-xl border text-xs font-medium text-rose-900 dark:text-rose-200 flex items-center justify-between gap-3"
             >
               <span>{error}</span>
               <button
                 type="button"
                 onClick={() => setError(null)}
-                className="text-red-700 dark:text-red-400 hover:text-red-950 dark:hover:text-red-200 cursor-pointer"
+                className="text-rose-700 dark:text-rose-400 hover:text-rose-950 dark:hover:text-rose-200 cursor-pointer"
                 aria-label="Dismiss error"
               >
                 <X className="w-4 h-4" />
@@ -1287,7 +1287,7 @@ export function AdminUserDirectoryPanel({
             </div>
           )}
 
-          <div className="bg-white dark:bg-zinc-900 rounded-lg border border-stone-200 dark:border-zinc-800 p-5 sm:p-6 space-y-5">
+          <div className="portal-surface-gradient rounded-lg border border-stone-200 dark:border-zinc-800 p-5 sm:p-6 space-y-5 shadow-2xs">
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-stone-200 dark:border-zinc-800 pb-4">
               <div className="space-y-1">
                 <h2 className="font-serif text-xl font-medium text-slate-950 dark:text-zinc-100">
@@ -1302,7 +1302,7 @@ export function AdminUserDirectoryPanel({
                   type="button"
                   onClick={() => void loadUsers()}
                   disabled={loading}
-                  className="h-9 inline-flex items-center gap-1.5 px-3 rounded-lg text-xs font-medium border border-stone-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-700 dark:text-zinc-300 hover:border-pust-800 dark:hover:border-emerald-500 hover:text-slate-950 dark:hover:text-zinc-100 transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50"
+                  className="h-9 inline-flex items-center gap-1.5 px-3 rounded-lg text-xs font-medium card-surface-gradient-alt border border-stone-300 dark:border-zinc-700 text-slate-700 dark:text-zinc-300 hover:border-amber-500/70 transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50"
                 >
                   <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
                   <span>Refresh Status</span>
@@ -1311,27 +1311,27 @@ export function AdminUserDirectoryPanel({
             </div>
 
             <dl className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-              <div className="rounded-xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] px-4 py-3">
+              <div className="grad-surface-slate rounded-xl border px-4 py-3">
                 <dt className="text-[11px] font-medium text-slate-600 dark:text-zinc-400">Existing Profiles</dt>
                 <dd className="font-mono text-2xl font-semibold text-slate-950 dark:text-zinc-100 tabular-nums mt-0.5">
                   {existingProfilesSummary.total}
                 </dd>
               </div>
-              <div className="rounded-xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] px-4 py-3">
-                <dt className="text-[11px] font-medium text-slate-600 dark:text-zinc-400">Claimed by People</dt>
-                <dd className="font-mono text-2xl font-semibold text-emerald-700 dark:text-emerald-400 tabular-nums mt-0.5">
+              <div className="grad-surface-emerald rounded-xl border px-4 py-3">
+                <dt className="text-[11px] font-medium text-emerald-800 dark:text-emerald-300">Claimed by People</dt>
+                <dd className="font-mono text-2xl font-semibold text-emerald-800 dark:text-emerald-200 tabular-nums mt-0.5">
                   {existingProfilesSummary.claimed}
                 </dd>
               </div>
-              <div className="rounded-xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] px-4 py-3">
-                <dt className="text-[11px] font-medium text-slate-600 dark:text-zinc-400">Unclaimed Profiles</dt>
-                <dd className="font-mono text-2xl font-semibold text-amber-800 dark:text-amber-300 tabular-nums mt-0.5">
+              <div className="grad-surface-amber rounded-xl border px-4 py-3">
+                <dt className="text-[11px] font-medium text-amber-800 dark:text-amber-300">Unclaimed Profiles</dt>
+                <dd className="font-mono text-2xl font-semibold text-amber-900 dark:text-amber-200 tabular-nums mt-0.5">
                   {existingProfilesSummary.unclaimed}
                 </dd>
               </div>
-              <div className="rounded-xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] px-4 py-3">
-                <dt className="text-[11px] font-medium text-slate-600 dark:text-zinc-400">Departments</dt>
-                <dd className="font-mono text-2xl font-semibold text-pust-900 dark:text-emerald-400 tabular-nums mt-0.5">
+              <div className="grad-surface-violet rounded-xl border px-4 py-3">
+                <dt className="text-[11px] font-medium text-violet-800 dark:text-violet-300">Departments</dt>
+                <dd className="font-mono text-2xl font-semibold text-violet-900 dark:text-violet-200 tabular-nums mt-0.5">
                   {existingProfilesSummary.departmentsCount}
                 </dd>
               </div>
@@ -1346,7 +1346,7 @@ export function AdminUserDirectoryPanel({
                   value={profileSearch}
                   onChange={(e) => setProfileSearch(e.target.value)}
                   placeholder="Search existing profiles by name, designation, email, or dept..."
-                  className="w-full h-9 pl-9 pr-3 text-xs rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                  className="w-full h-9 pl-9 pr-3 text-xs rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                 />
               </div>
               <div className="lg:col-span-4">
@@ -1354,7 +1354,7 @@ export function AdminUserDirectoryPanel({
                   value={profileDeptFilter}
                   onChange={(e) => setProfileDeptFilter(e.target.value)}
                   aria-label="Filter existing profiles by department"
-                  className="w-full h-9 px-3 text-xs rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                  className="w-full h-9 px-3 text-xs rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                 >
                   <option value="ALL">All Academic Departments</option>
                   {resolvedDepartments.map((d) => (
@@ -1373,7 +1373,7 @@ export function AdminUserDirectoryPanel({
                     )
                   }
                   aria-label="Filter existing profiles by group"
-                  className="w-full h-9 px-3 text-xs rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                  className="w-full h-9 px-3 text-xs rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                 >
                   <option value="all">All Profiles (Faculty &amp; Officers)</option>
                   <option value="faculty">Regular Faculty</option>
@@ -1384,7 +1384,7 @@ export function AdminUserDirectoryPanel({
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="inline-flex items-center gap-1 p-1 rounded-lg bg-stone-100 dark:bg-zinc-800/80 border border-stone-200 dark:border-zinc-700">
+              <div className="inline-flex items-center gap-1 p-1 rounded-lg card-surface-gradient-alt border border-stone-200 dark:border-zinc-700">
                 {(
                   [
                     { id: 'all', label: `All (${existingProfilesSummary.total})` },
@@ -1398,7 +1398,7 @@ export function AdminUserDirectoryPanel({
                     onClick={() => setProfileClaimFilter(item.id)}
                     className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer tabular-nums ${
                       profileClaimFilter === item.id
-                        ? 'bg-white dark:bg-zinc-900 text-slate-950 dark:text-zinc-100 shadow-xs'
+                        ? 'btn-primary-sheen text-white shadow-xs'
                         : 'text-slate-600 dark:text-zinc-400 hover:text-slate-950 dark:hover:text-zinc-100'
                     }`}
                   >
@@ -1413,7 +1413,7 @@ export function AdminUserDirectoryPanel({
             </div>
 
             {filteredExistingProfiles.length === 0 ? (
-              <div className="rounded-xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] p-8 text-center space-y-2">
+              <div className="card-surface-gradient-alt rounded-xl border border-stone-200 dark:border-zinc-800 p-8 text-center space-y-2">
                 <p className="text-sm font-medium text-slate-800 dark:text-zinc-200">
                   No existing faculty profiles match your current filters.
                 </p>
@@ -1429,7 +1429,7 @@ export function AdminUserDirectoryPanel({
                       setProfileGroupFilter('all');
                       setProfileClaimFilter('all');
                     }}
-                    className="px-3.5 py-2 text-xs font-medium rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-300 hover:border-pust-800 dark:hover:border-emerald-500 cursor-pointer"
+                    className="px-3.5 py-2 text-xs font-medium rounded-lg portal-surface-gradient border border-stone-300 dark:border-zinc-700 text-slate-700 dark:text-zinc-300 hover:border-amber-500/70 cursor-pointer transition-colors"
                   >
                     Clear Filters
                   </button>
@@ -1439,7 +1439,7 @@ export function AdminUserDirectoryPanel({
               <div className="overflow-x-auto rounded-xl border border-stone-200 dark:border-zinc-800">
                 <table className="w-full text-left border-collapse text-xs">
                   <thead>
-                    <tr className="bg-[var(--app-bg)] border-b border-stone-200 dark:border-zinc-800 text-slate-600 dark:text-zinc-400 font-semibold">
+                    <tr className="card-surface-gradient-alt border-b border-stone-200 dark:border-zinc-800 text-slate-600 dark:text-zinc-400 font-semibold">
                       <th className="py-3 px-3 w-12 font-mono">S.N</th>
                       <th className="py-3 px-3">Person &amp; Contact</th>
                       <th className="py-3 px-3">Department &amp; Group</th>
@@ -1451,15 +1451,15 @@ export function AdminUserDirectoryPanel({
                     {filteredExistingProfiles.map((entry, idx) => {
                       const primaryEmail = entry.member.emails?.[0]?.value || '—';
                       const primaryPhone = entry.member.phones?.[0]?.value;
-                      const rowBg = idx % 2 === 0 ? 'bg-white dark:bg-zinc-900' : 'bg-[var(--app-surface-2)]';
+                      const rowBg = idx % 2 === 0 ? 'portal-surface-gradient' : 'card-surface-gradient-alt';
                       return (
-                        <tr key={entry.key} className={`${rowBg} hover:bg-[#F3EFE8]/60 dark:hover:bg-zinc-800/60 transition-colors`}>
+                        <tr key={entry.key} className={`${rowBg} hover:bg-amber-50/40 dark:hover:bg-zinc-800/50 transition-colors`}>
                           <td className="py-3 px-3 font-mono text-slate-500 dark:text-zinc-400 tabular-nums align-top">
                             {idx + 1}
                           </td>
                           <td className="py-3 px-3 align-top">
                             <div className="flex items-start gap-2.5 min-w-[210px]">
-                              <div className="w-9 h-9 rounded-full bg-pust-50 dark:bg-emerald-950/40 border border-stone-200 dark:border-zinc-700 text-pust-900 dark:text-emerald-300 flex items-center justify-center font-serif text-xs font-semibold shrink-0 overflow-hidden">
+                              <div className="w-9 h-9 rounded-full grad-surface-amber border text-amber-800 dark:text-amber-300 flex items-center justify-center font-serif text-xs font-semibold shrink-0 overflow-hidden">
                                 {entry.member.photoUrl && isSafeMediaUrl(entry.member.photoUrl) ? (
                                   <img
                                     src={entry.member.photoUrl}
@@ -1525,7 +1525,7 @@ export function AdminUserDirectoryPanel({
                               <button
                                 type="button"
                                 onClick={() => setPreviewProfile(entry)}
-                                className="h-8 inline-flex items-center gap-1 px-2.5 rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-300 hover:border-pust-800 dark:hover:border-emerald-500 hover:text-pust-900 dark:hover:text-emerald-400 transition-colors cursor-pointer"
+                                className="h-8 inline-flex items-center gap-1 px-2.5 rounded-lg card-surface-gradient-alt border border-stone-300 dark:border-zinc-700 text-slate-700 dark:text-zinc-300 hover:border-amber-500/70 transition-colors cursor-pointer"
                               >
                                 <Eye className="w-3.5 h-3.5" />
                                 <span>View</span>
@@ -1534,7 +1534,7 @@ export function AdminUserDirectoryPanel({
                                 <button
                                   type="button"
                                   onClick={() => openEditModalFor(entry.claimedBy!)}
-                                  className="h-8 inline-flex items-center gap-1 px-3 rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-800 dark:text-zinc-200 font-medium hover:border-pust-800 dark:hover:border-emerald-500 hover:text-pust-900 dark:hover:text-emerald-400 transition-colors cursor-pointer"
+                                  className="h-8 inline-flex items-center gap-1 px-3 rounded-lg card-surface-gradient-alt border border-stone-300 dark:border-zinc-700 text-slate-800 dark:text-zinc-200 font-medium hover:border-amber-500/70 transition-colors cursor-pointer"
                                 >
                                   <Edit3 className="w-3.5 h-3.5" />
                                   <span>Manage Account</span>
@@ -1543,7 +1543,7 @@ export function AdminUserDirectoryPanel({
                                 <button
                                   type="button"
                                   onClick={() => openAddPeopleFromProfile(entry)}
-                                  className="h-8 inline-flex items-center gap-1 px-3 rounded-lg bg-pust-900 text-white font-semibold hover:bg-pust-950 transition-colors cursor-pointer"
+                                  className="btn-primary-sheen h-8 inline-flex items-center gap-1 px-3 rounded-lg text-white font-semibold cursor-pointer"
                                 >
                                   <UserPlus className="w-3.5 h-3.5" />
                                   <span>Add as People</span>
@@ -1566,7 +1566,7 @@ export function AdminUserDirectoryPanel({
       {feedback && (
         <div
           role="status"
-          className="px-4 py-3 rounded-xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/40 text-xs font-medium text-emerald-900 dark:text-emerald-200 flex items-center justify-between gap-3"
+          className="px-4 py-3 rounded-xl border grad-surface-emerald text-xs font-medium text-emerald-900 dark:text-emerald-200 flex items-center justify-between gap-3"
         >
           <span>{feedback}</span>
           <button
@@ -1582,7 +1582,7 @@ export function AdminUserDirectoryPanel({
       {issuedCredentialNotice && (
         <div
           role="status"
-          className="px-4 py-3.5 rounded-xl border border-amber-300 dark:border-amber-800 bg-[#FBF6EE] dark:bg-amber-950/35 text-xs text-amber-950 dark:text-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+          className="px-4 py-3.5 rounded-xl border grad-surface-amber text-xs text-amber-950 dark:text-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
         >
           <div className="space-y-1 min-w-0">
             <p className="font-semibold flex items-center gap-1.5">
@@ -1603,7 +1603,7 @@ export function AdminUserDirectoryPanel({
             <button
               type="button"
               onClick={() => void handleCopyIssuedCredential()}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-amber-300 dark:border-amber-700 bg-white dark:bg-zinc-900 text-xs font-semibold text-amber-950 dark:text-amber-200 hover:border-amber-500 cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border card-surface-gradient-alt border-amber-300 dark:border-amber-700 text-xs font-semibold text-amber-950 dark:text-amber-200 hover:border-amber-500 transition-colors cursor-pointer whitespace-nowrap"
             >
               <Copy className="w-3.5 h-3.5" />
               <span>{copiedCredential ? 'Copied' : 'Copy Credentials'}</span>
@@ -1622,13 +1622,13 @@ export function AdminUserDirectoryPanel({
       {error && (
         <div
           role="alert"
-          className="px-4 py-3 rounded-xl border border-red-200 dark:border-red-900/60 bg-red-50 dark:bg-red-950/40 text-xs font-medium text-red-900 dark:text-red-200 flex items-center justify-between gap-3"
+          className="px-4 py-3 rounded-xl border grad-surface-rose text-xs font-medium text-rose-900 dark:text-rose-200 flex items-center justify-between gap-3"
         >
           <span>{error}</span>
           <button
             type="button"
             onClick={() => setError(null)}
-            className="text-red-700 dark:text-red-400 hover:text-red-950 dark:hover:text-red-200 cursor-pointer"
+            className="text-rose-700 dark:text-rose-400 hover:text-rose-950 dark:hover:text-rose-200 cursor-pointer"
             aria-label="Dismiss error"
           >
             <X className="w-4 h-4" />
@@ -1637,7 +1637,7 @@ export function AdminUserDirectoryPanel({
       )}
 
       {/* Header & Provisioning Actions */}
-      <div className="bg-white dark:bg-zinc-900 rounded-lg border border-stone-200 dark:border-zinc-800 p-5 sm:p-6 space-y-5">
+      <div className="portal-surface-gradient rounded-lg border border-stone-200 dark:border-zinc-800 shadow-2xs p-5 sm:p-6 space-y-5">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-stone-200 dark:border-zinc-800 pb-4">
           <div className="space-y-1">
             <h2 className="font-serif text-xl font-medium text-slate-950 dark:text-zinc-100">
@@ -1651,7 +1651,7 @@ export function AdminUserDirectoryPanel({
             <button
               type="button"
               onClick={openCreateOfficerModal}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold bg-pust-900 text-white hover:bg-pust-950 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold btn-primary-sheen text-white transition-all whitespace-nowrap shrink-0 cursor-pointer"
             >
               <UserPlus className="w-4 h-4" />
               <span>Create Officer / Teacher</span>
@@ -1660,7 +1660,7 @@ export function AdminUserDirectoryPanel({
               type="button"
               onClick={openCreateAdminModal}
               title="Add another administrator with your exact same full system powers"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold border border-pust-900 dark:border-emerald-600 bg-white dark:bg-zinc-900 text-pust-900 dark:text-emerald-400 hover:bg-pust-900 dark:hover:bg-emerald-700 hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold border grad-surface-violet text-violet-800 dark:text-violet-300 hover:brightness-95 dark:hover:brightness-110 transition-all whitespace-nowrap shrink-0 cursor-pointer"
             >
               <ShieldPlus className="w-4 h-4" />
               <span>Add Co-Admin</span>
@@ -1670,7 +1670,7 @@ export function AdminUserDirectoryPanel({
               onClick={() => void loadUsers()}
               disabled={loading}
               aria-label="Refresh directory"
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium border border-stone-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-700 dark:text-zinc-300 hover:border-pust-800 dark:hover:border-emerald-500 hover:text-slate-950 dark:hover:text-zinc-100 transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium card-surface-gradient-alt border border-stone-300 dark:border-zinc-700 text-slate-700 dark:text-zinc-200 hover:border-amber-500/70 transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
               <span>Refresh</span>
@@ -1680,27 +1680,27 @@ export function AdminUserDirectoryPanel({
 
         {/* 4-Column KPI Strip */}
         <dl className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-          <div className="rounded-xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] px-4 py-3">
+          <div className="rounded-xl border grad-surface-slate px-4 py-3">
             <dt className="text-[11px] font-medium text-slate-600 dark:text-zinc-400">Total Directory Accounts</dt>
             <dd className="font-mono text-2xl font-semibold text-slate-950 dark:text-zinc-100 tabular-nums mt-0.5">
               {summary.total}
             </dd>
           </div>
-          <div className="rounded-xl border border-stone-200 dark:border-zinc-800 bg-[#F5F7FA] dark:bg-blue-950/30 px-4 py-3">
-            <dt className="text-[11px] font-medium text-slate-600 dark:text-zinc-400">University Admins</dt>
-            <dd className="font-mono text-2xl font-semibold text-pust-900 dark:text-emerald-400 tabular-nums mt-0.5">
+          <div className="rounded-xl border grad-surface-violet px-4 py-3">
+            <dt className="text-[11px] font-medium text-violet-800 dark:text-violet-300">University Admins</dt>
+            <dd className="font-mono text-2xl font-semibold text-violet-900 dark:text-violet-200 tabular-nums mt-0.5">
               {summary.admins}
             </dd>
           </div>
-          <div className="rounded-xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] px-4 py-3">
-            <dt className="text-[11px] font-medium text-slate-600 dark:text-zinc-400">Officers &amp; Faculty</dt>
-            <dd className="font-mono text-2xl font-semibold text-slate-950 dark:text-zinc-100 tabular-nums mt-0.5">
+          <div className="rounded-xl border grad-surface-amber px-4 py-3">
+            <dt className="text-[11px] font-medium text-amber-800 dark:text-amber-300">Officers &amp; Faculty</dt>
+            <dd className="font-mono text-2xl font-semibold text-amber-900 dark:text-amber-200 tabular-nums mt-0.5">
               {summary.officersAndTeachers}
             </dd>
           </div>
-          <div className="rounded-xl border border-stone-200 dark:border-zinc-800 bg-[#FBF6EE] dark:bg-orange-950/30 px-4 py-3">
-            <dt className="text-[11px] font-medium text-slate-600 dark:text-zinc-400">Pending Approvals</dt>
-            <dd className="font-mono text-2xl font-semibold text-amber-800 dark:text-amber-300 tabular-nums mt-0.5">
+          <div className="rounded-xl border grad-surface-orange px-4 py-3">
+            <dt className="text-[11px] font-medium text-orange-800 dark:text-orange-300">Pending Approvals</dt>
+            <dd className="font-mono text-2xl font-semibold text-orange-900 dark:text-orange-200 tabular-nums mt-0.5">
               {summary.pending}
             </dd>
           </div>
@@ -1715,7 +1715,7 @@ export function AdminUserDirectoryPanel({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search name, email, academic ID, office, or designation..."
-              className="w-full pl-9 pr-3 py-2 text-xs rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+              className="w-full pl-9 pr-3 py-2 text-xs rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
             />
           </div>
 
@@ -1724,7 +1724,7 @@ export function AdminUserDirectoryPanel({
               value={roleFilter}
               onChange={(e) => setRoleFilter(e.target.value as 'all' | 'officers' | UserRole)}
               aria-label="Filter by role"
-              className="w-full px-3 py-2 text-xs rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+              className="w-full px-3 py-2 text-xs rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
             >
               <option value="all">All Roles ({summary.total})</option>
               <option value="admin">Admins ({summary.admins})</option>
@@ -1745,7 +1745,7 @@ export function AdminUserDirectoryPanel({
               value={unitFilter}
               onChange={(e) => setUnitFilter(e.target.value)}
               aria-label="Filter by office or department"
-              className="w-full px-3 py-2 text-xs rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+              className="w-full px-3 py-2 text-xs rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
             >
               <option value="ALL">All University Offices &amp; Departments</option>
               {groupedUnitOptions.map((grp) => (
@@ -1763,7 +1763,7 @@ export function AdminUserDirectoryPanel({
 
         {/* Approval Status Segmented Filter & View Switcher */}
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="inline-flex items-center gap-1 p-1 rounded-lg bg-stone-100 dark:bg-zinc-800/80 border border-stone-200 dark:border-zinc-700">
+          <div className="inline-flex items-center gap-1 p-1 rounded-lg card-surface-gradient-alt border border-stone-200 dark:border-zinc-700">
             {(
               [
                 { id: 'all', label: 'All Statuses' },
@@ -1776,9 +1776,9 @@ export function AdminUserDirectoryPanel({
                 key={item.id}
                 type="button"
                 onClick={() => setStatusFilter(item.id)}
-                className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer tabular-nums ${
+                className={`px-3 py-1.5 text-xs font-medium rounded-md transition-all whitespace-nowrap shrink-0 cursor-pointer tabular-nums ${
                   statusFilter === item.id
-                    ? 'bg-white dark:bg-zinc-900 text-slate-950 dark:text-zinc-100 shadow-xs'
+                    ? 'btn-primary-sheen text-white shadow-xs'
                     : 'text-slate-600 dark:text-zinc-400 hover:text-slate-950 dark:hover:text-zinc-100'
                 }`}
               >
@@ -1788,13 +1788,13 @@ export function AdminUserDirectoryPanel({
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            <div className="inline-flex items-center gap-1 p-1 rounded-lg bg-stone-100 dark:bg-zinc-800/80 border border-stone-200 dark:border-zinc-700">
+            <div className="inline-flex items-center gap-1 p-1 rounded-lg card-surface-gradient-alt border border-stone-200 dark:border-zinc-700">
               <button
                 type="button"
                 onClick={() => setAccountViewMode('department')}
-                className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`px-3 py-1.5 text-xs font-medium rounded-md transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                   accountViewMode === 'department'
-                    ? 'bg-white dark:bg-zinc-900 text-slate-950 dark:text-zinc-100 shadow-xs'
+                    ? 'btn-primary-sheen text-white shadow-xs'
                     : 'text-slate-600 dark:text-zinc-400 hover:text-slate-950 dark:hover:text-zinc-100'
                 }`}
               >
@@ -1803,9 +1803,9 @@ export function AdminUserDirectoryPanel({
               <button
                 type="button"
                 onClick={() => setAccountViewMode('table')}
-                className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`px-3 py-1.5 text-xs font-medium rounded-md transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                   accountViewMode === 'table'
-                    ? 'bg-white dark:bg-zinc-900 text-slate-950 dark:text-zinc-100 shadow-xs'
+                    ? 'btn-primary-sheen text-white shadow-xs'
                     : 'text-slate-600 dark:text-zinc-400 hover:text-slate-950 dark:hover:text-zinc-100'
                 }`}
               >
@@ -1824,13 +1824,13 @@ export function AdminUserDirectoryPanel({
             {[1, 2, 3, 4].map((row) => (
               <div
                 key={row}
-                className="h-14 rounded-xl bg-stone-100 dark:bg-zinc-800 animate-pulse border border-stone-200 dark:border-zinc-700"
+                className="h-14 rounded-xl card-surface-gradient-alt animate-pulse border border-stone-200 dark:border-zinc-800"
               />
             ))}
           </div>
         ) : accountViewMode === 'department' ? (
           academicDepartmentGroups.length === 0 && centralOfficeUsers.length === 0 ? (
-            <div className="rounded-xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] p-8 text-center space-y-3">
+            <div className="rounded-xl border border-stone-200 dark:border-zinc-800 card-surface-gradient-alt p-8 text-center space-y-3">
               <p className="text-sm font-medium text-slate-800 dark:text-zinc-200">
                 No departments or accounts match your current filters.
               </p>
@@ -1842,7 +1842,7 @@ export function AdminUserDirectoryPanel({
                   setStatusFilter('all');
                   setUnitFilter('ALL');
                 }}
-                className="px-3.5 py-2 text-xs font-medium rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-300 hover:border-pust-800 dark:hover:border-emerald-500 cursor-pointer"
+                className="px-3.5 py-2 text-xs font-medium rounded-lg card-surface-gradient-alt border border-stone-300 dark:border-zinc-700 text-slate-700 dark:text-zinc-200 hover:border-amber-500/70 transition-colors cursor-pointer"
               >
                 Clear Filters
               </button>
@@ -1861,15 +1861,15 @@ export function AdminUserDirectoryPanel({
                 return (
                   <div
                     key={department.id}
-                    className="rounded-xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 overflow-hidden"
+                    className="rounded-xl border border-stone-200 dark:border-zinc-800 portal-surface-gradient shadow-2xs overflow-hidden"
                   >
-                    <div className="px-5 py-4 bg-[var(--app-surface-2)] border-b border-stone-200 dark:border-zinc-800 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                    <div className="px-5 py-4 card-surface-gradient-alt border-b border-stone-200 dark:border-zinc-800 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
                       <div className="space-y-1 min-w-0">
                         <div className="flex flex-wrap items-center gap-2 text-xs">
                           <h3 className="font-serif text-lg font-medium text-slate-950 dark:text-zinc-100">
                             Department of {department.name}
                           </h3>
-                          <span className="font-mono text-[11px] font-semibold text-pust-900 dark:text-emerald-400">
+                          <span className="font-mono text-[11px] font-semibold text-amber-700 dark:text-amber-300">
                             · {deptCode}
                             {department.officialCode ? ` (${department.officialCode})` : ''}
                           </span>
@@ -1880,7 +1880,7 @@ export function AdminUserDirectoryPanel({
                             <strong className="text-slate-900 dark:text-zinc-100">{department.chairmanName}</strong>
                           </span>
                           {department.chairmanSince && (
-                            <span className="font-mono text-[11px] text-pust-800 dark:text-emerald-400 tabular-nums">
+                            <span className="font-mono text-[11px] text-amber-700 dark:text-amber-300 tabular-nums">
                               · Since {department.chairmanSince}
                             </span>
                           )}
@@ -1903,9 +1903,9 @@ export function AdminUserDirectoryPanel({
                               [deptCode]: !prev[deptCode],
                             }))
                           }
-                          className="h-8 inline-flex items-center gap-1.5 px-3 rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-xs font-medium text-slate-800 dark:text-zinc-200 hover:border-pust-800 dark:hover:border-emerald-500 hover:text-pust-900 dark:hover:text-emerald-400 transition-colors cursor-pointer whitespace-nowrap tabular-nums"
+                          className="h-8 inline-flex items-center gap-1.5 px-3 rounded-lg portal-surface-gradient border border-stone-300 dark:border-zinc-700 text-xs font-medium text-slate-800 dark:text-zinc-200 hover:border-amber-500/70 transition-colors cursor-pointer whitespace-nowrap tabular-nums"
                         >
-                          <History className="w-3.5 h-3.5 text-pust-800 dark:text-emerald-400" />
+                          <History className="w-3.5 h-3.5 text-amber-700 dark:text-amber-300" />
                           <span>Chairman History ({historyList.length})</span>
                           {isHistoryOpen ? (
                             <ChevronUp className="w-3.5 h-3.5 text-slate-500 dark:text-zinc-400" />
@@ -1917,27 +1917,27 @@ export function AdminUserDirectoryPanel({
                     </div>
 
                     {isHistoryOpen && (
-                      <div className="px-5 py-4 bg-[#FBF9F4] dark:bg-zinc-900/60 border-b border-stone-200 dark:border-zinc-800 space-y-3 text-xs">
+                      <div className="px-5 py-4 grad-surface-amber border-b border-stone-200 dark:border-zinc-800 space-y-3 text-xs">
                         <div className="flex flex-wrap items-center justify-between gap-2">
-                          <p className="font-semibold text-slate-900 dark:text-zinc-100">
+                          <p className="font-semibold text-amber-950 dark:text-amber-200">
                             Chairman Tenure &amp; Past Chairmen Ledger ({deptCode})
                           </p>
-                          <span className="font-mono text-[11px] text-slate-600 dark:text-zinc-400 tabular-nums">
+                          <span className="font-mono text-[11px] text-amber-800 dark:text-amber-300 tabular-nums">
                             Active: {department.chairmanName}
                             {department.chairmanSince ? ` (From ${department.chairmanSince})` : ''}
                           </span>
                         </div>
                         {historyList.length === 0 ? (
-                          <p className="text-slate-600 dark:text-zinc-400">
+                          <p className="text-slate-700 dark:text-zinc-300">
                             No former Chairmen have been archived yet for {deptCode}. Appointing a
                             department teacher as Chairman automatically moves the current Chairman
                             here with start and end dates.
                           </p>
                         ) : (
-                          <div className="overflow-x-auto rounded-lg border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900">
+                          <div className="overflow-x-auto rounded-lg border border-stone-200 dark:border-zinc-800 portal-surface-gradient">
                             <table className="w-full text-left border-collapse text-xs">
                               <thead>
-                                <tr className="bg-[var(--app-bg)] border-b border-stone-200 dark:border-zinc-800 text-slate-600 dark:text-zinc-400 font-medium">
+                                <tr className="card-surface-gradient-alt border-b border-stone-200 dark:border-zinc-800 text-slate-600 dark:text-zinc-400 font-medium">
                                   <th className="py-2 px-3">Former Chairman</th>
                                   <th className="py-2 px-3">Tenure Dates</th>
                                   <th className="py-2 px-3">Recorded By &amp; Notes</th>
@@ -1945,7 +1945,7 @@ export function AdminUserDirectoryPanel({
                               </thead>
                               <tbody className="divide-y divide-stone-200 dark:divide-zinc-800">
                                 {historyList.map((entry) => (
-                                  <tr key={entry.id}>
+                                  <tr key={entry.id} className="hover:bg-amber-50/40 dark:hover:bg-zinc-800/50 transition-colors">
                                     <td className="py-2.5 px-3 align-top">
                                       <p className="font-semibold text-slate-950 dark:text-zinc-100">{entry.name}</p>
                                       {entry.designation && (
@@ -1990,7 +1990,7 @@ export function AdminUserDirectoryPanel({
                             setProfileDeptFilter(deptCode);
                             setActiveSection('existing-profiles');
                           }}
-                          className="font-semibold text-pust-900 dark:text-emerald-400 hover:underline cursor-pointer"
+                          className="font-semibold text-amber-700 dark:text-amber-300 hover:underline cursor-pointer"
                         >
                           View {deptCode} Existing Profiles
                         </button>
@@ -1999,7 +1999,7 @@ export function AdminUserDirectoryPanel({
                       <div className="overflow-x-auto">
                         <table className="w-full text-left border-collapse text-xs">
                           <thead>
-                            <tr className="bg-[var(--app-bg)] border-b border-stone-200 dark:border-zinc-800 text-slate-600 dark:text-zinc-400 font-medium">
+                            <tr className="card-surface-gradient-alt border-b border-stone-200 dark:border-zinc-800 text-slate-600 dark:text-zinc-400 font-medium">
                               <th className="py-2.5 px-4">User &amp; Contact</th>
                               <th className="py-2.5 px-3">Role &amp; ID</th>
                               <th className="py-2.5 px-3">Status</th>
@@ -2011,26 +2011,26 @@ export function AdminUserDirectoryPanel({
                               const isSelf = u.id === currentUser.id;
                               const isBusy = busyUserId === u.id;
                               const isDeleting = confirmDeleteId === u.id;
-                              const rowBg = idx % 2 === 0 ? 'bg-white dark:bg-zinc-900' : 'bg-[var(--app-surface-2)]';
+                              const rowBg = idx % 2 === 0 ? 'portal-surface-gradient' : 'card-surface-gradient-alt';
                               const canAppointChairman =
                                 u.role === 'teacher' && u.approvalStatus === 'approved';
 
                               return (
                                 <tr
                                   key={u.id}
-                                  className={`${rowBg} hover:bg-[#F3EFE8]/60 dark:hover:bg-zinc-800/60 transition-colors`}
+                                  className={`${rowBg} hover:bg-amber-50/40 dark:hover:bg-zinc-800/50 transition-colors`}
                                 >
                                   <td className="py-3 px-4 align-top">
                                     <div className="space-y-0.5 min-w-[190px]">
                                       <p className="font-semibold text-sm text-slate-950 dark:text-zinc-100 flex flex-wrap items-center gap-1.5">
                                         <span>{u.name}</span>
                                         {u.role === 'chairman' && (
-                                          <span className="font-mono text-[11px] font-semibold text-pust-900 dark:text-emerald-400">
+                                          <span className="font-mono text-[11px] font-semibold text-amber-700 dark:text-amber-300">
                                             · Current Chairman
                                           </span>
                                         )}
                                         {isSelf && (
-                                          <span className="font-mono text-[11px] font-medium text-pust-800 dark:text-emerald-400">
+                                          <span className="font-mono text-[11px] font-medium text-violet-700 dark:text-violet-300">
                                             · Current Session
                                           </span>
                                         )}
@@ -2073,7 +2073,7 @@ export function AdminUserDirectoryPanel({
                                           u.approvalStatus === 'approved'
                                             ? 'text-emerald-700 dark:text-emerald-400'
                                             : u.approvalStatus === 'rejected'
-                                            ? 'text-red-700 dark:text-red-400'
+                                            ? 'text-rose-700 dark:text-rose-400'
                                             : 'text-amber-700 dark:text-amber-300'
                                         }`}
                                       >
@@ -2095,14 +2095,14 @@ export function AdminUserDirectoryPanel({
                                   <td className="py-3 px-4 align-top">
                                     {isDeleting ? (
                                       <div className="flex items-center justify-end gap-1.5 whitespace-nowrap">
-                                        <span className="text-[11px] font-medium text-red-800 dark:text-red-400 mr-1">
+                                        <span className="text-[11px] font-medium text-rose-800 dark:text-rose-300 mr-1">
                                           Delete user?
                                         </span>
                                         <button
                                           type="button"
                                           disabled={isBusy}
                                           onClick={() => void handleConfirmDelete(u)}
-                                          className="px-2.5 py-1.5 rounded-lg bg-red-700 text-white font-semibold hover:bg-red-800 disabled:opacity-50 cursor-pointer"
+                                          className="px-2.5 py-1.5 rounded-lg bg-rose-700 text-white font-semibold hover:bg-rose-800 disabled:opacity-50 cursor-pointer"
                                         >
                                           Confirm
                                         </button>
@@ -2110,7 +2110,7 @@ export function AdminUserDirectoryPanel({
                                           type="button"
                                           disabled={isBusy}
                                           onClick={() => setConfirmDeleteId(null)}
-                                          className="px-2.5 py-1.5 rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-300 hover:text-slate-950 dark:hover:text-zinc-100 cursor-pointer"
+                                          className="px-2.5 py-1.5 rounded-lg card-surface-gradient-alt border border-stone-300 dark:border-zinc-700 text-slate-700 dark:text-zinc-200 hover:border-amber-500/70 cursor-pointer"
                                         >
                                           Cancel
                                         </button>
@@ -2125,7 +2125,7 @@ export function AdminUserDirectoryPanel({
                                               openAppointChairmanModal(department, u)
                                             }
                                             title={`Appoint ${u.name} as Chairman of ${deptCode}`}
-                                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-pust-900 text-white font-semibold hover:bg-pust-950 disabled:opacity-50 cursor-pointer whitespace-nowrap"
+                                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border grad-surface-amber text-amber-900 dark:text-amber-200 font-semibold hover:brightness-95 dark:hover:brightness-110 transition-all disabled:opacity-50 cursor-pointer whitespace-nowrap"
                                           >
                                             <Award className="w-3.5 h-3.5" />
                                             <span>Appoint Chairman</span>
@@ -2136,7 +2136,7 @@ export function AdminUserDirectoryPanel({
                                             type="button"
                                             disabled={isBusy}
                                             onClick={() => void handleQuickApproval(u, 'approved')}
-                                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-pust-900 text-white font-medium hover:bg-pust-950 disabled:opacity-50 cursor-pointer whitespace-nowrap"
+                                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg btn-primary-sheen text-white font-medium transition-all disabled:opacity-50 cursor-pointer whitespace-nowrap"
                                           >
                                             <Check className="w-3.5 h-3.5" />
                                             Approve
@@ -2147,7 +2147,7 @@ export function AdminUserDirectoryPanel({
                                             type="button"
                                             disabled={isBusy}
                                             onClick={() => void handleQuickApproval(u, 'rejected')}
-                                            className="px-2.5 py-1.5 rounded-lg border border-red-200 dark:border-red-900/60 bg-white dark:bg-zinc-900 text-red-700 dark:text-red-400 font-medium hover:bg-red-50 dark:hover:bg-red-950/40 disabled:opacity-50 cursor-pointer whitespace-nowrap"
+                                            className="px-2.5 py-1.5 rounded-lg border grad-surface-rose text-rose-800 dark:text-rose-200 font-medium hover:brightness-95 dark:hover:brightness-110 transition-all disabled:opacity-50 cursor-pointer whitespace-nowrap"
                                           >
                                             Reject
                                           </button>
@@ -2157,7 +2157,7 @@ export function AdminUserDirectoryPanel({
                                           disabled={isBusy}
                                           onClick={() => openEditModalFor(u)}
                                           title="Edit account, role, or office"
-                                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-300 hover:border-pust-800 dark:hover:border-emerald-500 hover:text-pust-900 dark:hover:text-emerald-400 disabled:opacity-50 cursor-pointer whitespace-nowrap"
+                                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg card-surface-gradient-alt border border-stone-300 dark:border-zinc-700 text-slate-700 dark:text-zinc-200 hover:border-amber-500/70 transition-colors disabled:opacity-50 cursor-pointer whitespace-nowrap"
                                         >
                                           <Edit3 className="w-3.5 h-3.5" />
                                           Edit
@@ -2173,7 +2173,7 @@ export function AdminUserDirectoryPanel({
                                             setResetMustChange(true);
                                           }}
                                           title="Reset account password"
-                                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-300 hover:border-pust-800 dark:hover:border-emerald-500 hover:text-pust-900 dark:hover:text-emerald-400 disabled:opacity-50 cursor-pointer whitespace-nowrap"
+                                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg card-surface-gradient-alt border border-stone-300 dark:border-zinc-700 text-slate-700 dark:text-zinc-200 hover:border-amber-500/70 transition-colors disabled:opacity-50 cursor-pointer whitespace-nowrap"
                                         >
                                           <KeyRound className="w-3.5 h-3.5" />
                                           Password
@@ -2184,7 +2184,7 @@ export function AdminUserDirectoryPanel({
                                             disabled={isBusy}
                                             onClick={() => setConfirmDeleteId(u.id)}
                                             title="Delete account"
-                                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-red-200 dark:border-red-900/60 bg-white dark:bg-zinc-900 text-red-700 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 disabled:opacity-50 cursor-pointer whitespace-nowrap"
+                                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border grad-surface-rose text-rose-800 dark:text-rose-200 hover:brightness-95 dark:hover:brightness-110 transition-all disabled:opacity-50 cursor-pointer whitespace-nowrap"
                                           >
                                             <Trash2 className="w-3.5 h-3.5" />
                                             Delete
@@ -2205,8 +2205,8 @@ export function AdminUserDirectoryPanel({
               })}
 
               {centralOfficeUsers.length > 0 && (
-                <div className="rounded-xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 overflow-hidden">
-                  <div className="px-5 py-4 bg-[var(--app-surface-2)] border-b border-stone-200 dark:border-zinc-800 flex flex-wrap items-center justify-between gap-2">
+                <div className="rounded-xl border border-stone-200 dark:border-zinc-800 portal-surface-gradient shadow-2xs overflow-hidden">
+                  <div className="px-5 py-4 card-surface-gradient-alt border-b border-stone-200 dark:border-zinc-800 flex flex-wrap items-center justify-between gap-2">
                     <div>
                       <h3 className="font-serif text-lg font-medium text-slate-950 dark:text-zinc-100">
                         Central Administration, Offices &amp; Residential Halls
@@ -2223,7 +2223,7 @@ export function AdminUserDirectoryPanel({
                   <div className="overflow-x-auto">
                     <table className="w-full text-left border-collapse text-xs">
                       <thead>
-                        <tr className="bg-[var(--app-bg)] border-b border-stone-200 dark:border-zinc-800 text-slate-600 dark:text-zinc-400 font-medium">
+                        <tr className="card-surface-gradient-alt border-b border-stone-200 dark:border-zinc-800 text-slate-600 dark:text-zinc-400 font-medium">
                           <th className="py-2.5 px-4">User &amp; Contact</th>
                           <th className="py-2.5 px-3">Role &amp; Office</th>
                           <th className="py-2.5 px-3">Status</th>
@@ -2235,18 +2235,18 @@ export function AdminUserDirectoryPanel({
                           const isSelf = u.id === currentUser.id;
                           const isBusy = busyUserId === u.id;
                           const isDeleting = confirmDeleteId === u.id;
-                          const rowBg = idx % 2 === 0 ? 'bg-white dark:bg-zinc-900' : 'bg-[var(--app-surface-2)]';
+                          const rowBg = idx % 2 === 0 ? 'portal-surface-gradient' : 'card-surface-gradient-alt';
                           return (
                             <tr
                               key={u.id}
-                              className={`${rowBg} hover:bg-[#F3EFE8]/60 dark:hover:bg-zinc-800/60 transition-colors`}
+                              className={`${rowBg} hover:bg-amber-50/40 dark:hover:bg-zinc-800/50 transition-colors`}
                             >
                               <td className="py-3 px-4 align-top">
                                 <div className="space-y-0.5 min-w-[190px]">
                                   <p className="font-semibold text-sm text-slate-950 dark:text-zinc-100 flex flex-wrap items-center gap-1.5">
                                     <span>{u.name}</span>
                                     {isSelf && (
-                                      <span className="font-mono text-[11px] font-medium text-pust-800 dark:text-emerald-400">
+                                      <span className="font-mono text-[11px] font-medium text-violet-700 dark:text-violet-300">
                                         · Current Session
                                       </span>
                                     )}
@@ -2274,7 +2274,7 @@ export function AdminUserDirectoryPanel({
                                       u.approvalStatus === 'approved'
                                         ? 'text-emerald-700 dark:text-emerald-400'
                                         : u.approvalStatus === 'rejected'
-                                        ? 'text-red-700 dark:text-red-400'
+                                        ? 'text-rose-700 dark:text-rose-400'
                                         : 'text-amber-700 dark:text-amber-300'
                                     }`}
                                   >
@@ -2296,14 +2296,14 @@ export function AdminUserDirectoryPanel({
                               <td className="py-3 px-4 align-top">
                                 {isDeleting ? (
                                   <div className="flex items-center justify-end gap-1.5 whitespace-nowrap">
-                                    <span className="text-[11px] font-medium text-red-800 dark:text-red-400 mr-1">
+                                    <span className="text-[11px] font-medium text-rose-800 dark:text-rose-300 mr-1">
                                       Delete user?
                                     </span>
                                     <button
                                       type="button"
                                       disabled={isBusy}
                                       onClick={() => void handleConfirmDelete(u)}
-                                      className="px-2.5 py-1.5 rounded-lg bg-red-700 text-white font-semibold hover:bg-red-800 disabled:opacity-50 cursor-pointer"
+                                      className="px-2.5 py-1.5 rounded-lg bg-rose-700 text-white font-semibold hover:bg-rose-800 disabled:opacity-50 cursor-pointer"
                                     >
                                       Confirm
                                     </button>
@@ -2311,7 +2311,7 @@ export function AdminUserDirectoryPanel({
                                       type="button"
                                       disabled={isBusy}
                                       onClick={() => setConfirmDeleteId(null)}
-                                      className="px-2.5 py-1.5 rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-300 hover:text-slate-950 dark:hover:text-zinc-100 cursor-pointer"
+                                      className="px-2.5 py-1.5 rounded-lg card-surface-gradient-alt border border-stone-300 dark:border-zinc-700 text-slate-700 dark:text-zinc-200 hover:border-amber-500/70 cursor-pointer"
                                     >
                                       Cancel
                                     </button>
@@ -2323,7 +2323,7 @@ export function AdminUserDirectoryPanel({
                                         type="button"
                                         disabled={isBusy}
                                         onClick={() => void handleQuickApproval(u, 'approved')}
-                                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-pust-900 text-white font-medium hover:bg-pust-950 disabled:opacity-50 cursor-pointer whitespace-nowrap"
+                                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg btn-primary-sheen text-white font-medium transition-all disabled:opacity-50 cursor-pointer whitespace-nowrap"
                                       >
                                         <Check className="w-3.5 h-3.5" />
                                         Approve
@@ -2334,7 +2334,7 @@ export function AdminUserDirectoryPanel({
                                         type="button"
                                         disabled={isBusy}
                                         onClick={() => void handleQuickApproval(u, 'rejected')}
-                                        className="px-2.5 py-1.5 rounded-lg border border-red-200 dark:border-red-900/60 bg-white dark:bg-zinc-900 text-red-700 dark:text-red-400 font-medium hover:bg-red-50 dark:hover:bg-red-950/40 disabled:opacity-50 cursor-pointer whitespace-nowrap"
+                                        className="px-2.5 py-1.5 rounded-lg border grad-surface-rose text-rose-800 dark:text-rose-200 font-medium hover:brightness-95 dark:hover:brightness-110 transition-all disabled:opacity-50 cursor-pointer whitespace-nowrap"
                                       >
                                         Reject
                                       </button>
@@ -2343,7 +2343,7 @@ export function AdminUserDirectoryPanel({
                                       type="button"
                                       disabled={isBusy}
                                       onClick={() => openEditModalFor(u)}
-                                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-300 hover:border-pust-800 dark:hover:border-emerald-500 hover:text-pust-900 dark:hover:text-emerald-400 disabled:opacity-50 cursor-pointer whitespace-nowrap"
+                                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg card-surface-gradient-alt border border-stone-300 dark:border-zinc-700 text-slate-700 dark:text-zinc-200 hover:border-amber-500/70 transition-colors disabled:opacity-50 cursor-pointer whitespace-nowrap"
                                     >
                                       <Edit3 className="w-3.5 h-3.5" />
                                       Edit
@@ -2358,7 +2358,7 @@ export function AdminUserDirectoryPanel({
                                         setShowResetPassword(false);
                                         setResetMustChange(true);
                                       }}
-                                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-300 hover:border-pust-800 dark:hover:border-emerald-500 hover:text-pust-900 dark:hover:text-emerald-400 disabled:opacity-50 cursor-pointer whitespace-nowrap"
+                                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg card-surface-gradient-alt border border-stone-300 dark:border-zinc-700 text-slate-700 dark:text-zinc-200 hover:border-amber-500/70 transition-colors disabled:opacity-50 cursor-pointer whitespace-nowrap"
                                     >
                                       <KeyRound className="w-3.5 h-3.5" />
                                       Password
@@ -2368,7 +2368,7 @@ export function AdminUserDirectoryPanel({
                                         type="button"
                                         disabled={isBusy}
                                         onClick={() => setConfirmDeleteId(u.id)}
-                                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-red-200 dark:border-red-900/60 bg-white dark:bg-zinc-900 text-red-700 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 disabled:opacity-50 cursor-pointer whitespace-nowrap"
+                                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border grad-surface-rose text-rose-800 dark:text-rose-200 hover:brightness-95 dark:hover:brightness-110 transition-all disabled:opacity-50 cursor-pointer whitespace-nowrap"
                                       >
                                         <Trash2 className="w-3.5 h-3.5" />
                                         Delete
@@ -2388,7 +2388,7 @@ export function AdminUserDirectoryPanel({
             </div>
           )
         ) : filteredUsers.length === 0 ? (
-          <div className="rounded-xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] p-8 text-center space-y-3">
+          <div className="rounded-xl border border-stone-200 dark:border-zinc-800 card-surface-gradient-alt p-8 text-center space-y-3">
             <p className="text-sm font-medium text-slate-800 dark:text-zinc-200">
               {users.length === 0
                 ? 'No directory accounts found yet.'
@@ -2409,7 +2409,7 @@ export function AdminUserDirectoryPanel({
                     setStatusFilter('all');
                     setUnitFilter('ALL');
                   }}
-                  className="px-3.5 py-2 text-xs font-medium rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-300 hover:border-pust-800 dark:hover:border-emerald-500 cursor-pointer"
+                  className="px-3.5 py-2 text-xs font-medium rounded-lg card-surface-gradient-alt border border-stone-300 dark:border-zinc-700 text-slate-700 dark:text-zinc-200 hover:border-amber-500/70 transition-colors cursor-pointer"
                 >
                   Clear Filters
                 </button>
@@ -2417,17 +2417,17 @@ export function AdminUserDirectoryPanel({
               <button
                 type="button"
                 onClick={openCreateOfficerModal}
-                className="px-4 py-2 text-xs font-semibold rounded-lg bg-pust-900 text-white hover:bg-pust-950 cursor-pointer"
+                className="px-4 py-2 text-xs font-semibold rounded-lg btn-primary-sheen text-white transition-all cursor-pointer"
               >
                 Create Officer / Teacher
               </button>
             </div>
           </div>
         ) : (
-          <div className="overflow-x-auto rounded-xl border border-stone-200 dark:border-zinc-800">
+          <div className="overflow-x-auto rounded-xl border border-stone-200 dark:border-zinc-800 portal-surface-gradient shadow-2xs">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="bg-[var(--app-bg)] border-b border-stone-200 dark:border-zinc-800 text-slate-600 dark:text-zinc-400 font-medium">
+                <tr className="card-surface-gradient-alt border-b border-stone-200 dark:border-zinc-800 text-slate-600 dark:text-zinc-400 font-medium">
                   <th className="py-3 px-4">User &amp; Contact</th>
                   <th className="py-3 px-3">Role &amp; ID</th>
                   <th className="py-3 px-3">Office / Department</th>
@@ -2440,7 +2440,7 @@ export function AdminUserDirectoryPanel({
                   const isSelf = u.id === currentUser.id;
                   const isBusy = busyUserId === u.id;
                   const isDeleting = confirmDeleteId === u.id;
-                  const rowBg = idx % 2 === 0 ? 'bg-white dark:bg-zinc-900' : 'bg-[var(--app-surface-2)]';
+                  const rowBg = idx % 2 === 0 ? 'portal-surface-gradient' : 'card-surface-gradient-alt';
                   const officeLabel = u.officeName || u.departmentCode;
                   const matchedDept = departmentByCode.get(
                     (u.departmentCode || '').toString().trim().toUpperCase()
@@ -2451,13 +2451,13 @@ export function AdminUserDirectoryPanel({
                     u.approvalStatus === 'approved';
 
                   return (
-                    <tr key={u.id} className={`${rowBg} hover:bg-[#F3EFE8]/60 dark:hover:bg-zinc-800/60 transition-colors`}>
+                    <tr key={u.id} className={`${rowBg} hover:bg-amber-50/40 dark:hover:bg-zinc-800/50 transition-colors`}>
                       <td className="py-3.5 px-4 align-top">
                         <div className="space-y-0.5 min-w-[190px]">
                           <p className="font-semibold text-sm text-slate-950 dark:text-zinc-100 flex flex-wrap items-center gap-1.5">
                             <span>{u.name}</span>
                             {isSelf && (
-                              <span className="font-mono text-[11px] font-medium text-pust-800 dark:text-emerald-400">
+                              <span className="font-mono text-[11px] font-medium text-violet-700 dark:text-violet-300">
                                 · Current Session
                               </span>
                             )}
@@ -2493,7 +2493,7 @@ export function AdminUserDirectoryPanel({
                           {u.role === 'teacher' &&
                             ((u.assignedCourses?.length ?? 0) > 0 ||
                               (u.assignedSessions?.length ?? 0) > 0) && (
-                              <p className="font-mono text-[11px] text-pust-800 dark:text-emerald-400 max-w-[210px] truncate">
+                              <p className="font-mono text-[11px] text-amber-700 dark:text-amber-300 max-w-[210px] truncate">
                                 Courses: {(u.assignedCourses || []).join(', ') || '—'}
                               </p>
                             )}
@@ -2516,7 +2516,7 @@ export function AdminUserDirectoryPanel({
                               u.approvalStatus === 'approved'
                                 ? 'text-emerald-700 dark:text-emerald-400'
                                 : u.approvalStatus === 'rejected'
-                                ? 'text-red-700 dark:text-red-400'
+                                ? 'text-rose-700 dark:text-rose-400'
                                 : 'text-amber-700 dark:text-amber-300'
                             }`}
                           >
@@ -2539,14 +2539,14 @@ export function AdminUserDirectoryPanel({
                       <td className="py-3.5 px-4 align-top">
                         {isDeleting ? (
                           <div className="flex items-center justify-end gap-1.5 whitespace-nowrap">
-                            <span className="text-[11px] font-medium text-red-800 dark:text-red-400 mr-1">
+                            <span className="text-[11px] font-medium text-rose-800 dark:text-rose-300 mr-1">
                               Delete user?
                             </span>
                             <button
                               type="button"
                               disabled={isBusy}
                               onClick={() => void handleConfirmDelete(u)}
-                              className="px-2.5 py-1.5 rounded-lg bg-red-700 text-white font-semibold hover:bg-red-800 disabled:opacity-50 cursor-pointer"
+                              className="px-2.5 py-1.5 rounded-lg bg-rose-700 text-white font-semibold hover:bg-rose-800 disabled:opacity-50 cursor-pointer"
                             >
                               Confirm
                             </button>
@@ -2554,7 +2554,7 @@ export function AdminUserDirectoryPanel({
                               type="button"
                               disabled={isBusy}
                               onClick={() => setConfirmDeleteId(null)}
-                              className="px-2.5 py-1.5 rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-300 hover:text-slate-950 dark:hover:text-zinc-100 cursor-pointer"
+                              className="px-2.5 py-1.5 rounded-lg card-surface-gradient-alt border border-stone-300 dark:border-zinc-700 text-slate-700 dark:text-zinc-200 hover:border-amber-500/70 cursor-pointer"
                             >
                               Cancel
                             </button>
@@ -2567,7 +2567,7 @@ export function AdminUserDirectoryPanel({
                                 disabled={isBusy}
                                 onClick={() => openAppointChairmanModal(matchedDept, u)}
                                 title={`Appoint ${u.name} as Chairman of ${matchedDept.code}`}
-                                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-pust-900 text-white font-semibold hover:bg-pust-950 disabled:opacity-50 cursor-pointer whitespace-nowrap"
+                                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border grad-surface-amber text-amber-900 dark:text-amber-200 font-semibold hover:brightness-95 dark:hover:brightness-110 transition-all disabled:opacity-50 cursor-pointer whitespace-nowrap"
                               >
                                 <Award className="w-3.5 h-3.5" />
                                 Appoint Chairman
@@ -2578,7 +2578,7 @@ export function AdminUserDirectoryPanel({
                                 type="button"
                                 disabled={isBusy}
                                 onClick={() => void handleQuickApproval(u, 'approved')}
-                                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-pust-900 text-white font-medium hover:bg-pust-950 disabled:opacity-50 cursor-pointer whitespace-nowrap"
+                                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg btn-primary-sheen text-white font-medium transition-all disabled:opacity-50 cursor-pointer whitespace-nowrap"
                               >
                                 <Check className="w-3.5 h-3.5" />
                                 Approve
@@ -2589,7 +2589,7 @@ export function AdminUserDirectoryPanel({
                                 type="button"
                                 disabled={isBusy}
                                 onClick={() => void handleQuickApproval(u, 'rejected')}
-                                className="px-2.5 py-1.5 rounded-lg border border-red-200 dark:border-red-900/60 bg-white dark:bg-zinc-900 text-red-700 dark:text-red-400 font-medium hover:bg-red-50 dark:hover:bg-red-950/40 disabled:opacity-50 cursor-pointer whitespace-nowrap"
+                                className="px-2.5 py-1.5 rounded-lg border grad-surface-rose text-rose-800 dark:text-rose-200 font-medium hover:brightness-95 dark:hover:brightness-110 transition-all disabled:opacity-50 cursor-pointer whitespace-nowrap"
                               >
                                 Reject
                               </button>
@@ -2599,7 +2599,7 @@ export function AdminUserDirectoryPanel({
                               disabled={isBusy}
                               onClick={() => openEditModalFor(u)}
                               title="Edit account, role, or office"
-                              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-300 hover:border-pust-800 dark:hover:border-emerald-500 hover:text-pust-900 dark:hover:text-emerald-400 disabled:opacity-50 cursor-pointer whitespace-nowrap"
+                              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg card-surface-gradient-alt border border-stone-300 dark:border-zinc-700 text-slate-700 dark:text-zinc-200 hover:border-amber-500/70 transition-colors disabled:opacity-50 cursor-pointer whitespace-nowrap"
                             >
                               <Edit3 className="w-3.5 h-3.5" />
                               Edit
@@ -2615,7 +2615,7 @@ export function AdminUserDirectoryPanel({
                                 setResetMustChange(true);
                               }}
                               title="Reset account password"
-                              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-300 hover:border-pust-800 dark:hover:border-emerald-500 hover:text-pust-900 dark:hover:text-emerald-400 disabled:opacity-50 cursor-pointer whitespace-nowrap"
+                              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg card-surface-gradient-alt border border-stone-300 dark:border-zinc-700 text-slate-700 dark:text-zinc-200 hover:border-amber-500/70 transition-colors disabled:opacity-50 cursor-pointer whitespace-nowrap"
                             >
                               <KeyRound className="w-3.5 h-3.5" />
                               Password
@@ -2626,7 +2626,7 @@ export function AdminUserDirectoryPanel({
                                 disabled={isBusy}
                                 onClick={() => setConfirmDeleteId(u.id)}
                                 title="Delete account"
-                                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-red-200 dark:border-red-900/60 bg-white dark:bg-zinc-900 text-red-700 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 disabled:opacity-50 cursor-pointer whitespace-nowrap"
+                                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border grad-surface-rose text-rose-800 dark:text-rose-200 hover:brightness-95 dark:hover:brightness-110 transition-all disabled:opacity-50 cursor-pointer whitespace-nowrap"
                               >
                                 <Trash2 className="w-3.5 h-3.5" />
                                 Delete
@@ -2651,7 +2651,7 @@ export function AdminUserDirectoryPanel({
           "Existing Profiles" and clicks Add as People. */}
       {showCreateOfficerModal && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 backdrop-blur-[2px] p-4 overflow-y-auto"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/65 backdrop-blur-[2px] p-4 overflow-y-auto"
           onClick={() => {
             setShowCreateOfficerModal(false);
             setLinkingProfile(null);
@@ -2659,12 +2659,12 @@ export function AdminUserDirectoryPanel({
           }}
         >
           <div
-            className="w-full max-w-2xl bg-white dark:bg-zinc-900 rounded-lg border border-stone-200 dark:border-zinc-800 shadow-2xl overflow-hidden my-auto"
+            className="w-full max-w-2xl modal-surface-gradient rounded-lg border border-stone-200 dark:border-zinc-800 shadow-2xl overflow-hidden my-auto"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="px-6 py-4 border-b border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] flex items-center justify-between gap-3">
+            <div className="px-6 py-4 border-b border-stone-200 dark:border-zinc-800 card-surface-gradient-alt flex items-center justify-between gap-3">
               <div className="flex items-center gap-2.5">
-                <Building2 className="w-4 h-4 text-pust-900 dark:text-emerald-400 shrink-0" />
+                <Building2 className="w-4 h-4 text-amber-700 dark:text-amber-300 shrink-0" />
                 <div>
                   <h3 className="font-serif text-lg font-medium text-slate-950 dark:text-zinc-100">
                     {linkingProfile
@@ -2696,19 +2696,19 @@ export function AdminUserDirectoryPanel({
               {error && (
                 <div
                   role="alert"
-                  className="p-3 rounded-xl border border-red-200 dark:border-red-900/60 bg-red-50 dark:bg-red-950/40 text-xs text-red-900 dark:text-red-200"
+                  className="p-3 rounded-xl border grad-surface-rose text-xs text-rose-900 dark:text-rose-200"
                 >
                   {error}
                 </div>
               )}
               {linkingProfile && (
-                <div className="rounded-xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs">
-                  <span className="text-slate-700 dark:text-zinc-300">
+                <div className="rounded-xl border grad-surface-violet px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs">
+                  <span className="text-slate-700 dark:text-zinc-200">
                     Linking to existing profile:{' '}
                     <strong className="text-slate-950 dark:text-zinc-100">{linkingProfile.member.name}</strong> (
                     {linkingProfile.departmentCode} · {linkingProfile.groupLabel})
                   </span>
-                  <span className="font-mono text-[11px] font-semibold text-pust-800 dark:text-emerald-400 shrink-0">
+                  <span className="font-mono text-[11px] font-semibold text-violet-700 dark:text-violet-300 shrink-0">
                     Auto-Claim
                   </span>
                 </div>
@@ -2728,7 +2728,7 @@ export function AdminUserDirectoryPanel({
                     value={officerUnitKey}
                     onChange={(e) => handleOfficerUnitChange(e.target.value)}
                     disabled={Boolean(linkingProfile)}
-                    className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800 disabled:opacity-70 disabled:cursor-not-allowed"
+                    className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400 disabled:opacity-70 disabled:cursor-not-allowed"
                   >
                     {groupedUnitOptions.map((grp) => (
                       <optgroup key={grp.label} label={grp.label}>
@@ -2755,7 +2755,7 @@ export function AdminUserDirectoryPanel({
                     required
                     value={officerRole}
                     onChange={(e) => setOfficerRole(e.target.value as UserRole)}
-                    className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                   >
                     {(linkingProfile && linkingProfile.group !== 'officer'
                       ? (['teacher', 'chairman'] as UserRole[])
@@ -2777,7 +2777,7 @@ export function AdminUserDirectoryPanel({
                     value={officerDesignation}
                     onChange={(e) => setOfficerDesignation(e.target.value)}
                     placeholder="e.g. Assistant Professor, Section Officer, Provost"
-                    className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                   />
                 </div>
 
@@ -2790,7 +2790,7 @@ export function AdminUserDirectoryPanel({
                     value={officerName}
                     onChange={(e) => setOfficerName(e.target.value)}
                     placeholder="e.g. Dr. Md. Rafiqul Islam"
-                    className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                   />
                 </div>
 
@@ -2809,7 +2809,7 @@ export function AdminUserDirectoryPanel({
                     value={officerEmail}
                     onChange={(e) => setOfficerEmail(e.target.value)}
                     placeholder="officer@pust.ac.bd"
-                    className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                   />
                 </div>
 
@@ -2824,7 +2824,7 @@ export function AdminUserDirectoryPanel({
                     value={officerAcademicId}
                     onChange={(e) => setOfficerAcademicId(e.target.value)}
                     placeholder="e.g. PUST-FAC-104 or PUST-REG-09"
-                    className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                   />
                 </div>
 
@@ -2840,7 +2840,7 @@ export function AdminUserDirectoryPanel({
                       value={officerDeptCode}
                       onChange={(e) => setOfficerDeptCode(e.target.value.toUpperCase())}
                       placeholder="Code"
-                      className="px-2.5 py-2 font-mono uppercase rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                      className="px-2.5 py-2 font-mono uppercase rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                     />
                     <input
                       type="text"
@@ -2849,7 +2849,7 @@ export function AdminUserDirectoryPanel({
                       value={officerHallAffiliation}
                       onChange={(e) => setOfficerHallAffiliation(e.target.value)}
                       placeholder="Building / Hall"
-                      className="col-span-2 px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                      className="col-span-2 px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                     />
                   </div>
                 </div>
@@ -2869,7 +2869,7 @@ export function AdminUserDirectoryPanel({
                           setShowOfficerPassword(true);
                           setOfficerMustChangePassword(true);
                         }}
-                        className="text-[11px] font-semibold text-pust-800 dark:text-emerald-400 hover:underline cursor-pointer"
+                        className="text-[11px] font-semibold text-amber-700 dark:text-amber-300 hover:underline cursor-pointer"
                       >
                         Generate Temp Token
                       </button>
@@ -2879,7 +2879,7 @@ export function AdminUserDirectoryPanel({
                           setOfficerPassword(generateStrongPassword());
                           setShowOfficerPassword(true);
                         }}
-                        className="text-[11px] font-medium text-slate-600 dark:text-zinc-400 hover:text-pust-900 dark:hover:text-emerald-400 hover:underline cursor-pointer"
+                        className="text-[11px] font-medium text-slate-600 dark:text-zinc-400 hover:text-amber-700 dark:hover:text-amber-300 hover:underline cursor-pointer"
                       >
                         Generate Strong
                       </button>
@@ -2893,7 +2893,7 @@ export function AdminUserDirectoryPanel({
                       value={officerPassword}
                       onChange={(e) => setOfficerPassword(e.target.value)}
                       placeholder="Minimum 8 characters"
-                      className="w-full pr-9 pl-3 py-2 font-mono rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                      className="w-full pr-9 pl-3 py-2 font-mono rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                     />
                     <button
                       type="button"
@@ -2913,7 +2913,7 @@ export function AdminUserDirectoryPanel({
                       type="checkbox"
                       checked={officerMustChangePassword}
                       onChange={(e) => setOfficerMustChangePassword(e.target.checked)}
-                      className="mt-0.5 rounded border-stone-300 dark:border-zinc-600 text-pust-900 focus:ring-pust-800"
+                      className="mt-0.5 rounded border-stone-300 dark:border-zinc-600 accent-amber-600"
                     />
                     <span>
                       Require user to change this temporary password/token from their profile on first login
@@ -2928,7 +2928,7 @@ export function AdminUserDirectoryPanel({
                   <select
                     value={officerStatus}
                     onChange={(e) => setOfficerStatus(e.target.value as ApprovalStatus)}
-                    className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                   >
                     <option value="approved">Approved (Active Immediately)</option>
                     <option value="pending">Pending Review</option>
@@ -2946,7 +2946,7 @@ export function AdminUserDirectoryPanel({
                         value={officerCourses}
                         onChange={(e) => setOfficerCourses(e.target.value)}
                         placeholder="e.g. CSE-3201, CSE-3203"
-                        className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                        className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                       />
                     </div>
                     <div>
@@ -2958,7 +2958,7 @@ export function AdminUserDirectoryPanel({
                         value={officerSessions}
                         onChange={(e) => setOfficerSessions(e.target.value)}
                         placeholder="e.g. 2022-23, 2023-24"
-                        className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                        className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                       />
                     </div>
                   </>
@@ -2973,14 +2973,14 @@ export function AdminUserDirectoryPanel({
                     setLinkingProfile(null);
                     setError(null);
                   }}
-                  className="px-4 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-300 font-medium hover:text-slate-950 dark:hover:text-zinc-100 cursor-pointer"
+                  className="px-4 py-2 rounded-lg card-surface-gradient-alt border border-stone-300 dark:border-zinc-700 text-slate-700 dark:text-zinc-200 font-medium hover:border-amber-500/70 transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={creatingOfficer}
-                  className="px-5 py-2 rounded-lg bg-pust-900 text-white font-semibold hover:bg-pust-950 disabled:opacity-60 cursor-pointer"
+                  className="px-5 py-2 rounded-lg btn-primary-sheen text-white font-semibold transition-all disabled:opacity-60 cursor-pointer"
                 >
                   {creatingOfficer ? 'Creating Account...' : 'Create Officer / Teacher Account'}
                 </button>
@@ -2993,19 +2993,19 @@ export function AdminUserDirectoryPanel({
       {/* Modal 2: Create New University Admin Account */}
       {showCreateAdminModal && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 backdrop-blur-[2px] p-4 overflow-y-auto"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/65 backdrop-blur-[2px] p-4 overflow-y-auto"
           onClick={() => {
             setShowCreateAdminModal(false);
             setError(null);
           }}
         >
           <div
-            className="w-full max-w-lg bg-white dark:bg-zinc-900 rounded-lg border border-stone-200 dark:border-zinc-800 shadow-2xl overflow-hidden my-auto"
+            className="w-full max-w-lg modal-surface-gradient rounded-lg border border-stone-200 dark:border-zinc-800 shadow-2xl overflow-hidden my-auto"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="px-6 py-4 border-b border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] flex items-center justify-between gap-3">
+            <div className="px-6 py-4 border-b border-stone-200 dark:border-zinc-800 card-surface-gradient-alt flex items-center justify-between gap-3">
               <div className="flex items-center gap-2.5">
-                <ShieldPlus className="w-4 h-4 text-pust-900 dark:text-emerald-400 shrink-0" />
+                <ShieldPlus className="w-4 h-4 text-violet-700 dark:text-violet-300 shrink-0" />
                 <div>
                   <h3 className="font-serif text-lg font-medium text-slate-950 dark:text-zinc-100">
                     Add Co-Administrator (Same Full Power)
@@ -3032,12 +3032,12 @@ export function AdminUserDirectoryPanel({
               {error && (
                 <div
                   role="alert"
-                  className="p-3 rounded-xl border border-red-200 dark:border-red-900/60 bg-red-50 dark:bg-red-950/40 text-xs text-red-900 dark:text-red-200"
+                  className="p-3 rounded-xl border grad-surface-rose text-xs text-rose-900 dark:text-rose-200"
                 >
                   {error}
                 </div>
               )}
-              <div className="p-3.5 rounded-xl border border-amber-200 dark:border-amber-800 bg-amber-50/70 dark:bg-amber-950/35 text-amber-950 dark:text-amber-200 leading-relaxed space-y-1">
+              <div className="p-3.5 rounded-xl border grad-surface-amber text-amber-950 dark:text-amber-200 leading-relaxed space-y-1">
                 <p className="font-semibold">Full Administrative Parity</p>
                 <p>
                   This account shares your exact system authority: User Directory &amp; Co-Admin provisioning, Audit Log inspection, Public CMS &amp; Edit Mode, Finance &amp; Gateways, and all Academic Office workflows.
@@ -3056,7 +3056,7 @@ export function AdminUserDirectoryPanel({
                     value={adminName}
                     onChange={(e) => setAdminName(e.target.value)}
                     placeholder="e.g. Md. Tariqul Islam"
-                    className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                   />
                 </div>
 
@@ -3070,7 +3070,7 @@ export function AdminUserDirectoryPanel({
                     value={adminEmail}
                     onChange={(e) => setAdminEmail(e.target.value)}
                     placeholder="admin.office@pust.ac.bd"
-                    className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                   />
                 </div>
 
@@ -3085,7 +3085,7 @@ export function AdminUserDirectoryPanel({
                     value={adminId}
                     onChange={(e) => setAdminId(e.target.value)}
                     placeholder="PUST-ADMIN-02"
-                    className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                   />
                 </div>
 
@@ -3095,7 +3095,7 @@ export function AdminUserDirectoryPanel({
                     type="text"
                     value={adminDesignation}
                     onChange={(e) => setAdminDesignation(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                   />
                 </div>
 
@@ -3106,7 +3106,7 @@ export function AdminUserDirectoryPanel({
                     required
                     value={adminBuilding}
                     onChange={(e) => setAdminBuilding(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                   />
                 </div>
 
@@ -3121,7 +3121,7 @@ export function AdminUserDirectoryPanel({
                         setAdminConfirmPassword(pw);
                         setShowAdminPassword(true);
                       }}
-                      className="text-[11px] font-medium text-pust-800 dark:text-emerald-400 hover:underline cursor-pointer"
+                      className="text-[11px] font-medium text-amber-700 dark:text-amber-300 hover:underline cursor-pointer"
                     >
                       Generate
                     </button>
@@ -3134,7 +3134,7 @@ export function AdminUserDirectoryPanel({
                       value={adminPassword}
                       onChange={(e) => setAdminPassword(e.target.value)}
                       placeholder="Minimum 8 characters"
-                      className="w-full pr-9 pl-3 py-2 font-mono rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                      className="w-full pr-9 pl-3 py-2 font-mono rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                     />
                     <button
                       type="button"
@@ -3162,7 +3162,7 @@ export function AdminUserDirectoryPanel({
                     value={adminConfirmPassword}
                     onChange={(e) => setAdminConfirmPassword(e.target.value)}
                     placeholder="Re-enter password"
-                    className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                   />
                 </div>
 
@@ -3171,7 +3171,7 @@ export function AdminUserDirectoryPanel({
                   <select
                     value={adminStatus}
                     onChange={(e) => setAdminStatus(e.target.value as ApprovalStatus)}
-                    className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                   >
                     <option value="approved">Approved — Immediate Full Admin Login</option>
                     <option value="pending">Pending Review (Login blocked until approved)</option>
@@ -3186,14 +3186,14 @@ export function AdminUserDirectoryPanel({
                     setShowCreateAdminModal(false);
                     setError(null);
                   }}
-                  className="px-4 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-300 font-medium hover:text-slate-950 dark:hover:text-zinc-100 cursor-pointer"
+                  className="px-4 py-2 rounded-lg card-surface-gradient-alt border border-stone-300 dark:border-zinc-700 text-slate-700 dark:text-zinc-200 font-medium hover:border-amber-500/70 transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={creatingAdmin}
-                  className="px-5 py-2 rounded-lg bg-pust-900 text-white font-semibold hover:bg-pust-950 disabled:opacity-60 cursor-pointer"
+                  className="px-5 py-2 rounded-lg btn-primary-sheen text-white font-semibold transition-all disabled:opacity-60 cursor-pointer"
                 >
                   {creatingAdmin ? 'Creating Co-Admin...' : 'Create Co-Admin Account'}
                 </button>
@@ -3206,17 +3206,17 @@ export function AdminUserDirectoryPanel({
       {/* Modal 3: Edit User Details, Role & Office Assignment */}
       {editingUser && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 backdrop-blur-[2px] p-4 overflow-y-auto"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/65 backdrop-blur-[2px] p-4 overflow-y-auto"
           onClick={() => {
             setEditingUser(null);
             setError(null);
           }}
         >
           <div
-            className="w-full max-w-2xl bg-white dark:bg-zinc-900 rounded-lg border border-stone-200 dark:border-zinc-800 shadow-2xl overflow-hidden my-auto"
+            className="w-full max-w-2xl modal-surface-gradient rounded-lg border border-stone-200 dark:border-zinc-800 shadow-2xl overflow-hidden my-auto"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="px-6 py-4 border-b border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] flex items-center justify-between gap-3">
+            <div className="px-6 py-4 border-b border-stone-200 dark:border-zinc-800 card-surface-gradient-alt flex items-center justify-between gap-3">
               <div>
                 <h3 className="font-serif text-lg font-medium text-slate-950 dark:text-zinc-100">
                   Edit User Account · {editingUser.name}
@@ -3242,13 +3242,13 @@ export function AdminUserDirectoryPanel({
               {error && (
                 <div
                   role="alert"
-                  className="p-3 rounded-xl border border-red-200 dark:border-red-900/60 bg-red-50 dark:bg-red-950/40 text-xs text-red-900 dark:text-red-200"
+                  className="p-3 rounded-xl border grad-surface-rose text-xs text-rose-900 dark:text-rose-200"
                 >
                   {error}
                 </div>
               )}
               {editRole === 'admin' && editingUser.role !== 'admin' && (
-                <div className="p-3 rounded-xl border border-amber-200 dark:border-amber-800 bg-amber-50/70 dark:bg-amber-950/35 text-amber-950 dark:text-amber-200 leading-relaxed">
+                <div className="p-3 rounded-xl border grad-surface-amber text-amber-950 dark:text-amber-200 leading-relaxed">
                   Promoting this user to <strong>University Admin</strong> grants the exact same full system powers as your own administrator account.
                 </div>
               )}
@@ -3261,7 +3261,7 @@ export function AdminUserDirectoryPanel({
                     minLength={2}
                     value={editName}
                     onChange={(e) => setEditName(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                   />
                 </div>
 
@@ -3272,7 +3272,7 @@ export function AdminUserDirectoryPanel({
                     required
                     value={editEmail}
                     onChange={(e) => setEditEmail(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                   />
                 </div>
 
@@ -3282,7 +3282,7 @@ export function AdminUserDirectoryPanel({
                     value={editRole}
                     disabled={editingUser.id === currentUser.id}
                     onChange={(e) => setEditRole(e.target.value as UserRole)}
-                    className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 disabled:opacity-60 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 disabled:opacity-60 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                   >
                     {ALL_ROLES.map((r) => (
                       <option key={r} value={r}>
@@ -3298,7 +3298,7 @@ export function AdminUserDirectoryPanel({
                     value={editStatus}
                     disabled={editingUser.id === currentUser.id}
                     onChange={(e) => setEditStatus(e.target.value as ApprovalStatus)}
-                    className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 disabled:opacity-60 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 disabled:opacity-60 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                   >
                     <option value="approved">Approved</option>
                     <option value="pending">Pending</option>
@@ -3319,7 +3319,7 @@ export function AdminUserDirectoryPanel({
                       setEditDeptCode(val);
                       setEditOfficeCode(val);
                     }}
-                    className="w-full px-3 py-2 font-mono uppercase rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 font-mono uppercase rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                   />
                 </div>
 
@@ -3344,7 +3344,7 @@ export function AdminUserDirectoryPanel({
                         setEditHallAffiliation(found.defaultHallAffiliation);
                       }
                     }}
-                    className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                   >
                     <option value="">Keep custom ({editOfficeName || editDeptCode})</option>
                     {groupedUnitOptions.map((grp) => (
@@ -3366,7 +3366,7 @@ export function AdminUserDirectoryPanel({
                     value={editDesignation}
                     onChange={(e) => setEditDesignation(e.target.value)}
                     placeholder="Official title / designation"
-                    className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                   />
                 </div>
 
@@ -3379,7 +3379,7 @@ export function AdminUserDirectoryPanel({
                     required
                     value={editAcademicId}
                     onChange={(e) => setEditAcademicId(e.target.value)}
-                    className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                   />
                 </div>
 
@@ -3392,7 +3392,7 @@ export function AdminUserDirectoryPanel({
                     required
                     value={editHallAffiliation}
                     onChange={(e) => setEditHallAffiliation(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                   />
                 </div>
 
@@ -3406,7 +3406,7 @@ export function AdminUserDirectoryPanel({
                       value={editSession}
                       onChange={(e) => setEditSession(e.target.value)}
                       placeholder="e.g. 2024-25"
-                      className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                      className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                     />
                   </div>
                 )}
@@ -3422,7 +3422,7 @@ export function AdminUserDirectoryPanel({
                         value={editCourses}
                         onChange={(e) => setEditCourses(e.target.value)}
                         placeholder="e.g. CSE-3201, CSE-3203"
-                        className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                        className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                       />
                     </div>
                     <div>
@@ -3434,7 +3434,7 @@ export function AdminUserDirectoryPanel({
                         value={editSessions}
                         onChange={(e) => setEditSessions(e.target.value)}
                         placeholder="e.g. 2022-23, 2023-24"
-                        className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                        className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                       />
                     </div>
                   </>
@@ -3448,14 +3448,14 @@ export function AdminUserDirectoryPanel({
                     setEditingUser(null);
                     setError(null);
                   }}
-                  className="px-4 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-300 font-medium hover:text-slate-950 dark:hover:text-zinc-100 cursor-pointer"
+                  className="px-4 py-2 rounded-lg card-surface-gradient-alt border border-stone-300 dark:border-zinc-700 text-slate-700 dark:text-zinc-200 font-medium hover:border-amber-500/70 transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={savingEdit}
-                  className="px-5 py-2 rounded-lg bg-pust-900 text-white font-semibold hover:bg-pust-950 disabled:opacity-60 cursor-pointer"
+                  className="px-5 py-2 rounded-lg btn-primary-sheen text-white font-semibold transition-all disabled:opacity-60 cursor-pointer"
                 >
                   {savingEdit ? 'Saving...' : 'Save Account Changes'}
                 </button>
@@ -3468,19 +3468,19 @@ export function AdminUserDirectoryPanel({
       {/* Modal 4: Admin Password Reset */}
       {passwordTarget && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 backdrop-blur-[2px] p-4 overflow-y-auto"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/65 backdrop-blur-[2px] p-4 overflow-y-auto"
           onClick={() => {
             setPasswordTarget(null);
             setError(null);
           }}
         >
           <div
-            className="w-full max-w-md bg-white dark:bg-zinc-900 rounded-lg border border-stone-200 dark:border-zinc-800 shadow-2xl overflow-hidden my-auto"
+            className="w-full max-w-md modal-surface-gradient rounded-lg border border-stone-200 dark:border-zinc-800 shadow-2xl overflow-hidden my-auto"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="px-6 py-4 border-b border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] flex items-center justify-between gap-3">
+            <div className="px-6 py-4 border-b border-stone-200 dark:border-zinc-800 card-surface-gradient-alt flex items-center justify-between gap-3">
               <div className="flex items-center gap-2">
-                <KeyRound className="w-4 h-4 text-pust-900 dark:text-emerald-400" />
+                <KeyRound className="w-4 h-4 text-amber-700 dark:text-amber-300" />
                 <h3 className="font-serif text-lg font-medium text-slate-950 dark:text-zinc-100">Reset Password</h3>
               </div>
               <button
@@ -3499,7 +3499,7 @@ export function AdminUserDirectoryPanel({
               {error && (
                 <div
                   role="alert"
-                  className="p-3 rounded-xl border border-red-200 dark:border-red-900/60 bg-red-50 dark:bg-red-950/40 text-xs text-red-900 dark:text-red-200"
+                  className="p-3 rounded-xl border grad-surface-rose text-xs text-rose-900 dark:text-rose-200"
                 >
                   {error}
                 </div>
@@ -3520,7 +3520,7 @@ export function AdminUserDirectoryPanel({
                         setShowResetPassword(true);
                         setResetMustChange(true);
                       }}
-                      className="text-[11px] font-semibold text-pust-800 dark:text-emerald-400 hover:underline cursor-pointer"
+                      className="text-[11px] font-semibold text-amber-700 dark:text-amber-300 hover:underline cursor-pointer"
                     >
                       Generate Temp Token
                     </button>
@@ -3530,7 +3530,7 @@ export function AdminUserDirectoryPanel({
                         setNewPassword(generateStrongPassword());
                         setShowResetPassword(true);
                       }}
-                      className="text-[11px] font-medium text-slate-600 dark:text-zinc-400 hover:text-pust-900 dark:hover:text-emerald-400 hover:underline cursor-pointer"
+                      className="text-[11px] font-medium text-slate-600 dark:text-zinc-400 hover:text-amber-700 dark:hover:text-amber-300 hover:underline cursor-pointer"
                     >
                       Generate Strong
                     </button>
@@ -3544,7 +3544,7 @@ export function AdminUserDirectoryPanel({
                     value={newPassword}
                     onChange={(e) => setNewPassword(e.target.value)}
                     placeholder="Minimum 8 characters"
-                    className="w-full pr-9 pl-3 py-2 font-mono rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                    className="w-full pr-9 pl-3 py-2 font-mono rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                   />
                   <button
                     type="button"
@@ -3564,7 +3564,7 @@ export function AdminUserDirectoryPanel({
                     type="checkbox"
                     checked={resetMustChange}
                     onChange={(e) => setResetMustChange(e.target.checked)}
-                    className="mt-0.5 rounded border-stone-300 dark:border-zinc-600 text-pust-900 focus:ring-pust-800"
+                    className="mt-0.5 rounded border-stone-300 dark:border-zinc-600 accent-amber-600"
                   />
                   <span>
                     Require user to change this temporary credential from My Profile on next login
@@ -3578,14 +3578,14 @@ export function AdminUserDirectoryPanel({
                     setPasswordTarget(null);
                     setError(null);
                   }}
-                  className="px-4 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-300 font-medium hover:text-slate-950 dark:hover:text-zinc-100 cursor-pointer"
+                  className="px-4 py-2 rounded-lg card-surface-gradient-alt border border-stone-300 dark:border-zinc-700 text-slate-700 dark:text-zinc-200 font-medium hover:border-amber-500/70 transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={savingPassword}
-                  className="px-5 py-2 rounded-lg bg-pust-900 text-white font-semibold hover:bg-pust-950 disabled:opacity-60 cursor-pointer"
+                  className="px-5 py-2 rounded-lg btn-primary-sheen text-white font-semibold transition-all disabled:opacity-60 cursor-pointer"
                 >
                   {savingPassword ? 'Updating...' : 'Update Password'}
                 </button>
@@ -3602,15 +3602,15 @@ export function AdminUserDirectoryPanel({
           aria-modal="true"
           aria-label="Existing Faculty Profile Details"
           onClick={() => setPreviewProfile(null)}
-          className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-[2px] flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-zinc-950/65 backdrop-blur-[2px] flex items-center justify-center p-4"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="bg-white dark:bg-zinc-900 rounded-lg border border-stone-200 dark:border-zinc-800 shadow-2xl w-full max-w-2xl max-h-[85vh] flex flex-col overflow-hidden"
+            className="modal-surface-gradient rounded-lg border border-stone-200 dark:border-zinc-800 shadow-2xl w-full max-w-2xl max-h-[85vh] flex flex-col overflow-hidden"
           >
-            <div className="px-6 py-4 border-b border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] flex items-start justify-between gap-4 shrink-0">
+            <div className="px-6 py-4 border-b border-stone-200 dark:border-zinc-800 card-surface-gradient-alt flex items-start justify-between gap-4 shrink-0">
               <div className="flex items-center gap-3 min-w-0">
-                <div className="w-12 h-12 rounded-xl bg-pust-900 text-white flex items-center justify-center font-serif text-base font-semibold shrink-0 overflow-hidden">
+                <div className="w-12 h-12 rounded-xl border grad-surface-amber text-amber-900 dark:text-amber-200 flex items-center justify-center font-serif text-base font-semibold shrink-0 overflow-hidden">
                   {previewProfile.member.photoUrl &&
                   isSafeMediaUrl(previewProfile.member.photoUrl) ? (
                     <img
@@ -3624,7 +3624,7 @@ export function AdminUserDirectoryPanel({
                   )}
                 </div>
                 <div className="min-w-0">
-                  <p className="font-mono text-[11px] text-pust-800 dark:text-emerald-400 font-semibold">
+                  <p className="font-mono text-[11px] text-amber-700 dark:text-amber-300 font-semibold">
                     {previewProfile.departmentCode} · {previewProfile.groupLabel}
                   </p>
                   <h3 className="font-serif text-lg font-medium text-slate-950 dark:text-zinc-100 truncate">
@@ -3639,14 +3639,14 @@ export function AdminUserDirectoryPanel({
                 type="button"
                 onClick={() => setPreviewProfile(null)}
                 aria-label="Close preview modal"
-                className="p-2 rounded-lg border border-stone-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-600 dark:text-zinc-400 hover:text-slate-950 dark:hover:text-zinc-100 cursor-pointer shrink-0"
+                className="p-2 rounded-lg card-surface-gradient-alt border border-stone-200 dark:border-zinc-700 text-slate-600 dark:text-zinc-400 hover:text-slate-950 dark:hover:text-zinc-100 hover:border-amber-500/70 transition-colors cursor-pointer shrink-0"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             <div className="p-6 overflow-y-auto space-y-4 text-xs flex-1">
-              <div className="rounded-xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+              <div className="rounded-xl border border-stone-200 dark:border-zinc-800 card-surface-gradient-alt px-4 py-3 flex flex-wrap items-center justify-between gap-2">
                 <span className="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-zinc-400">
                   Portal Claim Status
                 </span>
@@ -3719,11 +3719,11 @@ export function AdminUserDirectoryPanel({
               )}
             </div>
 
-            <div className="px-6 py-4 border-t border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] flex items-center justify-between gap-3 shrink-0">
+            <div className="px-6 py-4 border-t border-stone-200 dark:border-zinc-800 card-surface-gradient-alt flex items-center justify-between gap-3 shrink-0">
               <button
                 type="button"
                 onClick={() => setPreviewProfile(null)}
-                className="px-4 py-2 rounded-lg text-xs font-medium border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-300 hover:border-pust-800 dark:hover:border-emerald-500 cursor-pointer"
+                className="px-4 py-2 rounded-lg text-xs font-medium portal-surface-gradient border border-stone-300 dark:border-zinc-700 text-slate-700 dark:text-zinc-200 hover:border-amber-500/70 transition-colors cursor-pointer"
               >
                 Close
               </button>
@@ -3735,7 +3735,7 @@ export function AdminUserDirectoryPanel({
                     setPreviewProfile(null);
                     openEditModalFor(target);
                   }}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-800 dark:text-zinc-200 hover:border-pust-800 dark:hover:border-emerald-500 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold portal-surface-gradient border border-stone-300 dark:border-zinc-700 text-slate-800 dark:text-zinc-200 hover:border-amber-500/70 transition-colors cursor-pointer"
                 >
                   <Edit3 className="w-3.5 h-3.5" />
                   <span>Manage Linked Account</span>
@@ -3748,7 +3748,7 @@ export function AdminUserDirectoryPanel({
                     setPreviewProfile(null);
                     openAddPeopleFromProfile(entry);
                   }}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold bg-pust-900 text-white hover:bg-pust-950 transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold btn-primary-sheen text-white transition-all cursor-pointer"
                 >
                   <UserPlus className="w-3.5 h-3.5" />
                   <span>Add as People</span>
@@ -3769,15 +3769,15 @@ export function AdminUserDirectoryPanel({
             setAppointTarget(null);
             setError(null);
           }}
-          className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-[2px] flex items-center justify-center p-4 overflow-y-auto"
+          className="fixed inset-0 z-50 bg-zinc-950/65 backdrop-blur-[2px] flex items-center justify-center p-4 overflow-y-auto"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-lg bg-white dark:bg-zinc-900 rounded-lg border border-stone-200 dark:border-zinc-800 shadow-2xl overflow-hidden my-auto"
+            className="w-full max-w-lg modal-surface-gradient rounded-lg border border-stone-200 dark:border-zinc-800 shadow-2xl overflow-hidden my-auto"
           >
-            <div className="px-6 py-4 border-b border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] flex items-center justify-between gap-3">
+            <div className="px-6 py-4 border-b border-stone-200 dark:border-zinc-800 card-surface-gradient-alt flex items-center justify-between gap-3">
               <div className="flex items-center gap-2.5">
-                <Award className="w-4 h-4 text-pust-900 dark:text-emerald-400 shrink-0" />
+                <Award className="w-4 h-4 text-amber-700 dark:text-amber-300 shrink-0" />
                 <div>
                   <h3 className="font-serif text-lg font-medium text-slate-950 dark:text-zinc-100">
                     Appoint Chairman · {appointTarget.department.code}
@@ -3804,15 +3804,15 @@ export function AdminUserDirectoryPanel({
               {error && (
                 <div
                   role="alert"
-                  className="p-3 rounded-xl border border-red-200 dark:border-red-900/60 bg-red-50 dark:bg-red-950/40 text-xs text-red-900 dark:text-red-200"
+                  className="p-3 rounded-xl border grad-surface-rose text-xs text-rose-900 dark:text-rose-200"
                 >
                   {error}
                 </div>
               )}
-              <div className="rounded-xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] p-3.5 space-y-2">
+              <div className="rounded-xl border grad-surface-amber p-3.5 space-y-2">
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <p className="text-[11px] font-medium text-slate-500 dark:text-zinc-400">
+                    <p className="text-[11px] font-medium text-amber-800 dark:text-amber-300">
                       Outgoing Chairman (Archived to History)
                     </p>
                     <p className="font-semibold text-slate-900 dark:text-zinc-100">
@@ -3825,10 +3825,10 @@ export function AdminUserDirectoryPanel({
                     )}
                   </div>
                   <div className="text-right">
-                    <p className="text-[11px] font-medium text-slate-500 dark:text-zinc-400">
+                    <p className="text-[11px] font-medium text-amber-800 dark:text-amber-300">
                       New Chairman (Appointed)
                     </p>
-                    <p className="font-semibold text-pust-900 dark:text-emerald-400">
+                    <p className="font-semibold text-amber-950 dark:text-amber-200">
                       {appointTarget.teacher.name}
                     </p>
                     <p className="font-mono text-[11px] text-slate-600 dark:text-zinc-400">
@@ -3848,7 +3848,7 @@ export function AdminUserDirectoryPanel({
                     required
                     value={appointEffectiveDate}
                     onChange={(e) => setAppointEffectiveDate(e.target.value)}
-                    className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                   />
                 </div>
                 {!appointTarget.department.chairmanSince && (
@@ -3860,7 +3860,7 @@ export function AdminUserDirectoryPanel({
                       type="date"
                       value={appointPreviousStartedAt}
                       onChange={(e) => setAppointPreviousStartedAt(e.target.value)}
-                      className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                      className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                     />
                   </div>
                 )}
@@ -3876,7 +3876,7 @@ export function AdminUserDirectoryPanel({
                   value={appointNote}
                   onChange={(e) => setAppointNote(e.target.value)}
                   placeholder="e.g. Office Order No. PUST/Reg/2026-114"
-                  className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-bg)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-pust-800"
+                  className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
                 />
               </div>
 
@@ -3885,7 +3885,7 @@ export function AdminUserDirectoryPanel({
                   type="checkbox"
                   checked={appointDemotePrevious}
                   onChange={(e) => setAppointDemotePrevious(e.target.checked)}
-                  className="mt-0.5 rounded border-stone-300 dark:border-zinc-600 text-pust-900 focus:ring-pust-800"
+                  className="mt-0.5 rounded border-stone-300 dark:border-zinc-600 accent-amber-600"
                 />
                 <span>
                   Return any existing active Chairman account in {appointTarget.department.code} to
@@ -3900,14 +3900,14 @@ export function AdminUserDirectoryPanel({
                     setAppointTarget(null);
                     setError(null);
                   }}
-                  className="px-4 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-300 font-medium hover:text-slate-950 dark:hover:text-zinc-100 cursor-pointer"
+                  className="px-4 py-2 rounded-lg card-surface-gradient-alt border border-stone-300 dark:border-zinc-700 text-slate-700 dark:text-zinc-200 font-medium hover:border-amber-500/70 transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={appointingChairman}
-                  className="inline-flex items-center gap-1.5 px-5 py-2 rounded-lg bg-pust-900 text-white font-semibold hover:bg-pust-950 disabled:opacity-60 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-5 py-2 rounded-lg btn-primary-sheen text-white font-semibold transition-all disabled:opacity-60 cursor-pointer"
                 >
                   <Award className="w-3.5 h-3.5" />
                   <span>

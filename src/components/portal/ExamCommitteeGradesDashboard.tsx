@@ -583,12 +583,12 @@ export function ExamCommitteeGradesDashboard({
   return (
     <section
       id="exam-committee-raw-grades-dashboard"
-      className="bg-white dark:bg-slate-900 rounded-lg border border-stone-200 dark:border-slate-800 overflow-hidden shadow-xs"
+      className="portal-surface-gradient rounded-lg border border-stone-200 dark:border-zinc-800 overflow-hidden shadow-2xs"
     >
       {/* Top Workspace Bar */}
-      <div className="px-6 py-5 border-b border-stone-200 dark:border-slate-800 flex flex-wrap items-start justify-between gap-4">
+      <div className="px-6 py-5 border-b border-stone-200 dark:border-zinc-800 flex flex-wrap items-start justify-between gap-4">
         <div>
-          <p className="text-xs font-medium text-pust-800 dark:text-gold-300 flex items-center gap-1.5">
+          <p className="text-xs font-medium text-amber-700 dark:text-amber-300 flex items-center gap-1.5">
             <ClipboardCheck className="w-3.5 h-3.5" />
             {activeCommittees.length > 0
               ? `Exam Committee Scrutiny Desk · ${activeCommittees.length} active term(s)`
@@ -598,10 +598,10 @@ export function ExamCommitteeGradesDashboard({
               ? 'University-Wide Raw Marks Scrutiny'
               : 'Course Teacher Raw Grade Submissions'}
           </p>
-          <h3 className="font-serif text-lg font-medium text-slate-900 dark:text-slate-100 mt-0.5">
+          <h3 className="font-serif text-lg font-medium text-slate-900 dark:text-zinc-100 mt-0.5">
             Raw Course Grades Scrutiny &amp; Pre-Finalization Filter
           </h3>
-          <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
+          <p className="text-xs text-slate-600 dark:text-zinc-400 mt-0.5">
             Inspect raw continuous and final exam marks submitted by course teachers, filter anomalies or pending entries, and consolidate verified grades before forwarding results.
           </p>
         </div>
@@ -610,7 +610,7 @@ export function ExamCommitteeGradesDashboard({
           <button
             type="button"
             onClick={() => setShowSubmitForm((prev) => !prev)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-lg border border-stone-300 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800 text-slate-800 dark:text-slate-200 hover:border-pust-700 dark:hover:border-gold-400 hover:text-pust-800 dark:hover:text-gold-300 cursor-pointer whitespace-nowrap shrink-0"
+            className="card-surface-gradient-alt inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-lg border border-stone-300 dark:border-zinc-700 text-slate-800 dark:text-zinc-200 hover:border-amber-500 dark:hover:border-amber-400 hover:text-amber-800 dark:hover:text-amber-300 cursor-pointer whitespace-nowrap shrink-0"
           >
             <Plus className="w-3.5 h-3.5" />
             {showSubmitForm ? 'Hide Grade Entry' : 'Submit Raw Course Marks'}
@@ -619,7 +619,7 @@ export function ExamCommitteeGradesDashboard({
             type="button"
             onClick={handleExportCsv}
             disabled={filteredGrades.length === 0}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-lg border border-stone-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:border-pust-700 dark:hover:border-gold-400 disabled:opacity-40 cursor-pointer whitespace-nowrap shrink-0"
+            className="card-surface-gradient-alt inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-lg border border-stone-300 dark:border-zinc-700 text-slate-700 dark:text-zinc-200 hover:border-amber-500 dark:hover:border-amber-400 disabled:opacity-40 cursor-pointer whitespace-nowrap shrink-0"
           >
             <Download className="w-3.5 h-3.5" />
             Export CSV
@@ -629,7 +629,7 @@ export function ExamCommitteeGradesDashboard({
             onClick={loadRawGrades}
             disabled={loading}
             aria-label="Refresh raw course grades"
-            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg border border-stone-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:border-pust-700 dark:hover:border-gold-400 disabled:opacity-50 cursor-pointer whitespace-nowrap shrink-0"
+            className="card-surface-gradient-alt inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg border border-stone-300 dark:border-zinc-700 text-slate-700 dark:text-zinc-200 hover:border-amber-500 dark:hover:border-amber-400 disabled:opacity-50 cursor-pointer whitespace-nowrap shrink-0"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
             Refresh
@@ -641,18 +641,18 @@ export function ExamCommitteeGradesDashboard({
       {showSubmitForm && (
         <form
           onSubmit={handleSubmitRawGrade}
-          className="px-6 py-5 bg-[#F4F4F5] dark:bg-slate-800/80 border-b border-stone-200 dark:border-slate-800 space-y-4"
+          className="drawer-surface-gradient px-6 py-5 border-b border-stone-200 dark:border-zinc-800 space-y-4"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h4 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+              <h4 className="text-sm font-semibold text-slate-900 dark:text-zinc-100">
                 Submit Raw Course Grade (Course Teacher Entry)
               </h4>
-              <p className="text-xs text-slate-600 dark:text-slate-400">
+              <p className="text-xs text-slate-600 dark:text-zinc-400">
                 Record continuous assessment (0–40) and final script marks (0–60) for Exam Committee review.
               </p>
             </div>
-            <span className="font-mono text-xs font-semibold text-pust-800 dark:text-gold-300 tabular-nums">
+            <span className="font-mono text-xs font-semibold text-amber-700 dark:text-amber-300 tabular-nums">
               Computed Total: {Math.min(100, Number(subContinuous) + Number(subFinal))}/100 ·{' '}
               {subPreview.letter} ({subPreview.gp.toFixed(2)})
             </span>
@@ -662,7 +662,7 @@ export function ExamCommitteeGradesDashboard({
             <div>
               <label
                 htmlFor="raw-sub-dept"
-                className="block font-medium text-slate-700 dark:text-slate-200 mb-1"
+                className="block font-medium text-slate-700 dark:text-zinc-200 mb-1"
               >
                 Department
               </label>
@@ -671,7 +671,7 @@ export function ExamCommitteeGradesDashboard({
                 value={subDept}
                 disabled={user.role !== 'admin'}
                 onChange={(e) => setSubDept(e.target.value)}
-                className="w-full px-2.5 py-2 rounded-lg border border-stone-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 disabled:opacity-75"
+                className="w-full px-2.5 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:border-amber-600 dark:focus:border-amber-400 focus:outline-none disabled:opacity-75"
               >
                 {departments.map((d) => (
                   <option key={d.id} value={d.code}>
@@ -684,7 +684,7 @@ export function ExamCommitteeGradesDashboard({
             <div>
               <label
                 htmlFor="raw-sub-session"
-                className="block font-medium text-slate-700 dark:text-slate-200 mb-1"
+                className="block font-medium text-slate-700 dark:text-zinc-200 mb-1"
               >
                 Session
               </label>
@@ -692,7 +692,7 @@ export function ExamCommitteeGradesDashboard({
                 id="raw-sub-session"
                 value={subSession}
                 onChange={(e) => setSubSession(e.target.value)}
-                className="w-full px-2.5 py-2 rounded-lg border border-stone-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 tabular-nums"
+                className="w-full px-2.5 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:border-amber-600 dark:focus:border-amber-400 focus:outline-none tabular-nums"
               >
                 {ACADEMIC_SESSIONS.map((s) => (
                   <option key={s} value={s}>
@@ -705,7 +705,7 @@ export function ExamCommitteeGradesDashboard({
             <div>
               <label
                 htmlFor="raw-sub-sem"
-                className="block font-medium text-slate-700 dark:text-slate-200 mb-1"
+                className="block font-medium text-slate-700 dark:text-zinc-200 mb-1"
               >
                 Semester
               </label>
@@ -713,7 +713,7 @@ export function ExamCommitteeGradesDashboard({
                 id="raw-sub-sem"
                 value={subSemester}
                 onChange={(e) => setSubSemester(Number(e.target.value))}
-                className="w-full px-2.5 py-2 rounded-lg border border-stone-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 tabular-nums"
+                className="w-full px-2.5 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:border-amber-600 dark:focus:border-amber-400 focus:outline-none tabular-nums"
               >
                 {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((sem) => (
                   <option key={sem} value={sem}>
@@ -726,7 +726,7 @@ export function ExamCommitteeGradesDashboard({
             <div>
               <label
                 htmlFor="raw-sub-course"
-                className="block font-medium text-slate-700 dark:text-slate-200 mb-1"
+                className="block font-medium text-slate-700 dark:text-zinc-200 mb-1"
               >
                 Course Code
               </label>
@@ -735,7 +735,7 @@ export function ExamCommitteeGradesDashboard({
                   id="raw-sub-course"
                   value={subCourseCode}
                   onChange={(e) => setSubCourseCode(e.target.value)}
-                  className="w-full px-2.5 py-2 font-mono rounded-lg border border-stone-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100"
+                  className="w-full px-2.5 py-2 font-mono rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:border-amber-600 dark:focus:border-amber-400 focus:outline-none"
                 >
                   {submissionCourseOptions.map((c) => (
                     <option key={c.id} value={c.code}>
@@ -751,7 +751,7 @@ export function ExamCommitteeGradesDashboard({
                   value={subCourseCode}
                   onChange={(e) => setSubCourseCode(e.target.value.toUpperCase())}
                   placeholder="CSE-3101"
-                  className="w-full px-2.5 py-2 font-mono rounded-lg border border-stone-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100"
+                  className="w-full px-2.5 py-2 font-mono rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:border-amber-600 dark:focus:border-amber-400 focus:outline-none"
                 />
               )}
             </div>
@@ -759,7 +759,7 @@ export function ExamCommitteeGradesDashboard({
             <div>
               <label
                 htmlFor="raw-sub-id"
-                className="block font-medium text-slate-700 dark:text-slate-200 mb-1"
+                className="block font-medium text-slate-700 dark:text-zinc-200 mb-1"
               >
                 Student ID
               </label>
@@ -770,7 +770,7 @@ export function ExamCommitteeGradesDashboard({
                 value={subAcademicId}
                 onChange={(e) => setSubAcademicId(e.target.value)}
                 placeholder="e.g. 220101"
-                className="w-full px-2.5 py-2 font-mono rounded-lg border border-stone-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 tabular-nums"
+                className="w-full px-2.5 py-2 font-mono rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:border-amber-600 dark:focus:border-amber-400 focus:outline-none tabular-nums"
               />
             </div>
 
@@ -778,7 +778,7 @@ export function ExamCommitteeGradesDashboard({
               <div>
                 <label
                   htmlFor="raw-sub-ca"
-                  className="block font-medium text-slate-700 dark:text-slate-200 mb-1"
+                  className="block font-medium text-slate-700 dark:text-zinc-200 mb-1"
                 >
                   CA (40)
                 </label>
@@ -790,13 +790,13 @@ export function ExamCommitteeGradesDashboard({
                   required
                   value={subContinuous}
                   onChange={(e) => setSubContinuous(Number(e.target.value))}
-                  className="w-full px-2 py-2 font-mono rounded-lg border border-stone-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 tabular-nums"
+                  className="w-full px-2 py-2 font-mono rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:border-amber-600 dark:focus:border-amber-400 focus:outline-none tabular-nums"
                 />
               </div>
               <div>
                 <label
                   htmlFor="raw-sub-final"
-                  className="block font-medium text-slate-700 dark:text-slate-200 mb-1"
+                  className="block font-medium text-slate-700 dark:text-zinc-200 mb-1"
                 >
                   Final (60)
                 </label>
@@ -808,7 +808,7 @@ export function ExamCommitteeGradesDashboard({
                   required
                   value={subFinal}
                   onChange={(e) => setSubFinal(Number(e.target.value))}
-                  className="w-full px-2 py-2 font-mono rounded-lg border border-stone-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 tabular-nums"
+                  className="w-full px-2 py-2 font-mono rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:border-amber-600 dark:focus:border-amber-400 focus:outline-none tabular-nums"
                 />
               </div>
             </div>
@@ -818,14 +818,14 @@ export function ExamCommitteeGradesDashboard({
             <button
               type="button"
               onClick={() => setShowSubmitForm(false)}
-              className="px-3.5 py-1.5 text-xs font-medium rounded-lg border border-stone-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 cursor-pointer whitespace-nowrap shrink-0"
+              className="card-surface-gradient-alt px-3.5 py-1.5 text-xs font-medium rounded-lg border border-stone-300 dark:border-zinc-700 text-slate-700 dark:text-zinc-200 cursor-pointer whitespace-nowrap shrink-0"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={submittingRaw}
-              className="px-4 py-1.5 text-xs font-semibold rounded-lg bg-pust-700 text-white hover:bg-pust-800 disabled:opacity-50 cursor-pointer whitespace-nowrap shrink-0"
+              className="btn-primary-sheen px-4 py-1.5 text-xs font-semibold rounded-lg text-white disabled:opacity-50 cursor-pointer whitespace-nowrap shrink-0"
             >
               {submittingRaw ? 'Submitting Marks...' : 'Submit to Exam Committee'}
             </button>
@@ -833,47 +833,47 @@ export function ExamCommitteeGradesDashboard({
         </form>
       )}
 
-      {/* Flat Hairline KPI Summary Strip */}
-      <div className="grid grid-cols-2 lg:grid-cols-5 divide-y lg:divide-y-0 lg:divide-x divide-stone-200 dark:divide-slate-800 border-b border-stone-200 dark:border-slate-800 bg-[#F4F4F5] dark:bg-slate-800/80">
-        <div className="px-5 py-3.5">
-          <span className="block text-[11px] font-medium text-slate-500 dark:text-slate-400">
+      {/* Single-Color KPI Summary Strip */}
+      <div className="grid grid-cols-2 lg:grid-cols-5 gap-3 p-4 border-b border-stone-200 dark:border-zinc-800 card-surface-gradient-alt">
+        <div className="grad-surface-blue rounded-lg border px-4 py-3">
+          <span className="block text-[11px] font-medium text-blue-800 dark:text-blue-300">
             Submitted Entries
           </span>
-          <span className="mt-0.5 block font-mono text-xl font-semibold text-slate-900 dark:text-slate-100 tabular-nums">
+          <span className="mt-0.5 block font-mono text-xl font-semibold text-slate-900 dark:text-zinc-100 tabular-nums">
             {kpiStats.total}
           </span>
         </div>
-        <div className="px-5 py-3.5">
-          <span className="block text-[11px] font-medium text-slate-500 dark:text-slate-400">
+        <div className="grad-surface-amber rounded-lg border px-4 py-3">
+          <span className="block text-[11px] font-medium text-amber-800 dark:text-amber-300">
             Pending Committee Review
           </span>
-          <span className="mt-0.5 block font-mono text-xl font-semibold text-amber-700 dark:text-amber-300 tabular-nums">
+          <span className="mt-0.5 block font-mono text-xl font-semibold text-amber-800 dark:text-amber-200 tabular-nums">
             {kpiStats.submitted}
           </span>
         </div>
-        <div className="px-5 py-3.5">
-          <span className="block text-[11px] font-medium text-slate-500 dark:text-slate-400">
+        <div className="grad-surface-emerald rounded-lg border px-4 py-3">
+          <span className="block text-[11px] font-medium text-emerald-800 dark:text-emerald-300">
             Reviewed &amp; Ready
           </span>
-          <span className="mt-0.5 block font-mono text-xl font-semibold text-emerald-700 dark:text-emerald-400 tabular-nums">
+          <span className="mt-0.5 block font-mono text-xl font-semibold text-emerald-800 dark:text-emerald-200 tabular-nums">
             {kpiStats.reviewed}
           </span>
         </div>
-        <div className="px-5 py-3.5">
-          <span className="block text-[11px] font-medium text-slate-500 dark:text-slate-400">
+        <div className="grad-surface-rose rounded-lg border px-4 py-3">
+          <span className="block text-[11px] font-medium text-rose-800 dark:text-rose-300">
             Flagged Failing (&lt; 40)
           </span>
-          <span className="mt-0.5 block font-mono text-xl font-semibold text-red-700 dark:text-red-400 tabular-nums">
+          <span className="mt-0.5 block font-mono text-xl font-semibold text-rose-800 dark:text-rose-200 tabular-nums">
             {kpiStats.failing}
           </span>
         </div>
-        <div className="px-5 py-3.5 col-span-2 lg:col-span-1">
-          <span className="block text-[11px] font-medium text-slate-500 dark:text-slate-400">
+        <div className="grad-surface-violet rounded-lg border px-4 py-3 col-span-2 lg:col-span-1">
+          <span className="block text-[11px] font-medium text-violet-800 dark:text-violet-300">
             Finalized / Mean Marks
           </span>
-          <span className="mt-0.5 block font-mono text-xl font-semibold text-pust-800 dark:text-gold-300 tabular-nums">
+          <span className="mt-0.5 block font-mono text-xl font-semibold text-violet-900 dark:text-violet-200 tabular-nums">
             {kpiStats.finalized}{' '}
-            <span className="text-xs font-normal text-slate-500 dark:text-slate-400">
+            <span className="text-xs font-normal text-slate-600 dark:text-zinc-400">
               · Avg {kpiStats.avgMarks}
             </span>
           </span>
@@ -881,17 +881,17 @@ export function ExamCommitteeGradesDashboard({
       </div>
 
       {/* Multi-Facet Filter & Segmented Status Toolbar */}
-      <div className="px-6 py-4 border-b border-stone-200 dark:border-slate-800 space-y-3 bg-white dark:bg-slate-900">
+      <div className="portal-surface-gradient px-6 py-4 border-b border-stone-200 dark:border-zinc-800 space-y-3">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 text-xs">
           <div className="lg:col-span-4 relative">
-            <Search className="w-3.5 h-3.5 text-slate-400 dark:text-slate-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-3.5 h-3.5 text-slate-400 dark:text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search student ID, name, course, or teacher..."
               aria-label="Search raw course grades"
-              className="w-full pl-8 pr-3 py-2 rounded-lg border border-stone-300 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:border-pust-700 dark:focus:border-gold-400 focus:outline-none"
+              className="w-full pl-8 pr-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:border-amber-600 dark:focus:border-amber-400 focus:outline-none"
             />
           </div>
 
@@ -904,7 +904,7 @@ export function ExamCommitteeGradesDashboard({
                 setTeacherFilter('ALL');
               }}
               aria-label="Filter by session and semester"
-              className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:border-pust-700 dark:focus:border-gold-400 focus:outline-none tabular-nums"
+              className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:border-amber-600 dark:focus:border-amber-400 focus:outline-none tabular-nums"
             >
               <option value="ALL">All Terms ({rawGrades.length})</option>
               {termOptions.map((opt) => (
@@ -920,7 +920,7 @@ export function ExamCommitteeGradesDashboard({
               value={courseFilter}
               onChange={(e) => setCourseFilter(e.target.value)}
               aria-label="Filter by course"
-              className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:border-pust-700 dark:focus:border-gold-400 focus:outline-none"
+              className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:border-amber-600 dark:focus:border-amber-400 focus:outline-none"
             >
               <option value="ALL">All Courses ({courseOptions.length})</option>
               {courseOptions.map((c) => (
@@ -936,7 +936,7 @@ export function ExamCommitteeGradesDashboard({
               value={teacherFilter}
               onChange={(e) => setTeacherFilter(e.target.value)}
               aria-label="Filter by submitting teacher"
-              className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:border-pust-700 dark:focus:border-gold-400 focus:outline-none"
+              className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:border-amber-600 dark:focus:border-amber-400 focus:outline-none"
             >
               <option value="ALL">All Teachers ({teacherOptions.length})</option>
               {teacherOptions.map((t) => (
@@ -952,7 +952,7 @@ export function ExamCommitteeGradesDashboard({
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as SortKey)}
               aria-label="Sort raw course grades"
-              className="w-full px-2.5 py-2 rounded-lg border border-stone-300 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:border-pust-700 dark:focus:border-gold-400 focus:outline-none"
+              className="w-full px-2.5 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:border-amber-600 dark:focus:border-amber-400 focus:outline-none"
             >
               <option value="academicId">ID ↑</option>
               <option value="courseCode">Course</option>
@@ -967,7 +967,7 @@ export function ExamCommitteeGradesDashboard({
           <div
             role="group"
             aria-label="Filter raw grades by status"
-            className="inline-flex flex-wrap items-center gap-1 p-1 rounded-lg bg-[#F4F4F5] dark:bg-slate-800 border border-stone-200 dark:border-slate-700"
+            className="card-surface-gradient-alt inline-flex flex-wrap items-center gap-1 p-1 rounded-lg border border-stone-200 dark:border-zinc-700"
           >
             {(
               [
@@ -984,8 +984,8 @@ export function ExamCommitteeGradesDashboard({
                 onClick={() => setStatusFilter(tab.id)}
                 className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap shrink-0 tabular-nums ${
                   statusFilter === tab.id
-                    ? 'bg-pust-700 text-white shadow-xs'
-                    : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                    ? 'btn-primary-sheen text-white shadow-2xs'
+                    : 'text-slate-600 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
                 {tab.label}
@@ -993,7 +993,7 @@ export function ExamCommitteeGradesDashboard({
             ))}
           </div>
 
-          <div className="flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400 tabular-nums">
+          <div className="flex items-center gap-3 text-xs text-slate-500 dark:text-zinc-400 tabular-nums">
             <span className="inline-flex items-center gap-1.5">
               <Filter className="w-3.5 h-3.5" />
               Showing {filteredGrades.length} of {rawGrades.length}
@@ -1002,7 +1002,7 @@ export function ExamCommitteeGradesDashboard({
               <button
                 type="button"
                 onClick={resetFilters}
-                className="inline-flex items-center gap-1 text-pust-800 dark:text-gold-300 font-medium hover:underline cursor-pointer whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1 text-amber-700 dark:text-amber-300 font-medium hover:underline cursor-pointer whitespace-nowrap shrink-0"
               >
                 <RotateCcw className="w-3 h-3" />
                 Reset Filters
@@ -1018,13 +1018,13 @@ export function ExamCommitteeGradesDashboard({
           {error && (
             <div
               role="alert"
-              className="p-3 rounded-lg border border-red-200 dark:border-red-800 bg-red-50 dark:bg-red-950/40 text-xs text-red-900 dark:text-red-200"
+              className="grad-surface-rose p-3 rounded-lg border text-xs text-rose-900 dark:text-rose-200"
             >
               {error}
             </div>
           )}
           {feedback && (
-            <div className="p-3 rounded-lg border border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/40 text-xs text-emerald-900 dark:text-emerald-200">
+            <div className="grad-surface-emerald p-3 rounded-lg border text-xs text-emerald-900 dark:text-emerald-200">
               {feedback}
             </div>
           )}
@@ -1035,19 +1035,19 @@ export function ExamCommitteeGradesDashboard({
       {editingRow && (
         <form
           onSubmit={(e) => handleSaveModeration(e, 'reviewed')}
-          className="mx-6 mt-4 p-4 rounded-lg border border-stone-300 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800/80 space-y-3 text-xs"
+          className="grad-surface-amber mx-6 mt-4 p-4 rounded-lg border space-y-3 text-xs"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <p className="font-semibold text-slate-900 dark:text-slate-100">
+              <p className="font-semibold text-slate-900 dark:text-zinc-100">
                 Scrutiny &amp; Moderation · {editingRow.courseCode} ({editingRow.studentName} ·{' '}
                 {editingRow.academicId})
               </p>
-              <p className="text-slate-600 dark:text-slate-400">
+              <p className="text-slate-600 dark:text-zinc-400">
                 Submitted by {editingRow.submittedByName}. Update moderated marks or record an exam committee remark before finalizing.
               </p>
             </div>
-            <span className="font-mono font-semibold text-pust-800 dark:text-gold-300 tabular-nums">
+            <span className="font-mono font-semibold text-amber-800 dark:text-amber-300 tabular-nums">
               New Total: {Math.min(100, Number(editCa) + Number(editFinal))}/100 · {editPreview.letter}{' '}
               ({editPreview.gp.toFixed(2)})
             </span>
@@ -1055,7 +1055,7 @@ export function ExamCommitteeGradesDashboard({
 
           <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
             <div className="sm:col-span-2">
-              <label className="block font-medium text-slate-700 dark:text-slate-200 mb-1">
+              <label className="block font-medium text-slate-700 dark:text-zinc-200 mb-1">
                 Continuous (40)
               </label>
               <input
@@ -1065,11 +1065,11 @@ export function ExamCommitteeGradesDashboard({
                 required
                 value={editCa}
                 onChange={(e) => setEditCa(Number(e.target.value))}
-                className="w-full px-2.5 py-1.5 font-mono rounded-lg border border-stone-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 tabular-nums"
+                className="w-full px-2.5 py-1.5 font-mono rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:border-amber-600 dark:focus:border-amber-400 focus:outline-none tabular-nums"
               />
             </div>
             <div className="sm:col-span-2">
-              <label className="block font-medium text-slate-700 dark:text-slate-200 mb-1">
+              <label className="block font-medium text-slate-700 dark:text-zinc-200 mb-1">
                 Final Exam (60)
               </label>
               <input
@@ -1079,11 +1079,11 @@ export function ExamCommitteeGradesDashboard({
                 required
                 value={editFinal}
                 onChange={(e) => setEditFinal(Number(e.target.value))}
-                className="w-full px-2.5 py-1.5 font-mono rounded-lg border border-stone-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 tabular-nums"
+                className="w-full px-2.5 py-1.5 font-mono rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:border-amber-600 dark:focus:border-amber-400 focus:outline-none tabular-nums"
               />
             </div>
             <div className="sm:col-span-8">
-              <label className="block font-medium text-slate-700 dark:text-slate-200 mb-1">
+              <label className="block font-medium text-slate-700 dark:text-zinc-200 mb-1">
                 Committee Scrutiny Note
               </label>
               <input
@@ -1092,7 +1092,7 @@ export function ExamCommitteeGradesDashboard({
                 value={editNote}
                 onChange={(e) => setEditNote(e.target.value)}
                 placeholder="e.g. Script re-totaled; approved for final SGPA sheet"
-                className="w-full px-3 py-1.5 rounded-lg border border-stone-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100"
+                className="w-full px-3 py-1.5 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:border-amber-600 dark:focus:border-amber-400 focus:outline-none"
               />
             </div>
           </div>
@@ -1101,7 +1101,7 @@ export function ExamCommitteeGradesDashboard({
             <button
               type="button"
               onClick={() => setEditingRow(null)}
-              className="px-3 py-1.5 rounded-lg border border-stone-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 cursor-pointer whitespace-nowrap shrink-0"
+              className="card-surface-gradient-alt px-3 py-1.5 rounded-lg border border-stone-300 dark:border-zinc-700 text-slate-700 dark:text-zinc-200 cursor-pointer whitespace-nowrap shrink-0"
             >
               Cancel
             </button>
@@ -1109,14 +1109,14 @@ export function ExamCommitteeGradesDashboard({
               type="button"
               disabled={savingEdit}
               onClick={(e) => handleSaveModeration(e, 'submitted')}
-              className="px-3 py-1.5 rounded-lg border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/40 text-amber-900 dark:text-amber-200 font-medium cursor-pointer whitespace-nowrap shrink-0"
+              className="grad-surface-orange px-3 py-1.5 rounded-lg border text-orange-900 dark:text-orange-200 font-medium cursor-pointer whitespace-nowrap shrink-0"
             >
               Flag Needs Recheck
             </button>
             <button
               type="submit"
               disabled={savingEdit}
-              className="px-4 py-1.5 rounded-lg bg-pust-700 text-white font-semibold hover:bg-pust-800 disabled:opacity-50 cursor-pointer whitespace-nowrap shrink-0"
+              className="btn-primary-sheen px-4 py-1.5 rounded-lg text-white font-semibold disabled:opacity-50 cursor-pointer whitespace-nowrap shrink-0"
             >
               {savingEdit ? 'Saving...' : 'Approve & Mark Reviewed'}
             </button>
@@ -1126,16 +1126,16 @@ export function ExamCommitteeGradesDashboard({
 
       {/* Selection / Consolidation Action Bar */}
       {selectedRecords.length > 0 && canReviewAny && (
-        <div className="mx-6 mt-4 p-4 rounded-lg border border-pust-700/30 dark:border-gold-500/40 bg-pust-50/40 dark:bg-slate-800/90 flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div className="grad-surface-violet mx-6 mt-4 p-4 rounded-lg border flex flex-wrap items-center justify-between gap-3 text-xs">
           <div className="space-y-0.5">
-            <p className="font-semibold text-slate-900 dark:text-slate-100 tabular-nums">
+            <p className="font-semibold text-slate-900 dark:text-zinc-100 tabular-nums">
               {selectedRecords.length} raw course grade(s) selected
               {consolidationTarget
                 ? ` · ${consolidationTarget.studentName} (${consolidationTarget.academicId}) · ${consolidationTarget.session} Sem ${consolidationTarget.semester}`
                 : ' · Select courses from a single student & semester to consolidate'}
             </p>
             {consolidationTarget && (
-              <p className="font-mono text-[11px] text-pust-800 dark:text-gold-300 tabular-nums">
+              <p className="font-mono text-[11px] text-violet-800 dark:text-violet-300 tabular-nums">
                 Projected Semester GPA: {consolidationTarget.projectedSgpa.toFixed(2)} (
                 {consolidationTarget.totalCredits} Credits)
               </p>
@@ -1147,7 +1147,7 @@ export function ExamCommitteeGradesDashboard({
               type="button"
               disabled={batchBusy}
               onClick={handleBatchMarkReviewed}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 font-medium rounded-lg border border-stone-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 hover:border-pust-700 dark:hover:border-gold-400 disabled:opacity-50 cursor-pointer whitespace-nowrap shrink-0"
+              className="card-surface-gradient-alt inline-flex items-center gap-1.5 px-3 py-1.5 font-medium rounded-lg border border-stone-300 dark:border-zinc-700 text-slate-800 dark:text-zinc-200 hover:border-amber-500 dark:hover:border-amber-400 disabled:opacity-50 cursor-pointer whitespace-nowrap shrink-0"
             >
               <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400" />
               Mark Selected Reviewed
@@ -1168,7 +1168,7 @@ export function ExamCommitteeGradesDashboard({
                     })),
                   })
                 }
-                className="px-3 py-1.5 font-medium rounded-lg border border-stone-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 hover:border-pust-700 dark:hover:border-gold-400 cursor-pointer whitespace-nowrap shrink-0"
+                className="card-surface-gradient-alt px-3 py-1.5 font-medium rounded-lg border border-stone-300 dark:border-zinc-700 text-slate-800 dark:text-zinc-200 hover:border-amber-500 dark:hover:border-amber-400 cursor-pointer whitespace-nowrap shrink-0"
               >
                 Load into Gradebook
               </button>
@@ -1180,7 +1180,7 @@ export function ExamCommitteeGradesDashboard({
                   type="button"
                   disabled={batchBusy}
                   onClick={() => handleConsolidateSelected('chairman')}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 font-semibold rounded-lg bg-pust-700 text-white hover:bg-pust-800 disabled:opacity-50 cursor-pointer whitespace-nowrap shrink-0"
+                  className="btn-primary-sheen inline-flex items-center gap-1.5 px-3.5 py-1.5 font-semibold rounded-lg text-white disabled:opacity-50 cursor-pointer whitespace-nowrap shrink-0"
                 >
                   <Send className="w-3.5 h-3.5" />
                   Finalize &amp; Forward to Chairman
@@ -1189,7 +1189,7 @@ export function ExamCommitteeGradesDashboard({
                   type="button"
                   disabled={batchBusy}
                   onClick={() => handleConsolidateSelected('admin')}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 font-semibold rounded-lg border border-pust-700 dark:border-gold-400 bg-white dark:bg-slate-900 text-pust-800 dark:text-gold-300 hover:bg-pust-700 hover:text-white dark:hover:bg-gold-500 dark:hover:text-slate-950 disabled:opacity-50 cursor-pointer whitespace-nowrap shrink-0"
+                  className="card-surface-gradient-alt inline-flex items-center gap-1.5 px-3.5 py-1.5 font-semibold rounded-lg border border-amber-600/60 dark:border-amber-400/50 text-amber-800 dark:text-amber-300 hover:border-amber-600 dark:hover:border-amber-400 disabled:opacity-50 cursor-pointer whitespace-nowrap shrink-0"
                 >
                   <Send className="w-3.5 h-3.5" />
                   Forward to Admin Office
@@ -1199,7 +1199,7 @@ export function ExamCommitteeGradesDashboard({
                     type="button"
                     disabled={batchBusy}
                     onClick={() => handleConsolidateSelected('publish')}
-                    className="px-3.5 py-1.5 font-semibold rounded-lg bg-emerald-700 text-white hover:bg-emerald-800 disabled:opacity-50 cursor-pointer whitespace-nowrap shrink-0"
+                    className="grad-surface-emerald px-3.5 py-1.5 font-semibold rounded-lg border text-emerald-900 dark:text-emerald-200 disabled:opacity-50 cursor-pointer whitespace-nowrap shrink-0"
                   >
                     Finalize &amp; Publish
                   </button>
@@ -1215,13 +1215,13 @@ export function ExamCommitteeGradesDashboard({
         {loading ? (
           <PortalRecordsSkeleton rows={4} />
         ) : filteredGrades.length === 0 ? (
-          <div className="py-10 px-4 text-center border border-dashed border-stone-200 dark:border-slate-700 rounded-lg bg-[#F4F4F5] dark:bg-slate-800/80 space-y-2.5">
-            <p className="text-sm font-medium text-slate-900 dark:text-slate-100">
+          <div className="card-surface-gradient-alt py-10 px-4 text-center border border-dashed border-stone-200 dark:border-zinc-700 rounded-lg space-y-2.5">
+            <p className="text-sm font-medium text-slate-900 dark:text-zinc-100">
               {rawGrades.length === 0
                 ? 'No raw course grades have been submitted by teachers yet.'
                 : 'No raw course grades match the active filter criteria.'}
             </p>
-            <p className="text-xs text-slate-600 dark:text-slate-400 max-w-md mx-auto">
+            <p className="text-xs text-slate-600 dark:text-zinc-400 max-w-md mx-auto">
               {rawGrades.length === 0
                 ? 'Course teachers can record continuous and final exam marks via the "Submit Raw Course Marks" button above.'
                 : 'Try clearing the search box or switching term, course, or status filters.'}
@@ -1231,7 +1231,7 @@ export function ExamCommitteeGradesDashboard({
                 <button
                   type="button"
                   onClick={resetFilters}
-                  className="px-4 py-2 text-xs font-semibold rounded-lg bg-pust-700 text-white hover:bg-pust-800 cursor-pointer whitespace-nowrap shrink-0"
+                  className="btn-primary-sheen px-4 py-2 text-xs font-semibold rounded-lg text-white cursor-pointer whitespace-nowrap shrink-0"
                 >
                   Reset All Filters
                 </button>
@@ -1239,7 +1239,7 @@ export function ExamCommitteeGradesDashboard({
                 <button
                   type="button"
                   onClick={() => setShowSubmitForm(true)}
-                  className="px-4 py-2 text-xs font-semibold rounded-lg bg-pust-700 text-white hover:bg-pust-800 cursor-pointer whitespace-nowrap shrink-0"
+                  className="btn-primary-sheen px-4 py-2 text-xs font-semibold rounded-lg text-white cursor-pointer whitespace-nowrap shrink-0"
                 >
                   Submit First Course Grade
                 </button>
@@ -1247,10 +1247,10 @@ export function ExamCommitteeGradesDashboard({
             </div>
           </div>
         ) : (
-          <div className="rounded-lg border border-stone-200 dark:border-slate-800 overflow-x-auto">
+          <div className="rounded-lg border border-stone-200 dark:border-zinc-800 overflow-x-auto">
             <table className="w-full min-w-[920px] text-left border-collapse text-xs">
               <thead>
-                <tr className="bg-[#F4F4F5] dark:bg-slate-800/80 border-b border-stone-200 dark:border-slate-800 text-[11px] font-medium text-slate-600 dark:text-slate-400">
+                <tr className="card-surface-gradient-alt border-b border-stone-200 dark:border-zinc-800 text-[11px] font-medium text-slate-600 dark:text-zinc-400">
                   {canReviewAny && (
                     <th className="px-3 py-2.5 w-9">
                       <input
@@ -1261,7 +1261,7 @@ export function ExamCommitteeGradesDashboard({
                           selectableFiltered.every((g) => selectedIds.includes(g.id))
                         }
                         onChange={toggleSelectAllVisible}
-                        className="accent-pust-700 cursor-pointer"
+                        className="accent-amber-600 cursor-pointer"
                       />
                     </th>
                   )}
@@ -1274,7 +1274,7 @@ export function ExamCommitteeGradesDashboard({
                   <th className="px-3 py-2.5 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-stone-200 dark:divide-slate-800">
+              <tbody className="divide-y divide-stone-200 dark:divide-zinc-800">
                 {filteredGrades.map((g) => {
                   const isFailing = g.totalMarks < 40 || g.gradePoint === 0;
                   const reviewable = canReviewRow(g);
@@ -1284,10 +1284,10 @@ export function ExamCommitteeGradesDashboard({
                       key={g.id}
                       className={`transition-colors ${
                         checked
-                          ? 'bg-pust-50/40 dark:bg-slate-800'
+                          ? 'bg-violet-50/50 dark:bg-violet-950/25'
                           : isFailing
-                          ? 'bg-red-50/40 dark:bg-red-950/20 hover:bg-red-50/60 dark:hover:bg-red-950/35'
-                          : 'bg-white dark:bg-slate-900 hover:bg-[#F4F4F5] dark:hover:bg-slate-800/60'
+                          ? 'bg-rose-50/45 dark:bg-rose-950/20 hover:bg-rose-50/75 dark:hover:bg-rose-950/35'
+                          : 'portal-surface-gradient hover:brightness-97 dark:hover:brightness-110'
                       }`}
                     >
                       {canReviewAny && (
@@ -1298,52 +1298,52 @@ export function ExamCommitteeGradesDashboard({
                             checked={checked}
                             onChange={() => toggleRowSelection(g.id)}
                             aria-label={`Select ${g.courseCode} for ${g.academicId}`}
-                            className="mt-0.5 accent-pust-700 cursor-pointer disabled:opacity-30"
+                            className="mt-0.5 accent-amber-600 cursor-pointer disabled:opacity-30"
                           />
                         </td>
                       )}
                       <td className="px-3 py-2.5 align-top">
-                        <p className="font-mono font-semibold text-slate-900 dark:text-slate-100 tabular-nums">
+                        <p className="font-mono font-semibold text-slate-900 dark:text-zinc-100 tabular-nums">
                           {g.academicId}
                         </p>
-                        <p className="text-slate-700 dark:text-slate-300">{g.studentName}</p>
+                        <p className="text-slate-700 dark:text-zinc-300">{g.studentName}</p>
                       </td>
                       <td className="px-3 py-2.5 align-top">
-                        <p className="font-mono font-semibold text-pust-800 dark:text-gold-300 tabular-nums">
+                        <p className="font-mono font-semibold text-amber-700 dark:text-amber-300 tabular-nums">
                           {g.courseCode} · {g.departmentCode} · {g.session} · Sem {g.semester}
                         </p>
                         <p
-                          className="text-slate-700 dark:text-slate-300 truncate max-w-[260px]"
+                          className="text-slate-700 dark:text-zinc-300 truncate max-w-[260px]"
                           title={g.courseTitle}
                         >
                           {g.courseTitle} ({g.credits} Cr)
                         </p>
                         {g.committeeNote && (
-                          <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                          <p className="text-[11px] text-slate-500 dark:text-zinc-400 mt-0.5">
                             Note: {g.committeeNote}
                           </p>
                         )}
                       </td>
-                      <td className="px-3 py-2.5 text-right align-top font-mono text-slate-700 dark:text-slate-300 tabular-nums whitespace-nowrap">
+                      <td className="px-3 py-2.5 text-right align-top font-mono text-slate-700 dark:text-zinc-300 tabular-nums whitespace-nowrap">
                         {g.continuousMarks}/40 + {g.finalExamMarks}/60
                       </td>
                       <td className="px-3 py-2.5 text-right align-top font-mono tabular-nums whitespace-nowrap">
                         <span
                           className={`font-semibold ${
-                            isFailing ? 'text-red-700 dark:text-red-400' : 'text-slate-900 dark:text-slate-100'
+                            isFailing ? 'text-rose-700 dark:text-rose-400' : 'text-slate-900 dark:text-zinc-100'
                           }`}
                         >
                           {g.totalMarks}/100 · {g.letterGrade} ({g.gradePoint.toFixed(2)})
                         </span>
                         {isFailing && (
-                          <span className="block text-[11px] font-semibold text-red-700 dark:text-red-400">
+                          <span className="block text-[11px] font-semibold text-rose-700 dark:text-rose-400">
                             Below Pass Threshold
                           </span>
                         )}
                       </td>
                       <td className="px-3 py-2.5 align-top">
-                        <p className="text-slate-800 dark:text-slate-200 font-medium">{g.submittedByName}</p>
-                        <p className="font-mono text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
+                        <p className="text-slate-800 dark:text-zinc-200 font-medium">{g.submittedByName}</p>
+                        <p className="font-mono text-[11px] text-slate-500 dark:text-zinc-400 tabular-nums">
                           {g.submittedAt.slice(0, 10)}
                         </p>
                       </td>
@@ -1351,7 +1351,7 @@ export function ExamCommitteeGradesDashboard({
                         <span
                           className={`font-medium ${
                             g.status === 'finalized'
-                              ? 'text-pust-800 dark:text-gold-300'
+                              ? 'text-violet-700 dark:text-violet-300'
                               : g.status === 'reviewed'
                               ? 'text-emerald-700 dark:text-emerald-400'
                               : 'text-amber-700 dark:text-amber-300'
@@ -1364,7 +1364,7 @@ export function ExamCommitteeGradesDashboard({
                             : 'Pending Review'}
                         </span>
                         {g.reviewedBy && g.status !== 'submitted' && (
-                          <span className="block text-[11px] text-slate-500 dark:text-slate-400 truncate max-w-[140px]">
+                          <span className="block text-[11px] text-slate-500 dark:text-zinc-400 truncate max-w-[140px]">
                             by {g.reviewedBy}
                           </span>
                         )}
@@ -1382,7 +1382,7 @@ export function ExamCommitteeGradesDashboard({
                                     g.status === 'reviewed' ? 'submitted' : 'reviewed'
                                   )
                                 }
-                                className="px-2.5 py-1 rounded-md border border-stone-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 hover:border-pust-700 dark:hover:border-gold-400 hover:text-pust-800 dark:hover:text-gold-300 disabled:opacity-50 cursor-pointer whitespace-nowrap shrink-0"
+                                className="card-surface-gradient-alt px-2.5 py-1 rounded-md border border-stone-300 dark:border-zinc-700 text-slate-800 dark:text-zinc-200 hover:border-amber-500 dark:hover:border-amber-400 hover:text-amber-800 dark:hover:text-amber-300 disabled:opacity-50 cursor-pointer whitespace-nowrap shrink-0"
                               >
                                 {g.status === 'reviewed' ? 'Unverify' : 'Verify'}
                               </button>
@@ -1390,7 +1390,7 @@ export function ExamCommitteeGradesDashboard({
                                 type="button"
                                 onClick={() => openModerationEditor(g)}
                                 title="Moderate marks or add note"
-                                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-stone-300 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:border-pust-700 dark:hover:border-gold-400 cursor-pointer whitespace-nowrap shrink-0"
+                                className="card-surface-gradient-alt inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-stone-300 dark:border-zinc-700 text-slate-700 dark:text-zinc-200 hover:border-amber-500 dark:hover:border-amber-400 cursor-pointer whitespace-nowrap shrink-0"
                               >
                                 <SlidersHorizontal className="w-3 h-3" />
                                 Adjust
@@ -1398,7 +1398,7 @@ export function ExamCommitteeGradesDashboard({
                             </>
                           )}
                           {!reviewable && g.status === 'finalized' && (
-                            <span className="text-[11px] text-slate-500 dark:text-slate-400">Locked</span>
+                            <span className="text-[11px] text-slate-500 dark:text-zinc-400">Locked</span>
                           )}
                         </div>
                       </td>

@@ -201,7 +201,7 @@ export function HomeAndFooterEditors({
                 },
               ])
             }
-            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-900 border border-emerald-300 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/70 dark:hover:bg-emerald-900/50 cursor-pointer shrink-0"
+            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold grad-surface-emerald border text-emerald-900 dark:text-emerald-200 hover:brightness-95 dark:hover:brightness-110 transition-all cursor-pointer shrink-0"
           >
             <Plus className="w-3.5 h-3.5" />
             Add Link
@@ -212,7 +212,7 @@ export function HomeAndFooterEditors({
           {linksList.map((item, idx) => (
             <div
               key={item.id || idx}
-              className="p-4 rounded-xl border border-slate-200 dark:border-zinc-800 bg-[var(--app-bg)] space-y-3"
+              className="p-4 rounded-xl border border-stone-200 dark:border-zinc-800 card-surface-gradient-alt space-y-3"
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="font-mono text-xs font-semibold text-pust-800 dark:text-emerald-400">
@@ -223,7 +223,7 @@ export function HomeAndFooterEditors({
                     type="button"
                     disabled={idx === 0}
                     onClick={() => setLinksList((prev) => moveArrayItem(prev, idx, -1))}
-                    className="p-1 rounded border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-200 disabled:opacity-40 cursor-pointer"
+                    className="p-1 rounded border border-stone-300 dark:border-zinc-700 portal-surface-gradient text-slate-700 dark:text-zinc-200 hover:border-amber-500/70 disabled:opacity-40 cursor-pointer"
                     title="Move up"
                   >
                     <ArrowUp className="w-3.5 h-3.5" />
@@ -232,7 +232,7 @@ export function HomeAndFooterEditors({
                     type="button"
                     disabled={idx === linksList.length - 1}
                     onClick={() => setLinksList((prev) => moveArrayItem(prev, idx, 1))}
-                    className="p-1 rounded border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-200 disabled:opacity-40 cursor-pointer"
+                    className="p-1 rounded border border-stone-300 dark:border-zinc-700 portal-surface-gradient text-slate-700 dark:text-zinc-200 hover:border-amber-500/70 disabled:opacity-40 cursor-pointer"
                     title="Move down"
                   >
                     <ArrowDown className="w-3.5 h-3.5" />
@@ -322,7 +322,7 @@ export function HomeAndFooterEditors({
                 },
               ])
             }
-            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-900 border border-emerald-300 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/70 dark:hover:bg-emerald-900/50 cursor-pointer shrink-0"
+            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold grad-surface-emerald border text-emerald-900 dark:text-emerald-200 hover:brightness-95 dark:hover:brightness-110 transition-all cursor-pointer shrink-0"
           >
             <Plus className="w-3.5 h-3.5" />
             Add Seminar
@@ -333,7 +333,7 @@ export function HomeAndFooterEditors({
           {seminarsList.map((sem, idx) => (
             <div
               key={sem.id || idx}
-              className="p-4 rounded-xl border border-slate-200 dark:border-zinc-800 bg-[var(--app-bg)] space-y-3"
+              className="p-4 rounded-xl border border-stone-200 dark:border-zinc-800 card-surface-gradient-alt space-y-3"
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="font-mono text-xs font-semibold text-pust-800 dark:text-emerald-400">
@@ -344,7 +344,7 @@ export function HomeAndFooterEditors({
                     type="button"
                     disabled={idx === 0}
                     onClick={() => setSeminarsList((prev) => moveArrayItem(prev, idx, -1))}
-                    className="p-1 rounded border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-200 disabled:opacity-40 cursor-pointer"
+                    className="p-1 rounded border border-stone-300 dark:border-zinc-700 portal-surface-gradient text-slate-700 dark:text-zinc-200 hover:border-amber-500/70 disabled:opacity-40 cursor-pointer"
                     title="Move up"
                   >
                     <ArrowUp className="w-3.5 h-3.5" />
@@ -353,7 +353,7 @@ export function HomeAndFooterEditors({
                     type="button"
                     disabled={idx === seminarsList.length - 1}
                     onClick={() => setSeminarsList((prev) => moveArrayItem(prev, idx, 1))}
-                    className="p-1 rounded border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-200 disabled:opacity-40 cursor-pointer"
+                    className="p-1 rounded border border-stone-300 dark:border-zinc-700 portal-surface-gradient text-slate-700 dark:text-zinc-200 hover:border-amber-500/70 disabled:opacity-40 cursor-pointer"
                     title="Move down"
                   >
                     <ArrowDown className="w-3.5 h-3.5" />
@@ -476,7 +476,7 @@ export function HomeAndFooterEditors({
                   ],
                 }))
               }
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-semibold bg-emerald-50 text-emerald-900 border border-emerald-300 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/70 dark:hover:bg-emerald-900/50 cursor-pointer"
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-semibold grad-surface-emerald border text-emerald-900 dark:text-emerald-200 hover:brightness-95 dark:hover:brightness-110 transition-all cursor-pointer"
             >
               <Plus className="w-3 h-3" /> Add Sample
             </button>
@@ -662,7 +662,7 @@ export function HomeAndFooterEditors({
                 ],
               }))
             }
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-semibold bg-emerald-50 text-emerald-900 border border-emerald-300 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/70 dark:hover:bg-emerald-900/50 cursor-pointer"
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-semibold grad-surface-emerald border text-emerald-900 dark:text-emerald-200 hover:brightness-95 dark:hover:brightness-110 transition-all cursor-pointer"
           >
             <Plus className="w-3 h-3" /> Add Contact
           </button>
@@ -744,7 +744,7 @@ export function HomeAndFooterEditors({
                 socialLinks: [...prev.socialLinks, { label: 'Portal', url: 'https://pust.ac.bd/' }],
               }))
             }
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-semibold bg-emerald-50 text-emerald-900 border border-emerald-300 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/70 dark:hover:bg-emerald-900/50 cursor-pointer"
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-semibold grad-surface-emerald border text-emerald-900 dark:text-emerald-200 hover:brightness-95 dark:hover:brightness-110 transition-all cursor-pointer"
           >
             <Plus className="w-3 h-3" /> Add Social Link
           </button>
@@ -810,7 +810,7 @@ export function HomeAndFooterEditors({
                   [col.key]: [...prev[col.key], { label: 'New Link', route: '/' }],
                 }))
               }
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-semibold bg-emerald-50 text-emerald-900 border border-emerald-300 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/70 dark:hover:bg-emerald-900/50 cursor-pointer"
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-semibold grad-surface-emerald border text-emerald-900 dark:text-emerald-200 hover:brightness-95 dark:hover:brightness-110 transition-all cursor-pointer"
             >
               <Plus className="w-3 h-3" /> Add Link
             </button>

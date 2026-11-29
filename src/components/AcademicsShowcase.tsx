@@ -129,7 +129,7 @@ export function AcademicsShowcase({
               value={deptQuery}
               onChange={(e) => onDeptQueryChange(e.target.value)}
               placeholder="Search department code, name, or chairman..."
-              className="w-full pl-9 pr-3 py-2 text-xs sm:text-sm rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:bg-white dark:focus:bg-zinc-950 focus:outline-none focus:border-pust-700 dark:focus:border-emerald-500"
+              className="w-full pl-9 pr-3 py-2 text-xs sm:text-sm rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:bg-white dark:focus:bg-zinc-950 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
             />
           </div>
           <EditTriggerButton
@@ -145,8 +145,8 @@ export function AcademicsShowcase({
             onClick={() => onSelectFaculty('All')}
             className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors cursor-pointer whitespace-nowrap ${
               selectedFaculty === 'All'
-                ? 'bg-pust-700 text-white border-pust-700'
-                : 'bg-[var(--app-surface-2)] text-slate-700 dark:text-zinc-300 border-stone-200 dark:border-zinc-700 hover:border-pust-700 dark:hover:border-emerald-500'
+                ? 'btn-primary-sheen text-white border-transparent'
+                : 'portal-surface-gradient text-slate-700 dark:text-zinc-200 border-stone-200 dark:border-zinc-700 hover:border-amber-500/70 dark:hover:border-amber-400/70'
             }`}
           >
             All Faculties ({departments.length})
@@ -161,8 +161,8 @@ export function AcademicsShowcase({
                 onClick={() => onSelectFaculty(faculty)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors cursor-pointer whitespace-nowrap ${
                   active
-                    ? 'bg-pust-700 text-white border-pust-700'
-                    : 'bg-[var(--app-surface-2)] text-slate-700 dark:text-zinc-300 border-stone-200 dark:border-zinc-700 hover:border-pust-700 dark:hover:border-emerald-500'
+                    ? 'btn-primary-sheen text-white border-transparent'
+                    : 'portal-surface-gradient text-slate-700 dark:text-zinc-200 border-stone-200 dark:border-zinc-700 hover:border-amber-500/70 dark:hover:border-amber-400/70'
                 }`}
               >
                 {shortLabel}
@@ -173,13 +173,13 @@ export function AcademicsShowcase({
       </div>
 
       {dataError && (
-        <div className="p-5 rounded-2xl border border-red-200 dark:border-red-900/50 bg-red-50 dark:bg-red-950/35 flex flex-wrap items-center justify-between gap-3 text-sm text-red-900 dark:text-red-200">
+        <div className="p-5 rounded-2xl border grad-surface-rose flex flex-wrap items-center justify-between gap-3 text-sm text-rose-900 dark:text-rose-200">
           <span>{dataError}</span>
           {onRetry && (
             <button
               type="button"
               onClick={onRetry}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-zinc-900 border border-red-300 dark:border-red-800 text-red-900 dark:text-red-200 hover:bg-red-100 dark:hover:bg-red-900/40 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold portal-surface-gradient border border-rose-300 dark:border-rose-800 text-rose-900 dark:text-rose-200 hover:brightness-95 dark:hover:brightness-110 cursor-pointer"
             >
               <RefreshCw className="w-3.5 h-3.5" />
               Retry
@@ -193,12 +193,12 @@ export function AcademicsShowcase({
           {Array.from({ length: 6 }).map((_, idx) => (
             <div
               key={idx}
-              className="h-56 rounded-2xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 animate-pulse"
+              className="h-56 rounded-2xl border border-stone-200 dark:border-zinc-800 card-surface-gradient animate-pulse"
             />
           ))}
         </div>
       ) : groupedByFaculty.length === 0 ? (
-        <div className="p-8 rounded-2xl border border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] text-center text-sm text-slate-600 dark:text-zinc-400">
+        <div className="p-8 rounded-2xl border border-stone-200 dark:border-zinc-800 card-surface-gradient-alt text-center text-sm text-slate-600 dark:text-zinc-400">
           No departments matched your filter criteria.
         </div>
       ) : (
@@ -290,7 +290,7 @@ export function AcademicsShowcase({
                           href={href}
                           onMouseEnter={() => prefetchDepartment(dept)}
                           onClick={() => onOpenDepartmentLink(dept)}
-                          className="ml-auto inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-white dark:bg-zinc-900 border border-pust-700/35 dark:border-emerald-500/40 text-pust-800 dark:text-emerald-400 hover:bg-pust-700 hover:text-white hover:border-pust-700 dark:hover:bg-emerald-600 dark:hover:text-white transition-colors whitespace-nowrap"
+                          className="ml-auto inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold grad-surface-amber border text-amber-950 dark:text-amber-200 hover:brightness-95 dark:hover:brightness-110 transition-all whitespace-nowrap"
                         >
                           {isOpening ? (
                             <>
