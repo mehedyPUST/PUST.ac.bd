@@ -14,11 +14,85 @@ import {
   Workflow,
   type LucideIcon,
 } from 'lucide-react';
+import { DEFAULT_ADMIN_OFFICES } from '../../lib/adminOffices';
 import {
   isRoleAssignmentInForce,
   ROLE_DISPLAY_LABELS,
 } from '../../lib/roleContext';
-import type { RoleAssignment, UserRole } from '../../types/pust';
+import type {
+  AdministrationOfficeRecord,
+  RoleAssignment,
+  UserRole,
+} from '../../types/pust';
+
+export type OfficeDirectoryCategory = AdministrationOfficeRecord['category'];
+
+export const OFFICE_SIGNUP_CATEGORIES: OfficeDirectoryCategory[] = [
+  'Executive Leadership',
+  'Administrative Sections & Offices',
+  'Residential Halls & Accommodation',
+  'Student Welfare & Campus Services',
+  'Research, ICT & Quality Cells',
+];
+
+export interface UniversityOfficeOption {
+  key: string;
+  slug: string;
+  code: string;
+  name: string;
+  category: OfficeDirectoryCategory;
+  defaultRole: Exclude<UserRole, 'admin' | 'student'>;
+  defaultAffiliation: string;
+  headDesignation: string;
+}
+
+export function resolvePortalRoleForOffice(
+  office: Pick<AdministrationOfficeRecord, 'slug'>
+): Exclude<UserRole, 'admin' | 'student'> {
+  if (office.slug === 'vc-office' || office.slug === 'pro-vc-office') return 'vc';
+  if (office.slug === 'proctor-office') return 'proctor';
+  if (office.slug === 'central-library') return 'library';
+  if (
+    office.slug === 'male-hall-1' ||
+    office.slug === 'male-hall-2' ||
+    office.slug === 'female-hall-1' ||
+    office.slug === 'female-hall-2' ||
+    office.slug === 'dormitory'
+  ) {
+    return 'hall';
+  }
+  if (office.slug === 'student-advisor-office') return 'advisor';
+  return 'registrar';
+}
+
+export function resolveDefaultAffiliationForOffice(
+  office: Pick<AdministrationOfficeRecord, 'slug' | 'location' | 'name'>
+): string {
+  if (office.slug === 'male-hall-1') return 'July 06 Hall (Male Hall 1)';
+  if (office.slug === 'male-hall-2') return 'Swadhinota Hall (Male Hall 2)';
+  if (office.slug === 'female-hall-1') return 'Matribhasha Hall (Female Hall 1)';
+  if (office.slug === 'female-hall-2') return 'Ganatantra Hall (Female Hall 2)';
+  return office.location || office.name || 'Administrative Building';
+}
+
+export function getUniversityOfficeOptions(
+  offices?: AdministrationOfficeRecord[] | null
+): UniversityOfficeOption[] {
+  const source = offices && offices.length > 0 ? offices : DEFAULT_ADMIN_OFFICES;
+  return source.map((office) => ({
+    key: `office:${office.slug}`,
+    slug: office.slug,
+    code: office.code,
+    name: office.name,
+    category: office.category,
+    defaultRole: resolvePortalRoleForOffice(office),
+    defaultAffiliation: resolveDefaultAffiliationForOffice(office),
+    headDesignation: office.head?.designation || `${office.name} Officer`,
+  }));
+}
+
+export const UNIVERSITY_OFFICE_OPTIONS: UniversityOfficeOption[] =
+  getUniversityOfficeOptions(DEFAULT_ADMIN_OFFICES);
 
 export type PortalTab =
   | 'overview'

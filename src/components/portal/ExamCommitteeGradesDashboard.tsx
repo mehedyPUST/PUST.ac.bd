@@ -1262,7 +1262,7 @@ export function ExamCommitteeGradesDashboard({
                           selectableFiltered.every((g) => selectedIds.includes(g.id))
                         }
                         onChange={toggleSelectAllVisible}
-                        className="rounded border-slate-300 dark:border-slate-600 accent-emerald-600 focus:ring-emerald-600 cursor-pointer"
+                        className="rounded border-[var(--app-border-strong)] accent-[var(--app-accent)] focus:ring-[var(--app-accent)] cursor-pointer"
                       />
                     </th>
                   )}
@@ -1295,7 +1295,7 @@ export function ExamCommitteeGradesDashboard({
                             checked={checked}
                             onChange={() => toggleRowSelection(g.id)}
                             aria-label={`Select ${g.courseCode} for ${g.academicId}`}
-                            className="mt-0.5 rounded border-slate-300 dark:border-slate-600 accent-emerald-600 focus:ring-emerald-600 cursor-pointer disabled:opacity-30"
+                            className="mt-0.5 rounded border-[var(--app-border-strong)] accent-[var(--app-accent)] focus:ring-[var(--app-accent)] cursor-pointer disabled:opacity-30"
                           />
                         </td>
                       )}

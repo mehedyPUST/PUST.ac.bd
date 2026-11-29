@@ -232,6 +232,9 @@ export const pustApi = {
     departmentCode: string;
     academicId: string;
     hallAffiliation: string;
+    officeCode?: string;
+    officeName?: string;
+    designation?: string;
   }) =>
     apiFetch<{ user: AuthUser; pendingMessage: string }>('/api/auth/register-officer', {
       method: 'POST',

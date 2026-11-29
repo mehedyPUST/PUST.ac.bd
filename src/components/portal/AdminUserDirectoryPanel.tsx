@@ -25,10 +25,14 @@ import {
   X,
   XCircle,
 } from 'lucide-react';
-import { DEFAULT_ADMIN_OFFICES } from '../../lib/adminOffices';
 import { pustApi } from '../../lib/api';
 import { isSafeMediaUrl } from '../../lib/media';
 import { AdminFacultyRequestsPanel } from './AdminFacultyRequestsPanel';
+import {
+  getUniversityOfficeOptions,
+  OFFICE_SIGNUP_CATEGORIES,
+  type OfficeDirectoryCategory,
+} from './portalMeta';
 import { PORTAL_ROLE } from './portalTheme';
 import type {
   AdministrationOfficeRecord,
@@ -64,18 +68,19 @@ interface ExistingProfileEntry {
   claimedBy: AuthUser | null;
 }
 
+type OfficeCatalogGroup =
+  | 'Academic Departments'
+  | OfficeDirectoryCategory
+  | 'Central Administration';
+
 interface OfficeUnitOption {
   key: string;
-  group:
-    | 'Academic Departments'
-    | 'Executive & Administrative Offices'
-    | 'Residential Halls & Welfare Services'
-    | 'Research, ICT & Quality Cells'
-    | 'Central Administration';
+  group: OfficeCatalogGroup;
   code: string;
   name: string;
   defaultRole: UserRole;
   defaultHallAffiliation: string;
+  defaultDesignation?: string;
 }
 
 const ROLE_DISPLAY_NAMES: Record<UserRole, string> = {
@@ -95,6 +100,8 @@ const ROLE_DISPLAY_NAMES: Record<UserRole, string> = {
 const OFFICER_AND_TEACHER_ROLES: UserRole[] = [
   'teacher',
   'chairman',
+  'dean',
+  'advisor',
   'registrar',
   'vc',
   'proctor',
@@ -107,35 +114,14 @@ const ALL_ROLES: UserRole[] = [
   'registrar',
   'vc',
   'chairman',
+  'dean',
+  'advisor',
   'teacher',
   'proctor',
   'library',
   'hall',
   'student',
 ];
-
-function resolveDefaultRoleForOffice(office: AdministrationOfficeRecord): UserRole {
-  if (office.slug === 'vc-office' || office.slug === 'pro-vc-office') return 'vc';
-  if (office.slug === 'proctor-office') return 'proctor';
-  if (office.slug === 'central-library') return 'library';
-  if (
-    office.slug === 'male-hall-1' ||
-    office.slug === 'male-hall-2' ||
-    office.slug === 'female-hall-1' ||
-    office.slug === 'female-hall-2'
-  ) {
-    return 'hall';
-  }
-  return 'registrar';
-}
-
-function resolveDefaultHallForOffice(office: AdministrationOfficeRecord): string {
-  if (office.slug === 'male-hall-1') return 'July 06 Hall (Male Hall 1)';
-  if (office.slug === 'male-hall-2') return 'Swadhinota Hall (Male Hall 2)';
-  if (office.slug === 'female-hall-1') return 'Matribhasha Hall (Female Hall 1)';
-  if (office.slug === 'female-hall-2') return 'Ganatantra Hall (Female Hall 2)';
-  return office.location || office.name || 'Administrative Building';
-}
 
 function generateStrongPassword(): string {
   const upper = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
@@ -289,9 +275,12 @@ export function AdminUserDirectoryPanel({
   const [appointNote, setAppointNote] = useState('');
   const [appointingChairman, setAppointingChairman] = useState(false);
 
+  const universityOffices = useMemo(
+    () => getUniversityOfficeOptions(offices),
+    [offices]
+  );
+
   const officeCatalog = useMemo<OfficeUnitOption[]>(() => {
-    const resolvedOffices =
-      offices && offices.length > 0 ? offices : DEFAULT_ADMIN_OFFICES;
     const options: OfficeUnitOption[] = [
       {
         key: 'central:ADMIN',
@@ -316,26 +305,20 @@ export function AdminUserDirectoryPanel({
       });
     }
 
-    for (const office of resolvedOffices) {
-      const group: OfficeUnitOption['group'] =
-        office.category === 'Residential Halls & Accommodation' ||
-        office.category === 'Student Welfare & Campus Services'
-          ? 'Residential Halls & Welfare Services'
-          : office.category === 'Research, ICT & Quality Cells'
-          ? 'Research, ICT & Quality Cells'
-          : 'Executive & Administrative Offices';
+    for (const office of universityOffices) {
       options.push({
-        key: `office:${office.slug}`,
-        group,
+        key: office.key,
+        group: office.category,
         code: office.code,
         name: `${office.name} (${office.code})`,
-        defaultRole: resolveDefaultRoleForOffice(office),
-        defaultHallAffiliation: resolveDefaultHallForOffice(office),
+        defaultRole: office.defaultRole,
+        defaultHallAffiliation: office.defaultAffiliation,
+        defaultDesignation: office.headDesignation,
       });
     }
 
     return options;
-  }, [departments, offices]);
+  }, [departments, universityOffices]);
 
   const resolvedDepartments = useMemo(
     () => (liveDepartments.length > 0 ? liveDepartments : departments),
@@ -582,14 +565,14 @@ export function AdminUserDirectoryPanel({
     return map;
   }, [resolvedDepartments]);
 
-  const { academicDepartmentGroups, centralOfficeUsers } = useMemo(() => {
+  const { academicDepartmentGroups, adminOfficeGroups, centralOfficeUsers } = useMemo(() => {
     const roleRank: Record<UserRole, number> = {
       chairman: 0,
       teacher: 1,
-      registrar: 2,
-      vc: 2,
       dean: 2,
       advisor: 2,
+      registrar: 2,
+      vc: 2,
       proctor: 2,
       library: 2,
       hall: 2,
@@ -597,15 +580,26 @@ export function AdminUserDirectoryPanel({
       student: 4,
     };
 
+    const officeCodeSet = new Set(universityOffices.map((o) => o.code.toUpperCase()));
     const byDeptCode = new Map<string, AuthUser[]>();
+    const byOfficeCode = new Map<string, AuthUser[]>();
     const nonAcademic: AuthUser[] = [];
 
     for (const u of filteredUsers) {
-      const code = (u.departmentCode || '').toUpperCase();
-      if (departmentByCode.has(code)) {
-        const list = byDeptCode.get(code) || [];
+      const deptCode = (u.departmentCode || '').toUpperCase();
+      const offCode = (u.officeCode || '').toUpperCase();
+      if (departmentByCode.has(deptCode)) {
+        const list = byDeptCode.get(deptCode) || [];
         list.push(u);
-        byDeptCode.set(code, list);
+        byDeptCode.set(deptCode, list);
+      } else if (officeCodeSet.has(offCode)) {
+        const list = byOfficeCode.get(offCode) || [];
+        list.push(u);
+        byOfficeCode.set(offCode, list);
+      } else if (officeCodeSet.has(deptCode)) {
+        const list = byOfficeCode.get(deptCode) || [];
+        list.push(u);
+        byOfficeCode.set(deptCode, list);
       } else {
         nonAcademic.push(u);
       }
@@ -650,13 +644,35 @@ export function AdminUserDirectoryPanel({
         return a.department.name.localeCompare(b.department.name);
       });
 
+    const q = searchQuery.trim().toLowerCase();
+    const officeGroups = universityOffices
+      .filter((office) => {
+        const code = office.code.toUpperCase();
+        if (unitFilter !== 'ALL' && code !== unitFilter.toUpperCase()) return false;
+        const offUsers = byOfficeCode.get(code) || [];
+        if (roleFilter !== 'all' || statusFilter !== 'all') {
+          if (offUsers.length === 0) return false;
+        }
+        if (q && offUsers.length === 0) {
+          const officeHay = `${office.name} ${office.code} ${office.category}`.toLowerCase();
+          if (!officeHay.includes(q)) return false;
+        }
+        return true;
+      })
+      .map((office) => ({
+        office,
+        users: sortDeptUsers(byOfficeCode.get(office.code.toUpperCase()) || []),
+      }));
+
     return {
       academicDepartmentGroups: groups,
+      adminOfficeGroups: officeGroups,
       centralOfficeUsers: sortDeptUsers(nonAcademic),
     };
   }, [
     filteredUsers,
     resolvedDepartments,
+    universityOffices,
     departmentByCode,
     searchQuery,
     roleFilter,
@@ -664,30 +680,55 @@ export function AdminUserDirectoryPanel({
     unitFilter,
   ]);
 
-  const openCreateOfficerModal = useCallback(() => {
-    const defaultOpt =
-      officeCatalog.find((o) => o.group === 'Academic Departments') || officeCatalog[0];
-    setError(null);
-    setFeedback(null);
-    setIssuedCredentialNotice(null);
-    setLinkingProfile(null);
-    setOfficerUnitKey(defaultOpt?.key || 'central:ADMIN');
-    setOfficerRole(defaultOpt?.defaultRole || 'teacher');
-    setOfficerDeptCode(defaultOpt?.code || 'CSE');
-    setOfficerOfficeName(defaultOpt?.name || '');
-    setOfficerHallAffiliation(defaultOpt?.defaultHallAffiliation || 'Administrative Building');
-    setOfficerName('');
-    setOfficerDesignation('');
-    setOfficerEmail('');
-    setOfficerAcademicId('');
-    setOfficerPassword('');
-    setShowOfficerPassword(false);
-    setOfficerMustChangePassword(false);
-    setOfficerStatus('approved');
-    setOfficerCourses('');
-    setOfficerSessions('');
-    setShowCreateOfficerModal(true);
-  }, [officeCatalog]);
+  const suggestAcademicIdForUnit = useCallback(
+    (code: string, isAcademicDept: boolean) => {
+      const normalized = (code || 'REG').trim().toUpperCase();
+      const existingIds = new Set(users.map((u) => u.academicId.toUpperCase()));
+      const prefix = isAcademicDept ? `PUST-${normalized}-FAC-` : `PUST-${normalized}-OFF-`;
+      let idx = 1;
+      while (existingIds.has(`${prefix}${String(idx).padStart(2, '0')}`)) {
+        idx += 1;
+      }
+      return `${prefix}${String(idx).padStart(2, '0')}`;
+    },
+    [users]
+  );
+
+  const openCreateOfficerModal = useCallback(
+    (presetUnitKey?: string) => {
+      const targetKey = typeof presetUnitKey === 'string' ? presetUnitKey : '';
+      const defaultOpt =
+        (targetKey ? officeCatalog.find((o) => o.key === targetKey) : undefined) ||
+        officeCatalog.find((o) => o.group === 'Academic Departments') ||
+        officeCatalog[0];
+      const isDept = defaultOpt?.key.startsWith('dept:') ?? false;
+      setError(null);
+      setFeedback(null);
+      setIssuedCredentialNotice(null);
+      setLinkingProfile(null);
+      setOfficerUnitKey(defaultOpt?.key || 'central:ADMIN');
+      setOfficerRole(defaultOpt?.defaultRole || 'teacher');
+      setOfficerDeptCode(defaultOpt?.code || 'CSE');
+      setOfficerOfficeName(defaultOpt ? defaultOpt.name.replace(/\s+\([^)]+\)$/, '') : '');
+      setOfficerHallAffiliation(defaultOpt?.defaultHallAffiliation || 'Administrative Building');
+      setOfficerName('');
+      setOfficerDesignation(
+        defaultOpt?.key.startsWith('office:') ? defaultOpt.defaultDesignation || '' : ''
+      );
+      setOfficerEmail('');
+      setOfficerAcademicId(
+        defaultOpt ? suggestAcademicIdForUnit(defaultOpt.code, isDept) : ''
+      );
+      setOfficerPassword('');
+      setShowOfficerPassword(false);
+      setOfficerMustChangePassword(false);
+      setOfficerStatus('approved');
+      setOfficerCourses('');
+      setOfficerSessions('');
+      setShowCreateOfficerModal(true);
+    },
+    [officeCatalog, suggestAcademicIdForUnit]
+  );
 
   const openAddPeopleFromProfile = useCallback(
     (entry: ExistingProfileEntry) => {
@@ -747,10 +788,19 @@ export function AdminUserDirectoryPanel({
     setOfficerUnitKey(nextKey);
     const found = officeCatalog.find((o) => o.key === nextKey);
     if (!found) return;
+    const isDept = found.key.startsWith('dept:');
     setOfficerRole(found.defaultRole);
     setOfficerDeptCode(found.code);
     setOfficerOfficeName(found.name.replace(/\s+\([^)]+\)$/, ''));
     setOfficerHallAffiliation(found.defaultHallAffiliation);
+    if (!officerAcademicId.trim() || /^PUST-[A-Z0-9-]+-(FAC|OFF)-\d{2}$/.test(officerAcademicId.trim())) {
+      setOfficerAcademicId(suggestAcademicIdForUnit(found.code, isDept));
+    }
+    if (found.key.startsWith('office:') && found.defaultDesignation) {
+      setOfficerDesignation(found.defaultDesignation);
+    } else if (isDept) {
+      setOfficerDesignation('');
+    }
   }
 
   const openCreateAdminModal = useCallback(() => {
@@ -1138,9 +1188,10 @@ export function AdminUserDirectoryPanel({
   const groupedUnitOptions = useMemo(() => {
     const groups: Array<{ label: OfficeUnitOption['group']; items: OfficeUnitOption[] }> = [
       { label: 'Academic Departments', items: [] },
-      { label: 'Executive & Administrative Offices', items: [] },
-      { label: 'Residential Halls & Welfare Services', items: [] },
-      { label: 'Research, ICT & Quality Cells', items: [] },
+      ...OFFICE_SIGNUP_CATEGORIES.map((category) => ({
+        label: category as OfficeUnitOption['group'],
+        items: [] as OfficeUnitOption[],
+      })),
       { label: 'Central Administration', items: [] },
     ];
     for (const opt of officeCatalog) {
@@ -1620,7 +1671,7 @@ export function AdminUserDirectoryPanel({
           <button
             type="button"
             onClick={() => setError(null)}
-            className="text-white/90 hover:text-white cursor-pointer"
+            className="opacity-80 hover:opacity-100 cursor-pointer"
             aria-label="Dismiss error"
           >
             <X className="w-4 h-4" />
@@ -1636,17 +1687,17 @@ export function AdminUserDirectoryPanel({
               University User Directory &amp; Account Provisioning
             </h2>
             <p className={`text-xs ${PORTAL_ROLE.secondary}`}>
-              Create officer and faculty accounts across all university offices and academic departments, provision new administrator accounts, and manage directory permissions.
+              Create officer and faculty accounts across all 33 university offices and academic departments, provision new administrator accounts, and manage directory permissions.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2.5 shrink-0">
             <button
               type="button"
-              onClick={openCreateOfficerModal}
+              onClick={() => openCreateOfficerModal()}
               className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold ${PORTAL_ROLE.btnPrimary} whitespace-nowrap shrink-0 cursor-pointer`}
             >
               <UserPlus className="w-4 h-4" />
-              <span>Create Officer / Teacher</span>
+              <span>Create Office / Faculty Account</span>
             </button>
             <button
               type="button"
@@ -1723,6 +1774,8 @@ export function AdminUserDirectoryPanel({
               <option value="officers">Officers &amp; Faculty ({summary.officersAndTeachers})</option>
               <option value="teacher">Teachers Only</option>
               <option value="chairman">Department Chairmen</option>
+              <option value="dean">Faculty Deans</option>
+              <option value="advisor">Student Advisors</option>
               <option value="registrar">Administrative / Registrar Officers</option>
               <option value="vc">Vice-Chancellor / Pro-VC Office</option>
               <option value="proctor">Proctor Office</option>
@@ -1739,7 +1792,7 @@ export function AdminUserDirectoryPanel({
               aria-label="Filter by office or department"
               className={`w-full px-3 py-2 text-xs ${PORTAL_ROLE.input}`}
             >
-              <option value="ALL">All University Offices &amp; Departments</option>
+              <option value="ALL">All 33 University Offices &amp; Departments</option>
               {groupedUnitOptions.map((grp) => (
                 <optgroup key={grp.label} label={grp.label}>
                   {grp.items.map((opt) => (
@@ -1771,7 +1824,7 @@ export function AdminUserDirectoryPanel({
                 className={`px-3 py-1.5 text-xs font-medium rounded-md whitespace-nowrap shrink-0 cursor-pointer tabular-nums ${
                   statusFilter === item.id
                     ? PORTAL_ROLE.btnPrimary
-                    : `${PORTAL_ROLE.secondary} hover:bg-emerald-50 dark:hover:bg-slate-800`
+                    : `${PORTAL_ROLE.secondary} hover:bg-[var(--app-surface-2)]`
                 }`}
               >
                 {item.label}
@@ -1787,10 +1840,10 @@ export function AdminUserDirectoryPanel({
                 className={`px-3 py-1.5 text-xs font-medium rounded-md whitespace-nowrap shrink-0 cursor-pointer ${
                   accountViewMode === 'department'
                     ? PORTAL_ROLE.btnPrimary
-                    : `${PORTAL_ROLE.secondary} hover:bg-emerald-50 dark:hover:bg-slate-800`
+                    : `${PORTAL_ROLE.secondary} hover:bg-[var(--app-surface-2)]`
                 }`}
               >
-                By Department
+                By Department &amp; Office
               </button>
               <button
                 type="button"
@@ -1798,7 +1851,7 @@ export function AdminUserDirectoryPanel({
                 className={`px-3 py-1.5 text-xs font-medium rounded-md whitespace-nowrap shrink-0 cursor-pointer ${
                   accountViewMode === 'table'
                     ? PORTAL_ROLE.btnPrimary
-                    : `${PORTAL_ROLE.secondary} hover:bg-emerald-50 dark:hover:bg-slate-800`
+                    : `${PORTAL_ROLE.secondary} hover:bg-[var(--app-surface-2)]`
                 }`}
               >
                 All Accounts Table
@@ -1816,12 +1869,14 @@ export function AdminUserDirectoryPanel({
             {[1, 2, 3, 4].map((row) => (
               <div
                 key={row}
-                className="h-14 rounded-xl bg-slate-200 dark:bg-slate-700 animate-pulse"
+                className="h-14 rounded-xl bg-zinc-200 dark:bg-zinc-800 animate-pulse"
               />
             ))}
           </div>
         ) : accountViewMode === 'department' ? (
-          academicDepartmentGroups.length === 0 && centralOfficeUsers.length === 0 ? (
+          academicDepartmentGroups.length === 0 &&
+          adminOfficeGroups.length === 0 &&
+          centralOfficeUsers.length === 0 ? (
             <div className={`${PORTAL_ROLE.cardSubtle} p-8 text-center space-y-3`}>
               <p className={`text-sm font-medium ${PORTAL_ROLE.heading}`}>
                 No departments or accounts match your current filters.
@@ -2199,15 +2254,196 @@ export function AdminUserDirectoryPanel({
                 );
               })}
 
+              {adminOfficeGroups.length > 0 && (
+                <div className={`${PORTAL_ROLE.card} rounded-xl overflow-hidden`}>
+                  <div className={`px-5 py-4 ${PORTAL_ROLE.cardSubtle} rounded-none border-0 border-b ${PORTAL_ROLE.divider} flex flex-wrap items-center justify-between gap-3`}>
+                    <div>
+                      <h3 className={`font-serif text-lg font-medium ${PORTAL_ROLE.heading}`}>
+                        University Administration Offices ({adminOfficeGroups.length} of {universityOffices.length})
+                      </h3>
+                      <p className={`text-xs ${PORTAL_ROLE.secondary}`}>
+                        All 33 executive, administrative, hall, welfare, and research/ICT offices. Create or manage portal accounts per office.
+                      </p>
+                    </div>
+                    <span className={`px-2 py-0.5 rounded font-mono text-xs font-semibold ${PORTAL_ROLE.badgeTint} tabular-nums`}>
+                      {adminOfficeGroups.reduce((acc, g) => acc + g.users.length, 0)} Active Accounts
+                    </span>
+                  </div>
+
+                  <div className={`divide-y ${PORTAL_ROLE.divider}`}>
+                    {adminOfficeGroups.map(({ office, users: officeUsers }) => (
+                      <div key={office.key} className="p-4 sm:px-5 space-y-3">
+                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                          <div className="min-w-0 space-y-0.5">
+                            <div className="flex flex-wrap items-center gap-2">
+                              <h4 className={`text-sm font-semibold ${PORTAL_ROLE.heading}`}>
+                                {office.name}
+                              </h4>
+                              <span className={`px-2 py-0.5 rounded font-mono text-[11px] font-semibold ${PORTAL_ROLE.badgeTint}`}>
+                                {office.code}
+                              </span>
+                              <span className={`px-2 py-0.5 rounded text-[11px] font-medium ${PORTAL_ROLE.badgeNeutral}`}>
+                                {office.category}
+                              </span>
+                            </div>
+                            <p className={`text-xs ${PORTAL_ROLE.secondary}`}>
+                              Default Role: <strong className={PORTAL_ROLE.heading}>{ROLE_DISPLAY_NAMES[office.defaultRole]}</strong> · {office.defaultAffiliation} ·{' '}
+                              <span className="font-mono tabular-nums">
+                                {officeUsers.length} {officeUsers.length === 1 ? 'account' : 'accounts'}
+                              </span>
+                            </p>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => openCreateOfficerModal(office.key)}
+                            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold ${PORTAL_ROLE.btnOutline} whitespace-nowrap shrink-0 cursor-pointer self-start sm:self-center`}
+                          >
+                            <UserPlus className="w-3.5 h-3.5" />
+                            <span>Create {office.code} Account</span>
+                          </button>
+                        </div>
+
+                        {officeUsers.length > 0 && (
+                          <div className={`overflow-x-auto rounded-lg border ${PORTAL_ROLE.divider}`}>
+                            <table className="w-full text-left border-collapse text-xs">
+                              <thead>
+                                <tr className={`${PORTAL_ROLE.tableHead} border-b ${PORTAL_ROLE.divider} font-medium`}>
+                                  <th className="py-2 px-3">Officer &amp; Contact</th>
+                                  <th className="py-2 px-3">Role &amp; ID</th>
+                                  <th className="py-2 px-3">Status</th>
+                                  <th className="py-2 px-3 text-right">Actions</th>
+                                </tr>
+                              </thead>
+                              <tbody className={`divide-y ${PORTAL_ROLE.divider}`}>
+                                {officeUsers.map((u) => {
+                                  const isSelf = u.id === currentUser.id;
+                                  const isBusy = busyUserId === u.id;
+                                  const isDeleting = confirmDeleteId === u.id;
+                                  return (
+                                    <tr key={u.id} className={PORTAL_ROLE.row}>
+                                      <td className="py-2.5 px-3 align-top">
+                                        <p className={`font-semibold ${PORTAL_ROLE.heading}`}>{u.name}</p>
+                                        {u.designation && (
+                                          <p className={`text-[11px] ${PORTAL_ROLE.body}`}>{u.designation}</p>
+                                        )}
+                                        <p className={`font-mono text-[11px] ${PORTAL_ROLE.secondary} break-all`}>
+                                          {u.email}
+                                        </p>
+                                      </td>
+                                      <td className="py-2.5 px-3 align-top whitespace-nowrap">
+                                        <p className={`font-medium ${PORTAL_ROLE.heading}`}>
+                                          {ROLE_DISPLAY_NAMES[u.role]}
+                                        </p>
+                                        <p className={`font-mono text-[11px] ${PORTAL_ROLE.secondary} tabular-nums`}>
+                                          ID: {u.academicId}
+                                        </p>
+                                      </td>
+                                      <td className="py-2.5 px-3 align-top whitespace-nowrap">
+                                        <span
+                                          className={`inline-flex items-center gap-1 px-2 py-0.5 rounded font-medium ${
+                                            u.approvalStatus === 'approved'
+                                              ? PORTAL_ROLE.badgeTint
+                                              : u.approvalStatus === 'rejected'
+                                              ? PORTAL_ROLE.badgeDanger
+                                              : PORTAL_ROLE.badgeWarning
+                                          }`}
+                                        >
+                                          <span className="capitalize">{u.approvalStatus}</span>
+                                        </span>
+                                      </td>
+                                      <td className="py-2.5 px-3 align-top">
+                                        {isDeleting ? (
+                                          <div className="flex items-center justify-end gap-1.5 whitespace-nowrap">
+                                            <button
+                                              type="button"
+                                              disabled={isBusy}
+                                              onClick={() => void handleConfirmDelete(u)}
+                                              className={`px-2.5 py-1 rounded-lg ${PORTAL_ROLE.btnDanger} font-semibold disabled:opacity-50 cursor-pointer`}
+                                            >
+                                              Confirm
+                                            </button>
+                                            <button
+                                              type="button"
+                                              disabled={isBusy}
+                                              onClick={() => setConfirmDeleteId(null)}
+                                              className={`px-2.5 py-1 rounded-lg ${PORTAL_ROLE.btnNeutral} cursor-pointer`}
+                                            >
+                                              Cancel
+                                            </button>
+                                          </div>
+                                        ) : (
+                                          <div className="flex flex-wrap items-center justify-end gap-1.5">
+                                            {u.approvalStatus !== 'approved' && (
+                                              <button
+                                                type="button"
+                                                disabled={isBusy}
+                                                onClick={() => void handleQuickApproval(u, 'approved')}
+                                                className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg ${PORTAL_ROLE.btnPrimary} font-medium disabled:opacity-50 cursor-pointer`}
+                                              >
+                                                <Check className="w-3 h-3" />
+                                                Approve
+                                              </button>
+                                            )}
+                                            <button
+                                              type="button"
+                                              disabled={isBusy}
+                                              onClick={() => openEditModalFor(u)}
+                                              className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg ${PORTAL_ROLE.btnNeutral} disabled:opacity-50 cursor-pointer`}
+                                            >
+                                              <Edit3 className="w-3 h-3" />
+                                              Edit
+                                            </button>
+                                            <button
+                                              type="button"
+                                              disabled={isBusy}
+                                              onClick={() => {
+                                                setError(null);
+                                                setPasswordTarget(u);
+                                                setNewPassword('');
+                                                setShowResetPassword(false);
+                                                setResetMustChange(true);
+                                              }}
+                                              className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg ${PORTAL_ROLE.btnNeutral} disabled:opacity-50 cursor-pointer`}
+                                            >
+                                              <KeyRound className="w-3 h-3" />
+                                              Password
+                                            </button>
+                                            {!isSelf && (
+                                              <button
+                                                type="button"
+                                                disabled={isBusy}
+                                                onClick={() => setConfirmDeleteId(u.id)}
+                                                className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg ${PORTAL_ROLE.btnDanger} disabled:opacity-50 cursor-pointer`}
+                                              >
+                                                <Trash2 className="w-3 h-3" />
+                                                Delete
+                                              </button>
+                                            )}
+                                          </div>
+                                        )}
+                                      </td>
+                                    </tr>
+                                  );
+                                })}
+                              </tbody>
+                            </table>
+                          </div>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
               {centralOfficeUsers.length > 0 && (
                 <div className={`${PORTAL_ROLE.card} rounded-xl overflow-hidden`}>
                   <div className={`px-5 py-4 ${PORTAL_ROLE.cardSubtle} rounded-none border-0 border-b ${PORTAL_ROLE.divider} flex flex-wrap items-center justify-between gap-2`}>
                     <div>
                       <h3 className={`font-serif text-lg font-medium ${PORTAL_ROLE.heading}`}>
-                        Central Administration, Offices &amp; Residential Halls
+                        Central Administration &amp; System Governance
                       </h3>
                       <p className={`text-xs ${PORTAL_ROLE.secondary}`}>
-                        University administrators, Registrar, VC Office, Proctorial, Library, and Hall personnel.
+                        University system administrators and cross-unit accounts.
                       </p>
                     </div>
                     <span className={`px-2 py-0.5 rounded font-mono text-xs font-semibold ${PORTAL_ROLE.badgeMetric} tabular-nums`}>
@@ -2412,10 +2648,10 @@ export function AdminUserDirectoryPanel({
               )}
               <button
                 type="button"
-                onClick={openCreateOfficerModal}
+                onClick={() => openCreateOfficerModal()}
                 className={`px-4 py-2 text-xs font-semibold rounded-lg ${PORTAL_ROLE.btnPrimary} cursor-pointer`}
               >
-                Create Officer / Teacher
+                Create Office / Faculty Account
               </button>
             </div>
           </div>
@@ -2912,7 +3148,7 @@ export function AdminUserDirectoryPanel({
                       type="checkbox"
                       checked={officerMustChangePassword}
                       onChange={(e) => setOfficerMustChangePassword(e.target.checked)}
-                      className="mt-0.5 rounded border-slate-300 dark:border-slate-600 accent-emerald-600 focus:ring-emerald-600"
+                      className="mt-0.5 rounded border-[var(--app-border-strong)] accent-[var(--app-accent)]"
                     />
                     <span>
                       Require user to change this temporary password/token from their profile on next login
@@ -3563,7 +3799,7 @@ export function AdminUserDirectoryPanel({
                     type="checkbox"
                     checked={resetMustChange}
                     onChange={(e) => setResetMustChange(e.target.checked)}
-                    className="mt-0.5 rounded border-slate-300 dark:border-slate-600 accent-emerald-600 focus:ring-emerald-600"
+                    className="mt-0.5 rounded border-[var(--app-border-strong)] accent-[var(--app-accent)]"
                   />
                   <span>
                     Require user to change this temporary credential from My Profile on next login
@@ -3888,7 +4124,7 @@ export function AdminUserDirectoryPanel({
                   type="checkbox"
                   checked={appointDemotePrevious}
                   onChange={(e) => setAppointDemotePrevious(e.target.checked)}
-                  className="mt-0.5 rounded border-slate-300 dark:border-slate-600 accent-emerald-600 focus:ring-emerald-600"
+                  className="mt-0.5 rounded border-[var(--app-border-strong)] accent-[var(--app-accent)]"
                 />
                 <span>
                   Return any existing active Chairman account in {appointTarget.department.code} to

@@ -667,16 +667,16 @@ export function TeacherProfilePanel({
       {waitingInitialClaimCheck && (
         <div className={`${PORTAL_ROLE.card} rounded-lg p-6 space-y-4`}>
           <div className="flex items-center gap-4">
-            <div className="w-20 h-20 rounded-lg bg-slate-200 dark:bg-slate-700 animate-pulse" />
+            <div className="w-20 h-20 rounded-lg bg-[var(--app-surface-3)] animate-pulse" />
             <div className="space-y-2 flex-1">
-              <div className="h-4 w-48 bg-slate-200 dark:bg-slate-700 animate-pulse rounded" />
-              <div className="h-6 w-72 bg-slate-200 dark:bg-slate-700 animate-pulse rounded" />
-              <div className="h-3 w-60 bg-slate-200 dark:bg-slate-700 animate-pulse rounded" />
+              <div className="h-4 w-48 bg-[var(--app-surface-3)] animate-pulse rounded" />
+              <div className="h-6 w-72 bg-[var(--app-surface-3)] animate-pulse rounded" />
+              <div className="h-3 w-60 bg-[var(--app-surface-3)] animate-pulse rounded" />
             </div>
           </div>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
             {[1, 2, 3, 4].map((n) => (
-              <div key={n} className="h-16 rounded-lg bg-slate-200 dark:bg-slate-700 animate-pulse" />
+              <div key={n} className="h-16 rounded-lg bg-[var(--app-surface-3)] animate-pulse" />
             ))}
           </div>
         </div>
@@ -773,7 +773,7 @@ export function TeacherProfilePanel({
                 {[1, 2, 3].map((row) => (
                   <div
                     key={row}
-                    className={`h-12 rounded-lg bg-slate-200 dark:bg-slate-700 animate-pulse border ${PORTAL_ROLE.dividerSubtle}`}
+                    className={`h-12 rounded-lg bg-[var(--app-surface-3)] animate-pulse border ${PORTAL_ROLE.dividerSubtle}`}
                   />
                 ))}
               </div>
@@ -1019,7 +1019,7 @@ export function TeacherProfilePanel({
 
             <div className="p-5 sm:p-6 space-y-6">
               <div className="flex flex-col sm:flex-row sm:items-center gap-5">
-                <div className={`w-20 h-20 rounded-lg ${PORTAL_ROLE.badgeBrand} border border-emerald-700/30 flex items-center justify-center font-serif text-2xl font-semibold shrink-0 overflow-hidden shadow-2xs`}>
+                <div className={`w-20 h-20 rounded-lg ${PORTAL_ROLE.badgeBrand} border border-[var(--app-accent-border)] flex items-center justify-center font-serif text-2xl font-semibold shrink-0 overflow-hidden shadow-2xs`}>
                   {readingProfile.photoUrl && isSafeMediaUrl(readingProfile.photoUrl) ? (
                     <img
                       src={readingProfile.photoUrl}
@@ -1646,7 +1646,7 @@ export function TeacherProfilePanel({
                 onChange={(e) =>
                   setDraft((prev) => ({ ...prev, onStudyLeave: e.target.checked }))
                 }
-                className="rounded border-slate-300 dark:border-slate-600 accent-emerald-600 focus:ring-emerald-600"
+                className="rounded border-[var(--app-border-strong)] accent-[var(--app-accent)] focus:ring-[var(--app-accent)]"
               />
               <span>Currently on Study Leave (displays Study Leave status on department page)</span>
             </label>

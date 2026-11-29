@@ -10,6 +10,10 @@ import type {
   UserRole,
 } from '../../types/pust';
 import { PustCrest } from '../PustCrest';
+import {
+  OFFICE_SIGNUP_CATEGORIES,
+  UNIVERSITY_OFFICE_OPTIONS,
+} from './portalMeta';
 import { PORTAL_ROLE } from './portalTheme';
 
 interface PortalAuthGatewayProps {
@@ -63,8 +67,11 @@ export function PortalAuthGateway({
   const [offName, setOffName] = useState('');
   const [offEmail, setOffEmail] = useState('');
   const [offPassword, setOffPassword] = useState('');
+  const [offSelection, setOffSelection] = useState<string>('role:teacher');
   const [offRole, setOffRole] = useState<Exclude<UserRole, 'admin' | 'student'>>('teacher');
   const [offDept, setOffDept] = useState(departments[0]?.code || 'CSE');
+  const [offOfficeCode, setOffOfficeCode] = useState('');
+  const [offOfficeName, setOffOfficeName] = useState('');
   const [offId, setOffId] = useState('');
   const [offHall, setOffHall] = useState('Academic Block');
 
@@ -115,6 +122,35 @@ export function PortalAuthGateway({
     }
   }
 
+  function handleOfficerSelectionChange(nextSelection: string) {
+    setOffSelection(nextSelection);
+    if (nextSelection.startsWith('role:')) {
+      const role = nextSelection.slice(5) as Exclude<UserRole, 'admin' | 'student'>;
+      setOffRole(role);
+      setOffOfficeCode('');
+      setOffOfficeName('');
+      if (role === 'teacher' || role === 'chairman' || role === 'dean') {
+        setOffDept((prev) =>
+          departments.some((d) => d.code === prev) ? prev : departments[0]?.code || 'CSE'
+        );
+        setOffHall('Academic Block');
+      } else {
+        setOffDept('REG');
+        setOffHall('Administrative Building');
+      }
+      return;
+    }
+
+    const matchedOffice = UNIVERSITY_OFFICE_OPTIONS.find((o) => o.key === nextSelection);
+    if (matchedOffice) {
+      setOffRole(matchedOffice.defaultRole);
+      setOffDept(matchedOffice.code);
+      setOffOfficeCode(matchedOffice.code);
+      setOffOfficeName(matchedOffice.name);
+      setOffHall(matchedOffice.defaultAffiliation);
+    }
+  }
+
   async function handleOfficerSignup(e: FormEvent) {
     e.preventDefault();
     setError(null);
@@ -129,6 +165,8 @@ export function PortalAuthGateway({
         departmentCode: offDept,
         academicId: offId.trim(),
         hallAffiliation: offHall,
+        ...(offOfficeCode ? { officeCode: offOfficeCode } : {}),
+        ...(offOfficeName ? { officeName: offOfficeName } : {}),
       });
       setMessage(res.pendingMessage);
       setOffPassword('');
@@ -434,33 +472,63 @@ export function PortalAuthGateway({
                   placeholder="Institutional Email"
                   className={`px-3 py-2 rounded-lg ${PORTAL_ROLE.input}`}
                 />
-                <select
-                  value={offRole}
-                  onChange={(e) =>
-                    setOffRole(e.target.value as Exclude<UserRole, 'admin' | 'student'>)
-                  }
-                  className={`px-3 py-2 rounded-lg ${PORTAL_ROLE.input}`}
-                >
-                  <option value="teacher">Faculty / Teacher</option>
-                  <option value="chairman">Department Chairman</option>
-                  <option value="registrar">Registrar / Admin Officer</option>
-                  <option value="vc">Vice-Chancellor Office</option>
-                  <option value="proctor">Proctor Office</option>
-                  <option value="library">Central Library Officer</option>
-                  <option value="hall">Hall Provost</option>
-                </select>
-                <select
-                  value={offDept}
-                  onChange={(e) => setOffDept(e.target.value)}
-                  className={`px-3 py-2 rounded-lg ${PORTAL_ROLE.input}`}
-                >
-                  <option value="REG">REG — Registrar / Central Office</option>
-                  {departments.map((d) => (
-                    <option key={d.id} value={d.code}>
-                      {d.code} — {d.name}
-                    </option>
-                  ))}
-                </select>
+                <div className="sm:col-span-2">
+                  <label className={`block font-medium mb-1 ${PORTAL_ROLE.body}`}>
+                    Official Role / University Office
+                  </label>
+                  <select
+                    value={offSelection}
+                    onChange={(e) => handleOfficerSelectionChange(e.target.value)}
+                    aria-label="Official Role or University Office"
+                    className={`w-full px-3 py-2 rounded-lg ${PORTAL_ROLE.input}`}
+                  >
+                    <optgroup label="Academic Faculty & Leadership">
+                      <option value="role:teacher">Faculty / Teacher</option>
+                      <option value="role:chairman">Department Chairman</option>
+                      <option value="role:dean">Dean of Faculty</option>
+                      <option value="role:advisor">Student Advisor</option>
+                    </optgroup>
+                    {OFFICE_SIGNUP_CATEGORIES.map((category) => {
+                      const items = UNIVERSITY_OFFICE_OPTIONS.filter(
+                        (o) => o.category === category
+                      );
+                      if (items.length === 0) return null;
+                      return (
+                        <optgroup key={category} label={category}>
+                          {items.map((opt) => (
+                            <option key={opt.key} value={opt.key}>
+                              {opt.name} ({opt.code})
+                            </option>
+                          ))}
+                        </optgroup>
+                      );
+                    })}
+                  </select>
+                </div>
+
+                {offSelection.startsWith('office:') ? (
+                  <div className={`px-3 py-2 rounded-lg font-mono text-[11px] flex items-center justify-between gap-2 ${PORTAL_ROLE.cardSubtle}`}>
+                    <span className={PORTAL_ROLE.secondary}>Assigned Office:</span>
+                    <span className={`font-semibold truncate ${PORTAL_ROLE.heading}`}>
+                      {offOfficeCode} · {offOfficeName}
+                    </span>
+                  </div>
+                ) : (
+                  <select
+                    value={offDept}
+                    onChange={(e) => setOffDept(e.target.value)}
+                    aria-label="Department or Unit"
+                    className={`px-3 py-2 rounded-lg ${PORTAL_ROLE.input}`}
+                  >
+                    <option value="REG">REG — Registrar / Central Office</option>
+                    {departments.map((d) => (
+                      <option key={d.id} value={d.code}>
+                        {d.code} — {d.name}
+                      </option>
+                    ))}
+                  </select>
+                )}
+
                 <input
                   type="text"
                   required
@@ -472,8 +540,12 @@ export function PortalAuthGateway({
                 <select
                   value={offHall}
                   onChange={(e) => setOffHall(e.target.value)}
-                  className={`px-3 py-2 rounded-lg ${PORTAL_ROLE.input}`}
+                  aria-label="Building or Hall Affiliation"
+                  className={`sm:col-span-2 px-3 py-2 rounded-lg ${PORTAL_ROLE.input}`}
                 >
+                  {!HALL_OPTIONS.includes(offHall) && offHall ? (
+                    <option value={offHall}>{offHall}</option>
+                  ) : null}
                   {HALL_OPTIONS.map((h) => (
                     <option key={h} value={h}>
                       {h}

@@ -966,151 +966,60 @@ html[data-theme="dark"] .grad-surface-slate {
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   BRAND SYSTEM v2 — UNIVERSITY PORTAL (.portal-shell scoped)
-   Raw values live here; semantic roles are used across components.
+   UNIVERSITY PORTAL (.portal-shell scoped)
+   Synchronized cleanly with active main-web theme (Basic / Standard / Dark).
    ═══════════════════════════════════════════════════════════════ */
 .portal-shell,
 html[data-theme] .portal-shell {
-  /* Restore Brand System v2 raw palette inside portal shell */
-  --color-emerald-50: #ecfdf5;
-  --color-emerald-100: #d1fae5;
-  --color-emerald-500: #10b981;
-  --color-emerald-600: #059669;
-  --color-emerald-700: #047857;
-  --color-emerald-800: #065f46;
-  --color-emerald-900: #064e3b;
-  --color-emerald-950: #022c22;
+  --color-action-primary: var(--app-accent);
+  --color-action-primary-hover: var(--app-accent-hover);
+  --color-action-primary-active: var(--app-header-from);
+  --color-action-danger: var(--app-danger);
+  --color-action-danger-hover: var(--app-danger-text);
+  --color-action-danger-active: var(--app-danger-text);
 
-  --color-red-50: #fef2f2;
-  --color-red-500: #ef4444;
-  --color-red-600: #dc2626;
-  --color-red-700: #b91c1c;
+  --color-surface-canvas: var(--app-bg);
+  --color-surface-raised: var(--app-surface);
+  --color-surface-subtle: var(--app-surface-2);
+  --color-surface-tint: var(--app-chip-primary-bg);
+  --color-surface-tint-strong: var(--app-chip-primary-border);
+  --color-surface-chrome: var(--app-header-from);
+  --color-surface-hero: var(--app-footer-from);
+  --color-surface-hero-gradient: linear-gradient(155deg, var(--app-header-via) 0%, var(--app-footer-via) 100%);
+  --color-surface-banner-gradient: linear-gradient(125deg, var(--app-header-from) 0%, var(--app-header-via) 55%, var(--app-header-to) 100%);
 
-  --color-amber-500: #f59e0b;
-  --color-orange-500: #f97316;
-  --color-violet-500: #8b5cf6;
-  --color-teal-500: #14b8a6;
+  --color-border-default: var(--app-border);
+  --color-border-strong: var(--app-border-strong);
+  --color-border-brand: var(--app-accent);
+  --color-border-chrome: var(--app-header-border);
 
-  /* Role Token Map (Light Mode) */
-  --color-action-primary: #047857;
-  --color-action-primary-hover: #065f46;
-  --color-action-primary-active: #064e3b;
-  --color-action-danger: #dc2626;
-  --color-action-danger-hover: #ef4444;
-  --color-action-danger-active: #b91c1c;
-
-  --color-surface-canvas: #f8fafc;
-  --color-surface-raised: #ffffff;
-  --color-surface-subtle: #f8fafc;
-  --color-surface-tint: #ecfdf5;
-  --color-surface-tint-strong: #d1fae5;
-  --color-surface-chrome: #064e3b;
-  --color-surface-hero: #022c22;
-  --color-surface-hero-gradient: linear-gradient(155deg, #064e3b 0%, #022c22 100%);
-  --color-surface-banner-gradient: linear-gradient(135deg, #064e3b 0%, #022c22 100%);
-
-  --color-border-default: #e2e8f0;
-  --color-border-strong: #cbd5e1;
-  --color-border-brand: #059669;
-  --color-border-chrome: rgba(255, 255, 255, 0.16);
-
-  --color-text-primary: #0f172a;
-  --color-text-body: #334155;
-  --color-text-secondary: #64748b;
+  --color-text-primary: var(--app-text);
+  --color-text-body: var(--app-text-secondary);
+  --color-text-secondary: var(--app-text-muted);
   --color-text-on-dark: #ffffff;
-  --color-text-on-dark-muted: #94a3b8;
-  --color-text-tint: #0f172a;
-  --color-link: #047857;
-  --color-link-hover: #065f46;
-  --color-tab-active: #059669;
+  --color-text-on-dark-muted: rgba(255, 255, 255, 0.76);
+  --color-text-tint: var(--app-chip-primary-fg);
+  --color-link: var(--app-accent-text);
+  --color-link-hover: var(--app-accent-hover);
+  --color-tab-active: var(--app-accent-text);
 
-  --color-focus-ring: #059669;
-  --color-progress-track: #e2e8f0;
-  --color-progress-bar: #047857;
-  --color-progress-fill: #10b981;
+  --color-focus-ring: var(--app-focus);
+  --color-progress-track: var(--app-surface-3);
+  --color-progress-bar: var(--app-accent);
+  --color-progress-fill: var(--app-accent-hover);
 
-  --color-row-hover: #ecfdf5;
-  --color-row-hover-text: #0f172a;
-  --color-row-selected: #d1fae5;
-  --color-row-selected-text: #0f172a;
+  --color-row-hover: var(--app-surface-2);
+  --color-row-hover-text: var(--app-text);
+  --color-row-selected: var(--app-chip-primary-bg);
+  --color-row-selected-text: var(--app-chip-primary-fg);
 
-  --color-input-bg: #ffffff;
-  --color-input-border: #e2e8f0;
-  --color-input-disabled-bg: #f8fafc;
-  --color-input-disabled-text: #94a3b8;
-
-  /* Keep inherited --app-* bindings synchronized inside portal shell */
-  --app-bg: var(--color-surface-canvas);
-  --app-surface: var(--color-surface-raised);
-  --app-surface-2: var(--color-surface-canvas);
-  --app-border: var(--color-border-default);
-  --app-border-strong: var(--color-border-strong);
-  --app-text: var(--color-text-primary);
-  --app-text-secondary: var(--color-text-body);
-  --app-text-muted: var(--color-text-secondary);
-  --app-accent: var(--color-action-primary);
-  --app-accent-hover: var(--color-action-primary-hover);
-  --app-accent-text: var(--color-link);
-  --app-focus: var(--color-focus-ring);
-  --app-selection: var(--color-action-primary);
+  --color-input-bg: var(--app-surface);
+  --color-input-border: var(--app-border);
+  --color-input-disabled-bg: var(--app-surface-2);
+  --color-input-disabled-text: var(--app-text-faint);
 
   background-color: var(--color-surface-canvas);
   color: var(--color-text-body);
-}
-
-/* Section 6: Dark Mode Map inside Portal Shell */
-.portal-shell.dark,
-html[data-theme="dark"] .portal-shell,
-.dark .portal-shell {
-  --color-action-primary: #059669;
-  --color-action-primary-hover: #047857;
-  --color-action-primary-active: #065f46;
-
-  --color-surface-canvas: #0f172a;
-  --color-surface-raised: #1e293b;
-  --color-surface-subtle: #0f172a;
-  --color-surface-tint: #022c22;
-  --color-surface-tint-strong: #064e3b;
-  --color-surface-chrome: #064e3b;
-  --color-surface-hero: #022c22;
-
-  --color-border-default: #334155;
-  --color-border-strong: #475569;
-  --color-border-brand: #059669;
-  --color-border-chrome: rgba(255, 255, 255, 0.16);
-
-  --color-text-primary: #ffffff;
-  --color-text-body: #cbd5e1;
-  --color-text-secondary: #94a3b8;
-  --color-text-on-dark: #ffffff;
-  --color-text-on-dark-muted: #94a3b8;
-  --color-text-tint: #d1fae5;
-  --color-link: #d1fae5;
-  --color-link-hover: #ffffff;
-  --color-tab-active: #d1fae5;
-
-  --color-progress-track: #334155;
-  --color-progress-bar: #059669;
-  --color-progress-fill: #10b981;
-
-  --color-row-hover: #022c22;
-  --color-row-hover-text: #d1fae5;
-  --color-row-selected: #064e3b;
-  --color-row-selected-text: #d1fae5;
-
-  --color-input-bg: #1e293b;
-  --color-input-border: #334155;
-  --color-input-disabled-bg: #0f172a;
-  --color-input-disabled-text: #94a3b8;
-
-  --app-bg: var(--color-surface-canvas);
-  --app-surface: var(--color-surface-raised);
-  --app-surface-2: var(--color-surface-canvas);
-  --app-border: var(--color-border-default);
-  --app-border-strong: var(--color-border-strong);
-  --app-text: var(--color-text-primary);
-  --app-text-secondary: var(--color-text-body);
-  --app-text-muted: var(--color-text-secondary);
 }
 
 .portal-shell h1,
@@ -1135,7 +1044,7 @@ html[data-theme="dark"] .portal-shell,
   color: var(--color-text-on-dark);
 }
 
-/* Portal Focus Ring Governance (Section 4) */
+/* Portal Focus Ring Governance */
 .portal-shell button:focus-visible,
 .portal-shell a:focus-visible,
 .portal-shell input:focus-visible,
@@ -1160,13 +1069,13 @@ html[data-theme="dark"] .portal-shell,
 .portal-hero-card {
   background: var(--color-surface-hero-gradient);
   color: var(--color-text-on-dark);
-  border: 1px solid rgba(16, 185, 129, 0.28);
+  border: 1px solid var(--color-border-chrome);
 }
 
 .portal-banner {
   background: var(--color-surface-banner-gradient);
   color: var(--color-text-on-dark);
-  border: 1px solid rgba(16, 185, 129, 0.28);
+  border: 1px solid var(--color-border-chrome);
 }
 
 .portal-card {
@@ -1190,11 +1099,11 @@ html[data-theme="dark"] .portal-shell,
 .portal-card-tint {
   background-color: var(--color-surface-tint);
   color: var(--color-text-tint);
-  border: 1px solid var(--color-border-default);
+  border: 1px solid var(--app-chip-primary-border);
 }
 
 .portal-modal-backdrop {
-  background-color: rgba(15, 23, 42, 0.72);
+  background-color: rgba(9, 9, 11, 0.68);
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
 }
@@ -1256,32 +1165,32 @@ html[data-theme="dark"] .portal-shell,
 }
 
 .portal-nav-item:hover:not(:disabled) {
-  background-color: var(--color-action-primary-hover);
+  background-color: rgba(255, 255, 255, 0.12);
   color: var(--color-text-on-dark);
 }
 
 .portal-nav-item-active {
-  background-color: var(--color-action-primary);
+  background-color: rgba(255, 255, 255, 0.18);
   color: var(--color-text-on-dark);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.28);
 }
 
 .portal-chrome-btn {
-  background-color: rgba(2, 44, 34, 0.55);
+  background-color: rgba(0, 0, 0, 0.22);
   color: var(--color-text-on-dark);
-  border: 1px solid var(--color-border-chrome);
+  border: 1px solid rgba(255, 255, 255, 0.18);
   transition: background-color 150ms ease, border-color 150ms ease;
 }
 
 .portal-chrome-btn:hover:not(:disabled) {
-  background-color: var(--color-action-primary);
-  border-color: rgba(255, 255, 255, 0.28);
+  background-color: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.34);
 }
 
-/* Button Roles (Section 4) */
+/* Button Roles */
 .portal-btn-primary {
   background-color: var(--color-action-primary);
-  color: #ffffff;
+  color: var(--app-accent-ink);
   border: 1px solid transparent;
   transition: background-color 150ms ease, opacity 150ms ease;
 }
@@ -1297,14 +1206,14 @@ html[data-theme="dark"] .portal-shell,
 .portal-btn-primary:disabled {
   background-color: transparent;
   border-color: var(--color-border-default);
-  color: #94a3b8;
+  color: var(--app-text-faint);
   cursor: not-allowed;
 }
 
 .portal-btn-outline {
   background-color: var(--color-surface-raised);
   color: var(--color-link);
-  border: 1px solid var(--color-border-brand);
+  border: 1px solid var(--app-accent-border);
   transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
 }
 
@@ -1329,11 +1238,11 @@ html[data-theme="dark"] .portal-shell,
 }
 
 .portal-btn-danger:hover:not(:disabled) {
-  background-color: var(--color-action-danger-hover);
+  filter: brightness(0.92);
 }
 
 .portal-btn-danger:active:not(:disabled) {
-  background-color: var(--color-action-danger-active);
+  filter: brightness(0.85);
 }
 
 .portal-btn-danger:disabled {
@@ -1379,18 +1288,10 @@ html[data-theme="dark"] .portal-shell,
 .portal-tab-active {
   background-color: var(--color-surface-raised);
   color: var(--color-tab-active);
-  border: 1px solid var(--color-border-brand);
+  border: 1px solid var(--app-accent-border);
 }
 
-.portal-shell.dark .portal-tab-active,
-.dark .portal-shell .portal-tab-active,
-html[data-theme="dark"] .portal-shell .portal-tab-active {
-  background-color: #022c22;
-  color: #d1fae5;
-  border-color: #059669;
-}
-
-/* Form Input Roles (Section 5) */
+/* Form Input Roles */
 .portal-input {
   background-color: var(--color-input-bg);
   color: var(--color-text-primary);
@@ -1416,46 +1317,26 @@ html[data-theme="dark"] .portal-shell .portal-tab-active {
 }
 
 .portal-input-error {
-  background-color: #fef2f2;
-  color: #0f172a;
-  border: 1px solid #dc2626;
-}
-
-.portal-shell.dark .portal-input-error,
-.dark .portal-shell .portal-input-error,
-html[data-theme="dark"] .portal-shell .portal-input-error {
-  background-color: #1e293b;
-  color: #ffffff;
-  border-color: #dc2626;
+  background-color: var(--app-danger-bg);
+  color: var(--color-text-primary);
+  border: 1px solid var(--app-danger);
 }
 
 .portal-input-success {
   background-color: var(--color-input-bg);
   color: var(--color-text-primary);
-  border: 1px solid #059669;
+  border: 1px solid var(--app-accent);
 }
 
 .portal-helper-error {
-  color: #dc2626;
-}
-
-.portal-shell.dark .portal-helper-error,
-.dark .portal-shell .portal-helper-error,
-html[data-theme="dark"] .portal-shell .portal-helper-error {
-  color: #fca5a5;
+  color: var(--app-danger-text);
 }
 
 .portal-helper-success {
-  color: #047857;
+  color: var(--app-accent-text);
 }
 
-.portal-shell.dark .portal-helper-success,
-.dark .portal-shell .portal-helper-success,
-html[data-theme="dark"] .portal-shell .portal-helper-success {
-  color: #d1fae5;
-}
-
-/* Table Roles (Section 5) */
+/* Table Roles */
 .portal-table-head {
   background-color: var(--color-surface-subtle);
   color: var(--color-text-primary);
@@ -1491,47 +1372,52 @@ html[data-theme="dark"] .portal-shell .portal-helper-success {
   background-color: var(--color-progress-fill);
 }
 
-/* Semantic Fill Badges & Left-Border Callouts (Section 3) */
+/* Semantic Fill Badges (harmonized with main web theme chips) */
 .portal-badge-brand {
   background-color: var(--color-action-primary);
   color: #ffffff;
 }
 
 .portal-badge-tint {
-  background-color: var(--color-surface-tint);
-  color: var(--color-text-tint);
-  border: 1px solid var(--color-border-default);
+  background-color: var(--app-chip-primary-bg);
+  color: var(--app-chip-primary-fg);
+  border: 1px solid var(--app-chip-primary-border);
 }
 
 .portal-badge-tint-strong {
-  background-color: var(--color-surface-tint-strong);
-  color: var(--color-text-tint);
-  border: 1px solid var(--color-border-default);
+  background-color: var(--app-chip-emerald-bg);
+  color: var(--app-chip-emerald-fg);
+  border: 1px solid var(--app-chip-emerald-border);
 }
 
 .portal-badge-danger {
-  background-color: #dc2626;
-  color: #ffffff;
+  background-color: var(--app-danger-bg);
+  color: var(--app-danger-text);
+  border: 1px solid var(--app-danger-border);
 }
 
 .portal-badge-warning {
-  background-color: #f59e0b;
-  color: #0f172a;
+  background-color: var(--app-chip-gold-bg);
+  color: var(--app-chip-gold-fg);
+  border: 1px solid var(--app-chip-gold-border);
 }
 
 .portal-badge-urgent {
-  background-color: #f97316;
-  color: #0f172a;
+  background-color: var(--app-warning-bg);
+  color: var(--app-warning-text);
+  border: 1px solid var(--app-warning-border);
 }
 
 .portal-badge-honor {
-  background-color: #8b5cf6;
-  color: #0f172a;
+  background-color: var(--app-chip-cerulean-bg);
+  color: var(--app-chip-cerulean-fg);
+  border: 1px solid var(--app-chip-cerulean-border);
 }
 
 .portal-badge-metric {
-  background-color: #14b8a6;
-  color: #0f172a;
+  background-color: var(--app-chip-teal-bg);
+  color: var(--app-chip-teal-fg);
+  border: 1px solid var(--app-chip-teal-border);
 }
 
 .portal-badge-neutral {
@@ -1540,70 +1426,72 @@ html[data-theme="dark"] .portal-shell .portal-helper-success {
   border: 1px solid var(--color-border-default);
 }
 
-/* Semantic Left-Border Callouts (fill / left-border / icon only; neutral text) */
+/* Semantic Left-Border Callouts */
 .portal-callout-tint {
-  background-color: var(--color-surface-tint);
-  color: var(--color-text-tint);
-  border: 1px solid var(--color-border-default);
-  border-left: 4px solid #047857;
+  background-color: var(--app-chip-primary-bg);
+  color: var(--app-chip-primary-fg);
+  border: 1px solid var(--app-chip-primary-border);
+  border-left: 4px solid var(--app-accent);
 }
 
 .portal-callout-danger {
-  background-color: #dc2626;
-  color: #ffffff;
-  border: 1px solid #b91c1c;
+  background-color: var(--app-danger-bg);
+  color: var(--app-danger-text);
+  border: 1px solid var(--app-danger-border);
+  border-left: 4px solid var(--app-danger);
 }
 
 .portal-callout-warning {
   background-color: var(--color-surface-raised);
   color: var(--color-text-primary);
   border: 1px solid var(--color-border-default);
-  border-left: 4px solid #f59e0b;
+  border-left: 4px solid var(--app-highlight);
 }
 
 .portal-callout-urgent {
   background-color: var(--color-surface-raised);
   color: var(--color-text-primary);
   border: 1px solid var(--color-border-default);
-  border-left: 4px solid #f97316;
+  border-left: 4px solid var(--app-warning-text);
 }
 
 .portal-callout-honor {
   background-color: var(--color-surface-raised);
   color: var(--color-text-primary);
   border: 1px solid var(--color-border-default);
-  border-left: 4px solid #8b5cf6;
+  border-left: 4px solid var(--app-info);
 }
 
 .portal-callout-metric {
   background-color: var(--color-surface-raised);
   color: var(--color-text-primary);
   border: 1px solid var(--color-border-default);
-  border-left: 4px solid #14b8a6;
+  border-left: 4px solid var(--app-accent);
 }
 
-/* Semantic Icon Indicators (Icon-only) */
+/* Semantic Icon Indicators */
 .portal-icon-brand {
-  color: #10b981;
+  color: var(--app-accent);
 }
 
 .portal-icon-warning {
-  color: #f59e0b;
+  color: var(--app-highlight);
 }
 
 .portal-icon-urgent {
-  color: #f97316;
+  color: var(--app-warning-text);
 }
 
 .portal-icon-honor {
-  color: #8b5cf6;
+  color: var(--app-info);
 }
 
 .portal-icon-metric {
-  color: #14b8a6;
+  color: var(--app-accent-text);
 }
 
 .portal-icon-danger {
-  color: #dc2626;
+  color: var(--app-danger);
 }
+
 

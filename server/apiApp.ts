@@ -55,10 +55,23 @@ const officerRegisterSchema = z.object({
   name: z.string().trim().min(2).max(80),
   email: z.string().trim().email().max(120),
   password: z.string().min(8).max(128),
-  role: z.enum(['registrar', 'vc', 'chairman', 'teacher', 'proctor', 'library', 'hall']),
-  departmentCode: z.string().trim().min(2).max(16),
-  academicId: z.string().trim().min(3).max(32),
-  hallAffiliation: z.string().trim().min(2).max(60),
+  role: z.enum([
+    'registrar',
+    'vc',
+    'chairman',
+    'teacher',
+    'proctor',
+    'library',
+    'hall',
+    'dean',
+    'advisor',
+  ]),
+  departmentCode: z.string().trim().min(2).max(24),
+  academicId: z.string().trim().min(2).max(32),
+  hallAffiliation: z.string().trim().min(2).max(80),
+  officeCode: z.string().trim().max(24).optional(),
+  officeName: z.string().trim().max(120).optional(),
+  designation: z.string().trim().max(80).optional(),
 });
 
 const loginSchema = z.object({
@@ -440,6 +453,15 @@ export function mountApiRoutes(app: Express): void {
         departmentCode: parsed.data.departmentCode,
         academicId: parsed.data.academicId,
         hallAffiliation: parsed.data.hallAffiliation,
+        ...(parsed.data.officeCode?.trim()
+          ? { officeCode: parsed.data.officeCode.trim().toUpperCase() }
+          : {}),
+        ...(parsed.data.officeName?.trim()
+          ? { officeName: parsed.data.officeName.trim() }
+          : {}),
+        ...(parsed.data.designation?.trim()
+          ? { designation: parsed.data.designation.trim() }
+          : {}),
         assignedCourses: [],
         assignedSessions: [],
       });

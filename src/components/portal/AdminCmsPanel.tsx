@@ -1242,7 +1242,7 @@ export function AdminCmsPanel({
                               src={safeUrl}
                               alt={noticeAttachment || 'Attachment preview'}
                               referrerPolicy="no-referrer"
-                              className={`w-12 h-9 rounded object-cover border ${PORTAL_ROLE.divider} bg-slate-100 dark:bg-slate-800 shrink-0`}
+                              className={`w-12 h-9 rounded object-cover border ${PORTAL_ROLE.divider} bg-[var(--app-surface-2)] shrink-0`}
                             />
                           );
                         }
@@ -1310,7 +1310,7 @@ export function AdminCmsPanel({
                       type="checkbox"
                       checked={noticePinned}
                       onChange={(e) => setNoticePinned(e.target.checked)}
-                      className="rounded border-slate-300 dark:border-slate-600 accent-emerald-600 focus:ring-emerald-600"
+                      className="rounded border-[var(--app-border-strong)] accent-[var(--app-accent)] focus:ring-[var(--app-accent)]"
                     />
                     Pin circular to top of Notice Board
                   </label>
@@ -1836,7 +1836,7 @@ export function AdminCmsPanel({
                   type="checkbox"
                   checked={promoteNewVc}
                   onChange={(e) => setPromoteNewVc(e.target.checked)}
-                  className="rounded border-slate-300 dark:border-slate-600 accent-emerald-600 focus:ring-emerald-600"
+                  className="rounded border-[var(--app-border-strong)] accent-[var(--app-accent)] focus:ring-[var(--app-accent)]"
                 />
                 Appoint as new Vice-Chancellor (moves current VC into Former VCs Archive)
               </label>
@@ -1867,7 +1867,7 @@ export function AdminCmsPanel({
                   className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md cursor-pointer whitespace-nowrap ${
                     bannerSourceMode === 'upload'
                       ? PORTAL_ROLE.btnPrimary
-                      : `${PORTAL_ROLE.body} hover:bg-emerald-50 dark:hover:bg-slate-800`
+                      : `${PORTAL_ROLE.body} hover:bg-[var(--app-surface-2)]`
                   }`}
                 >
                   <Upload className="w-3 h-3" />
@@ -1879,7 +1879,7 @@ export function AdminCmsPanel({
                   className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md cursor-pointer whitespace-nowrap ${
                     bannerSourceMode === 'link'
                       ? PORTAL_ROLE.btnPrimary
-                      : `${PORTAL_ROLE.body} hover:bg-emerald-50 dark:hover:bg-slate-800`
+                      : `${PORTAL_ROLE.body} hover:bg-[var(--app-surface-2)]`
                   }`}
                 >
                   <Link2 className="w-3 h-3" />
@@ -1949,7 +1949,7 @@ export function AdminCmsPanel({
                         src={bannerUrl.trim()}
                         alt={bannerAlt || bannerCaption || 'Banner preview'}
                         referrerPolicy="no-referrer"
-                        className={`w-20 h-12 rounded-lg object-cover border ${PORTAL_ROLE.divider} bg-slate-100 dark:bg-slate-800 shrink-0`}
+                        className={`w-20 h-12 rounded-lg object-cover border ${PORTAL_ROLE.divider} bg-[var(--app-surface-2)] shrink-0`}
                       />
                       <div className="min-w-0 font-mono text-[11px]">
                         <p className={`inline-block px-2 py-0.5 rounded font-semibold ${PORTAL_ROLE.badgeTint}`}>
@@ -2002,7 +2002,7 @@ export function AdminCmsPanel({
                     key={slide.id}
                     className={`p-3.5 flex flex-col sm:flex-row sm:items-center gap-3 ${PORTAL_ROLE.row}`}
                   >
-                    <div className={`w-24 h-14 rounded-lg overflow-hidden border ${PORTAL_ROLE.divider} bg-slate-100 dark:bg-slate-800 shrink-0`}>
+                    <div className={`w-24 h-14 rounded-lg overflow-hidden border ${PORTAL_ROLE.divider} bg-[var(--app-surface-2)] shrink-0`}>
                       <img
                         src={slide.imageUrl}
                         alt={slide.alt || slide.caption}
@@ -2099,7 +2099,7 @@ export function AdminCmsPanel({
                     className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md cursor-pointer whitespace-nowrap ${
                       galPhotoSourceMode === 'upload'
                         ? PORTAL_ROLE.btnPrimary
-                        : `${PORTAL_ROLE.body} hover:bg-emerald-50 dark:hover:bg-slate-800`
+                        : `${PORTAL_ROLE.body} hover:bg-[var(--app-surface-2)]`
                     }`}
                   >
                     <Upload className="w-3 h-3" />
@@ -2111,7 +2111,7 @@ export function AdminCmsPanel({
                     className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md cursor-pointer whitespace-nowrap ${
                       galPhotoSourceMode === 'link'
                         ? PORTAL_ROLE.btnPrimary
-                        : `${PORTAL_ROLE.body} hover:bg-emerald-50 dark:hover:bg-slate-800`
+                        : `${PORTAL_ROLE.body} hover:bg-[var(--app-surface-2)]`
                     }`}
                   >
                     <Link2 className="w-3 h-3" />
@@ -2219,7 +2219,7 @@ export function AdminCmsPanel({
                         src={galUrl.trim()}
                         alt={galTitle || 'Event photo preview'}
                         referrerPolicy="no-referrer"
-                        className={`w-16 h-11 rounded-lg object-cover border ${PORTAL_ROLE.divider} bg-slate-100 dark:bg-slate-800 shrink-0`}
+                        className={`w-16 h-11 rounded-lg object-cover border ${PORTAL_ROLE.divider} bg-[var(--app-surface-2)] shrink-0`}
                       />
                       <div className="min-w-0 font-mono text-[11px]">
                         <p className={`inline-block px-2 py-0.5 rounded font-semibold ${PORTAL_ROLE.badgeTint}`}>
@@ -2277,7 +2277,7 @@ export function AdminCmsPanel({
                     className={`p-3 flex flex-wrap items-center justify-between gap-3 ${PORTAL_ROLE.row}`}
                   >
                     <div className="flex items-center gap-3 min-w-0 flex-1">
-                      <div className={`w-16 h-11 rounded-lg overflow-hidden border ${PORTAL_ROLE.divider} bg-slate-100 dark:bg-slate-800 shrink-0 flex items-center justify-center`}>
+                      <div className={`w-16 h-11 rounded-lg overflow-hidden border ${PORTAL_ROLE.divider} bg-[var(--app-surface-2)] shrink-0 flex items-center justify-center`}>
                         <img
                           src={thumbUrl}
                           alt={item.title}
@@ -2459,7 +2459,7 @@ export function AdminCmsPanel({
                         className={`px-2.5 py-1 text-[11px] font-medium rounded-md cursor-pointer whitespace-nowrap shrink-0 ${
                           inquiryFilter === tab.id
                             ? PORTAL_ROLE.btnPrimary
-                            : `${PORTAL_ROLE.secondary} hover:bg-emerald-50 dark:hover:bg-slate-800`
+                            : `${PORTAL_ROLE.secondary} hover:bg-[var(--app-surface-2)]`
                         }`}
                       >
                         {tab.label}

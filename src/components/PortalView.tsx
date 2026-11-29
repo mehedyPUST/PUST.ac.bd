@@ -13,10 +13,8 @@ import {
   Lock,
   LogOut,
   Menu,
-  Moon,
   RefreshCw,
   ShieldCheck,
-  Sun,
   X,
 } from 'lucide-react';
 import { getAvailableRoleContexts } from '../lib/roleContext';
@@ -130,8 +128,6 @@ export function PortalView({
     openCmsDirectory,
     loadStudentDashboard,
     profile,
-    theme,
-    setTheme,
   } = usePust();
 
   const [activeTab, setActiveTab] = useState<PortalTab>('overview');
@@ -142,23 +138,11 @@ export function PortalView({
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [refreshingWorkspace, setRefreshingWorkspace] = useState(false);
-  const lastLightThemeRef = useRef<'basic' | 'standard'>('standard');
-  const portalDark = theme === 'dark';
 
   const workspaceTopRef = useRef<HTMLElement>(null);
   const navRailRef = useRef<HTMLElement>(null);
   const notificationsRef = useRef<HTMLDivElement>(null);
   const tabButtonRefs = useRef<Partial<Record<PortalTab, HTMLButtonElement | null>>>({});
-
-  useEffect(() => {
-    if (theme === 'basic' || theme === 'standard') {
-      lastLightThemeRef.current = theme;
-    }
-  }, [theme]);
-
-  function togglePortalDark() {
-    setTheme(theme === 'dark' ? lastLightThemeRef.current : 'dark');
-  }
 
   useEffect(() => {
     if (!notificationsOpen) return;
@@ -503,9 +487,7 @@ export function PortalView({
   if (!user) {
     return (
       <section
-        className={`portal-shell flex-1 w-full pb-12 ${PORTAL_ROLE.canvas} ${
-          portalDark ? 'dark' : ''
-        }`}
+        className={`portal-shell flex-1 w-full pb-12 ${PORTAL_ROLE.canvas}`}
       >
         <div className="space-y-2">
           <PortalAuthGateway
@@ -650,38 +632,6 @@ export function PortalView({
           )}
         </div>
 
-        {/* Dark Mode Toggle */}
-        <button
-          type="button"
-          role="switch"
-          aria-checked={portalDark}
-          aria-label="Toggle portal dark mode"
-          title={collapsed ? (portalDark ? 'Switch to light mode' : 'Switch to dark mode') : undefined}
-          onClick={togglePortalDark}
-          className={`w-full rounded-lg py-1.5 flex items-center ${PORTAL_ROLE.chromeBtn} ${
-            collapsed ? 'justify-center px-1' : 'justify-between px-3'
-          } gap-2 cursor-pointer`}
-        >
-          <span className={`flex items-center gap-2 text-xs font-medium ${PORTAL_ROLE.onDark}`}>
-            {portalDark ? (
-              <Sun className={`w-3.5 h-3.5 shrink-0 ${PORTAL_ROLE.iconWarning}`} />
-            ) : (
-              <Moon className={`w-3.5 h-3.5 shrink-0 ${PORTAL_ROLE.onDarkMuted}`} />
-            )}
-            {!collapsed && <span>Dark Mode</span>}
-          </span>
-          {!collapsed && (
-            <span
-              aria-hidden="true"
-              className={`w-8 h-4.5 rounded-full p-0.5 transition-colors flex items-center ${
-                portalDark ? 'bg-emerald-600 justify-end' : 'bg-emerald-950 border border-white/20 justify-start'
-              }`}
-            >
-              <span className="w-3.5 h-3.5 rounded-full bg-white shadow-2xs" />
-            </span>
-          )}
-        </button>
-
         {/* Sign Out */}
         <button
           type="button"
@@ -701,9 +651,7 @@ export function PortalView({
   return (
     <section
       ref={workspaceTopRef}
-      className={`portal-shell flex-1 w-full transition-colors ${PORTAL_ROLE.canvas} ${
-        portalDark ? 'dark' : ''
-      }`}
+      className={`portal-shell flex-1 w-full transition-colors ${PORTAL_ROLE.canvas}`}
     >
       <div className="max-w-[1600px] mx-auto px-2.5 sm:px-3.5 pb-2.5 min-h-screen flex flex-col lg:flex-row gap-2.5 items-stretch">
         {/* Left Sidebar Column (Desktop — Sticky Grid 1 & Grid 3) */}
@@ -788,7 +736,7 @@ export function PortalView({
                 aria-label="Mobile portal navigation"
                 className={`relative z-10 w-[280px] max-w-[85vw] h-full border-r flex flex-col shadow-xl ${PORTAL_ROLE.chrome}`}
               >
-                <div className="px-4 py-3.5 border-b border-white/15 bg-emerald-950/60 flex items-center justify-between gap-2">
+                <div className="px-4 py-3.5 border-b border-white/15 bg-black/20 flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2.5 min-w-0">
                     <div className="w-8 h-8 rounded-lg bg-white/10 border border-white/20 flex items-center justify-center shrink-0">
                       <PustCrest variant="light" size={24} />
@@ -815,6 +763,12 @@ export function PortalView({
                 <nav className="flex-1 min-h-0 overflow-y-auto px-2.5 py-3 space-y-4">
                   {renderNavGroup('Academics & Services', primaryGroupTabs, false)}
                   {renderNavGroup('Governance & Account', secondaryGroupTabs, false)}
+                  <div className="pt-2 px-1 md:hidden space-y-1.5">
+                    <p className={`text-[10px] font-mono uppercase tracking-[0.14em] ${PORTAL_ROLE.onDarkMuted}`}>
+                      Color Theme
+                    </p>
+                    <ThemeSwitcher variant="header" />
+                  </div>
                 </nav>
 
                 {renderSidebarFooter(false)}
@@ -967,19 +921,6 @@ export function PortalView({
                 <div className="hidden md:flex items-center">
                   <ThemeSwitcher variant="header" />
                 </div>
-
-                <button
-                  type="button"
-                  onClick={togglePortalDark}
-                  aria-label={portalDark ? 'Switch to light mode' : 'Switch to dark mode'}
-                  className={`h-8.5 w-8.5 inline-flex items-center justify-center rounded-md cursor-pointer shrink-0 ${PORTAL_ROLE.chromeBtn}`}
-                >
-                  {portalDark ? (
-                    <Sun className={`w-4 h-4 ${PORTAL_ROLE.iconWarning}`} />
-                  ) : (
-                    <Moon className={`w-4 h-4 ${PORTAL_ROLE.onDark}`} />
-                  )}
-                </button>
 
                 <button
                   type="button"

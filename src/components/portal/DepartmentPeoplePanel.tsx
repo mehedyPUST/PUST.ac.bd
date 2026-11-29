@@ -1116,7 +1116,7 @@ export function DepartmentPeoplePanel({
               {[1, 2, 3].map((row) => (
                 <div
                   key={row}
-                  className="h-12 rounded-xl bg-slate-200 dark:bg-slate-700 animate-pulse"
+                  className="h-12 rounded-xl bg-[var(--app-surface-3)] animate-pulse"
                 />
               ))}
             </div>
@@ -1352,7 +1352,7 @@ export function DepartmentPeoplePanel({
               {[1, 2, 3].map((row) => (
                 <div
                   key={row}
-                  className="h-12 rounded-xl bg-slate-200 dark:bg-slate-700 animate-pulse"
+                  className="h-12 rounded-xl bg-[var(--app-surface-3)] animate-pulse"
                 />
               ))}
             </div>
@@ -1547,7 +1547,7 @@ export function DepartmentPeoplePanel({
                       className={`px-2.5 py-1 text-xs font-medium rounded-md whitespace-nowrap shrink-0 cursor-pointer ${
                         studentStatusFilter === item.id
                           ? PORTAL_ROLE.btnPrimary
-                          : `${PORTAL_ROLE.secondary} hover:bg-emerald-50 dark:hover:bg-slate-800`
+                          : `${PORTAL_ROLE.secondary} hover:bg-[var(--app-surface-2)]`
                       }`}
                     >
                       {item.label}
@@ -1581,7 +1581,7 @@ export function DepartmentPeoplePanel({
                 {[1, 2, 3].map((row) => (
                   <div
                     key={row}
-                    className="h-12 rounded-xl bg-slate-200 dark:bg-slate-700 animate-pulse"
+                    className="h-12 rounded-xl bg-[var(--app-surface-3)] animate-pulse"
                   />
                 ))}
               </div>
@@ -1847,7 +1847,7 @@ export function DepartmentPeoplePanel({
               {[1, 2, 3].map((row) => (
                 <div
                   key={row}
-                  className="h-11 rounded-lg bg-slate-200 dark:bg-slate-700 animate-pulse"
+                  className="h-11 rounded-lg bg-[var(--app-surface-3)] animate-pulse"
                 />
               ))}
             </div>
@@ -2098,7 +2098,7 @@ export function DepartmentPeoplePanel({
                       type="checkbox"
                       checked={tMustChangePassword}
                       onChange={(e) => setTMustChangePassword(e.target.checked)}
-                      className="mt-0.5 rounded border-slate-300 dark:border-slate-600 accent-emerald-600 focus:ring-emerald-600"
+                      className="mt-0.5 rounded border-[var(--app-border-strong)] accent-[var(--app-accent)] focus:ring-[var(--app-accent)]"
                     />
                     <span>
                       Require user to change this temporary password/token from their profile on first login
@@ -2862,7 +2862,7 @@ export function DepartmentPeoplePanel({
                     type="checkbox"
                     checked={resetMustChange}
                     onChange={(e) => setResetMustChange(e.target.checked)}
-                    className="mt-0.5 rounded border-slate-300 dark:border-slate-600 accent-emerald-600 focus:ring-emerald-600"
+                    className="mt-0.5 rounded border-[var(--app-border-strong)] accent-[var(--app-accent)] focus:ring-[var(--app-accent)]"
                   />
                   <span>
                     Require user to replace this temporary credential from My Profile on next login

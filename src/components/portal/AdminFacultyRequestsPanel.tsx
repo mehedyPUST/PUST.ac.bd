@@ -422,7 +422,7 @@ export function AdminFacultyRequestsPanel({
             {[1, 2, 3].map((row) => (
               <div
                 key={row}
-                className="h-12 rounded-lg bg-slate-200 dark:bg-slate-700 animate-pulse"
+                className="h-12 rounded-lg bg-[var(--app-surface-3)] animate-pulse"
               />
             ))}
           </div>

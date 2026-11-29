@@ -1485,7 +1485,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                             type="checkbox"
                             checked={checked}
                             onChange={() => toggleStudentCourse(code)}
-                            className="mt-1 rounded border-slate-300 dark:border-slate-600 accent-emerald-600 focus:ring-emerald-600"
+                            className="mt-1 rounded border-[var(--app-border-strong)] accent-[var(--app-accent)] focus:ring-[var(--app-accent)]"
                           />
                           <div>
                             <p className={`font-mono text-xs font-semibold ${PORTAL_ROLE.secondary}`}>
@@ -2498,8 +2498,8 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                             aria-hidden="true"
                             className={`w-4 h-4 rounded border flex items-center justify-center text-[10px] font-bold shrink-0 ${
                               active
-                                ? 'bg-white text-slate-900 border-white'
-                                : 'bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-600 text-transparent'
+                                ? 'bg-white text-zinc-900 border-white'
+                                : 'bg-[var(--app-surface)] border-[var(--app-border-strong)] text-transparent'
                             }`}
                           >
                             ✓

@@ -239,7 +239,7 @@ export function DigitalDocumentModal({ doc, onClose, onOpenVerify }: DigitalDocu
       onClick={onClose}
     >
       <div
-        className={`print-only-document w-full max-w-2xl rounded-xl shadow-2xl overflow-hidden my-auto print:bg-white print:text-slate-900 print:shadow-none print:border-2 print:border-emerald-700 print:rounded-none ${PORTAL_ROLE.modal}`}
+        className={`print-only-document w-full max-w-2xl rounded-xl shadow-2xl overflow-hidden my-auto print:bg-white print:text-slate-900 print:shadow-none print:border-2 print:border-[var(--app-accent)] print:rounded-none ${PORTAL_ROLE.modal}`}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Toolbar hidden when printing */}

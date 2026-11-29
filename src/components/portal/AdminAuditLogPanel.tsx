@@ -390,7 +390,7 @@ export function AdminAuditLogPanel() {
             {[1, 2, 3, 4, 5].map((row) => (
               <div
                 key={row}
-                className="h-10 rounded-lg bg-slate-200 dark:bg-slate-700 animate-pulse"
+                className="h-10 rounded-lg bg-[var(--app-surface-3)] animate-pulse"
               />
             ))}
           </div>
