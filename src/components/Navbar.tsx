@@ -29,7 +29,7 @@ import {
   Users,
   X,
 } from 'lucide-react';
-import { DEFAULT_NAVBAR_TAGLINE, resolveContextualEditTarget } from '../lib/cmsDefaults';
+import { resolveContextualEditTarget } from '../lib/cmsDefaults';
 import { NAV_GROUPS, type AppRoute } from '../lib/routes';
 import type {
   AboutContentRecord,
@@ -111,10 +111,10 @@ function NavMenuIcon({ icon, className = 'w-3.5 h-3.5' }: { icon: NavIconKey; cl
 }
 
 const DROPDOWN_MOTION = {
-  initial: { opacity: 0, y: 6 },
-  animate: { opacity: 1, y: 0 },
-  exit: { opacity: 0, y: 4 },
-  transition: { duration: 0.16, ease: [0.16, 1, 0.3, 1] as const },
+  initial: { opacity: 0, y: 8, scale: 0.98 },
+  animate: { opacity: 1, y: 0, scale: 1 },
+  exit: { opacity: 0, y: 6, scale: 0.98 },
+  transition: { duration: 0.18, ease: [0.16, 1, 0.3, 1] as const },
 };
 
 const HOME_SUBTOPICS: Array<{
@@ -652,9 +652,6 @@ export function Navbar({
                 >
                   Pabna University of Science and Technology
                 </Link>
-                <span className="hidden md:block text-[11px] font-medium tracking-wider text-amber-300/95 leading-tight mt-0.5 truncate">
-                  {profile?.navbarTagline?.trim() || DEFAULT_NAVBAR_TAGLINE}
-                </span>
               </div>
 
               <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
@@ -670,10 +667,6 @@ export function Navbar({
                     Edit Title
                   </button>
                 )}
-
-                <div className="hidden lg:flex items-center">
-                  <ThemeSwitcher variant="header" />
-                </div>
 
                 <div className="hidden sm:block">
                   <GlobalSearchBar variant="desktop" />
@@ -764,36 +757,37 @@ export function Navbar({
                       <motion.div
                         key="desktop-menu-home"
                         {...DROPDOWN_MOTION}
-                        className="absolute left-0 top-full pt-1.5 w-[320px] z-50"
+                        className="absolute left-0 top-full pt-2 w-[320px] z-50"
                       >
-                        <div className="rounded-xl border border-stone-200/95 dark:border-zinc-800 drawer-surface-gradient shadow-[0_18px_44px_-12px_rgba(24,24,27,0.18)] dark:shadow-[0_24px_52px_-12px_rgba(0,0,0,0.72)] overflow-hidden">
-                          <div className="grad-surface-emerald border-b border-emerald-200/70 dark:border-emerald-800/40 px-4 py-3 flex items-center justify-between gap-3">
-                            <div className="min-w-0">
-                              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-emerald-700 dark:text-emerald-300 font-semibold">
+                        <div className="rounded-2xl border border-stone-200/90 dark:border-zinc-700/90 bg-white dark:bg-zinc-900 shadow-[0_8px_30px_-8px_rgba(15,23,42,0.14),0_2px_8px_-2px_rgba(15,23,42,0.06)] dark:shadow-[0_16px_40px_-10px_rgba(0,0,0,0.65),0_4px_12px_-4px_rgba(0,0,0,0.4)] overflow-hidden ring-1 ring-black/[0.03] dark:ring-white/[0.06]">
+                          <div className="relative border-b border-stone-200/80 dark:border-zinc-800 px-4 py-3.5 flex items-center justify-between gap-3 bg-gradient-to-r from-[var(--app-accent-dim)] via-transparent to-transparent">
+                            <div className="absolute left-0 top-0 bottom-0 w-1 bg-[var(--app-accent)]" />
+                            <div className="min-w-0 pl-2">
+                              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--app-accent-text)] font-semibold">
                                 {DESKTOP_MENU_META.home.eyebrow}
                               </p>
-                              <p className="font-serif text-sm font-semibold text-slate-900 dark:text-zinc-100 truncate mt-0.5">
+                              <p className="font-serif text-[0.95rem] font-semibold text-slate-900 dark:text-zinc-50 truncate mt-0.5">
                                 {DESKTOP_MENU_META.home.title}
                               </p>
                             </div>
                             <Link
                               href={DESKTOP_MENU_META.home.overviewHref}
                               onClick={() => setHoveredGroup(null)}
-                              className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300 hover:underline shrink-0"
+                              className="inline-flex items-center gap-1.5 rounded-full bg-[var(--app-accent)] text-white px-2.5 py-1 text-[11px] font-semibold hover:brightness-110 transition-all shrink-0 shadow-sm"
                             >
                               {DESKTOP_MENU_META.home.overviewLabel}
                               <ArrowRight className="w-3 h-3" />
                             </Link>
                           </div>
-                          <div className="p-2 space-y-0.5">
+                          <div className="p-2.5 space-y-1">
                             {HOME_SUBTOPICS.map((item) => (
                               <Link
                                 key={item.href}
                                 href={item.href}
                                 onClick={() => setHoveredGroup(null)}
-                                className="group flex items-start gap-2.5 rounded-lg px-2.5 py-2 text-slate-700 dark:text-zinc-300 hover:bg-black/[0.035] dark:hover:bg-white/[0.05] transition-colors"
+                                className="group flex items-start gap-2.5 rounded-xl px-2.5 py-2.5 text-slate-700 dark:text-zinc-300 hover:bg-[var(--app-accent-dim)] dark:hover:bg-white/[0.06] transition-colors"
                               >
-                                <span className="w-7 h-7 rounded-md border grad-surface-emerald flex items-center justify-center shrink-0 text-emerald-700 dark:text-emerald-300">
+                                <span className="w-8 h-8 rounded-lg border border-[var(--app-accent-border)] bg-[var(--app-accent-dim)] flex items-center justify-center shrink-0 text-[var(--app-accent-text)]">
                                   <NavMenuIcon icon={item.icon} className="w-3.5 h-3.5" />
                                 </span>
                                 <span className="min-w-0 flex-1">
@@ -851,28 +845,29 @@ export function Navbar({
                       <motion.div
                         key="desktop-menu-governance"
                         {...DROPDOWN_MOTION}
-                        className="absolute left-0 top-full pt-1.5 w-[340px] z-50"
+                        className="absolute left-0 top-full pt-2 w-[340px] z-50"
                       >
-                        <div className="rounded-xl border border-stone-200/95 dark:border-zinc-800 drawer-surface-gradient shadow-[0_18px_44px_-12px_rgba(24,24,27,0.18)] dark:shadow-[0_24px_52px_-12px_rgba(0,0,0,0.72)] overflow-hidden">
-                          <div className="grad-surface-violet border-b border-violet-200/70 dark:border-violet-800/40 px-4 py-3 flex items-center justify-between gap-3">
-                            <div className="min-w-0">
-                              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-violet-700 dark:text-violet-300 font-semibold">
+                        <div className="rounded-2xl border border-stone-200/90 dark:border-zinc-700/90 bg-white dark:bg-zinc-900 shadow-[0_8px_30px_-8px_rgba(15,23,42,0.14),0_2px_8px_-2px_rgba(15,23,42,0.06)] dark:shadow-[0_16px_40px_-10px_rgba(0,0,0,0.65),0_4px_12px_-4px_rgba(0,0,0,0.4)] overflow-hidden ring-1 ring-black/[0.03] dark:ring-white/[0.06]">
+                          <div className="relative border-b border-stone-200/80 dark:border-zinc-800 px-4 py-3.5 flex items-center justify-between gap-3 bg-gradient-to-r from-[var(--app-accent-dim)] via-transparent to-transparent">
+                            <div className="absolute left-0 top-0 bottom-0 w-1 bg-[var(--app-accent)]" />
+                            <div className="min-w-0 pl-2">
+                              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--app-accent-text)] font-semibold">
                                 {DESKTOP_MENU_META.governance.eyebrow}
                               </p>
-                              <p className="font-serif text-sm font-semibold text-slate-900 dark:text-zinc-100 truncate mt-0.5">
+                              <p className="font-serif text-[0.95rem] font-semibold text-slate-900 dark:text-zinc-50 truncate mt-0.5">
                                 {DESKTOP_MENU_META.governance.title}
                               </p>
                             </div>
                             <Link
                               href={DESKTOP_MENU_META.governance.overviewHref}
                               onClick={() => setHoveredGroup(null)}
-                              className="inline-flex items-center gap-1 text-[11px] font-semibold text-violet-700 dark:text-violet-300 hover:underline shrink-0"
+                              className="inline-flex items-center gap-1.5 rounded-full bg-[var(--app-accent)] text-white px-2.5 py-1 text-[11px] font-semibold hover:brightness-110 transition-all shrink-0 shadow-sm"
                             >
                               {DESKTOP_MENU_META.governance.overviewLabel}
                               <ArrowRight className="w-3 h-3" />
                             </Link>
                           </div>
-                          <div className="p-2 space-y-0.5">
+                          <div className="p-2.5 space-y-1">
                             {governanceGroup.items.map((item) => {
                               const isActive =
                                 route === item.route ||
@@ -887,7 +882,7 @@ export function Navbar({
                                   className={`group flex items-start gap-2.5 rounded-lg px-2.5 py-2 transition-colors ${
                                     isActive
                                       ? 'grad-surface-violet border text-violet-900 dark:text-violet-200'
-                                      : 'text-slate-700 dark:text-zinc-300 hover:bg-black/[0.035] dark:hover:bg-white/[0.05]'
+                                      : 'text-slate-700 dark:text-zinc-300 hover:bg-[var(--app-accent-dim)] dark:hover:bg-white/[0.06]'
                                   }`}
                                 >
                                   <span
@@ -961,28 +956,29 @@ export function Navbar({
                       <motion.div
                         key="desktop-menu-about"
                         {...DROPDOWN_MOTION}
-                        className="absolute left-0 top-full pt-1.5 w-[320px] z-50"
+                        className="absolute left-0 top-full pt-2 w-[320px] z-50"
                       >
-                        <div className="rounded-xl border border-stone-200/95 dark:border-zinc-800 drawer-surface-gradient shadow-[0_18px_44px_-12px_rgba(24,24,27,0.18)] dark:shadow-[0_24px_52px_-12px_rgba(0,0,0,0.72)] overflow-hidden">
-                          <div className="grad-surface-amber border-b border-amber-200/70 dark:border-amber-800/40 px-4 py-3 flex items-center justify-between gap-3">
-                            <div className="min-w-0">
-                              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-amber-800 dark:text-amber-300 font-semibold">
+                        <div className="rounded-2xl border border-stone-200/90 dark:border-zinc-700/90 bg-white dark:bg-zinc-900 shadow-[0_8px_30px_-8px_rgba(15,23,42,0.14),0_2px_8px_-2px_rgba(15,23,42,0.06)] dark:shadow-[0_16px_40px_-10px_rgba(0,0,0,0.65),0_4px_12px_-4px_rgba(0,0,0,0.4)] overflow-hidden ring-1 ring-black/[0.03] dark:ring-white/[0.06]">
+                          <div className="relative border-b border-stone-200/80 dark:border-zinc-800 px-4 py-3.5 flex items-center justify-between gap-3 bg-gradient-to-r from-[var(--app-accent-dim)] via-transparent to-transparent">
+                            <div className="absolute left-0 top-0 bottom-0 w-1 bg-[var(--app-accent)]" />
+                            <div className="min-w-0 pl-2">
+                              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--app-accent-text)] font-semibold">
                                 {DESKTOP_MENU_META.about.eyebrow}
                               </p>
-                              <p className="font-serif text-sm font-semibold text-slate-900 dark:text-zinc-100 truncate mt-0.5">
+                              <p className="font-serif text-[0.95rem] font-semibold text-slate-900 dark:text-zinc-50 truncate mt-0.5">
                                 {DESKTOP_MENU_META.about.title}
                               </p>
                             </div>
                             <Link
                               href={DESKTOP_MENU_META.about.overviewHref}
                               onClick={() => setHoveredGroup(null)}
-                              className="inline-flex items-center gap-1 text-[11px] font-semibold text-amber-800 dark:text-amber-300 hover:underline shrink-0"
+                              className="inline-flex items-center gap-1.5 rounded-full bg-[var(--app-accent)] text-white px-2.5 py-1 text-[11px] font-semibold hover:brightness-110 transition-all shrink-0 shadow-sm"
                             >
                               {DESKTOP_MENU_META.about.overviewLabel}
                               <ArrowRight className="w-3 h-3" />
                             </Link>
                           </div>
-                          <div className="p-2 space-y-0.5">
+                          <div className="p-2.5 space-y-1">
                             {aboutGroup.items.map((item) => {
                               const isActive = route === item.route;
                               const meta = ROUTE_NAV_DETAILS[item.route];
@@ -994,7 +990,7 @@ export function Navbar({
                                   className={`group flex items-start gap-2.5 rounded-lg px-2.5 py-2 transition-colors ${
                                     isActive
                                       ? 'grad-surface-amber border text-amber-900 dark:text-amber-200'
-                                      : 'text-slate-700 dark:text-zinc-300 hover:bg-black/[0.035] dark:hover:bg-white/[0.05]'
+                                      : 'text-slate-700 dark:text-zinc-300 hover:bg-[var(--app-accent-dim)] dark:hover:bg-white/[0.06]'
                                   }`}
                                 >
                                   <span className="w-7 h-7 rounded-md border grad-surface-amber flex items-center justify-center shrink-0 text-amber-800 dark:text-amber-300">
@@ -1064,16 +1060,17 @@ export function Navbar({
                       <motion.div
                         key="desktop-menu-administration"
                         {...DROPDOWN_MOTION}
-                        className="absolute left-0 lg:-left-20 xl:-left-28 top-full pt-1.5 w-[780px] xl:w-[860px] max-w-[calc(100vw-2rem)] z-50"
+                        className="absolute left-0 lg:-left-20 xl:-left-28 top-full pt-2 w-[780px] xl:w-[860px] max-w-[calc(100vw-2rem)] z-50"
                       >
-                        <div className="rounded-xl border border-stone-200/95 dark:border-zinc-800 drawer-surface-gradient shadow-[0_18px_44px_-12px_rgba(24,24,27,0.18)] dark:shadow-[0_24px_52px_-12px_rgba(0,0,0,0.72)] overflow-hidden">
-                          <div className="grad-surface-blue border-b border-blue-200/70 dark:border-blue-800/40 px-5 py-3 flex items-center justify-between gap-4">
-                            <div className="min-w-0">
-                              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-blue-700 dark:text-blue-300 font-semibold">
+                        <div className="rounded-2xl border border-stone-200/90 dark:border-zinc-700/90 bg-white dark:bg-zinc-900 shadow-[0_8px_30px_-8px_rgba(15,23,42,0.14),0_2px_8px_-2px_rgba(15,23,42,0.06)] dark:shadow-[0_16px_40px_-10px_rgba(0,0,0,0.65),0_4px_12px_-4px_rgba(0,0,0,0.4)] overflow-hidden ring-1 ring-black/[0.03] dark:ring-white/[0.06]">
+                          <div className="relative border-b border-stone-200/80 dark:border-zinc-800 px-5 py-3.5 flex items-center justify-between gap-4 bg-gradient-to-r from-[var(--app-accent-dim)] via-transparent to-transparent">
+                            <div className="absolute left-0 top-0 bottom-0 w-1 bg-[var(--app-accent)]" />
+                            <div className="min-w-0 pl-2">
+                              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--app-accent-text)] font-semibold">
                                 {DESKTOP_MENU_META.administration.eyebrow}
                               </p>
                               <div className="flex items-baseline gap-2.5 mt-0.5 flex-wrap">
-                                <p className="font-serif text-sm font-semibold text-slate-900 dark:text-zinc-100">
+                                <p className="font-serif text-[0.95rem] font-semibold text-slate-900 dark:text-zinc-50">
                                   {DESKTOP_MENU_META.administration.title}
                                 </p>
                                 <span className="text-[11px] text-slate-500 dark:text-zinc-400 truncate">
@@ -1084,7 +1081,7 @@ export function Navbar({
                             <Link
                               href={DESKTOP_MENU_META.administration.overviewHref}
                               onClick={() => setHoveredGroup(null)}
-                              className="inline-flex items-center gap-1 text-[11px] font-semibold text-blue-700 dark:text-blue-300 hover:underline shrink-0"
+                              className="inline-flex items-center gap-1.5 rounded-full bg-[var(--app-accent)] text-white px-2.5 py-1 text-[11px] font-semibold hover:brightness-110 transition-all shrink-0 shadow-sm"
                             >
                               {DESKTOP_MENU_META.administration.overviewLabel}
                               <ArrowRight className="w-3 h-3" />
@@ -1112,9 +1109,9 @@ export function Navbar({
                                   : 'text-teal-700 dark:text-teal-300';
 
                               return (
-                                <div key={wing.title} className={`min-w-0 rounded-lg border p-2.5 ${wingSurface}`}>
-                                  <div className="flex items-center gap-2 pb-2 mb-2 border-b border-black/10 dark:border-white/10">
-                                    <span className={wingText}>
+                                <div key={wing.title} className={`min-w-0 rounded-xl border p-3 ${wingSurface}`}>
+                                  <div className="flex items-center gap-2 pb-2.5 mb-2 border-b border-black/[0.08] dark:border-white/10">
+                                    <span className={`inline-flex items-center justify-center w-6 h-6 rounded-md ${wingText}`}>
                                       <NavMenuIcon icon={wing.icon} className="w-3.5 h-3.5" />
                                     </span>
                                     <span className={`font-mono text-[10px] uppercase tracking-[0.14em] font-semibold ${wingText}`}>
@@ -1229,22 +1226,23 @@ export function Navbar({
                       <motion.div
                         key="desktop-menu-academic"
                         {...DROPDOWN_MOTION}
-                        className="absolute left-0 lg:-left-16 top-full pt-1.5 w-[540px] max-w-[calc(100vw-2rem)] z-50"
+                        className="absolute left-0 lg:-left-16 top-full pt-2 w-[540px] max-w-[calc(100vw-2rem)] z-50"
                       >
-                        <div className="rounded-xl border border-stone-200/95 dark:border-zinc-800 drawer-surface-gradient shadow-[0_18px_44px_-12px_rgba(24,24,27,0.18)] dark:shadow-[0_24px_52px_-12px_rgba(0,0,0,0.72)] overflow-hidden">
-                          <div className="grad-surface-violet border-b border-violet-200/70 dark:border-violet-800/40 px-4 py-3 flex items-center justify-between gap-3">
-                            <div className="min-w-0">
-                              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-violet-700 dark:text-violet-300 font-semibold">
+                        <div className="rounded-2xl border border-stone-200/90 dark:border-zinc-700/90 bg-white dark:bg-zinc-900 shadow-[0_8px_30px_-8px_rgba(15,23,42,0.14),0_2px_8px_-2px_rgba(15,23,42,0.06)] dark:shadow-[0_16px_40px_-10px_rgba(0,0,0,0.65),0_4px_12px_-4px_rgba(0,0,0,0.4)] overflow-hidden ring-1 ring-black/[0.03] dark:ring-white/[0.06]">
+                          <div className="relative border-b border-stone-200/80 dark:border-zinc-800 px-4 py-3.5 flex items-center justify-between gap-3 bg-gradient-to-r from-[var(--app-accent-dim)] via-transparent to-transparent">
+                            <div className="absolute left-0 top-0 bottom-0 w-1 bg-[var(--app-accent)]" />
+                            <div className="min-w-0 pl-2">
+                              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--app-accent-text)] font-semibold">
                                 {DESKTOP_MENU_META.academic.eyebrow}
                               </p>
-                              <p className="font-serif text-sm font-semibold text-slate-900 dark:text-zinc-100 truncate mt-0.5">
+                              <p className="font-serif text-[0.95rem] font-semibold text-slate-900 dark:text-zinc-50 truncate mt-0.5">
                                 {DESKTOP_MENU_META.academic.title}
                               </p>
                             </div>
                             <Link
                               href={DESKTOP_MENU_META.academic.overviewHref}
                               onClick={() => setHoveredGroup(null)}
-                              className="inline-flex items-center gap-1 text-[11px] font-semibold text-violet-700 dark:text-violet-300 hover:underline shrink-0"
+                              className="inline-flex items-center gap-1.5 rounded-full bg-[var(--app-accent)] text-white px-2.5 py-1 text-[11px] font-semibold hover:brightness-110 transition-all shrink-0 shadow-sm"
                             >
                               {DESKTOP_MENU_META.academic.overviewLabel}
                               <ArrowRight className="w-3 h-3" />
@@ -1263,7 +1261,7 @@ export function Navbar({
                                   className={`group flex items-start gap-2.5 rounded-lg px-2.5 py-2 transition-colors ${
                                     isActive
                                       ? 'grad-surface-violet border text-violet-900 dark:text-violet-200'
-                                      : 'text-slate-700 dark:text-zinc-300 hover:bg-black/[0.035] dark:hover:bg-white/[0.05]'
+                                      : 'text-slate-700 dark:text-zinc-300 hover:bg-[var(--app-accent-dim)] dark:hover:bg-white/[0.06]'
                                   }`}
                                 >
                                   <span className="w-7 h-7 rounded-md border grad-surface-violet flex items-center justify-center shrink-0 text-violet-700 dark:text-violet-300">
@@ -1355,28 +1353,29 @@ export function Navbar({
                       <motion.div
                         key="desktop-menu-facilities"
                         {...DROPDOWN_MOTION}
-                        className="absolute right-0 top-full pt-1.5 w-[330px] z-50"
+                        className="absolute right-0 top-full pt-2 w-[330px] z-50"
                       >
-                        <div className="rounded-xl border border-stone-200/95 dark:border-zinc-800 drawer-surface-gradient shadow-[0_18px_44px_-12px_rgba(24,24,27,0.18)] dark:shadow-[0_24px_52px_-12px_rgba(0,0,0,0.72)] overflow-hidden">
-                          <div className="grad-surface-teal border-b border-teal-200/70 dark:border-teal-800/40 px-4 py-3 flex items-center justify-between gap-3">
-                            <div className="min-w-0">
-                              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-teal-700 dark:text-teal-300 font-semibold">
+                        <div className="rounded-2xl border border-stone-200/90 dark:border-zinc-700/90 bg-white dark:bg-zinc-900 shadow-[0_8px_30px_-8px_rgba(15,23,42,0.14),0_2px_8px_-2px_rgba(15,23,42,0.06)] dark:shadow-[0_16px_40px_-10px_rgba(0,0,0,0.65),0_4px_12px_-4px_rgba(0,0,0,0.4)] overflow-hidden ring-1 ring-black/[0.03] dark:ring-white/[0.06]">
+                          <div className="relative border-b border-stone-200/80 dark:border-zinc-800 px-4 py-3.5 flex items-center justify-between gap-3 bg-gradient-to-r from-[var(--app-accent-dim)] via-transparent to-transparent">
+                            <div className="absolute left-0 top-0 bottom-0 w-1 bg-[var(--app-accent)]" />
+                            <div className="min-w-0 pl-2">
+                              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--app-accent-text)] font-semibold">
                                 {DESKTOP_MENU_META.facilities.eyebrow}
                               </p>
-                              <p className="font-serif text-sm font-semibold text-slate-900 dark:text-zinc-100 truncate mt-0.5">
+                              <p className="font-serif text-[0.95rem] font-semibold text-slate-900 dark:text-zinc-50 truncate mt-0.5">
                                 {DESKTOP_MENU_META.facilities.title}
                               </p>
                             </div>
                             <Link
                               href={DESKTOP_MENU_META.facilities.overviewHref}
                               onClick={() => setHoveredGroup(null)}
-                              className="inline-flex items-center gap-1 text-[11px] font-semibold text-teal-700 dark:text-teal-300 hover:underline shrink-0"
+                              className="inline-flex items-center gap-1.5 rounded-full bg-[var(--app-accent)] text-white px-2.5 py-1 text-[11px] font-semibold hover:brightness-110 transition-all shrink-0 shadow-sm"
                             >
                               {DESKTOP_MENU_META.facilities.overviewLabel}
                               <ArrowRight className="w-3 h-3" />
                             </Link>
                           </div>
-                          <div className="p-2 space-y-0.5">
+                          <div className="p-2.5 space-y-1">
                             {facilitiesGroup.items.map((item) => {
                               const isActive = route === item.route;
                               const meta = ROUTE_NAV_DETAILS[item.route];
@@ -1388,7 +1387,7 @@ export function Navbar({
                                   className={`group flex items-start gap-2.5 rounded-lg px-2.5 py-2 transition-colors ${
                                     isActive
                                       ? 'grad-surface-teal border text-teal-900 dark:text-teal-200'
-                                      : 'text-slate-700 dark:text-zinc-300 hover:bg-black/[0.035] dark:hover:bg-white/[0.05]'
+                                      : 'text-slate-700 dark:text-zinc-300 hover:bg-[var(--app-accent-dim)] dark:hover:bg-white/[0.06]'
                                   }`}
                                 >
                                   <span className="w-7 h-7 rounded-md border grad-surface-teal flex items-center justify-center shrink-0 text-teal-700 dark:text-teal-300">
@@ -1458,28 +1457,29 @@ export function Navbar({
                       <motion.div
                         key="desktop-menu-notices"
                         {...DROPDOWN_MOTION}
-                        className="absolute right-0 top-full pt-1.5 w-[330px] z-50"
+                        className="absolute right-0 top-full pt-2 w-[330px] z-50"
                       >
-                        <div className="rounded-xl border border-stone-200/95 dark:border-zinc-800 drawer-surface-gradient shadow-[0_18px_44px_-12px_rgba(24,24,27,0.18)] dark:shadow-[0_24px_52px_-12px_rgba(0,0,0,0.72)] overflow-hidden">
-                          <div className="grad-surface-orange border-b border-orange-200/70 dark:border-orange-800/40 px-4 py-3 flex items-center justify-between gap-3">
-                            <div className="min-w-0">
-                              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-orange-700 dark:text-orange-300 font-semibold">
+                        <div className="rounded-2xl border border-stone-200/90 dark:border-zinc-700/90 bg-white dark:bg-zinc-900 shadow-[0_8px_30px_-8px_rgba(15,23,42,0.14),0_2px_8px_-2px_rgba(15,23,42,0.06)] dark:shadow-[0_16px_40px_-10px_rgba(0,0,0,0.65),0_4px_12px_-4px_rgba(0,0,0,0.4)] overflow-hidden ring-1 ring-black/[0.03] dark:ring-white/[0.06]">
+                          <div className="relative border-b border-stone-200/80 dark:border-zinc-800 px-4 py-3.5 flex items-center justify-between gap-3 bg-gradient-to-r from-[var(--app-accent-dim)] via-transparent to-transparent">
+                            <div className="absolute left-0 top-0 bottom-0 w-1 bg-[var(--app-accent)]" />
+                            <div className="min-w-0 pl-2">
+                              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--app-accent-text)] font-semibold">
                                 {DESKTOP_MENU_META.notices.eyebrow}
                               </p>
-                              <p className="font-serif text-sm font-semibold text-slate-900 dark:text-zinc-100 truncate mt-0.5">
+                              <p className="font-serif text-[0.95rem] font-semibold text-slate-900 dark:text-zinc-50 truncate mt-0.5">
                                 {DESKTOP_MENU_META.notices.title}
                               </p>
                             </div>
                             <Link
                               href={DESKTOP_MENU_META.notices.overviewHref}
                               onClick={() => setHoveredGroup(null)}
-                              className="inline-flex items-center gap-1 text-[11px] font-semibold text-orange-700 dark:text-orange-300 hover:underline shrink-0"
+                              className="inline-flex items-center gap-1.5 rounded-full bg-[var(--app-accent)] text-white px-2.5 py-1 text-[11px] font-semibold hover:brightness-110 transition-all shrink-0 shadow-sm"
                             >
                               {DESKTOP_MENU_META.notices.overviewLabel}
                               <ArrowRight className="w-3 h-3" />
                             </Link>
                           </div>
-                          <div className="p-2 space-y-0.5">
+                          <div className="p-2.5 space-y-1">
                             {noticesGroup.items.map((item) => {
                               const isActive = route === item.route;
                               const meta = ROUTE_NAV_DETAILS[item.route];
@@ -1491,7 +1491,7 @@ export function Navbar({
                                   className={`group flex items-start gap-2.5 rounded-lg px-2.5 py-2 transition-colors ${
                                     isActive
                                       ? 'grad-surface-orange border text-orange-900 dark:text-orange-200'
-                                      : 'text-slate-700 dark:text-zinc-300 hover:bg-black/[0.035] dark:hover:bg-white/[0.05]'
+                                      : 'text-slate-700 dark:text-zinc-300 hover:bg-[var(--app-accent-dim)] dark:hover:bg-white/[0.06]'
                                   }`}
                                 >
                                   <span className="w-7 h-7 rounded-md border grad-surface-orange flex items-center justify-center shrink-0 text-orange-700 dark:text-orange-300">
@@ -1564,28 +1564,29 @@ export function Navbar({
                       <motion.div
                         key="desktop-menu-admission"
                         {...DROPDOWN_MOTION}
-                        className="absolute right-0 top-full pt-1.5 w-[340px] z-50"
+                        className="absolute right-0 top-full pt-2 w-[340px] z-50"
                       >
-                        <div className="rounded-xl border border-stone-200/95 dark:border-zinc-800 drawer-surface-gradient shadow-[0_18px_44px_-12px_rgba(24,24,27,0.18)] dark:shadow-[0_24px_52px_-12px_rgba(0,0,0,0.72)] overflow-hidden">
-                          <div className="grad-surface-amber border-b border-amber-200/70 dark:border-amber-800/40 px-4 py-3 flex items-center justify-between gap-3">
-                            <div className="min-w-0">
-                              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-amber-800 dark:text-amber-300 font-semibold">
+                        <div className="rounded-2xl border border-stone-200/90 dark:border-zinc-700/90 bg-white dark:bg-zinc-900 shadow-[0_8px_30px_-8px_rgba(15,23,42,0.14),0_2px_8px_-2px_rgba(15,23,42,0.06)] dark:shadow-[0_16px_40px_-10px_rgba(0,0,0,0.65),0_4px_12px_-4px_rgba(0,0,0,0.4)] overflow-hidden ring-1 ring-black/[0.03] dark:ring-white/[0.06]">
+                          <div className="relative border-b border-stone-200/80 dark:border-zinc-800 px-4 py-3.5 flex items-center justify-between gap-3 bg-gradient-to-r from-[var(--app-accent-dim)] via-transparent to-transparent">
+                            <div className="absolute left-0 top-0 bottom-0 w-1 bg-[var(--app-accent)]" />
+                            <div className="min-w-0 pl-2">
+                              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--app-accent-text)] font-semibold">
                                 {DESKTOP_MENU_META.admission.eyebrow}
                               </p>
-                              <p className="font-serif text-sm font-semibold text-slate-900 dark:text-zinc-100 truncate mt-0.5">
+                              <p className="font-serif text-[0.95rem] font-semibold text-slate-900 dark:text-zinc-50 truncate mt-0.5">
                                 {DESKTOP_MENU_META.admission.title}
                               </p>
                             </div>
                             <Link
                               href={DESKTOP_MENU_META.admission.overviewHref}
                               onClick={() => setHoveredGroup(null)}
-                              className="inline-flex items-center gap-1 text-[11px] font-semibold text-amber-800 dark:text-amber-300 hover:underline shrink-0"
+                              className="inline-flex items-center gap-1.5 rounded-full bg-[var(--app-accent)] text-white px-2.5 py-1 text-[11px] font-semibold hover:brightness-110 transition-all shrink-0 shadow-sm"
                             >
                               {DESKTOP_MENU_META.admission.overviewLabel}
                               <ArrowRight className="w-3 h-3" />
                             </Link>
                           </div>
-                          <div className="p-2 space-y-0.5">
+                          <div className="p-2.5 space-y-1">
                             {admissionGroup.items.map((item) => {
                               const isActive = route === item.route;
                               const meta = ROUTE_NAV_DETAILS[item.route];
@@ -1597,7 +1598,7 @@ export function Navbar({
                                   className={`group flex items-start gap-2.5 rounded-lg px-2.5 py-2 transition-colors ${
                                     isActive
                                       ? 'grad-surface-amber border text-amber-900 dark:text-amber-200'
-                                      : 'text-slate-700 dark:text-zinc-300 hover:bg-black/[0.035] dark:hover:bg-white/[0.05]'
+                                      : 'text-slate-700 dark:text-zinc-300 hover:bg-[var(--app-accent-dim)] dark:hover:bg-white/[0.06]'
                                   }`}
                                 >
                                   <span className="w-7 h-7 rounded-md border grad-surface-amber flex items-center justify-center shrink-0 text-amber-800 dark:text-amber-300">
@@ -1874,9 +1875,6 @@ export function Navbar({
                   <div className="min-w-0">
                     <p className="font-serif text-[12px] font-medium leading-tight text-white text-left">
                       Pabna University of Science and Technology
-                    </p>
-                    <p className="text-[10.5px] text-amber-300 font-medium mt-0.5 text-left truncate">
-                      {profile?.navbarTagline?.trim() || DEFAULT_NAVBAR_TAGLINE}
                     </p>
                   </div>
                 </Link>

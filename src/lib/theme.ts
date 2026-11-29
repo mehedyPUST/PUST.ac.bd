@@ -11,17 +11,17 @@ export const APP_THEMES: ReadonlyArray<{
   {
     id: 'basic',
     label: 'Basic',
-    description: 'Heritage oxblood maroon and warm alabaster',
+    description: 'Rich oxblood, cream, gold & ink',
   },
   {
     id: 'standard',
     label: 'Standard',
-    description: 'Clean white, zinc neutral, and emerald green',
+    description: 'Deep campus green, white, charcoal & slate',
   },
   {
     id: 'dark',
     label: 'Dark',
-    description: 'Deep zinc night surface with emerald accents',
+    description: 'Deep night, mist, vivid teal & muted',
   },
 ];
 
@@ -33,9 +33,9 @@ export function parseAppTheme(value: unknown): AppTheme {
 }
 
 export function getThemeMetaColor(theme: AppTheme): string {
-  if (theme === 'basic') return '#5B0A0E';
-  if (theme === 'dark') return '#09090B';
-  return '#059669';
+  if (theme === 'basic') return '#8B1A22';
+  if (theme === 'dark') return '#0A0E14';
+  return '#006046';
 }
 
 export function applyAppTheme(theme: AppTheme): void {

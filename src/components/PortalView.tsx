@@ -531,7 +531,7 @@ export function PortalView({
     return (
       <div className="space-y-0.5">
         {!collapsed && (
-          <p className={`px-2.5 pt-0.5 pb-0.5 text-[10px] font-semibold uppercase tracking-wider text-left ${PORTAL_ROLE.onDarkMuted}`}>
+          <p className={`px-2.5 pt-1 pb-1 text-[10px] font-semibold uppercase tracking-wider text-left ${PORTAL_ROLE.secondary}`}>
             {title}
           </p>
         )}
@@ -549,7 +549,7 @@ export function PortalView({
               disabled={isLocked}
               title={collapsed ? tab.label : undefined}
               onClick={() => selectTab(tab.id)}
-              className={`w-full flex items-center gap-2.5 rounded-lg text-[13px] transition-colors text-left ${
+              className={`w-full flex items-center gap-2.5 rounded-lg text-[13px] transition-all text-left ${
                 collapsed ? 'justify-center px-1 py-1.5' : 'px-2.5 py-1.5'
               } ${
                 isActive
@@ -561,7 +561,7 @@ export function PortalView({
             >
               <Icon
                 className={`w-4 h-4 shrink-0 ${
-                  isActive ? PORTAL_ROLE.onDark : PORTAL_ROLE.onDarkMuted
+                  isActive ? 'text-[var(--app-accent-text)]' : PORTAL_ROLE.secondary
                 }`}
               />
               {!collapsed && (
@@ -586,14 +586,14 @@ export function PortalView({
     if (!user) return null;
     return (
       <div
-        className={`shrink-0 border-t border-white/15 space-y-1.5 ${
+        className={`shrink-0 border-t border-[var(--color-border-default)] space-y-1.5 ${
           collapsed ? 'p-1.5' : 'p-2'
         }`}
       >
         {/* User Profile Card (Emerald-950 elevated dark card + Violet-500 role avatar) */}
         <div
-          className={`rounded-lg ${PORTAL_ROLE.heroCard} ${
-            collapsed ? 'p-1 flex justify-center' : 'p-2 space-y-1.5'
+          className={`rounded-xl border ${PORTAL_ROLE.card} ${
+            collapsed ? 'p-1 flex justify-center' : 'p-2.5 space-y-1.5'
           }`}
         >
           <div className={`flex items-center gap-2.5 ${collapsed ? 'justify-center' : ''}`}>
@@ -608,12 +608,12 @@ export function PortalView({
             {!collapsed && (
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-1 min-w-0">
-                  <p className={`text-xs font-bold truncate text-left ${PORTAL_ROLE.onDark}`}>
+                  <p className={`text-xs font-bold truncate text-left ${PORTAL_ROLE.heading}`}>
                     {user.name}
                   </p>
                   <BadgeCheck className={`w-3.5 h-3.5 shrink-0 ${PORTAL_ROLE.iconBrand}`} />
                 </div>
-                <p className={`text-[11px] font-mono truncate text-left tabular-nums ${PORTAL_ROLE.onDarkMuted}`}>
+                <p className={`text-[11px] font-mono truncate text-left tabular-nums ${PORTAL_ROLE.secondary}`}>
                   {ROLE_LABELS[user.role]} · {user.academicId}
                 </p>
               </div>
@@ -653,29 +653,29 @@ export function PortalView({
       ref={workspaceTopRef}
       className={`portal-shell flex-1 w-full transition-colors ${PORTAL_ROLE.canvas}`}
     >
-      <div className="max-w-[1600px] mx-auto px-2.5 sm:px-3.5 pb-2.5 min-h-screen flex flex-col lg:flex-row gap-2.5 items-stretch">
+      <div className="max-w-[1600px] mx-auto px-3 sm:px-4 pb-4 min-h-screen flex flex-col lg:flex-row gap-3 items-stretch">
         {/* Left Sidebar Column (Desktop — Sticky Grid 1 & Grid 3) */}
         <div
-          className={`hidden lg:flex flex-col gap-2.5 shrink-0 transition-all duration-200 lg:sticky lg:top-0 lg:pt-2.5 lg:pb-2.5 lg:self-start lg:h-dvh ${
+          className={`hidden lg:flex flex-col gap-3 shrink-0 transition-all duration-200 lg:sticky lg:top-0 lg:pt-3 lg:pb-3 lg:self-start lg:h-dvh ${
             sidebarCollapsed ? 'w-[56px]' : 'w-[252px]'
           }`}
         >
           {/* Grid 1: Floating Brand Card (Emerald-950 elevated card) */}
           <div
             data-portal-grid="user-dashboard"
-            className={`shrink-0 rounded-lg py-2 h-[58px] flex items-center shadow-2xs ${PORTAL_ROLE.heroCard} ${
+            className={`shrink-0 rounded-2xl py-2.5 h-[60px] flex items-center border ${PORTAL_ROLE.card} ${
               sidebarCollapsed ? 'justify-center px-1.5' : 'gap-2.5 px-3'
             }`}
           >
-            <div className="w-8 h-8 rounded-md bg-white/10 border border-white/20 flex items-center justify-center shrink-0">
-              <PustCrest variant="light" size={24} />
+            <div className="w-8 h-8 rounded-lg bg-[var(--app-chip-primary-bg)] border border-[var(--app-chip-primary-border)] flex items-center justify-center shrink-0">
+              <PustCrest size={24} />
             </div>
             {!sidebarCollapsed && (
               <div className="min-w-0">
-                <p className={`text-sm font-bold leading-tight truncate text-left ${PORTAL_ROLE.onDark}`}>
+                <p className={`text-sm font-bold leading-tight truncate text-left ${PORTAL_ROLE.heading}`}>
                   PUST Portal
                 </p>
-                <p className={`text-[11px] font-semibold leading-tight truncate text-left ${PORTAL_ROLE.onDarkMuted}`}>
+                <p className={`text-[11px] font-semibold leading-tight truncate text-left ${PORTAL_ROLE.secondary}`}>
                   University Workspace
                 </p>
               </div>
@@ -686,7 +686,7 @@ export function PortalView({
           <aside
             data-portal-grid="sidebar-links"
             aria-label="Portal workspace navigation"
-            className={`relative flex-1 min-h-0 flex flex-col rounded-lg border shadow-2xs ${PORTAL_ROLE.chrome}`}
+            className={`relative flex-1 min-h-0 flex flex-col rounded-2xl border overflow-hidden ${PORTAL_ROLE.chrome}`}
           >
             {/* Floating Collapse Edge Toggle */}
             <button
@@ -736,16 +736,16 @@ export function PortalView({
                 aria-label="Mobile portal navigation"
                 className={`relative z-10 w-[280px] max-w-[85vw] h-full border-r flex flex-col shadow-xl ${PORTAL_ROLE.chrome}`}
               >
-                <div className="px-4 py-3.5 border-b border-white/15 bg-black/20 flex items-center justify-between gap-2">
+                <div className="px-4 py-3.5 border-b border-[var(--color-border-default)] bg-[var(--color-surface-subtle)] flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <div className="w-8 h-8 rounded-lg bg-white/10 border border-white/20 flex items-center justify-center shrink-0">
-                      <PustCrest variant="light" size={24} />
+                    <div className="w-8 h-8 rounded-lg bg-[var(--app-chip-primary-bg)] border border-[var(--app-chip-primary-border)] flex items-center justify-center shrink-0">
+                      <PustCrest size={24} />
                     </div>
                     <div className="min-w-0">
-                      <p className={`text-sm font-bold truncate ${PORTAL_ROLE.onDark}`}>
+                      <p className={`text-sm font-bold truncate ${PORTAL_ROLE.heading}`}>
                         PUST Portal
                       </p>
-                      <p className={`text-[11px] font-semibold ${PORTAL_ROLE.onDarkMuted}`}>
+                      <p className={`text-[11px] font-semibold ${PORTAL_ROLE.secondary}`}>
                         University Workspace
                       </p>
                     </div>
@@ -767,7 +767,6 @@ export function PortalView({
                     <p className={`text-[10px] font-mono uppercase tracking-[0.14em] ${PORTAL_ROLE.onDarkMuted}`}>
                       Color Theme
                     </p>
-                    <ThemeSwitcher variant="header" />
                   </div>
                 </nav>
 
@@ -919,7 +918,6 @@ export function PortalView({
                 )}
 
                 <div className="hidden md:flex items-center">
-                  <ThemeSwitcher variant="header" />
                 </div>
 
                 <button

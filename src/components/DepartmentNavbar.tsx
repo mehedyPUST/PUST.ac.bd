@@ -113,7 +113,7 @@ export function DepartmentNavbar({
 
           <div className="flex items-center gap-2 shrink-0">
             <div className="hidden md:flex items-center">
-              <ThemeSwitcher variant="surface" />
+              
             </div>
             {isAdmin && onToggleEditMode && (
               <AdminModeSwitch checked={editMode} onToggle={onToggleEditMode} variant="desktop" />

@@ -5,7 +5,7 @@ import { APP_THEMES, type AppTheme } from '../lib/theme';
 import { usePust } from './PustContext';
 
 interface ThemeSwitcherProps {
-  variant?: 'header' | 'surface' | 'drawer';
+  variant?: 'header' | 'surface' | 'drawer' | 'rail';
   className?: string;
 }
 
@@ -20,6 +20,45 @@ export function ThemeSwitcher({
   className = '',
 }: ThemeSwitcherProps) {
   const { theme, setTheme } = usePust();
+
+  if (variant === 'rail') {
+    return (
+      <div
+        role="group"
+        aria-label="Select application theme"
+        className={`fixed left-2 top-1/2 -translate-y-1/2 z-[60] flex flex-col items-center gap-1 p-1 rounded-2xl border border-zinc-200/90 dark:border-zinc-700/90 bg-white/95 dark:bg-zinc-900/95 shadow-[0_8px_28px_-10px_rgba(15,23,42,0.22)] dark:shadow-[0_10px_32px_-8px_rgba(0,0,0,0.55)] backdrop-blur-md ${className}`}
+      >
+        {APP_THEMES.map((option) => {
+          const Icon = getThemeIcon(option.id);
+          const active = theme === option.id;
+          return (
+            <button
+              key={option.id}
+              type="button"
+              aria-pressed={active}
+              aria-label={`${option.label} theme — ${option.description}`}
+              title={`${option.label} — ${option.description}`}
+              onClick={() => setTheme(option.id)}
+              className={`group relative w-9 h-9 inline-flex items-center justify-center rounded-xl transition-all cursor-pointer ${
+                active
+                  ? 'btn-primary-sheen text-white shadow-sm'
+                  : 'text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:text-[var(--app-accent-text)]'
+              }`}
+            >
+              <Icon className="w-4 h-4 shrink-0" strokeWidth={active ? 2.25 : 2} />
+              <span
+                role="tooltip"
+                className="pointer-events-none absolute left-full top-1/2 -translate-y-1/2 ml-2.5 whitespace-nowrap rounded-md bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 text-[11px] font-medium px-2 py-1 opacity-0 translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 group-focus-visible:opacity-100 group-focus-visible:translate-x-0 transition-all duration-150 shadow-md z-10"
+              >
+                {option.label}
+                <span className="absolute right-full top-1/2 -translate-y-1/2 border-4 border-transparent border-r-zinc-900 dark:border-r-zinc-100" />
+              </span>
+            </button>
+          );
+        })}
+      </div>
+    );
+  }
 
   if (variant === 'drawer') {
     return (
