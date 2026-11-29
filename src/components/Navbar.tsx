@@ -43,7 +43,6 @@ import type {
 import { AdminModeSwitch } from './AdminModeSwitch';
 import { GlobalSearchBar } from './GlobalSearchBar';
 import { PustCrest } from './PustCrest';
-import { PwaInstallButton } from './PwaManager';
 import { ThemeSwitcher } from './ThemeSwitcher';
 
 interface NavbarProps {
@@ -683,26 +682,7 @@ export function Navbar({
                   />
                 )}
 
-                {/* Mobile Portal CTA & Menu Trigger */}
-                <Link
-                  href={route === '/portal' ? '/' : '/portal'}
-                  onClick={() => {
-                    setHoveredGroup(null);
-                    setMobileMenuOpen(false);
-                  }}
-                  className="lg:hidden min-h-[38px] inline-flex items-center px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs font-semibold portal-surface-gradient border border-[var(--app-border-strong)] text-[var(--app-text)] hover:brightness-95 shadow-2xs transition-all whitespace-nowrap shrink-0"
-                >
-                  {route === '/portal' ? (
-                    'Public Site'
-                  ) : user ? (
-                    <>
-                      <span className="sm:hidden">Portal</span>
-                      <span className="hidden sm:inline">{`${user.name.split(' ')[0]} · Portal`}</span>
-                    </>
-                  ) : (
-                    'Portal'
-                  )}
-                </Link>
+                {/* Mobile Menu Trigger */}
                 <button
                   type="button"
                   onClick={openOrToggleMobileDrawer}
@@ -2164,7 +2144,6 @@ export function Navbar({
 
               {/* Drawer Pinned Footer Actions */}
               <div className="shrink-0 px-3.5 py-2.5 card-surface-gradient-alt border-t border-[var(--app-border)] space-y-2.5">
-                <ThemeSwitcher variant="drawer" />
                 {user?.role === 'admin' && (
                   <div className="flex items-center gap-2 pb-1">
                     {onToggleEditMode && (
@@ -2220,7 +2199,6 @@ export function Navbar({
                     ? `${user.name.split(' ')[0]} · Campus Portal`
                     : 'Digital Campus Portal'}
                 </Link>
-                <PwaInstallButton variant="drawer" allowGuideFallback />
               </div>
             </motion.aside>
           </div>
