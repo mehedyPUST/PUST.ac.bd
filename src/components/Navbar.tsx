@@ -254,7 +254,7 @@ export function Navbar({
         {/* Full-bleed upper institutional title band backdrop */}
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 top-0 bottom-0 lg:bottom-auto lg:h-[64px] xl:h-[68px] bg-gradient-to-r from-[#48070B] via-[#680B10] to-[#48070B] lg:border-b lg:border-gold-500/35"
+          className="absolute inset-x-0 top-0 bottom-0 lg:bottom-auto lg:h-[64px] xl:h-[68px] bg-gradient-to-r from-[#064E3B] via-[#047857] to-[#059669] lg:border-b lg:border-emerald-300/30"
         />
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-stretch">
@@ -388,7 +388,7 @@ export function Navbar({
                             key={item.href}
                             href={item.href}
                             onClick={() => setHoveredGroup(null)}
-                            className="block rounded-lg px-3 py-2 text-xs text-slate-700 hover:bg-[#FAF9F6] hover:text-pust-900 transition-colors"
+                            className="block rounded-lg px-3 py-2 text-xs text-slate-700 hover:bg-[#F4F4F5] hover:text-pust-900 transition-colors"
                           >
                             {item.label}
                           </Link>
@@ -431,8 +431,8 @@ export function Navbar({
                               route === item.route ||
                               (route === '/governance/university-act' &&
                                 item.route === '/governance/pust-act')
-                                ? 'bg-[#FAF9F6] text-pust-900 font-semibold'
-                                : 'text-slate-700 hover:bg-[#FAF9F6] hover:text-pust-900'
+                                ? 'bg-[#F4F4F5] text-pust-900 font-semibold'
+                                : 'text-slate-700 hover:bg-[#F4F4F5] hover:text-pust-900'
                             }`}
                           >
                             {item.label}
@@ -472,8 +472,8 @@ export function Navbar({
                             onClick={() => setHoveredGroup(null)}
                             className={`block rounded-lg px-3 py-2 text-xs transition-colors ${
                               route === item.route
-                                ? 'bg-[#FAF9F6] text-pust-900 font-semibold'
-                                : 'text-slate-700 hover:bg-[#FAF9F6] hover:text-pust-900'
+                                ? 'bg-[#F4F4F5] text-pust-900 font-semibold'
+                                : 'text-slate-700 hover:bg-[#F4F4F5] hover:text-pust-900'
                             }`}
                           >
                             {item.label}
@@ -515,8 +515,8 @@ export function Navbar({
                             onClick={() => setHoveredGroup(null)}
                             className={`block rounded-lg px-2.5 py-2 text-[11.5px] leading-snug transition-colors ${
                               route === item.route
-                                ? 'bg-[#FAF9F6] text-pust-900 font-semibold'
-                                : 'text-slate-700 hover:bg-[#FAF9F6] hover:text-pust-900'
+                                ? 'bg-[#F4F4F5] text-pust-900 font-semibold'
+                                : 'text-slate-700 hover:bg-[#F4F4F5] hover:text-pust-900'
                             }`}
                           >
                             {item.label}
@@ -558,8 +558,8 @@ export function Navbar({
                             onClick={() => setHoveredGroup(null)}
                             className={`block rounded-lg px-3 py-2 text-xs transition-colors ${
                               route === item.route
-                                ? 'bg-[#FAF9F6] text-pust-900 font-semibold'
-                                : 'text-slate-700 hover:bg-[#FAF9F6] hover:text-pust-900'
+                                ? 'bg-[#F4F4F5] text-pust-900 font-semibold'
+                                : 'text-slate-700 hover:bg-[#F4F4F5] hover:text-pust-900'
                             }`}
                           >
                             {item.label}
@@ -601,8 +601,8 @@ export function Navbar({
                             onClick={() => setHoveredGroup(null)}
                             className={`block rounded-lg px-3 py-2 text-xs transition-colors ${
                               route === item.route
-                                ? 'bg-[#FAF9F6] text-pust-900 font-semibold'
-                                : 'text-slate-700 hover:bg-[#FAF9F6] hover:text-pust-900'
+                                ? 'bg-[#F4F4F5] text-pust-900 font-semibold'
+                                : 'text-slate-700 hover:bg-[#F4F4F5] hover:text-pust-900'
                             }`}
                           >
                             {item.label}
@@ -644,8 +644,8 @@ export function Navbar({
                             onClick={() => setHoveredGroup(null)}
                             className={`block rounded-lg px-3 py-2 text-xs transition-colors ${
                               route === item.route
-                                ? 'bg-[#FAF9F6] text-pust-900 font-semibold'
-                                : 'text-slate-700 hover:bg-[#FAF9F6] hover:text-pust-900'
+                                ? 'bg-[#F4F4F5] text-pust-900 font-semibold'
+                                : 'text-slate-700 hover:bg-[#F4F4F5] hover:text-pust-900'
                             }`}
                           >
                             {item.label}
@@ -687,8 +687,8 @@ export function Navbar({
                             onClick={() => setHoveredGroup(null)}
                             className={`block rounded-lg px-3 py-2 text-xs transition-colors ${
                               route === item.route
-                                ? 'bg-[#FAF9F6] text-pust-900 font-semibold'
-                                : 'text-slate-700 hover:bg-[#FAF9F6] hover:text-pust-900'
+                                ? 'bg-[#F4F4F5] text-pust-900 font-semibold'
+                                : 'text-slate-700 hover:bg-[#F4F4F5] hover:text-pust-900'
                             }`}
                           >
                             {item.label}
@@ -928,7 +928,7 @@ export function Navbar({
               className="fixed inset-y-0 right-0 z-[56] w-[min(78vw,310px)] h-dvh bg-white border-l border-stone-200 shadow-2xl flex flex-col"
             >
               {/* Drawer Institutional Header */}
-              <div className="shrink-0 bg-gradient-to-r from-[#48070B] via-[#680B10] to-[#48070B] text-white px-3.5 py-2.5 border-b border-gold-500/35 flex items-center justify-between gap-2.5">
+              <div className="shrink-0 bg-gradient-to-r from-[#064E3B] via-[#047857] to-[#059669] text-white px-3.5 py-2.5 border-b border-emerald-300/30 flex items-center justify-between gap-2.5">
                 <Link
                   href="/"
                   onClick={() => setMobileMenuOpen(false)}
@@ -957,7 +957,7 @@ export function Navbar({
               </div>
 
               {/* Drawer Search Strip */}
-              <div className="shrink-0 relative z-30 px-3.5 py-2.5 bg-[#FAF9F6] border-b border-stone-200">
+              <div className="shrink-0 relative z-30 px-3.5 py-2.5 bg-[#F4F4F5] border-b border-stone-200">
                 <GlobalSearchBar
                   variant="mobile"
                   onActionComplete={() => setMobileMenuOpen(false)}
@@ -996,7 +996,7 @@ export function Navbar({
                     </button>
                   </div>
                   {mobileExpanded === 'home' && (
-                    <div className="pl-2.5 pr-2 py-2 space-y-1 bg-[#FAF9F6] border border-stone-200/80 rounded-lg mb-2.5">
+                    <div className="pl-2.5 pr-2 py-2 space-y-1 bg-[#F4F4F5] border border-stone-200/80 rounded-lg mb-2.5">
                       {HOME_SUBTOPICS.map((item) => (
                         <Link
                           key={item.href}
@@ -1057,7 +1057,7 @@ export function Navbar({
                         </div>
 
                         {expanded && (
-                          <div className="pl-2.5 pr-2 py-2 space-y-1 bg-[#FAF9F6] border border-stone-200/80 rounded-lg mb-2.5">
+                          <div className="pl-2.5 pr-2 py-2 space-y-1 bg-[#F4F4F5] border border-stone-200/80 rounded-lg mb-2.5">
                             {group.id === 'academic' && (
                               <button
                                 type="button"
@@ -1151,7 +1151,7 @@ export function Navbar({
                           </div>
 
                           {mobileExpanded === 'departments' && (
-                            <div className="pl-2.5 pr-2 py-2.5 space-y-3 bg-[#FAF9F6] border border-stone-200/80 rounded-lg mb-2.5">
+                            <div className="pl-2.5 pr-2 py-2.5 space-y-3 bg-[#F4F4F5] border border-stone-200/80 rounded-lg mb-2.5">
                               {groupedDepartments.map((facultyGroup) => (
                                 <div key={facultyGroup.faculty} className="space-y-1">
                                   <p className="px-2 pt-1 pb-1 text-[10px] font-mono uppercase tracking-[0.12em] text-pust-800 border-b border-stone-200 text-left">
@@ -1219,7 +1219,7 @@ export function Navbar({
               </nav>
 
               {/* Drawer Pinned Footer Actions */}
-              <div className="shrink-0 px-3.5 py-2.5 bg-[#FAF9F6] border-t border-stone-200 space-y-2">
+              <div className="shrink-0 px-3.5 py-2.5 bg-[#F4F4F5] border-t border-stone-200 space-y-2">
                 {user?.role === 'admin' && (
                   <div className="flex items-center gap-2 pb-1">
                     {onToggleEditMode && (

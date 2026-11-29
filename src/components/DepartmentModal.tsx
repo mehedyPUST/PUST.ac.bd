@@ -52,7 +52,7 @@ export function DepartmentModal({
         className="w-full max-w-2xl rounded-2xl bg-white border border-stone-200 shadow-2xl max-h-[90vh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-start justify-between gap-4 px-4 sm:px-6 py-4 sm:py-5 border-b border-stone-200 bg-[#FAF9F6]">
+        <div className="flex items-start justify-between gap-4 px-4 sm:px-6 py-4 sm:py-5 border-b border-stone-200 bg-[#F4F4F5]">
           <div>
             <p className="font-mono text-xs tracking-wider uppercase text-pust-800">
               {department.code} · {department.faculty}
@@ -80,7 +80,7 @@ export function DepartmentModal({
         <div className="p-4 sm:p-6 space-y-6">
           <p className="text-[15px] leading-relaxed text-slate-700">{department.summary}</p>
 
-          <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4 rounded-xl bg-[#FAF9F6] border border-stone-200 p-4 text-sm">
+          <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4 rounded-xl bg-[#F4F4F5] border border-stone-200 p-4 text-sm">
             <div>
               <dt className="text-xs uppercase tracking-wider text-slate-500">Established &amp; Dept Code</dt>
               <dd className="font-mono tabular-nums text-slate-900 mt-0.5 font-medium">

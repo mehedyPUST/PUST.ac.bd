@@ -2,7 +2,7 @@ import Link from 'next/link';
 
 export default function NotFound() {
   return (
-    <main className="flex-1 w-full bg-[#F8F7F4]">
+    <main className="flex-1 w-full bg-[#FAFAFA]">
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
         <div className="max-w-3xl mx-auto text-center space-y-5">
           <p className="font-mono text-xs uppercase tracking-widest text-pust-700">

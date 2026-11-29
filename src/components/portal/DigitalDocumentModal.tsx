@@ -162,7 +162,7 @@ export function DigitalDocumentModal({ doc, onClose, onOpenVerify }: DigitalDocu
             <thead><tr>${doc.tableHeaders
               .map(
                 (h) =>
-                  `<th style="text-align:left;padding:8px 10px;border:1px solid #cbd5e1;background:#6A0000;color:#ffffff;font-size:11px;text-transform:uppercase;">${escapeHtml(
+                  `<th style="text-align:left;padding:8px 10px;border:1px solid #cbd5e1;background:#059669;color:#ffffff;font-size:11px;text-transform:uppercase;">${escapeHtml(
                     h
                   )}</th>`
               )
@@ -189,20 +189,20 @@ export function DigitalDocumentModal({ doc, onClose, onOpenVerify }: DigitalDocu
   <meta charset="utf-8" />
   <title>${escapeHtml(doc.serialCode)} — ${escapeHtml(doc.title)}</title>
 </head>
-<body style="font-family:Georgia,serif;background:#f7f7f5;padding:32px;color:#0f172a;">
-  <div style="max-width:780px;margin:0 auto;background:#ffffff;border:2px solid #6A0000;padding:36px;">
-    <div style="border-bottom:2px solid #e2e8f0;padding-bottom:18px;margin-bottom:20px;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;">
+<body style="font-family:Georgia,serif;background:#fafafa;padding:32px;color:#27272a;">
+  <div style="max-width:780px;margin:0 auto;background:#ffffff;border:2px solid #059669;padding:36px;">
+    <div style="border-bottom:2px solid #e4e4e7;padding-bottom:18px;margin-bottom:20px;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;">
       <div style="display:flex;align-items:flex-start;gap:14px;">
         <img src="${origin}/assets/pust-logo.png" alt="PUST Official Logo" style="height:56px;width:auto;object-fit:contain;" />
         <div>
-          <div style="font-family:sans-serif;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#6A0000;font-weight:700;">Pabna University of Science and Technology</div>
-          <h1 style="margin:6px 0 4px;font-size:24px;color:#0f172a;">${escapeHtml(doc.title)}</h1>
-          <p style="margin:0;font-family:sans-serif;font-size:13px;color:#475569;">${escapeHtml(doc.subtitle)}</p>
+          <div style="font-family:sans-serif;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#059669;font-weight:700;">Pabna University of Science and Technology</div>
+          <h1 style="margin:6px 0 4px;font-size:24px;color:#27272a;">${escapeHtml(doc.title)}</h1>
+          <p style="margin:0;font-family:sans-serif;font-size:13px;color:#52525b;">${escapeHtml(doc.subtitle)}</p>
         </div>
       </div>
       <div style="text-align:right;font-family:monospace;font-size:12px;">
-        <div style="font-weight:700;color:#6A0000;">${escapeHtml(doc.serialCode)}</div>
-        <div style="color:#64748b;margin-top:4px;">${escapeHtml(doc.statusLabel)}</div>
+        <div style="font-weight:700;color:#059669;">${escapeHtml(doc.serialCode)}</div>
+        <div style="color:#71717a;margin-top:4px;">${escapeHtml(doc.statusLabel)}</div>
       </div>
     </div>
     <table style="width:100%;border-collapse:collapse;font-family:sans-serif;">
@@ -242,7 +242,7 @@ export function DigitalDocumentModal({ doc, onClose, onOpenVerify }: DigitalDocu
         onClick={(e) => e.stopPropagation()}
       >
         {/* Toolbar hidden when printing */}
-        <div className="print:hidden px-6 py-3.5 bg-[#FAF9F6] dark:bg-slate-800/80 border-b border-stone-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+        <div className="print:hidden px-6 py-3.5 bg-[#F4F4F5] dark:bg-slate-800/80 border-b border-stone-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2 text-xs font-medium text-pust-800 dark:text-gold-300">
             <ShieldCheck className="w-4 h-4" />
             <span>Official Verified Digital Record</span>
@@ -313,7 +313,7 @@ export function DigitalDocumentModal({ doc, onClose, onOpenVerify }: DigitalDocu
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-            <div className="p-3 rounded-lg bg-[#FAF9F6] dark:bg-slate-800/80 print:bg-[#FAF9F6] border border-stone-200 dark:border-slate-700 print:border-stone-200">
+            <div className="p-3 rounded-lg bg-[#F4F4F5] dark:bg-slate-800/80 print:bg-[#F4F4F5] border border-stone-200 dark:border-slate-700 print:border-stone-200">
               <span className="text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 print:text-slate-500">
                 Holder Name
               </span>
@@ -321,7 +321,7 @@ export function DigitalDocumentModal({ doc, onClose, onOpenVerify }: DigitalDocu
                 {doc.holderName}
               </p>
             </div>
-            <div className="p-3 rounded-lg bg-[#FAF9F6] dark:bg-slate-800/80 print:bg-[#FAF9F6] border border-stone-200 dark:border-slate-700 print:border-stone-200">
+            <div className="p-3 rounded-lg bg-[#F4F4F5] dark:bg-slate-800/80 print:bg-[#F4F4F5] border border-stone-200 dark:border-slate-700 print:border-stone-200">
               <span className="text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 print:text-slate-500">
                 Academic ID &amp; Department
               </span>
@@ -350,7 +350,7 @@ export function DigitalDocumentModal({ doc, onClose, onOpenVerify }: DigitalDocu
             <div className="rounded-lg border border-stone-200 dark:border-slate-800 print:border-stone-200 overflow-x-auto">
               <table className="w-full min-w-[460px] text-left border-collapse text-xs">
                 <thead>
-                  <tr className="bg-[#FAF9F6] dark:bg-slate-800/80 print:bg-[#FAF9F6] border-b border-stone-200 dark:border-slate-800 print:border-stone-200 text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 print:text-slate-600">
+                  <tr className="bg-[#F4F4F5] dark:bg-slate-800/80 print:bg-[#F4F4F5] border-b border-stone-200 dark:border-slate-800 print:border-stone-200 text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 print:text-slate-600">
                     {doc.tableHeaders.map((h) => (
                       <th key={h} className="px-3.5 py-2.5 font-semibold">
                         {h}

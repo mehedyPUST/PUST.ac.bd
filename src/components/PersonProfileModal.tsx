@@ -125,7 +125,7 @@ export function PersonProfileModal({
 
           {/* Quick Metrics & Contact Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="rounded-xl border border-stone-200 bg-[#FAF9F6] p-4 space-y-2.5">
+            <div className="rounded-xl border border-stone-200 bg-[#F4F4F5] p-4 space-y-2.5">
               <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500">
                 Contact &amp; Chamber
               </p>
@@ -170,7 +170,7 @@ export function PersonProfileModal({
                 )}
             </div>
 
-            <div className="rounded-xl border border-stone-200 bg-[#FAF9F6] p-4 space-y-2.5">
+            <div className="rounded-xl border border-stone-200 bg-[#F4F4F5] p-4 space-y-2.5">
               <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-500">
                 Academic Credentials
               </p>
@@ -291,7 +291,7 @@ export function PersonProfileModal({
               </h3>
               <ul className="space-y-2 text-xs text-slate-700">
                 {matchedPubs.slice(0, 6).map((pub) => (
-                  <li key={pub.id} className="p-3 rounded-lg bg-[#FAF9F6] border border-stone-200">
+                  <li key={pub.id} className="p-3 rounded-lg bg-[#F4F4F5] border border-stone-200">
                     <p className="font-medium text-slate-900">{pub.title}</p>
                     <p className="font-mono text-[11px] text-slate-500 mt-0.5 tabular-nums">
                       {pub.venue} · {pub.year}
@@ -300,7 +300,7 @@ export function PersonProfileModal({
                   </li>
                 ))}
                 {(person.journalArticles || []).slice(0, 5).map((art, idx) => (
-                  <li key={`j-${idx}`} className="p-2.5 rounded-lg bg-[#FAF9F6] border border-stone-200">
+                  <li key={`j-${idx}`} className="p-2.5 rounded-lg bg-[#F4F4F5] border border-stone-200">
                     {art}
                   </li>
                 ))}
@@ -315,7 +315,7 @@ export function PersonProfileModal({
         </div>
 
         {/* Footer Actions */}
-        <div className="px-6 py-4 border-t border-stone-200 bg-[#FAF9F6] flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <div className="px-6 py-4 border-t border-stone-200 bg-[#F4F4F5] flex flex-wrap items-center justify-between gap-2 shrink-0">
           <Link
             href={profileHref}
             onClick={onClose}

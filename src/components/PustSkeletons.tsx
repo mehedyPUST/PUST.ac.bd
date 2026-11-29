@@ -69,7 +69,7 @@ export function PageHeaderAndSectionSkeleton() {
         <Skeleton width="70%" height={16} />
       </div>
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        <div className="lg:col-span-5 bg-[#FAF9F6] rounded-2xl border border-stone-200 p-6 space-y-4">
+        <div className="lg:col-span-5 bg-[#F4F4F5] rounded-2xl border border-stone-200 p-6 space-y-4">
           <Skeleton height={240} />
           <Skeleton width="65%" height={22} />
           <Skeleton count={3} height={13} />
@@ -85,7 +85,7 @@ export function PageHeaderAndSectionSkeleton() {
 export function PortalRecordsSkeleton({ rows = 3 }: { rows?: number }) {
   return (
     <div className="space-y-4">
-      <div className="bg-[#FAF9F6] rounded-2xl border border-stone-200 p-6 space-y-3">
+      <div className="bg-[#F4F4F5] rounded-2xl border border-stone-200 p-6 space-y-3">
         <Skeleton width={160} height={12} />
         <Skeleton width="45%" height={24} />
         <Skeleton width="80%" height={14} />
@@ -107,7 +107,7 @@ export function PortalRecordsSkeleton({ rows = 3 }: { rows?: number }) {
 
 export function HeroSummarySkeleton() {
   return (
-    <div className="space-y-4 bg-[#FAF9F6] rounded-2xl border border-stone-200 p-6">
+    <div className="space-y-4 bg-[#F4F4F5] rounded-2xl border border-stone-200 p-6">
       <Skeleton width="38%" height={12} />
       <Skeleton width="76%" height={28} />
       <Skeleton count={3} height={14} />

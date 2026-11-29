@@ -21,7 +21,7 @@ export function GovernanceRouteView() {
   const { route, navigateTo } = usePust();
 
   return (
-    <main className="flex-1 w-full bg-[#F8F7F4]">
+    <main className="flex-1 w-full bg-[#FAFAFA]">
       <GovernanceSection route={route} onNavigate={navigateTo} />
     </main>
   );
@@ -31,7 +31,7 @@ export function AdministrationRouteView() {
   const { route, profile, vcProfiles, navigateTo } = usePust();
 
   return (
-    <main className="flex-1 w-full bg-[#F8F7F4]">
+    <main className="flex-1 w-full bg-[#FAFAFA]">
       <AdministrationSection
         route={route}
         profile={profile}

@@ -145,7 +145,7 @@ export function CareerView() {
     };
 
   return (
-    <main className="flex-1 bg-[#F8F7F4]">
+    <main className="flex-1 bg-[#FAFAFA]">
       <section
         ref={pageScopeRef}
         className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 space-y-12"
@@ -274,7 +274,7 @@ export function CareerView() {
                     className={`h-8 inline-flex items-center justify-center px-3 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                       filter === item.id
                         ? 'bg-pust-700 text-white'
-                        : 'text-slate-700 hover:text-slate-950 hover:bg-[#FAF9F6]'
+                        : 'text-slate-700 hover:text-slate-950 hover:bg-[#F4F4F5]'
                     }`}
                   >
                     {item.label}
@@ -331,7 +331,7 @@ export function CareerView() {
                 ref={circularListRef}
                 className="rounded-2xl border border-stone-200 bg-white overflow-hidden"
               >
-                <div className="hidden lg:grid lg:grid-cols-12 lg:gap-6 px-6 py-3 bg-[#FAF9F6] border-b border-stone-200 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 items-center">
+                <div className="hidden lg:grid lg:grid-cols-12 lg:gap-6 px-6 py-3 bg-[#F4F4F5] border-b border-stone-200 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 items-center">
                   <div className="lg:col-span-1">S.N</div>
                   <div className="lg:col-span-2">Date &amp; Track</div>
                   <div className="lg:col-span-6">Position / Circular Summary</div>
@@ -355,7 +355,7 @@ export function CareerView() {
                           }
                         }}
                         className={`w-full text-left px-5 sm:px-6 py-5 hover:bg-pust-50/55 transition-colors grid grid-cols-1 lg:grid-cols-12 gap-y-3 lg:gap-x-6 items-start group cursor-pointer ${
-                          idx % 2 === 0 ? 'bg-white' : 'bg-[#FAF9F6]'
+                          idx % 2 === 0 ? 'bg-white' : 'bg-[#F4F4F5]'
                         }`}
                       >
                         <div className="lg:col-span-1 pt-0.5 font-mono text-xs font-semibold text-slate-500 tabular-nums">
@@ -441,7 +441,7 @@ export function CareerView() {
                   delay={idx * 0.05}
                   data-gsap-career-track
                   className={`h-full rounded-2xl border border-stone-200 p-6 flex flex-col justify-between gap-4 ${
-                    isEven ? 'bg-white' : 'bg-[#FAF9F6]'
+                    isEven ? 'bg-white' : 'bg-[#F4F4F5]'
                   }`}
                 >
                   <div className="space-y-2.5">
@@ -487,7 +487,7 @@ export function CareerView() {
                   data-gsap-career-step
                   className="py-4 first:pt-1 last:pb-1 flex items-start gap-4"
                 >
-                  <span className="font-mono text-xs font-semibold text-pust-800 bg-[#FAF9F6] border border-stone-200 rounded-lg px-2.5 py-1.5 tabular-nums shrink-0 mt-0.5">
+                  <span className="font-mono text-xs font-semibold text-pust-800 bg-[#F4F4F5] border border-stone-200 rounded-lg px-2.5 py-1.5 tabular-nums shrink-0 mt-0.5">
                     {item.step}
                   </span>
                   <div className="space-y-1 min-w-0">
@@ -583,7 +583,7 @@ export function CareerView() {
               ))}
             </div>
 
-            <div className="rounded-xl bg-[#FAF9F6] border border-stone-200 p-4 space-y-2">
+            <div className="rounded-xl bg-[#F4F4F5] border border-stone-200 p-4 space-y-2">
               <p className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-700">
                 Registrar Recruitment Contact
               </p>

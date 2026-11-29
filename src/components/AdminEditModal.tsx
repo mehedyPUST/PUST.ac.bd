@@ -85,7 +85,7 @@ const UNIT_CATEGORIES: AdministrativeUnit['category'][] = [
 ];
 
 const INPUT_CLASS =
-  'w-full px-3.5 py-2 text-sm rounded-lg border border-stone-300 bg-[#FAF9F6] text-slate-900 focus:outline-none focus:border-pust-700 focus:bg-white';
+  'w-full px-3.5 py-2 text-sm rounded-lg border border-stone-300 bg-[#F4F4F5] text-slate-900 focus:outline-none focus:border-pust-700 focus:bg-white';
 const LABEL_CLASS = 'block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5';
 
 export function AdminEditModal({
@@ -918,7 +918,7 @@ export function AdminEditModal({
         className="w-full max-w-3xl rounded-2xl bg-white border border-stone-200 shadow-2xl max-h-[92vh] flex flex-col overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-start justify-between gap-3 sm:gap-4 px-4 sm:px-6 py-4 border-b border-stone-200 bg-[#FAF9F6]">
+        <div className="flex items-start justify-between gap-3 sm:gap-4 px-4 sm:px-6 py-4 border-b border-stone-200 bg-[#F4F4F5]">
           <div className="min-w-0">
             <p className="font-mono text-[11px] uppercase tracking-widest text-amber-800 font-semibold">
               Admin Edit Mode · Live CMS Editor
@@ -1160,7 +1160,7 @@ export function AdminEditModal({
                       className={`px-3 py-1.5 rounded-lg text-xs font-mono cursor-pointer border ${
                         bannerMode === 'edit' && selectedSlideId === s.id
                           ? 'bg-pust-700 text-white border-pust-700'
-                          : 'bg-[#FAF9F6] text-slate-700 border-stone-200 hover:border-pust-700'
+                          : 'bg-[#F4F4F5] text-slate-700 border-stone-200 hover:border-pust-700'
                       }`}
                     >
                       Slide {idx + 1}
@@ -1192,7 +1192,7 @@ export function AdminEditModal({
                       disabled={saving}
                       onClick={() => handleMoveBanner(-1)}
                       title="Move slide earlier"
-                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs border border-stone-300 bg-white hover:bg-[#FAF9F6] cursor-pointer"
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs border border-stone-300 bg-white hover:bg-[#F4F4F5] cursor-pointer"
                     >
                       <ArrowUp className="w-3.5 h-3.5" />
                       Earlier
@@ -1202,7 +1202,7 @@ export function AdminEditModal({
                       disabled={saving}
                       onClick={() => handleMoveBanner(1)}
                       title="Move slide later"
-                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs border border-stone-300 bg-white hover:bg-[#FAF9F6] cursor-pointer"
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs border border-stone-300 bg-white hover:bg-[#F4F4F5] cursor-pointer"
                     >
                       <ArrowDown className="w-3.5 h-3.5" />
                       Later
@@ -1390,7 +1390,7 @@ export function AdminEditModal({
                       className={`px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer border ${
                         aboutSlug === item.slug
                           ? 'bg-pust-700 text-white border-pust-700'
-                          : 'bg-[#FAF9F6] text-slate-700 border-stone-200'
+                          : 'bg-[#F4F4F5] text-slate-700 border-stone-200'
                       }`}
                     >
                       {item.label}
@@ -1835,7 +1835,7 @@ export function AdminEditModal({
                 {journalsList.map((j, idx) => (
                   <div
                     key={j.id}
-                    className="p-4 rounded-xl border border-stone-200 bg-[#FAF9F6] space-y-3"
+                    className="p-4 rounded-xl border border-stone-200 bg-[#F4F4F5] space-y-3"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="font-mono text-xs font-semibold text-pust-800">
@@ -2113,7 +2113,7 @@ export function AdminEditModal({
                       className={`px-2.5 py-1 rounded-lg text-xs cursor-pointer border ${
                         selectedOfficerIdx === idx
                           ? 'bg-pust-700 text-white border-pust-700'
-                          : 'bg-[#FAF9F6] text-slate-700 border-stone-200'
+                          : 'bg-[#F4F4F5] text-slate-700 border-stone-200'
                       }`}
                     >
                       {officer.role}
@@ -2258,7 +2258,7 @@ export function AdminEditModal({
                       className={`px-2.5 py-1 rounded-lg text-xs font-mono cursor-pointer border ${
                         selectedUnitIdx === idx
                           ? 'bg-pust-700 text-white border-pust-700'
-                          : 'bg-[#FAF9F6] text-slate-700 border-stone-200'
+                          : 'bg-[#F4F4F5] text-slate-700 border-stone-200'
                       }`}
                     >
                       {u.code}
@@ -2423,7 +2423,7 @@ export function AdminEditModal({
                 type="button"
                 onClick={onClose}
                 disabled={saving}
-                className="px-4 py-2 rounded-lg text-sm font-medium border border-stone-300 text-slate-700 hover:bg-[#FAF9F6] cursor-pointer"
+                className="px-4 py-2 rounded-lg text-sm font-medium border border-stone-300 text-slate-700 hover:bg-[#F4F4F5] cursor-pointer"
               >
                 Cancel
               </button>

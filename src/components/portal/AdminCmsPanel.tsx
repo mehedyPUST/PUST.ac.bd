@@ -804,13 +804,13 @@ export function AdminCmsPanel({
           </div>
           {(user.role === 'admin' || user.role === 'chairman') && (
             <div className="flex flex-wrap items-center gap-3 text-xs font-mono tabular-nums">
-              <div className="px-3.5 py-2 rounded-xl bg-[#F7F7F5] border border-slate-200">
+              <div className="px-3.5 py-2 rounded-xl bg-[#FAFAFA] border border-slate-200">
                 <span className="block text-[10px] uppercase tracking-wider text-slate-500">
                   Pending Approvals
                 </span>
                 <span className="text-base font-semibold text-amber-800">{pendingUsersCount}</span>
               </div>
-              <div className="px-3.5 py-2 rounded-xl bg-[#F7F7F5] border border-slate-200">
+              <div className="px-3.5 py-2 rounded-xl bg-[#FAFAFA] border border-slate-200">
                 <span className="block text-[10px] uppercase tracking-wider text-slate-500">
                   Active Tokens
                 </span>
@@ -839,7 +839,7 @@ export function AdminCmsPanel({
                   className={`px-3.5 py-2 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     active
                       ? 'border-pust-900 bg-pust-900 text-white'
-                      : 'border-slate-200 bg-[#F7F7F5] text-slate-700 hover:border-pust-700 hover:text-pust-900'
+                      : 'border-slate-200 bg-[#FAFAFA] text-slate-700 hover:border-pust-700 hover:text-pust-900'
                   }`}
                 >
                   {tab.label}
@@ -950,7 +950,7 @@ export function AdminCmsPanel({
                     value={noticeRef}
                     onChange={(e) => setNoticeRef(e.target.value)}
                     placeholder="PUST/REG/2026/..."
-                    className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-[#F7F7F5] focus:bg-white focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-[#FAFAFA] focus:bg-white focus:outline-none focus:border-pust-800"
                   />
                 </div>
                 <div>
@@ -970,7 +970,7 @@ export function AdminCmsPanel({
                         }
                       }
                     }}
-                    className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-[#F7F7F5] focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-[#FAFAFA] focus:outline-none focus:border-pust-800"
                   >
                     {['admin', 'registrar', 'vc', 'proctor', 'library', 'hall'].includes(user.role) && (
                       <option value="central">Central Notice Board</option>
@@ -990,7 +990,7 @@ export function AdminCmsPanel({
                   <select
                     value={noticeVisibility}
                     onChange={(e) => setNoticeVisibility(e.target.value as NoticeVisibility)}
-                    className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-[#F7F7F5] focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-[#FAFAFA] focus:outline-none focus:border-pust-800"
                   >
                     <option value="public">Public (Everyone)</option>
                     <option value="registered">Registered Members Only</option>
@@ -1003,7 +1003,7 @@ export function AdminCmsPanel({
                   <select
                     value={noticeCat}
                     onChange={(e) => setNoticeCat(e.target.value as NoticeCategory)}
-                    className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-[#F7F7F5] focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-[#FAFAFA] focus:outline-none focus:border-pust-800"
                   >
                     {(
                       [
@@ -1037,7 +1037,7 @@ export function AdminCmsPanel({
                     value={noticeTitle}
                     onChange={(e) => setNoticeTitle(e.target.value)}
                     placeholder="Official Circular Title"
-                    className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-[#F7F7F5] focus:bg-white focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-[#FAFAFA] focus:bg-white focus:outline-none focus:border-pust-800"
                   />
                 </div>
                 <div>
@@ -1048,7 +1048,7 @@ export function AdminCmsPanel({
                     <select
                       value={noticeDept}
                       onChange={(e) => setNoticeDept(e.target.value)}
-                      className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-[#F7F7F5] focus:outline-none focus:border-pust-800"
+                      className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-[#FAFAFA] focus:outline-none focus:border-pust-800"
                     >
                       {departments.map((d) => (
                         <option key={d.id} value={d.code}>
@@ -1065,7 +1065,7 @@ export function AdminCmsPanel({
                       value={noticeDept}
                       onChange={(e) => setNoticeDept(e.target.value)}
                       placeholder="Unit / Dept Code (e.g. REG, ADMIN, CSE)"
-                      className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-[#F7F7F5] disabled:opacity-75 focus:bg-white focus:outline-none focus:border-pust-800"
+                      className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-[#FAFAFA] disabled:opacity-75 focus:bg-white focus:outline-none focus:border-pust-800"
                     />
                   )}
                 </div>
@@ -1077,7 +1077,7 @@ export function AdminCmsPanel({
                     value={noticeTargetSession}
                     onChange={(e) => setNoticeTargetSession(e.target.value)}
                     placeholder="Optional Target Session (e.g. 2022-23)"
-                    className="px-3 py-2 text-xs rounded-lg border border-slate-300 bg-[#F7F7F5] focus:bg-white focus:outline-none focus:border-pust-800"
+                    className="px-3 py-2 text-xs rounded-lg border border-slate-300 bg-[#FAFAFA] focus:bg-white focus:outline-none focus:border-pust-800"
                   />
                   <input
                     type="text"
@@ -1085,7 +1085,7 @@ export function AdminCmsPanel({
                     value={noticeTargetCourse}
                     onChange={(e) => setNoticeTargetCourse(e.target.value)}
                     placeholder="Target Course Code (required for Course scope)"
-                    className="px-3 py-2 text-xs rounded-lg border border-slate-300 bg-[#F7F7F5] focus:bg-white focus:outline-none focus:border-pust-800"
+                    className="px-3 py-2 text-xs rounded-lg border border-slate-300 bg-[#FAFAFA] focus:bg-white focus:outline-none focus:border-pust-800"
                   />
                 </div>
               )}
@@ -1100,10 +1100,10 @@ export function AdminCmsPanel({
                   value={noticeSummary}
                   onChange={(e) => setNoticeSummary(e.target.value)}
                   placeholder="One-line executive summary shown on notice cards"
-                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-[#F7F7F5] focus:bg-white focus:outline-none focus:border-pust-800"
+                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-[#FAFAFA] focus:bg-white focus:outline-none focus:border-pust-800"
                 />
               </div>
-              <div className="rounded-xl border border-slate-200 bg-[#F7F7F5] p-4 space-y-3">
+              <div className="rounded-xl border border-slate-200 bg-[#FAFAFA] p-4 space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2.5">
                   <div>
                     <p className="font-mono text-[10px] uppercase tracking-wider text-slate-600 font-semibold">
@@ -1305,7 +1305,7 @@ export function AdminCmsPanel({
                   value={noticeBody}
                   onChange={(e) => setNoticeBody(e.target.value)}
                   placeholder="Full circular details and instructions..."
-                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-[#F7F7F5] focus:bg-white focus:outline-none focus:border-pust-800"
+                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-[#FAFAFA] focus:bg-white focus:outline-none focus:border-pust-800"
                 />
               </div>
               <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
@@ -1347,17 +1347,17 @@ export function AdminCmsPanel({
                   value={noticeFilterQuery}
                   onChange={(e) => setNoticeFilterQuery(e.target.value)}
                   placeholder="Filter by title, memo ref, or unit..."
-                  className="px-3 py-1.5 text-xs rounded-lg border border-slate-300 bg-[#F7F7F5] focus:bg-white focus:outline-none focus:border-pust-800 w-full sm:w-64"
+                  className="px-3 py-1.5 text-xs rounded-lg border border-slate-300 bg-[#FAFAFA] focus:bg-white focus:outline-none focus:border-pust-800 w-full sm:w-64"
                 />
               </div>
 
               {managedNotices.length === 0 ? (
-                <p className="text-xs text-slate-600 p-4 rounded-xl border border-slate-200 bg-[#F7F7F5]">
+                <p className="text-xs text-slate-600 p-4 rounded-xl border border-slate-200 bg-[#FAFAFA]">
                   No circulars match your current filter.
                 </p>
               ) : (
                 <div className="rounded-xl border border-slate-200 overflow-hidden text-xs max-h-[420px] overflow-y-auto overscroll-contain">
-                  <div className="hidden sm:grid sm:grid-cols-12 gap-3 px-3.5 py-2 bg-[#FAF9F6] border-b border-slate-200 font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+                  <div className="hidden sm:grid sm:grid-cols-12 gap-3 px-3.5 py-2 bg-[#F4F4F5] border-b border-slate-200 font-mono text-[10px] font-semibold uppercase tracking-wider text-slate-500">
                     <div className="sm:col-span-1">S.N</div>
                     <div className="sm:col-span-8">Circular Details</div>
                     <div className="sm:col-span-3 text-right">Actions</div>
@@ -1375,8 +1375,8 @@ export function AdminCmsPanel({
                       return (
                         <div
                           key={n.id}
-                          className={`p-3.5 grid grid-cols-1 sm:grid-cols-12 sm:items-center gap-3 hover:bg-[#F7F7F5]/60 transition-colors ${
-                            idx % 2 === 0 ? 'bg-white' : 'bg-[#FAF9F6]/60'
+                          className={`p-3.5 grid grid-cols-1 sm:grid-cols-12 sm:items-center gap-3 hover:bg-[#FAFAFA]/60 transition-colors ${
+                            idx % 2 === 0 ? 'bg-white' : 'bg-[#F4F4F5]/60'
                           }`}
                         >
                           <div className="sm:col-span-1 font-mono text-xs font-semibold text-slate-500 tabular-nums">
@@ -1475,7 +1475,7 @@ export function AdminCmsPanel({
                 value={tokName}
                 onChange={(e) => setTokName(e.target.value)}
                 placeholder="Admitted Student Name"
-                className="px-3 py-2 text-xs rounded-lg border border-slate-300 bg-[#F7F7F5] focus:bg-white focus:outline-none focus:border-pust-800"
+                className="px-3 py-2 text-xs rounded-lg border border-slate-300 bg-[#FAFAFA] focus:bg-white focus:outline-none focus:border-pust-800"
               />
               <input
                 type="email"
@@ -1483,7 +1483,7 @@ export function AdminCmsPanel({
                 value={tokEmail}
                 onChange={(e) => setTokEmail(e.target.value)}
                 placeholder="Student Email"
-                className="px-3 py-2 text-xs rounded-lg border border-slate-300 bg-[#F7F7F5] focus:bg-white focus:outline-none focus:border-pust-800"
+                className="px-3 py-2 text-xs rounded-lg border border-slate-300 bg-[#FAFAFA] focus:bg-white focus:outline-none focus:border-pust-800"
               />
               <input
                 type="tel"
@@ -1491,7 +1491,7 @@ export function AdminCmsPanel({
                 value={tokPhone}
                 onChange={(e) => setTokPhone(e.target.value)}
                 placeholder="Phone (+880...)"
-                className="px-3 py-2 text-xs rounded-lg border border-slate-300 bg-[#F7F7F5] focus:bg-white focus:outline-none focus:border-pust-800"
+                className="px-3 py-2 text-xs rounded-lg border border-slate-300 bg-[#FAFAFA] focus:bg-white focus:outline-none focus:border-pust-800"
               />
               <input
                 type="text"
@@ -1499,13 +1499,13 @@ export function AdminCmsPanel({
                 value={tokAcademicId}
                 onChange={(e) => setTokAcademicId(e.target.value)}
                 placeholder="Academic ID (e.g. 250112)"
-                className="px-3 py-2 text-xs rounded-lg border border-slate-300 bg-[#F7F7F5] focus:bg-white focus:outline-none focus:border-pust-800"
+                className="px-3 py-2 text-xs rounded-lg border border-slate-300 bg-[#FAFAFA] focus:bg-white focus:outline-none focus:border-pust-800"
               />
               <select
                 value={tokDept}
                 disabled={user.role === 'chairman'}
                 onChange={(e) => setTokDept(e.target.value)}
-                className="px-3 py-2 text-xs rounded-lg border border-slate-300 bg-[#F7F7F5] disabled:opacity-75 focus:outline-none focus:border-pust-800"
+                className="px-3 py-2 text-xs rounded-lg border border-slate-300 bg-[#FAFAFA] disabled:opacity-75 focus:outline-none focus:border-pust-800"
               >
                 {departments.map((d) => (
                   <option key={d.id} value={d.code}>
@@ -1519,12 +1519,12 @@ export function AdminCmsPanel({
                 value={tokSession}
                 onChange={(e) => setTokSession(e.target.value)}
                 placeholder="Session (e.g. 2025-26)"
-                className="px-3 py-2 text-xs rounded-lg border border-slate-300 bg-[#F7F7F5] focus:bg-white focus:outline-none focus:border-pust-800"
+                className="px-3 py-2 text-xs rounded-lg border border-slate-300 bg-[#FAFAFA] focus:bg-white focus:outline-none focus:border-pust-800"
               />
               <select
                 value={tokHall}
                 onChange={(e) => setTokHall(e.target.value)}
-                className="px-3 py-2 text-xs rounded-lg border border-slate-300 bg-[#F7F7F5] focus:outline-none focus:border-pust-800"
+                className="px-3 py-2 text-xs rounded-lg border border-slate-300 bg-[#FAFAFA] focus:outline-none focus:border-pust-800"
               >
                 {HALL_OPTIONS.map((h) => (
                   <option key={h} value={h}>
@@ -1545,7 +1545,7 @@ export function AdminCmsPanel({
                 {tokens.map((t) => (
                   <div
                     key={t.id}
-                    className="p-3 flex flex-wrap items-center justify-between gap-2 bg-[#F7F7F5]/60"
+                    className="p-3 flex flex-wrap items-center justify-between gap-2 bg-[#FAFAFA]/60"
                   >
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="font-mono font-semibold text-pust-800 tabular-nums">
@@ -1611,7 +1611,7 @@ export function AdminCmsPanel({
                     className={`px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer tabular-nums ${
                       approvalFilter === tab.id
                         ? 'border-pust-900 bg-pust-900 text-white'
-                        : 'border-slate-300 bg-[#F7F7F5] text-slate-700 hover:border-pust-700'
+                        : 'border-slate-300 bg-[#FAFAFA] text-slate-700 hover:border-pust-700'
                     }`}
                   >
                     {tab.label}
@@ -1621,7 +1621,7 @@ export function AdminCmsPanel({
             </div>
 
             {filteredUsers.length === 0 ? (
-              <p className="text-xs text-slate-600 p-4 rounded-xl border border-slate-200 bg-[#F7F7F5]">
+              <p className="text-xs text-slate-600 p-4 rounded-xl border border-slate-200 bg-[#FAFAFA]">
                 No accounts match this approval status filter.
               </p>
             ) : (
@@ -1634,7 +1634,7 @@ export function AdminCmsPanel({
                   return (
                     <div
                       key={u.id}
-                      className="p-3.5 space-y-2 bg-white hover:bg-[#F7F7F5]/60 transition-colors"
+                      className="p-3.5 space-y-2 bg-white hover:bg-[#FAFAFA]/60 transition-colors"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div>
@@ -1692,7 +1692,7 @@ export function AdminCmsPanel({
                               }))
                             }
                             placeholder="Courses (comma-separated, e.g. CSE-3201, CSE-3203)"
-                            className="px-2.5 py-2 rounded-lg border border-slate-300 bg-[#F7F7F5] w-full sm:w-auto sm:flex-1 sm:min-w-[200px] focus:bg-white focus:outline-none focus:border-pust-800"
+                            className="px-2.5 py-2 rounded-lg border border-slate-300 bg-[#FAFAFA] w-full sm:w-auto sm:flex-1 sm:min-w-[200px] focus:bg-white focus:outline-none focus:border-pust-800"
                           />
                           <input
                             type="text"
@@ -1704,7 +1704,7 @@ export function AdminCmsPanel({
                               }))
                             }
                             placeholder="Sessions (e.g. 2022-23, 2023-24)"
-                            className="px-2.5 py-2 rounded-lg border border-slate-300 bg-[#F7F7F5] w-full sm:w-52 focus:bg-white focus:outline-none focus:border-pust-800"
+                            className="px-2.5 py-2 rounded-lg border border-slate-300 bg-[#FAFAFA] w-full sm:w-52 focus:bg-white focus:outline-none focus:border-pust-800"
                           />
                           <button
                             type="button"
@@ -1756,7 +1756,7 @@ export function AdminCmsPanel({
                   setAboutTitle(found?.title || '');
                   setAboutBody(found?.body || '');
                 }}
-                className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-[#F7F7F5] focus:outline-none focus:border-pust-800"
+                className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-[#FAFAFA] focus:outline-none focus:border-pust-800"
               >
                 <option value="our-university">Our University</option>
                 <option value="history">History</option>
@@ -1768,14 +1768,14 @@ export function AdminCmsPanel({
                 required
                 value={aboutTitle}
                 onChange={(e) => setAboutTitle(e.target.value)}
-                className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-[#F7F7F5] focus:bg-white focus:outline-none focus:border-pust-800"
+                className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-[#FAFAFA] focus:bg-white focus:outline-none focus:border-pust-800"
               />
               <textarea
                 rows={4}
                 required
                 value={aboutBody}
                 onChange={(e) => setAboutBody(e.target.value)}
-                className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-[#F7F7F5] focus:bg-white focus:outline-none focus:border-pust-800"
+                className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-[#FAFAFA] focus:bg-white focus:outline-none focus:border-pust-800"
               />
               <button
                 type="submit"
@@ -1799,7 +1799,7 @@ export function AdminCmsPanel({
                   value={vcName}
                   onChange={(e) => setVcName(e.target.value)}
                   placeholder="VC Name"
-                  className="px-3 py-2 text-xs rounded-lg border border-slate-300 bg-[#F7F7F5] focus:bg-white focus:outline-none focus:border-pust-800"
+                  className="px-3 py-2 text-xs rounded-lg border border-slate-300 bg-[#FAFAFA] focus:bg-white focus:outline-none focus:border-pust-800"
                 />
                 <input
                   type="text"
@@ -1807,21 +1807,21 @@ export function AdminCmsPanel({
                   value={vcTenure}
                   onChange={(e) => setVcTenure(e.target.value)}
                   placeholder="Tenure"
-                  className="px-3 py-2 text-xs rounded-lg border border-slate-300 bg-[#F7F7F5] focus:bg-white focus:outline-none focus:border-pust-800"
+                  className="px-3 py-2 text-xs rounded-lg border border-slate-300 bg-[#FAFAFA] focus:bg-white focus:outline-none focus:border-pust-800"
                 />
                 <input
                   type="email"
                   required
                   value={vcEmail}
                   onChange={(e) => setVcEmail(e.target.value)}
-                  className="px-3 py-2 text-xs rounded-lg border border-slate-300 bg-[#F7F7F5] focus:bg-white focus:outline-none focus:border-pust-800"
+                  className="px-3 py-2 text-xs rounded-lg border border-slate-300 bg-[#FAFAFA] focus:bg-white focus:outline-none focus:border-pust-800"
                 />
                 <input
                   type="text"
                   required
                   value={vcPhone}
                   onChange={(e) => setVcPhone(e.target.value)}
-                  className="px-3 py-2 text-xs rounded-lg border border-slate-300 bg-[#F7F7F5] focus:bg-white focus:outline-none focus:border-pust-800"
+                  className="px-3 py-2 text-xs rounded-lg border border-slate-300 bg-[#FAFAFA] focus:bg-white focus:outline-none focus:border-pust-800"
                 />
               </div>
               <textarea
@@ -1829,7 +1829,7 @@ export function AdminCmsPanel({
                 required
                 value={vcMsg}
                 onChange={(e) => setVcMsg(e.target.value)}
-                className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-[#F7F7F5] focus:bg-white focus:outline-none focus:border-pust-800"
+                className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-[#FAFAFA] focus:bg-white focus:outline-none focus:border-pust-800"
               />
               <label className="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
                 <input
@@ -1859,7 +1859,7 @@ export function AdminCmsPanel({
                   Upload banner photos to ImageKit.io or add a direct image link. Multiple slides auto-slide on the homepage with captions.
                 </p>
               </div>
-              <div className="inline-flex rounded-lg border border-slate-300 bg-[#F7F7F5] p-0.5 text-[11px] font-medium shrink-0">
+              <div className="inline-flex rounded-lg border border-slate-300 bg-[#FAFAFA] p-0.5 text-[11px] font-medium shrink-0">
                 <button
                   type="button"
                   onClick={() => setBannerSourceMode('upload')}
@@ -1897,7 +1897,7 @@ export function AdminCmsPanel({
                   </label>
                   {bannerSourceMode === 'upload' ? (
                     <div className="flex items-center gap-2">
-                      <label className="flex-1 inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-lg text-xs font-medium border border-dashed border-pust-800 bg-[#F7F7F5] text-pust-900 hover:bg-pust-900 hover:text-white transition-colors cursor-pointer whitespace-nowrap">
+                      <label className="flex-1 inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-lg text-xs font-medium border border-dashed border-pust-800 bg-[#FAFAFA] text-pust-900 hover:bg-pust-900 hover:text-white transition-colors cursor-pointer whitespace-nowrap">
                         <Upload className="w-3.5 h-3.5" />
                         {uploadingBanner
                           ? 'Uploading to ImageKit...'
@@ -1920,7 +1920,7 @@ export function AdminCmsPanel({
                       value={bannerUrl}
                       onChange={(e) => setBannerUrl(e.target.value)}
                       placeholder="https://example.edu/images/campus-banner.jpg"
-                      className="w-full px-3 py-2 rounded-lg border border-slate-300 bg-[#F7F7F5] focus:bg-white focus:outline-none focus:border-pust-800"
+                      className="w-full px-3 py-2 rounded-lg border border-slate-300 bg-[#FAFAFA] focus:bg-white focus:outline-none focus:border-pust-800"
                     />
                   )}
                 </div>
@@ -1935,13 +1935,13 @@ export function AdminCmsPanel({
                     value={bannerCaption}
                     onChange={(e) => setBannerCaption(e.target.value)}
                     placeholder="e.g. Fig. 5 — Academic Building & Campus Quadrangle"
-                    className="w-full px-3 py-2 rounded-lg border border-slate-300 bg-[#F7F7F5] focus:bg-white focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 rounded-lg border border-slate-300 bg-[#FAFAFA] focus:bg-white focus:outline-none focus:border-pust-800"
                   />
                 </div>
               </div>
 
               {bannerUrl.trim() && (
-                <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-[#F7F7F5] p-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-[#FAFAFA] p-2.5">
                   {isSafeMediaUrl(bannerUrl) ? (
                     <div className="flex items-center gap-3 min-w-0 flex-1">
                       <img
@@ -1976,7 +1976,7 @@ export function AdminCmsPanel({
                   value={bannerAlt}
                   onChange={(e) => setBannerAlt(e.target.value)}
                   placeholder="Optional accessibility alt description"
-                  className="w-full sm:w-auto sm:flex-1 sm:min-w-[220px] px-3 py-2 rounded-lg border border-slate-300 bg-[#F7F7F5] focus:bg-white focus:outline-none focus:border-pust-800"
+                  className="w-full sm:w-auto sm:flex-1 sm:min-w-[220px] px-3 py-2 rounded-lg border border-slate-300 bg-[#FAFAFA] focus:bg-white focus:outline-none focus:border-pust-800"
                 />
                 <button
                   type="submit"
@@ -1990,7 +1990,7 @@ export function AdminCmsPanel({
 
             <div className="divide-y divide-slate-200 rounded-xl border border-slate-200 overflow-hidden text-xs">
               {bannerSlides.length === 0 ? (
-                <p className="p-4 text-slate-600 bg-[#F7F7F5]">
+                <p className="p-4 text-slate-600 bg-[#FAFAFA]">
                   No custom slides configured; homepage uses default institutional banner.
                 </p>
               ) : (
@@ -2022,7 +2022,7 @@ export function AdminCmsPanel({
                               [slide.id]: e.target.value,
                             }))
                           }
-                          className="w-full sm:w-auto sm:flex-1 sm:min-w-[200px] px-2.5 py-1.5 rounded-lg border border-slate-300 bg-[#F7F7F5] focus:bg-white focus:outline-none focus:border-pust-800"
+                          className="w-full sm:w-auto sm:flex-1 sm:min-w-[200px] px-2.5 py-1.5 rounded-lg border border-slate-300 bg-[#FAFAFA] focus:bg-white focus:outline-none focus:border-pust-800"
                         />
                         <button
                           type="button"
@@ -2089,7 +2089,7 @@ export function AdminCmsPanel({
                 </p>
               </div>
               {galType === 'photo' && (
-                <div className="inline-flex rounded-lg border border-slate-300 bg-[#F7F7F5] p-0.5 text-[11px] font-medium shrink-0">
+                <div className="inline-flex rounded-lg border border-slate-300 bg-[#FAFAFA] p-0.5 text-[11px] font-medium shrink-0">
                   <button
                     type="button"
                     onClick={() => setGalPhotoSourceMode('upload')}
@@ -2126,12 +2126,12 @@ export function AdminCmsPanel({
                   value={galTitle}
                   onChange={(e) => setGalTitle(e.target.value)}
                   placeholder="News / Event Title"
-                  className="sm:col-span-2 px-3 py-2 rounded-lg border border-slate-300 bg-[#F7F7F5] focus:bg-white focus:outline-none focus:border-pust-800"
+                  className="sm:col-span-2 px-3 py-2 rounded-lg border border-slate-300 bg-[#FAFAFA] focus:bg-white focus:outline-none focus:border-pust-800"
                 />
                 <select
                   value={galCat}
                   onChange={(e) => setGalCat(e.target.value as GalleryItemRecord['category'])}
-                  className="px-2.5 py-2 rounded-lg border border-slate-300 bg-[#F7F7F5] focus:outline-none focus:border-pust-800"
+                  className="px-2.5 py-2 rounded-lg border border-slate-300 bg-[#FAFAFA] focus:outline-none focus:border-pust-800"
                 >
                   <option value="Festival">Festival</option>
                   <option value="Academic Event">Academic Event</option>
@@ -2149,7 +2149,7 @@ export function AdminCmsPanel({
                       setGalUrl('https://i.ibb.co.com/chBZ45sr/pust-campus-hero-1795431408503.jpg');
                     }
                   }}
-                  className="px-2.5 py-2 rounded-lg border border-slate-300 bg-[#F7F7F5] focus:outline-none focus:border-pust-800"
+                  className="px-2.5 py-2 rounded-lg border border-slate-300 bg-[#FAFAFA] focus:outline-none focus:border-pust-800"
                 >
                   <option value="photo">Photo</option>
                   <option value="video">YouTube Video</option>
@@ -2158,7 +2158,7 @@ export function AdminCmsPanel({
                   value={galVisibility}
                   onChange={(e) => setGalVisibility(e.target.value as 'public' | 'registered')}
                   aria-label="News and Events Privacy"
-                  className="px-2.5 py-2 rounded-lg border border-slate-300 bg-[#F7F7F5] focus:outline-none focus:border-pust-800"
+                  className="px-2.5 py-2 rounded-lg border border-slate-300 bg-[#FAFAFA] focus:outline-none focus:border-pust-800"
                 >
                   <option value="public">Public (Everyone)</option>
                   <option value="registered">Registered Users Only</option>
@@ -2167,7 +2167,7 @@ export function AdminCmsPanel({
 
               <div className="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center">
                 {galType === 'photo' && galPhotoSourceMode === 'upload' ? (
-                  <label className="sm:col-span-5 inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-lg text-xs font-medium border border-dashed border-pust-800 bg-[#F7F7F5] text-pust-900 hover:bg-pust-900 hover:text-white transition-colors cursor-pointer whitespace-nowrap">
+                  <label className="sm:col-span-5 inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-lg text-xs font-medium border border-dashed border-pust-800 bg-[#FAFAFA] text-pust-900 hover:bg-pust-900 hover:text-white transition-colors cursor-pointer whitespace-nowrap">
                     <Upload className="w-3.5 h-3.5" />
                     {uploadingGalleryPhoto ? 'Uploading Photo...' : 'Upload Photo to ImageKit.io'}
                     <input
@@ -2189,7 +2189,7 @@ export function AdminCmsPanel({
                         ? 'YouTube Link (https://www.youtube.com/watch?v=... or https://youtu.be/...)'
                         : 'https://example.edu/images/event-photo.jpg'
                     }
-                    className="sm:col-span-5 px-3 py-2 rounded-lg border border-slate-300 bg-[#F7F7F5] focus:bg-white focus:outline-none focus:border-pust-800"
+                    className="sm:col-span-5 px-3 py-2 rounded-lg border border-slate-300 bg-[#FAFAFA] focus:bg-white focus:outline-none focus:border-pust-800"
                   />
                 )}
                 <input
@@ -2198,18 +2198,18 @@ export function AdminCmsPanel({
                   value={galDesc}
                   onChange={(e) => setGalDesc(e.target.value)}
                   placeholder="Event summary / description"
-                  className="sm:col-span-5 px-3 py-2 rounded-lg border border-slate-300 bg-[#F7F7F5] focus:bg-white focus:outline-none focus:border-pust-800"
+                  className="sm:col-span-5 px-3 py-2 rounded-lg border border-slate-300 bg-[#FAFAFA] focus:bg-white focus:outline-none focus:border-pust-800"
                 />
                 <input
                   type="date"
                   value={galDate}
                   onChange={(e) => setGalDate(e.target.value)}
-                  className="sm:col-span-2 px-2.5 py-2 rounded-lg border border-slate-300 bg-[#F7F7F5] focus:outline-none focus:border-pust-800"
+                  className="sm:col-span-2 px-2.5 py-2 rounded-lg border border-slate-300 bg-[#FAFAFA] focus:outline-none focus:border-pust-800"
                 />
               </div>
 
               {galType === 'photo' && galUrl.trim() && (
-                <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-[#F7F7F5] p-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-[#FAFAFA] p-2.5">
                   {isSafeMediaUrl(galUrl) ? (
                     <div className="flex items-center gap-3 min-w-0 flex-1">
                       <img
@@ -2319,7 +2319,7 @@ export function AdminCmsPanel({
                             setError(err instanceof Error ? err.message : 'Unable to update gallery visibility.');
                           }
                         }}
-                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-[#F7F7F5] text-slate-800 hover:border-pust-800 hover:text-pust-900 cursor-pointer whitespace-nowrap"
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-[#FAFAFA] text-slate-800 hover:border-pust-800 hover:text-pust-900 cursor-pointer whitespace-nowrap"
                       >
                         <Lock className="w-3 h-3" />
                         {isRegisteredOnly ? 'Make Public' : 'Set Reg. Only'}
@@ -2377,7 +2377,7 @@ export function AdminCmsPanel({
                   className={`px-3.5 py-1.5 font-medium rounded-lg cursor-pointer whitespace-nowrap shrink-0 ${
                     g.enabled
                       ? 'bg-pust-900 text-white hover:bg-pust-950'
-                      : 'bg-[#F7F7F5] border border-slate-300 text-slate-700 hover:border-slate-400'
+                      : 'bg-[#FAFAFA] border border-slate-300 text-slate-700 hover:border-slate-400'
                   }`}
                 >
                   {g.enabled ? 'Enabled' : 'Disabled'}
@@ -2398,7 +2398,7 @@ export function AdminCmsPanel({
                     certificateFeeBdt: Number(e.target.value),
                   }))
                 }
-                className="w-full px-3 py-2 rounded-lg border border-slate-300 bg-[#F7F7F5] tabular-nums focus:bg-white focus:outline-none focus:border-pust-800"
+                className="w-full px-3 py-2 rounded-lg border border-slate-300 bg-[#FAFAFA] tabular-nums focus:bg-white focus:outline-none focus:border-pust-800"
               />
             </div>
             <div>
@@ -2412,7 +2412,7 @@ export function AdminCmsPanel({
                     defaultExamFeeBdt: Number(e.target.value),
                   }))
                 }
-                className="w-full px-3 py-2 rounded-lg border border-slate-300 bg-[#F7F7F5] tabular-nums focus:bg-white focus:outline-none focus:border-pust-800"
+                className="w-full px-3 py-2 rounded-lg border border-slate-300 bg-[#FAFAFA] tabular-nums focus:bg-white focus:outline-none focus:border-pust-800"
               />
             </div>
             <button
@@ -2450,7 +2450,7 @@ export function AdminCmsPanel({
                         className={`px-2.5 py-1 text-[11px] font-medium rounded-lg border cursor-pointer whitespace-nowrap shrink-0 ${
                           inquiryFilter === tab.id
                             ? 'border-pust-900 bg-pust-900 text-white'
-                            : 'border-slate-300 bg-[#F7F7F5] text-slate-700 hover:border-pust-700'
+                            : 'border-slate-300 bg-[#FAFAFA] text-slate-700 hover:border-pust-700'
                         }`}
                       >
                         {tab.label}
@@ -2508,7 +2508,7 @@ export function AdminCmsPanel({
                                 }))
                               }
                               placeholder="Official response / applicant guidance..."
-                              className="flex-1 px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 bg-[#F7F7F5] focus:bg-white focus:outline-none focus:border-pust-800"
+                              className="flex-1 px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 bg-[#FAFAFA] focus:bg-white focus:outline-none focus:border-pust-800"
                             />
                             <button
                               type="button"

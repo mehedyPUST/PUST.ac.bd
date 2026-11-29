@@ -596,7 +596,7 @@ export function PortalView({
                   ? 'bg-pust-50 dark:bg-pust-950/65 border border-pust-200 dark:border-pust-800/75 text-pust-800 dark:text-pust-100 font-semibold cursor-pointer'
                   : isLocked
                   ? 'border border-transparent text-slate-400 dark:text-slate-600 opacity-60 cursor-not-allowed'
-                  : 'border border-transparent text-slate-700 dark:text-slate-300 hover:bg-[#F8F7F4] dark:hover:bg-slate-800/70 hover:text-slate-950 dark:hover:text-white font-medium cursor-pointer'
+                  : 'border border-transparent text-slate-700 dark:text-slate-300 hover:bg-[#FAFAFA] dark:hover:bg-slate-800/70 hover:text-slate-950 dark:hover:text-white font-medium cursor-pointer'
               }`}
             >
               <Icon className={`w-4 h-4 shrink-0 ${iconTone}`} />
@@ -628,7 +628,7 @@ export function PortalView({
       >
         {/* User Profile Card */}
         <div
-          className={`rounded-lg border border-stone-200 dark:border-slate-800 bg-[#FAF9F6] dark:bg-slate-900 ${
+          className={`rounded-lg border border-stone-200 dark:border-slate-800 bg-[#F4F4F5] dark:bg-slate-900 ${
             collapsed ? 'p-1 flex justify-center' : 'p-1.5 space-y-1.5'
           }`}
         >
@@ -678,7 +678,7 @@ export function PortalView({
           onClick={togglePortalDark}
           className={`w-full rounded-lg border border-stone-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-1.5 flex items-center ${
             collapsed ? 'justify-center px-1' : 'justify-between px-3'
-          } gap-2 hover:bg-[#FAF9F6] dark:hover:bg-slate-800 transition-colors cursor-pointer`}
+          } gap-2 hover:bg-[#F4F4F5] dark:hover:bg-slate-800 transition-colors cursor-pointer`}
         >
           <span className="flex items-center gap-2 text-xs font-medium text-slate-700 dark:text-slate-200">
             {portalDark ? (
@@ -719,7 +719,7 @@ export function PortalView({
   return (
     <section
       ref={workspaceTopRef}
-      className={`portal-shell flex-1 w-full bg-[#F8F7F4] dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors ${
+      className={`portal-shell flex-1 w-full bg-[#FAFAFA] dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors ${
         portalDark ? 'dark' : ''
       }`}
     >
@@ -844,7 +844,7 @@ export function PortalView({
         {/* Right Workspace Column */}
         <div className="flex-1 min-w-0 flex flex-col">
           {/* Grid 2: Sticky Navbar Wrapper with Opaque Top Backdrop Mask */}
-          <div className="sticky top-0 z-30 pt-2.5 pb-2.5 bg-[#F8F7F4] dark:bg-slate-950">
+          <div className="sticky top-0 z-30 pt-2.5 pb-2.5 bg-[#FAFAFA] dark:bg-slate-950">
             <header
               data-portal-grid="university-name"
               className="rounded-lg border border-stone-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3.5 sm:px-4 py-2 min-h-[58px] flex items-center justify-between gap-2.5"
@@ -855,7 +855,7 @@ export function PortalView({
                 type="button"
                 onClick={() => setMobileMenuOpen(true)}
                 aria-label="Open portal navigation menu"
-                className="lg:hidden h-8.5 w-8.5 inline-flex items-center justify-center rounded-md border border-stone-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-[#FAF9F6] cursor-pointer shrink-0"
+                className="lg:hidden h-8.5 w-8.5 inline-flex items-center justify-center rounded-md border border-stone-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-[#F4F4F5] cursor-pointer shrink-0"
               >
                 <Menu className="w-4 h-4" />
               </button>
@@ -876,7 +876,7 @@ export function PortalView({
               <button
                 type="button"
                 onClick={onBackToSite}
-                className="h-8.5 inline-flex items-center gap-1.5 px-2.5 rounded-md border border-stone-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-stone-300 hover:bg-[#FAF9F6] dark:hover:bg-slate-700 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className="h-8.5 inline-flex items-center gap-1.5 px-2.5 rounded-md border border-stone-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-stone-300 hover:bg-[#F4F4F5] dark:hover:bg-slate-700 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <Home className="w-3.5 h-3.5 text-slate-500 dark:text-slate-300" />
                 <span>Home</span>
@@ -902,7 +902,7 @@ export function PortalView({
                   onClick={() => setNotificationsOpen((v) => !v)}
                   aria-label="Toggle targeted circulars"
                   aria-expanded={notificationsOpen}
-                  className="relative h-8.5 w-8.5 inline-flex items-center justify-center rounded-md border border-stone-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-[#FAF9F6] dark:hover:bg-slate-700 transition-colors cursor-pointer shrink-0"
+                  className="relative h-8.5 w-8.5 inline-flex items-center justify-center rounded-md border border-stone-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-[#F4F4F5] dark:hover:bg-slate-700 transition-colors cursor-pointer shrink-0"
                 >
                   <Bell className="w-4 h-4" />
                   {targetedNotifications.length > 0 && (
@@ -936,7 +936,7 @@ export function PortalView({
                               setNotificationsOpen(false);
                               setActiveNotice(n);
                             }}
-                            className="w-full text-left px-4 py-2.5 hover:bg-[#FAF9F6] dark:hover:bg-slate-800 transition-colors cursor-pointer space-y-0.5"
+                            className="w-full text-left px-4 py-2.5 hover:bg-[#F4F4F5] dark:hover:bg-slate-800 transition-colors cursor-pointer space-y-0.5"
                           >
                             <p className="text-xs font-semibold text-slate-900 dark:text-slate-100 line-clamp-1">
                               {n.title}
@@ -985,7 +985,7 @@ export function PortalView({
                 type="button"
                 onClick={togglePortalDark}
                 aria-label={portalDark ? 'Switch to light mode' : 'Switch to dark mode'}
-                className="h-8.5 w-8.5 inline-flex items-center justify-center rounded-md border border-stone-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-[#FAF9F6] dark:hover:bg-slate-700 transition-colors cursor-pointer shrink-0"
+                className="h-8.5 w-8.5 inline-flex items-center justify-center rounded-md border border-stone-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-[#F4F4F5] dark:hover:bg-slate-700 transition-colors cursor-pointer shrink-0"
               >
                 {portalDark ? (
                   <Sun className="w-4 h-4 text-gold-400" />
@@ -999,7 +999,7 @@ export function PortalView({
                 onClick={() => void handleRefreshWorkspace()}
                 disabled={refreshingWorkspace}
                 aria-label="Refresh portal data"
-                className="h-8.5 w-8.5 inline-flex items-center justify-center rounded-md border border-stone-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-[#FAF9F6] dark:hover:bg-slate-700 transition-colors cursor-pointer shrink-0 disabled:opacity-60"
+                className="h-8.5 w-8.5 inline-flex items-center justify-center rounded-md border border-stone-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-[#F4F4F5] dark:hover:bg-slate-700 transition-colors cursor-pointer shrink-0 disabled:opacity-60"
               >
                 <RefreshCw
                   className={`w-4 h-4 ${refreshingWorkspace ? 'animate-spin' : ''}`}

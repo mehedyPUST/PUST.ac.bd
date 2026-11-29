@@ -92,7 +92,7 @@ export function AcademicsShowcase({
               {profile?.facultiesCount ?? displayFaculties.length}
             </p>
           </div>
-          <div className="p-4 rounded-xl border border-stone-200 bg-[#FAF9F6]">
+          <div className="p-4 rounded-xl border border-stone-200 bg-[#F4F4F5]">
             <p className="font-mono text-[11px] uppercase tracking-wider text-slate-500">
               Departments
             </p>
@@ -108,7 +108,7 @@ export function AcademicsShowcase({
               {resolved.academicExtras.degreePrograms.length}
             </p>
           </div>
-          <div className="p-4 rounded-xl border border-stone-200 bg-[#FAF9F6]">
+          <div className="p-4 rounded-xl border border-stone-200 bg-[#F4F4F5]">
             <p className="font-mono text-[11px] uppercase tracking-wider text-slate-500">
               Faculty Members
             </p>
@@ -129,7 +129,7 @@ export function AcademicsShowcase({
               value={deptQuery}
               onChange={(e) => onDeptQueryChange(e.target.value)}
               placeholder="Search department code, name, or chairman..."
-              className="w-full pl-9 pr-3 py-2 text-xs sm:text-sm rounded-lg border border-stone-300 bg-[#FAF9F6] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-700"
+              className="w-full pl-9 pr-3 py-2 text-xs sm:text-sm rounded-lg border border-stone-300 bg-[#F4F4F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-700"
             />
           </div>
           <EditTriggerButton
@@ -146,7 +146,7 @@ export function AcademicsShowcase({
             className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors cursor-pointer whitespace-nowrap ${
               selectedFaculty === 'All'
                 ? 'bg-pust-700 text-white border-pust-700'
-                : 'bg-[#FAF9F6] text-slate-700 border-stone-200 hover:border-pust-700'
+                : 'bg-[#F4F4F5] text-slate-700 border-stone-200 hover:border-pust-700'
             }`}
           >
             All Faculties ({departments.length})
@@ -162,7 +162,7 @@ export function AcademicsShowcase({
                 className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors cursor-pointer whitespace-nowrap ${
                   active
                     ? 'bg-pust-700 text-white border-pust-700'
-                    : 'bg-[#FAF9F6] text-slate-700 border-stone-200 hover:border-pust-700'
+                    : 'bg-[#F4F4F5] text-slate-700 border-stone-200 hover:border-pust-700'
                 }`}
               >
                 {shortLabel}
@@ -198,7 +198,7 @@ export function AcademicsShowcase({
           ))}
         </div>
       ) : groupedByFaculty.length === 0 ? (
-        <div className="p-8 rounded-2xl border border-stone-200 bg-[#FAF9F6] text-center text-sm text-slate-600">
+        <div className="p-8 rounded-2xl border border-stone-200 bg-[#F4F4F5] text-center text-sm text-slate-600">
           No departments matched your filter criteria.
         </div>
       ) : (
@@ -225,7 +225,7 @@ export function AcademicsShowcase({
                       key={dept.id}
                       delay={idx * 0.03}
                       className={`rounded-2xl border border-stone-200 hover:border-pust-700/50 transition-colors overflow-hidden flex flex-col justify-between ${
-                        isEven ? 'bg-white' : 'bg-[#FAF9F6]'
+                        isEven ? 'bg-white' : 'bg-[#F4F4F5]'
                       }`}
                     >
                       <div>

@@ -148,7 +148,7 @@ export function VerifyPage({ onNavigate }: { onNavigate?: (route: string) => voi
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Enter serial (e.g. PUST-CERT-CSE-2026A1 or PUST-RCPT-2026-091)"
-              className="w-full pl-10 pr-4 py-3 text-sm font-mono rounded-lg border border-stone-300 bg-[#FAF9F6] focus:bg-white text-slate-950 placeholder:font-sans placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-pust-600/20 focus:border-pust-700"
+              className="w-full pl-10 pr-4 py-3 text-sm font-mono rounded-lg border border-stone-300 bg-[#F4F4F5] focus:bg-white text-slate-950 placeholder:font-sans placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-pust-600/20 focus:border-pust-700"
             />
           </div>
           <button
@@ -175,7 +175,7 @@ export function VerifyPage({ onNavigate }: { onNavigate?: (route: string) => voi
                     setQuery(item.code);
                     runVerification(item.code);
                   }}
-                  className="text-left px-3 py-1.5 rounded-lg border border-stone-200 bg-[#FAF9F6] hover:border-pust-700/50 hover:bg-white transition-colors cursor-pointer"
+                  className="text-left px-3 py-1.5 rounded-lg border border-stone-200 bg-[#F4F4F5] hover:border-pust-700/50 hover:bg-white transition-colors cursor-pointer"
                 >
                   <span className="block text-[11px] font-medium text-stone-600">{item.label}</span>
                   <span className="font-mono text-xs font-semibold text-pust-800">{item.code}</span>
@@ -281,7 +281,7 @@ export function VerifyPage({ onNavigate }: { onNavigate?: (route: string) => voi
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-px bg-stone-200 rounded-xl border border-stone-200 overflow-hidden">
-              <div className="p-4 bg-[#FAF9F6]">
+              <div className="p-4 bg-[#F4F4F5]">
                 <p className="font-mono text-[11px] font-medium uppercase tracking-wider text-stone-500 text-left">
                   Holder Name
                 </p>
@@ -289,7 +289,7 @@ export function VerifyPage({ onNavigate }: { onNavigate?: (route: string) => voi
                   {result.holderName}
                 </p>
               </div>
-              <div className="p-4 bg-[#FAF9F6]">
+              <div className="p-4 bg-[#F4F4F5]">
                 <p className="font-mono text-[11px] font-medium uppercase tracking-wider text-stone-500 text-left">
                   Academic ID
                 </p>
@@ -297,7 +297,7 @@ export function VerifyPage({ onNavigate }: { onNavigate?: (route: string) => voi
                   {result.academicId}
                 </p>
               </div>
-              <div className="p-4 bg-[#FAF9F6]">
+              <div className="p-4 bg-[#F4F4F5]">
                 <p className="font-mono text-[11px] font-medium uppercase tracking-wider text-stone-500 text-left">
                   Department / Session
                 </p>
@@ -320,7 +320,7 @@ export function VerifyPage({ onNavigate }: { onNavigate?: (route: string) => voi
                   </span>
                 </div>
               ))}
-              <div className="px-4 py-3 flex flex-wrap items-center justify-between gap-4 text-xs bg-[#FAF9F6]">
+              <div className="px-4 py-3 flex flex-wrap items-center justify-between gap-4 text-xs bg-[#F4F4F5]">
                 <span className="text-slate-600 font-medium">Integrity Digest</span>
                 <div className="flex items-center gap-2">
                   <span className="font-mono text-pust-900 font-medium break-all">

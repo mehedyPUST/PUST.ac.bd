@@ -687,7 +687,7 @@ export function TeacherProfilePanel({
         !isEditing &&
         (browseDirectoryWhenUnclaimed || pendingRequest?.requestType !== 'create_new') && (
         <div className="bg-white dark:bg-slate-900 rounded-lg border border-stone-200 dark:border-slate-800 border-t-2 border-t-pust-700 overflow-hidden">
-          <div className="bg-[#FAF9F6] dark:bg-slate-800/80 border-b border-stone-200 dark:border-slate-800 px-5 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+          <div className="bg-[#F4F4F5] dark:bg-slate-800/80 border-b border-stone-200 dark:border-slate-800 px-5 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2 text-xs font-mono text-pust-800 dark:text-gold-300 font-semibold">
               <Building2 className="w-3.5 h-3.5 shrink-0" />
               <span>
@@ -730,7 +730,7 @@ export function TeacherProfilePanel({
               </p>
             </div>
 
-            <div className="rounded-lg border border-stone-200 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800/70 px-4 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="rounded-lg border border-stone-200 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800/70 px-4 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="space-y-0.5">
                 <p className="text-xs font-semibold text-slate-900 dark:text-slate-100">
                   Not listed in the {user.departmentCode} directory?
@@ -759,7 +759,7 @@ export function TeacherProfilePanel({
                     value={directorySearch}
                     onChange={(e) => setDirectorySearch(e.target.value)}
                     placeholder={`Search ${user.departmentCode} faculty by name, designation, or email...`}
-                    className="w-full h-9 pl-9 pr-3 text-xs rounded-lg border border-stone-300 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:border-pust-700 dark:focus:border-gold-400"
+                    className="w-full h-9 pl-9 pr-3 text-xs rounded-lg border border-stone-300 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:border-pust-700 dark:focus:border-gold-400"
                   />
                 </div>
                 <span className="font-mono text-xs text-slate-500 dark:text-slate-400 tabular-nums">
@@ -777,7 +777,7 @@ export function TeacherProfilePanel({
                 ))}
               </div>
             ) : directoryEntries.length === 0 ? (
-              <div className="rounded-lg border border-stone-200 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800/60 p-6 text-center space-y-2">
+              <div className="rounded-lg border border-stone-200 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800/60 p-6 text-center space-y-2">
                 <p className="text-sm font-medium text-slate-900 dark:text-slate-100">
                   No matching faculty entries found in {user.departmentCode}
                 </p>
@@ -797,7 +797,7 @@ export function TeacherProfilePanel({
               <div className="overflow-x-auto rounded-lg border border-stone-200 dark:border-slate-700">
                 <table className="w-full text-left border-collapse text-xs">
                   <thead>
-                    <tr className="bg-[#FAF9F6] dark:bg-slate-800/80 border-b border-stone-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-semibold">
+                    <tr className="bg-[#F4F4F5] dark:bg-slate-800/80 border-b border-stone-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-semibold">
                       <th className="py-2.5 px-3 w-12 font-mono">S.N</th>
                       <th className="py-2.5 px-3">Faculty Member</th>
                       <th className="py-2.5 px-3">Designation &amp; Group</th>
@@ -819,7 +819,7 @@ export function TeacherProfilePanel({
                           className={
                             idx % 2 === 0
                               ? 'bg-white dark:bg-slate-900'
-                              : 'bg-[#FAF9F6] dark:bg-slate-800/40'
+                              : 'bg-[#F4F4F5] dark:bg-slate-800/40'
                           }
                         >
                           <td className="py-2.5 px-3 font-mono text-slate-500 dark:text-slate-400 tabular-nums">
@@ -906,7 +906,7 @@ export function TeacherProfilePanel({
           {/* Identity & Actions Header Card */}
           <div className="bg-white rounded-lg border border-stone-200 border-t-2 border-t-pust-800 overflow-hidden">
             {/* Dedicated Uniform Top Action Toolbar */}
-            <div className="bg-[#FAF9F6] border-b border-stone-200 px-5 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div className="bg-[#F4F4F5] border-b border-stone-200 px-5 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
               <div className="flex flex-wrap items-center gap-2 text-xs text-slate-600 min-w-0">
                 <span className="font-mono font-semibold text-pust-800">
                   {department ? `${department.name} (${department.code})` : user.departmentCode}
@@ -1058,7 +1058,7 @@ export function TeacherProfilePanel({
 
               {/* Uniform 4-Column Quantitative Academic Overview */}
               <dl className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
-                <div className="rounded-xl border border-stone-200 bg-[#FAF9F6] p-4 flex flex-col justify-between gap-1">
+                <div className="rounded-xl border border-stone-200 bg-[#F4F4F5] p-4 flex flex-col justify-between gap-1">
                   <dt className="font-mono text-[11px] uppercase tracking-wider text-slate-500">
                     Conducted Courses
                   </dt>
@@ -1066,7 +1066,7 @@ export function TeacherProfilePanel({
                     {readingMetrics.courses}
                   </dd>
                 </div>
-                <div className="rounded-xl border border-stone-200 bg-[#FAF9F6] p-4 flex flex-col justify-between gap-1">
+                <div className="rounded-xl border border-stone-200 bg-[#F4F4F5] p-4 flex flex-col justify-between gap-1">
                   <dt className="font-mono text-[11px] uppercase tracking-wider text-slate-500">
                     Research Projects
                   </dt>
@@ -1074,7 +1074,7 @@ export function TeacherProfilePanel({
                     {readingMetrics.projects}
                   </dd>
                 </div>
-                <div className="rounded-xl border border-stone-200 bg-[#FAF9F6] p-4 flex flex-col justify-between gap-1">
+                <div className="rounded-xl border border-stone-200 bg-[#F4F4F5] p-4 flex flex-col justify-between gap-1">
                   <dt className="font-mono text-[11px] uppercase tracking-wider text-slate-500">
                     Publications
                   </dt>
@@ -1082,7 +1082,7 @@ export function TeacherProfilePanel({
                     {readingMetrics.publications}
                   </dd>
                 </div>
-                <div className="rounded-xl border border-stone-200 bg-[#FAF9F6] p-4 flex flex-col justify-between gap-1">
+                <div className="rounded-xl border border-stone-200 bg-[#F4F4F5] p-4 flex flex-col justify-between gap-1">
                   <dt className="font-mono text-[11px] uppercase tracking-wider text-slate-500">
                     Awards &amp; Honors
                   </dt>
@@ -1435,7 +1435,7 @@ export function TeacherProfilePanel({
           onSubmit={handleSubmitProfileRequest}
           className="bg-white rounded-lg border border-stone-200 border-t-2 border-t-amber-600 overflow-hidden"
         >
-          <div className="bg-[#FAF9F6] border-b border-stone-200 px-5 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+          <div className="bg-[#F4F4F5] border-b border-stone-200 px-5 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
             <p className="text-xs font-mono text-amber-800 font-semibold flex items-center gap-1.5">
               <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
               <span>Administrator Approval Required Before Publishing Live</span>
@@ -1469,7 +1469,7 @@ export function TeacherProfilePanel({
 
           {/* Portrait Photo Upload or Direct Link */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-            <div className="lg:col-span-4 rounded-xl border border-stone-200 bg-[#FAF9F6] p-4 space-y-3">
+            <div className="lg:col-span-4 rounded-xl border border-stone-200 bg-[#F4F4F5] p-4 space-y-3">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-xs font-semibold text-slate-900">Faculty Portrait</span>
                 <div className="inline-flex items-center gap-1 p-0.5 rounded-md bg-stone-200/70">
@@ -1563,7 +1563,7 @@ export function TeacherProfilePanel({
                   value={draft.name}
                   onChange={(e) => setDraft((prev) => ({ ...prev, name: e.target.value }))}
                   placeholder="Dr. Md. Ashikur Rahman"
-                  className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                  className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
                 />
               </label>
 
@@ -1577,7 +1577,7 @@ export function TeacherProfilePanel({
                   value={draft.designation}
                   onChange={(e) => setDraft((prev) => ({ ...prev, designation: e.target.value }))}
                   placeholder="Associate Professor"
-                  className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                  className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
                 />
               </label>
 
@@ -1589,7 +1589,7 @@ export function TeacherProfilePanel({
                   onChange={(e) =>
                     setFacultyGroup(e.target.value as 'faculty' | 'contractual')
                   }
-                  className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800 disabled:opacity-60"
+                  className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800 disabled:opacity-60"
                 >
                   <option value="faculty">Regular Faculty Member</option>
                   <option value="contractual">Contractual / Adjunct Faculty</option>
@@ -1606,7 +1606,7 @@ export function TeacherProfilePanel({
                     setDraft((prev) => ({ ...prev, officeLocation: e.target.value }))
                   }
                   placeholder="Room 402, Academic Building 2"
-                  className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                  className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
                 />
               </label>
 
@@ -1620,7 +1620,7 @@ export function TeacherProfilePanel({
                     setDraft((prev) => ({ ...prev, qualification: e.target.value }))
                   }
                   placeholder="Ph.D. in Computer Science & Engineering"
-                  className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                  className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
                 />
               </label>
 
@@ -1632,7 +1632,7 @@ export function TeacherProfilePanel({
                   value={draft.researchArea}
                   onChange={(e) => setDraft((prev) => ({ ...prev, researchArea: e.target.value }))}
                   placeholder="Machine Learning, Edge IoT & Distributed Systems"
-                  className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                  className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
                 />
               </label>
             </div>
@@ -1660,7 +1660,7 @@ export function TeacherProfilePanel({
                 value={draft.bio}
                 onChange={(e) => setDraft((prev) => ({ ...prev, bio: e.target.value }))}
                 placeholder="Summarize academic background, teaching focus, and research leadership..."
-                className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
               />
             </label>
           </div>
@@ -1699,7 +1699,7 @@ export function TeacherProfilePanel({
                         next[idx] = { ...next[idx], type: e.target.value as ContactChannelType };
                         setDraft((prev) => ({ ...prev, phones: next }));
                       }}
-                      className="w-28 px-2.5 py-2 text-xs rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900"
+                      className="w-28 px-2.5 py-2 text-xs rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900"
                     >
                       {CONTACT_TYPES.map((t) => (
                         <option key={t} value={t}>
@@ -1716,7 +1716,7 @@ export function TeacherProfilePanel({
                         setDraft((prev) => ({ ...prev, phones: next }));
                       }}
                       placeholder="+880-17XX-XXXXXX"
-                      className="flex-1 px-3 py-2 text-xs rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                      className="flex-1 px-3 py-2 text-xs rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
                     />
                     {draft.phones.length > 1 && (
                       <button
@@ -1770,7 +1770,7 @@ export function TeacherProfilePanel({
                         next[idx] = { ...next[idx], type: e.target.value as ContactChannelType };
                         setDraft((prev) => ({ ...prev, emails: next }));
                       }}
-                      className="w-28 px-2.5 py-2 text-xs rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900"
+                      className="w-28 px-2.5 py-2 text-xs rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900"
                     >
                       {CONTACT_TYPES.map((t) => (
                         <option key={t} value={t}>
@@ -1787,7 +1787,7 @@ export function TeacherProfilePanel({
                         setDraft((prev) => ({ ...prev, emails: next }));
                       }}
                       placeholder="faculty@pust.ac.bd"
-                      className="flex-1 px-3 py-2 text-xs rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                      className="flex-1 px-3 py-2 text-xs rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
                     />
                     {draft.emails.length > 1 && (
                       <button
@@ -1819,7 +1819,7 @@ export function TeacherProfilePanel({
                 value={draft.educationText}
                 onChange={(e) => setDraft((prev) => ({ ...prev, educationText: e.target.value }))}
                 placeholder="Ph.D. in CSE, BUET&#10;M.Sc. in CSE, PUST&#10;B.Sc. in CSE, PUST"
-                className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
               />
             </label>
 
@@ -1834,7 +1834,7 @@ export function TeacherProfilePanel({
                   setDraft((prev) => ({ ...prev, teachingExperienceText: e.target.value }))
                 }
                 placeholder="Associate Professor, Dept. of CSE, PUST (2022–Present)&#10;Assistant Professor, Dept. of CSE, PUST (2018–2022)"
-                className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
               />
             </label>
 
@@ -1849,7 +1849,7 @@ export function TeacherProfilePanel({
                   setDraft((prev) => ({ ...prev, researchInterestsText: e.target.value }))
                 }
                 placeholder="Federated Learning&#10;Medical Image Segmentation"
-                className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
               />
             </label>
 
@@ -1864,7 +1864,7 @@ export function TeacherProfilePanel({
                   setDraft((prev) => ({ ...prev, conductedCoursesText: e.target.value }))
                 }
                 placeholder="CSE-3101 Operating Systems&#10;CSE-4105 Machine Learning"
-                className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
               />
             </label>
 
@@ -1879,7 +1879,7 @@ export function TeacherProfilePanel({
                   setDraft((prev) => ({ ...prev, activeResearchProjectsText: e.target.value }))
                 }
                 placeholder="Edge-AI Flood Telemetry Network for Pabna Basin (UGC Funded)"
-                className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
               />
             </label>
 
@@ -1892,7 +1892,7 @@ export function TeacherProfilePanel({
                 value={draft.awardsText}
                 onChange={(e) => setDraft((prev) => ({ ...prev, awardsText: e.target.value }))}
                 placeholder="Best Paper Award, IEEE Region 10 Symposium 2024"
-                className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
               />
             </label>
 
@@ -1907,7 +1907,7 @@ export function TeacherProfilePanel({
                   setDraft((prev) => ({ ...prev, journalArticlesText: e.target.value }))
                 }
                 placeholder="Author et al., Title, IEEE Access, 2025."
-                className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
               />
             </label>
 
@@ -1922,7 +1922,7 @@ export function TeacherProfilePanel({
                   setDraft((prev) => ({ ...prev, conferenceProceedingsText: e.target.value }))
                 }
                 placeholder="Author et al., Title, Proc. ICCIT, 2024."
-                className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
               />
             </label>
           </div>
@@ -1944,7 +1944,7 @@ export function TeacherProfilePanel({
                 <button
                   type="button"
                   onClick={() => setDraft(draftFromPerson(claimedMember, user))}
-                  className="px-3.5 py-2 rounded-lg text-xs font-medium border border-stone-300 bg-[#F7F7F5] text-slate-700 hover:border-pust-800 hover:text-slate-950 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  className="px-3.5 py-2 rounded-lg text-xs font-medium border border-stone-300 bg-[#FAFAFA] text-slate-700 hover:border-pust-800 hover:text-slate-950 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   Reset to Live Values
                 </button>
@@ -1996,7 +1996,7 @@ export function TeacherProfilePanel({
             <div className="overflow-x-auto rounded-xl border border-stone-200">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="bg-[#F7F7F5] border-b border-stone-200 text-slate-600 font-semibold">
+                  <tr className="bg-[#FAFAFA] border-b border-stone-200 text-slate-600 font-semibold">
                     <th className="py-2.5 px-3 w-12 font-mono">S.N</th>
                     <th className="py-2.5 px-3">Submitted</th>
                     <th className="py-2.5 px-3">Request Type</th>
@@ -2009,7 +2009,7 @@ export function TeacherProfilePanel({
                   {requests.map((reqItem, idx) => (
                     <tr
                       key={reqItem.id}
-                      className={idx % 2 === 0 ? 'bg-white' : 'bg-[#FAF9F6]'}
+                      className={idx % 2 === 0 ? 'bg-white' : 'bg-[#F4F4F5]'}
                     >
                       <td className="py-2.5 px-3 font-mono text-slate-500 tabular-nums">
                         {idx + 1}
@@ -2072,7 +2072,7 @@ export function TeacherProfilePanel({
             onClick={(e) => e.stopPropagation()}
             className="bg-white rounded-lg border border-stone-200 shadow-2xl w-full max-w-2xl max-h-[85vh] flex flex-col overflow-hidden"
           >
-            <div className="px-6 py-4 border-b border-stone-200 bg-[#FAF9F6] flex items-start justify-between gap-4 shrink-0">
+            <div className="px-6 py-4 border-b border-stone-200 bg-[#F4F4F5] flex items-start justify-between gap-4 shrink-0">
               <div className="flex items-center gap-3 min-w-0">
                 <div className="w-12 h-12 rounded-xl bg-pust-900 text-white flex items-center justify-center font-serif text-base font-semibold shrink-0 overflow-hidden">
                   {previewCandidate.member.photoUrl &&
@@ -2163,7 +2163,7 @@ export function TeacherProfilePanel({
                 )}
             </div>
 
-            <div className="px-6 py-4 border-t border-stone-200 bg-[#FAF9F6] flex items-center justify-between gap-3 shrink-0">
+            <div className="px-6 py-4 border-t border-stone-200 bg-[#F4F4F5] flex items-center justify-between gap-3 shrink-0">
               <button
                 type="button"
                 onClick={() => setPreviewCandidate(null)}

@@ -933,7 +933,7 @@ export function DepartmentPeoplePanel({
               if (activeSection === 'activity') void loadLogs();
             }}
             disabled={loading}
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium border border-stone-300 bg-[#F7F7F5] text-slate-700 hover:border-pust-800 hover:text-slate-950 transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50 self-start lg:self-auto"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium border border-stone-300 bg-[#FAFAFA] text-slate-700 hover:border-pust-800 hover:text-slate-950 transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50 self-start lg:self-auto"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
             <span>Refresh {deptCode} Directory</span>
@@ -941,7 +941,7 @@ export function DepartmentPeoplePanel({
         </div>
 
         <dl className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-          <div className="rounded-xl border border-stone-200 bg-[#FAF9F6] px-4 py-3">
+          <div className="rounded-xl border border-stone-200 bg-[#F4F4F5] px-4 py-3">
             <dt className="text-[11px] font-medium text-slate-600">Department Teachers</dt>
             <dd className="font-mono text-2xl font-semibold text-slate-950 tabular-nums mt-0.5">
               {teachers.length}
@@ -962,7 +962,7 @@ export function DepartmentPeoplePanel({
               {pendingFacultyCount}
             </dd>
           </div>
-          <div className="rounded-xl border border-stone-200 bg-[#FAF9F6] px-4 py-3">
+          <div className="rounded-xl border border-stone-200 bg-[#F4F4F5] px-4 py-3">
             <dt className="text-[11px] font-medium text-slate-600">Department Students</dt>
             <dd className="font-mono text-2xl font-semibold text-pust-900 tabular-nums mt-0.5">
               {students.length}
@@ -1058,7 +1058,7 @@ export function DepartmentPeoplePanel({
                   value={teacherSearch}
                   onChange={(e) => setTeacherSearch(e.target.value)}
                   placeholder={`Search ${deptCode} teachers by name, email, ID, course...`}
-                  className="w-full pl-9 pr-3 py-2 text-xs rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                  className="w-full pl-9 pr-3 py-2 text-xs rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
                 />
               </div>
 
@@ -1098,7 +1098,7 @@ export function DepartmentPeoplePanel({
           </div>
 
           {existingProfilesSummary.total > 0 && (
-            <div className="rounded-xl border border-stone-200 bg-[#FAF9F6] px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div className="rounded-xl border border-stone-200 bg-[#F4F4F5] px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
               <p className="text-slate-700">
                 <strong className="text-slate-950 tabular-nums">
                   {existingProfilesSummary.total}
@@ -1133,7 +1133,7 @@ export function DepartmentPeoplePanel({
               ))}
             </div>
           ) : filteredTeachers.length === 0 ? (
-            <div className="rounded-xl border border-stone-200 bg-[#FAF9F6] p-8 text-center space-y-2">
+            <div className="rounded-xl border border-stone-200 bg-[#F4F4F5] p-8 text-center space-y-2">
               <Users className="w-6 h-6 text-slate-400 mx-auto" />
               <p className="text-sm font-medium text-slate-900">
                 No {deptCode} teacher accounts match the current filter
@@ -1146,7 +1146,7 @@ export function DepartmentPeoplePanel({
             <div className="overflow-x-auto rounded-xl border border-stone-200">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="bg-[#F7F7F5] border-b border-stone-200 text-slate-600 font-semibold">
+                  <tr className="bg-[#FAFAFA] border-b border-stone-200 text-slate-600 font-semibold">
                     <th className="py-2.5 px-3 w-12 font-mono">S.N</th>
                     <th className="py-2.5 px-3">Teacher &amp; Contact</th>
                     <th className="py-2.5 px-3">ID &amp; Directory Link</th>
@@ -1161,7 +1161,7 @@ export function DepartmentPeoplePanel({
                     return (
                       <tr
                         key={t.id}
-                        className={idx % 2 === 0 ? 'bg-white' : 'bg-[#FAF9F6]'}
+                        className={idx % 2 === 0 ? 'bg-white' : 'bg-[#F4F4F5]'}
                       >
                         <td className="py-3 px-3 font-mono text-slate-500 tabular-nums align-top">
                           {idx + 1}
@@ -1313,7 +1313,7 @@ export function DepartmentPeoplePanel({
                   value={existingSearch}
                   onChange={(e) => setExistingSearch(e.target.value)}
                   placeholder={`Search ${deptCode} profiles by name, email, office...`}
-                  className="w-full h-9 pl-9 pr-3 text-xs rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                  className="w-full h-9 pl-9 pr-3 text-xs rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
                 />
               </div>
 
@@ -1325,7 +1325,7 @@ export function DepartmentPeoplePanel({
                   )
                 }
                 aria-label="Filter existing profiles by group"
-                className="h-9 px-3 text-xs rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                className="h-9 px-3 text-xs rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
               >
                 <option value="all">All Profiles (Faculty &amp; Officers)</option>
                 <option value="faculty">Regular Faculty</option>
@@ -1372,7 +1372,7 @@ export function DepartmentPeoplePanel({
               ))}
             </div>
           ) : filteredExistingProfiles.length === 0 ? (
-            <div className="rounded-xl border border-stone-200 bg-[#FAF9F6] p-8 text-center space-y-2">
+            <div className="rounded-xl border border-stone-200 bg-[#F4F4F5] p-8 text-center space-y-2">
               <Users className="w-6 h-6 text-slate-400 mx-auto" />
               <p className="text-sm font-medium text-slate-900">
                 No {deptCode} existing profiles match the current filter
@@ -1385,7 +1385,7 @@ export function DepartmentPeoplePanel({
             <div className="overflow-x-auto rounded-xl border border-stone-200">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="bg-[#F7F7F5] border-b border-stone-200 text-slate-600 font-semibold">
+                  <tr className="bg-[#FAFAFA] border-b border-stone-200 text-slate-600 font-semibold">
                     <th className="py-2.5 px-3 w-12 font-mono">S.N</th>
                     <th className="py-2.5 px-3">Person &amp; Contact</th>
                     <th className="py-2.5 px-3">Group &amp; Office</th>
@@ -1400,7 +1400,7 @@ export function DepartmentPeoplePanel({
                     return (
                       <tr
                         key={entry.key}
-                        className={idx % 2 === 0 ? 'bg-white' : 'bg-[#FAF9F6]'}
+                        className={idx % 2 === 0 ? 'bg-white' : 'bg-[#F4F4F5]'}
                       >
                         <td className="py-3 px-3 font-mono text-slate-500 tabular-nums align-top">
                           {idx + 1}
@@ -1528,7 +1528,7 @@ export function DepartmentPeoplePanel({
                     value={studentSearch}
                     onChange={(e) => setStudentSearch(e.target.value)}
                     placeholder={`Search ${deptCode} students, ID, or token...`}
-                    className="w-full pl-9 pr-3 py-2 text-xs rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                    className="w-full pl-9 pr-3 py-2 text-xs rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
                   />
                 </div>
 
@@ -1536,7 +1536,7 @@ export function DepartmentPeoplePanel({
                   value={studentSessionFilter}
                   onChange={(e) => setStudentSessionFilter(e.target.value)}
                   aria-label="Filter by session"
-                  className="px-3 py-2 text-xs rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                  className="px-3 py-2 text-xs rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
                 >
                   <option value="ALL">All Sessions</option>
                   {availableSessions.map((sess) => (
@@ -1601,7 +1601,7 @@ export function DepartmentPeoplePanel({
                 ))}
               </div>
             ) : filteredStudents.length === 0 ? (
-              <div className="rounded-xl border border-stone-200 bg-[#FAF9F6] p-8 text-center space-y-2">
+              <div className="rounded-xl border border-stone-200 bg-[#F4F4F5] p-8 text-center space-y-2">
                 <GraduationCap className="w-6 h-6 text-slate-400 mx-auto" />
                 <p className="text-sm font-medium text-slate-900">
                   No {deptCode} student accounts match the current filter
@@ -1614,7 +1614,7 @@ export function DepartmentPeoplePanel({
               <div className="overflow-x-auto rounded-xl border border-stone-200">
                 <table className="w-full text-left border-collapse text-xs">
                   <thead>
-                    <tr className="bg-[#F7F7F5] border-b border-stone-200 text-slate-600 font-semibold">
+                    <tr className="bg-[#FAFAFA] border-b border-stone-200 text-slate-600 font-semibold">
                       <th className="py-2.5 px-3 w-12 font-mono">S.N</th>
                       <th className="py-2.5 px-3">Student &amp; Email</th>
                       <th className="py-2.5 px-3">Academic ID &amp; Session</th>
@@ -1629,7 +1629,7 @@ export function DepartmentPeoplePanel({
                       return (
                         <tr
                           key={s.id}
-                          className={idx % 2 === 0 ? 'bg-white' : 'bg-[#FAF9F6]'}
+                          className={idx % 2 === 0 ? 'bg-white' : 'bg-[#F4F4F5]'}
                         >
                           <td className="py-3 px-3 font-mono text-slate-500 tabular-nums align-top">
                             {idx + 1}
@@ -1741,7 +1741,7 @@ export function DepartmentPeoplePanel({
               <button
                 type="button"
                 onClick={openIssueToken}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-stone-300 bg-[#F7F7F5] text-slate-800 hover:border-pust-800 hover:text-pust-900 cursor-pointer whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-stone-300 bg-[#FAFAFA] text-slate-800 hover:border-pust-800 hover:text-pust-900 cursor-pointer whitespace-nowrap"
               >
                 <Ticket className="w-3.5 h-3.5" />
                 <span>Generate Token</span>
@@ -1756,7 +1756,7 @@ export function DepartmentPeoplePanel({
               <div className="overflow-x-auto rounded-xl border border-stone-200">
                 <table className="w-full text-left border-collapse text-xs">
                   <thead>
-                    <tr className="bg-[#F7F7F5] border-b border-stone-200 text-slate-600 font-semibold">
+                    <tr className="bg-[#FAFAFA] border-b border-stone-200 text-slate-600 font-semibold">
                       <th className="py-2.5 px-3 w-12 font-mono">S.N</th>
                       <th className="py-2.5 px-3">Signup Token</th>
                       <th className="py-2.5 px-3">Student &amp; Email</th>
@@ -1769,7 +1769,7 @@ export function DepartmentPeoplePanel({
                     {filteredTokens.map((tok, idx) => (
                       <tr
                         key={tok.id}
-                        className={idx % 2 === 0 ? 'bg-white' : 'bg-[#FAF9F6]'}
+                        className={idx % 2 === 0 ? 'bg-white' : 'bg-[#F4F4F5]'}
                       >
                         <td className="py-2.5 px-3 font-mono text-slate-500 tabular-nums">
                           {idx + 1}
@@ -1842,14 +1842,14 @@ export function DepartmentPeoplePanel({
                   value={activitySearch}
                   onChange={(e) => setActivitySearch(e.target.value)}
                   placeholder="Filter activity log..."
-                  className="w-full pl-9 pr-3 py-2 text-xs rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                  className="w-full pl-9 pr-3 py-2 text-xs rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
                 />
               </div>
               <button
                 type="button"
                 onClick={() => void loadLogs()}
                 disabled={loadingLogs}
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium border border-stone-300 bg-[#F7F7F5] text-slate-700 hover:border-pust-800 cursor-pointer whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium border border-stone-300 bg-[#FAFAFA] text-slate-700 hover:border-pust-800 cursor-pointer whitespace-nowrap shrink-0"
               >
                 <RefreshCw className={`w-3.5 h-3.5 ${loadingLogs ? 'animate-spin' : ''}`} />
                 <span>Reload</span>
@@ -1874,7 +1874,7 @@ export function DepartmentPeoplePanel({
             <div className="overflow-x-auto rounded-xl border border-stone-200">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="bg-[#F7F7F5] border-b border-stone-200 text-slate-600 font-semibold">
+                  <tr className="bg-[#FAFAFA] border-b border-stone-200 text-slate-600 font-semibold">
                     <th className="py-2.5 px-3 w-12 font-mono">S.N</th>
                     <th className="py-2.5 px-3">Timestamp</th>
                     <th className="py-2.5 px-3">Actor</th>
@@ -1887,7 +1887,7 @@ export function DepartmentPeoplePanel({
                   {filteredLogs.map((entry, idx) => (
                     <tr
                       key={entry.id}
-                      className={idx % 2 === 0 ? 'bg-white' : 'bg-[#FAF9F6]'}
+                      className={idx % 2 === 0 ? 'bg-white' : 'bg-[#F4F4F5]'}
                     >
                       <td className="py-2.5 px-3 font-mono text-slate-500 tabular-nums align-top">
                         {idx + 1}
@@ -1934,7 +1934,7 @@ export function DepartmentPeoplePanel({
             onClick={(e) => e.stopPropagation()}
             className="w-full max-w-xl bg-white rounded-lg border border-stone-200 shadow-2xl overflow-hidden my-auto"
           >
-            <div className="px-6 py-4 border-b border-stone-200 bg-[#FAF9F6] flex items-center justify-between gap-3">
+            <div className="px-6 py-4 border-b border-stone-200 bg-[#F4F4F5] flex items-center justify-between gap-3">
               <div>
                 <p className="font-mono text-[11px] font-semibold text-pust-800">
                   Scoped to {deptTitle}
@@ -1993,7 +1993,7 @@ export function DepartmentPeoplePanel({
                     value={tName}
                     onChange={(e) => setTName(e.target.value)}
                     placeholder="e.g. Dr. Farhana Yasmin"
-                    className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
                   />
                 </div>
                 <div>
@@ -2003,7 +2003,7 @@ export function DepartmentPeoplePanel({
                     value={tDesignation}
                     onChange={(e) => setTDesignation(e.target.value)}
                     placeholder="Lecturer / Assistant Professor"
-                    className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
                   />
                 </div>
                 <div>
@@ -2016,7 +2016,7 @@ export function DepartmentPeoplePanel({
                     value={tEmail}
                     onChange={(e) => setTEmail(e.target.value)}
                     placeholder="teacher@pust.ac.bd"
-                    className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
                   />
                 </div>
                 <div>
@@ -2030,7 +2030,7 @@ export function DepartmentPeoplePanel({
                     value={tAcademicId}
                     onChange={(e) => setTAcademicId(e.target.value)}
                     placeholder={`e.g. PUST-${deptCode}-FAC-12`}
-                    className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
                   />
                 </div>
                 <div>
@@ -2042,7 +2042,7 @@ export function DepartmentPeoplePanel({
                     required
                     value={tBuilding}
                     onChange={(e) => setTBuilding(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
                   />
                 </div>
                 <div>
@@ -2050,7 +2050,7 @@ export function DepartmentPeoplePanel({
                   <select
                     value={tStatus}
                     onChange={(e) => setTStatus(e.target.value as ApprovalStatus)}
-                    className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
                   >
                     <option value="approved">Approved (Active Immediately)</option>
                     <option value="pending">Pending Review</option>
@@ -2095,7 +2095,7 @@ export function DepartmentPeoplePanel({
                       value={tPassword}
                       onChange={(e) => setTPassword(e.target.value)}
                       placeholder="Enter temporary password/token (min 8 chars)"
-                      className="w-full pr-9 pl-3 py-2 font-mono rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                      className="w-full pr-9 pl-3 py-2 font-mono rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
                     />
                     <button
                       type="button"
@@ -2127,7 +2127,7 @@ export function DepartmentPeoplePanel({
                     value={tCourses}
                     onChange={(e) => setTCourses(e.target.value)}
                     placeholder={`e.g. ${deptCode}-3101, ${deptCode}-3103`}
-                    className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
                   />
                   {deptCourses.length > 0 && (
                     <div className="mt-1.5 flex flex-wrap gap-1.5">
@@ -2154,7 +2154,7 @@ export function DepartmentPeoplePanel({
                               className={`px-2 py-0.5 font-mono text-[11px] rounded border cursor-pointer ${
                                 selected
                                   ? 'bg-pust-900 text-white border-pust-900'
-                                  : 'bg-[#F7F7F5] text-slate-700 border-stone-300 hover:border-pust-700'
+                                  : 'bg-[#FAFAFA] text-slate-700 border-stone-300 hover:border-pust-700'
                               }`}
                             >
                               {selected ? '✓ ' : '+ '}
@@ -2175,7 +2175,7 @@ export function DepartmentPeoplePanel({
                     value={tSessions}
                     onChange={(e) => setTSessions(e.target.value)}
                     placeholder="e.g. 2022-23, 2023-24"
-                    className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
                   />
                 </div>
               </div>
@@ -2225,7 +2225,7 @@ export function DepartmentPeoplePanel({
             onClick={(e) => e.stopPropagation()}
             className="w-full max-w-xl bg-white rounded-lg border border-stone-200 shadow-2xl overflow-hidden my-auto"
           >
-            <div className="px-6 py-4 border-b border-stone-200 bg-[#FAF9F6] flex items-center justify-between gap-3">
+            <div className="px-6 py-4 border-b border-stone-200 bg-[#F4F4F5] flex items-center justify-between gap-3">
               <div>
                 <p className="font-mono text-[11px] font-semibold text-pust-800">
                   Scoped to {deptTitle}
@@ -2266,7 +2266,7 @@ export function DepartmentPeoplePanel({
                     value={sName}
                     onChange={(e) => setSName(e.target.value)}
                     placeholder="e.g. Tasnim Tabassum"
-                    className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
                   />
                 </div>
                 <div>
@@ -2277,7 +2277,7 @@ export function DepartmentPeoplePanel({
                     value={sEmail}
                     onChange={(e) => setSEmail(e.target.value)}
                     placeholder="student@pust.ac.bd"
-                    className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
                   />
                 </div>
                 <div>
@@ -2289,7 +2289,7 @@ export function DepartmentPeoplePanel({
                     value={sAcademicId}
                     onChange={(e) => setSAcademicId(e.target.value)}
                     placeholder="e.g. 220105"
-                    className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
                   />
                 </div>
                 <div>
@@ -2301,7 +2301,7 @@ export function DepartmentPeoplePanel({
                     value={sSession}
                     onChange={(e) => setSSession(e.target.value)}
                     placeholder="e.g. 2025-26"
-                    className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
                   />
                 </div>
                 <div>
@@ -2309,7 +2309,7 @@ export function DepartmentPeoplePanel({
                   <select
                     value={sHall}
                     onChange={(e) => setSHall(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
                   >
                     {PUST_HALL_OPTIONS.map((hall) => (
                       <option key={hall} value={hall}>
@@ -2323,7 +2323,7 @@ export function DepartmentPeoplePanel({
                   <select
                     value={sStatus}
                     onChange={(e) => setSStatus(e.target.value as ApprovalStatus)}
-                    className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
                   >
                     <option value="approved">Approved (Active Immediately)</option>
                     <option value="pending">Pending Review</option>
@@ -2351,7 +2351,7 @@ export function DepartmentPeoplePanel({
                       value={sPassword}
                       onChange={(e) => setSPassword(e.target.value)}
                       placeholder="Minimum 8 characters"
-                      className="w-full pr-9 pl-3 py-2 font-mono rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                      className="w-full pr-9 pl-3 py-2 font-mono rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
                     />
                     <button
                       type="button"
@@ -2405,7 +2405,7 @@ export function DepartmentPeoplePanel({
             onClick={(e) => e.stopPropagation()}
             className="w-full max-w-xl bg-white rounded-lg border border-stone-200 shadow-2xl overflow-hidden my-auto"
           >
-            <div className="px-6 py-4 border-b border-stone-200 bg-[#FAF9F6] flex items-center justify-between gap-3">
+            <div className="px-6 py-4 border-b border-stone-200 bg-[#F4F4F5] flex items-center justify-between gap-3">
               <div>
                 <p className="font-mono text-[11px] font-semibold text-pust-800">
                   Single-Use Onboarding · {deptCode}
@@ -2446,7 +2446,7 @@ export function DepartmentPeoplePanel({
                     value={tokName}
                     onChange={(e) => setTokName(e.target.value)}
                     placeholder="e.g. Nabil Hasan"
-                    className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
                   />
                 </div>
                 <div>
@@ -2457,7 +2457,7 @@ export function DepartmentPeoplePanel({
                     value={tokEmail}
                     onChange={(e) => setTokEmail(e.target.value)}
                     placeholder="student@pust.ac.bd"
-                    className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
                   />
                 </div>
                 <div>
@@ -2469,7 +2469,7 @@ export function DepartmentPeoplePanel({
                     value={tokPhone}
                     onChange={(e) => setTokPhone(e.target.value)}
                     placeholder="+880-17XX-XXXXXX"
-                    className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
                   />
                 </div>
                 <div>
@@ -2481,7 +2481,7 @@ export function DepartmentPeoplePanel({
                     value={tokAcademicId}
                     onChange={(e) => setTokAcademicId(e.target.value)}
                     placeholder="e.g. 250112"
-                    className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
                   />
                 </div>
                 <div>
@@ -2493,7 +2493,7 @@ export function DepartmentPeoplePanel({
                     value={tokSession}
                     onChange={(e) => setTokSession(e.target.value)}
                     placeholder="e.g. 2025-26"
-                    className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
                   />
                 </div>
                 <div>
@@ -2501,7 +2501,7 @@ export function DepartmentPeoplePanel({
                   <select
                     value={tokHall}
                     onChange={(e) => setTokHall(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
                   >
                     {PUST_HALL_OPTIONS.map((hall) => (
                       <option key={hall} value={hall}>
@@ -2552,7 +2552,7 @@ export function DepartmentPeoplePanel({
             onClick={(e) => e.stopPropagation()}
             className="w-full max-w-xl bg-white rounded-lg border border-stone-200 shadow-2xl overflow-hidden my-auto"
           >
-            <div className="px-6 py-4 border-b border-stone-200 bg-[#FAF9F6] flex items-center justify-between gap-3">
+            <div className="px-6 py-4 border-b border-stone-200 bg-[#F4F4F5] flex items-center justify-between gap-3">
               <div>
                 <p className="font-mono text-[11px] font-semibold text-pust-800 uppercase">
                   {deptCode} {editingUser.role} · ID {editingUser.academicId}
@@ -2583,7 +2583,7 @@ export function DepartmentPeoplePanel({
                   {error}
                 </div>
               )}
-              <div className="rounded-xl border border-stone-200 bg-[#FAF9F6] px-3.5 py-2.5 text-[11px] text-slate-600">
+              <div className="rounded-xl border border-stone-200 bg-[#F4F4F5] px-3.5 py-2.5 text-[11px] text-slate-600">
                 Department (<span className="font-mono font-semibold text-slate-900">{deptCode}</span>) and role (<span className="font-mono font-semibold text-slate-900 uppercase">{editingUser.role}</span>) are locked to department governance. Role changes or department transfers require Central University Admin.
               </div>
 
@@ -2596,7 +2596,7 @@ export function DepartmentPeoplePanel({
                     minLength={2}
                     value={editName}
                     onChange={(e) => setEditName(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
                   />
                 </div>
                 <div>
@@ -2606,7 +2606,7 @@ export function DepartmentPeoplePanel({
                     required
                     value={editEmail}
                     onChange={(e) => setEditEmail(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
                   />
                 </div>
                 <div>
@@ -2616,7 +2616,7 @@ export function DepartmentPeoplePanel({
                     required
                     value={editAcademicId}
                     onChange={(e) => setEditAcademicId(e.target.value)}
-                    className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
                   />
                 </div>
                 <div>
@@ -2624,7 +2624,7 @@ export function DepartmentPeoplePanel({
                   <select
                     value={editStatus}
                     onChange={(e) => setEditStatus(e.target.value as ApprovalStatus)}
-                    className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
                   >
                     <option value="approved">Approved</option>
                     <option value="pending">Pending</option>
@@ -2640,7 +2640,7 @@ export function DepartmentPeoplePanel({
                         type="text"
                         value={editDesignation}
                         onChange={(e) => setEditDesignation(e.target.value)}
-                        className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                        className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
                       />
                     </div>
                     <div>
@@ -2650,7 +2650,7 @@ export function DepartmentPeoplePanel({
                         required
                         value={editHall}
                         onChange={(e) => setEditHall(e.target.value)}
-                        className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                        className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
                       />
                     </div>
                     <div className="sm:col-span-2">
@@ -2662,7 +2662,7 @@ export function DepartmentPeoplePanel({
                         value={editCourses}
                         onChange={(e) => setEditCourses(e.target.value)}
                         placeholder={`e.g. ${deptCode}-3101, ${deptCode}-3205`}
-                        className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                        className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
                       />
                       {deptCourses.length > 0 && (
                         <div className="mt-1.5 flex flex-wrap gap-1.5">
@@ -2689,7 +2689,7 @@ export function DepartmentPeoplePanel({
                                   className={`px-2 py-0.5 font-mono text-[11px] rounded border cursor-pointer ${
                                     selected
                                       ? 'bg-pust-900 text-white border-pust-900'
-                                      : 'bg-[#F7F7F5] text-slate-700 border-stone-300 hover:border-pust-700'
+                                      : 'bg-[#FAFAFA] text-slate-700 border-stone-300 hover:border-pust-700'
                                   }`}
                                 >
                                   {selected ? '✓ ' : '+ '}
@@ -2710,7 +2710,7 @@ export function DepartmentPeoplePanel({
                         value={editSessions}
                         onChange={(e) => setEditSessions(e.target.value)}
                         placeholder="e.g. 2022-23, 2023-24"
-                        className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                        className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
                       />
                     </div>
                   </>
@@ -2723,7 +2723,7 @@ export function DepartmentPeoplePanel({
                         value={editSession}
                         onChange={(e) => setEditSession(e.target.value)}
                         placeholder="e.g. 2025-26"
-                        className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                        className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
                       />
                     </div>
                     <div>
@@ -2733,7 +2733,7 @@ export function DepartmentPeoplePanel({
                         onChange={(e) => {
                           if (e.target.value !== '__custom') setEditHall(e.target.value);
                         }}
-                        className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                        className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
                       >
                         {PUST_HALL_OPTIONS.map((hall) => (
                           <option key={hall} value={hall}>
@@ -2789,7 +2789,7 @@ export function DepartmentPeoplePanel({
             onClick={(e) => e.stopPropagation()}
             className="w-full max-w-md bg-white rounded-lg border border-stone-200 shadow-2xl overflow-hidden my-auto"
           >
-            <div className="px-6 py-4 border-b border-stone-200 bg-[#FAF9F6] flex items-center justify-between gap-3">
+            <div className="px-6 py-4 border-b border-stone-200 bg-[#F4F4F5] flex items-center justify-between gap-3">
               <div className="flex items-center gap-2">
                 <KeyRound className="w-4 h-4 text-pust-900" />
                 <h3 className="font-serif text-lg font-medium text-slate-950">Reset Password</h3>
@@ -2855,7 +2855,7 @@ export function DepartmentPeoplePanel({
                     value={newPassword}
                     onChange={(e) => setNewPassword(e.target.value)}
                     placeholder="Minimum 8 characters"
-                    className="w-full pr-9 pl-3 py-2 font-mono rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                    className="w-full pr-9 pl-3 py-2 font-mono rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
                   />
                   <button
                     type="button"
@@ -2919,7 +2919,7 @@ export function DepartmentPeoplePanel({
             onClick={(e) => e.stopPropagation()}
             className="bg-white rounded-lg border border-stone-200 shadow-2xl w-full max-w-2xl max-h-[85vh] flex flex-col overflow-hidden"
           >
-            <div className="px-6 py-4 border-b border-stone-200 bg-[#FAF9F6] flex items-start justify-between gap-4 shrink-0">
+            <div className="px-6 py-4 border-b border-stone-200 bg-[#F4F4F5] flex items-start justify-between gap-4 shrink-0">
               <div className="flex items-center gap-3 min-w-0">
                 <div className="w-12 h-12 rounded-xl bg-pust-900 text-white flex items-center justify-center font-serif text-base font-semibold shrink-0 overflow-hidden">
                   {previewProfile.member.photoUrl &&
@@ -2957,7 +2957,7 @@ export function DepartmentPeoplePanel({
             </div>
 
             <div className="p-6 overflow-y-auto space-y-4 text-xs flex-1">
-              <div className="rounded-xl border border-stone-200 bg-[#FAF9F6] px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+              <div className="rounded-xl border border-stone-200 bg-[#F4F4F5] px-4 py-3 flex flex-wrap items-center justify-between gap-2">
                 <span className="font-mono text-[11px] uppercase tracking-wider text-slate-500">
                   Portal Claim Status
                 </span>
@@ -3030,7 +3030,7 @@ export function DepartmentPeoplePanel({
               )}
             </div>
 
-            <div className="px-6 py-4 border-t border-stone-200 bg-[#FAF9F6] flex items-center justify-between gap-3 shrink-0">
+            <div className="px-6 py-4 border-t border-stone-200 bg-[#F4F4F5] flex items-center justify-between gap-3 shrink-0">
               <button
                 type="button"
                 onClick={() => setPreviewProfile(null)}

@@ -31,7 +31,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: '#5B0A0E',
+  themeColor: '#059669',
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
@@ -133,7 +133,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
       lang="en"
       className={`${fraunces.variable} ${plusJakarta.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="bg-[#F8F7F4] text-ink-900 antialiased selection:bg-pust-700 selection:text-white">
+      <body className="bg-[#FAFAFA] text-[#27272A] antialiased selection:bg-pust-700 selection:text-white">
         <PustShell initialData={initialData}>{children}</PustShell>
       </body>
     </html>

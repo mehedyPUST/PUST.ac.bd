@@ -68,7 +68,7 @@ const CATEGORY_META: Record<
     label: 'Academic Milestone',
     shortLabel: 'Academic',
     textClass: 'text-slate-800',
-    bgSoftClass: 'bg-[#FAF9F6]',
+    bgSoftClass: 'bg-[#F4F4F5]',
     borderClass: 'border-stone-300',
     dotClass: 'bg-slate-600',
   },
@@ -398,7 +398,7 @@ export function AcademicCalendarView({ items }: AcademicCalendarViewProps) {
                 ? focusEventOnCalendar(nextHighlights.exam)
                 : setCategoryFilter('exam')
             }
-            className="h-full w-full text-left p-4 sm:p-5 rounded-2xl border border-stone-200 bg-[#FAF9F6] hover:border-pust-700/55 hover:bg-white transition-colors space-y-1.5 cursor-pointer group"
+            className="h-full w-full text-left p-4 sm:p-5 rounded-2xl border border-stone-200 bg-[#F4F4F5] hover:border-pust-700/55 hover:bg-white transition-colors space-y-1.5 cursor-pointer group"
           >
             <div className="flex items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-pust-800 font-semibold">
@@ -434,7 +434,7 @@ export function AcademicCalendarView({ items }: AcademicCalendarViewProps) {
                 ? focusEventOnCalendar(nextHighlights.holiday)
                 : setCategoryFilter('holiday')
             }
-            className="h-full w-full text-left p-4 sm:p-5 rounded-2xl border border-stone-200 bg-[#FAF9F6] hover:border-emerald-700/50 hover:bg-white transition-colors space-y-1.5 cursor-pointer group"
+            className="h-full w-full text-left p-4 sm:p-5 rounded-2xl border border-stone-200 bg-[#F4F4F5] hover:border-emerald-700/50 hover:bg-white transition-colors space-y-1.5 cursor-pointer group"
           >
             <div className="flex items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-emerald-800 font-semibold">
@@ -470,7 +470,7 @@ export function AcademicCalendarView({ items }: AcademicCalendarViewProps) {
                 ? focusEventOnCalendar(nextHighlights.deadline)
                 : setCategoryFilter('deadline')
             }
-            className="h-full w-full text-left p-4 sm:p-5 rounded-2xl border border-stone-200 bg-[#FAF9F6] hover:border-amber-700/50 hover:bg-white transition-colors space-y-1.5 cursor-pointer group"
+            className="h-full w-full text-left p-4 sm:p-5 rounded-2xl border border-stone-200 bg-[#F4F4F5] hover:border-amber-700/50 hover:bg-white transition-colors space-y-1.5 cursor-pointer group"
           >
             <div className="flex items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-amber-800 font-semibold">
@@ -530,7 +530,7 @@ export function AcademicCalendarView({ items }: AcademicCalendarViewProps) {
                   className={`min-h-[40px] inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     active
                       ? 'bg-pust-700 text-white border border-pust-700'
-                      : 'bg-[#FAF9F6] border border-stone-200 text-slate-700 hover:border-pust-700/50 hover:text-pust-800'
+                      : 'bg-[#F4F4F5] border border-stone-200 text-slate-700 hover:border-pust-700/50 hover:text-pust-800'
                   }`}
                 >
                   {cat.id !== 'all' && renderCategoryIcon(cat.id, 'w-3.5 h-3.5 shrink-0')}
@@ -549,7 +549,7 @@ export function AcademicCalendarView({ items }: AcademicCalendarViewProps) {
 
           <div className="flex flex-wrap items-center gap-2 shrink-0">
             {/* Upcoming vs All Dates */}
-            <div className="inline-flex p-1 rounded-lg bg-[#FAF9F6] border border-stone-200">
+            <div className="inline-flex p-1 rounded-lg bg-[#F4F4F5] border border-stone-200">
               <button
                 type="button"
                 onClick={() => setTimeframe('upcoming')}
@@ -575,7 +575,7 @@ export function AcademicCalendarView({ items }: AcademicCalendarViewProps) {
             </div>
 
             {/* Month Grid vs Timeline List */}
-            <div className="inline-flex p-1 rounded-lg bg-[#FAF9F6] border border-stone-200">
+            <div className="inline-flex p-1 rounded-lg bg-[#F4F4F5] border border-stone-200">
               <button
                 type="button"
                 onClick={() => setViewMode('month')}
@@ -615,7 +615,7 @@ export function AcademicCalendarView({ items }: AcademicCalendarViewProps) {
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search exams, holidays, deadlines..."
                 aria-label="Search academic calendar events"
-                className="w-full min-h-[40px] pl-8 pr-3 py-1.5 text-xs rounded-lg border border-stone-300 bg-[#FAF9F6] focus:bg-white focus:border-pust-700 focus:outline-none"
+                className="w-full min-h-[40px] pl-8 pr-3 py-1.5 text-xs rounded-lg border border-stone-300 bg-[#F4F4F5] focus:bg-white focus:border-pust-700 focus:outline-none"
               />
             </div>
 
@@ -623,7 +623,7 @@ export function AcademicCalendarView({ items }: AcademicCalendarViewProps) {
               aria-label="Filter by academic term"
               value={termFilter}
               onChange={(e) => setTermFilter(e.target.value)}
-              className="min-h-[40px] px-3 py-1.5 text-xs rounded-lg border border-stone-300 bg-[#FAF9F6] text-slate-800 focus:bg-white focus:border-pust-700 focus:outline-none cursor-pointer"
+              className="min-h-[40px] px-3 py-1.5 text-xs rounded-lg border border-stone-300 bg-[#F4F4F5] text-slate-800 focus:bg-white focus:border-pust-700 focus:outline-none cursor-pointer"
             >
               {termOptions.map((term) => (
                 <option key={term} value={term}>
@@ -668,7 +668,7 @@ export function AcademicCalendarView({ items }: AcademicCalendarViewProps) {
 
       {/* Empty State */}
       {visibleItems.length === 0 ? (
-        <div className="p-8 sm:p-10 rounded-2xl border border-stone-200 bg-[#FAF9F6] text-center space-y-3">
+        <div className="p-8 sm:p-10 rounded-2xl border border-stone-200 bg-[#F4F4F5] text-center space-y-3">
           <p className="text-sm text-slate-700">
             No academic calendar events match your current filters.
           </p>
@@ -692,7 +692,7 @@ export function AcademicCalendarView({ items }: AcademicCalendarViewProps) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Interactive Monthly Grid */}
           <MotionReveal className="lg:col-span-7 rounded-2xl border border-stone-200 bg-white overflow-hidden">
-            <div className="px-4 sm:px-5 py-3.5 bg-[#FAF9F6] border-b border-stone-200 flex items-center justify-between gap-2">
+            <div className="px-4 sm:px-5 py-3.5 bg-[#F4F4F5] border-b border-stone-200 flex items-center justify-between gap-2">
               <div className="flex items-center gap-2 min-w-0">
                 <h2 className="font-serif text-lg sm:text-xl font-medium text-slate-900 truncate">
                   {MONTH_NAMES[cursorMonth.month]} {cursorMonth.year}
@@ -733,7 +733,7 @@ export function AcademicCalendarView({ items }: AcademicCalendarViewProps) {
             </div>
 
             {/* Weekday Header */}
-            <div className="grid grid-cols-7 border-b border-stone-200 bg-[#FAF9F6]">
+            <div className="grid grid-cols-7 border-b border-stone-200 bg-[#F4F4F5]">
               {WEEKDAYS.map((day, idx) => {
                 const isWeekend = idx === 5 || idx === 6;
                 return (
@@ -756,7 +756,7 @@ export function AcademicCalendarView({ items }: AcademicCalendarViewProps) {
                   return (
                     <div
                       key={`empty-${idx}`}
-                      className="min-h-[54px] sm:min-h-[76px] bg-[#FAF9F6]/60"
+                      className="min-h-[54px] sm:min-h-[76px] bg-[#F4F4F5]/60"
                     />
                   );
                 }
@@ -777,8 +777,8 @@ export function AcademicCalendarView({ items }: AcademicCalendarViewProps) {
                       isSelected
                         ? 'bg-pust-50 ring-2 ring-inset ring-pust-700'
                         : isWeekend
-                        ? 'bg-[#FAF9F6]/75 hover:bg-stone-100/70'
-                        : 'bg-white hover:bg-[#FAF9F6]'
+                        ? 'bg-[#F4F4F5]/75 hover:bg-stone-100/70'
+                        : 'bg-white hover:bg-[#F4F4F5]'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-1 w-full">
@@ -840,7 +840,7 @@ export function AcademicCalendarView({ items }: AcademicCalendarViewProps) {
             </div>
 
             {/* Category Legend */}
-            <div className="px-4 sm:px-5 py-3 border-t border-stone-200 bg-[#FAF9F6] flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600">
+            <div className="px-4 sm:px-5 py-3 border-t border-stone-200 bg-[#F4F4F5] flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600">
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
                 {(['exam', 'holiday', 'deadline', 'academic'] as AcademicCalendarCategory[]).map(
                   (cat) => (
@@ -862,7 +862,7 @@ export function AcademicCalendarView({ items }: AcademicCalendarViewProps) {
 
           {/* Right Column: Selected Day / Monthly Schedule Inspector */}
           <MotionReveal delay={0.07} className="lg:col-span-5 rounded-2xl border border-stone-200 bg-white overflow-hidden">
-            <div className="px-5 py-3.5 bg-[#FAF9F6] border-b border-stone-200 flex items-center justify-between gap-2">
+            <div className="px-5 py-3.5 bg-[#F4F4F5] border-b border-stone-200 flex items-center justify-between gap-2">
               <div className="min-w-0">
                 <p className="font-mono text-[11px] uppercase tracking-wider text-pust-800 font-semibold text-left">
                   {selectedDate ? 'Selected Date Schedule' : 'Monthly Schedule'}
@@ -980,7 +980,7 @@ export function AcademicCalendarView({ items }: AcademicCalendarViewProps) {
                               `PUST-${row.date}.ics`
                             )
                           }
-                          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-lg border border-stone-200 bg-[#FAF9F6] text-slate-700 hover:border-pust-700 hover:text-pust-800 cursor-pointer"
+                          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-lg border border-stone-200 bg-[#F4F4F5] text-slate-700 hover:border-pust-700 hover:text-pust-800 cursor-pointer"
                         >
                           <CalendarPlus className="w-3.5 h-3.5" />
                           Add to Calendar (.ics)
@@ -1079,7 +1079,7 @@ export function AcademicCalendarView({ items }: AcademicCalendarViewProps) {
                               `PUST-${row.date}.ics`
                             )
                           }
-                          className="min-h-[38px] inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-stone-200 bg-[#FAF9F6] text-slate-700 hover:border-pust-700 hover:text-pust-800 whitespace-nowrap shrink-0 cursor-pointer"
+                          className="min-h-[38px] inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-stone-200 bg-[#F4F4F5] text-slate-700 hover:border-pust-700 hover:text-pust-800 whitespace-nowrap shrink-0 cursor-pointer"
                         >
                           <CalendarPlus className="w-3.5 h-3.5" />
                           Add (.ics)
@@ -1166,7 +1166,7 @@ export function AcademicCalendarHighlights({ items }: { items: AcademicCalendarI
             className={`min-h-[38px] px-3.5 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
               filter === tab.id
                 ? 'bg-pust-700 text-white'
-                : 'bg-[#FAF9F6] border border-stone-200 text-slate-700 hover:border-pust-700/50 hover:text-pust-800'
+                : 'bg-[#F4F4F5] border border-stone-200 text-slate-700 hover:border-pust-700/50 hover:text-pust-800'
             }`}
           >
             {tab.label}
@@ -1182,7 +1182,7 @@ export function AcademicCalendarHighlights({ items }: { items: AcademicCalendarI
             <MotionCard
               key={item.id}
               delay={idx * 0.04}
-              className="h-full p-4 sm:p-5 rounded-2xl border border-stone-200 bg-[#FAF9F6] flex flex-col justify-between gap-2.5"
+              className="h-full p-4 sm:p-5 rounded-2xl border border-stone-200 bg-[#F4F4F5] flex flex-col justify-between gap-2.5"
             >
               <div className="space-y-1">
                 <div className="flex items-center justify-between gap-2 text-xs">

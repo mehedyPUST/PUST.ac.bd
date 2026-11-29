@@ -109,18 +109,18 @@ function downloadPrintableFormHtml(
   <meta charset="utf-8" />
   <title>${escapeHtml(form.code)} — ${escapeHtml(form.title)}</title>
 </head>
-<body style="font-family:sans-serif;background:#f7f7f5;padding:32px;color:#0f172a;">
-  <div style="max-width:760px;margin:0 auto;background:#ffffff;border:2px solid #6A0000;padding:32px;">
-    <div style="border-bottom:2px solid #e2e8f0;padding-bottom:14px;margin-bottom:20px;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;">
+<body style="font-family:sans-serif;background:#fafafa;padding:32px;color:#27272a;">
+  <div style="max-width:760px;margin:0 auto;background:#ffffff;border:2px solid #059669;padding:32px;">
+    <div style="border-bottom:2px solid #e4e4e7;padding-bottom:14px;margin-bottom:20px;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;">
       <div style="display:flex;align-items:flex-start;gap:14px;">
         <img src="${origin}/assets/pust-logo.png" alt="PUST Official Logo" style="height:54px;width:auto;object-fit:contain;" />
         <div>
-          <div style="font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#6A0000;font-weight:700;">Pabna University of Science and Technology</div>
+          <div style="font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#059669;font-weight:700;">Pabna University of Science and Technology</div>
           <h1 style="margin:6px 0 4px;font-size:21px;font-family:Georgia,serif;">${escapeHtml(form.title)}</h1>
-          <p style="margin:0;font-size:12px;color:#475569;">Receiving Authority: ${escapeHtml(form.office)}</p>
+          <p style="margin:0;font-size:12px;color:#52525b;">Receiving Authority: ${escapeHtml(form.office)}</p>
         </div>
       </div>
-      <div style="font-family:monospace;font-size:13px;font-weight:700;color:#6A0000;">${escapeHtml(form.code)}</div>
+      <div style="font-family:monospace;font-size:13px;font-weight:700;color:#059669;">${escapeHtml(form.code)}</div>
     </div>
     <table style="width:100%;border-collapse:collapse;">
       ${rows}
@@ -508,7 +508,7 @@ export function PublicSubPages({
       aboutTabs.find((t) => t.slug === activeSlug)?.label || 'About PUST';
 
     return (
-      <main className="flex-1 bg-[#F8F7F4]">
+      <main className="flex-1 bg-[#FAFAFA]">
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 space-y-10">
           <div className="border-b border-stone-200 pb-6 space-y-4">
             <p className="font-mono text-xs font-semibold uppercase tracking-widest text-pust-700">
@@ -544,7 +544,7 @@ export function PublicSubPages({
           {loadingData && !activeSection ? (
             <HeroSummarySkeleton />
           ) : !activeSection ? (
-            <div className="rounded-2xl border border-stone-200 bg-[#FAF9F6] p-6 space-y-3">
+            <div className="rounded-2xl border border-stone-200 bg-[#F4F4F5] p-6 space-y-3">
               <p className="text-sm text-slate-700">
                 {dataError || `Content for "${activeTabLabel}" has not been published yet.`}
               </p>
@@ -598,7 +598,7 @@ export function PublicSubPages({
                         <h2 className="font-serif text-2xl font-semibold text-slate-950">
                           Our Vision
                         </h2>
-                        <blockquote className="rounded-2xl border border-stone-200 bg-[#FAF9F6] p-6 font-serif text-lg sm:text-xl italic leading-relaxed text-slate-950 text-left">
+                        <blockquote className="rounded-2xl border border-stone-200 bg-[#F4F4F5] p-6 font-serif text-lg sm:text-xl italic leading-relaxed text-slate-950 text-left">
                           {visionPart}
                         </blockquote>
                       </MotionReveal>
@@ -633,7 +633,7 @@ export function PublicSubPages({
                       priority
                     />
                   </div>
-                  <dl className="rounded-2xl border border-stone-200 bg-[#FAF9F6] divide-y divide-stone-200 text-sm overflow-hidden">
+                  <dl className="rounded-2xl border border-stone-200 bg-[#F4F4F5] divide-y divide-stone-200 text-sm overflow-hidden">
                     <div className="px-4 py-3 flex flex-col sm:flex-row sm:justify-between gap-1 sm:gap-4">
                       <dt className="text-slate-700 font-medium">Established</dt>
                       <dd className="font-mono font-semibold text-slate-950 sm:text-right">
@@ -674,7 +674,7 @@ export function PublicSubPages({
 
               <MotionReveal delay={0.08} className="lg:col-span-5 space-y-5">
                 <div className="rounded-2xl border border-stone-200 bg-white overflow-hidden">
-                  <div className="px-5 py-3.5 border-b border-stone-200 bg-[#FAF9F6]">
+                  <div className="px-5 py-3.5 border-b border-stone-200 bg-[#F4F4F5]">
                     <p className="font-mono text-[11px] font-semibold uppercase tracking-widest text-pust-800 text-left">
                       Founding Charter &amp; Key Dates
                     </p>
@@ -727,7 +727,7 @@ export function PublicSubPages({
               </MotionReveal>
               <MotionReveal delay={0.08} className="lg:col-span-5">
                 <div className="rounded-2xl border border-stone-200 bg-white overflow-hidden">
-                  <div className="px-5 py-3.5 border-b border-stone-200 bg-[#FAF9F6]">
+                  <div className="px-5 py-3.5 border-b border-stone-200 bg-[#F4F4F5]">
                     <p className="font-mono text-[11px] font-semibold uppercase tracking-widest text-pust-800 text-left">
                       Strategic Priorities
                     </p>
@@ -775,7 +775,7 @@ export function PublicSubPages({
                     const milestoneStyle =
                       idx % 2 === 0
                         ? 'bg-white border-stone-200 hover:border-pust-700/45'
-                        : 'bg-[#FAF9F6] border-stone-200 hover:border-pust-700/45';
+                        : 'bg-[#F4F4F5] border-stone-200 hover:border-pust-700/45';
                     return (
                       <MotionCard
                         key={`${m.year}-${idx}`}
@@ -883,7 +883,7 @@ export function PublicSubPages({
         : profile?.facultyMembersCount ?? 0;
 
     return (
-      <main className="flex-1 bg-[#F8F7F4]">
+      <main className="flex-1 bg-[#FAFAFA]">
         <header className="bg-gradient-to-br from-pust-900 via-pust-800 to-pust-700 text-white border-b border-gold-500/35">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-9 lg:py-12">
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
@@ -976,7 +976,7 @@ export function PublicSubPages({
                     className={`px-3.5 py-2 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                       isActive
                         ? 'bg-pust-700 text-white'
-                        : 'text-slate-700 hover:bg-[#FAF9F6] hover:text-pust-800'
+                        : 'text-slate-700 hover:bg-[#F4F4F5] hover:text-pust-800'
                     }`}
                   >
                     {tab.label}
@@ -1026,7 +1026,7 @@ export function PublicSubPages({
                   />
                 </div>
                 {resolved.academicExtras.degreePrograms.length === 0 ? (
-                  <div className="p-8 rounded-2xl border border-stone-200 bg-[#FAF9F6] text-sm text-slate-600">
+                  <div className="p-8 rounded-2xl border border-stone-200 bg-[#F4F4F5] text-sm text-slate-600">
                     No academic degree programs have been published yet.
                   </div>
               ) : (
@@ -1036,7 +1036,7 @@ export function PublicSubPages({
                       key={`${prog.level}-${idx}`}
                       delay={idx * 0.04}
                       className={`h-full flex flex-col justify-between p-6 rounded-2xl border border-stone-200 hover:border-pust-700/45 space-y-4 transition-colors ${
-                        idx % 2 === 0 ? 'bg-white' : 'bg-[#FAF9F6]'
+                        idx % 2 === 0 ? 'bg-white' : 'bg-[#F4F4F5]'
                       }`}
                     >
                       <div className="space-y-2.5">
@@ -1064,7 +1064,7 @@ export function PublicSubPages({
               )}
 
               {/* Official PUST Specialized Institute (IIED) */}
-              <MotionReveal className="bg-[#FAF9F6] rounded-2xl border border-stone-200 p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+              <MotionReveal className="bg-[#F4F4F5] rounded-2xl border border-stone-200 p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
                 <div className="space-y-1.5 max-w-3xl">
                   <p className="font-mono text-xs uppercase tracking-widest text-pust-800 text-left">
                     University Institute · pust.ac.bd/academic/Institute
@@ -1140,7 +1140,7 @@ export function PublicSubPages({
               </div>
 
               {resolved.academicExtras.facultyDeans.length === 0 && (
-                <div className="p-8 rounded-2xl border border-stone-200 bg-[#FAF9F6] text-sm text-slate-600">
+                <div className="p-8 rounded-2xl border border-stone-200 bg-[#F4F4F5] text-sm text-slate-600">
                   No faculty dean records have been published yet.
                 </div>
               )}
@@ -1153,7 +1153,7 @@ export function PublicSubPages({
                 const facSurface =
                   idx % 2 === 0
                     ? 'bg-white border-stone-200'
-                    : 'bg-[#FAF9F6] border-stone-200';
+                    : 'bg-[#F4F4F5] border-stone-200';
 
                 return (
                   <MotionCard
@@ -1301,7 +1301,7 @@ export function PublicSubPages({
 
               return (
                 <div className="editable-region space-y-8">
-                  <MotionReveal className="p-5 rounded-2xl bg-[#F7F7F5] border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <MotionReveal className="p-5 rounded-2xl bg-[#FAFAFA] border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div>
                       <p className="font-mono text-xs uppercase tracking-wider text-pust-800">
                         100% Paperless &amp; Official Download Hub
@@ -1334,7 +1334,7 @@ export function PublicSubPages({
                       Interactive Fillable &amp; Portal Workflows
                     </h2>
                     {resolved.academicExtras.downloadForms.length === 0 ? (
-                      <div className="p-6 rounded-2xl border border-slate-200 bg-[#F7F7F5] text-sm text-slate-600">
+                      <div className="p-6 rounded-2xl border border-slate-200 bg-[#FAFAFA] text-sm text-slate-600">
                         No interactive fillable forms are currently configured.
                       </div>
                     ) : (
@@ -1342,7 +1342,7 @@ export function PublicSubPages({
                         {resolved.academicExtras.downloadForms.map((form) => (
                         <div
                           key={form.code}
-                          className="p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4 hover:bg-[#F7F7F5]/60 transition-colors"
+                          className="p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4 hover:bg-[#FAFAFA]/60 transition-colors"
                         >
                           <div className="space-y-1">
                             <p className="font-mono text-xs text-pust-800 font-semibold">
@@ -1420,7 +1420,7 @@ export function PublicSubPages({
                               className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                                 officialFormCat === cat
                                   ? 'bg-pust-900 text-white border border-pust-900'
-                                  : 'bg-[#F7F7F5] border border-slate-200 text-slate-700 hover:border-pust-700/50 hover:text-pust-900'
+                                  : 'bg-[#FAFAFA] border border-slate-200 text-slate-700 hover:border-pust-700/50 hover:text-pust-900'
                               }`}
                             >
                               {cat}
@@ -1436,13 +1436,13 @@ export function PublicSubPages({
                             onChange={(e) => setOfficialFormQuery(e.target.value)}
                             placeholder="Filter official PDF/DOCX forms..."
                             aria-label="Filter official forms"
-                            className="w-full pl-8 pr-3 py-1.5 text-xs rounded-lg border border-slate-300 bg-[#F7F7F5] focus:bg-white focus:border-pust-700 focus:outline-none"
+                            className="w-full pl-8 pr-3 py-1.5 text-xs rounded-lg border border-slate-300 bg-[#FAFAFA] focus:bg-white focus:border-pust-700 focus:outline-none"
                           />
                         </div>
                       </div>
 
                       {visibleOfficialForms.length === 0 ? (
-                        <div className="p-6 rounded-2xl border border-slate-200 bg-[#F7F7F5] text-center space-y-2">
+                        <div className="p-6 rounded-2xl border border-slate-200 bg-[#FAFAFA] text-center space-y-2">
                           <p className="text-sm text-slate-600">
                             No official form matched your selected category or search query.
                           </p>
@@ -1462,7 +1462,7 @@ export function PublicSubPages({
                           {visibleOfficialForms.map((item) => (
                             <div
                               key={`${item.serial}-${item.title}`}
-                              className="p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-[#FAF9F6] transition-colors"
+                              className="p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-[#F4F4F5] transition-colors"
                             >
                               <div className="space-y-0.5 min-w-0">
                                 <p className="font-mono text-[11px] text-slate-500 tabular-nums text-left">
@@ -1478,7 +1478,7 @@ export function PublicSubPages({
                                     href={item.pdfUrl}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold rounded-lg border border-stone-300 bg-[#FAF9F6] text-pust-900 hover:border-pust-800 whitespace-nowrap"
+                                    className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold rounded-lg border border-stone-300 bg-[#F4F4F5] text-pust-900 hover:border-pust-800 whitespace-nowrap"
                                   >
                                     <FileDown className="w-3.5 h-3.5" />
                                     PDF
@@ -1507,7 +1507,7 @@ export function PublicSubPages({
             })()
           ) : route === '/academics/calendar' ? (
             <div className="space-y-6">
-              <MotionReveal className="bg-[#FAF9F6] rounded-2xl border border-stone-200 p-5 sm:p-6 space-y-4">
+              <MotionReveal className="bg-[#F4F4F5] rounded-2xl border border-stone-200 p-5 sm:p-6 space-y-4">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div>
                     <p className="font-mono text-xs uppercase tracking-widest text-pust-800 text-left">
@@ -1560,7 +1560,7 @@ export function PublicSubPages({
                 />
               </div>
               {resolved.academicExtras.scholarships.length === 0 ? (
-                <div className="p-8 rounded-2xl border border-stone-200 bg-[#FAF9F6] text-sm text-slate-600">
+                <div className="p-8 rounded-2xl border border-stone-200 bg-[#F4F4F5] text-sm text-slate-600">
                   No scholarship schemes are currently listed.
                 </div>
               ) : (
@@ -1570,7 +1570,7 @@ export function PublicSubPages({
                       key={`${s.title}-${idx}`}
                       delay={idx * 0.04}
                       className={`h-full flex flex-col p-6 rounded-2xl border border-stone-200 hover:border-pust-700/45 space-y-2 transition-colors ${
-                        idx % 2 === 0 ? 'bg-white' : 'bg-[#FAF9F6]'
+                        idx % 2 === 0 ? 'bg-white' : 'bg-[#F4F4F5]'
                       }`}
                     >
                       <h2 className="font-serif text-xl font-medium text-slate-900 text-left">{s.title}</h2>
@@ -1579,7 +1579,7 @@ export function PublicSubPages({
                   ))}
                 </div>
               )}
-              <MotionReveal className="p-5 rounded-2xl border border-stone-200 bg-[#FAF9F6] flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs">
+              <MotionReveal className="p-5 rounded-2xl border border-stone-200 bg-[#F4F4F5] flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs">
                 <div className="space-y-1">
                   <p className="font-mono uppercase tracking-wider text-pust-800 font-semibold">
                     Scholarship &amp; Financial Aid Coordination
@@ -1634,7 +1634,7 @@ export function PublicSubPages({
                 </div>
               </div>
               {resolved.upcomingSeminars.length === 0 ? (
-                <div className="p-8 rounded-2xl border border-stone-200 bg-[#FAF9F6] text-sm text-slate-600">
+                <div className="p-8 rounded-2xl border border-stone-200 bg-[#F4F4F5] text-sm text-slate-600">
                   No upcoming seminars or workshops are scheduled yet.
                 </div>
               ) : (
@@ -1646,7 +1646,7 @@ export function PublicSubPages({
                         key={sem.id}
                         delay={idx * 0.04}
                         className={`p-5 sm:p-6 rounded-2xl border border-stone-200 hover:border-pust-700/45 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
-                          isEven ? 'bg-white' : 'bg-[#FAF9F6]'
+                          isEven ? 'bg-white' : 'bg-[#F4F4F5]'
                         }`}
                       >
                         <div className="space-y-1">
@@ -1725,7 +1725,7 @@ export function PublicSubPages({
               className="print-only-document w-full max-w-2xl bg-white rounded-2xl border border-stone-200 shadow-2xl overflow-hidden my-auto print:rounded-none print:shadow-none print:border-2 print:border-pust-900"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="print:hidden px-6 py-3.5 border-b border-stone-200 bg-[#FAF9F6] flex flex-wrap items-center justify-between gap-2">
+              <div className="print:hidden px-6 py-3.5 border-b border-stone-200 bg-[#F4F4F5] flex flex-wrap items-center justify-between gap-2">
                 <span className="font-mono text-xs font-semibold text-pust-800">
                   Fillable Form Studio · {previewForm.code}
                 </span>
@@ -1742,7 +1742,7 @@ export function PublicSubPages({
                   <button
                     type="button"
                     onClick={() => window.print()}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-stone-300 bg-white text-slate-700 hover:bg-[#FAF9F6] cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-stone-300 bg-white text-slate-700 hover:bg-[#F4F4F5] cursor-pointer"
                   >
                     <Printer className="w-3.5 h-3.5" />
                     Print Filled Form
@@ -1813,7 +1813,7 @@ export function PublicSubPages({
                               }))
                             }
                             placeholder="Type value to populate print/HTML..."
-                            className="print:hidden w-full px-3 py-1.5 text-xs rounded-lg border border-stone-300 bg-[#FAF9F6] text-slate-900 focus:bg-white focus:border-pust-700 focus:outline-none"
+                            className="print:hidden w-full px-3 py-1.5 text-xs rounded-lg border border-stone-300 bg-[#F4F4F5] text-slate-900 focus:bg-white focus:border-pust-700 focus:outline-none"
                           />
                           <span className="hidden print:inline font-mono text-slate-900">
                             {val.trim() || '________________________________________'}
@@ -1858,7 +1858,7 @@ export function PublicSubPages({
     const admissionNotices = notices.filter((n) => n.category === 'Admission');
 
     return (
-      <main className="flex-1 bg-[#F8F7F4]">
+      <main className="flex-1 bg-[#FAFAFA]">
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 space-y-10">
           <div className="border-b border-stone-200 pb-6 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -1926,7 +1926,7 @@ export function PublicSubPages({
                   <button
                     type="button"
                     onClick={() => onNavigate('/notices')}
-                    className="px-4 py-2 text-xs font-medium rounded-lg border border-stone-300 bg-[#FAF9F6] text-pust-800 hover:border-pust-700 cursor-pointer"
+                    className="px-4 py-2 text-xs font-medium rounded-lg border border-stone-300 bg-[#F4F4F5] text-pust-800 hover:border-pust-700 cursor-pointer"
                   >
                     View General Notice Board
                   </button>
@@ -1946,7 +1946,7 @@ export function PublicSubPages({
                         }
                       }}
                       className={`w-full text-left px-5 sm:px-6 py-5 hover:bg-pust-50/45 transition-colors flex flex-col sm:flex-row sm:items-stretch justify-between gap-4 group cursor-pointer ${
-                        idx % 2 === 0 ? 'bg-white' : 'bg-[#FAF9F6]/70'
+                        idx % 2 === 0 ? 'bg-white' : 'bg-[#F4F4F5]/70'
                       }`}
                     >
                       <div className="min-w-0 flex-1 space-y-1.5">
@@ -2006,7 +2006,7 @@ export function PublicSubPages({
                     key={`${unit.unitLabel}-${idx}`}
                     delay={idx * 0.04}
                     className={`h-full flex flex-col p-6 space-y-1.5 rounded-2xl border border-stone-200 hover:border-pust-700/45 transition-colors ${
-                      idx % 2 === 0 ? 'bg-white' : 'bg-[#FAF9F6]'
+                      idx % 2 === 0 ? 'bg-white' : 'bg-[#F4F4F5]'
                     }`}
                   >
                     <p className="font-mono text-xs text-pust-800 text-left">{unit.unitLabel}</p>
@@ -2073,7 +2073,7 @@ export function PublicSubPages({
                           type="button"
                           onClick={() => handleCopyContact(resolved.admissionsConfig.deskEmail)}
                           aria-label={`Copy ${resolved.admissionsConfig.deskEmail}`}
-                          className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded border border-stone-200 bg-[#FAF9F6] text-[10px] font-sans font-medium text-slate-700 hover:border-pust-700 cursor-pointer shrink-0"
+                          className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded border border-stone-200 bg-[#F4F4F5] text-[10px] font-sans font-medium text-slate-700 hover:border-pust-700 cursor-pointer shrink-0"
                         >
                           {copiedContact === resolved.admissionsConfig.deskEmail ? (
                             <Check className="w-3 h-3 text-emerald-700" />
@@ -2114,7 +2114,7 @@ export function PublicSubPages({
                         value={statusQuery}
                         onChange={(e) => setStatusQuery(e.target.value)}
                         placeholder="PUST-INQ-2026-101 or email"
-                        className="flex-1 min-w-0 px-3 py-2.5 text-xs font-mono rounded-lg border border-stone-300 bg-[#FAF9F6] focus:bg-white focus:border-pust-700 focus:outline-none"
+                        className="flex-1 min-w-0 px-3 py-2.5 text-xs font-mono rounded-lg border border-stone-300 bg-[#F4F4F5] focus:bg-white focus:border-pust-700 focus:outline-none"
                       />
                       <button
                         type="submit"
@@ -2133,7 +2133,7 @@ export function PublicSubPages({
                     )}
 
                     {statusResult && (
-                      <div className="p-4 rounded-xl border border-stone-200 bg-[#FAF9F6] space-y-2 text-xs">
+                      <div className="p-4 rounded-xl border border-stone-200 bg-[#F4F4F5] space-y-2 text-xs">
                         <div className="flex items-center justify-between gap-2">
                           <span className="font-mono font-semibold text-pust-800">
                             {statusResult.reference}
@@ -2205,7 +2205,7 @@ export function PublicSubPages({
                           value={inqName}
                           onChange={(e) => setInqName(e.target.value)}
                           placeholder="Applicant full name"
-                          className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-stone-300 bg-[#FAF9F6] focus:outline-none focus:border-pust-700 focus:bg-white"
+                          className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-stone-300 bg-[#F4F4F5] focus:outline-none focus:border-pust-700 focus:bg-white"
                         />
                       </div>
                       <div>
@@ -2218,7 +2218,7 @@ export function PublicSubPages({
                           value={inqEmail}
                           onChange={(e) => setInqEmail(e.target.value)}
                           placeholder="applicant@example.com"
-                          className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-stone-300 bg-[#FAF9F6] focus:outline-none focus:border-pust-700 focus:bg-white"
+                          className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-stone-300 bg-[#F4F4F5] focus:outline-none focus:border-pust-700 focus:bg-white"
                         />
                       </div>
                     </div>
@@ -2234,7 +2234,7 @@ export function PublicSubPages({
                           value={inqPhone}
                           onChange={(e) => setInqPhone(e.target.value)}
                           placeholder="+880 1XXX-XXXXXX"
-                          className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-stone-300 bg-[#FAF9F6] focus:outline-none focus:border-pust-700 focus:bg-white"
+                          className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-stone-300 bg-[#F4F4F5] focus:outline-none focus:border-pust-700 focus:bg-white"
                         />
                       </div>
                       <div>
@@ -2246,7 +2246,7 @@ export function PublicSubPages({
                           onChange={(e) =>
                             setInqProgram(e.target.value as InquiryRecord['programLevel'])
                           }
-                          className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-stone-300 bg-[#FAF9F6] focus:outline-none focus:border-pust-700 focus:bg-white"
+                          className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-stone-300 bg-[#F4F4F5] focus:outline-none focus:border-pust-700 focus:bg-white"
                         >
                           <option value="Undergraduate (GST)">Undergraduate (GST)</option>
                           <option value="Graduate (M.Sc. / MBA)">Graduate (M.Sc. / MBA)</option>
@@ -2262,7 +2262,7 @@ export function PublicSubPages({
                         <select
                           value={inqDept}
                           onChange={(e) => setInqDept(e.target.value)}
-                          className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-stone-300 bg-[#FAF9F6] focus:outline-none focus:border-pust-700 focus:bg-white"
+                          className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-stone-300 bg-[#F4F4F5] focus:outline-none focus:border-pust-700 focus:bg-white"
                         >
                           {departments.map((d) => (
                             <option key={d.id} value={d.code}>
@@ -2283,7 +2283,7 @@ export function PublicSubPages({
                         value={inqMessage}
                         onChange={(e) => setInqMessage(e.target.value)}
                         placeholder="Ask about eligibility, GST merit cutoffs, July 06 Hall allotment, or syllabus..."
-                        className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-stone-300 bg-[#FAF9F6] focus:outline-none focus:border-pust-700 focus:bg-white"
+                        className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-stone-300 bg-[#F4F4F5] focus:outline-none focus:border-pust-700 focus:bg-white"
                       />
                     </div>
 
@@ -2310,7 +2310,7 @@ export function PublicSubPages({
   if (route.startsWith('/facilities')) {
     if (loadingData && !profile) {
       return (
-        <main className="flex-1 bg-[#F8F7F4]">
+        <main className="flex-1 bg-[#FAFAFA]">
           <PageHeaderAndSectionSkeleton />
         </main>
       );
@@ -2318,7 +2318,7 @@ export function PublicSubPages({
 
     if (!profile) {
       return (
-        <main className="flex-1 bg-[#F8F7F4]">
+        <main className="flex-1 bg-[#FAFAFA]">
           <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
             <div className="rounded-2xl border border-red-200 bg-red-50 p-6 space-y-3">
               <h1 className="font-serif text-xl font-medium text-red-950">
@@ -2349,9 +2349,9 @@ export function PublicSubPages({
 
     if (!currentFac) {
       return (
-        <main className="flex-1 bg-[#F8F7F4]">
+        <main className="flex-1 bg-[#FAFAFA]">
           <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 space-y-6">
-            <div className="rounded-2xl border border-stone-200 bg-[#FAF9F6] p-8 space-y-3">
+            <div className="rounded-2xl border border-stone-200 bg-[#F4F4F5] p-8 space-y-3">
               <p className="font-mono text-xs uppercase tracking-widest text-pust-800">
                 Campus Facilities &amp; Student Services
               </p>
@@ -2368,7 +2368,7 @@ export function PublicSubPages({
     }
 
     return (
-      <main className="flex-1 bg-[#F8F7F4]">
+      <main className="flex-1 bg-[#FAFAFA]">
         <section className="editable-region max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 space-y-10">
           <div className="border-b border-stone-200 pb-6 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -2405,7 +2405,7 @@ export function PublicSubPages({
             <MotionReveal className="lg:col-span-6 space-y-6">
               <p className="text-base leading-relaxed text-slate-700">{currentFac.body}</p>
 
-              <dl className="rounded-2xl border border-stone-200 bg-[#FAF9F6] divide-y divide-stone-200 text-sm overflow-hidden">
+              <dl className="rounded-2xl border border-stone-200 bg-[#F4F4F5] divide-y divide-stone-200 text-sm overflow-hidden">
                 <div className="px-4 py-3 flex flex-col sm:flex-row sm:justify-between gap-1 sm:gap-4">
                   <dt className="text-slate-600">Service Hours</dt>
                   <dd className="font-mono font-medium text-slate-900 sm:text-right">{currentFac.hours}</dd>
@@ -2446,7 +2446,7 @@ export function PublicSubPages({
                     {emailMatch && (
                       <a
                         href={`mailto:${emailMatch[0]}`}
-                        className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-mono font-medium rounded-lg border border-stone-300 bg-[#FAF9F6] text-pust-800 hover:border-pust-700"
+                        className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-mono font-medium rounded-lg border border-stone-300 bg-[#F4F4F5] text-pust-800 hover:border-pust-700"
                       >
                         <Mail className="w-3.5 h-3.5" />
                         {emailMatch[0]}
@@ -2455,7 +2455,7 @@ export function PublicSubPages({
                     {phoneMatch && (
                       <a
                         href={`tel:${phoneMatch[0]}`}
-                        className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-mono font-medium rounded-lg border border-stone-300 bg-[#FAF9F6] text-slate-800 hover:border-pust-700"
+                        className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-mono font-medium rounded-lg border border-stone-300 bg-[#F4F4F5] text-slate-800 hover:border-pust-700"
                       >
                         <Phone className="w-3.5 h-3.5" />
                         {phoneMatch[0]}
@@ -2495,7 +2495,7 @@ export function PublicSubPages({
         : galleryItems.filter((g) => g.category === galleryCategory);
 
     return (
-      <main className="flex-1 bg-[#F8F7F4]">
+      <main className="flex-1 bg-[#FAFAFA]">
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 space-y-8">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-6 border-b border-stone-200">
             <div>
@@ -2546,7 +2546,7 @@ export function PublicSubPages({
               )}
             </div>
           ) : items.length === 0 ? (
-            <div className="p-10 rounded-2xl border border-stone-200 bg-[#FAF9F6] text-center space-y-3">
+            <div className="p-10 rounded-2xl border border-stone-200 bg-[#F4F4F5] text-center space-y-3">
               <p className="text-sm text-slate-700">
                 No campus photos or videos are available
                 {galleryCategory !== 'All' ? ` under ${galleryCategory}` : ''} yet.
@@ -2642,7 +2642,7 @@ export function PublicSubPages({
                 className="w-full max-w-2xl bg-white rounded-2xl border border-stone-200 shadow-2xl max-h-[90vh] overflow-y-auto"
                 onClick={(e) => e.stopPropagation()}
               >
-                <div className="flex items-start justify-between gap-4 px-6 py-4 border-b border-stone-200 bg-[#FAF9F6]">
+                <div className="flex items-start justify-between gap-4 px-6 py-4 border-b border-stone-200 bg-[#F4F4F5]">
                   <div>
                     <p className="font-mono text-xs text-pust-800">
                       {activeMedia.category} ·{' '}
@@ -2742,7 +2742,7 @@ export function PublicSubPages({
   }
 
   return (
-    <main className="flex-1 bg-[#F8F7F4]">
+    <main className="flex-1 bg-[#FAFAFA]">
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
         <div className="space-y-5 pb-6 border-b border-stone-200">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
@@ -2808,7 +2808,7 @@ export function PublicSubPages({
                   className={`h-8 inline-flex items-center justify-center px-3 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     noticeBoardScope === scope.id
                       ? 'bg-slate-900 text-white'
-                      : 'text-slate-700 hover:text-slate-950 hover:bg-[#FAF9F6]'
+                      : 'text-slate-700 hover:text-slate-950 hover:bg-[#F4F4F5]'
                   }`}
                 >
                   {scope.label}
@@ -2886,7 +2886,7 @@ export function PublicSubPages({
               ref={noticesBoardRef}
               className="editable-region rounded-2xl border border-stone-200 bg-white mt-6 overflow-hidden"
             >
-            <div className="hidden lg:grid lg:grid-cols-12 lg:gap-6 px-6 py-3 bg-[#FAF9F6] border-b border-stone-200 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 items-center">
+            <div className="hidden lg:grid lg:grid-cols-12 lg:gap-6 px-6 py-3 bg-[#F4F4F5] border-b border-stone-200 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 items-center">
               <div className="lg:col-span-1">S.N</div>
               <div className="lg:col-span-2">Date &amp; Category</div>
               <div className="lg:col-span-6">Official Circular</div>
@@ -2908,7 +2908,7 @@ export function PublicSubPages({
                     }
                   }}
                   className={`w-full text-left px-5 sm:px-6 py-5 hover:bg-pust-50/55 transition-colors grid grid-cols-1 lg:grid-cols-12 gap-y-3 lg:gap-x-6 items-start group cursor-pointer ${
-                    idx % 2 === 0 ? 'bg-white' : 'bg-[#FAF9F6]/80'
+                    idx % 2 === 0 ? 'bg-white' : 'bg-[#F4F4F5]/80'
                   }`}
                 >
                   <div className="lg:col-span-1 pt-0.5 font-mono text-xs font-semibold text-slate-500 tabular-nums">

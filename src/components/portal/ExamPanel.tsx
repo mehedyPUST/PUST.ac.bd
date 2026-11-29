@@ -1136,13 +1136,13 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
         <div className="flex flex-wrap items-center gap-3 text-xs font-mono tabular-nums">
           {(user.role === 'chairman' || user.role === 'admin') && (
             <>
-              <div className="px-3.5 py-2 rounded-xl bg-[#F7F7F5] border border-slate-200">
+              <div className="px-3.5 py-2 rounded-xl bg-[#FAFAFA] border border-slate-200">
                 <span className="block text-[10px] uppercase tracking-wider text-slate-500">
                   Admit Queue
                 </span>
                 <span className="text-base font-semibold text-amber-800">{pendingVerifyCount}</span>
               </div>
-              <div className="px-3.5 py-2 rounded-xl bg-[#F7F7F5] border border-slate-200">
+              <div className="px-3.5 py-2 rounded-xl bg-[#FAFAFA] border border-slate-200">
                 <span className="block text-[10px] uppercase tracking-wider text-slate-500">
                   Pending Results
                 </span>
@@ -1153,7 +1153,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
             </>
           )}
           {user.role === 'teacher' && (
-            <div className="px-3.5 py-2 rounded-xl bg-[#F7F7F5] border border-slate-200">
+            <div className="px-3.5 py-2 rounded-xl bg-[#FAFAFA] border border-slate-200">
               <span className="block text-[10px] uppercase tracking-wider text-slate-500">
                 Dept Courses
               </span>
@@ -1161,7 +1161,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
             </div>
           )}
           {user.role === 'student' && (
-            <div className="px-3.5 py-2 rounded-xl bg-[#F7F7F5] border border-slate-200">
+            <div className="px-3.5 py-2 rounded-xl bg-[#FAFAFA] border border-slate-200">
               <span className="block text-[10px] uppercase tracking-wider text-slate-500">
                 Forms · Results
               </span>
@@ -1216,7 +1216,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                       className={`p-4 rounded-xl border transition-colors ${
                         isSelected
                           ? 'border-pust-900 bg-pust-50/40'
-                          : 'border-slate-200 bg-[#F7F7F5]'
+                          : 'border-slate-200 bg-[#FAFAFA]'
                       }`}
                     >
                       <div className="flex items-start justify-between gap-2">
@@ -1292,7 +1292,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                       <div
                         key={c.id}
                         className={`p-3.5 flex items-center justify-between gap-2 transition-colors ${
-                          isMine ? 'bg-pust-50/40' : 'bg-white hover:bg-[#F7F7F5]'
+                          isMine ? 'bg-pust-50/40' : 'bg-white hover:bg-[#FAFAFA]'
                         }`}
                       >
                         <div>
@@ -1367,7 +1367,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
               <select
                 value={catalogSessionFilter}
                 onChange={(e) => setCatalogSessionFilter(e.target.value)}
-                className="px-3 py-1.5 text-xs rounded-lg border border-slate-300 bg-[#F7F7F5]"
+                className="px-3 py-1.5 text-xs rounded-lg border border-slate-300 bg-[#FAFAFA]"
               >
                 <option value="ALL">All Sessions</option>
                 {ACADEMIC_SESSIONS.map((sess) => (
@@ -1384,7 +1384,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                 {filteredCatalogCourses.map((c) => (
                   <div
                     key={c.id}
-                    className="p-3.5 rounded-xl border border-slate-200 bg-[#F7F7F5] flex items-start justify-between gap-3"
+                    className="p-3.5 rounded-xl border border-slate-200 bg-[#FAFAFA] flex items-start justify-between gap-3"
                   >
                     <div>
                       <p className="font-mono text-xs font-semibold text-pust-800">
@@ -1438,7 +1438,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                   <select
                     value={activeCircular.id}
                     onChange={(e) => handleSelectCircular(e.target.value)}
-                    className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-slate-300 bg-[#F7F7F5] focus:bg-white focus:border-pust-800 focus:outline-none"
+                    className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-slate-300 bg-[#FAFAFA] focus:bg-white focus:border-pust-800 focus:outline-none"
                   >
                     {circulars.map((c) => (
                       <option key={c.id} value={c.id}>
@@ -1448,7 +1448,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                     ))}
                   </select>
                   {(activeCircular.examStartDate || activeCircular.examVenue || activeCircular.scheduleNote) && (
-                    <p className="mt-2 text-xs text-slate-600 bg-[#F7F7F5] border border-slate-200 rounded-lg px-3 py-2">
+                    <p className="mt-2 text-xs text-slate-600 bg-[#FAFAFA] border border-slate-200 rounded-lg px-3 py-2">
                       {activeCircular.examStartDate ? `Exam Starts: ${activeCircular.examStartDate}` : ''}
                       {activeCircular.examStartDate && activeCircular.examVenue ? ' · ' : ''}
                       {activeCircular.examVenue ? `Venue: ${activeCircular.examVenue}` : ''}
@@ -1471,7 +1471,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                           className={`flex items-start gap-2.5 p-3 rounded-xl border text-sm cursor-pointer transition-colors ${
                             checked
                               ? 'border-pust-800 bg-pust-50/50'
-                              : 'border-slate-200 bg-[#F7F7F5]'
+                              : 'border-slate-200 bg-[#FAFAFA]'
                           }`}
                         >
                           <input
@@ -1536,7 +1536,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                   value={courseDept}
                   disabled={user.role === 'chairman'}
                   onChange={(e) => setCourseDept(e.target.value)}
-                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:border-pust-800 focus:outline-none disabled:opacity-75"
+                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:border-pust-800 focus:outline-none disabled:opacity-75"
                 >
                   {departments.map((d) => (
                     <option key={d.id} value={d.code}>
@@ -1558,7 +1558,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                     id="course-session"
                     value={courseSession}
                     onChange={(e) => setCourseSession(e.target.value)}
-                    className="w-full px-2.5 py-2 text-xs rounded-lg border border-slate-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:border-pust-800 focus:outline-none tabular-nums"
+                    className="w-full px-2.5 py-2 text-xs rounded-lg border border-slate-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:border-pust-800 focus:outline-none tabular-nums"
                   >
                     {ACADEMIC_SESSIONS.map((sess) => (
                       <option key={sess} value={sess}>
@@ -1579,7 +1579,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                     id="course-year"
                     value={courseYear}
                     onChange={(e) => setCourseYear(Number(e.target.value))}
-                    className="w-full px-2.5 py-2 text-xs rounded-lg border border-slate-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:border-pust-800 focus:outline-none"
+                    className="w-full px-2.5 py-2 text-xs rounded-lg border border-slate-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:border-pust-800 focus:outline-none"
                   >
                     {ACADEMIC_YEARS.map((yr) => (
                       <option key={yr.value} value={yr.value}>
@@ -1600,7 +1600,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                     id="course-term-semester"
                     value={courseTermSem}
                     onChange={(e) => setCourseTermSem(Number(e.target.value))}
-                    className="w-full px-2.5 py-2 text-xs rounded-lg border border-slate-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:border-pust-800 focus:outline-none"
+                    className="w-full px-2.5 py-2 text-xs rounded-lg border border-slate-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:border-pust-800 focus:outline-none"
                   >
                     {YEAR_SEMESTERS.map((sem) => (
                       <option key={sem.value} value={sem.value}>
@@ -1619,7 +1619,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                   >
                     Course Code
                   </label>
-                  <div className="flex items-stretch rounded-lg border border-slate-300 bg-[#F7F7F5] focus-within:bg-white focus-within:border-pust-800 overflow-hidden">
+                  <div className="flex items-stretch rounded-lg border border-slate-300 bg-[#FAFAFA] focus-within:bg-white focus-within:border-pust-800 overflow-hidden">
                     <span
                       className="inline-flex items-center px-3 py-2 font-mono text-xs font-semibold text-pust-900 bg-pust-50 border-r border-slate-300 select-none shrink-0"
                       title="First 3 letters of selected department"
@@ -1655,7 +1655,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                     required
                     value={courseCredits}
                     onChange={(e) => setCourseCredits(Number(e.target.value))}
-                    className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:border-pust-800 focus:outline-none tabular-nums"
+                    className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:border-pust-800 focus:outline-none tabular-nums"
                   />
                 </div>
               </div>
@@ -1676,7 +1676,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                   value={courseTitle}
                   onChange={(e) => setCourseTitle(e.target.value)}
                   placeholder="e.g. Artificial Intelligence & Neural Networks"
-                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:border-pust-800 focus:outline-none"
+                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:border-pust-800 focus:outline-none"
                 />
               </div>
 
@@ -1691,7 +1691,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                   id="course-teacher"
                   value={courseTeacherId}
                   onChange={(e) => setCourseTeacherId(e.target.value)}
-                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:border-pust-800 focus:outline-none"
+                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:border-pust-800 focus:outline-none"
                 >
                   <option value="">Assign later from catalog or faculty desk</option>
                   {scopedDeptFaculty.map((f) => (
@@ -1751,7 +1751,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                       id="assign-faculty-select"
                       value={assignTeacherId}
                       onChange={(e) => handleSelectTeacherForAssign(e.target.value)}
-                      className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:border-pust-800 focus:outline-none"
+                      className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:border-pust-800 focus:outline-none"
                     >
                       {scopedDeptFaculty.map((f) => (
                         <option key={f.id} value={f.id}>
@@ -1791,7 +1791,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                               className={`px-3 py-2 text-left rounded-lg border text-xs transition-colors cursor-pointer ${
                                 checked
                                   ? 'bg-pust-900 text-white border-pust-900'
-                                  : 'bg-[#F7F7F5] text-slate-800 border-slate-200 hover:border-pust-700'
+                                  : 'bg-[#FAFAFA] text-slate-800 border-slate-200 hover:border-pust-700'
                               }`}
                             >
                               <span className="block font-mono font-semibold">
@@ -1828,7 +1828,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                             className={`px-2.5 py-1 text-xs font-mono rounded-lg border cursor-pointer transition-colors ${
                               active
                                 ? 'bg-pust-900 text-white border-pust-900'
-                                : 'bg-[#F7F7F5] text-slate-700 border-slate-200 hover:border-pust-700'
+                                : 'bg-[#FAFAFA] text-slate-700 border-slate-200 hover:border-pust-700'
                             }`}
                           >
                             {sess}
@@ -1869,7 +1869,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
               <select
                 value={catalogSessionFilter}
                 onChange={(e) => setCatalogSessionFilter(e.target.value)}
-                className="px-3 py-1.5 text-xs rounded-lg border border-slate-300 bg-[#F7F7F5]"
+                className="px-3 py-1.5 text-xs rounded-lg border border-slate-300 bg-[#FAFAFA]"
               >
                 <option value="ALL">All Sessions</option>
                 {ACADEMIC_SESSIONS.map((sess) => (
@@ -1886,7 +1886,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
               <div className="overflow-x-auto rounded-xl border border-slate-200">
                 <table className="w-full text-left border-collapse text-xs">
                   <thead>
-                    <tr className="bg-[#F7F7F5] border-b border-slate-200 font-mono text-[11px] uppercase tracking-wider text-slate-500">
+                    <tr className="bg-[#FAFAFA] border-b border-slate-200 font-mono text-[11px] uppercase tracking-wider text-slate-500">
                       <th className="px-3 py-2.5">Code</th>
                       <th className="px-3 py-2.5">Title</th>
                       <th className="px-3 py-2.5">Session · Sem</th>
@@ -1897,7 +1897,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                   </thead>
                   <tbody className="divide-y divide-slate-200">
                     {filteredCatalogCourses.map((c) => (
-                      <tr key={c.id} className="bg-white hover:bg-[#F7F7F5]/60">
+                      <tr key={c.id} className="bg-white hover:bg-[#FAFAFA]/60">
                         <td className="px-3 py-2.5 font-mono font-semibold text-pust-900 whitespace-nowrap">
                           {c.code}
                         </td>
@@ -1913,7 +1913,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                             value={c.teacherUserId || ''}
                             disabled={busyCourseId === c.id}
                             onChange={(e) => handleQuickAssignCourseTeacher(c, e.target.value)}
-                            className="w-full min-w-[180px] px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:border-pust-800 focus:outline-none"
+                            className="w-full min-w-[180px] px-2.5 py-1.5 text-xs rounded-lg border border-slate-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:border-pust-800 focus:outline-none"
                           >
                             <option value="">Unassigned</option>
                             {scopedDeptFaculty.map((f) => (
@@ -1970,7 +1970,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                     id="ec-session"
                     value={ecSession}
                     onChange={(e) => setEcSession(e.target.value)}
-                    className="w-full px-2.5 py-2 text-xs rounded-lg border border-slate-300 bg-[#F7F7F5] text-slate-900"
+                    className="w-full px-2.5 py-2 text-xs rounded-lg border border-slate-300 bg-[#FAFAFA] text-slate-900"
                   >
                     {ACADEMIC_SESSIONS.map((sess) => (
                       <option key={sess} value={sess}>
@@ -1991,7 +1991,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                     id="ec-year"
                     value={ecYear}
                     onChange={(e) => setEcYear(Number(e.target.value))}
-                    className="w-full px-2.5 py-2 text-xs rounded-lg border border-slate-300 bg-[#F7F7F5] text-slate-900"
+                    className="w-full px-2.5 py-2 text-xs rounded-lg border border-slate-300 bg-[#FAFAFA] text-slate-900"
                   >
                     {ACADEMIC_YEARS.map((yr) => (
                       <option key={yr.value} value={yr.value}>
@@ -2012,7 +2012,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                     id="ec-term"
                     value={ecTermSem}
                     onChange={(e) => setEcTermSem(Number(e.target.value))}
-                    className="w-full px-2.5 py-2 text-xs rounded-lg border border-slate-300 bg-[#F7F7F5] text-slate-900"
+                    className="w-full px-2.5 py-2 text-xs rounded-lg border border-slate-300 bg-[#FAFAFA] text-slate-900"
                   >
                     {YEAR_SEMESTERS.map((sem) => (
                       <option key={sem.value} value={sem.value}>
@@ -2037,7 +2037,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                   value={ecTitle}
                   onChange={(e) => setEcTitle(e.target.value)}
                   placeholder={`${user.role === 'chairman' ? user.departmentCode : courseDept} Exam Committee · ${ecSession} · Sem ${computedEcSemester}`}
-                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:border-pust-800 focus:outline-none"
+                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:border-pust-800 focus:outline-none"
                 />
               </div>
 
@@ -2052,7 +2052,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                   id="ec-chair"
                   value={ecChairId}
                   onChange={(e) => setEcChairId(e.target.value)}
-                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-[#F7F7F5] text-slate-900"
+                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-[#FAFAFA] text-slate-900"
                 >
                   {scopedDeptFaculty.length === 0 ? (
                     <option value="">No approved department faculty found</option>
@@ -2084,7 +2084,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                           className={`px-3 py-2 text-left rounded-lg border text-xs transition-colors cursor-pointer flex items-center justify-between ${
                             active
                               ? 'bg-pust-900 text-white border-pust-900'
-                              : 'bg-[#F7F7F5] text-slate-800 border-slate-200 hover:border-pust-700'
+                              : 'bg-[#FAFAFA] text-slate-800 border-slate-200 hover:border-pust-700'
                           }`}
                         >
                           <span>
@@ -2153,7 +2153,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                             type="button"
                             disabled={busyCommitteeId === c.id}
                             onClick={() => handleToggleCommitteeStatus(c)}
-                            className="px-2.5 py-1 rounded-lg border border-slate-300 bg-[#F7F7F5] text-slate-700 hover:border-pust-800 cursor-pointer"
+                            className="px-2.5 py-1 rounded-lg border border-slate-300 bg-[#FAFAFA] text-slate-700 hover:border-pust-800 cursor-pointer"
                           >
                             {c.status === 'active' ? 'Dissolve' : 'Reactivate'}
                           </button>
@@ -2172,7 +2172,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                         {c.members.map((m) => (
                           <span
                             key={m.userId}
-                            className="px-2 py-1 rounded-md bg-[#F7F7F5] border border-slate-200 text-slate-800"
+                            className="px-2 py-1 rounded-md bg-[#FAFAFA] border border-slate-200 text-slate-800"
                           >
                             {m.name} ·{' '}
                             <span className="font-mono text-[11px] text-pust-800">
@@ -2230,7 +2230,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                   value={circTitle}
                   onChange={(e) => setCircTitle(e.target.value)}
                   placeholder="e.g. B.Sc. Engineering 3rd Year 1st Semester Final Exam 2026"
-                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:border-pust-800 focus:outline-none"
+                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:border-pust-800 focus:outline-none"
                 />
               </div>
 
@@ -2249,7 +2249,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                     setCircDept(e.target.value);
                     setShowAllDeptCourses(false);
                   }}
-                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:border-pust-800 focus:outline-none disabled:opacity-75"
+                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:border-pust-800 focus:outline-none disabled:opacity-75"
                 >
                   {departments.map((d) => (
                     <option key={d.id} value={d.code}>
@@ -2273,7 +2273,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                   value={circSession}
                   disabled={isCommitteeOperator}
                   onChange={(e) => setCircSession(e.target.value)}
-                  className="w-full px-2.5 py-2 text-xs rounded-lg border border-slate-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:border-pust-800 focus:outline-none tabular-nums disabled:opacity-75"
+                  className="w-full px-2.5 py-2 text-xs rounded-lg border border-slate-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:border-pust-800 focus:outline-none tabular-nums disabled:opacity-75"
                 >
                   {ACADEMIC_SESSIONS.map((sess) => (
                     <option key={sess} value={sess}>
@@ -2295,7 +2295,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                   value={circYear}
                   disabled={isCommitteeOperator}
                   onChange={(e) => setCircYear(Number(e.target.value))}
-                  className="w-full px-2.5 py-2 text-xs rounded-lg border border-slate-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:border-pust-800 focus:outline-none disabled:opacity-75"
+                  className="w-full px-2.5 py-2 text-xs rounded-lg border border-slate-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:border-pust-800 focus:outline-none disabled:opacity-75"
                 >
                   {ACADEMIC_YEARS.map((yr) => (
                     <option key={yr.value} value={yr.value}>
@@ -2317,7 +2317,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                   value={circTermSem}
                   disabled={isCommitteeOperator}
                   onChange={(e) => setCircTermSem(Number(e.target.value))}
-                  className="w-full px-2.5 py-2 text-xs rounded-lg border border-slate-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:border-pust-800 focus:outline-none disabled:opacity-75"
+                  className="w-full px-2.5 py-2 text-xs rounded-lg border border-slate-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:border-pust-800 focus:outline-none disabled:opacity-75"
                 >
                   {YEAR_SEMESTERS.map((sem) => (
                     <option key={sem.value} value={sem.value}>
@@ -2336,7 +2336,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                 >
                   Exam Registration Fee (BDT)
                 </label>
-                <div className="flex items-stretch rounded-lg border border-slate-300 bg-[#F7F7F5] focus-within:bg-white focus-within:border-pust-800 overflow-hidden">
+                <div className="flex items-stretch rounded-lg border border-slate-300 bg-[#FAFAFA] focus-within:bg-white focus-within:border-pust-800 overflow-hidden">
                   <span className="inline-flex items-center px-3 py-2 font-mono text-xs font-semibold text-pust-900 bg-pust-50 border-r border-slate-300 select-none shrink-0">
                     ৳
                   </span>
@@ -2367,7 +2367,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                   required
                   value={circDeadline}
                   onChange={(e) => setCircDeadline(e.target.value)}
-                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:border-pust-800 focus:outline-none tabular-nums"
+                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:border-pust-800 focus:outline-none tabular-nums"
                 />
               </div>
 
@@ -2383,7 +2383,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                   type="date"
                   value={circExamStartDate}
                   onChange={(e) => setCircExamStartDate(e.target.value)}
-                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:border-pust-800 focus:outline-none tabular-nums"
+                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:border-pust-800 focus:outline-none tabular-nums"
                 />
               </div>
             </div>
@@ -2403,7 +2403,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                   value={circExamVenue}
                   onChange={(e) => setCircExamVenue(e.target.value)}
                   placeholder="e.g. Academic Building Room 302 & Lab 2"
-                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:border-pust-800 focus:outline-none"
+                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:border-pust-800 focus:outline-none"
                 />
               </div>
               <div>
@@ -2420,7 +2420,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                   value={circScheduleNote}
                   onChange={(e) => setCircScheduleNote(e.target.value)}
                   placeholder="e.g. Morning shift 10:00 AM - 1:00 PM; admit card mandatory"
-                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:border-pust-800 focus:outline-none"
+                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:border-pust-800 focus:outline-none"
                 />
               </div>
             </div>
@@ -2483,7 +2483,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                         className={`flex items-center justify-between gap-2.5 px-3 py-2 text-left rounded-lg border transition-colors cursor-pointer ${
                           active
                             ? 'bg-pust-900 text-white border-pust-900'
-                            : 'bg-[#F7F7F5] text-slate-800 border-slate-200 hover:border-pust-700'
+                            : 'bg-[#FAFAFA] text-slate-800 border-slate-200 hover:border-pust-700'
                         }`}
                       >
                         <div className="flex items-center gap-2.5 min-w-0">
@@ -2566,7 +2566,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
               {applications.map((app) => (
                 <div
                   key={app.id}
-                  className="p-4 space-y-3 bg-white hover:bg-[#F7F7F5]/60 transition-colors"
+                  className="p-4 space-y-3 bg-white hover:bg-[#FAFAFA]/60 transition-colors"
                 >
                   <div className="flex flex-wrap justify-between items-start gap-3 text-sm">
                     <div>
@@ -2698,7 +2698,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-3 font-mono tabular-nums">
-              <div className="px-4 py-2 rounded-xl bg-[#F7F7F5] border border-slate-200 text-right">
+              <div className="px-4 py-2 rounded-xl bg-[#FAFAFA] border border-slate-200 text-right">
                 <span className="block text-[11px] text-slate-500">
                   This Semester GPA
                 </span>
@@ -2709,7 +2709,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                   </span>
                 </span>
               </div>
-              <div className="px-4 py-2 rounded-xl bg-[#F7F7F5] border border-slate-200 text-right">
+              <div className="px-4 py-2 rounded-xl bg-[#FAFAFA] border border-slate-200 text-right">
                 <span className="block text-[11px] text-slate-500">
                   CGPA (With Prev.)
                 </span>
@@ -2731,7 +2731,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
               >
                 Student Academic ID
               </label>
-              <div className="flex items-stretch rounded-lg border border-slate-300 bg-[#F7F7F5] focus-within:bg-white focus-within:border-pust-800 overflow-hidden">
+              <div className="flex items-stretch rounded-lg border border-slate-300 bg-[#FAFAFA] focus-within:bg-white focus-within:border-pust-800 overflow-hidden">
                 <input
                   id="gradebook-academic-id"
                   type="text"
@@ -2770,7 +2770,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                   manualGradebookLockRef.current = null;
                   setResYear(Number(e.target.value));
                 }}
-                className="w-full px-2.5 py-2 text-xs rounded-lg border border-slate-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:border-pust-800 focus:outline-none"
+                className="w-full px-2.5 py-2 text-xs rounded-lg border border-slate-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:border-pust-800 focus:outline-none"
               >
                 {ACADEMIC_YEARS.map((yr) => (
                   <option key={yr.value} value={yr.value}>
@@ -2794,7 +2794,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                   manualGradebookLockRef.current = null;
                   setResTermSem(Number(e.target.value));
                 }}
-                className="w-full px-2.5 py-2 text-xs rounded-lg border border-slate-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:border-pust-800 focus:outline-none"
+                className="w-full px-2.5 py-2 text-xs rounded-lg border border-slate-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:border-pust-800 focus:outline-none"
               >
                 {YEAR_SEMESTERS.map((sem) => (
                   <option key={sem.value} value={sem.value}>
@@ -2815,7 +2815,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                 id="gradebook-promo"
                 value={resPromoMode}
                 onChange={(e) => setResPromoMode(e.target.value as typeof resPromoMode)}
-                className="w-full px-2.5 py-2 text-xs rounded-lg border border-slate-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:border-pust-800 focus:outline-none"
+                className="w-full px-2.5 py-2 text-xs rounded-lg border border-slate-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:border-pust-800 focus:outline-none"
               >
                 <option value="auto">Auto Promotion Check (SGPA &gt;= 2.00)</option>
                 <option value="manual_promoted">Manual Override — Promoted</option>
@@ -2826,7 +2826,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
 
           {/* Retrieved Student Basic Information & Previous Semester Record */}
           {studentLookupLoading && (
-            <div className="px-4 py-3 rounded-xl border border-slate-200 bg-[#F7F7F5] text-xs font-mono text-slate-600">
+            <div className="px-4 py-3 rounded-xl border border-slate-200 bg-[#FAFAFA] text-xs font-mono text-slate-600">
               Retrieving student record for Academic ID {resAcademicId.trim()}...
             </div>
           )}
@@ -2838,7 +2838,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
           )}
 
           {!studentLookupLoading && retrievedStudent && (
-            <div className="px-4 py-3.5 rounded-xl border border-slate-200 bg-[#F7F7F5] space-y-2">
+            <div className="px-4 py-3.5 rounded-xl border border-slate-200 bg-[#FAFAFA] space-y-2">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <div className="flex flex-wrap items-baseline gap-2 text-sm">
                   <span className="font-semibold text-slate-900">{retrievedStudent.name}</span>
@@ -2950,7 +2950,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                       className={`px-2.5 py-1 text-xs font-mono rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                         already
                           ? 'bg-pust-50 border-pust-300 text-pust-900 opacity-70 cursor-default'
-                          : 'bg-[#F7F7F5] border-slate-200 text-slate-700 hover:border-pust-700'
+                          : 'bg-[#FAFAFA] border-slate-200 text-slate-700 hover:border-pust-700'
                       }`}
                     >
                       {already ? '✓ ' : '+ '}
@@ -2966,7 +2966,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
           <div className="rounded-xl border border-slate-200 overflow-x-auto">
             <table className="w-full min-w-[680px] text-left border-collapse text-xs">
               <thead>
-                <tr className="bg-[#F7F7F5] border-b border-slate-200 font-mono text-[11px] uppercase tracking-wider text-slate-500">
+                <tr className="bg-[#FAFAFA] border-b border-slate-200 font-mono text-[11px] uppercase tracking-wider text-slate-500">
                   <th className="px-3 py-2.5">Course Code</th>
                   <th className="px-3 py-2.5">Course Title</th>
                   <th className="px-3 py-2.5 w-24">Credits</th>
@@ -2987,7 +2987,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                           value={row.code}
                           onChange={(e) => updateCourseRow(row.key, { code: e.target.value })}
                           placeholder="CSE-3201"
-                          className="w-full px-2.5 py-1.5 font-mono rounded-lg border border-slate-300 bg-[#F7F7F5] focus:bg-white focus:border-pust-800 focus:outline-none"
+                          className="w-full px-2.5 py-1.5 font-mono rounded-lg border border-slate-300 bg-[#FAFAFA] focus:bg-white focus:border-pust-800 focus:outline-none"
                         />
                       </td>
                       <td className="p-2">
@@ -2997,7 +2997,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                           value={row.title}
                           onChange={(e) => updateCourseRow(row.key, { title: e.target.value })}
                           placeholder="Course Title"
-                          className="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-[#F7F7F5] focus:bg-white focus:border-pust-800 focus:outline-none"
+                          className="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-[#FAFAFA] focus:bg-white focus:border-pust-800 focus:outline-none"
                         />
                       </td>
                       <td className="p-2">
@@ -3011,7 +3011,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                           onChange={(e) =>
                             updateCourseRow(row.key, { credits: Number(e.target.value) })
                           }
-                          className="w-full px-2.5 py-1.5 font-mono rounded-lg border border-slate-300 bg-[#F7F7F5] tabular-nums"
+                          className="w-full px-2.5 py-1.5 font-mono rounded-lg border border-slate-300 bg-[#FAFAFA] tabular-nums"
                         />
                       </td>
                       <td className="p-2">
@@ -3024,7 +3024,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                           onChange={(e) =>
                             updateCourseRow(row.key, { marks: Number(e.target.value) })
                           }
-                          className="w-full px-2.5 py-1.5 font-mono rounded-lg border border-slate-300 bg-[#F7F7F5] tabular-nums"
+                          className="w-full px-2.5 py-1.5 font-mono rounded-lg border border-slate-300 bg-[#FAFAFA] tabular-nums"
                         />
                       </td>
                       <td className="px-3 py-2 font-mono font-semibold tabular-nums whitespace-nowrap">
@@ -3055,7 +3055,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
           </div>
 
           {/* Live Term GPA & Combined CGPA Breakdown */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 px-4 py-3 rounded-xl border border-slate-200 bg-[#F7F7F5] font-mono tabular-nums">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 px-4 py-3 rounded-xl border border-slate-200 bg-[#FAFAFA] font-mono tabular-nums">
             <div>
               <span className="block text-[11px] text-slate-500">
                 {ACADEMIC_YEARS.find((y) => y.value === resYear)?.label} Year ·{' '}
@@ -3107,7 +3107,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
             <button
               type="button"
               onClick={addBlankCourseRow}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-lg border border-slate-300 bg-[#F7F7F5] text-slate-700 hover:border-pust-700 hover:text-pust-900 cursor-pointer whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-lg border border-slate-300 bg-[#FAFAFA] text-slate-700 hover:border-pust-700 hover:text-pust-900 cursor-pointer whitespace-nowrap shrink-0"
             >
               <Plus className="w-3.5 h-3.5" />
               Add Custom Course Row
@@ -3314,7 +3314,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
             {publishedResults.map((r, idx) => (
               <div
                 key={publishedResultKeys[idx] || `${r.id}-${r.academicId}-${r.semester}-${idx}`}
-                className="p-4 space-y-2.5 text-sm bg-white hover:bg-[#F7F7F5]/60 transition-colors"
+                className="p-4 space-y-2.5 text-sm bg-white hover:bg-[#FAFAFA]/60 transition-colors"
               >
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
@@ -3333,7 +3333,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                     <button
                       type="button"
                       onClick={() => openGradeSheetDocument(r)}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-300 bg-[#F7F7F5] text-slate-800 hover:border-pust-800 hover:text-pust-900 cursor-pointer whitespace-nowrap shrink-0"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-300 bg-[#FAFAFA] text-slate-800 hover:border-pust-800 hover:text-pust-900 cursor-pointer whitespace-nowrap shrink-0"
                     >
                       <Printer className="w-3.5 h-3.5" />
                       View Official Grade Sheet
@@ -3344,7 +3344,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                   {r.courses.map((c) => (
                     <span
                       key={c.code}
-                      className="px-2 py-1 rounded-md bg-[#F7F7F5] border border-slate-200 tabular-nums"
+                      className="px-2 py-1 rounded-md bg-[#FAFAFA] border border-slate-200 tabular-nums"
                     >
                       {c.code}: {c.marks} ({c.letterGrade}, {c.gradePoint.toFixed(2)})
                     </span>

@@ -195,7 +195,7 @@ export function ResearchSection({
           <Link
             href={`/academics/departments/${encodeURIComponent(dept.code.toLowerCase())}`}
             prefetch={true}
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-stone-200 bg-[#FAF9F6] text-[11px] font-medium text-slate-700 hover:border-pust-800 hover:text-pust-900 transition-colors whitespace-nowrap"
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-stone-200 bg-[#F4F4F5] text-[11px] font-medium text-slate-700 hover:border-pust-800 hover:text-pust-900 transition-colors whitespace-nowrap"
           >
             Dept. {dept.code}
             <ArrowRight className="w-3 h-3" />
@@ -248,7 +248,7 @@ export function ResearchSection({
                   className={`px-3 py-1.5 text-xs font-mono font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     active
                       ? 'bg-pust-700 text-white'
-                      : 'bg-[#FAF9F6] border border-stone-200 text-slate-800 hover:text-pust-800 hover:border-pust-700/50'
+                      : 'bg-[#F4F4F5] border border-stone-200 text-slate-800 hover:text-pust-800 hover:border-pust-700/50'
                   }`}
                 >
                   {code}
@@ -261,7 +261,7 @@ export function ResearchSection({
               className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 doiOnly
                   ? 'bg-lapis-900 text-white'
-                  : 'bg-[#FAF9F6] border border-stone-200 text-slate-700 hover:border-lapis-700/50 hover:text-lapis-900'
+                  : 'bg-[#F4F4F5] border border-stone-200 text-slate-700 hover:border-lapis-700/50 hover:text-lapis-900'
               }`}
             >
               DOI Indexed Only
@@ -276,7 +276,7 @@ export function ResearchSection({
               onChange={(e) => setPubQuery(e.target.value)}
               placeholder="Search title, author, DOI..."
               aria-label="Filter publications"
-              className="w-full pl-8 pr-3 py-1.5 text-xs rounded-lg border border-stone-300 bg-[#FAF9F6] focus:bg-white focus:border-pust-700 focus:outline-none"
+              className="w-full pl-8 pr-3 py-1.5 text-xs rounded-lg border border-stone-300 bg-[#F4F4F5] focus:bg-white focus:border-pust-700 focus:outline-none"
             />
           </div>
         </div>
@@ -325,7 +325,7 @@ export function ResearchSection({
                 setDoiOnly(false);
                 setPubQuery('');
               }}
-              className="px-3.5 py-2 text-xs font-semibold rounded-lg border border-stone-300 bg-[#FAF9F6] text-pust-900 hover:border-pust-800 cursor-pointer"
+              className="px-3.5 py-2 text-xs font-semibold rounded-lg border border-stone-300 bg-[#F4F4F5] text-pust-900 hover:border-pust-800 cursor-pointer"
             >
               Show All Highlighted Papers
             </button>
@@ -385,7 +385,7 @@ export function ResearchSection({
 
           {catalogPubs.length > 0 && (
             <div className="rounded-2xl border border-stone-200 bg-white overflow-hidden">
-              <div className="hidden sm:grid sm:grid-cols-12 sm:gap-5 px-6 py-3 bg-[#FAF9F6] border-b border-stone-200 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 items-center">
+              <div className="hidden sm:grid sm:grid-cols-12 sm:gap-5 px-6 py-3 bg-[#F4F4F5] border-b border-stone-200 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 items-center">
                 <div className="sm:col-span-2">Index &amp; Year</div>
                 <div className="sm:col-span-10">Publication Details &amp; Citations</div>
               </div>
@@ -396,7 +396,7 @@ export function ResearchSection({
                     <article
                       key={pub.id}
                       className={`p-5 sm:p-6 transition-colors hover:bg-pust-50/35 grid grid-cols-1 sm:grid-cols-12 gap-y-3 sm:gap-x-5 items-start ${
-                        idx % 2 === 1 ? 'bg-[#FAF9F6]/65' : 'bg-white'
+                        idx % 2 === 1 ? 'bg-[#F4F4F5]/65' : 'bg-white'
                       }`}
                     >
                       {/* Left Rail: Index, Year, Dept */}
@@ -459,7 +459,7 @@ export function ResearchSection({
         focus === 'journals' ? 'lg:col-span-6' : 'lg:col-span-4'
       } space-y-6`}
     >
-      <div className="editable-region bg-[#FAF9F6] rounded-2xl border border-stone-200 p-6 space-y-5">
+      <div className="editable-region bg-[#F4F4F5] rounded-2xl border border-stone-200 p-6 space-y-5">
         <div className="border-b border-stone-200 pb-4 flex items-end justify-between gap-3">
           <div>
             <p className="font-mono text-[11px] font-semibold uppercase tracking-widest text-gold-700 text-left">
@@ -579,7 +579,7 @@ export function ResearchSection({
               </p>
             </div>
 
-            <div className="p-5 sm:p-6 space-y-1.5 bg-[#FAF9F6]/70">
+            <div className="p-5 sm:p-6 space-y-1.5 bg-[#F4F4F5]/70">
               <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-pust-800 text-left">
                 02 · Highlighted Studies
               </p>
@@ -603,7 +603,7 @@ export function ResearchSection({
               </p>
             </div>
 
-            <div className="p-5 sm:p-6 space-y-1.5 bg-[#FAF9F6]/70">
+            <div className="p-5 sm:p-6 space-y-1.5 bg-[#F4F4F5]/70">
               <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-pust-800 text-left">
                 04 · Research Cells
               </p>
@@ -662,7 +662,7 @@ export function ResearchSection({
                     className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                       active
                         ? 'bg-pust-700 text-white'
-                        : 'bg-[#FAF9F6] border border-stone-200 text-slate-800 hover:border-pust-700/50 hover:text-pust-800'
+                        : 'bg-[#F4F4F5] border border-stone-200 text-slate-800 hover:border-pust-700/50 hover:text-pust-800'
                     }`}
                   >
                     {fac.label}
@@ -687,7 +687,7 @@ export function ResearchSection({
                     className={`text-left p-4 rounded-xl border transition-colors cursor-pointer flex flex-col justify-between gap-3 ${
                       active
                         ? 'bg-pust-950 text-white border-pust-950'
-                        : 'bg-[#FAF9F6] border-stone-200 text-slate-950 hover:border-pust-700/50 hover:bg-white'
+                        : 'bg-[#F4F4F5] border-stone-200 text-slate-950 hover:border-pust-700/50 hover:bg-white'
                     }`}
                   >
                     <div className="space-y-1">
@@ -802,7 +802,7 @@ export function ResearchSection({
                 </Link>
               </div>
 
-              <div className="p-6 space-y-2 bg-[#FAF9F6]/60">
+              <div className="p-6 space-y-2 bg-[#F4F4F5]/60">
                 <div className="flex items-center justify-between text-pust-800">
                   <span className="font-mono text-[11px] font-semibold uppercase tracking-wider">
                     Departmental Labs
@@ -881,7 +881,7 @@ export function ResearchSection({
               const surfaceClass =
                 idx % 2 === 0
                   ? 'bg-white border-stone-200 hover:border-pust-700/45'
-                  : 'bg-[#FAF9F6] border-stone-200 hover:border-pust-700/45';
+                  : 'bg-[#F4F4F5] border-stone-200 hover:border-pust-700/45';
 
               return (
                 <MotionCard

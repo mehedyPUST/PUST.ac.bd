@@ -151,7 +151,7 @@ export function PortalOverviewPanel({
           <button
             type="button"
             onClick={onNavigateVerify}
-            className="h-9 inline-flex items-center gap-1.5 px-3.5 rounded-md border border-stone-200 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800 text-xs font-semibold text-slate-800 dark:text-slate-100 hover:border-pust-700 hover:text-pust-800 dark:hover:text-white transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="h-9 inline-flex items-center gap-1.5 px-3.5 rounded-md border border-stone-200 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800 text-xs font-semibold text-slate-800 dark:text-slate-100 hover:border-pust-700 hover:text-pust-800 dark:hover:text-white transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
             <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
             <span>Verify Documents</span>
@@ -178,7 +178,7 @@ export function PortalOverviewPanel({
                   className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
                     isActive
                       ? 'bg-pust-700 border-pust-700 text-white cursor-default'
-                      : 'bg-[#FAF9F6] dark:bg-slate-800 border-stone-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-pust-700 hover:text-pust-800 cursor-pointer disabled:opacity-60'
+                      : 'bg-[#F4F4F5] dark:bg-slate-800 border-stone-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-pust-700 hover:text-pust-800 cursor-pointer disabled:opacity-60'
                   }`}
                 >
                   {isActive && <Check className="w-3.5 h-3.5 shrink-0" />}
@@ -488,7 +488,7 @@ export function PortalOverviewPanel({
           aria-label="Workspace actions and modules"
           className="rounded-lg border border-stone-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden"
         >
-          <div className="px-5 py-4 border-b border-stone-100 dark:border-slate-800 bg-[#FAF9F6]/60 dark:bg-slate-900 flex items-center justify-between gap-2">
+          <div className="px-5 py-4 border-b border-stone-100 dark:border-slate-800 bg-[#F4F4F5]/60 dark:bg-slate-900 flex items-center justify-between gap-2">
             <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
               Workspace Queue &amp; Modules
             </h3>
@@ -525,7 +525,7 @@ export function PortalOverviewPanel({
                 </button>
               </div>
             ) : user.role === 'teacher' ? (
-              <div className="rounded-md border border-dashed border-stone-300 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800/40 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+              <div className="rounded-md border border-dashed border-stone-300 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800/40 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                 <div className="space-y-0.5">
                   <p className="text-xs font-semibold text-slate-900 dark:text-slate-100">
                     {user.claimedFacultyMemberId
@@ -547,7 +547,7 @@ export function PortalOverviewPanel({
                 </button>
               </div>
             ) : (
-              <div className="rounded-md border border-dashed border-stone-200 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800/35 px-4 py-3 text-center">
+              <div className="rounded-md border border-dashed border-stone-200 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800/35 px-4 py-3 text-center">
                 <p className="text-xs text-slate-500 dark:text-slate-400">
                   No urgent approval queues are currently blocking your workspace.
                 </p>
@@ -563,7 +563,7 @@ export function PortalOverviewPanel({
                     key={mod.id}
                     type="button"
                     onClick={() => onSelectTab(mod.id)}
-                    className="group text-left rounded-md border border-stone-200 dark:border-slate-800 bg-[#FAF9F6]/70 dark:bg-slate-800/40 hover:bg-white dark:hover:bg-slate-800 hover:border-pust-600/60 dark:hover:border-pust-500/60 px-3.5 py-2.5 transition-colors cursor-pointer flex items-center justify-between gap-2.5"
+                    className="group text-left rounded-md border border-stone-200 dark:border-slate-800 bg-[#F4F4F5]/70 dark:bg-slate-800/40 hover:bg-white dark:hover:bg-slate-800 hover:border-pust-600/60 dark:hover:border-pust-500/60 px-3.5 py-2.5 transition-colors cursor-pointer flex items-center justify-between gap-2.5"
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
                       <span className="w-8 h-8 rounded-lg bg-pust-50 dark:bg-pust-950/60 border border-pust-200/70 dark:border-pust-800/60 text-pust-700 dark:text-gold-300 flex items-center justify-center shrink-0">
@@ -591,7 +591,7 @@ export function PortalOverviewPanel({
           aria-label="Recent notices and portal records"
           className="rounded-lg border border-stone-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden"
         >
-          <div className="px-5 py-3.5 border-b border-stone-100 dark:border-slate-800 bg-[#FAF9F6]/60 dark:bg-slate-900 flex flex-wrap items-center justify-between gap-3">
+          <div className="px-5 py-3.5 border-b border-stone-100 dark:border-slate-800 bg-[#F4F4F5]/60 dark:bg-slate-900 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2">
               <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                 {rightPanelTab === 'notices'
@@ -654,7 +654,7 @@ export function PortalOverviewPanel({
                       key={n.id}
                       type="button"
                       onClick={() => onOpenNotice(n)}
-                      className="w-full py-3 flex items-center justify-between gap-4 text-left hover:bg-[#FAF9F6] dark:hover:bg-slate-800/50 -mx-2 px-2 rounded-lg transition-colors cursor-pointer"
+                      className="w-full py-3 flex items-center justify-between gap-4 text-left hover:bg-[#F4F4F5] dark:hover:bg-slate-800/50 -mx-2 px-2 rounded-lg transition-colors cursor-pointer"
                     >
                       <div className="min-w-0 space-y-0.5">
                         <p className="text-[13px] font-semibold text-slate-900 dark:text-slate-100 truncate">

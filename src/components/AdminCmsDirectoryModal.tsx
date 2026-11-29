@@ -310,7 +310,7 @@ export function AdminCmsDirectoryModal({
 
         <div className="flex-1 overflow-y-auto p-6 space-y-6">
           {/* Quick Contextual Actions */}
-          <div className="rounded-xl border border-stone-200 bg-[#FAF9F6] p-4 flex flex-wrap items-center justify-between gap-3">
+          <div className="rounded-xl border border-stone-200 bg-[#F4F4F5] p-4 flex flex-wrap items-center justify-between gap-3">
             <div>
               <p className="font-mono text-[11px] uppercase tracking-wider text-slate-500">
                 Current Route: {route || '/'}
@@ -390,7 +390,7 @@ export function AdminCmsDirectoryModal({
                       type="button"
                       onClick={item.onClick}
                       className={`p-4 rounded-xl border border-stone-200 hover:border-pust-800 text-left transition-colors cursor-pointer flex items-start gap-3 ${
-                        idx % 2 === 0 ? 'bg-white' : 'bg-[#FAF9F6]'
+                        idx % 2 === 0 ? 'bg-white' : 'bg-[#F4F4F5]'
                       }`}
                     >
                       <div className="w-9 h-9 rounded-lg bg-pust-700/10 text-pust-800 flex items-center justify-center shrink-0">

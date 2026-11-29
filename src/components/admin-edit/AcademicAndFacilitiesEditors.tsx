@@ -229,7 +229,7 @@ export function AcademicAndFacilitiesEditors({
           </button>
         </div>
         {aboutExtras.milestones.map((m, idx) => (
-          <div key={idx} className="p-3 rounded-xl border border-stone-200 bg-[#FAF9F6] space-y-2">
+          <div key={idx} className="p-3 rounded-xl border border-stone-200 bg-[#F4F4F5] space-y-2">
             <div className="flex items-center justify-between gap-2">
               <span className="font-mono text-xs font-semibold text-pust-800">
                 Milestone #{idx + 1}
@@ -363,7 +363,7 @@ export function AcademicAndFacilitiesEditors({
           </button>
         </div>
         {programs.map((p, idx) => (
-          <div key={idx} className="p-4 rounded-xl border border-stone-200 bg-[#FAF9F6] space-y-2.5">
+          <div key={idx} className="p-4 rounded-xl border border-stone-200 bg-[#F4F4F5] space-y-2.5">
             <div className="flex items-center justify-between gap-2">
               <span className="font-mono text-xs font-semibold text-pust-800">Track #{idx + 1}</span>
               {programs.length > 1 && (
@@ -460,7 +460,7 @@ export function AcademicAndFacilitiesEditors({
           Update the 5 Faculty Deans, office emails, and department summaries shown on Academics → Faculty &amp; All Dean.
         </p>
         {deans.map((d, idx) => (
-          <div key={idx} className="p-4 rounded-xl border border-stone-200 bg-[#FAF9F6] space-y-2.5">
+          <div key={idx} className="p-4 rounded-xl border border-stone-200 bg-[#F4F4F5] space-y-2.5">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <div>
                 <label className={LABEL_CLASS}>Faculty</label>
@@ -653,7 +653,7 @@ export function AcademicAndFacilitiesEditors({
           </button>
         </div>
         {calendar.map((row, idx) => (
-          <div key={idx} className="p-3.5 rounded-xl border border-stone-200 bg-[#FAF9F6] space-y-2.5">
+          <div key={idx} className="p-3.5 rounded-xl border border-stone-200 bg-[#F4F4F5] space-y-2.5">
             <div className="flex items-center justify-between gap-2">
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 flex-1">
                 <input
@@ -801,7 +801,7 @@ export function AcademicAndFacilitiesEditors({
           </button>
         </div>
         {scholarships.map((s, idx) => (
-          <div key={idx} className="p-3 rounded-xl border border-stone-200 bg-[#FAF9F6] space-y-2">
+          <div key={idx} className="p-3 rounded-xl border border-stone-200 bg-[#F4F4F5] space-y-2">
             <div className="flex items-center justify-between gap-2">
               <input
                 type="text"
@@ -864,7 +864,7 @@ export function AcademicAndFacilitiesEditors({
         className="space-y-4"
       >
         <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-stone-200">
-          <div className="inline-flex p-1 rounded-lg bg-[#FAF9F6] border border-stone-200 gap-1">
+          <div className="inline-flex p-1 rounded-lg bg-[#F4F4F5] border border-stone-200 gap-1">
             <button
               type="button"
               onClick={() => setFormsTab('digital')}
@@ -934,7 +934,7 @@ export function AcademicAndFacilitiesEditors({
               Manage interactive printable &amp; digital portal forms on Academics → Forms Download.
             </p>
             {forms.map((f, idx) => (
-              <div key={idx} className="p-4 rounded-xl border border-stone-200 bg-[#FAF9F6] space-y-2.5">
+              <div key={idx} className="p-4 rounded-xl border border-stone-200 bg-[#F4F4F5] space-y-2.5">
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-mono text-xs font-semibold text-pust-800">{f.code}</span>
                   {forms.length > 1 && (
@@ -1050,7 +1050,7 @@ export function AcademicAndFacilitiesEditors({
               Manage downloadable PDF/DOCX forms shown on Academics → Forms Download and the Career Recruitment Portal.
             </p>
             {officialForms.map((ofItem, idx) => (
-              <div key={idx} className="p-3.5 rounded-xl border border-stone-200 bg-[#FAF9F6] space-y-2.5">
+              <div key={idx} className="p-3.5 rounded-xl border border-stone-200 bg-[#F4F4F5] space-y-2.5">
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-mono text-xs font-semibold text-lapis-800">
                     Form #{ofItem.serial}
@@ -1198,7 +1198,7 @@ export function AcademicAndFacilitiesEditors({
           </button>
         </div>
         {infraCards.map((c, idx) => (
-          <div key={c.id || idx} className="p-4 rounded-xl border border-stone-200 bg-[#FAF9F6] space-y-2.5">
+          <div key={c.id || idx} className="p-4 rounded-xl border border-stone-200 bg-[#F4F4F5] space-y-2.5">
             <div className="flex items-center justify-between gap-2">
               <span className="font-mono text-xs font-semibold text-pust-800">Card #{idx + 1}</span>
               {infraCards.length > 1 && (
@@ -1331,7 +1331,7 @@ export function AcademicAndFacilitiesEditors({
         <div className="space-y-2.5 pt-2 border-t border-stone-200">
           <label className={LABEL_CLASS}>GST Admission Unit Cards</label>
           {admissions.gstUnits.map((u, idx) => (
-            <div key={idx} className="p-3 rounded-xl border border-stone-200 bg-[#FAF9F6] space-y-2">
+            <div key={idx} className="p-3 rounded-xl border border-stone-200 bg-[#F4F4F5] space-y-2">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 <input
                   type="text"
@@ -1432,7 +1432,7 @@ export function AcademicAndFacilitiesEditors({
               className={`px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer border ${
                 selectedFacIdx === idx
                   ? 'bg-pust-700 text-white border-pust-700'
-                  : 'bg-[#FAF9F6] text-slate-700 border-stone-200'
+                  : 'bg-[#F4F4F5] text-slate-700 border-stone-200'
               }`}
             >
               {f.label}

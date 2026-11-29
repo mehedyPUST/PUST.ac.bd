@@ -31,7 +31,7 @@ export default async function DepartmentPersonPage({
   const deptHref = `/academics/departments/${encodeURIComponent(department.code.toLowerCase())}`;
 
   return (
-    <main className="flex-1 bg-[#F8F7F4]">
+    <main className="flex-1 bg-[#FAFAFA]">
       <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12 space-y-6">
         <div>
           <Link

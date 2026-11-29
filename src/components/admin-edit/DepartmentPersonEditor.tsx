@@ -284,7 +284,7 @@ export function DepartmentPersonEditor({
 
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
-      <div className="rounded-xl border border-stone-200 bg-[#FAF9F6] px-4 py-3 text-xs text-slate-700 flex flex-wrap items-center justify-between gap-2">
+      <div className="rounded-xl border border-stone-200 bg-[#F4F4F5] px-4 py-3 text-xs text-slate-700 flex flex-wrap items-center justify-between gap-2">
         <span>
           <strong className="text-slate-900">Department of {department.name}</strong> ({department.code})
         </span>
@@ -444,7 +444,7 @@ export function DepartmentPersonEditor({
                         )
                       )
                     }
-                    className="px-2 py-2 text-xs rounded-lg border border-stone-300 bg-[#FAF9F6] text-slate-800"
+                    className="px-2 py-2 text-xs rounded-lg border border-stone-300 bg-[#F4F4F5] text-slate-800"
                   >
                     {PHONE_TYPES.map((t) => (
                       <option key={t} value={t}>
@@ -511,7 +511,7 @@ export function DepartmentPersonEditor({
                         )
                       )
                     }
-                    className="px-2 py-2 text-xs rounded-lg border border-stone-300 bg-[#FAF9F6] text-slate-800"
+                    className="px-2 py-2 text-xs rounded-lg border border-stone-300 bg-[#F4F4F5] text-slate-800"
                   >
                     {EMAIL_TYPES.map((t) => (
                       <option key={t} value={t}>
@@ -535,7 +535,7 @@ export function DepartmentPersonEditor({
       </div>
 
       {/* Collapsible Full Academic CV & Publications Lists */}
-      <div className="rounded-xl border border-stone-200 bg-[#FAF9F6] overflow-hidden">
+      <div className="rounded-xl border border-stone-200 bg-[#F4F4F5] overflow-hidden">
         <button
           type="button"
           onClick={() => setShowAdvancedCv((prev) => !prev)}

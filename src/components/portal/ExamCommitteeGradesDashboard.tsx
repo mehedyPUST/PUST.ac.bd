@@ -610,7 +610,7 @@ export function ExamCommitteeGradesDashboard({
           <button
             type="button"
             onClick={() => setShowSubmitForm((prev) => !prev)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-lg border border-stone-300 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800 text-slate-800 dark:text-slate-200 hover:border-pust-700 dark:hover:border-gold-400 hover:text-pust-800 dark:hover:text-gold-300 cursor-pointer whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-lg border border-stone-300 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800 text-slate-800 dark:text-slate-200 hover:border-pust-700 dark:hover:border-gold-400 hover:text-pust-800 dark:hover:text-gold-300 cursor-pointer whitespace-nowrap shrink-0"
           >
             <Plus className="w-3.5 h-3.5" />
             {showSubmitForm ? 'Hide Grade Entry' : 'Submit Raw Course Marks'}
@@ -641,7 +641,7 @@ export function ExamCommitteeGradesDashboard({
       {showSubmitForm && (
         <form
           onSubmit={handleSubmitRawGrade}
-          className="px-6 py-5 bg-[#FAF9F6] dark:bg-slate-800/80 border-b border-stone-200 dark:border-slate-800 space-y-4"
+          className="px-6 py-5 bg-[#F4F4F5] dark:bg-slate-800/80 border-b border-stone-200 dark:border-slate-800 space-y-4"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -834,7 +834,7 @@ export function ExamCommitteeGradesDashboard({
       )}
 
       {/* Flat Hairline KPI Summary Strip */}
-      <div className="grid grid-cols-2 lg:grid-cols-5 divide-y lg:divide-y-0 lg:divide-x divide-stone-200 dark:divide-slate-800 border-b border-stone-200 dark:border-slate-800 bg-[#FAF9F6] dark:bg-slate-800/80">
+      <div className="grid grid-cols-2 lg:grid-cols-5 divide-y lg:divide-y-0 lg:divide-x divide-stone-200 dark:divide-slate-800 border-b border-stone-200 dark:border-slate-800 bg-[#F4F4F5] dark:bg-slate-800/80">
         <div className="px-5 py-3.5">
           <span className="block text-[11px] font-medium text-slate-500 dark:text-slate-400">
             Submitted Entries
@@ -891,7 +891,7 @@ export function ExamCommitteeGradesDashboard({
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search student ID, name, course, or teacher..."
               aria-label="Search raw course grades"
-              className="w-full pl-8 pr-3 py-2 rounded-lg border border-stone-300 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:border-pust-700 dark:focus:border-gold-400 focus:outline-none"
+              className="w-full pl-8 pr-3 py-2 rounded-lg border border-stone-300 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:border-pust-700 dark:focus:border-gold-400 focus:outline-none"
             />
           </div>
 
@@ -904,7 +904,7 @@ export function ExamCommitteeGradesDashboard({
                 setTeacherFilter('ALL');
               }}
               aria-label="Filter by session and semester"
-              className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:border-pust-700 dark:focus:border-gold-400 focus:outline-none tabular-nums"
+              className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:border-pust-700 dark:focus:border-gold-400 focus:outline-none tabular-nums"
             >
               <option value="ALL">All Terms ({rawGrades.length})</option>
               {termOptions.map((opt) => (
@@ -920,7 +920,7 @@ export function ExamCommitteeGradesDashboard({
               value={courseFilter}
               onChange={(e) => setCourseFilter(e.target.value)}
               aria-label="Filter by course"
-              className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:border-pust-700 dark:focus:border-gold-400 focus:outline-none"
+              className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:border-pust-700 dark:focus:border-gold-400 focus:outline-none"
             >
               <option value="ALL">All Courses ({courseOptions.length})</option>
               {courseOptions.map((c) => (
@@ -936,7 +936,7 @@ export function ExamCommitteeGradesDashboard({
               value={teacherFilter}
               onChange={(e) => setTeacherFilter(e.target.value)}
               aria-label="Filter by submitting teacher"
-              className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:border-pust-700 dark:focus:border-gold-400 focus:outline-none"
+              className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:border-pust-700 dark:focus:border-gold-400 focus:outline-none"
             >
               <option value="ALL">All Teachers ({teacherOptions.length})</option>
               {teacherOptions.map((t) => (
@@ -952,7 +952,7 @@ export function ExamCommitteeGradesDashboard({
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as SortKey)}
               aria-label="Sort raw course grades"
-              className="w-full px-2.5 py-2 rounded-lg border border-stone-300 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:border-pust-700 dark:focus:border-gold-400 focus:outline-none"
+              className="w-full px-2.5 py-2 rounded-lg border border-stone-300 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:border-pust-700 dark:focus:border-gold-400 focus:outline-none"
             >
               <option value="academicId">ID ↑</option>
               <option value="courseCode">Course</option>
@@ -967,7 +967,7 @@ export function ExamCommitteeGradesDashboard({
           <div
             role="group"
             aria-label="Filter raw grades by status"
-            className="inline-flex flex-wrap items-center gap-1 p-1 rounded-lg bg-[#FAF9F6] dark:bg-slate-800 border border-stone-200 dark:border-slate-700"
+            className="inline-flex flex-wrap items-center gap-1 p-1 rounded-lg bg-[#F4F4F5] dark:bg-slate-800 border border-stone-200 dark:border-slate-700"
           >
             {(
               [
@@ -1035,7 +1035,7 @@ export function ExamCommitteeGradesDashboard({
       {editingRow && (
         <form
           onSubmit={(e) => handleSaveModeration(e, 'reviewed')}
-          className="mx-6 mt-4 p-4 rounded-lg border border-stone-300 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800/80 space-y-3 text-xs"
+          className="mx-6 mt-4 p-4 rounded-lg border border-stone-300 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800/80 space-y-3 text-xs"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -1215,7 +1215,7 @@ export function ExamCommitteeGradesDashboard({
         {loading ? (
           <PortalRecordsSkeleton rows={4} />
         ) : filteredGrades.length === 0 ? (
-          <div className="py-10 px-4 text-center border border-dashed border-stone-200 dark:border-slate-700 rounded-lg bg-[#FAF9F6] dark:bg-slate-800/80 space-y-2.5">
+          <div className="py-10 px-4 text-center border border-dashed border-stone-200 dark:border-slate-700 rounded-lg bg-[#F4F4F5] dark:bg-slate-800/80 space-y-2.5">
             <p className="text-sm font-medium text-slate-900 dark:text-slate-100">
               {rawGrades.length === 0
                 ? 'No raw course grades have been submitted by teachers yet.'
@@ -1250,7 +1250,7 @@ export function ExamCommitteeGradesDashboard({
           <div className="rounded-lg border border-stone-200 dark:border-slate-800 overflow-x-auto">
             <table className="w-full min-w-[920px] text-left border-collapse text-xs">
               <thead>
-                <tr className="bg-[#FAF9F6] dark:bg-slate-800/80 border-b border-stone-200 dark:border-slate-800 text-[11px] font-medium text-slate-600 dark:text-slate-400">
+                <tr className="bg-[#F4F4F5] dark:bg-slate-800/80 border-b border-stone-200 dark:border-slate-800 text-[11px] font-medium text-slate-600 dark:text-slate-400">
                   {canReviewAny && (
                     <th className="px-3 py-2.5 w-9">
                       <input
@@ -1287,7 +1287,7 @@ export function ExamCommitteeGradesDashboard({
                           ? 'bg-pust-50/40 dark:bg-slate-800'
                           : isFailing
                           ? 'bg-red-50/40 dark:bg-red-950/20 hover:bg-red-50/60 dark:hover:bg-red-950/35'
-                          : 'bg-white dark:bg-slate-900 hover:bg-[#FAF9F6] dark:hover:bg-slate-800/60'
+                          : 'bg-white dark:bg-slate-900 hover:bg-[#F4F4F5] dark:hover:bg-slate-800/60'
                       }`}
                     >
                       {canReviewAny && (
@@ -1390,7 +1390,7 @@ export function ExamCommitteeGradesDashboard({
                                 type="button"
                                 onClick={() => openModerationEditor(g)}
                                 title="Moderate marks or add note"
-                                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-stone-300 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:border-pust-700 dark:hover:border-gold-400 cursor-pointer whitespace-nowrap shrink-0"
+                                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-stone-300 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:border-pust-700 dark:hover:border-gold-400 cursor-pointer whitespace-nowrap shrink-0"
                               >
                                 <SlidersHorizontal className="w-3 h-3" />
                                 Adjust

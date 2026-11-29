@@ -16,6 +16,47 @@ export function sanitizeTelHref(phone: string): string {
   return (phone || '').replace(/[^\d+]/g, '');
 }
 
+export function buildPersonVCard(
+  person: DepartmentPersonRecord,
+  department: DepartmentRecord,
+  profileUrl: string
+): string {
+  const primaryPhone = person.phones[0]?.value || '';
+  const primaryEmail = person.emails[0]?.value || '';
+  return [
+    'BEGIN:VCARD',
+    'VERSION:3.0',
+    `FN:${person.name}`,
+    `ORG:Pabna University of Science and Technology;Department of ${department.name}`,
+    `TITLE:${person.designation}`,
+    primaryPhone ? `TEL;TYPE=WORK,VOICE:${primaryPhone}` : '',
+    primaryEmail ? `EMAIL;TYPE=INTERNET,WORK:${primaryEmail}` : '',
+    person.officeLocation ? `ADR;TYPE=WORK:;;${person.officeLocation};Rajapur;Pabna;6600;Bangladesh` : '',
+    profileUrl ? `URL:${profileUrl}` : '',
+    'END:VCARD',
+  ]
+    .filter(Boolean)
+    .join('\r\n');
+}
+
+export function downloadPersonVCard(
+  person: DepartmentPersonRecord,
+  department: DepartmentRecord,
+  profileUrl: string
+): void {
+  if (typeof window === 'undefined') return;
+  const vcf = buildPersonVCard(person, department, profileUrl);
+  const blob = new Blob([vcf], { type: 'text/vcard;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = `${person.id || 'pust-contact'}.vcf`;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+}
+
 export function resolveDepartmentChairman(department: DepartmentRecord): DepartmentPersonRecord {
   const deptOfficeEmail = department.contactEmail?.trim() || '';
   const deptOfficePhone = department.contactPhone?.trim() || '';

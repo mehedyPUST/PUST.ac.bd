@@ -157,7 +157,7 @@ export function PwaInstallButton({
             className="w-full sm:max-w-md rounded-t-2xl sm:rounded-2xl bg-white border border-stone-200 shadow-2xl overflow-hidden text-slate-900"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="px-5 py-4 border-b border-stone-200 bg-[#FAF9F6] flex items-center justify-between gap-3">
+            <div className="px-5 py-4 border-b border-stone-200 bg-[#F4F4F5] flex items-center justify-between gap-3">
               <div className="flex items-center gap-2.5">
                 <div className="w-9 h-9 rounded-lg bg-pust-700 text-white flex items-center justify-center shrink-0">
                   <Smartphone className="w-4 h-4" />
@@ -189,7 +189,7 @@ export function PwaInstallButton({
                     instant launch and offline notice access:
                   </p>
                   <ol className="space-y-3">
-                    <li className="flex items-start gap-3 p-3 rounded-xl border border-stone-200 bg-[#FAF9F6]">
+                    <li className="flex items-start gap-3 p-3 rounded-xl border border-stone-200 bg-[#F4F4F5]">
                       <span className="w-7 h-7 rounded-lg bg-pust-700 text-white font-mono text-xs font-semibold flex items-center justify-center shrink-0">
                         1
                       </span>
@@ -203,7 +203,7 @@ export function PwaInstallButton({
                         </p>
                       </div>
                     </li>
-                    <li className="flex items-start gap-3 p-3 rounded-xl border border-stone-200 bg-[#FAF9F6]">
+                    <li className="flex items-start gap-3 p-3 rounded-xl border border-stone-200 bg-[#F4F4F5]">
                       <span className="w-7 h-7 rounded-lg bg-pust-700 text-white font-mono text-xs font-semibold flex items-center justify-center shrink-0">
                         2
                       </span>
@@ -226,7 +226,7 @@ export function PwaInstallButton({
                     Notices &amp; Portal, and offline support:
                   </p>
                   <div className="space-y-2.5 text-xs">
-                    <div className="flex items-start gap-3 p-3 rounded-xl border border-stone-200 bg-[#FAF9F6]">
+                    <div className="flex items-start gap-3 p-3 rounded-xl border border-stone-200 bg-[#F4F4F5]">
                       <MonitorSmartphone className="w-4 h-4 text-pust-800 shrink-0 mt-0.5" />
                       <div>
                         <p className="font-semibold text-slate-900">Android (Chrome / Edge)</p>
@@ -236,7 +236,7 @@ export function PwaInstallButton({
                         </p>
                       </div>
                     </div>
-                    <div className="flex items-start gap-3 p-3 rounded-xl border border-stone-200 bg-[#FAF9F6]">
+                    <div className="flex items-start gap-3 p-3 rounded-xl border border-stone-200 bg-[#F4F4F5]">
                       <Share className="w-4 h-4 text-pust-800 shrink-0 mt-0.5" />
                       <div>
                         <p className="font-semibold text-slate-900">iOS / iPadOS Safari</p>
@@ -245,7 +245,7 @@ export function PwaInstallButton({
                         </p>
                       </div>
                     </div>
-                    <div className="flex items-start gap-3 p-3 rounded-xl border border-stone-200 bg-[#FAF9F6]">
+                    <div className="flex items-start gap-3 p-3 rounded-xl border border-stone-200 bg-[#F4F4F5]">
                       <Download className="w-4 h-4 text-pust-800 shrink-0 mt-0.5" />
                       <div>
                         <p className="font-semibold text-slate-900">Desktop (Chrome / Edge)</p>

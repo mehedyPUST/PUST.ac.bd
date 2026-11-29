@@ -226,7 +226,7 @@ export function AdminOfficeEditor({
       </div>
 
       {/* Office Head */}
-      <div className="rounded-xl border border-stone-200 bg-[#FAF9F6] p-4 space-y-3">
+      <div className="rounded-xl border border-stone-200 bg-[#F4F4F5] p-4 space-y-3">
         <p className="font-mono text-xs font-semibold uppercase tracking-wider text-pust-800">
           Office Head / Director / Provost
         </p>
@@ -299,7 +299,7 @@ export function AdminOfficeEditor({
             <div
               key={off.id || idx}
               className={`p-3.5 rounded-xl border border-stone-200 space-y-2.5 ${
-                idx % 2 === 0 ? 'bg-white' : 'bg-[#FAF9F6]'
+                idx % 2 === 0 ? 'bg-white' : 'bg-[#F4F4F5]'
               }`}
             >
               <div className="flex items-center justify-between">

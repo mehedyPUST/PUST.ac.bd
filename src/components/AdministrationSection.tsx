@@ -298,7 +298,7 @@ export function AdministrationSection({
                   (activeOfficeRecord.head ||
                     activeOfficeRecord.officeEmail ||
                     activeOfficeRecord.officePhone) ? (
-                    <dl className="border-y border-stone-200 bg-[#FAF9F6] px-5 py-4 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                    <dl className="border-y border-stone-200 bg-[#F4F4F5] px-5 py-4 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                       {activeOfficeRecord.head && (
                         <div className="space-y-0.5">
                           <dt className="text-slate-500">
@@ -347,7 +347,7 @@ export function AdministrationSection({
                     </dl>
                   ) : (
                     highlightedOfficer && (
-                      <dl className="border-y border-stone-200 bg-[#FAF9F6] px-5 py-4 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                      <dl className="border-y border-stone-200 bg-[#F4F4F5] px-5 py-4 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                         <div className="space-y-0.5">
                           <dt className="text-slate-500">{highlightedOfficer.role}</dt>
                           <dd className="font-serif text-lg font-medium text-slate-950">
@@ -393,7 +393,7 @@ export function AdministrationSection({
             </div>
 
             {/* Operational Utility Ribbon */}
-            <dl className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 rounded-xl border border-stone-200 bg-[#FAF9F6] divide-y sm:divide-y-0 sm:divide-x divide-stone-200 overflow-hidden">
+            <dl className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 rounded-xl border border-stone-200 bg-[#F4F4F5] divide-y sm:divide-y-0 sm:divide-x divide-stone-200 overflow-hidden">
               <div className="px-4 py-3.5">
                 <dt className="text-xs font-semibold text-pust-800">Statutory Charter</dt>
                 <dd className="font-mono tabular-nums text-xs sm:text-sm font-semibold text-slate-950 mt-1">
@@ -438,7 +438,7 @@ export function AdministrationSection({
                   <article className="editable-region rounded-2xl border border-stone-200 bg-white overflow-hidden">
                   <div className="grid grid-cols-1 xl:grid-cols-12 items-stretch">
                     {/* VC Portrait & Desk Accession Column */}
-                    <div className="xl:col-span-4 bg-[#FAF9F6] border-b xl:border-b-0 xl:border-r border-stone-200 p-6 flex flex-col justify-between gap-6">
+                    <div className="xl:col-span-4 bg-[#F4F4F5] border-b xl:border-b-0 xl:border-r border-stone-200 p-6 flex flex-col justify-between gap-6">
                       <div className="max-w-[240px] mx-auto xl:max-w-none w-full">
                         <ResilientImage
                           src={currentVc.photoUrl || ''}
@@ -587,7 +587,7 @@ export function AdministrationSection({
                       type="button"
                       onClick={() => setShowPreviousVcs((prev) => !prev)}
                       aria-expanded={showPreviousVcs}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium border border-stone-300 bg-[#FAF9F6] text-slate-900 hover:border-pust-700 hover:text-pust-800 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium border border-stone-300 bg-[#F4F4F5] text-slate-900 hover:border-pust-700 hover:text-pust-800 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                     >
                       {showPreviousVcs ? 'Hide History' : 'Show History'}
                       <ChevronDown
@@ -607,7 +607,7 @@ export function AdministrationSection({
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -6 }}
                       transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                      className="p-6 bg-[#FAF9F6] grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 items-stretch"
+                      className="p-6 bg-[#F4F4F5] grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 items-stretch"
                     >
                       {previousVcs.map((vc, idx) => {
                         const isEven = idx % 2 === 0;
@@ -615,7 +615,7 @@ export function AdministrationSection({
                           <article
                             key={vc.id}
                             className={`h-full rounded-xl border border-stone-200 hover:border-pust-700/45 p-5 space-y-2 flex flex-col justify-between transition-colors ${
-                              isEven ? 'bg-white' : 'bg-[#FAF9F6]'
+                              isEven ? 'bg-white' : 'bg-[#F4F4F5]'
                             }`}
                           >
                             <div className="space-y-1.5">
@@ -688,7 +688,7 @@ export function AdministrationSection({
                     onChange={(e) => setDirectoryQuery(e.target.value)}
                     placeholder="Filter principal office or officer..."
                     aria-label="Filter executive administration ledger"
-                    className="w-full pl-10 pr-9 py-2 text-sm bg-[#FAF9F6] border border-stone-300 rounded-lg text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-pust-700 focus:bg-white"
+                    className="w-full pl-10 pr-9 py-2 text-sm bg-[#F4F4F5] border border-stone-300 rounded-lg text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-pust-700 focus:bg-white"
                   />
                   {directoryQuery && (
                     <button
@@ -705,7 +705,7 @@ export function AdministrationSection({
             </div>
 
             {filteredLeadership.length === 0 ? (
-              <div className="rounded-xl border border-stone-200 bg-[#FAF9F6] p-10 text-center space-y-3">
+              <div className="rounded-xl border border-stone-200 bg-[#F4F4F5] p-10 text-center space-y-3">
                 <p className="text-sm text-slate-600 text-center">
                   No administrative officer matched{' '}
                   <span className="font-medium text-slate-900">“{directoryQuery}”</span>.
@@ -733,8 +733,8 @@ export function AdministrationSection({
                         isHighlighted
                           ? 'bg-pust-50/55 rounded-lg'
                           : idx % 2 === 0
-                          ? 'bg-white hover:bg-[#FAF9F6]'
-                          : 'bg-[#FAF9F6] hover:bg-pust-50/40'
+                          ? 'bg-white hover:bg-[#F4F4F5]'
+                          : 'bg-[#F4F4F5] hover:bg-pust-50/40'
                       }`}
                     >
                       <dt className="xl:col-span-3 text-xs font-semibold text-pust-900">
@@ -758,7 +758,7 @@ export function AdministrationSection({
                           type="button"
                           onClick={() => handleCopyEmail(officer.email)}
                           aria-label={`Copy ${officer.email}`}
-                          className="inline-flex items-center gap-1 px-2 py-1 rounded border border-stone-200 bg-[#FAF9F6] text-[11px] font-sans font-medium text-slate-700 hover:border-pust-700 hover:text-pust-800 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                          className="inline-flex items-center gap-1 px-2 py-1 rounded border border-stone-200 bg-[#F4F4F5] text-[11px] font-sans font-medium text-slate-700 hover:border-pust-700 hover:text-pust-800 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                         >
                           {isCopied ? (
                             <>
@@ -809,7 +809,7 @@ export function AdministrationSection({
           <section className="space-y-8">
             {(route === '/administration/apa' || route === '/administration') && (
               <MotionReveal>
-                <div className="editable-region rounded-2xl border border-stone-200 bg-[#FAF9F6] p-6 sm:p-8 space-y-8">
+                <div className="editable-region rounded-2xl border border-stone-200 bg-[#F4F4F5] p-6 sm:p-8 space-y-8">
                 <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-stone-200 pb-5">
                   <div className="space-y-1">
                     <p className="text-xs font-semibold text-gold-700 text-left">
@@ -873,7 +873,7 @@ export function AdministrationSection({
                 <div className="flex flex-wrap items-center gap-3">
                   <EditTriggerButton target={{ kind: 'unit' }} label="Edit Units" variant="compact" />
                   <div
-                    className="flex overflow-x-auto no-scrollbar sm:flex-wrap gap-1 p-1 bg-[#FAF9F6] border border-stone-200 rounded-lg max-w-full"
+                    className="flex overflow-x-auto no-scrollbar sm:flex-wrap gap-1 p-1 bg-[#F4F4F5] border border-stone-200 rounded-lg max-w-full"
                     role="group"
                     aria-label="Filter administrative units by category"
                   >

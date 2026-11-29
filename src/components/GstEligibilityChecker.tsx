@@ -108,7 +108,7 @@ export function GstEligibilityChecker({
       id="gst-eligibility-checker"
       className="rounded-2xl border border-stone-200 bg-white overflow-hidden scroll-mt-28"
     >
-      <div className="px-6 py-4 border-b border-stone-200 bg-[#FAF9F6] flex flex-wrap items-center justify-between gap-3">
+      <div className="px-6 py-4 border-b border-stone-200 bg-[#F4F4F5] flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
           <Compass className="w-5 h-5 text-pust-800 shrink-0" />
           <div>
@@ -163,7 +163,7 @@ export function GstEligibilityChecker({
                 step="0.01"
                 value={sscGpa}
                 onChange={(e) => setSscGpa(e.target.value)}
-                className="w-full px-3 py-2 text-sm font-mono tabular-nums rounded-lg border border-stone-300 bg-[#FAF9F6] focus:bg-white focus:border-pust-700 focus:outline-none"
+                className="w-full px-3 py-2 text-sm font-mono tabular-nums rounded-lg border border-stone-300 bg-[#F4F4F5] focus:bg-white focus:border-pust-700 focus:outline-none"
               />
             </div>
             <div>
@@ -177,12 +177,12 @@ export function GstEligibilityChecker({
                 step="0.01"
                 value={hscGpa}
                 onChange={(e) => setHscGpa(e.target.value)}
-                className="w-full px-3 py-2 text-sm font-mono tabular-nums rounded-lg border border-stone-300 bg-[#FAF9F6] focus:bg-white focus:border-pust-700 focus:outline-none"
+                className="w-full px-3 py-2 text-sm font-mono tabular-nums rounded-lg border border-stone-300 bg-[#F4F4F5] focus:bg-white focus:border-pust-700 focus:outline-none"
               />
             </div>
           </div>
 
-          <div className="p-3.5 rounded-xl border border-stone-200 bg-[#FAF9F6] space-y-2 text-xs">
+          <div className="p-3.5 rounded-xl border border-stone-200 bg-[#F4F4F5] space-y-2 text-xs">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-slate-600">Combined SSC + HSC GPA</span>
               <span className="font-mono font-semibold text-slate-900 tabular-nums">
@@ -271,8 +271,8 @@ export function GstEligibilityChecker({
                 const cardSurface = eligible
                   ? statusOcc % 2 === 0
                     ? 'bg-white border-stone-200 hover:border-pust-700/45'
-                    : 'bg-[#FAF9F6] border-stone-200 hover:border-pust-700/45'
-                  : 'border-stone-200 bg-[#FAF9F6] opacity-70';
+                    : 'bg-[#F4F4F5] border-stone-200 hover:border-pust-700/45'
+                  : 'border-stone-200 bg-[#F4F4F5] opacity-70';
 
                 return (
                   <div

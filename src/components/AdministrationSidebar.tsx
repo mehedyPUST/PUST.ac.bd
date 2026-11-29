@@ -210,7 +210,7 @@ export function AdministrationSidebar({
     return (
       <div className="flex flex-col min-h-0 flex-1">
         {/* Search Input */}
-        <div className="px-3.5 py-3 border-b border-stone-200 bg-[#FAF9F6] shrink-0">
+        <div className="px-3.5 py-3 border-b border-stone-200 bg-[#F4F4F5] shrink-0">
           <div className="relative">
             <Search
               className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
@@ -260,7 +260,7 @@ export function AdministrationSidebar({
                     className={`group flex items-center justify-between gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors ${
                       isActive
                         ? 'bg-pust-700 text-white font-semibold'
-                        : 'text-slate-800 font-medium hover:bg-[#FAF9F6] hover:text-pust-800'
+                        : 'text-slate-800 font-medium hover:bg-[#F4F4F5] hover:text-pust-800'
                     }`}
                   >
                     <span className="flex items-center gap-2.5 min-w-0">
@@ -317,7 +317,7 @@ export function AdministrationSidebar({
                     className={`w-full flex items-center justify-between gap-2 px-2.5 py-2 text-left rounded-lg transition-colors cursor-pointer ${
                       hasActiveChild && !expanded
                         ? group.activeBgClass
-                        : 'hover:bg-[#FAF9F6] text-slate-800'
+                        : 'hover:bg-[#F4F4F5] text-slate-800'
                     }`}
                   >
                     <span className="flex items-baseline gap-2 min-w-0">
@@ -357,7 +357,7 @@ export function AdministrationSidebar({
                               className={`flex items-start justify-between gap-2 px-2.5 py-2 rounded-lg transition-colors ${
                                 isActive
                                   ? `${group.activeBgClass} font-semibold`
-                                  : 'text-slate-700 hover:bg-[#FAF9F6] hover:text-slate-950'
+                                  : 'text-slate-700 hover:bg-[#F4F4F5] hover:text-slate-950'
                               }`}
                             >
                               <div className="min-w-0 flex-1 space-y-0.5">
@@ -389,7 +389,7 @@ export function AdministrationSidebar({
         </nav>
 
         {/* Sidebar Footer: Wing Toggle & Central Registrar Helpdesk */}
-        <div className="border-t border-stone-200 bg-[#FAF9F6] px-3.5 py-3 space-y-2.5 shrink-0">
+        <div className="border-t border-stone-200 bg-[#F4F4F5] px-3.5 py-3 space-y-2.5 shrink-0">
           {!normalizedQuery && (
             <div className="flex items-center justify-between gap-2">
               <span className="font-mono text-[11px] text-slate-500 tabular-nums">
@@ -437,7 +437,7 @@ export function AdministrationSidebar({
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-expanded={mobileOpen}
-          className="w-full px-4 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-[#FAF9F6] transition-colors cursor-pointer"
+          className="w-full px-4 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-[#F4F4F5] transition-colors cursor-pointer"
         >
           <div className="flex items-center gap-2.5 min-w-0">
             <Menu className="w-4 h-4 text-pust-700 shrink-0" aria-hidden="true" />
@@ -479,7 +479,7 @@ export function AdministrationSidebar({
         aria-label="Administration navigation"
         className="hidden lg:flex flex-col min-h-0 max-h-[calc(100vh-8.5rem)] rounded-2xl border border-stone-200 bg-white overflow-hidden shadow-xs"
       >
-        <div className="px-4 py-3.5 border-b border-stone-200 bg-[#FAF9F6] flex items-center justify-between gap-2 shrink-0">
+        <div className="px-4 py-3.5 border-b border-stone-200 bg-[#F4F4F5] flex items-center justify-between gap-2 shrink-0">
           <div className="min-w-0">
             <p className="text-[11px] font-semibold text-pust-800 text-left">PUST Governance</p>
             <h2 className="font-serif text-[17px] font-semibold text-slate-950 text-left leading-tight">

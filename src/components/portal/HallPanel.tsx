@@ -279,7 +279,7 @@ export function HallPanel({ user }: HallPanelProps) {
             <select
               value={hallName}
               onChange={(e) => setHallName(e.target.value)}
-              className="px-3 py-2 text-sm rounded-lg border border-stone-300 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:border-pust-700 dark:focus:border-gold-400 focus:outline-none"
+              className="px-3 py-2 text-sm rounded-lg border border-stone-300 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:border-pust-700 dark:focus:border-gold-400 focus:outline-none"
             >
               {HALL_OPTIONS.map((h) => (
                 <option key={h.value} value={h.value}>
@@ -293,7 +293,7 @@ export function HallPanel({ user }: HallPanelProps) {
               value={circTitle}
               onChange={(e) => setCircTitle(e.target.value)}
               placeholder="Circular Title"
-              className="sm:col-span-2 px-3 py-2 text-sm rounded-lg border border-stone-300 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:border-pust-700 dark:focus:border-gold-400 focus:outline-none"
+              className="sm:col-span-2 px-3 py-2 text-sm rounded-lg border border-stone-300 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:border-pust-700 dark:focus:border-gold-400 focus:outline-none"
             />
             <input
               type="number"
@@ -302,7 +302,7 @@ export function HallPanel({ user }: HallPanelProps) {
               value={vacantSeats}
               onChange={(e) => setVacantSeats(Number(e.target.value))}
               placeholder="Vacant Seats"
-              className="px-3 py-2 text-sm rounded-lg border border-stone-300 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:border-pust-700 dark:focus:border-gold-400 focus:outline-none"
+              className="px-3 py-2 text-sm rounded-lg border border-stone-300 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:border-pust-700 dark:focus:border-gold-400 focus:outline-none"
             />
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
@@ -311,7 +311,7 @@ export function HallPanel({ user }: HallPanelProps) {
               required
               value={deadline}
               onChange={(e) => setDeadline(e.target.value)}
-              className="px-3 py-2 text-sm rounded-lg border border-stone-300 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:border-pust-700 dark:focus:border-gold-400 focus:outline-none"
+              className="px-3 py-2 text-sm rounded-lg border border-stone-300 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:border-pust-700 dark:focus:border-gold-400 focus:outline-none"
             />
             <input
               type="text"
@@ -319,7 +319,7 @@ export function HallPanel({ user }: HallPanelProps) {
               value={circDesc}
               onChange={(e) => setCircDesc(e.target.value)}
               placeholder="Eligibility criteria and allotment note..."
-              className="sm:col-span-3 px-3 py-2 text-sm rounded-lg border border-stone-300 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:border-pust-700 dark:focus:border-gold-400 focus:outline-none"
+              className="sm:col-span-3 px-3 py-2 text-sm rounded-lg border border-stone-300 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:border-pust-700 dark:focus:border-gold-400 focus:outline-none"
             />
           </div>
           <button
@@ -341,7 +341,7 @@ export function HallPanel({ user }: HallPanelProps) {
         ) : (
           <div className="rounded-xl divide-y divide-stone-200 dark:divide-slate-800 border border-stone-200 dark:border-slate-800 overflow-hidden">
             {circulars.map((c) => (
-              <div key={c.id} className="p-4 space-y-1 hover:bg-[#FAF9F6] dark:hover:bg-slate-800/70 transition-colors">
+              <div key={c.id} className="p-4 space-y-1 hover:bg-[#F4F4F5] dark:hover:bg-slate-800/70 transition-colors">
                 <p className="font-mono text-xs text-pust-800 dark:text-gold-300 tabular-nums">
                   {c.hallName} · {c.vacantSeats} Vacant Seats · Deadline {c.deadline}
                 </p>
@@ -361,7 +361,7 @@ export function HallPanel({ user }: HallPanelProps) {
               <select
                 value={applyCircularId}
                 onChange={(e) => setApplyCircularId(e.target.value)}
-                className="px-3 py-2 text-sm rounded-lg border border-stone-300 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:border-pust-700 dark:focus:border-gold-400 focus:outline-none"
+                className="px-3 py-2 text-sm rounded-lg border border-stone-300 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:border-pust-700 dark:focus:border-gold-400 focus:outline-none"
               >
                 {circulars.map((c) => (
                   <option key={c.id} value={c.id}>
@@ -375,7 +375,7 @@ export function HallPanel({ user }: HallPanelProps) {
                 value={applyStatement}
                 onChange={(e) => setApplyStatement(e.target.value)}
                 placeholder="State residential need, permanent district, and semester standing..."
-                className="sm:col-span-2 px-3 py-2 text-sm rounded-lg border border-stone-300 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:border-pust-700 dark:focus:border-gold-400 focus:outline-none"
+                className="sm:col-span-2 px-3 py-2 text-sm rounded-lg border border-stone-300 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:border-pust-700 dark:focus:border-gold-400 focus:outline-none"
               />
             </div>
             <button
@@ -402,7 +402,7 @@ export function HallPanel({ user }: HallPanelProps) {
             {applications.map((app) => {
               const input = seatInputs[app.id] || { seat: app.assignedSeat || 'Room 204 · Bed A', note: '' };
               return (
-                <div key={app.id} className="p-4 space-y-3 hover:bg-[#FAF9F6] dark:hover:bg-slate-800/70 transition-colors">
+                <div key={app.id} className="p-4 space-y-3 hover:bg-[#F4F4F5] dark:hover:bg-slate-800/70 transition-colors">
                   <div className="flex flex-wrap justify-between gap-2">
                     <div>
                       <p className="font-medium text-slate-900 dark:text-slate-100">
@@ -418,7 +418,7 @@ export function HallPanel({ user }: HallPanelProps) {
                   </div>
 
                   {app.seatHistory.length > 0 && (
-                    <div className="bg-[#FAF9F6] dark:bg-slate-800/80 rounded-xl border border-stone-200 dark:border-slate-800 p-3.5 text-xs space-y-1">
+                    <div className="bg-[#F4F4F5] dark:bg-slate-800/80 rounded-xl border border-stone-200 dark:border-slate-800 p-3.5 text-xs space-y-1">
                       <p className="font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                         Retained Seat Change History
                       </p>
@@ -442,7 +442,7 @@ export function HallPanel({ user }: HallPanelProps) {
                           }))
                         }
                         placeholder="Room & Bed (e.g. Room 304 · Bed B)"
-                        className="px-3 py-1.5 text-xs rounded-lg border border-stone-300 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:border-pust-700 dark:focus:border-gold-400 focus:outline-none"
+                        className="px-3 py-1.5 text-xs rounded-lg border border-stone-300 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:border-pust-700 dark:focus:border-gold-400 focus:outline-none"
                       />
                       <input
                         type="text"
@@ -454,7 +454,7 @@ export function HallPanel({ user }: HallPanelProps) {
                           }))
                         }
                         placeholder="Allotment / Reassignment Note"
-                        className="px-3 py-1.5 text-xs rounded-lg border border-stone-300 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:border-pust-700 dark:focus:border-gold-400 focus:outline-none"
+                        className="px-3 py-1.5 text-xs rounded-lg border border-stone-300 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:border-pust-700 dark:focus:border-gold-400 focus:outline-none"
                       />
                       {app.status === 'pending' ? (
                         <div className="flex gap-2 md:col-span-2">
@@ -507,7 +507,7 @@ export function HallPanel({ user }: HallPanelProps) {
         {(user.role === 'hall' || user.role === 'admin') && (
           <form
             onSubmit={handleCreateDue}
-            className="grid grid-cols-1 sm:grid-cols-5 gap-3 bg-[#FAF9F6] dark:bg-slate-800/80 rounded-xl border border-stone-200 dark:border-slate-800 p-4"
+            className="grid grid-cols-1 sm:grid-cols-5 gap-3 bg-[#F4F4F5] dark:bg-slate-800/80 rounded-xl border border-stone-200 dark:border-slate-800 p-4"
           >
             <input
               type="text"
@@ -560,7 +560,7 @@ export function HallPanel({ user }: HallPanelProps) {
         ) : (
           <div className="rounded-xl divide-y divide-stone-200 dark:divide-slate-800 border border-stone-200 dark:border-slate-800 overflow-hidden">
             {dues.map((d) => (
-              <div key={d.id} className="p-4 space-y-2 hover:bg-[#FAF9F6] dark:hover:bg-slate-800/70 transition-colors">
+              <div key={d.id} className="p-4 space-y-2 hover:bg-[#F4F4F5] dark:hover:bg-slate-800/70 transition-colors">
                 <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
                   <div>
                     <p className="font-medium text-slate-900 dark:text-slate-100">

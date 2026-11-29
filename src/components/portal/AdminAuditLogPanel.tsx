@@ -241,7 +241,7 @@ export function AdminAuditLogPanel() {
               type="button"
               onClick={() => loadLogs(true)}
               disabled={refreshing}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-stone-300 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800 text-xs font-semibold text-slate-800 dark:text-slate-200 hover:border-pust-700 dark:hover:border-gold-400 hover:text-pust-800 dark:hover:text-gold-300 disabled:opacity-60 cursor-pointer whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-stone-300 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800 text-xs font-semibold text-slate-800 dark:text-slate-200 hover:border-pust-700 dark:hover:border-gold-400 hover:text-pust-800 dark:hover:text-gold-300 disabled:opacity-60 cursor-pointer whitespace-nowrap shrink-0"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? 'animate-spin' : ''}`} />
               <span>{refreshing ? 'Refreshing...' : 'Refresh Log'}</span>
@@ -260,25 +260,25 @@ export function AdminAuditLogPanel() {
 
         {/* 4-Column KPI Summary Strip */}
         <dl className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-          <div className="rounded-lg border border-stone-200 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800/80 px-4 py-3">
+          <div className="rounded-lg border border-stone-200 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800/80 px-4 py-3">
             <dt className="text-[11px] text-slate-600 dark:text-slate-400">Total Recorded Events</dt>
             <dd className="font-mono text-2xl font-semibold text-slate-950 dark:text-slate-100 tabular-nums mt-0.5">
               {loading ? '...' : metrics.total}
             </dd>
           </div>
-          <div className="rounded-lg border border-stone-200 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800/80 px-4 py-3">
+          <div className="rounded-lg border border-stone-200 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800/80 px-4 py-3">
             <dt className="text-[11px] text-slate-600 dark:text-slate-400">Privilege &amp; Security</dt>
             <dd className="font-mono text-2xl font-semibold text-red-700 dark:text-red-400 tabular-nums mt-0.5">
               {loading ? '...' : metrics.criticalPrivilege}
             </dd>
           </div>
-          <div className="rounded-lg border border-stone-200 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800/80 px-4 py-3">
+          <div className="rounded-lg border border-stone-200 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800/80 px-4 py-3">
             <dt className="text-[11px] text-slate-600 dark:text-slate-400">Account &amp; Access</dt>
             <dd className="font-mono text-2xl font-semibold text-pust-800 dark:text-gold-300 tabular-nums mt-0.5">
               {loading ? '...' : metrics.accountEvents}
             </dd>
           </div>
-          <div className="rounded-lg border border-stone-200 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800/80 px-4 py-3">
+          <div className="rounded-lg border border-stone-200 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800/80 px-4 py-3">
             <dt className="text-[11px] text-slate-600 dark:text-slate-400">Governance &amp; Finance</dt>
             <dd className="font-mono text-2xl font-semibold text-slate-950 dark:text-slate-100 tabular-nums mt-0.5">
               {loading ? '...' : metrics.configGovernance}
@@ -296,7 +296,7 @@ export function AdminAuditLogPanel() {
               onChange={(e) => setSearchQuery(e.target.value)}
               aria-label="Search audit logs"
               placeholder="Search actor, email, action, target, or change details..."
-              className="w-full pl-8 pr-3 py-2 text-xs rounded-lg border border-stone-300 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:border-pust-700 dark:focus:border-gold-400"
+              className="w-full pl-8 pr-3 py-2 text-xs rounded-lg border border-stone-300 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:border-pust-700 dark:focus:border-gold-400"
             />
           </div>
 
@@ -305,7 +305,7 @@ export function AdminAuditLogPanel() {
               value={categoryFilter}
               onChange={(e) => setCategoryFilter(e.target.value as 'ALL' | AuditLogCategory)}
               aria-label="Filter by audit category"
-              className="w-full px-3 py-2 text-xs rounded-lg border border-stone-300 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:border-pust-700 dark:focus:border-gold-400"
+              className="w-full px-3 py-2 text-xs rounded-lg border border-stone-300 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:border-pust-700 dark:focus:border-gold-400"
             >
               <option value="ALL">All Event Categories</option>
               {AUDIT_CATEGORIES.map((cat) => (
@@ -321,7 +321,7 @@ export function AdminAuditLogPanel() {
               value={severityFilter}
               onChange={(e) => setSeverityFilter(e.target.value as 'ALL' | AuditLogSeverity)}
               aria-label="Filter by severity"
-              className="w-full px-3 py-2 text-xs rounded-lg border border-stone-300 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:border-pust-700 dark:focus:border-gold-400"
+              className="w-full px-3 py-2 text-xs rounded-lg border border-stone-300 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:border-pust-700 dark:focus:border-gold-400"
             >
               <option value="ALL">All Severities</option>
               <option value="critical">Critical Only</option>
@@ -335,7 +335,7 @@ export function AdminAuditLogPanel() {
               value={roleFilter}
               onChange={(e) => setRoleFilter(e.target.value as 'ALL' | UserRole)}
               aria-label="Filter by actor role"
-              className="w-full px-3 py-2 text-xs rounded-lg border border-stone-300 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:border-pust-700 dark:focus:border-gold-400"
+              className="w-full px-3 py-2 text-xs rounded-lg border border-stone-300 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:border-pust-700 dark:focus:border-gold-400"
             >
               <option value="ALL">All Actor Roles</option>
               {availableRoles.map((r) => (
@@ -366,7 +366,7 @@ export function AdminAuditLogPanel() {
 
       {/* Structured Event Ledger */}
       <div className="bg-white dark:bg-slate-900 rounded-lg border border-stone-200 dark:border-slate-800 overflow-hidden">
-        <div className="px-5 py-3.5 border-b border-stone-200 dark:border-slate-800 bg-[#FAF9F6] dark:bg-slate-800/80 flex flex-wrap items-center justify-between gap-2">
+        <div className="px-5 py-3.5 border-b border-stone-200 dark:border-slate-800 bg-[#F4F4F5] dark:bg-slate-800/80 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <ScrollText className="w-4 h-4 text-pust-800 dark:text-gold-300" />
             <h3 className="font-serif text-base font-medium text-slate-950 dark:text-slate-100">
@@ -416,7 +416,7 @@ export function AdminAuditLogPanel() {
           <div className="overflow-x-auto">
             <table className="w-full min-w-[820px] text-left border-collapse text-xs">
               <thead>
-                <tr className="border-b border-stone-200 dark:border-slate-800 bg-[#FAF9F6] dark:bg-slate-800/80 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
+                <tr className="border-b border-stone-200 dark:border-slate-800 bg-[#F4F4F5] dark:bg-slate-800/80 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
                   <th className="py-2.5 pl-5 pr-3 w-14">S.N</th>
                   <th className="py-2.5 px-3 w-36">Timestamp</th>
                   <th className="py-2.5 px-3 w-44">Severity &amp; Category</th>
@@ -435,7 +435,7 @@ export function AdminAuditLogPanel() {
                       key={log.id}
                       onClick={() => setSelectedLog(log)}
                       className={`transition-colors hover:bg-pust-50/45 dark:hover:bg-slate-800/70 cursor-pointer ${
-                        idx % 2 === 0 ? 'bg-white dark:bg-slate-900' : 'bg-[#FAF9F6]/75 dark:bg-slate-800/40'
+                        idx % 2 === 0 ? 'bg-white dark:bg-slate-900' : 'bg-[#F4F4F5]/75 dark:bg-slate-800/40'
                       }`}
                     >
                       <td className="py-3 pl-5 pr-3 font-mono text-slate-500 dark:text-slate-400 tabular-nums align-top">
@@ -523,7 +523,7 @@ export function AdminAuditLogPanel() {
 
             <div className="p-6 space-y-4 text-xs">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div className="rounded-lg border border-stone-200 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800/80 p-3">
+                <div className="rounded-lg border border-stone-200 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800/80 p-3">
                   <p className="font-mono text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
                     Severity &amp; Category
                   </p>
@@ -535,7 +535,7 @@ export function AdminAuditLogPanel() {
                     </span>
                   </div>
                 </div>
-                <div className="rounded-lg border border-stone-200 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800/80 p-3">
+                <div className="rounded-lg border border-stone-200 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800/80 p-3">
                   <p className="font-mono text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
                     Recorded Timestamp
                   </p>
@@ -577,7 +577,7 @@ export function AdminAuditLogPanel() {
                     <p className="font-mono text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
                       Change &amp; Context Details
                     </p>
-                    <p className="font-mono text-xs text-slate-800 dark:text-slate-200 bg-[#FAF9F6] dark:bg-slate-800 border border-stone-200 dark:border-slate-700 rounded-lg p-3 mt-1.5 leading-relaxed break-words">
+                    <p className="font-mono text-xs text-slate-800 dark:text-slate-200 bg-[#F4F4F5] dark:bg-slate-800 border border-stone-200 dark:border-slate-700 rounded-lg p-3 mt-1.5 leading-relaxed break-words">
                       {selectedLog.details}
                     </p>
                   </div>

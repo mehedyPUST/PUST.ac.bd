@@ -100,7 +100,7 @@ export function StudentGpaChart({
       : data[data.length - 1]?.runningCgpa;
 
   return (
-    <div className="rounded-xl border border-stone-200 dark:border-slate-800 bg-[#FAF9F6] dark:bg-slate-800/70 p-4 space-y-3">
+    <div className="rounded-xl border border-stone-200 dark:border-slate-800 bg-[#F4F4F5] dark:bg-slate-800/70 p-4 space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="space-y-0.5">
           <p className="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">
@@ -199,15 +199,15 @@ export function StudentGpaChart({
 
                   let fill = isDark
                     ? isPreview
-                      ? '#B4232A'
-                      : '#9E1B22'
+                      ? '#10B981'
+                      : '#059669'
                     : isPreview
-                    ? '#851217'
-                    : '#720E13';
+                    ? '#10B981'
+                    : '#059669';
                   if (isSelected || (selectedSemester === 'all' && isLatest && !isPreview)) {
-                    fill = isDark ? '#D9A726' : '#5B0A0E';
+                    fill = isDark ? '#FB923C' : '#F97316';
                   } else if (isDimmed) {
-                    fill = isDark ? '#475569' : '#D6B6B8';
+                    fill = isDark ? '#475569' : '#D4D4D8';
                   }
 
                   return (

@@ -40,7 +40,7 @@ export function BreakingNewsTicker({
     return (
       <section
         aria-label="Latest university news and notices"
-        className="pt-2.5 sm:pt-3 border-b border-stone-200/75 bg-[#FAF9F6] print:hidden"
+        className="pt-2.5 sm:pt-3 border-b border-stone-200/75 bg-[#F4F4F5] print:hidden"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-2.5 sm:pb-3">
           <div className="h-10 flex items-center gap-3 px-3 rounded-lg border border-stone-200/80 bg-white">
@@ -121,7 +121,7 @@ export function BreakingNewsTicker({
     <section
       aria-label="Latest university news and notices"
       data-breaking-ticker="true"
-      className="pt-2.5 sm:pt-3 pb-2.5 sm:pb-3 border-b border-stone-200/75 bg-[#FAF9F6] print:hidden"
+      className="pt-2.5 sm:pt-3 pb-2.5 sm:pb-3 border-b border-stone-200/75 bg-[#F4F4F5] print:hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center h-10 border border-stone-200/80 rounded-lg overflow-hidden bg-white">

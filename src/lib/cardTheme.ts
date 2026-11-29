@@ -15,8 +15,8 @@ export function getAlternatingEventCardTheme(
 ): CardThemeVariant {
   const isEven = occurrenceIdx % 2 === 0;
   const baseCard = isEven
-    ? 'bg-white border-stone-200 hover:border-pust-700/45'
-    : 'bg-[#FAF9F6] border-stone-200 hover:border-pust-700/45';
+    ? 'bg-white border-zinc-200 hover:border-pust-600/45'
+    : 'bg-[#F4F4F5] border-zinc-200 hover:border-pust-600/45';
 
   if (category === 'Convocation') {
     return { cardClass: baseCard, accentClass: 'text-gold-700' };
@@ -27,13 +27,13 @@ export function getAlternatingEventCardTheme(
   if (category === 'Festival') {
     return { cardClass: baseCard, accentClass: 'text-gold-700' };
   }
-  return { cardClass: baseCard, accentClass: 'text-stone-600' };
+  return { cardClass: baseCard, accentClass: 'text-zinc-600' };
 }
 
 export function getAlternatingDepartmentCardClass(_facultyName: string, idx: number): string {
   return idx % 2 === 0
-    ? 'bg-white border-stone-200 hover:border-pust-700/45'
-    : 'bg-[#FAF9F6] border-stone-200 hover:border-pust-700/45';
+    ? 'bg-white border-zinc-200 hover:border-pust-600/45'
+    : 'bg-[#F4F4F5] border-zinc-200 hover:border-pust-600/45';
 }
 
 export function getAlternatingUnitCardClass(
@@ -41,8 +41,8 @@ export function getAlternatingUnitCardClass(
   occurrenceIdx: number
 ): string {
   return occurrenceIdx % 2 === 0
-    ? 'bg-white border-stone-200 hover:border-pust-700/45'
-    : 'bg-[#FAF9F6] border-stone-200 hover:border-pust-700/45';
+    ? 'bg-white border-zinc-200 hover:border-pust-600/45'
+    : 'bg-[#F4F4F5] border-zinc-200 hover:border-pust-600/45';
 }
 
 export function getAlternatingOfficeCardClass(
@@ -50,6 +50,6 @@ export function getAlternatingOfficeCardClass(
   occurrenceIdx: number
 ): string {
   return occurrenceIdx % 2 === 0
-    ? 'bg-white border-stone-200 hover:border-pust-700/45'
-    : 'bg-[#FAF9F6] border-stone-200 hover:border-pust-700/45';
+    ? 'bg-white border-zinc-200 hover:border-pust-600/45'
+    : 'bg-[#F4F4F5] border-zinc-200 hover:border-pust-600/45';
 }

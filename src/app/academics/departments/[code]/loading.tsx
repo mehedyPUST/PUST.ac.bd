@@ -2,13 +2,13 @@ import { Loader2 } from 'lucide-react';
 
 export default function DepartmentDetailLoading() {
   return (
-    <main className="flex-1 bg-[#F8F7F4]">
+    <main className="flex-1 bg-[#FAFAFA]">
       <section
         aria-busy="true"
         aria-live="polite"
         className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14 space-y-10"
       >
-        <div className="rounded-2xl border border-pust-200 bg-[#FAF9F6] px-6 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs">
+        <div className="rounded-2xl border border-pust-200 bg-[#F4F4F5] px-6 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs">
           <div className="flex items-center gap-3.5">
             <div className="w-10 h-10 rounded-xl bg-pust-50 border border-pust-200 flex items-center justify-center shrink-0">
               <Loader2 className="w-5 h-5 animate-spin text-pust-700" />
@@ -35,7 +35,7 @@ export default function DepartmentDetailLoading() {
             {Array.from({ length: 4 }).map((_, idx) => (
               <div
                 key={idx}
-                className="rounded-xl border border-stone-200 bg-[#FAF9F6] p-4 space-y-2"
+                className="rounded-xl border border-stone-200 bg-[#F4F4F5] p-4 space-y-2"
               >
                 <div className="h-3 w-20 rounded bg-stone-200" />
                 <div className="h-5 w-24 rounded bg-stone-300/70" />
@@ -50,7 +50,7 @@ export default function DepartmentDetailLoading() {
             {Array.from({ length: 6 }).map((_, idx) => (
               <div
                 key={idx}
-                className="rounded-2xl border border-stone-200 bg-[#FAF9F6] p-5 space-y-4"
+                className="rounded-2xl border border-stone-200 bg-[#F4F4F5] p-5 space-y-4"
               >
                 <div className="flex items-center gap-3.5">
                   <div className="w-16 h-16 rounded-xl bg-stone-200 shrink-0" />

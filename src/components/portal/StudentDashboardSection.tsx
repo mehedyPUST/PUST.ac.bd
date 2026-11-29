@@ -258,7 +258,7 @@ export function StudentDashboardSection({
                 type="button"
                 onClick={() => void loadStudentDashboard()}
                 disabled={loadingStudentDashboard}
-                className="h-9 inline-flex items-center gap-1.5 px-3.5 rounded-lg border border-stone-300 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800 text-xs font-semibold text-slate-800 dark:text-slate-200 hover:border-pust-700 dark:hover:border-gold-400 hover:text-pust-800 dark:hover:text-gold-300 disabled:opacity-60 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className="h-9 inline-flex items-center gap-1.5 px-3.5 rounded-lg border border-stone-300 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800 text-xs font-semibold text-slate-800 dark:text-slate-200 hover:border-pust-700 dark:hover:border-gold-400 hover:text-pust-800 dark:hover:text-gold-300 disabled:opacity-60 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <RefreshCw
                   className={`w-3.5 h-3.5 text-pust-800 dark:text-gold-300 ${
@@ -303,7 +303,7 @@ export function StudentDashboardSection({
 
         {/* 4-Column Summary Strip */}
         {isStudent ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-stone-200 dark:divide-slate-700 rounded-lg border border-stone-200 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800/70 overflow-hidden">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-stone-200 dark:divide-slate-700 rounded-lg border border-stone-200 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800/70 overflow-hidden">
             <div className="p-4 space-y-1">
               <p className="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 Cumulative CGPA
@@ -379,7 +379,7 @@ export function StudentDashboardSection({
             </div>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-stone-200 dark:divide-slate-700 rounded-lg border border-stone-200 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800/70 overflow-hidden">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-stone-200 dark:divide-slate-700 rounded-lg border border-stone-200 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800/70 overflow-hidden">
             <div className="p-4 space-y-1">
               <p className="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
                 Grading Standard
@@ -437,7 +437,7 @@ export function StudentDashboardSection({
           aria-labelledby="card-academic-progress"
           className="xl:col-span-7 bg-white dark:bg-slate-900 rounded-lg border border-stone-200 dark:border-slate-800 overflow-hidden"
         >
-          <div className="px-5 sm:px-6 py-4 bg-[#FAF9F6] dark:bg-slate-800/80 border-b border-stone-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="px-5 sm:px-6 py-4 bg-[#F4F4F5] dark:bg-slate-800/80 border-b border-stone-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-start sm:items-center gap-3 min-w-0">
               <div className="w-9 h-9 rounded-lg bg-pust-50 dark:bg-slate-800 border border-stone-200 dark:border-slate-700 flex items-center justify-center shrink-0">
                 <GraduationCap className="w-4.5 h-4.5 text-pust-800 dark:text-gold-300" />
@@ -459,7 +459,7 @@ export function StudentDashboardSection({
 
             <div className="flex flex-wrap items-center gap-2 shrink-0">
               {isStudent && resultsSummary.sortedResults.length > 1 && (
-                <div className="inline-flex items-center gap-1 p-1 rounded-lg bg-[#FAF9F6] dark:bg-slate-800 border border-stone-200 dark:border-slate-700 overflow-x-auto">
+                <div className="inline-flex items-center gap-1 p-1 rounded-lg bg-[#F4F4F5] dark:bg-slate-800 border border-stone-200 dark:border-slate-700 overflow-x-auto">
                   <button
                     type="button"
                     onClick={() => setSelectedSemester('all')}
@@ -525,7 +525,7 @@ export function StudentDashboardSection({
                           key={result.id}
                           className="rounded-lg border border-stone-200 dark:border-slate-700 overflow-hidden"
                         >
-                          <div className="px-4 py-3 bg-[#FAF9F6] dark:bg-slate-800/70 border-b border-stone-200 dark:border-slate-700 flex flex-wrap items-center justify-between gap-3">
+                          <div className="px-4 py-3 bg-[#F4F4F5] dark:bg-slate-800/70 border-b border-stone-200 dark:border-slate-700 flex flex-wrap items-center justify-between gap-3">
                             <div className="space-y-0.5">
                               <p className="text-sm font-semibold text-slate-950 dark:text-slate-100 tabular-nums">
                                 Semester {result.semester} · {result.departmentCode} ({result.session})
@@ -579,7 +579,7 @@ export function StudentDashboardSection({
                                 {result.courses.map((course) => (
                                   <tr
                                     key={`${result.id}-${course.code}`}
-                                    className="hover:bg-[#FAF9F6] dark:hover:bg-slate-800/50 transition-colors"
+                                    className="hover:bg-[#F4F4F5] dark:hover:bg-slate-800/50 transition-colors"
                                   >
                                     <td className="py-2.5 px-4 font-mono font-semibold text-pust-800 dark:text-gold-300 whitespace-nowrap tabular-nums">
                                       {course.code}
@@ -607,7 +607,7 @@ export function StudentDashboardSection({
                     })}
                   </div>
                 ) : (
-                  <div className="rounded-lg border border-stone-200 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800/60 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div className="rounded-lg border border-stone-200 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800/60 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div className="space-y-1">
                       <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                         No published semester results yet
@@ -641,7 +641,7 @@ export function StudentDashboardSection({
                   <div className="overflow-x-auto rounded-lg border border-stone-200 dark:border-slate-700">
                     <table className="w-full text-left border-collapse text-xs">
                       <thead>
-                        <tr className="border-b border-stone-200 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800/80 font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                        <tr className="border-b border-stone-200 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800/80 font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
                           <th className="py-2.5 px-4 font-semibold">Numerical Range</th>
                           <th className="py-2.5 px-4 font-semibold">Letter Grade</th>
                           <th className="py-2.5 px-4 font-semibold">Grade Point</th>
@@ -650,7 +650,7 @@ export function StudentDashboardSection({
                       </thead>
                       <tbody className="divide-y divide-stone-200 dark:divide-slate-800">
                         {gradingScale.slice(0, 6).map((row) => (
-                          <tr key={row.letter} className="hover:bg-[#FAF9F6] dark:hover:bg-slate-800/50">
+                          <tr key={row.letter} className="hover:bg-[#F4F4F5] dark:hover:bg-slate-800/50">
                             <td className="py-2 px-4 font-mono text-slate-800 dark:text-slate-200 tabular-nums">
                               {row.range}
                             </td>
@@ -668,7 +668,7 @@ export function StudentDashboardSection({
                   </div>
                 )}
 
-                <div className="rounded-lg border border-stone-200 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800/60 px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
+                <div className="rounded-lg border border-stone-200 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800/60 px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
                   <span className="text-slate-700 dark:text-slate-300 flex items-center gap-2">
                     <Lock className="w-3.5 h-3.5 text-pust-800 dark:text-gold-300 shrink-0" />
                     <span>
@@ -695,7 +695,7 @@ export function StudentDashboardSection({
           aria-labelledby="card-student-finance"
           className="xl:col-span-5 bg-white dark:bg-slate-900 rounded-lg border border-stone-200 dark:border-slate-800 overflow-hidden"
         >
-          <div className="px-5 sm:px-6 py-4 bg-[#FAF9F6] dark:bg-slate-800/80 border-b border-stone-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="px-5 sm:px-6 py-4 bg-[#F4F4F5] dark:bg-slate-800/80 border-b border-stone-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-start sm:items-center gap-3 min-w-0">
               <div className="w-9 h-9 rounded-lg bg-pust-50 dark:bg-slate-800 border border-stone-200 dark:border-slate-700 flex items-center justify-center shrink-0">
                 <Wallet className="w-4.5 h-4.5 text-pust-800 dark:text-gold-300" />
@@ -716,7 +716,7 @@ export function StudentDashboardSection({
             </div>
 
             {isStudent && (
-              <div className="inline-flex items-center gap-1 p-1 rounded-lg bg-[#FAF9F6] dark:bg-slate-800 border border-stone-200 dark:border-slate-700 shrink-0 self-start sm:self-auto">
+              <div className="inline-flex items-center gap-1 p-1 rounded-lg bg-[#F4F4F5] dark:bg-slate-800 border border-stone-200 dark:border-slate-700 shrink-0 self-start sm:self-auto">
                 {(
                   [
                     { id: 'all', label: `All (${feeSummary.items.length})` },
@@ -745,7 +745,7 @@ export function StudentDashboardSection({
             {isStudent ? (
               <>
                 {/* Compact Balance Breakdown */}
-                <div className="grid grid-cols-2 divide-x divide-stone-200 dark:divide-slate-700 rounded-lg border border-stone-200 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800/70">
+                <div className="grid grid-cols-2 divide-x divide-stone-200 dark:divide-slate-700 rounded-lg border border-stone-200 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800/70">
                   <div className="p-3.5 space-y-0.5">
                     <p className="font-mono text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
                       Outstanding Due
@@ -803,7 +803,7 @@ export function StudentDashboardSection({
                       return (
                         <div
                           key={item.id}
-                          className="p-4 space-y-3 hover:bg-[#FAF9F6] dark:hover:bg-slate-800/50 transition-colors"
+                          className="p-4 space-y-3 hover:bg-[#F4F4F5] dark:hover:bg-slate-800/50 transition-colors"
                         >
                           <div className="flex items-start justify-between gap-3">
                             <div className="min-w-0 space-y-0.5">
@@ -859,7 +859,7 @@ export function StudentDashboardSection({
                                   className={`h-7 inline-flex items-center gap-1 px-2.5 rounded-lg text-[11px] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                                     isDue
                                       ? 'bg-pust-700 text-white hover:bg-pust-800'
-                                      : 'border border-stone-300 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800 text-slate-800 dark:text-slate-200 hover:border-pust-700 dark:hover:border-gold-400 hover:text-pust-800 dark:hover:text-gold-300'
+                                      : 'border border-stone-300 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800 text-slate-800 dark:text-slate-200 hover:border-pust-700 dark:hover:border-gold-400 hover:text-pust-800 dark:hover:text-gold-300'
                                   }`}
                                 >
                                   <CreditCard className="w-3 h-3" />
@@ -873,7 +873,7 @@ export function StudentDashboardSection({
                     })}
                   </div>
                 ) : (
-                  <div className="rounded-lg border border-stone-200 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800/60 p-4 text-xs text-slate-600 dark:text-slate-400 space-y-2">
+                  <div className="rounded-lg border border-stone-200 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800/60 p-4 text-xs text-slate-600 dark:text-slate-400 space-y-2">
                     <p>
                       {feeFilter === 'due'
                         ? 'No pending or unpaid fees found on your ledger.'
@@ -902,7 +902,7 @@ export function StudentDashboardSection({
               </>
             ) : (
               <div className="space-y-3">
-                <div className="divide-y divide-stone-200 dark:divide-slate-700 rounded-lg border border-stone-200 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800/60 overflow-hidden">
+                <div className="divide-y divide-stone-200 dark:divide-slate-700 rounded-lg border border-stone-200 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800/60 overflow-hidden">
                   <div className="p-4 flex items-start justify-between gap-3">
                     <div className="space-y-0.5">
                       <p className="font-mono text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
@@ -944,7 +944,7 @@ export function StudentDashboardSection({
                   </div>
                 </div>
 
-                <div className="rounded-lg border border-stone-200 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800/60 px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
+                <div className="rounded-lg border border-stone-200 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800/60 px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
                   <span className="text-slate-700 dark:text-slate-300 flex items-center gap-2">
                     <Lock className="w-3.5 h-3.5 text-pust-800 dark:text-gold-300 shrink-0" />
                     <span>Sign in to settle dues and download receipts.</span>
@@ -969,7 +969,7 @@ export function StudentDashboardSection({
           aria-labelledby="card-course-history"
           className="xl:col-span-12 bg-white dark:bg-slate-900 rounded-lg border border-stone-200 dark:border-slate-800 overflow-hidden"
         >
-          <div className="px-5 sm:px-6 py-4 bg-[#FAF9F6] dark:bg-slate-800/80 border-b border-stone-200 dark:border-slate-800 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div className="px-5 sm:px-6 py-4 bg-[#F4F4F5] dark:bg-slate-800/80 border-b border-stone-200 dark:border-slate-800 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
             <div className="flex items-start sm:items-center gap-3">
               <div className="w-9 h-9 rounded-lg bg-pust-50 dark:bg-slate-800 border border-stone-200 dark:border-slate-700 flex items-center justify-center shrink-0">
                 <BookOpen className="w-4.5 h-4.5 text-pust-800 dark:text-gold-300" />
@@ -990,7 +990,7 @@ export function StudentDashboardSection({
             </div>
 
             {isStudent && (
-              <div className="inline-flex items-center gap-1 p-1 rounded-lg bg-[#FAF9F6] dark:bg-slate-800 border border-stone-200 dark:border-slate-700 shrink-0 self-start lg:self-auto">
+              <div className="inline-flex items-center gap-1 p-1 rounded-lg bg-[#F4F4F5] dark:bg-slate-800 border border-stone-200 dark:border-slate-700 shrink-0 self-start lg:self-auto">
                 {(
                   [
                     {
@@ -1028,7 +1028,7 @@ export function StudentDashboardSection({
             {isStudent ? (
               <>
                 {/* Credit & Course Count Strip */}
-                <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-stone-200 dark:divide-slate-700 rounded-lg border border-stone-200 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800/70">
+                <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-stone-200 dark:divide-slate-700 rounded-lg border border-stone-200 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800/70">
                   <div className="p-3.5 space-y-0.5">
                     <p className="font-mono text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
                       Current Enrollments
@@ -1079,7 +1079,7 @@ export function StudentDashboardSection({
                       <div className="overflow-x-auto rounded-lg border border-stone-200 dark:border-slate-700">
                         <table className="w-full text-left border-collapse text-xs">
                           <thead>
-                            <tr className="border-b border-stone-200 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800/80 font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                            <tr className="border-b border-stone-200 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800/80 font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
                               <th className="py-2.5 px-4 font-semibold">Course</th>
                               <th className="py-2.5 px-4 font-semibold">Title</th>
                               <th className="py-2.5 px-4 font-semibold">Term</th>
@@ -1090,7 +1090,7 @@ export function StudentDashboardSection({
                           </thead>
                           <tbody className="divide-y divide-stone-200 dark:divide-slate-800">
                             {courseHistory.enrolledCourses.map((course) => (
-                              <tr key={course.id} className="hover:bg-[#FAF9F6] dark:hover:bg-slate-800/50 transition-colors">
+                              <tr key={course.id} className="hover:bg-[#F4F4F5] dark:hover:bg-slate-800/50 transition-colors">
                                 <td className="py-2.5 px-4 font-mono font-semibold text-pust-800 dark:text-gold-300 whitespace-nowrap tabular-nums">
                                   {course.code}
                                 </td>
@@ -1121,7 +1121,7 @@ export function StudentDashboardSection({
                         </table>
                       </div>
                     ) : (
-                      <div className="rounded-lg border border-stone-200 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800/60 p-4 text-xs text-slate-600 dark:text-slate-400">
+                      <div className="rounded-lg border border-stone-200 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800/60 p-4 text-xs text-slate-600 dark:text-slate-400">
                         No active course enrollments found for your current department and semester.
                       </div>
                     )}
@@ -1139,7 +1139,7 @@ export function StudentDashboardSection({
                       <div className="overflow-x-auto rounded-lg border border-stone-200 dark:border-slate-700">
                         <table className="w-full text-left border-collapse text-xs">
                           <thead>
-                            <tr className="border-b border-stone-200 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800/80 font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                            <tr className="border-b border-stone-200 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800/80 font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
                               <th className="py-2.5 px-4 font-semibold">Course</th>
                               <th className="py-2.5 px-4 font-semibold">Title</th>
                               <th className="py-2.5 px-4 font-semibold">Term</th>
@@ -1151,7 +1151,7 @@ export function StudentDashboardSection({
                           </thead>
                           <tbody className="divide-y divide-stone-200 dark:divide-slate-800">
                             {courseHistory.completedCourses.map((course) => (
-                              <tr key={course.id} className="hover:bg-[#FAF9F6] dark:hover:bg-slate-800/50 transition-colors">
+                              <tr key={course.id} className="hover:bg-[#F4F4F5] dark:hover:bg-slate-800/50 transition-colors">
                                 <td className="py-2.5 px-4 font-mono font-semibold text-pust-800 dark:text-gold-300 whitespace-nowrap tabular-nums">
                                   {course.code}
                                 </td>
@@ -1182,7 +1182,7 @@ export function StudentDashboardSection({
                         </table>
                       </div>
                     ) : (
-                      <div className="rounded-lg border border-stone-200 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800/60 p-4 text-xs text-slate-600 dark:text-slate-400">
+                      <div className="rounded-lg border border-stone-200 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800/60 p-4 text-xs text-slate-600 dark:text-slate-400">
                         No previously completed courses published on your transcript yet.
                       </div>
                     )}
@@ -1195,7 +1195,7 @@ export function StudentDashboardSection({
                   <div className="overflow-x-auto rounded-lg border border-stone-200 dark:border-slate-700">
                     <table className="w-full text-left border-collapse text-xs">
                       <thead>
-                        <tr className="border-b border-stone-200 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800/80 font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                        <tr className="border-b border-stone-200 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800/80 font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
                           <th className="py-2.5 px-4 font-semibold">Course</th>
                           <th className="py-2.5 px-4 font-semibold">Title</th>
                           <th className="py-2.5 px-4 font-semibold">Format</th>
@@ -1205,7 +1205,7 @@ export function StudentDashboardSection({
                       </thead>
                       <tbody className="divide-y divide-stone-200 dark:divide-slate-800">
                         {previewCurriculumCourses.map((course) => (
-                          <tr key={course.code} className="hover:bg-[#FAF9F6] dark:hover:bg-slate-800/50">
+                          <tr key={course.code} className="hover:bg-[#F4F4F5] dark:hover:bg-slate-800/50">
                             <td className="py-2.5 px-4 font-mono font-semibold text-pust-800 dark:text-gold-300 whitespace-nowrap tabular-nums">
                               {course.code}
                             </td>
@@ -1226,7 +1226,7 @@ export function StudentDashboardSection({
                   </div>
                 )}
 
-                <div className="rounded-lg border border-stone-200 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800/60 px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
+                <div className="rounded-lg border border-stone-200 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800/60 px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
                   <span className="text-slate-700 dark:text-slate-300 flex items-center gap-2">
                     <Lock className="w-3.5 h-3.5 text-pust-800 dark:text-gold-300 shrink-0" />
                     <span>
@@ -1253,7 +1253,7 @@ export function StudentDashboardSection({
           aria-labelledby="card-student-schedule"
           className="xl:col-span-12 bg-white dark:bg-slate-900 rounded-lg border border-stone-200 dark:border-slate-800 overflow-hidden"
         >
-          <div className="px-5 sm:px-6 py-4 bg-[#FAF9F6] dark:bg-slate-800/80 border-b border-stone-200 dark:border-slate-800 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div className="px-5 sm:px-6 py-4 bg-[#F4F4F5] dark:bg-slate-800/80 border-b border-stone-200 dark:border-slate-800 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
             <div className="flex items-start sm:items-center gap-3">
               <div className="w-9 h-9 rounded-lg bg-pust-50 dark:bg-slate-800 border border-stone-200 dark:border-slate-700 flex items-center justify-center shrink-0">
                 <Calendar className="w-4.5 h-4.5 text-pust-800 dark:text-gold-300" />
@@ -1290,7 +1290,7 @@ export function StudentDashboardSection({
                 </select>
               )}
 
-              <div className="inline-flex items-center gap-1 p-1 rounded-lg bg-[#FAF9F6] dark:bg-slate-800 border border-stone-200 dark:border-slate-700 overflow-x-auto">
+              <div className="inline-flex items-center gap-1 p-1 rounded-lg bg-[#F4F4F5] dark:bg-slate-800 border border-stone-200 dark:border-slate-700 overflow-x-auto">
                 <button
                   type="button"
                   onClick={() => setDayFilter('ALL')}
@@ -1328,7 +1328,7 @@ export function StudentDashboardSection({
               <div className="overflow-x-auto rounded-lg border border-stone-200 dark:border-slate-700">
                 <table className="w-full text-left border-collapse text-xs">
                   <thead>
-                    <tr className="border-b border-stone-200 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800/80 font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                    <tr className="border-b border-stone-200 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800/80 font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
                       <th className="py-2.5 px-4 font-semibold">Day &amp; Time</th>
                       <th className="py-2.5 px-4 font-semibold">Course</th>
                       <th className="py-2.5 px-4 font-semibold">Session</th>
@@ -1338,7 +1338,7 @@ export function StudentDashboardSection({
                   </thead>
                   <tbody className="divide-y divide-stone-200 dark:divide-slate-800">
                     {filteredSchedules.map((slot) => (
-                      <tr key={slot.id} className="hover:bg-[#FAF9F6] dark:hover:bg-slate-800/50 transition-colors">
+                      <tr key={slot.id} className="hover:bg-[#F4F4F5] dark:hover:bg-slate-800/50 transition-colors">
                         <td className="py-3 px-4 whitespace-nowrap">
                           <p className="font-semibold text-slate-950 dark:text-slate-100">{slot.dayLabel}</p>
                           <p className="font-mono text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
@@ -1365,7 +1365,7 @@ export function StudentDashboardSection({
                 </table>
               </div>
             ) : (
-              <div className="rounded-lg border border-stone-200 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800/60 p-4 text-xs text-slate-600 dark:text-slate-400 flex items-center justify-between gap-3">
+              <div className="rounded-lg border border-stone-200 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800/60 p-4 text-xs text-slate-600 dark:text-slate-400 flex items-center justify-between gap-3">
                 <span>
                   No classes scheduled for {dayFilter}. Select &ldquo;All Days&rdquo; to inspect the full Sunday–Thursday week.
                 </span>
@@ -1388,7 +1388,7 @@ export function StudentDashboardSection({
                   {upcomingAcademicEvents.map((ev) => (
                     <div
                       key={`${ev.term}-${ev.event}`}
-                      className="rounded-lg border border-stone-200 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800/60 p-3.5 space-y-1"
+                      className="rounded-lg border border-stone-200 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800/60 p-3.5 space-y-1"
                     >
                       <p className="font-mono text-[11px] text-pust-800 dark:text-gold-300 font-semibold tabular-nums">
                         {ev.date}

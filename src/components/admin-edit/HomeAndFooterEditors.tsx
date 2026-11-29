@@ -212,7 +212,7 @@ export function HomeAndFooterEditors({
           {linksList.map((item, idx) => (
             <div
               key={item.id || idx}
-              className="p-4 rounded-xl border border-slate-200 bg-[#F7F7F5] space-y-3"
+              className="p-4 rounded-xl border border-slate-200 bg-[#FAFAFA] space-y-3"
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="font-mono text-xs font-semibold text-pust-800">
@@ -333,7 +333,7 @@ export function HomeAndFooterEditors({
           {seminarsList.map((sem, idx) => (
             <div
               key={sem.id || idx}
-              className="p-4 rounded-xl border border-slate-200 bg-[#F7F7F5] space-y-3"
+              className="p-4 rounded-xl border border-slate-200 bg-[#FAFAFA] space-y-3"
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="font-mono text-xs font-semibold text-pust-800">

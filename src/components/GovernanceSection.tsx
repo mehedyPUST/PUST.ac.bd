@@ -174,7 +174,7 @@ export function GovernanceSection({ route }: GovernanceSectionProps) {
                 </p>
                 <div className="rounded-2xl divide-y divide-stone-200 border border-stone-200 bg-white overflow-hidden">
                   {governanceContent.actClauses.map((item, idx) => (
-                    <div key={`${item.clause}-${idx}`} className="p-5 space-y-1.5 hover:bg-[#FAF9F6] transition-colors">
+                    <div key={`${item.clause}-${idx}`} className="p-5 space-y-1.5 hover:bg-[#F4F4F5] transition-colors">
                       <p className="font-mono text-xs font-semibold text-pust-800 text-left">{item.clause}</p>
                       <p className="text-sm text-slate-800 leading-relaxed text-left">{item.detail}</p>
                     </div>
@@ -183,7 +183,7 @@ export function GovernanceSection({ route }: GovernanceSectionProps) {
               </MotionReveal>
 
               <MotionReveal delay={0.05} className="lg:col-span-5">
-                <aside className="bg-[#FAF9F6] rounded-2xl border border-stone-200 overflow-hidden">
+                <aside className="bg-[#F4F4F5] rounded-2xl border border-stone-200 overflow-hidden">
                   <div className="p-6 space-y-5">
                     <p className="font-mono text-xs font-semibold uppercase tracking-widest text-pust-800 text-left">
                       Official Bangladesh Laws Citation
@@ -231,7 +231,7 @@ export function GovernanceSection({ route }: GovernanceSectionProps) {
             {showActPreview && governanceContent.officialActUrl && (
               <MotionReveal>
                 <div className="rounded-2xl border border-stone-200 bg-white overflow-hidden">
-                <div className="px-5 py-3.5 border-b border-stone-200 bg-[#FAF9F6] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="px-5 py-3.5 border-b border-stone-200 bg-[#F4F4F5] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div>
                     <p className="font-mono text-[11px] uppercase tracking-wider text-pust-800 text-left">
                       Official Document Preview · Legislative &amp; Parliamentary Affairs Division
@@ -293,7 +293,7 @@ export function GovernanceSection({ route }: GovernanceSectionProps) {
           <div className="space-y-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
               <MotionReveal className="lg:col-span-7 rounded-2xl border border-stone-200 bg-white overflow-hidden">
-                <div className="px-5 py-4 border-b border-stone-200 bg-[#FAF9F6]">
+                <div className="px-5 py-4 border-b border-stone-200 bg-[#F4F4F5]">
                   <h2 className="font-serif text-xl font-medium text-slate-900">
                     Composition of the Regent Board
                   </h2>
@@ -316,7 +316,7 @@ export function GovernanceSection({ route }: GovernanceSectionProps) {
                 </div>
               </MotionReveal>
 
-              <MotionReveal className="lg:col-span-5 space-y-4 bg-[#FAF9F6] rounded-2xl border border-stone-200 p-6">
+              <MotionReveal className="lg:col-span-5 space-y-4 bg-[#F4F4F5] rounded-2xl border border-stone-200 p-6">
                 <h2 className="font-serif text-xl font-semibold text-slate-950">
                   Core Executive Functions
                 </h2>
@@ -347,7 +347,7 @@ export function GovernanceSection({ route }: GovernanceSectionProps) {
                     key={`${card.title}-${idx}`}
                     delay={idx * 0.04}
                     className={`h-full flex flex-col p-5 rounded-2xl border border-stone-200 hover:border-pust-700/45 space-y-1.5 transition-colors ${
-                      idx % 2 === 0 ? 'bg-white' : 'bg-[#FAF9F6]'
+                      idx % 2 === 0 ? 'bg-white' : 'bg-[#F4F4F5]'
                     }`}
                   >
                     <h3 className="font-serif text-lg font-semibold text-slate-950 text-left">{card.title}</h3>
@@ -357,7 +357,7 @@ export function GovernanceSection({ route }: GovernanceSectionProps) {
               </div>
             </div>
 
-            <MotionReveal delay={0.05} className="lg:col-span-5 rounded-2xl border border-stone-200 bg-[#FAF9F6] p-6 space-y-4">
+            <MotionReveal delay={0.05} className="lg:col-span-5 rounded-2xl border border-stone-200 bg-[#F4F4F5] p-6 space-y-4">
               <p className="font-mono text-xs font-semibold uppercase tracking-widest text-pust-800 text-left">
                 Council Structure
               </p>
@@ -393,7 +393,7 @@ export function GovernanceSection({ route }: GovernanceSectionProps) {
               </p>
               <div className="rounded-2xl divide-y divide-stone-200 border border-stone-200 bg-white overflow-hidden">
                 {governanceContent.financeCommitteeScopes.map((item, idx) => (
-                  <div key={`${item.scope}-${idx}`} className="p-5 space-y-1 hover:bg-[#FAF9F6] transition-colors">
+                  <div key={`${item.scope}-${idx}`} className="p-5 space-y-1 hover:bg-[#F4F4F5] transition-colors">
                     <p className="font-serif text-lg font-semibold text-slate-950 text-left">{item.scope}</p>
                     <p className="text-sm text-slate-700 leading-relaxed text-left">{item.desc}</p>
                   </div>
@@ -401,7 +401,7 @@ export function GovernanceSection({ route }: GovernanceSectionProps) {
               </div>
             </MotionReveal>
 
-            <MotionReveal delay={0.05} className="lg:col-span-5 bg-[#FAF9F6] rounded-2xl border border-stone-200 p-6 space-y-4">
+            <MotionReveal delay={0.05} className="lg:col-span-5 bg-[#F4F4F5] rounded-2xl border border-stone-200 p-6 space-y-4">
               <p className="font-mono text-xs font-semibold uppercase tracking-widest text-pust-800 text-left">
                 Committee Leadership
               </p>
@@ -431,7 +431,7 @@ export function GovernanceSection({ route }: GovernanceSectionProps) {
                   {governanceContent.ordinanceIntro}
                 </p>
 
-                <div className="rounded-xl divide-y divide-stone-200 border border-stone-200 bg-[#FAF9F6] text-sm overflow-hidden">
+                <div className="rounded-xl divide-y divide-stone-200 border border-stone-200 bg-[#F4F4F5] text-sm overflow-hidden">
                   {governanceContent.ordinanceRules.map((rule, idx) => (
                     <div
                       key={`${rule.label}-${idx}`}
@@ -447,14 +447,14 @@ export function GovernanceSection({ route }: GovernanceSectionProps) {
               </MotionReveal>
 
               <MotionReveal delay={0.05} className="lg:col-span-6 rounded-2xl border border-stone-200 bg-white overflow-hidden">
-                <div className="px-5 py-3.5 border-b border-stone-200 bg-[#FAF9F6]">
+                <div className="px-5 py-3.5 border-b border-stone-200 bg-[#F4F4F5]">
                   <h3 className="font-serif text-lg font-semibold text-slate-950">
                     PUST Official Letter Grade &amp; Grade Point Table
                   </h3>
                 </div>
                 <div className="overflow-x-auto">
                   <table className="w-full min-w-[480px] text-left text-xs sm:text-sm">
-                    <thead className="border-b border-stone-200 bg-[#FAF9F6] font-mono text-xs font-semibold text-slate-700">
+                    <thead className="border-b border-stone-200 bg-[#F4F4F5] font-mono text-xs font-semibold text-slate-700">
                       <tr>
                         <th className="px-4 py-2.5">Numerical Marks</th>
                         <th className="px-4 py-2.5">Letter Grade</th>
@@ -464,7 +464,7 @@ export function GovernanceSection({ route }: GovernanceSectionProps) {
                     </thead>
                     <tbody className="divide-y divide-stone-200">
                       {governanceContent.gradingScale.map((row, idx) => (
-                        <tr key={`${row.letter}-${idx}`} className="hover:bg-[#FAF9F6]">
+                        <tr key={`${row.letter}-${idx}`} className="hover:bg-[#F4F4F5]">
                           <td className="px-4 py-2 font-mono tabular-nums text-slate-800">
                             {row.range}
                           </td>

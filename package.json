@@ -29,6 +29,7 @@
     "next": "^16.4.6",
     "postcss": "^8.5.33",
     "qrcode": "^1.5.4",
+    "qrcode.react": "^4.2.0",
     "react": "^19.0.1",
     "react-dom": "^19.0.1",
     "react-loading-skeleton": "^3.5.0",

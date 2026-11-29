@@ -256,7 +256,7 @@ export function CertificatePanel({ user }: CertificatePanelProps) {
           <p className="text-xs text-slate-600 dark:text-slate-300 max-w-2xl">{headerSubtitle}</p>
         </div>
         <div className="flex flex-wrap items-center gap-3 text-xs font-mono tabular-nums">
-          <div className="px-3.5 py-2 rounded-xl bg-[#FAF9F6] dark:bg-slate-800/80 border border-stone-200 dark:border-slate-700">
+          <div className="px-3.5 py-2 rounded-xl bg-[#F4F4F5] dark:bg-slate-800/80 border border-stone-200 dark:border-slate-700">
             <span className="block text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
               {myOfficeRole
                 ? 'Pending My Office'
@@ -266,13 +266,13 @@ export function CertificatePanel({ user }: CertificatePanelProps) {
             </span>
             <span className="text-base font-semibold text-amber-800 dark:text-amber-300">{pendingMyOfficeCount}</span>
           </div>
-          <div className="px-3.5 py-2 rounded-xl bg-[#FAF9F6] dark:bg-slate-800/80 border border-stone-200 dark:border-slate-700">
+          <div className="px-3.5 py-2 rounded-xl bg-[#F4F4F5] dark:bg-slate-800/80 border border-stone-200 dark:border-slate-700">
             <span className="block text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
               Waiting 4-Office
             </span>
             <span className="text-base font-semibold text-slate-900 dark:text-slate-100">{waitingOfficesCount}</span>
           </div>
-          <div className="px-3.5 py-2 rounded-xl bg-[#FAF9F6] dark:bg-slate-800/80 border border-stone-200 dark:border-slate-700">
+          <div className="px-3.5 py-2 rounded-xl bg-[#F4F4F5] dark:bg-slate-800/80 border border-stone-200 dark:border-slate-700">
             <span className="block text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
               Issued
             </span>
@@ -349,7 +349,7 @@ export function CertificatePanel({ user }: CertificatePanelProps) {
                   onChange={(e) =>
                     setCertType(e.target.value as CertificateApplicationRecord['certificateType'])
                   }
-                  className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-stone-300 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:border-pust-700 dark:focus:border-gold-400"
+                  className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-stone-300 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:border-pust-700 dark:focus:border-gold-400"
                 >
                   <option value="Temporary Certificate">Temporary Certificate</option>
                   <option value="Provisional Transcript">Provisional Transcript</option>
@@ -404,7 +404,7 @@ export function CertificatePanel({ user }: CertificatePanelProps) {
                 className={`px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer tabular-nums ${
                   statusFilter === tab.id
                     ? 'border-pust-700 bg-pust-700 text-white'
-                    : 'border-stone-300 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:border-pust-700 dark:hover:border-gold-400'
+                    : 'border-stone-300 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:border-pust-700 dark:hover:border-gold-400'
                 }`}
               >
                 {tab.label}
@@ -416,7 +416,7 @@ export function CertificatePanel({ user }: CertificatePanelProps) {
         {loading ? (
           <PortalRecordsSkeleton rows={2} />
         ) : filteredApplications.length === 0 ? (
-          <div className="p-6 rounded-xl border border-stone-200 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800/80 text-center text-sm text-slate-600 dark:text-slate-300">
+          <div className="p-6 rounded-xl border border-stone-200 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800/80 text-center text-sm text-slate-600 dark:text-slate-300">
             No certificate applications match the selected filter.
           </div>
         ) : (
@@ -427,7 +427,7 @@ export function CertificatePanel({ user }: CertificatePanelProps) {
               return (
                 <div
                   key={app.id}
-                  className="rounded-xl border border-stone-200 dark:border-slate-800 bg-[#FAF9F6] dark:bg-slate-800/60 p-5 space-y-4"
+                  className="rounded-xl border border-stone-200 dark:border-slate-800 bg-[#F4F4F5] dark:bg-slate-800/60 p-5 space-y-4"
                 >
                   <div className="flex flex-wrap justify-between items-start gap-3 border-b border-stone-200 dark:border-slate-700 pb-3">
                     <div className="space-y-1">
@@ -533,7 +533,7 @@ export function CertificatePanel({ user }: CertificatePanelProps) {
                                   }))
                                 }
                                 placeholder="Resolution note..."
-                                className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-stone-300 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:border-pust-700 dark:focus:border-gold-400"
+                                className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-stone-300 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:border-pust-700 dark:focus:border-gold-400"
                               />
                               <button
                                 type="button"

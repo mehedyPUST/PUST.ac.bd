@@ -220,7 +220,7 @@ export function HomePage({
   const vcBodyParagraphs = vcClosingLine ? vcParagraphs.slice(0, -1) : vcParagraphs;
 
   return (
-    <main className="flex-1 bg-[#F8F7F4]">
+    <main className="flex-1 bg-[#FAFAFA]">
       {dataError && (
         <div className="bg-red-50 border-b border-red-200 py-3">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-3 text-sm text-red-900">
@@ -254,7 +254,7 @@ export function HomePage({
       {/* 1. Full-Width Banner & Institutional Hero */}
       <section
         id="banner"
-        className="editable-region bg-gradient-to-b from-white via-[#FAF9F6] to-[#F3F1EC] border-b border-stone-200 scroll-mt-28 overflow-x-clip"
+        className="editable-region bg-gradient-to-b from-white via-[#FAFAFA] to-[#F4F4F5] border-b border-zinc-200 scroll-mt-28 overflow-x-clip"
       >
         {/* Page-Aligned Full-Width Campus Banner Carousel */}
         <div
@@ -536,7 +536,7 @@ export function HomePage({
             <MotionReveal>
               <article className="editable-region rounded-2xl bg-white border border-stone-200 overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch">
                 {/* Left: Portrait & Chancellery Dossier */}
-                <div className="lg:col-span-4 bg-[#FAF9F6] border-b lg:border-b-0 lg:border-r border-stone-200 p-6 sm:p-8 flex flex-col justify-between gap-6">
+                <div className="lg:col-span-4 bg-[#F4F4F5] border-b lg:border-b-0 lg:border-r border-stone-200 p-6 sm:p-8 flex flex-col justify-between gap-6">
                   <div className="space-y-5">
                     <div className="max-w-[240px] mx-auto lg:max-w-none overflow-hidden rounded-xl border border-stone-200 bg-white">
                       <ResilientImage
@@ -670,7 +670,7 @@ export function HomePage({
               </article>
             </MotionReveal>
           ) : (
-            <div className="editable-region rounded-2xl border border-stone-200 bg-[#FAF9F6] p-6 flex flex-wrap items-center justify-between gap-4">
+            <div className="editable-region rounded-2xl border border-stone-200 bg-[#F4F4F5] p-6 flex flex-wrap items-center justify-between gap-4">
               <div>
                 <p className="font-mono text-xs uppercase tracking-widest text-pust-800">
                   Office of the Vice-Chancellor
@@ -690,7 +690,7 @@ export function HomePage({
 
           {/* Vice-Chancellor History (Directly below the VC Picture & Message Card) */}
           <MotionReveal delay={0.04}>
-            <div className="editable-region rounded-2xl border border-stone-200 bg-[#FAF9F6] overflow-hidden">
+            <div className="editable-region rounded-2xl border border-stone-200 bg-[#F4F4F5] overflow-hidden">
               <div className="px-6 py-4 bg-white border-b border-stone-200 flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <p className="font-mono text-xs font-semibold uppercase tracking-widest text-stone-500">
@@ -776,7 +776,7 @@ export function HomePage({
 
           {/* About PUST Brief & Sub-Topic Links (1-Column Stack) */}
           <MotionReveal>
-            <div className="editable-region rounded-2xl border border-stone-200 bg-[#FAF9F6] p-6 sm:p-8 grid grid-cols-1 gap-5">
+            <div className="editable-region rounded-2xl border border-stone-200 bg-[#F4F4F5] p-6 sm:p-8 grid grid-cols-1 gap-5">
               <div className="space-y-3">
                 <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                   <div>
@@ -907,7 +907,7 @@ export function HomePage({
               <MotionReveal key={`notice-list-${noticeCategory}`} distance={26} delay={0.04}>
                 <div className="rounded-2xl border border-stone-200 bg-white overflow-hidden">
                   {featuredNotices.length > 0 && (
-                    <div className="hidden lg:grid lg:grid-cols-12 lg:gap-6 px-6 py-3 bg-[#FAF9F6] border-b border-stone-200 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 items-center">
+                    <div className="hidden lg:grid lg:grid-cols-12 lg:gap-6 px-6 py-3 bg-[#F4F4F5] border-b border-stone-200 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 items-center">
                       <div className="lg:col-span-2">Date &amp; Category</div>
                       <div className="lg:col-span-7">Official Circular</div>
                       <div className="lg:col-span-3 text-right">Memo &amp; Action</div>
@@ -944,7 +944,7 @@ export function HomePage({
                                 }
                               }}
                               className={`w-full text-left px-5 sm:px-6 py-5 hover:bg-pust-50/55 transition-colors grid grid-cols-1 lg:grid-cols-12 gap-y-3 lg:gap-x-6 items-start group cursor-pointer ${
-                                isLead || idx % 2 === 0 ? 'bg-white' : 'bg-[#FAF9F6]/70'
+                                isLead || idx % 2 === 0 ? 'bg-white' : 'bg-[#F4F4F5]/70'
                               }`}
                             >
                               {/* Left: Date & Category */}
@@ -1055,7 +1055,7 @@ export function HomePage({
                         <Link
                           href={item.route}
                           className={`w-full text-left px-6 py-4 hover:bg-stone-50 transition-colors flex items-center justify-between gap-4 group cursor-pointer ${
-                            idx % 2 === 0 ? 'bg-white' : 'bg-[#FAF9F6]'
+                            idx % 2 === 0 ? 'bg-white' : 'bg-[#F4F4F5]'
                           }`}
                         >
                           <div>
@@ -1139,7 +1139,7 @@ export function HomePage({
             <MotionReveal key={`pub-list-${pubDeptFilter}`} distance={26} delay={0.04}>
               <div className="rounded-2xl border border-stone-200 bg-white overflow-hidden">
                 {visiblePublications.length > 0 && (
-                  <div className="hidden lg:grid lg:grid-cols-12 lg:gap-6 px-6 py-3 bg-[#FAF9F6] border-b border-stone-200 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 items-center">
+                  <div className="hidden lg:grid lg:grid-cols-12 lg:gap-6 px-6 py-3 bg-[#F4F4F5] border-b border-stone-200 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 items-center">
                     <div className="lg:col-span-2">Year &amp; Dept</div>
                     <div className="lg:col-span-7">Publication &amp; Authors</div>
                     <div className="lg:col-span-3 text-right">Index &amp; Action</div>
@@ -1158,7 +1158,7 @@ export function HomePage({
                         <MotionReveal key={pub.id} distance={18} delay={idx * 0.055}>
                           <article
                             className={`px-5 sm:px-6 py-5 hover:bg-pust-50/45 transition-colors grid grid-cols-1 lg:grid-cols-12 gap-y-3 lg:gap-x-6 items-start ${
-                              idx % 2 === 0 ? 'bg-white' : 'bg-[#FAF9F6]/70'
+                              idx % 2 === 0 ? 'bg-white' : 'bg-[#F4F4F5]/70'
                             }`}
                           >
                             {/* Left: Year & Department */}
@@ -1272,7 +1272,7 @@ export function HomePage({
                     <MotionReveal key={journal.id} distance={16} delay={idx * 0.05}>
                       <div
                         className={`px-6 py-5 space-y-1.5 ${
-                          idx % 2 === 0 ? 'bg-white' : 'bg-[#FAF9F6]'
+                          idx % 2 === 0 ? 'bg-white' : 'bg-[#F4F4F5]'
                         }`}
                       >
                         <p className="font-mono text-xs font-medium text-stone-500 tabular-nums">
@@ -1367,7 +1367,7 @@ export function HomePage({
                 <button
                   type="button"
                   onClick={() => setEventCategory('All')}
-                  className="px-4 py-2 rounded-lg text-xs font-medium border border-stone-300 bg-[#FAF9F6] text-pust-900 hover:border-pust-800 transition-colors cursor-pointer"
+                  className="px-4 py-2 rounded-lg text-xs font-medium border border-stone-300 bg-[#F4F4F5] text-pust-900 hover:border-pust-800 transition-colors cursor-pointer"
                 >
                   Show All Categories
                 </button>
@@ -1448,7 +1448,7 @@ export function HomePage({
           {/* Scheduled University Seminars & Milestones */}
           <MotionReveal distance={26} delay={0.04}>
             <div className="editable-region rounded-2xl border border-stone-200 bg-white overflow-hidden">
-              <div className="px-6 py-4 bg-[#FAF9F6] border-b border-stone-200 flex flex-wrap items-center justify-between gap-2">
+              <div className="px-6 py-4 bg-[#F4F4F5] border-b border-stone-200 flex flex-wrap items-center justify-between gap-2">
                 <p className="font-mono text-xs font-semibold uppercase tracking-widest text-pust-700">
                   Upcoming Seminars, Workshops &amp; Academic Milestones
                 </p>
@@ -1477,8 +1477,8 @@ export function HomePage({
                       <div
                         className={`px-6 py-4 space-y-1.5 transition-colors ${
                           idx % 2 === 0
-                            ? 'bg-white hover:bg-[#FAF9F6]'
-                            : 'bg-[#FAF9F6] hover:bg-white'
+                            ? 'bg-white hover:bg-[#F4F4F5]'
+                            : 'bg-[#F4F4F5] hover:bg-white'
                         }`}
                       >
                         <p className="font-mono text-xs font-semibold tabular-nums text-pust-700">
@@ -1526,7 +1526,7 @@ export function HomePage({
                 className="w-full max-w-2xl rounded-2xl bg-white border border-stone-200 shadow-2xl max-h-[90vh] overflow-y-auto"
                 onClick={(e) => e.stopPropagation()}
               >
-                <div className="flex items-start justify-between gap-4 px-5 py-4 border-b border-stone-200 bg-[#FAF9F6]">
+                <div className="flex items-start justify-between gap-4 px-5 py-4 border-b border-stone-200 bg-[#F4F4F5]">
                   <div>
                     <p className="font-mono text-xs text-pust-800 tabular-nums">
                       {activeMedia.category} ·{' '}

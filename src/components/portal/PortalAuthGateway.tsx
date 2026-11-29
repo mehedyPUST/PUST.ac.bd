@@ -280,7 +280,7 @@ export function PortalAuthGateway({
           </div>
 
           {requestedTabLabel && (
-            <div className="rounded-xl border border-stone-200 bg-[#FAF9F6] px-4 py-2.5 flex items-center justify-between gap-3 text-xs">
+            <div className="rounded-xl border border-stone-200 bg-[#F4F4F5] px-4 py-2.5 flex items-center justify-between gap-3 text-xs">
               <span className="text-slate-700">
                 Sign in with your institutional account to open{' '}
                 <span className="font-semibold text-pust-900">{requestedTabLabel}</span>.
@@ -321,7 +321,7 @@ export function PortalAuthGateway({
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="name@pust.ac.bd"
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-stone-300 bg-[#FAF9F6] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-stone-300 bg-[#F4F4F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
                 />
               </div>
               <div>
@@ -334,7 +334,7 @@ export function PortalAuthGateway({
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Enter password or temporary token"
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-stone-300 bg-[#FAF9F6] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-stone-300 bg-[#F4F4F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
                 />
               </div>
               <button
@@ -364,7 +364,7 @@ export function PortalAuthGateway({
                   value={signupToken}
                   onChange={(e) => setSignupToken(e.target.value.toUpperCase())}
                   placeholder="Signup Token (PUST-CSE-...)"
-                  className="px-3 py-2 font-mono rounded-lg border border-stone-300 bg-[#FAF9F6] focus:bg-white focus:outline-none focus:border-pust-800"
+                  className="px-3 py-2 font-mono rounded-lg border border-stone-300 bg-[#F4F4F5] focus:bg-white focus:outline-none focus:border-pust-800"
                 />
                 <input
                   type="text"
@@ -372,7 +372,7 @@ export function PortalAuthGateway({
                   value={stuName}
                   onChange={(e) => setStuName(e.target.value)}
                   placeholder="Full Student Name"
-                  className="px-3 py-2 rounded-lg border border-stone-300 bg-[#FAF9F6] focus:bg-white focus:outline-none focus:border-pust-800"
+                  className="px-3 py-2 rounded-lg border border-stone-300 bg-[#F4F4F5] focus:bg-white focus:outline-none focus:border-pust-800"
                 />
                 <input
                   type="email"
@@ -380,7 +380,7 @@ export function PortalAuthGateway({
                   value={stuEmail}
                   onChange={(e) => setStuEmail(e.target.value)}
                   placeholder="Student Email"
-                  className="px-3 py-2 rounded-lg border border-stone-300 bg-[#FAF9F6] focus:bg-white focus:outline-none focus:border-pust-800"
+                  className="px-3 py-2 rounded-lg border border-stone-300 bg-[#F4F4F5] focus:bg-white focus:outline-none focus:border-pust-800"
                 />
                 <input
                   type="password"
@@ -389,7 +389,7 @@ export function PortalAuthGateway({
                   value={stuPassword}
                   onChange={(e) => setStuPassword(e.target.value)}
                   placeholder="Password (8+ chars)"
-                  className="px-3 py-2 rounded-lg border border-stone-300 bg-[#FAF9F6] focus:bg-white focus:outline-none focus:border-pust-800"
+                  className="px-3 py-2 rounded-lg border border-stone-300 bg-[#F4F4F5] focus:bg-white focus:outline-none focus:border-pust-800"
                 />
               </div>
               <input
@@ -398,7 +398,7 @@ export function PortalAuthGateway({
                 value={stuDocs}
                 onChange={(e) => setStuDocs(e.target.value)}
                 placeholder="Admission documents (comma-separated)"
-                className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#FAF9F6] focus:bg-white focus:outline-none focus:border-pust-800"
+                className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#F4F4F5] focus:bg-white focus:outline-none focus:border-pust-800"
               />
               <button
                 type="submit"
@@ -427,7 +427,7 @@ export function PortalAuthGateway({
                   value={offName}
                   onChange={(e) => setOffName(e.target.value)}
                   placeholder="Full Name"
-                  className="px-3 py-2 rounded-lg border border-stone-300 bg-[#FAF9F6] focus:bg-white focus:outline-none focus:border-pust-800"
+                  className="px-3 py-2 rounded-lg border border-stone-300 bg-[#F4F4F5] focus:bg-white focus:outline-none focus:border-pust-800"
                 />
                 <input
                   type="email"
@@ -435,14 +435,14 @@ export function PortalAuthGateway({
                   value={offEmail}
                   onChange={(e) => setOffEmail(e.target.value)}
                   placeholder="Institutional Email"
-                  className="px-3 py-2 rounded-lg border border-stone-300 bg-[#FAF9F6] focus:bg-white focus:outline-none focus:border-pust-800"
+                  className="px-3 py-2 rounded-lg border border-stone-300 bg-[#F4F4F5] focus:bg-white focus:outline-none focus:border-pust-800"
                 />
                 <select
                   value={offRole}
                   onChange={(e) =>
                     setOffRole(e.target.value as Exclude<UserRole, 'admin' | 'student'>)
                   }
-                  className="px-3 py-2 rounded-lg border border-stone-300 bg-[#FAF9F6] focus:outline-none focus:border-pust-800"
+                  className="px-3 py-2 rounded-lg border border-stone-300 bg-[#F4F4F5] focus:outline-none focus:border-pust-800"
                 >
                   <option value="teacher">Faculty / Teacher</option>
                   <option value="chairman">Department Chairman</option>
@@ -455,7 +455,7 @@ export function PortalAuthGateway({
                 <select
                   value={offDept}
                   onChange={(e) => setOffDept(e.target.value)}
-                  className="px-3 py-2 rounded-lg border border-stone-300 bg-[#FAF9F6] focus:outline-none focus:border-pust-800"
+                  className="px-3 py-2 rounded-lg border border-stone-300 bg-[#F4F4F5] focus:outline-none focus:border-pust-800"
                 >
                   <option value="REG">REG — Registrar / Central Office</option>
                   {departments.map((d) => (
@@ -470,12 +470,12 @@ export function PortalAuthGateway({
                   value={offId}
                   onChange={(e) => setOffId(e.target.value)}
                   placeholder="Employee / Academic ID"
-                  className="px-3 py-2 font-mono rounded-lg border border-stone-300 bg-[#FAF9F6] focus:bg-white focus:outline-none focus:border-pust-800"
+                  className="px-3 py-2 font-mono rounded-lg border border-stone-300 bg-[#F4F4F5] focus:bg-white focus:outline-none focus:border-pust-800"
                 />
                 <select
                   value={offHall}
                   onChange={(e) => setOffHall(e.target.value)}
-                  className="px-3 py-2 rounded-lg border border-stone-300 bg-[#FAF9F6] focus:outline-none focus:border-pust-800"
+                  className="px-3 py-2 rounded-lg border border-stone-300 bg-[#F4F4F5] focus:outline-none focus:border-pust-800"
                 >
                   {HALL_OPTIONS.map((h) => (
                     <option key={h} value={h}>
@@ -490,7 +490,7 @@ export function PortalAuthGateway({
                   value={offPassword}
                   onChange={(e) => setOffPassword(e.target.value)}
                   placeholder="Password (8+ chars)"
-                  className="sm:col-span-2 px-3 py-2 rounded-lg border border-stone-300 bg-[#FAF9F6] focus:bg-white focus:outline-none focus:border-pust-800"
+                  className="sm:col-span-2 px-3 py-2 rounded-lg border border-stone-300 bg-[#F4F4F5] focus:bg-white focus:outline-none focus:border-pust-800"
                 />
               </div>
               <button
@@ -523,7 +523,7 @@ export function PortalAuthGateway({
                 value={admName}
                 onChange={(e) => setAdmName(e.target.value)}
                 placeholder="Administrator Full Name"
-                className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#FAF9F6] focus:bg-white focus:outline-none focus:border-pust-800"
+                className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#F4F4F5] focus:bg-white focus:outline-none focus:border-pust-800"
               />
               <input
                 type="email"
@@ -531,7 +531,7 @@ export function PortalAuthGateway({
                 value={admEmail}
                 onChange={(e) => setAdmEmail(e.target.value)}
                 placeholder="admin@pust.ac.bd"
-                className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#FAF9F6] focus:bg-white focus:outline-none focus:border-pust-800"
+                className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#F4F4F5] focus:bg-white focus:outline-none focus:border-pust-800"
               />
               <input
                 type="password"
@@ -542,7 +542,7 @@ export function PortalAuthGateway({
                 placeholder={
                   bootstrapStatus.envAdminActive ? 'Server Admin Passcode' : 'Password (8+ chars)'
                 }
-                className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#FAF9F6] focus:bg-white focus:outline-none focus:border-pust-800"
+                className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#F4F4F5] focus:bg-white focus:outline-none focus:border-pust-800"
               />
               <button
                 type="submit"

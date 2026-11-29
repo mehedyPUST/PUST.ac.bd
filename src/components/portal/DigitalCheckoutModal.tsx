@@ -154,7 +154,7 @@ export function DigitalCheckoutModal({
         className="bg-white dark:bg-slate-900 w-full max-w-lg rounded-lg border border-stone-200 dark:border-slate-800 shadow-2xl overflow-hidden my-auto"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="px-4 sm:px-6 py-3.5 sm:py-4 bg-[#FAF9F6] dark:bg-slate-800/80 border-b border-stone-200 dark:border-slate-800 flex items-center justify-between gap-3">
+        <div className="px-4 sm:px-6 py-3.5 sm:py-4 bg-[#F4F4F5] dark:bg-slate-800/80 border-b border-stone-200 dark:border-slate-800 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2 min-w-0">
             <Lock className="w-4 h-4 text-pust-800 dark:text-gold-300 shrink-0" />
             <span className="text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-200 truncate">
@@ -241,7 +241,7 @@ export function DigitalCheckoutModal({
             </div>
           ) : (
             <form onSubmit={handleConfirmPayment} className="space-y-5">
-              <div className="p-4 rounded-lg bg-[#FAF9F6] dark:bg-slate-800/80 border border-stone-200 dark:border-slate-700 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 sm:gap-4">
+              <div className="p-4 rounded-lg bg-[#F4F4F5] dark:bg-slate-800/80 border border-stone-200 dark:border-slate-700 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 sm:gap-4">
                 <div className="min-w-0">
                   <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                     Payment Item
@@ -303,7 +303,7 @@ export function DigitalCheckoutModal({
                   </div>
 
                   {activeGateway?.code === 'BANGLA_QR' && !useManualRef && (
-                    <div className="p-4 rounded-lg border border-stone-200 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800/80 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                    <div className="p-4 rounded-lg border border-stone-200 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800/80 flex flex-col sm:flex-row items-start sm:items-center gap-4">
                       <VerificationQrSvg
                         seed={`PUST-BQR-${target.targetType}-${target.targetId || target.amountBdt}`}
                         size={76}
@@ -344,7 +344,7 @@ export function DigitalCheckoutModal({
                         onChange={(e) => setManualRef(e.target.value)}
                         placeholder="e.g. TXN-902184 or Bank Scroll Ref"
                         required
-                        className="w-full px-3.5 py-2.5 text-sm font-mono rounded-lg border border-stone-300 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-pust-700/20 focus:border-pust-700 dark:focus:border-gold-400"
+                        className="w-full px-3.5 py-2.5 text-sm font-mono rounded-lg border border-stone-300 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-pust-700/20 focus:border-pust-700 dark:focus:border-gold-400"
                       />
                     ) : (
                       <input
@@ -355,7 +355,7 @@ export function DigitalCheckoutModal({
                             ? 'Wallet e.g. 017••••1234'
                             : 'Card / Account last 4 digits (optional)'
                         }
-                        className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-stone-300 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-pust-700/20 focus:border-pust-700 dark:focus:border-gold-400"
+                        className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-stone-300 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-pust-700/20 focus:border-pust-700 dark:focus:border-gold-400"
                       />
                     )}
                   </div>

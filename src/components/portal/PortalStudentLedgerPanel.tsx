@@ -91,37 +91,37 @@ export function PortalStudentLedgerPanel({
         </div>
 
         <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
-          <div className="p-4 rounded-lg bg-[#FAF9F6] dark:bg-slate-800/80 border border-stone-200 dark:border-slate-700">
+          <div className="p-4 rounded-lg bg-[#F4F4F5] dark:bg-slate-800/80 border border-stone-200 dark:border-slate-700">
             <dt className="text-slate-500 dark:text-slate-400">Full Name</dt>
             <dd className="font-semibold text-sm text-slate-950 dark:text-slate-100 mt-0.5">
               {studentSelf.name}
             </dd>
           </div>
-          <div className="p-4 rounded-lg bg-[#FAF9F6] dark:bg-slate-800/80 border border-stone-200 dark:border-slate-700">
+          <div className="p-4 rounded-lg bg-[#F4F4F5] dark:bg-slate-800/80 border border-stone-200 dark:border-slate-700">
             <dt className="text-slate-500 dark:text-slate-400">Academic ID &amp; Session</dt>
             <dd className="font-mono font-semibold text-sm text-slate-950 dark:text-slate-100 tabular-nums mt-0.5">
               {studentSelf.academicId} · {studentSelf.session}
             </dd>
           </div>
-          <div className="p-4 rounded-lg bg-[#FAF9F6] dark:bg-slate-800/80 border border-stone-200 dark:border-slate-700">
+          <div className="p-4 rounded-lg bg-[#F4F4F5] dark:bg-slate-800/80 border border-stone-200 dark:border-slate-700">
             <dt className="text-slate-500 dark:text-slate-400">Department</dt>
             <dd className="font-semibold text-sm text-slate-950 dark:text-slate-100 mt-0.5">
               {studentSelf.departmentCode}
             </dd>
           </div>
-          <div className="p-4 rounded-lg bg-[#FAF9F6] dark:bg-slate-800/80 border border-stone-200 dark:border-slate-700">
+          <div className="p-4 rounded-lg bg-[#F4F4F5] dark:bg-slate-800/80 border border-stone-200 dark:border-slate-700">
             <dt className="text-slate-500 dark:text-slate-400">Completed Semesters &amp; CGPA</dt>
             <dd className="font-mono font-semibold text-sm text-pust-800 dark:text-gold-300 tabular-nums mt-0.5">
               {studentSelf.completedSemesters} Semesters · CGPA {studentSelf.cgpa.toFixed(2)}
             </dd>
           </div>
-          <div className="p-4 rounded-lg bg-[#FAF9F6] dark:bg-slate-800/80 border border-stone-200 dark:border-slate-700">
+          <div className="p-4 rounded-lg bg-[#F4F4F5] dark:bg-slate-800/80 border border-stone-200 dark:border-slate-700">
             <dt className="text-slate-500 dark:text-slate-400">Hall &amp; Seat Allotment</dt>
             <dd className="font-semibold text-sm text-slate-950 dark:text-slate-100 mt-0.5">
               {studentSelf.hallName} · {studentSelf.seatNumber}
             </dd>
           </div>
-          <div className="p-4 rounded-lg bg-[#FAF9F6] dark:bg-slate-800/80 border border-stone-200 dark:border-slate-700">
+          <div className="p-4 rounded-lg bg-[#F4F4F5] dark:bg-slate-800/80 border border-stone-200 dark:border-slate-700">
             <dt className="text-slate-500 dark:text-slate-400">Proctorial Conduct</dt>
             <dd className="font-semibold text-sm text-emerald-700 dark:text-emerald-400 mt-0.5">
               {studentSelf.disciplinaryStatus}
@@ -160,7 +160,7 @@ export function PortalStudentLedgerPanel({
           type="button"
           onClick={() => void onReloadStudents()}
           disabled={loadingStudents}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-stone-300 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800 text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-pust-700 dark:hover:border-gold-400 cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-stone-300 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800 text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-pust-700 dark:hover:border-gold-400 cursor-pointer"
         >
           <RefreshCw className={`w-3.5 h-3.5 ${loadingStudents ? 'animate-spin' : ''}`} />
           <span>Refresh</span>
@@ -186,14 +186,14 @@ export function PortalStudentLedgerPanel({
             value={stuSearch}
             onChange={(e) => onSearchChange(e.target.value)}
             placeholder="Search name, ID, or email..."
-            className="w-full pl-9 pr-3 py-2 rounded-lg border border-stone-300 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:border-pust-700 dark:focus:border-gold-400"
+            className="w-full pl-9 pr-3 py-2 rounded-lg border border-stone-300 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:border-pust-700 dark:focus:border-gold-400"
           />
         </div>
         <select
           value={stuDeptFilter}
           disabled={user.role === 'chairman' || user.role === 'teacher'}
           onChange={(e) => onDeptFilterChange(e.target.value)}
-          className="px-3 py-2 rounded-lg border border-stone-300 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800 text-slate-900 dark:text-slate-100 disabled:opacity-70 focus:outline-none focus:border-pust-700 dark:focus:border-gold-400"
+          className="px-3 py-2 rounded-lg border border-stone-300 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800 text-slate-900 dark:text-slate-100 disabled:opacity-70 focus:outline-none focus:border-pust-700 dark:focus:border-gold-400"
         >
           <option value="ALL">All Departments</option>
           {departments.map((d) => (
@@ -207,12 +207,12 @@ export function PortalStudentLedgerPanel({
           value={stuSessionFilter === 'ALL' ? '' : stuSessionFilter}
           onChange={(e) => onSessionFilterChange(e.target.value.trim() || 'ALL')}
           placeholder="Filter session (e.g. 2022-23)"
-          className="px-3 py-2 font-mono rounded-lg border border-stone-300 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:border-pust-700 dark:focus:border-gold-400"
+          className="px-3 py-2 font-mono rounded-lg border border-stone-300 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:border-pust-700 dark:focus:border-gold-400"
         />
       </div>
 
       {students.length === 0 ? (
-        <p className="text-xs text-slate-600 dark:text-slate-400 p-4 rounded-lg border border-stone-200 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800/80">
+        <p className="text-xs text-slate-600 dark:text-slate-400 p-4 rounded-lg border border-stone-200 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800/80">
           No student records match your current filter.
         </p>
       ) : (
@@ -221,7 +221,7 @@ export function PortalStudentLedgerPanel({
             <div
               key={stu.id}
               className={`p-4 space-y-3 ${
-                idx % 2 === 0 ? 'bg-white dark:bg-slate-900' : 'bg-[#FAF9F6] dark:bg-slate-800/40'
+                idx % 2 === 0 ? 'bg-white dark:bg-slate-900' : 'bg-[#F4F4F5] dark:bg-slate-800/40'
               }`}
             >
               <div className="flex flex-wrap items-start justify-between gap-3">

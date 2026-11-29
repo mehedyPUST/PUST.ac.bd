@@ -109,7 +109,7 @@ export function PortalProfilePanel({
 
       {/* Unified Identity & Institutional Credentials Card */}
       <div className="bg-white dark:bg-slate-900 rounded-lg border border-stone-200 dark:border-slate-800 border-t-2 border-t-pust-700 overflow-hidden">
-        <div className="bg-[#FAF9F6] dark:bg-slate-800/80 border-b border-stone-200 dark:border-slate-800 px-5 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div className="bg-[#F4F4F5] dark:bg-slate-800/80 border-b border-stone-200 dark:border-slate-800 px-5 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2 text-xs font-mono text-slate-600 dark:text-slate-300">
             <span className="font-semibold text-pust-800 dark:text-gold-300 uppercase tracking-wider">
               {ROLE_LABELS[user.role]}
@@ -177,7 +177,7 @@ export function PortalProfilePanel({
             </p>
 
             {roleContexts.length > 1 && onSwitchRole && (
-              <div className="rounded-xl border border-stone-200 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800/80 p-3.5 space-y-2.5">
+              <div className="rounded-xl border border-stone-200 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800/80 p-3.5 space-y-2.5">
                 <p className="text-xs font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
                   <ArrowLeftRight className="w-3.5 h-3.5 text-pust-800 dark:text-gold-300" />
                   <span>Assigned Roles &amp; Appointments ({roleContexts.length})</span>
@@ -214,7 +214,7 @@ export function PortalProfilePanel({
             )}
           </div>
 
-          <dl className="lg:col-span-5 rounded-xl border border-stone-200 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800/80 divide-y divide-stone-200 dark:divide-slate-700 text-xs">
+          <dl className="lg:col-span-5 rounded-xl border border-stone-200 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800/80 divide-y divide-stone-200 dark:divide-slate-700 text-xs">
             <div className="px-4 py-2.5 flex items-center justify-between gap-4">
               <dt className="font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 shrink-0">
                 Academic / ID
@@ -427,7 +427,7 @@ export function PortalProfilePanel({
                     {studentSelf.digitalDocuments.map((dd, i) => (
                       <div
                         key={`${dd.fileName}-${i}`}
-                        className="px-4 py-2.5 bg-[#FAF9F6] dark:bg-slate-800/80 text-xs font-mono text-slate-700 dark:text-slate-300 flex flex-wrap items-center justify-between gap-2"
+                        className="px-4 py-2.5 bg-[#F4F4F5] dark:bg-slate-800/80 text-xs font-mono text-slate-700 dark:text-slate-300 flex flex-wrap items-center justify-between gap-2"
                       >
                         <span className="font-medium text-slate-900 dark:text-slate-100 truncate min-w-0">
                           {dd.fileName}
@@ -460,7 +460,7 @@ export function PortalProfilePanel({
                       type="button"
                       disabled={mustChangePassword}
                       onClick={() => onSelectTab(tab.id)}
-                      className="h-full text-left p-4 rounded-xl border border-stone-200 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800/80 hover:bg-white dark:hover:bg-slate-800 hover:border-pust-700 dark:hover:border-gold-400 transition-colors flex items-center justify-between gap-3 group cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="h-full text-left p-4 rounded-xl border border-stone-200 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800/80 hover:bg-white dark:hover:bg-slate-800 hover:border-pust-700 dark:hover:border-gold-400 transition-colors flex items-center justify-between gap-3 group cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       <div className="flex items-center gap-3 min-w-0">
                         <div className="w-9 h-9 rounded-lg bg-white dark:bg-slate-900 border border-stone-200 dark:border-slate-700 text-pust-800 dark:text-gold-300 group-hover:bg-pust-700 group-hover:text-white transition-colors flex items-center justify-center shrink-0">
@@ -508,7 +508,7 @@ export function PortalProfilePanel({
                 {bookmarks.map((b) => (
                   <div
                     key={b.id}
-                    className="px-3.5 py-3 flex items-center justify-between gap-3 bg-white dark:bg-slate-900 hover:bg-[#FAF9F6] dark:hover:bg-slate-800/80"
+                    className="px-3.5 py-3 flex items-center justify-between gap-3 bg-white dark:bg-slate-900 hover:bg-[#F4F4F5] dark:hover:bg-slate-800/80"
                   >
                     <div className="min-w-0">
                       <p className="font-medium text-slate-900 dark:text-slate-100 truncate">{b.title}</p>
@@ -551,7 +551,7 @@ export function PortalProfilePanel({
                 {receipts.slice(0, 4).map((r) => (
                   <div
                     key={r.id}
-                    className="px-3.5 py-3 flex items-center justify-between gap-3 bg-white dark:bg-slate-900 hover:bg-[#FAF9F6] dark:hover:bg-slate-800/80"
+                    className="px-3.5 py-3 flex items-center justify-between gap-3 bg-white dark:bg-slate-900 hover:bg-[#F4F4F5] dark:hover:bg-slate-800/80"
                   >
                     <div className="min-w-0">
                       <p className="font-medium text-slate-900 dark:text-slate-100 truncate">{r.title}</p>
@@ -562,7 +562,7 @@ export function PortalProfilePanel({
                     <button
                       type="button"
                       onClick={() => onOpenReceipt(r)}
-                      className="h-8 px-2.5 rounded-lg border border-stone-300 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800 text-slate-800 dark:text-slate-200 hover:border-pust-700 dark:hover:border-gold-400 cursor-pointer whitespace-nowrap shrink-0"
+                      className="h-8 px-2.5 rounded-lg border border-stone-300 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800 text-slate-800 dark:text-slate-200 hover:border-pust-700 dark:hover:border-gold-400 cursor-pointer whitespace-nowrap shrink-0"
                     >
                       Receipt
                     </button>

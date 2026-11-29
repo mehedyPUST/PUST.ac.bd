@@ -135,7 +135,7 @@ export function CgpaCalculator() {
       id="cgpa-calculator"
       className="rounded-2xl border border-stone-200 bg-white shadow-xs overflow-hidden scroll-mt-28"
     >
-      <div className="px-6 py-4 border-b border-stone-200 bg-[#FAF9F6] flex flex-wrap items-center justify-between gap-3">
+      <div className="px-6 py-4 border-b border-stone-200 bg-[#F4F4F5] flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
           <Calculator className="w-5 h-5 text-pust-700 shrink-0" />
           <div>
@@ -175,7 +175,7 @@ export function CgpaCalculator() {
               return (
                 <div
                   key={course.id}
-                  className="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center p-3 rounded-xl border border-stone-200 bg-[#FAF9F6]"
+                  className="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center p-3 rounded-xl border border-stone-200 bg-[#F4F4F5]"
                 >
                   <div className="sm:col-span-3">
                     <label className="block text-[10px] font-mono uppercase tracking-wider text-slate-500 mb-1">
@@ -270,7 +270,7 @@ export function CgpaCalculator() {
             })}
           </div>
 
-          <div className="p-4 rounded-xl border border-stone-200 bg-[#FAF9F6] grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="p-4 rounded-xl border border-stone-200 bg-[#F4F4F5] grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-[11px] font-mono uppercase tracking-wider text-slate-600 mb-1">
                 Prior Completed Credits (Optional)
@@ -304,7 +304,7 @@ export function CgpaCalculator() {
           </div>
         </div>
 
-        <aside className="lg:col-span-4 rounded-2xl border border-stone-200 bg-[#FAF9F6] p-5 space-y-5">
+        <aside className="lg:col-span-4 rounded-2xl border border-stone-200 bg-[#F4F4F5] p-5 space-y-5">
           <div>
             <p className="font-mono text-[11px] uppercase tracking-wider text-pust-800 text-left">
               Calculated Term Result

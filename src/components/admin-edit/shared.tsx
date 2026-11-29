@@ -6,7 +6,7 @@ import { pustApi } from '../../lib/api';
 import type { EditModalTarget, UniversityProfile } from '../../types/pust';
 
 export const INPUT_CLASS =
-  'w-full px-3.5 py-2 text-sm rounded-lg border border-stone-300 bg-[#FAF9F6] text-slate-900 focus:outline-none focus:border-pust-700 focus:bg-white';
+  'w-full px-3.5 py-2 text-sm rounded-lg border border-stone-300 bg-[#F4F4F5] text-slate-900 focus:outline-none focus:border-pust-700 focus:bg-white';
 export const LABEL_CLASS = 'block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5';
 
 export interface SubEditorProps {
@@ -110,7 +110,7 @@ export function SubEditorFooter({
         type="button"
         onClick={onClose}
         disabled={saving}
-        className="px-4 py-2 rounded-lg text-sm font-medium border border-stone-300 text-slate-700 hover:bg-[#FAF9F6] cursor-pointer"
+        className="px-4 py-2 rounded-lg text-sm font-medium border border-stone-300 text-slate-700 hover:bg-[#F4F4F5] cursor-pointer"
       >
         Cancel
       </button>

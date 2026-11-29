@@ -160,7 +160,7 @@ export function CampusAndGovernanceEditors({
 
     return (
       <form onSubmit={submitCampusMap} className="space-y-5">
-        <div className="p-4 rounded-xl border border-stone-200 bg-[#FAF9F6] space-y-3">
+        <div className="p-4 rounded-xl border border-stone-200 bg-[#F4F4F5] space-y-3">
           <p className="font-mono text-xs font-semibold uppercase tracking-wider text-pust-800">
             Campus Map Header &amp; Coordinates
           </p>
@@ -218,7 +218,7 @@ export function CampusAndGovernanceEditors({
                 className={`px-2.5 py-1 rounded-lg text-xs font-mono cursor-pointer border ${
                   selectedBuildingIdx === idx
                     ? 'bg-pust-700 text-white border-pust-700'
-                    : 'bg-[#FAF9F6] text-slate-700 border-stone-200'
+                    : 'bg-[#F4F4F5] text-slate-700 border-stone-200'
                 }`}
               >
                 {b.code} · {b.shortName}
@@ -560,7 +560,7 @@ export function CampusAndGovernanceEditors({
               className={`px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer border ${
                 govTab === t.id
                   ? 'bg-pust-700 text-white border-pust-700'
-                  : 'bg-[#FAF9F6] text-slate-700 border-stone-200'
+                  : 'bg-[#F4F4F5] text-slate-700 border-stone-200'
               }`}
             >
               {t.label}
@@ -610,7 +610,7 @@ export function CampusAndGovernanceEditors({
                 </button>
               </div>
               {gov.actClauses.map((c, idx) => (
-                <div key={idx} className="p-3 rounded-lg border border-stone-200 bg-[#FAF9F6] space-y-2">
+                <div key={idx} className="p-3 rounded-lg border border-stone-200 bg-[#F4F4F5] space-y-2">
                   <div className="flex items-center justify-between gap-2">
                     <input
                       type="text"
@@ -856,7 +856,7 @@ export function CampusAndGovernanceEditors({
                 </button>
               </div>
               {gov.academicCouncilCards.map((c, idx) => (
-                <div key={idx} className="p-3 rounded-lg border border-stone-200 bg-[#FAF9F6] space-y-2">
+                <div key={idx} className="p-3 rounded-lg border border-stone-200 bg-[#F4F4F5] space-y-2">
                   <div className="flex items-center justify-between gap-2">
                     <input
                       type="text"
@@ -974,7 +974,7 @@ export function CampusAndGovernanceEditors({
                 </button>
               </div>
               {gov.financeCommitteeScopes.map((s, idx) => (
-                <div key={idx} className="p-3 rounded-lg border border-stone-200 bg-[#FAF9F6] space-y-2">
+                <div key={idx} className="p-3 rounded-lg border border-stone-200 bg-[#F4F4F5] space-y-2">
                   <div className="flex items-center justify-between gap-2">
                     <input
                       type="text"
@@ -1257,7 +1257,7 @@ export function CampusAndGovernanceEditors({
           </button>
         </div>
         {showcase.apaBenchmarks.map((item, idx) => (
-          <div key={idx} className="p-3 rounded-xl border border-stone-200 bg-[#FAF9F6] space-y-2">
+          <div key={idx} className="p-3 rounded-xl border border-stone-200 bg-[#F4F4F5] space-y-2">
             <div className="flex items-center justify-between gap-2">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 flex-1">
                 <input

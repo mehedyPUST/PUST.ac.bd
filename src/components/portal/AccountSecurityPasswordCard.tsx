@@ -99,7 +99,7 @@ export function AccountSecurityPasswordCard({
         className={`px-5 sm:px-6 py-3.5 border-b flex flex-wrap items-center justify-between gap-3 ${
           mustChange
             ? 'border-amber-200 dark:border-amber-900/60 bg-amber-100/70 dark:bg-amber-950/50'
-            : 'border-stone-200 dark:border-slate-800 bg-[#FAF9F6] dark:bg-slate-800/80'
+            : 'border-stone-200 dark:border-slate-800 bg-[#F4F4F5] dark:bg-slate-800/80'
         }`}
       >
         <div className="flex items-start gap-2.5 min-w-0">
@@ -184,7 +184,7 @@ export function AccountSecurityPasswordCard({
                   value={currentPassword}
                   onChange={(e) => setCurrentPassword(e.target.value)}
                   placeholder={mustChange ? 'Enter temporary password or token' : 'Current password'}
-                  className="w-full pr-9 pl-3 py-2 font-mono rounded-lg border border-stone-300 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:border-pust-700 dark:focus:border-gold-400"
+                  className="w-full pr-9 pl-3 py-2 font-mono rounded-lg border border-stone-300 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:border-pust-700 dark:focus:border-gold-400"
                 />
                 <button
                   type="button"
@@ -209,7 +209,7 @@ export function AccountSecurityPasswordCard({
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
                   placeholder="Minimum 8 characters"
-                  className="w-full pr-9 pl-3 py-2 font-mono rounded-lg border border-stone-300 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:border-pust-700 dark:focus:border-gold-400"
+                  className="w-full pr-9 pl-3 py-2 font-mono rounded-lg border border-stone-300 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:border-pust-700 dark:focus:border-gold-400"
                 />
                 <button
                   type="button"
@@ -233,7 +233,7 @@ export function AccountSecurityPasswordCard({
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 placeholder="Re-enter new password"
-                className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:border-pust-700 dark:focus:border-gold-400"
+                className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:border-pust-700 dark:focus:border-gold-400"
               />
             </div>
           </div>

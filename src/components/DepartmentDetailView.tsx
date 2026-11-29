@@ -258,7 +258,7 @@ function PersonProfileCard({
               onClick={() => onSharePerson(person, roleCategory)}
               aria-label={`Share ${person.name} profile QR code`}
               title="Share Profile & Save Contact QR"
-              className="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-lg text-xs font-medium bg-[#FAF9F6] border border-stone-300 text-slate-800 hover:border-pust-700 hover:text-pust-800 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-lg text-xs font-medium bg-[#F4F4F5] border border-stone-300 text-slate-800 hover:border-pust-700 hover:text-pust-800 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <QrCode className="w-3.5 h-3.5 shrink-0" />
               <span className="hidden sm:inline">Share</span>
@@ -443,7 +443,7 @@ export function DepartmentDetailView({
 
   if (!department) {
     return (
-      <main className="flex-1 bg-[#F8F7F4]">
+      <main className="flex-1 bg-[#FAFAFA]">
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 text-center space-y-4">
           <h1 className="font-serif text-3xl font-medium text-slate-900">Department Not Found</h1>
           <p className="text-sm text-slate-600">
@@ -534,7 +534,7 @@ export function DepartmentDetailView({
   }
 
   return (
-    <main className="flex-1 bg-[#F8F7F4]">
+    <main className="flex-1 bg-[#FAFAFA]">
       {activeTab === 'overview' ? (
         <>
           {/* 1. Architectural Departmental Hero Cover Banner */}
@@ -737,7 +737,7 @@ export function DepartmentDetailView({
                 <div className="lg:col-span-8 space-y-8">
                   {/* Message from the Chairman */}
                   <MotionReveal className="rounded-2xl border border-stone-200 bg-white overflow-hidden">
-                    <div className="px-6 py-4 bg-[#FAF9F6] border-b border-stone-200 flex flex-wrap items-center justify-between gap-3">
+                    <div className="px-6 py-4 bg-[#F4F4F5] border-b border-stone-200 flex flex-wrap items-center justify-between gap-3">
                       <div className="flex items-center gap-2">
                         <UserRound className="w-4 h-4 text-pust-800 shrink-0" />
                         <p className="font-mono text-xs uppercase tracking-widest font-semibold text-pust-800">
@@ -891,7 +891,7 @@ export function DepartmentDetailView({
                               {department.chairmanHistory.length === 1 ? 'Record' : 'Records'}
                             </span>
                           </div>
-                          <div className="divide-y divide-stone-200 rounded-xl border border-stone-200 bg-[#FAF9F6]">
+                          <div className="divide-y divide-stone-200 rounded-xl border border-stone-200 bg-[#F4F4F5]">
                             {department.chairmanHistory.map((entry) => (
                               <div
                                 key={entry.id}
@@ -954,7 +954,7 @@ export function DepartmentDetailView({
                     </p>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 items-stretch">
-                      <div className="rounded-xl border border-stone-200 bg-[#FAF9F6] p-5 space-y-2.5 flex flex-col">
+                      <div className="rounded-xl border border-stone-200 bg-[#F4F4F5] p-5 space-y-2.5 flex flex-col">
                         <div className="flex items-center gap-2 text-pust-800">
                           <Compass className="w-4 h-4 shrink-0" />
                           <h3 className="font-mono text-xs uppercase tracking-widest font-semibold">
@@ -998,7 +998,7 @@ export function DepartmentDetailView({
                     </div>
 
                     {canAdminEdit && (
-                      <div className="px-5 py-2.5 bg-[#FAF9F6] border-b border-stone-200 flex justify-end">
+                      <div className="px-5 py-2.5 bg-[#F4F4F5] border-b border-stone-200 flex justify-end">
                         <EditTriggerButton
                           icon="add"
                           label="Post Department Notice"
@@ -1025,7 +1025,7 @@ export function DepartmentDetailView({
                             key={notice.id}
                             type="button"
                             onClick={() => setActiveNotice(notice)}
-                            className="w-full text-left px-5 py-3.5 hover:bg-[#FAF9F6] transition-colors flex items-start justify-between gap-3 cursor-pointer group"
+                            className="w-full text-left px-5 py-3.5 hover:bg-[#F4F4F5] transition-colors flex items-start justify-between gap-3 cursor-pointer group"
                           >
                             <div className="min-w-0 space-y-1">
                               <p className="font-mono text-[11px] text-pust-800 tabular-nums text-left">
@@ -1041,7 +1041,7 @@ export function DepartmentDetailView({
                       </div>
                     )}
 
-                    <div className="px-5 py-3 bg-[#FAF9F6] border-t border-stone-200 flex items-center justify-between gap-2 text-xs">
+                    <div className="px-5 py-3 bg-[#F4F4F5] border-t border-stone-200 flex items-center justify-between gap-2 text-xs">
                       <button
                         type="button"
                         onClick={() => switchDepartmentTab('notices')}
@@ -1098,7 +1098,7 @@ export function DepartmentDetailView({
                             <button
                               type="button"
                               onClick={() => handleCopyDeptEmail(department.contactEmail!)}
-                              className="inline-flex items-center gap-1 px-2 py-0.5 rounded border border-stone-200 bg-[#FAF9F6] text-[10px] font-medium text-slate-700 hover:border-pust-800 cursor-pointer"
+                              className="inline-flex items-center gap-1 px-2 py-0.5 rounded border border-stone-200 bg-[#F4F4F5] text-[10px] font-medium text-slate-700 hover:border-pust-800 cursor-pointer"
                             >
                               {copiedEmail ? (
                                 <>
@@ -1135,7 +1135,7 @@ export function DepartmentDetailView({
                       <button
                         type="button"
                         onClick={() => switchDepartmentTab('faculty')}
-                        className="w-full px-3.5 py-2.5 rounded-lg bg-[#FAF9F6] border border-stone-200 hover:border-pust-700/50 text-xs font-semibold text-slate-900 flex items-center justify-between cursor-pointer transition-colors"
+                        className="w-full px-3.5 py-2.5 rounded-lg bg-[#F4F4F5] border border-stone-200 hover:border-pust-700/50 text-xs font-semibold text-slate-900 flex items-center justify-between cursor-pointer transition-colors"
                       >
                         <span>Faculty Directory ({totalRosterCount})</span>
                         <ArrowRight className="w-3.5 h-3.5 text-pust-700" />
@@ -1143,7 +1143,7 @@ export function DepartmentDetailView({
                       <button
                         type="button"
                         onClick={() => switchDepartmentTab('officers')}
-                        className="w-full px-3.5 py-2.5 rounded-lg bg-[#FAF9F6] border border-stone-200 hover:border-pust-700/50 text-xs font-semibold text-slate-900 flex items-center justify-between cursor-pointer transition-colors"
+                        className="w-full px-3.5 py-2.5 rounded-lg bg-[#F4F4F5] border border-stone-200 hover:border-pust-700/50 text-xs font-semibold text-slate-900 flex items-center justify-between cursor-pointer transition-colors"
                       >
                         <span>Officers &amp; Technical Staff ({officers.length})</span>
                         <ArrowRight className="w-3.5 h-3.5 text-pust-700" />
@@ -1151,7 +1151,7 @@ export function DepartmentDetailView({
                       <button
                         type="button"
                         onClick={() => switchDepartmentTab('research')}
-                        className="w-full px-3.5 py-2.5 rounded-lg bg-[#FAF9F6] border border-stone-200 hover:border-pust-700/50 text-xs font-semibold text-slate-900 flex items-center justify-between cursor-pointer transition-colors"
+                        className="w-full px-3.5 py-2.5 rounded-lg bg-[#F4F4F5] border border-stone-200 hover:border-pust-700/50 text-xs font-semibold text-slate-900 flex items-center justify-between cursor-pointer transition-colors"
                       >
                         <span>Laboratories &amp; Research ({department.laboratories.length})</span>
                         <ArrowRight className="w-3.5 h-3.5 text-pust-700" />
@@ -1199,7 +1199,7 @@ export function DepartmentDetailView({
                         accentClass={
                           idx % 2 === 0
                             ? 'bg-white border-stone-200 hover:border-pust-700/45'
-                            : 'bg-[#FAF9F6] border-stone-200 hover:border-pust-700/45'
+                            : 'bg-[#F4F4F5] border-stone-200 hover:border-pust-700/45'
                         }
                         canEdit={canAdminEdit}
                         onViewPerson={(person, roleCategory) =>
@@ -1420,7 +1420,7 @@ export function DepartmentDetailView({
                         accentClass={
                           idx % 2 === 0
                             ? 'bg-white border-stone-200 hover:border-pust-700/45'
-                            : 'bg-[#FAF9F6] border-stone-200 hover:border-pust-700/45'
+                            : 'bg-[#F4F4F5] border-stone-200 hover:border-pust-700/45'
                         }
                         canEdit={canAdminEdit}
                         onViewPerson={(person, roleCategory) =>
@@ -1478,7 +1478,7 @@ export function DepartmentDetailView({
                         accentClass={
                           idx % 2 === 0
                             ? 'bg-white border-stone-200 hover:border-pust-700/45'
-                            : 'bg-[#FAF9F6] border-stone-200 hover:border-pust-700/45'
+                            : 'bg-[#F4F4F5] border-stone-200 hover:border-pust-700/45'
                         }
                         canEdit={canAdminEdit}
                         onViewPerson={(person, roleCategory) =>
@@ -1550,7 +1550,7 @@ export function DepartmentDetailView({
                       accentClass={
                         idx % 2 === 0
                           ? 'bg-white border-stone-200 hover:border-pust-700/45'
-                          : 'bg-[#FAF9F6] border-stone-200 hover:border-pust-700/45'
+                          : 'bg-[#F4F4F5] border-stone-200 hover:border-pust-700/45'
                       }
                       canEdit={canAdminEdit}
                       onViewPerson={(person, roleCategory) =>
@@ -1586,7 +1586,7 @@ export function DepartmentDetailView({
                   <div className="flex flex-wrap gap-2">
                     <Link
                       href="/governance/academic-ordinance#cgpa-calculator"
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-pust-700/35 bg-[#FAF9F6] text-pust-800 hover:bg-pust-700 hover:text-white transition-colors"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-pust-700/35 bg-[#F4F4F5] text-pust-800 hover:bg-pust-700 hover:text-white transition-colors"
                     >
                       <Calculator className="w-3.5 h-3.5" />
                       SGPA / CGPA Calculator
@@ -1607,7 +1607,7 @@ export function DepartmentDetailView({
                       key={degree}
                       className={`rounded-xl border p-4 space-y-1.5 ${
                         idx % 2 === 0
-                          ? 'bg-[#FAF9F6] border-stone-200'
+                          ? 'bg-[#F4F4F5] border-stone-200'
                           : 'bg-[#F3F6FA] border-lapis-200/80'
                       }`}
                     >
@@ -1835,7 +1835,7 @@ export function DepartmentDetailView({
                 </div>
               ) : (
                 <MotionReveal className="rounded-2xl border border-stone-200 bg-white overflow-hidden">
-                  <div className="hidden lg:grid lg:grid-cols-12 lg:gap-6 px-6 py-3 bg-[#FAF9F6] border-b border-stone-200 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 items-center">
+                  <div className="hidden lg:grid lg:grid-cols-12 lg:gap-6 px-6 py-3 bg-[#F4F4F5] border-b border-stone-200 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 items-center">
                     <div className="lg:col-span-2">Date &amp; Category</div>
                     <div className="lg:col-span-7">Department Circular</div>
                     <div className="lg:col-span-3 text-right">Memo &amp; Action</div>
@@ -1853,8 +1853,8 @@ export function DepartmentDetailView({
                             setActiveNotice(notice);
                           }
                         }}
-                        className={`w-full text-left px-5 sm:px-6 py-5 hover:bg-[#FAF9F6] transition-colors grid grid-cols-1 lg:grid-cols-12 gap-y-3 lg:gap-x-6 items-start group cursor-pointer ${
-                          idx % 2 === 0 ? 'bg-white' : 'bg-[#FAF9F6]/65'
+                        className={`w-full text-left px-5 sm:px-6 py-5 hover:bg-[#F4F4F5] transition-colors grid grid-cols-1 lg:grid-cols-12 gap-y-3 lg:gap-x-6 items-start group cursor-pointer ${
+                          idx % 2 === 0 ? 'bg-white' : 'bg-[#F4F4F5]/65'
                         }`}
                       >
                         <div className="lg:col-span-2 flex flex-row lg:flex-col items-center lg:items-start justify-between lg:justify-start gap-2 lg:gap-1 pt-0.5 font-mono text-xs tabular-nums">
@@ -2018,7 +2018,7 @@ export function DepartmentDetailView({
                         <button
                           type="button"
                           onClick={() => handleCopyDeptEmail(department.contactEmail!)}
-                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-stone-200 bg-[#FAF9F6] text-xs font-sans font-medium text-slate-700 hover:border-pust-800 cursor-pointer"
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-stone-200 bg-[#F4F4F5] text-xs font-sans font-medium text-slate-700 hover:border-pust-800 cursor-pointer"
                         >
                           {copiedEmail ? (
                             <>

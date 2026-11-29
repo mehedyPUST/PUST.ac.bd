@@ -79,7 +79,7 @@ function PersonnelEntry({
   person,
   isHead = false,
   accentClass = 'text-pust-800',
-  surfaceClass = 'bg-[#FAF9F6] border-stone-200 hover:bg-white hover:border-stone-300',
+  surfaceClass = 'bg-[#F4F4F5] border-stone-200 hover:bg-white hover:border-stone-300',
   copiedEmail,
   onCopyEmail,
 }: {
@@ -97,7 +97,7 @@ function PersonnelEntry({
     <article
       className={`h-full rounded-xl border p-5 sm:p-6 flex flex-col justify-between gap-5 text-left transition-colors duration-150 ${
         isHead
-          ? 'bg-[#FAF9F6] border-pust-800/35'
+          ? 'bg-[#F4F4F5] border-pust-800/35'
           : surfaceClass
       }`}
     >
@@ -263,7 +263,7 @@ export function AdministrationOfficeDossier({
             />
             <Link
               href="/administration/all-office"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold bg-[#FAF9F6] border border-stone-300 text-slate-900 hover:border-pust-700 hover:text-pust-800 transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold bg-[#F4F4F5] border border-stone-300 text-slate-900 hover:border-pust-700 hover:text-pust-800 transition-colors whitespace-nowrap shrink-0"
             >
               Browse All 33 Offices
               <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -272,7 +272,7 @@ export function AdministrationOfficeDossier({
         </div>
 
         {(office.officeEmail || office.officePhone || office.deskEmail || office.location) && (
-          <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-stone-200 rounded-xl bg-[#FAF9F6] divide-y sm:divide-y-0 sm:divide-x divide-stone-200">
+          <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-stone-200 rounded-xl bg-[#F4F4F5] divide-y sm:divide-y-0 sm:divide-x divide-stone-200">
             {office.officeEmail && (
               <div className="px-5 py-4 space-y-1">
                 <dt className="text-xs font-medium text-slate-500">Official Office Email</dt>
@@ -364,7 +364,7 @@ export function AdministrationOfficeDossier({
                 onChange={(e) => setRosterQuery(e.target.value)}
                 placeholder="Filter officers by name or role..."
                 aria-label="Filter office officers"
-                className="w-full pl-9 pr-8 py-2 text-xs bg-[#FAF9F6] border border-stone-300 rounded-lg text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-pust-700 focus:bg-white"
+                className="w-full pl-9 pr-8 py-2 text-xs bg-[#F4F4F5] border border-stone-300 rounded-lg text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-pust-700 focus:bg-white"
               />
               {rosterQuery && (
                 <button
@@ -381,13 +381,13 @@ export function AdministrationOfficeDossier({
         </div>
 
         {office.officers.length === 0 ? (
-          <div className="rounded-xl border border-stone-200 bg-[#FAF9F6] p-6 text-sm text-slate-600">
+          <div className="rounded-xl border border-stone-200 bg-[#F4F4F5] p-6 text-sm text-slate-600">
             Official section desk inquiries for{' '}
             <span className="font-medium text-slate-900">{office.name}</span> are coordinated
             through the office contact desk and the central Registrar Registry.
           </div>
         ) : filteredOfficers.length === 0 ? (
-          <div className="rounded-xl border border-stone-200 bg-[#FAF9F6] p-8 text-center space-y-3">
+          <div className="rounded-xl border border-stone-200 bg-[#F4F4F5] p-8 text-center space-y-3">
             <p className="text-sm text-slate-600 text-center">
               No officer matched <span className="font-medium text-slate-900">“{rosterQuery}”</span>.
             </p>
@@ -409,7 +409,7 @@ export function AdministrationOfficeDossier({
                   surfaceClass={
                     idx % 2 === 0
                       ? 'bg-white border-stone-200 hover:border-pust-700/45'
-                      : 'bg-[#FAF9F6] border-stone-200 hover:border-pust-700/45'
+                      : 'bg-[#F4F4F5] border-stone-200 hover:border-pust-700/45'
                   }
                   copiedEmail={copiedEmail}
                   onCopyEmail={onCopyEmail}
@@ -493,7 +493,7 @@ export function AllOfficesDirectory({
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search 33 offices, heads, or staff..."
               aria-label="Filter all 33 administration offices"
-              className="w-full pl-10 pr-9 py-2.5 text-sm bg-[#FAF9F6] border border-stone-300 rounded-lg text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-pust-700 focus:bg-white"
+              className="w-full pl-10 pr-9 py-2.5 text-sm bg-[#F4F4F5] border border-stone-300 rounded-lg text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-pust-700 focus:bg-white"
             />
             {query && (
               <button
@@ -511,7 +511,7 @@ export function AllOfficesDirectory({
 
       {/* Wing Segmented Filter Bar */}
       <div
-        className="flex overflow-x-auto no-scrollbar sm:flex-wrap gap-1 p-1 bg-[#FAF9F6] border border-stone-200 rounded-lg -mx-2 px-2 sm:mx-0 sm:px-1"
+        className="flex overflow-x-auto no-scrollbar sm:flex-wrap gap-1 p-1 bg-[#F4F4F5] border border-stone-200 rounded-lg -mx-2 px-2 sm:mx-0 sm:px-1"
         role="group"
         aria-label="Filter administration offices by wing"
       >
@@ -539,7 +539,7 @@ export function AllOfficesDirectory({
       </div>
 
       {filtered.length === 0 ? (
-        <div className="rounded-xl border border-stone-200 bg-[#FAF9F6] p-10 text-center space-y-3">
+        <div className="rounded-xl border border-stone-200 bg-[#F4F4F5] p-10 text-center space-y-3">
           <p className="text-sm text-slate-600 text-center">
             No administration office matched <span className="font-medium text-slate-900">“{query}”</span>.
           </p>

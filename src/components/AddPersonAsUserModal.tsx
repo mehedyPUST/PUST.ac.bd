@@ -525,7 +525,7 @@ export function AddPersonAsUserModal({
                         setPassword(generateTempLoginToken());
                         setShowPassword(true);
                       }}
-                      className="h-9 px-3 rounded-lg border border-stone-300 bg-[#FAF9F6] text-slate-800 hover:border-pust-700 hover:text-pust-800 transition-colors cursor-pointer shrink-0"
+                      className="h-9 px-3 rounded-lg border border-stone-300 bg-[#F4F4F5] text-slate-800 hover:border-pust-700 hover:text-pust-800 transition-colors cursor-pointer shrink-0"
                       title="Generate temporary token"
                     >
                       <RefreshCw className="w-3.5 h-3.5" />

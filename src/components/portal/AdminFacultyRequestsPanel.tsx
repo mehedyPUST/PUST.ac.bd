@@ -336,7 +336,7 @@ export function AdminFacultyRequestsPanel({
             type="button"
             onClick={() => void loadRequests()}
             disabled={loading}
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium border border-stone-300 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:border-pust-700 dark:hover:border-gold-400 hover:text-slate-950 dark:hover:text-gold-300 transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50 self-start lg:self-auto"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium border border-stone-300 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:border-pust-700 dark:hover:border-gold-400 hover:text-slate-950 dark:hover:text-gold-300 transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50 self-start lg:self-auto"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
             <span>Refresh Queue</span>
@@ -353,7 +353,7 @@ export function AdminFacultyRequestsPanel({
               {counts.pending}
             </dd>
           </div>
-          <div className="rounded-lg border border-stone-200 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800/80 px-4 py-3">
+          <div className="rounded-lg border border-stone-200 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800/80 px-4 py-3">
             <dt className="text-[11px] font-medium text-slate-600 dark:text-slate-400">
               Approved &amp; Published
             </dt>
@@ -361,7 +361,7 @@ export function AdminFacultyRequestsPanel({
               {counts.approved}
             </dd>
           </div>
-          <div className="rounded-lg border border-stone-200 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800/80 px-4 py-3">
+          <div className="rounded-lg border border-stone-200 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800/80 px-4 py-3">
             <dt className="text-[11px] font-medium text-slate-600 dark:text-slate-400">
               Declined Requests
             </dt>
@@ -381,7 +381,7 @@ export function AdminFacultyRequestsPanel({
 
         {/* Filter Toolbar */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div className="inline-flex items-center gap-1 p-1 rounded-lg bg-[#FAF9F6] dark:bg-slate-800 border border-stone-200 dark:border-slate-700">
+          <div className="inline-flex items-center gap-1 p-1 rounded-lg bg-[#F4F4F5] dark:bg-slate-800 border border-stone-200 dark:border-slate-700">
             {(
               [
                 { id: 'pending', label: `Pending (${counts.pending})` },
@@ -412,7 +412,7 @@ export function AdminFacultyRequestsPanel({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search teacher, department, or designation..."
-              className="w-full pl-9 pr-3 py-2 text-xs rounded-lg border border-stone-300 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:border-pust-700 dark:focus:border-gold-400"
+              className="w-full pl-9 pr-3 py-2 text-xs rounded-lg border border-stone-300 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:border-pust-700 dark:focus:border-gold-400"
             />
           </div>
         </div>
@@ -428,7 +428,7 @@ export function AdminFacultyRequestsPanel({
             ))}
           </div>
         ) : filteredRequests.length === 0 ? (
-          <div className="rounded-lg border border-stone-200 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800/80 p-8 text-center space-y-1.5">
+          <div className="rounded-lg border border-stone-200 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800/80 p-8 text-center space-y-1.5">
             <UserCheck className="w-6 h-6 text-slate-400 dark:text-slate-500 mx-auto" />
             <p className="text-sm font-medium text-slate-900 dark:text-slate-100">
               No faculty profile requests match the active filter
@@ -441,7 +441,7 @@ export function AdminFacultyRequestsPanel({
           <div className="overflow-x-auto rounded-lg border border-stone-200 dark:border-slate-800">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="bg-[#FAF9F6] dark:bg-slate-800/80 border-b border-stone-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 font-semibold">
+                <tr className="bg-[#F4F4F5] dark:bg-slate-800/80 border-b border-stone-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 font-semibold">
                   <th className="py-2.5 px-3 w-12 font-mono">S.N</th>
                   <th className="py-2.5 px-3">Teacher Account</th>
                   <th className="py-2.5 px-3">Department &amp; Group</th>
@@ -456,7 +456,7 @@ export function AdminFacultyRequestsPanel({
                   <tr
                     key={reqItem.id}
                     className={
-                      idx % 2 === 0 ? 'bg-white dark:bg-slate-900' : 'bg-[#FAF9F6] dark:bg-slate-800/40'
+                      idx % 2 === 0 ? 'bg-white dark:bg-slate-900' : 'bg-[#F4F4F5] dark:bg-slate-800/40'
                     }
                   >
                     <td className="py-2.5 px-3 font-mono text-slate-500 dark:text-slate-400 tabular-nums">
@@ -552,7 +552,7 @@ export function AdminFacultyRequestsPanel({
             className="bg-white dark:bg-slate-900 rounded-lg border border-stone-200 dark:border-slate-800 shadow-2xl w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden"
           >
             {/* Modal Header */}
-            <div className="px-6 py-4 border-b border-stone-200 dark:border-slate-800 bg-[#FAF9F6] dark:bg-slate-800/80 flex items-start justify-between gap-4 shrink-0">
+            <div className="px-6 py-4 border-b border-stone-200 dark:border-slate-800 bg-[#F4F4F5] dark:bg-slate-800/80 flex items-start justify-between gap-4 shrink-0">
               <div className="space-y-0.5 min-w-0">
                 <p className="font-mono text-[11px] font-semibold text-pust-800 dark:text-gold-300">
                   {inspecting.departmentCode} ·{' '}
@@ -606,7 +606,7 @@ export function AdminFacultyRequestsPanel({
               )}
               {/* Portrait Comparison */}
               {(inspecting.currentMember?.photoUrl || inspecting.proposedProfile.photoUrl) && (
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 rounded-lg border border-stone-200 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800/80 p-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 rounded-lg border border-stone-200 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800/80 p-4">
                   <div className="flex items-center gap-3">
                     <div className="w-16 h-16 rounded-lg border border-stone-200 dark:border-slate-700 bg-white dark:bg-slate-900 overflow-hidden shrink-0 flex items-center justify-center">
                       {inspecting.currentMember?.photoUrl &&
@@ -658,7 +658,7 @@ export function AdminFacultyRequestsPanel({
               <div className="overflow-x-auto rounded-lg border border-stone-200 dark:border-slate-800">
                 <table className="w-full text-left border-collapse text-xs">
                   <thead>
-                    <tr className="bg-[#FAF9F6] dark:bg-slate-800/80 border-b border-stone-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 font-semibold">
+                    <tr className="bg-[#F4F4F5] dark:bg-slate-800/80 border-b border-stone-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 font-semibold">
                       <th className="py-2.5 px-3 w-44">Profile Field</th>
                       <th className="py-2.5 px-3">Current Live Directory</th>
                       <th className="py-2.5 px-3">Proposed Submission</th>
@@ -673,7 +673,7 @@ export function AdminFacultyRequestsPanel({
                             ? 'bg-amber-50/70 dark:bg-amber-950/25'
                             : idx % 2 === 0
                             ? 'bg-white dark:bg-slate-900'
-                            : 'bg-[#FAF9F6] dark:bg-slate-800/40'
+                            : 'bg-[#F4F4F5] dark:bg-slate-800/40'
                         }
                       >
                         <td className="py-2.5 px-3 font-semibold text-slate-800 dark:text-slate-200 align-top">
@@ -711,11 +711,11 @@ export function AdminFacultyRequestsPanel({
                     value={adminNote}
                     onChange={(e) => setAdminNote(e.target.value)}
                     placeholder="Verified against departmental records, or explain requested corrections..."
-                    className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:border-pust-700 dark:focus:border-gold-400"
+                    className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:border-pust-700 dark:focus:border-gold-400"
                   />
                 </label>
               ) : (
-                <div className="rounded-lg border border-stone-200 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800/80 px-4 py-3 text-xs space-y-1">
+                <div className="rounded-lg border border-stone-200 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800/80 px-4 py-3 text-xs space-y-1">
                   <p className="font-semibold text-slate-900 dark:text-slate-100">
                     Finalized Status: {inspecting.status === 'approved' ? 'Approved' : 'Declined'}{' '}
                     {inspecting.reviewedBy ? `by ${inspecting.reviewedBy}` : ''} (
@@ -729,7 +729,7 @@ export function AdminFacultyRequestsPanel({
             </div>
 
             {/* Modal Footer */}
-            <div className="px-6 py-4 border-t border-stone-200 dark:border-slate-800 bg-[#FAF9F6] dark:bg-slate-800/80 flex flex-wrap items-center justify-between gap-3 shrink-0">
+            <div className="px-6 py-4 border-t border-stone-200 dark:border-slate-800 bg-[#F4F4F5] dark:bg-slate-800/80 flex flex-wrap items-center justify-between gap-3 shrink-0">
               <button
                 type="button"
                 disabled={Boolean(submittingDecision)}

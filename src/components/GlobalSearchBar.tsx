@@ -624,7 +624,7 @@ export function GlobalSearchBar({
           className={`w-full pl-8 pr-8 text-xs rounded-lg border transition-colors focus:outline-none ${
             variant === 'desktop'
               ? 'py-1.5 bg-white text-slate-900 placeholder:text-slate-400 border-white shadow-xs focus:ring-2 focus:ring-white/30'
-              : 'py-2 bg-[#FAF9F6] text-slate-900 placeholder:text-slate-500 border-stone-300 focus:bg-white focus:border-pust-700'
+              : 'py-2 bg-[#F4F4F5] text-slate-900 placeholder:text-slate-500 border-stone-300 focus:bg-white focus:border-pust-700'
           }`}
         />
 
@@ -643,7 +643,7 @@ export function GlobalSearchBar({
         ) : variant === 'desktop' ? (
           <kbd
             aria-hidden="true"
-            className="hidden xl:inline-flex items-center px-1.5 py-0.5 text-[10px] font-mono leading-none text-slate-400 bg-[#FAF9F6] rounded border border-stone-200 pointer-events-none absolute right-2"
+            className="hidden xl:inline-flex items-center px-1.5 py-0.5 text-[10px] font-mono leading-none text-slate-400 bg-[#F4F4F5] rounded border border-stone-200 pointer-events-none absolute right-2"
           >
             /
           </kbd>
@@ -666,7 +666,7 @@ export function GlobalSearchBar({
                 : 'left-0 right-0 w-full'
             }`}
           >
-            <div className="px-3.5 py-2 border-b border-stone-200 bg-[#FAF9F6] flex items-center justify-between gap-2">
+            <div className="px-3.5 py-2 border-b border-stone-200 bg-[#F4F4F5] flex items-center justify-between gap-2">
               <span className="font-mono text-[10px] uppercase tracking-widest text-pust-700">
                 {query.trim() ? `Matches for "${query.trim()}"` : 'Quick Academic & Campus Access'}
               </span>
@@ -781,7 +781,7 @@ export function GlobalSearchBar({
               )}
             </div>
 
-            <div className="px-3.5 py-2 border-t border-stone-200 bg-[#FAF9F6] flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono text-slate-500">
+            <div className="px-3.5 py-2 border-t border-stone-200 bg-[#F4F4F5] flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono text-slate-500">
               <span className="inline-flex items-center gap-2">
                 <span className="inline-flex items-center gap-1">
                   <Building2 className="w-3 h-3" /> Depts

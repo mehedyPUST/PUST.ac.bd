@@ -99,7 +99,7 @@ export function NoticeModal({
         className="w-full max-w-2xl rounded-2xl bg-white border border-stone-200 shadow-2xl max-h-[90vh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-start justify-between gap-6 px-6 py-5 border-b border-stone-200 bg-[#FAF9F6]">
+        <div className="flex items-start justify-between gap-6 px-6 py-5 border-b border-stone-200 bg-[#F4F4F5]">
           <div>
             <p className="font-mono text-xs tracking-wider uppercase text-pust-700 tabular-nums">
               {notice.referenceNo} · {notice.category} · {notice.publishedAt}
@@ -152,7 +152,7 @@ export function NoticeModal({
           </p>
 
           {(notice.attachmentName || safeAttachmentUrl) && (
-            <div className="rounded-xl border border-stone-200 bg-[#FAF9F6] p-4 space-y-3">
+            <div className="rounded-xl border border-stone-200 bg-[#F4F4F5] p-4 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-2 min-w-0">
                   <FileText className="w-4 h-4 text-pust-700 shrink-0" />

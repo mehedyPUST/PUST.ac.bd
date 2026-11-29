@@ -1,8 +1,13 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import { Check, Copy, Download, QrCode, X } from 'lucide-react';
-import { getDepartmentPersonHref, type PersonRoleCategory } from '../lib/departmentPeople';
+import { useEffect, useRef, useState } from 'react';
+import { QRCodeSVG } from 'qrcode.react';
+import { Check, Copy, Download, QrCode, RefreshCw, X } from 'lucide-react';
+import {
+  downloadPersonVCard,
+  getDepartmentPersonHref,
+  type PersonRoleCategory,
+} from '../lib/departmentPeople';
 import type { DepartmentPersonRecord, DepartmentRecord } from '../types/pust';
 
 interface ShareProfileModalProps {
@@ -21,9 +26,12 @@ export function ShareProfileModal({
   roleCategory,
 }: ShareProfileModalProps) {
   const [copied, setCopied] = useState(false);
+  const [qrGenerated, setQrGenerated] = useState(true);
+  const qrContainerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!open) return;
+    setQrGenerated(true);
     function handleKey(e: KeyboardEvent) {
       if (e.key === 'Escape') onClose();
     }
@@ -35,7 +43,11 @@ export function ShareProfileModal({
 
   const relativePath = getDepartmentPersonHref(department.code, person.id);
   const fullUrl =
-    typeof window !== 'undefined' ? `${window.location.origin}${relativePath}` : relativePath;
+    typeof window !== 'undefined'
+      ? window.location.pathname === relativePath
+        ? window.location.href
+        : `${window.location.origin}${relativePath}`
+      : relativePath;
 
   async function handleCopyLink() {
     try {
@@ -47,28 +59,15 @@ export function ShareProfileModal({
     }
   }
 
-  function handleDownloadVCard() {
-    const primaryPhone = person.phones[0]?.value || '';
-    const primaryEmail = person.emails[0]?.value || '';
-    const vcf = [
-      'BEGIN:VCARD',
-      'VERSION:3.0',
-      `FN:${person.name}`,
-      `ORG:Pabna University of Science and Technology;Department of ${department.name}`,
-      `TITLE:${person.designation}`,
-      primaryPhone ? `TEL;TYPE=WORK,VOICE:${primaryPhone}` : '',
-      primaryEmail ? `EMAIL;TYPE=INTERNET,WORK:${primaryEmail}` : '',
-      `URL:${fullUrl}`,
-      'END:VCARD',
-    ]
-      .filter(Boolean)
-      .join('\r\n');
-
-    const blob = new Blob([vcf], { type: 'text/vcard;charset=utf-8' });
+  function handleDownloadQrSvg() {
+    const svg = qrContainerRef.current?.querySelector('svg');
+    if (!svg) return;
+    const serialized = new XMLSerializer().serializeToString(svg);
+    const blob = new Blob([serialized], { type: 'image/svg+xml;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = `${person.id || 'pust-contact'}.vcf`;
+    link.download = `${person.id || 'faculty'}-profile-qr.svg`;
     document.body.appendChild(link);
     link.click();
     link.remove();
@@ -77,44 +76,94 @@ export function ShareProfileModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/65 backdrop-blur-[2px] p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/60 backdrop-blur-[2px] p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="share-profile-title"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-md bg-white rounded-2xl border border-stone-200 shadow-2xl overflow-hidden"
+        className="w-full max-w-md bg-white rounded-2xl border border-zinc-200 shadow-2xl overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="px-5 py-4 border-b border-stone-200 bg-[#FAF9F6] flex items-center justify-between gap-3">
+        <div className="px-5 py-4 border-b border-zinc-200 bg-[#F4F4F5] flex items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <QrCode className="w-4 h-4 text-pust-800" />
-            <h2 id="share-profile-title" className="font-serif text-lg font-medium text-slate-950">
-              Share Faculty / Staff Card
+            <QrCode className="w-4 h-4 text-pust-700" />
+            <h2 id="share-profile-title" className="font-serif text-lg font-medium text-zinc-900">
+              Share Profile &amp; Contact QR
             </h2>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close share dialog"
-            className="p-1.5 rounded-lg text-slate-500 hover:bg-stone-200/70 hover:text-slate-900 cursor-pointer"
+            className="p-1.5 rounded-lg text-zinc-500 hover:bg-zinc-200/80 hover:text-zinc-900 cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
         <div className="p-5 space-y-4">
-          <div className="p-4 rounded-xl border border-stone-200 bg-[#FAF9F6] space-y-1">
+          <div className="p-4 rounded-xl border border-zinc-200 bg-[#F4F4F5] space-y-1">
             <p className="font-mono text-[11px] uppercase tracking-wider text-pust-800 font-semibold">
               {department.code} · {roleCategory}
             </p>
-            <p className="font-serif text-lg font-medium text-slate-950">{person.name}</p>
-            <p className="text-xs text-slate-600">{person.designation}</p>
+            <p className="font-serif text-lg font-medium text-zinc-900">{person.name}</p>
+            <p className="text-xs text-zinc-600">{person.designation}</p>
+          </div>
+
+          <div className="p-4 rounded-xl border border-zinc-200 bg-[#FAFAFA] flex flex-col items-center gap-3 text-center">
+            {qrGenerated ? (
+              <>
+                <div
+                  ref={qrContainerRef}
+                  className="p-3 rounded-xl bg-white border border-zinc-200 shadow-xs"
+                >
+                  <QRCodeSVG
+                    value={fullUrl}
+                    size={168}
+                    level="M"
+                    bgColor="#FFFFFF"
+                    fgColor="#27272A"
+                    title={`QR code for ${person.name} profile`}
+                  />
+                </div>
+                <p className="text-[11px] text-zinc-600 leading-relaxed max-w-xs">
+                  Scan with any mobile camera to open this faculty profile URL or save contact details directly.
+                </p>
+                <div className="flex flex-wrap items-center justify-center gap-2">
+                  <button
+                    type="button"
+                    onClick={handleDownloadQrSvg}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-zinc-300 bg-white text-zinc-800 hover:border-pust-700 hover:text-pust-800 cursor-pointer"
+                  >
+                    <Download className="w-3.5 h-3.5" />
+                    Save QR (.svg)
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setQrGenerated(true)}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-zinc-300 bg-white text-zinc-700 hover:border-pust-700 hover:text-pust-800 cursor-pointer"
+                  >
+                    <RefreshCw className="w-3.5 h-3.5" />
+                    Regenerate QR
+                  </button>
+                </div>
+              </>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setQrGenerated(true)}
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-xs font-semibold bg-pust-700 text-white hover:bg-pust-800 cursor-pointer"
+              >
+                <QrCode className="w-4 h-4" />
+                Generate QR Code
+              </button>
+            )}
           </div>
 
           <div>
-            <label className="block font-mono text-[10px] uppercase tracking-wider text-slate-500 mb-1.5">
+            <label className="block font-mono text-[10px] uppercase tracking-wider text-zinc-500 mb-1.5">
               Official Profile URL
             </label>
             <div className="flex items-center gap-2">
@@ -123,7 +172,7 @@ export function ShareProfileModal({
                 readOnly
                 value={fullUrl}
                 aria-label="Official profile URL"
-                className="flex-1 px-3 py-2 text-xs font-mono rounded-lg border border-stone-300 bg-[#FAF9F6] text-slate-700"
+                className="flex-1 px-3 py-2 text-xs font-mono rounded-lg border border-zinc-300 bg-[#FAFAFA] text-zinc-700"
               />
               <button
                 type="button"
@@ -136,11 +185,11 @@ export function ShareProfileModal({
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-stone-200">
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-zinc-200">
             <button
               type="button"
-              onClick={handleDownloadVCard}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium border border-stone-300 bg-white text-slate-800 hover:border-pust-800 hover:text-pust-900 cursor-pointer whitespace-nowrap"
+              onClick={() => downloadPersonVCard(person, department, fullUrl)}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium border border-zinc-300 bg-white text-zinc-800 hover:border-pust-700 hover:text-pust-800 cursor-pointer whitespace-nowrap"
             >
               <Download className="w-3.5 h-3.5" />
               Save Contact (.vcf)
@@ -148,7 +197,7 @@ export function ShareProfileModal({
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 rounded-lg text-xs font-semibold bg-slate-100 text-slate-800 hover:bg-slate-200 cursor-pointer"
+              className="px-4 py-2 rounded-lg text-xs font-semibold bg-zinc-100 text-zinc-800 hover:bg-zinc-200 cursor-pointer"
             >
               Done
             </button>

@@ -9,7 +9,7 @@ export default function VerifyRoutePage() {
   const { navigateTo } = usePust();
 
   return (
-    <main className="flex-1 bg-[#F8F7F4]">
+    <main className="flex-1 bg-[#FAFAFA]">
       <Suspense fallback={<PageHeaderAndSectionSkeleton />}>
         <VerifyPage onNavigate={navigateTo} />
       </Suspense>

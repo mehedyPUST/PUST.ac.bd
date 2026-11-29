@@ -63,7 +63,7 @@ export function RoleSwitcherControl({
           disabled={disabled || switching}
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
-          className="w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-md bg-white dark:bg-slate-800 hover:bg-[#FAF9F6] dark:hover:bg-slate-700 border border-stone-200 dark:border-slate-700 text-left transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+          className="w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-md bg-white dark:bg-slate-800 hover:bg-[#F4F4F5] dark:hover:bg-slate-700 border border-stone-200 dark:border-slate-700 text-left transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
         >
           <span className="flex items-center gap-2 min-w-0">
             {switching ? (
@@ -106,7 +106,7 @@ export function RoleSwitcherControl({
                   className={`w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg text-left transition-colors cursor-pointer ${
                     isSelected
                       ? 'bg-pust-50 dark:bg-pust-950/65 text-pust-800 dark:text-pust-200 font-semibold'
-                      : 'text-slate-700 dark:text-slate-200 hover:bg-[#FAF9F6] dark:hover:bg-slate-800'
+                      : 'text-slate-700 dark:text-slate-200 hover:bg-[#F4F4F5] dark:hover:bg-slate-800'
                   }`}
                 >
                   <span className="min-w-0 flex-1">
@@ -141,7 +141,7 @@ export function RoleSwitcherControl({
         aria-haspopup="listbox"
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
-        className="h-9 inline-flex items-center gap-1.5 px-3 rounded-md text-xs font-semibold border border-stone-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 hover:bg-[#FAF9F6] dark:hover:bg-slate-700 transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+        className="h-9 inline-flex items-center gap-1.5 px-3 rounded-md text-xs font-semibold border border-stone-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 hover:bg-[#F4F4F5] dark:hover:bg-slate-700 transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
       >
         {switching ? (
           <RefreshCw className="w-3.5 h-3.5 animate-spin text-pust-700 dark:text-gold-300" />
@@ -178,7 +178,7 @@ export function RoleSwitcherControl({
                 className={`w-full flex items-center justify-between gap-2.5 px-2.5 py-2 rounded-md text-left transition-colors cursor-pointer ${
                   isSelected
                     ? 'bg-pust-50 dark:bg-pust-950/65 text-pust-800 dark:text-pust-200 border border-pust-200 dark:border-pust-800'
-                    : 'text-slate-800 dark:text-slate-200 hover:bg-[#FAF9F6] dark:hover:bg-slate-800'
+                    : 'text-slate-800 dark:text-slate-200 hover:bg-[#F4F4F5] dark:hover:bg-slate-800'
                 }`}
               >
                 <span className="min-w-0 flex-1">

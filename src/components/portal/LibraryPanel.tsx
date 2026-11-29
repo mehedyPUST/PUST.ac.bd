@@ -252,7 +252,7 @@ export function LibraryPanel({ user }: LibraryPanelProps) {
                       className={`p-3 rounded-xl border ${
                         done
                           ? 'border-emerald-700 dark:border-emerald-700 bg-emerald-50/70 dark:bg-emerald-950/35'
-                          : 'border-stone-200 dark:border-slate-800 bg-[#FAF9F6] dark:bg-slate-800/80'
+                          : 'border-stone-200 dark:border-slate-800 bg-[#F4F4F5] dark:bg-slate-800/80'
                       }`}
                     >
                       <div className="flex items-center gap-1.5 font-mono font-semibold text-[11px] text-pust-800 dark:text-gold-300">
@@ -271,7 +271,7 @@ export function LibraryPanel({ user }: LibraryPanelProps) {
               </div>
 
               {latestApp && latestApp.status !== 'rejected' && (
-                <div className="rounded-xl border border-stone-200 dark:border-slate-800 bg-[#FAF9F6] dark:bg-slate-800/80 p-4 space-y-2 text-sm">
+                <div className="rounded-xl border border-stone-200 dark:border-slate-800 bg-[#F4F4F5] dark:bg-slate-800/80 p-4 space-y-2 text-sm">
                   <p className="font-mono text-xs text-pust-800 dark:text-gold-300 uppercase font-semibold">
                     Current Stage: {latestApp.status.replace(/_/g, ' ')}
                   </p>
@@ -304,7 +304,7 @@ export function LibraryPanel({ user }: LibraryPanelProps) {
               My Digital Library Card
             </h3>
             {cards.length === 0 ? (
-              <div className="rounded-xl border border-stone-200 dark:border-slate-800 bg-[#FAF9F6] dark:bg-slate-800/80 p-5 text-sm text-slate-600 dark:text-slate-300">
+              <div className="rounded-xl border border-stone-200 dark:border-slate-800 bg-[#F4F4F5] dark:bg-slate-800/80 p-5 text-sm text-slate-600 dark:text-slate-300">
                 No active Digital Library Card issued yet. Apply on the left to start Chairman
                 endorsement and Library verification.
               </div>
@@ -379,7 +379,7 @@ export function LibraryPanel({ user }: LibraryPanelProps) {
                     note: 'Bonafide student verified for library access.',
                   };
                   return (
-                    <div key={app.id} className="p-4 space-y-3 hover:bg-[#FAF9F6] dark:hover:bg-slate-800/70 transition-colors">
+                    <div key={app.id} className="p-4 space-y-3 hover:bg-[#F4F4F5] dark:hover:bg-slate-800/70 transition-colors">
                       <div className="flex flex-wrap justify-between gap-2">
                         <div>
                           <p className="font-medium text-slate-900 dark:text-slate-100">
@@ -393,7 +393,7 @@ export function LibraryPanel({ user }: LibraryPanelProps) {
                           </p>
                         </div>
                         {app.chairmanSeal && (
-                          <div className="font-mono text-[11px] text-slate-600 dark:text-slate-300 bg-[#FAF9F6] dark:bg-slate-800/80 rounded-lg border border-stone-200 dark:border-slate-800 px-3 py-1.5">
+                          <div className="font-mono text-[11px] text-slate-600 dark:text-slate-300 bg-[#F4F4F5] dark:bg-slate-800/80 rounded-lg border border-stone-200 dark:border-slate-800 px-3 py-1.5">
                             Seal Hash: {app.chairmanSeal.verificationHash}
                           </div>
                         )}
@@ -411,7 +411,7 @@ export function LibraryPanel({ user }: LibraryPanelProps) {
                               }))
                             }
                             placeholder="Official Chairman Seal"
-                            className="px-3 py-2 text-xs rounded-lg border border-stone-300 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:border-pust-700 dark:focus:border-gold-400 focus:outline-none"
+                            className="px-3 py-2 text-xs rounded-lg border border-stone-300 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:border-pust-700 dark:focus:border-gold-400 focus:outline-none"
                           />
                           <input
                             type="text"
@@ -423,7 +423,7 @@ export function LibraryPanel({ user }: LibraryPanelProps) {
                               }))
                             }
                             placeholder="Digital Signature"
-                            className="px-3 py-2 text-xs rounded-lg border border-stone-300 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:border-pust-700 dark:focus:border-gold-400 focus:outline-none"
+                            className="px-3 py-2 text-xs rounded-lg border border-stone-300 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:border-pust-700 dark:focus:border-gold-400 focus:outline-none"
                           />
                           <div className="flex gap-2">
                             <button
@@ -499,7 +499,7 @@ export function LibraryPanel({ user }: LibraryPanelProps) {
             ) : (
               <div className="rounded-xl divide-y divide-stone-200 dark:divide-slate-800 border border-stone-200 dark:border-slate-800 overflow-hidden">
                 {applications.map((app) => (
-                  <div key={app.id} className="p-4 space-y-2 hover:bg-[#FAF9F6] dark:hover:bg-slate-800/70 transition-colors">
+                  <div key={app.id} className="p-4 space-y-2 hover:bg-[#F4F4F5] dark:hover:bg-slate-800/70 transition-colors">
                     <div className="flex flex-wrap justify-between gap-2">
                       <div>
                         <p className="font-medium text-slate-900 dark:text-slate-100">
@@ -511,7 +511,7 @@ export function LibraryPanel({ user }: LibraryPanelProps) {
                         </p>
                       </div>
                       {app.chairmanSeal && (
-                        <div className="font-mono text-[11px] text-slate-600 dark:text-slate-300 bg-[#FAF9F6] dark:bg-slate-800/80 rounded-lg border border-stone-200 dark:border-slate-800 px-3 py-1.5">
+                        <div className="font-mono text-[11px] text-slate-600 dark:text-slate-300 bg-[#F4F4F5] dark:bg-slate-800/80 rounded-lg border border-stone-200 dark:border-slate-800 px-3 py-1.5">
                           Seal JSON Verified: {app.chairmanSeal.officialSeal} ·{' '}
                           {app.chairmanSeal.verificationHash}
                         </div>
@@ -527,7 +527,7 @@ export function LibraryPanel({ user }: LibraryPanelProps) {
                             setPhysicalRefs((prev) => ({ ...prev, [app.id]: e.target.value }))
                           }
                           placeholder="Optional Physical Card Ref (e.g. PHY-2026-042)"
-                          className="px-3 py-2 text-xs rounded-lg border border-stone-300 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:border-pust-700 dark:focus:border-gold-400 focus:outline-none w-full sm:w-72"
+                          className="px-3 py-2 text-xs rounded-lg border border-stone-300 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:border-pust-700 dark:focus:border-gold-400 focus:outline-none w-full sm:w-72"
                         />
                         <button
                           type="button"
@@ -593,7 +593,7 @@ export function LibraryPanel({ user }: LibraryPanelProps) {
                 value={borrowAcademicId}
                 onChange={(e) => setBorrowAcademicId(e.target.value)}
                 placeholder="Student Academic ID"
-                className="px-3 py-2 text-sm rounded-lg border border-stone-300 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:border-pust-700 dark:focus:border-gold-400 focus:outline-none"
+                className="px-3 py-2 text-sm rounded-lg border border-stone-300 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:border-pust-700 dark:focus:border-gold-400 focus:outline-none"
               />
               <input
                 type="text"
@@ -601,7 +601,7 @@ export function LibraryPanel({ user }: LibraryPanelProps) {
                 value={borrowTitle}
                 onChange={(e) => setBorrowTitle(e.target.value)}
                 placeholder="Book Title"
-                className="px-3 py-2 text-sm rounded-lg border border-stone-300 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:border-pust-700 dark:focus:border-gold-400 focus:outline-none"
+                className="px-3 py-2 text-sm rounded-lg border border-stone-300 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:border-pust-700 dark:focus:border-gold-400 focus:outline-none"
               />
               <input
                 type="text"
@@ -609,14 +609,14 @@ export function LibraryPanel({ user }: LibraryPanelProps) {
                 value={borrowIsbn}
                 onChange={(e) => setBorrowIsbn(e.target.value)}
                 placeholder="ISBN / Call No."
-                className="px-3 py-2 text-sm rounded-lg border border-stone-300 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:border-pust-700 dark:focus:border-gold-400 focus:outline-none"
+                className="px-3 py-2 text-sm rounded-lg border border-stone-300 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:border-pust-700 dark:focus:border-gold-400 focus:outline-none"
               />
               <input
                 type="date"
                 required
                 value={borrowDue}
                 onChange={(e) => setBorrowDue(e.target.value)}
-                className="px-3 py-2 text-sm rounded-lg border border-stone-300 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:border-pust-700 dark:focus:border-gold-400 focus:outline-none"
+                className="px-3 py-2 text-sm rounded-lg border border-stone-300 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:border-pust-700 dark:focus:border-gold-400 focus:outline-none"
               />
             </div>
             <button

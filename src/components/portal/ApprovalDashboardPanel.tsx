@@ -121,7 +121,7 @@ export function ApprovalDashboardPanel({
               type="button"
               onClick={() => void loadOverview()}
               disabled={loading}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-stone-300 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800 text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-pust-700 dark:hover:border-gold-400 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-stone-300 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800 text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-pust-700 dark:hover:border-gold-400 cursor-pointer"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
               <span>Refresh</span>
@@ -134,7 +134,7 @@ export function ApprovalDashboardPanel({
               onClick={() =>
                 onOpenTab(user.role === 'chairman' || user.role === 'admin' ? 'users' : 'governance')
               }
-              className="text-left p-3 rounded-lg border border-stone-200 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800/80 hover:border-pust-700 dark:hover:border-gold-400 cursor-pointer"
+              className="text-left p-3 rounded-lg border border-stone-200 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800/80 hover:border-pust-700 dark:hover:border-gold-400 cursor-pointer"
             >
               <p className="text-slate-600 dark:text-slate-400">Pending Accounts</p>
               <p className="font-mono text-xl font-semibold text-slate-950 dark:text-slate-100 tabular-nums">
@@ -144,7 +144,7 @@ export function ApprovalDashboardPanel({
             <button
               type="button"
               onClick={() => onOpenTab('library')}
-              className="text-left p-3 rounded-lg border border-stone-200 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800/80 hover:border-pust-700 dark:hover:border-gold-400 cursor-pointer"
+              className="text-left p-3 rounded-lg border border-stone-200 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800/80 hover:border-pust-700 dark:hover:border-gold-400 cursor-pointer"
             >
               <p className="text-slate-600 dark:text-slate-400">Library Seals</p>
               <p className="font-mono text-xl font-semibold text-slate-950 dark:text-slate-100 tabular-nums">
@@ -154,7 +154,7 @@ export function ApprovalDashboardPanel({
             <button
               type="button"
               onClick={() => onOpenTab('exams')}
-              className="text-left p-3 rounded-lg border border-stone-200 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800/80 hover:border-pust-700 dark:hover:border-gold-400 cursor-pointer"
+              className="text-left p-3 rounded-lg border border-stone-200 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800/80 hover:border-pust-700 dark:hover:border-gold-400 cursor-pointer"
             >
               <p className="text-slate-600 dark:text-slate-400">Exam Forms</p>
               <p className="font-mono text-xl font-semibold text-slate-950 dark:text-slate-100 tabular-nums">
@@ -164,7 +164,7 @@ export function ApprovalDashboardPanel({
             <button
               type="button"
               onClick={() => onOpenTab('exams')}
-              className="text-left p-3 rounded-lg border border-stone-200 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800/80 hover:border-pust-700 dark:hover:border-gold-400 cursor-pointer"
+              className="text-left p-3 rounded-lg border border-stone-200 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800/80 hover:border-pust-700 dark:hover:border-gold-400 cursor-pointer"
             >
               <p className="text-slate-600 dark:text-slate-400">Draft Results</p>
               <p className="font-mono text-xl font-semibold text-slate-950 dark:text-slate-100 tabular-nums">
@@ -174,7 +174,7 @@ export function ApprovalDashboardPanel({
             <button
               type="button"
               onClick={() => onOpenTab('certificates')}
-              className="text-left p-3 rounded-lg border border-stone-200 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800/80 hover:border-pust-700 dark:hover:border-gold-400 cursor-pointer"
+              className="text-left p-3 rounded-lg border border-stone-200 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800/80 hover:border-pust-700 dark:hover:border-gold-400 cursor-pointer"
             >
               <p className="text-slate-600 dark:text-slate-400">Cert Clearances</p>
               <p className="font-mono text-xl font-semibold text-slate-950 dark:text-slate-100 tabular-nums">
@@ -201,12 +201,12 @@ export function ApprovalDashboardPanel({
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="Request Title"
-              className="px-3 py-2 rounded-lg border border-stone-300 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:border-pust-700 dark:focus:border-gold-400 focus:outline-none"
+              className="px-3 py-2 rounded-lg border border-stone-300 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:border-pust-700 dark:focus:border-gold-400 focus:outline-none"
             />
             <select
               value={category}
               onChange={(e) => setCategory(e.target.value as DepartmentRequestCategory)}
-              className="px-3 py-2 rounded-lg border border-stone-300 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:border-pust-700 dark:focus:border-gold-400 focus:outline-none"
+              className="px-3 py-2 rounded-lg border border-stone-300 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:border-pust-700 dark:focus:border-gold-400 focus:outline-none"
             >
               <option value="Leave & NOC">Leave &amp; NOC</option>
               <option value="Procurement & Lab">Procurement &amp; Lab</option>
@@ -218,7 +218,7 @@ export function ApprovalDashboardPanel({
             <select
               value={priority}
               onChange={(e) => setPriority(e.target.value as DepartmentRequestPriority)}
-              className="px-3 py-2 rounded-lg border border-stone-300 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:border-pust-700 dark:focus:border-gold-400 focus:outline-none"
+              className="px-3 py-2 rounded-lg border border-stone-300 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:border-pust-700 dark:focus:border-gold-400 focus:outline-none"
             >
               <option value="Standard">Standard</option>
               <option value="Urgent">Urgent</option>
@@ -231,7 +231,7 @@ export function ApprovalDashboardPanel({
             value={summary}
             onChange={(e) => setSummary(e.target.value)}
             placeholder="Concise summary"
-            className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:border-pust-700 dark:focus:border-gold-400 focus:outline-none"
+            className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:border-pust-700 dark:focus:border-gold-400 focus:outline-none"
           />
           <textarea
             rows={3}
@@ -240,7 +240,7 @@ export function ApprovalDashboardPanel({
             value={justification}
             onChange={(e) => setJustification(e.target.value)}
             placeholder="Supporting justification..."
-            className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-slate-700 bg-[#FAF9F6] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:border-pust-700 dark:focus:border-gold-400 focus:outline-none"
+            className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-slate-700 bg-[#F4F4F5] dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:bg-white dark:focus:bg-slate-800 focus:border-pust-700 dark:focus:border-gold-400 focus:outline-none"
           />
           <button
             type="submit"

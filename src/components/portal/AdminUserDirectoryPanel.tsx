@@ -1302,7 +1302,7 @@ export function AdminUserDirectoryPanel({
                   type="button"
                   onClick={() => void loadUsers()}
                   disabled={loading}
-                  className="h-9 inline-flex items-center gap-1.5 px-3 rounded-lg text-xs font-medium border border-stone-300 bg-[#F7F7F5] text-slate-700 hover:border-pust-800 hover:text-slate-950 transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50"
+                  className="h-9 inline-flex items-center gap-1.5 px-3 rounded-lg text-xs font-medium border border-stone-300 bg-[#FAFAFA] text-slate-700 hover:border-pust-800 hover:text-slate-950 transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50"
                 >
                   <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
                   <span>Refresh Status</span>
@@ -1311,25 +1311,25 @@ export function AdminUserDirectoryPanel({
             </div>
 
             <dl className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-              <div className="rounded-xl border border-stone-200 bg-[#FAF9F6] px-4 py-3">
+              <div className="rounded-xl border border-stone-200 bg-[#F4F4F5] px-4 py-3">
                 <dt className="text-[11px] font-medium text-slate-600">Existing Profiles</dt>
                 <dd className="font-mono text-2xl font-semibold text-slate-950 tabular-nums mt-0.5">
                   {existingProfilesSummary.total}
                 </dd>
               </div>
-              <div className="rounded-xl border border-stone-200 bg-[#FAF9F6] px-4 py-3">
+              <div className="rounded-xl border border-stone-200 bg-[#F4F4F5] px-4 py-3">
                 <dt className="text-[11px] font-medium text-slate-600">Claimed by People</dt>
                 <dd className="font-mono text-2xl font-semibold text-emerald-700 tabular-nums mt-0.5">
                   {existingProfilesSummary.claimed}
                 </dd>
               </div>
-              <div className="rounded-xl border border-stone-200 bg-[#FAF9F6] px-4 py-3">
+              <div className="rounded-xl border border-stone-200 bg-[#F4F4F5] px-4 py-3">
                 <dt className="text-[11px] font-medium text-slate-600">Unclaimed Profiles</dt>
                 <dd className="font-mono text-2xl font-semibold text-amber-800 tabular-nums mt-0.5">
                   {existingProfilesSummary.unclaimed}
                 </dd>
               </div>
-              <div className="rounded-xl border border-stone-200 bg-[#FAF9F6] px-4 py-3">
+              <div className="rounded-xl border border-stone-200 bg-[#F4F4F5] px-4 py-3">
                 <dt className="text-[11px] font-medium text-slate-600">Departments</dt>
                 <dd className="font-mono text-2xl font-semibold text-pust-900 tabular-nums mt-0.5">
                   {existingProfilesSummary.departmentsCount}
@@ -1346,7 +1346,7 @@ export function AdminUserDirectoryPanel({
                   value={profileSearch}
                   onChange={(e) => setProfileSearch(e.target.value)}
                   placeholder="Search existing profiles by name, designation, email, or dept..."
-                  className="w-full h-9 pl-9 pr-3 text-xs rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                  className="w-full h-9 pl-9 pr-3 text-xs rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
                 />
               </div>
               <div className="lg:col-span-4">
@@ -1354,7 +1354,7 @@ export function AdminUserDirectoryPanel({
                   value={profileDeptFilter}
                   onChange={(e) => setProfileDeptFilter(e.target.value)}
                   aria-label="Filter existing profiles by department"
-                  className="w-full h-9 px-3 text-xs rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                  className="w-full h-9 px-3 text-xs rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
                 >
                   <option value="ALL">All Academic Departments</option>
                   {resolvedDepartments.map((d) => (
@@ -1373,7 +1373,7 @@ export function AdminUserDirectoryPanel({
                     )
                   }
                   aria-label="Filter existing profiles by group"
-                  className="w-full h-9 px-3 text-xs rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                  className="w-full h-9 px-3 text-xs rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
                 >
                   <option value="all">All Profiles (Faculty &amp; Officers)</option>
                   <option value="faculty">Regular Faculty</option>
@@ -1413,7 +1413,7 @@ export function AdminUserDirectoryPanel({
             </div>
 
             {filteredExistingProfiles.length === 0 ? (
-              <div className="rounded-xl border border-stone-200 bg-[#FAF9F6] p-8 text-center space-y-2">
+              <div className="rounded-xl border border-stone-200 bg-[#F4F4F5] p-8 text-center space-y-2">
                 <p className="text-sm font-medium text-slate-800">
                   No existing faculty profiles match your current filters.
                 </p>
@@ -1439,7 +1439,7 @@ export function AdminUserDirectoryPanel({
               <div className="overflow-x-auto rounded-xl border border-stone-200">
                 <table className="w-full text-left border-collapse text-xs">
                   <thead>
-                    <tr className="bg-[#F7F7F5] border-b border-stone-200 text-slate-600 font-semibold">
+                    <tr className="bg-[#FAFAFA] border-b border-stone-200 text-slate-600 font-semibold">
                       <th className="py-3 px-3 w-12 font-mono">S.N</th>
                       <th className="py-3 px-3">Person &amp; Contact</th>
                       <th className="py-3 px-3">Department &amp; Group</th>
@@ -1451,7 +1451,7 @@ export function AdminUserDirectoryPanel({
                     {filteredExistingProfiles.map((entry, idx) => {
                       const primaryEmail = entry.member.emails?.[0]?.value || '—';
                       const primaryPhone = entry.member.phones?.[0]?.value;
-                      const rowBg = idx % 2 === 0 ? 'bg-white' : 'bg-[#FAF9F6]';
+                      const rowBg = idx % 2 === 0 ? 'bg-white' : 'bg-[#F4F4F5]';
                       return (
                         <tr key={entry.key} className={`${rowBg} hover:bg-[#F3EFE8]/60 transition-colors`}>
                           <td className="py-3 px-3 font-mono text-slate-500 tabular-nums align-top">
@@ -1670,7 +1670,7 @@ export function AdminUserDirectoryPanel({
               onClick={() => void loadUsers()}
               disabled={loading}
               aria-label="Refresh directory"
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium border border-stone-300 bg-[#F7F7F5] text-slate-700 hover:border-pust-800 hover:text-slate-950 transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium border border-stone-300 bg-[#FAFAFA] text-slate-700 hover:border-pust-800 hover:text-slate-950 transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
               <span>Refresh</span>
@@ -1680,7 +1680,7 @@ export function AdminUserDirectoryPanel({
 
         {/* 4-Column KPI Strip */}
         <dl className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-          <div className="rounded-xl border border-stone-200 bg-[#FAF9F6] px-4 py-3">
+          <div className="rounded-xl border border-stone-200 bg-[#F4F4F5] px-4 py-3">
             <dt className="text-[11px] font-medium text-slate-600">Total Directory Accounts</dt>
             <dd className="font-mono text-2xl font-semibold text-slate-950 tabular-nums mt-0.5">
               {summary.total}
@@ -1692,7 +1692,7 @@ export function AdminUserDirectoryPanel({
               {summary.admins}
             </dd>
           </div>
-          <div className="rounded-xl border border-stone-200 bg-[#FAF9F6] px-4 py-3">
+          <div className="rounded-xl border border-stone-200 bg-[#F4F4F5] px-4 py-3">
             <dt className="text-[11px] font-medium text-slate-600">Officers &amp; Faculty</dt>
             <dd className="font-mono text-2xl font-semibold text-slate-950 tabular-nums mt-0.5">
               {summary.officersAndTeachers}
@@ -1715,7 +1715,7 @@ export function AdminUserDirectoryPanel({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search name, email, academic ID, office, or designation..."
-              className="w-full pl-9 pr-3 py-2 text-xs rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+              className="w-full pl-9 pr-3 py-2 text-xs rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
             />
           </div>
 
@@ -1724,7 +1724,7 @@ export function AdminUserDirectoryPanel({
               value={roleFilter}
               onChange={(e) => setRoleFilter(e.target.value as 'all' | 'officers' | UserRole)}
               aria-label="Filter by role"
-              className="w-full px-3 py-2 text-xs rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+              className="w-full px-3 py-2 text-xs rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
             >
               <option value="all">All Roles ({summary.total})</option>
               <option value="admin">Admins ({summary.admins})</option>
@@ -1745,7 +1745,7 @@ export function AdminUserDirectoryPanel({
               value={unitFilter}
               onChange={(e) => setUnitFilter(e.target.value)}
               aria-label="Filter by office or department"
-              className="w-full px-3 py-2 text-xs rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+              className="w-full px-3 py-2 text-xs rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
             >
               <option value="ALL">All University Offices &amp; Departments</option>
               {groupedUnitOptions.map((grp) => (
@@ -1830,7 +1830,7 @@ export function AdminUserDirectoryPanel({
           </div>
         ) : accountViewMode === 'department' ? (
           academicDepartmentGroups.length === 0 && centralOfficeUsers.length === 0 ? (
-            <div className="rounded-xl border border-stone-200 bg-[#FAF9F6] p-8 text-center space-y-3">
+            <div className="rounded-xl border border-stone-200 bg-[#F4F4F5] p-8 text-center space-y-3">
               <p className="text-sm font-medium text-slate-800">
                 No departments or accounts match your current filters.
               </p>
@@ -1863,7 +1863,7 @@ export function AdminUserDirectoryPanel({
                     key={department.id}
                     className="rounded-xl border border-stone-200 bg-white overflow-hidden"
                   >
-                    <div className="px-5 py-4 bg-[#FAF9F6] border-b border-stone-200 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                    <div className="px-5 py-4 bg-[#F4F4F5] border-b border-stone-200 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
                       <div className="space-y-1 min-w-0">
                         <div className="flex flex-wrap items-center gap-2 text-xs">
                           <h3 className="font-serif text-lg font-medium text-slate-950">
@@ -1937,7 +1937,7 @@ export function AdminUserDirectoryPanel({
                           <div className="overflow-x-auto rounded-lg border border-stone-200 bg-white">
                             <table className="w-full text-left border-collapse text-xs">
                               <thead>
-                                <tr className="bg-[#F7F7F5] border-b border-stone-200 text-slate-600 font-medium">
+                                <tr className="bg-[#FAFAFA] border-b border-stone-200 text-slate-600 font-medium">
                                   <th className="py-2 px-3">Former Chairman</th>
                                   <th className="py-2 px-3">Tenure Dates</th>
                                   <th className="py-2 px-3">Recorded By &amp; Notes</th>
@@ -1999,7 +1999,7 @@ export function AdminUserDirectoryPanel({
                       <div className="overflow-x-auto">
                         <table className="w-full text-left border-collapse text-xs">
                           <thead>
-                            <tr className="bg-[#F7F7F5] border-b border-stone-200 text-slate-600 font-medium">
+                            <tr className="bg-[#FAFAFA] border-b border-stone-200 text-slate-600 font-medium">
                               <th className="py-2.5 px-4">User &amp; Contact</th>
                               <th className="py-2.5 px-3">Role &amp; ID</th>
                               <th className="py-2.5 px-3">Status</th>
@@ -2011,7 +2011,7 @@ export function AdminUserDirectoryPanel({
                               const isSelf = u.id === currentUser.id;
                               const isBusy = busyUserId === u.id;
                               const isDeleting = confirmDeleteId === u.id;
-                              const rowBg = idx % 2 === 0 ? 'bg-white' : 'bg-[#FAF9F6]';
+                              const rowBg = idx % 2 === 0 ? 'bg-white' : 'bg-[#F4F4F5]';
                               const canAppointChairman =
                                 u.role === 'teacher' && u.approvalStatus === 'approved';
 
@@ -2206,7 +2206,7 @@ export function AdminUserDirectoryPanel({
 
               {centralOfficeUsers.length > 0 && (
                 <div className="rounded-xl border border-stone-200 bg-white overflow-hidden">
-                  <div className="px-5 py-4 bg-[#FAF9F6] border-b border-stone-200 flex flex-wrap items-center justify-between gap-2">
+                  <div className="px-5 py-4 bg-[#F4F4F5] border-b border-stone-200 flex flex-wrap items-center justify-between gap-2">
                     <div>
                       <h3 className="font-serif text-lg font-medium text-slate-950">
                         Central Administration, Offices &amp; Residential Halls
@@ -2223,7 +2223,7 @@ export function AdminUserDirectoryPanel({
                   <div className="overflow-x-auto">
                     <table className="w-full text-left border-collapse text-xs">
                       <thead>
-                        <tr className="bg-[#F7F7F5] border-b border-stone-200 text-slate-600 font-medium">
+                        <tr className="bg-[#FAFAFA] border-b border-stone-200 text-slate-600 font-medium">
                           <th className="py-2.5 px-4">User &amp; Contact</th>
                           <th className="py-2.5 px-3">Role &amp; Office</th>
                           <th className="py-2.5 px-3">Status</th>
@@ -2235,7 +2235,7 @@ export function AdminUserDirectoryPanel({
                           const isSelf = u.id === currentUser.id;
                           const isBusy = busyUserId === u.id;
                           const isDeleting = confirmDeleteId === u.id;
-                          const rowBg = idx % 2 === 0 ? 'bg-white' : 'bg-[#FAF9F6]';
+                          const rowBg = idx % 2 === 0 ? 'bg-white' : 'bg-[#F4F4F5]';
                           return (
                             <tr
                               key={u.id}
@@ -2388,7 +2388,7 @@ export function AdminUserDirectoryPanel({
             </div>
           )
         ) : filteredUsers.length === 0 ? (
-          <div className="rounded-xl border border-stone-200 bg-[#FAF9F6] p-8 text-center space-y-3">
+          <div className="rounded-xl border border-stone-200 bg-[#F4F4F5] p-8 text-center space-y-3">
             <p className="text-sm font-medium text-slate-800">
               {users.length === 0
                 ? 'No directory accounts found yet.'
@@ -2427,7 +2427,7 @@ export function AdminUserDirectoryPanel({
           <div className="overflow-x-auto rounded-xl border border-stone-200">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="bg-[#F7F7F5] border-b border-stone-200 text-slate-600 font-medium">
+                <tr className="bg-[#FAFAFA] border-b border-stone-200 text-slate-600 font-medium">
                   <th className="py-3 px-4">User &amp; Contact</th>
                   <th className="py-3 px-3">Role &amp; ID</th>
                   <th className="py-3 px-3">Office / Department</th>
@@ -2440,7 +2440,7 @@ export function AdminUserDirectoryPanel({
                   const isSelf = u.id === currentUser.id;
                   const isBusy = busyUserId === u.id;
                   const isDeleting = confirmDeleteId === u.id;
-                  const rowBg = idx % 2 === 0 ? 'bg-white' : 'bg-[#FAF9F6]';
+                  const rowBg = idx % 2 === 0 ? 'bg-white' : 'bg-[#F4F4F5]';
                   const officeLabel = u.officeName || u.departmentCode;
                   const matchedDept = departmentByCode.get(
                     (u.departmentCode || '').toString().trim().toUpperCase()
@@ -2662,7 +2662,7 @@ export function AdminUserDirectoryPanel({
             className="w-full max-w-2xl bg-white rounded-lg border border-stone-200 shadow-2xl overflow-hidden my-auto"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="px-6 py-4 border-b border-stone-200 bg-[#FAF9F6] flex items-center justify-between gap-3">
+            <div className="px-6 py-4 border-b border-stone-200 bg-[#F4F4F5] flex items-center justify-between gap-3">
               <div className="flex items-center gap-2.5">
                 <Building2 className="w-4 h-4 text-pust-900 shrink-0" />
                 <div>
@@ -2702,7 +2702,7 @@ export function AdminUserDirectoryPanel({
                 </div>
               )}
               {linkingProfile && (
-                <div className="rounded-xl border border-stone-200 bg-[#FAF9F6] px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs">
+                <div className="rounded-xl border border-stone-200 bg-[#F4F4F5] px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs">
                   <span className="text-slate-700">
                     Linking to existing profile:{' '}
                     <strong className="text-slate-950">{linkingProfile.member.name}</strong> (
@@ -2728,7 +2728,7 @@ export function AdminUserDirectoryPanel({
                     value={officerUnitKey}
                     onChange={(e) => handleOfficerUnitChange(e.target.value)}
                     disabled={Boolean(linkingProfile)}
-                    className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800 disabled:opacity-70 disabled:cursor-not-allowed"
+                    className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800 disabled:opacity-70 disabled:cursor-not-allowed"
                   >
                     {groupedUnitOptions.map((grp) => (
                       <optgroup key={grp.label} label={grp.label}>
@@ -2755,7 +2755,7 @@ export function AdminUserDirectoryPanel({
                     required
                     value={officerRole}
                     onChange={(e) => setOfficerRole(e.target.value as UserRole)}
-                    className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
                   >
                     {(linkingProfile && linkingProfile.group !== 'officer'
                       ? (['teacher', 'chairman'] as UserRole[])
@@ -2777,7 +2777,7 @@ export function AdminUserDirectoryPanel({
                     value={officerDesignation}
                     onChange={(e) => setOfficerDesignation(e.target.value)}
                     placeholder="e.g. Assistant Professor, Section Officer, Provost"
-                    className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
                   />
                 </div>
 
@@ -2790,7 +2790,7 @@ export function AdminUserDirectoryPanel({
                     value={officerName}
                     onChange={(e) => setOfficerName(e.target.value)}
                     placeholder="e.g. Dr. Md. Rafiqul Islam"
-                    className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
                   />
                 </div>
 
@@ -2809,7 +2809,7 @@ export function AdminUserDirectoryPanel({
                     value={officerEmail}
                     onChange={(e) => setOfficerEmail(e.target.value)}
                     placeholder="officer@pust.ac.bd"
-                    className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
                   />
                 </div>
 
@@ -2824,7 +2824,7 @@ export function AdminUserDirectoryPanel({
                     value={officerAcademicId}
                     onChange={(e) => setOfficerAcademicId(e.target.value)}
                     placeholder="e.g. PUST-FAC-104 or PUST-REG-09"
-                    className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
                   />
                 </div>
 
@@ -2840,7 +2840,7 @@ export function AdminUserDirectoryPanel({
                       value={officerDeptCode}
                       onChange={(e) => setOfficerDeptCode(e.target.value.toUpperCase())}
                       placeholder="Code"
-                      className="px-2.5 py-2 font-mono uppercase rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                      className="px-2.5 py-2 font-mono uppercase rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
                     />
                     <input
                       type="text"
@@ -2849,7 +2849,7 @@ export function AdminUserDirectoryPanel({
                       value={officerHallAffiliation}
                       onChange={(e) => setOfficerHallAffiliation(e.target.value)}
                       placeholder="Building / Hall"
-                      className="col-span-2 px-3 py-2 rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                      className="col-span-2 px-3 py-2 rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
                     />
                   </div>
                 </div>
@@ -2893,7 +2893,7 @@ export function AdminUserDirectoryPanel({
                       value={officerPassword}
                       onChange={(e) => setOfficerPassword(e.target.value)}
                       placeholder="Minimum 8 characters"
-                      className="w-full pr-9 pl-3 py-2 font-mono rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                      className="w-full pr-9 pl-3 py-2 font-mono rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
                     />
                     <button
                       type="button"
@@ -2928,7 +2928,7 @@ export function AdminUserDirectoryPanel({
                   <select
                     value={officerStatus}
                     onChange={(e) => setOfficerStatus(e.target.value as ApprovalStatus)}
-                    className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
                   >
                     <option value="approved">Approved (Active Immediately)</option>
                     <option value="pending">Pending Review</option>
@@ -2946,7 +2946,7 @@ export function AdminUserDirectoryPanel({
                         value={officerCourses}
                         onChange={(e) => setOfficerCourses(e.target.value)}
                         placeholder="e.g. CSE-3201, CSE-3203"
-                        className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                        className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
                       />
                     </div>
                     <div>
@@ -2958,7 +2958,7 @@ export function AdminUserDirectoryPanel({
                         value={officerSessions}
                         onChange={(e) => setOfficerSessions(e.target.value)}
                         placeholder="e.g. 2022-23, 2023-24"
-                        className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                        className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
                       />
                     </div>
                   </>
@@ -3003,7 +3003,7 @@ export function AdminUserDirectoryPanel({
             className="w-full max-w-lg bg-white rounded-lg border border-stone-200 shadow-2xl overflow-hidden my-auto"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="px-6 py-4 border-b border-stone-200 bg-[#FAF9F6] flex items-center justify-between gap-3">
+            <div className="px-6 py-4 border-b border-stone-200 bg-[#F4F4F5] flex items-center justify-between gap-3">
               <div className="flex items-center gap-2.5">
                 <ShieldPlus className="w-4 h-4 text-pust-900 shrink-0" />
                 <div>
@@ -3056,7 +3056,7 @@ export function AdminUserDirectoryPanel({
                     value={adminName}
                     onChange={(e) => setAdminName(e.target.value)}
                     placeholder="e.g. Md. Tariqul Islam"
-                    className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
                   />
                 </div>
 
@@ -3070,7 +3070,7 @@ export function AdminUserDirectoryPanel({
                     value={adminEmail}
                     onChange={(e) => setAdminEmail(e.target.value)}
                     placeholder="admin.office@pust.ac.bd"
-                    className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
                   />
                 </div>
 
@@ -3085,7 +3085,7 @@ export function AdminUserDirectoryPanel({
                     value={adminId}
                     onChange={(e) => setAdminId(e.target.value)}
                     placeholder="PUST-ADMIN-02"
-                    className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
                   />
                 </div>
 
@@ -3095,7 +3095,7 @@ export function AdminUserDirectoryPanel({
                     type="text"
                     value={adminDesignation}
                     onChange={(e) => setAdminDesignation(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
                   />
                 </div>
 
@@ -3106,7 +3106,7 @@ export function AdminUserDirectoryPanel({
                     required
                     value={adminBuilding}
                     onChange={(e) => setAdminBuilding(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
                   />
                 </div>
 
@@ -3134,7 +3134,7 @@ export function AdminUserDirectoryPanel({
                       value={adminPassword}
                       onChange={(e) => setAdminPassword(e.target.value)}
                       placeholder="Minimum 8 characters"
-                      className="w-full pr-9 pl-3 py-2 font-mono rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                      className="w-full pr-9 pl-3 py-2 font-mono rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
                     />
                     <button
                       type="button"
@@ -3162,7 +3162,7 @@ export function AdminUserDirectoryPanel({
                     value={adminConfirmPassword}
                     onChange={(e) => setAdminConfirmPassword(e.target.value)}
                     placeholder="Re-enter password"
-                    className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
                   />
                 </div>
 
@@ -3171,7 +3171,7 @@ export function AdminUserDirectoryPanel({
                   <select
                     value={adminStatus}
                     onChange={(e) => setAdminStatus(e.target.value as ApprovalStatus)}
-                    className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
                   >
                     <option value="approved">Approved — Immediate Full Admin Login</option>
                     <option value="pending">Pending Review (Login blocked until approved)</option>
@@ -3216,7 +3216,7 @@ export function AdminUserDirectoryPanel({
             className="w-full max-w-2xl bg-white rounded-lg border border-stone-200 shadow-2xl overflow-hidden my-auto"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="px-6 py-4 border-b border-stone-200 bg-[#FAF9F6] flex items-center justify-between gap-3">
+            <div className="px-6 py-4 border-b border-stone-200 bg-[#F4F4F5] flex items-center justify-between gap-3">
               <div>
                 <h3 className="font-serif text-lg font-medium text-slate-950">
                   Edit User Account · {editingUser.name}
@@ -3261,7 +3261,7 @@ export function AdminUserDirectoryPanel({
                     minLength={2}
                     value={editName}
                     onChange={(e) => setEditName(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
                   />
                 </div>
 
@@ -3272,7 +3272,7 @@ export function AdminUserDirectoryPanel({
                     required
                     value={editEmail}
                     onChange={(e) => setEditEmail(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
                   />
                 </div>
 
@@ -3282,7 +3282,7 @@ export function AdminUserDirectoryPanel({
                     value={editRole}
                     disabled={editingUser.id === currentUser.id}
                     onChange={(e) => setEditRole(e.target.value as UserRole)}
-                    className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 disabled:opacity-60 focus:bg-white focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 disabled:opacity-60 focus:bg-white focus:outline-none focus:border-pust-800"
                   >
                     {ALL_ROLES.map((r) => (
                       <option key={r} value={r}>
@@ -3298,7 +3298,7 @@ export function AdminUserDirectoryPanel({
                     value={editStatus}
                     disabled={editingUser.id === currentUser.id}
                     onChange={(e) => setEditStatus(e.target.value as ApprovalStatus)}
-                    className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 disabled:opacity-60 focus:bg-white focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 disabled:opacity-60 focus:bg-white focus:outline-none focus:border-pust-800"
                   >
                     <option value="approved">Approved</option>
                     <option value="pending">Pending</option>
@@ -3319,7 +3319,7 @@ export function AdminUserDirectoryPanel({
                       setEditDeptCode(val);
                       setEditOfficeCode(val);
                     }}
-                    className="w-full px-3 py-2 font-mono uppercase rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 font-mono uppercase rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
                   />
                 </div>
 
@@ -3344,7 +3344,7 @@ export function AdminUserDirectoryPanel({
                         setEditHallAffiliation(found.defaultHallAffiliation);
                       }
                     }}
-                    className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
                   >
                     <option value="">Keep custom ({editOfficeName || editDeptCode})</option>
                     {groupedUnitOptions.map((grp) => (
@@ -3366,7 +3366,7 @@ export function AdminUserDirectoryPanel({
                     value={editDesignation}
                     onChange={(e) => setEditDesignation(e.target.value)}
                     placeholder="Official title / designation"
-                    className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
                   />
                 </div>
 
@@ -3379,7 +3379,7 @@ export function AdminUserDirectoryPanel({
                     required
                     value={editAcademicId}
                     onChange={(e) => setEditAcademicId(e.target.value)}
-                    className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
                   />
                 </div>
 
@@ -3392,7 +3392,7 @@ export function AdminUserDirectoryPanel({
                     required
                     value={editHallAffiliation}
                     onChange={(e) => setEditHallAffiliation(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
                   />
                 </div>
 
@@ -3406,7 +3406,7 @@ export function AdminUserDirectoryPanel({
                       value={editSession}
                       onChange={(e) => setEditSession(e.target.value)}
                       placeholder="e.g. 2024-25"
-                      className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                      className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
                     />
                   </div>
                 )}
@@ -3422,7 +3422,7 @@ export function AdminUserDirectoryPanel({
                         value={editCourses}
                         onChange={(e) => setEditCourses(e.target.value)}
                         placeholder="e.g. CSE-3201, CSE-3203"
-                        className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                        className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
                       />
                     </div>
                     <div>
@@ -3434,7 +3434,7 @@ export function AdminUserDirectoryPanel({
                         value={editSessions}
                         onChange={(e) => setEditSessions(e.target.value)}
                         placeholder="e.g. 2022-23, 2023-24"
-                        className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                        className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
                       />
                     </div>
                   </>
@@ -3478,7 +3478,7 @@ export function AdminUserDirectoryPanel({
             className="w-full max-w-md bg-white rounded-lg border border-stone-200 shadow-2xl overflow-hidden my-auto"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="px-6 py-4 border-b border-stone-200 bg-[#FAF9F6] flex items-center justify-between gap-3">
+            <div className="px-6 py-4 border-b border-stone-200 bg-[#F4F4F5] flex items-center justify-between gap-3">
               <div className="flex items-center gap-2">
                 <KeyRound className="w-4 h-4 text-pust-900" />
                 <h3 className="font-serif text-lg font-medium text-slate-950">Reset Password</h3>
@@ -3544,7 +3544,7 @@ export function AdminUserDirectoryPanel({
                     value={newPassword}
                     onChange={(e) => setNewPassword(e.target.value)}
                     placeholder="Minimum 8 characters"
-                    className="w-full pr-9 pl-3 py-2 font-mono rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                    className="w-full pr-9 pl-3 py-2 font-mono rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
                   />
                   <button
                     type="button"
@@ -3608,7 +3608,7 @@ export function AdminUserDirectoryPanel({
             onClick={(e) => e.stopPropagation()}
             className="bg-white rounded-lg border border-stone-200 shadow-2xl w-full max-w-2xl max-h-[85vh] flex flex-col overflow-hidden"
           >
-            <div className="px-6 py-4 border-b border-stone-200 bg-[#FAF9F6] flex items-start justify-between gap-4 shrink-0">
+            <div className="px-6 py-4 border-b border-stone-200 bg-[#F4F4F5] flex items-start justify-between gap-4 shrink-0">
               <div className="flex items-center gap-3 min-w-0">
                 <div className="w-12 h-12 rounded-xl bg-pust-900 text-white flex items-center justify-center font-serif text-base font-semibold shrink-0 overflow-hidden">
                   {previewProfile.member.photoUrl &&
@@ -3646,7 +3646,7 @@ export function AdminUserDirectoryPanel({
             </div>
 
             <div className="p-6 overflow-y-auto space-y-4 text-xs flex-1">
-              <div className="rounded-xl border border-stone-200 bg-[#FAF9F6] px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+              <div className="rounded-xl border border-stone-200 bg-[#F4F4F5] px-4 py-3 flex flex-wrap items-center justify-between gap-2">
                 <span className="font-mono text-[11px] uppercase tracking-wider text-slate-500">
                   Portal Claim Status
                 </span>
@@ -3719,7 +3719,7 @@ export function AdminUserDirectoryPanel({
               )}
             </div>
 
-            <div className="px-6 py-4 border-t border-stone-200 bg-[#FAF9F6] flex items-center justify-between gap-3 shrink-0">
+            <div className="px-6 py-4 border-t border-stone-200 bg-[#F4F4F5] flex items-center justify-between gap-3 shrink-0">
               <button
                 type="button"
                 onClick={() => setPreviewProfile(null)}
@@ -3775,7 +3775,7 @@ export function AdminUserDirectoryPanel({
             onClick={(e) => e.stopPropagation()}
             className="w-full max-w-lg bg-white rounded-lg border border-stone-200 shadow-2xl overflow-hidden my-auto"
           >
-            <div className="px-6 py-4 border-b border-stone-200 bg-[#FAF9F6] flex items-center justify-between gap-3">
+            <div className="px-6 py-4 border-b border-stone-200 bg-[#F4F4F5] flex items-center justify-between gap-3">
               <div className="flex items-center gap-2.5">
                 <Award className="w-4 h-4 text-pust-900 shrink-0" />
                 <div>
@@ -3809,7 +3809,7 @@ export function AdminUserDirectoryPanel({
                   {error}
                 </div>
               )}
-              <div className="rounded-xl border border-stone-200 bg-[#FAF9F6] p-3.5 space-y-2">
+              <div className="rounded-xl border border-stone-200 bg-[#F4F4F5] p-3.5 space-y-2">
                 <div className="flex items-start justify-between gap-2">
                   <div>
                     <p className="text-[11px] font-medium text-slate-500">
@@ -3848,7 +3848,7 @@ export function AdminUserDirectoryPanel({
                     required
                     value={appointEffectiveDate}
                     onChange={(e) => setAppointEffectiveDate(e.target.value)}
-                    className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                    className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
                   />
                 </div>
                 {!appointTarget.department.chairmanSince && (
@@ -3860,7 +3860,7 @@ export function AdminUserDirectoryPanel({
                       type="date"
                       value={appointPreviousStartedAt}
                       onChange={(e) => setAppointPreviousStartedAt(e.target.value)}
-                      className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                      className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
                     />
                   </div>
                 )}
@@ -3876,7 +3876,7 @@ export function AdminUserDirectoryPanel({
                   value={appointNote}
                   onChange={(e) => setAppointNote(e.target.value)}
                   placeholder="e.g. Office Order No. PUST/Reg/2026-114"
-                  className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#F7F7F5] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
+                  className="w-full px-3 py-2 rounded-lg border border-stone-300 bg-[#FAFAFA] text-slate-900 focus:bg-white focus:outline-none focus:border-pust-800"
                 />
               </div>
 

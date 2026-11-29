@@ -359,7 +359,7 @@ export function AssignAdditionalRolesModal({
         </div>
 
         <div className="flex-1 overflow-y-auto p-5 space-y-4 text-xs">
-          <div className="rounded-xl border border-stone-200 bg-[#FAF9F6] px-3.5 py-3 text-slate-700 leading-relaxed space-y-1.5">
+          <div className="rounded-xl border border-stone-200 bg-[#F4F4F5] px-3.5 py-3 text-slate-700 leading-relaxed space-y-1.5">
             <p>
               <strong>Professional model:</strong> one portal identity per teacher. Home
               department and primary role stay fixed. Chairman, hall provost, proctor, student
@@ -403,7 +403,7 @@ export function AssignAdditionalRolesModal({
                 {assignments.map((a) => (
                   <li
                     key={a.id}
-                    className="flex items-start justify-between gap-2 rounded-lg border border-stone-200 bg-[#FAF9F6] px-3 py-2.5"
+                    className="flex items-start justify-between gap-2 rounded-lg border border-stone-200 bg-[#F4F4F5] px-3 py-2.5"
                   >
                     <div className="min-w-0 space-y-0.5">
                       <p className="font-semibold text-slate-900">{a.title}</p>
