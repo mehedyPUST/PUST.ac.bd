@@ -1019,7 +1019,7 @@ export function ExamCommitteeGradesDashboard({
           {error && (
             <div
               role="alert"
-              className={`${PORTAL_ROLE.calloutDanger} p-3 rounded-lg text-xs text-white`}
+              className={`${PORTAL_ROLE.calloutDanger} p-3 rounded-lg text-xs font-medium`}
             >
               {error}
             </div>

@@ -194,18 +194,18 @@ export function OfficeFlowPanel({ user, onOpenTab }: OfficeFlowPanelProps) {
   return (
     <div className="space-y-6">
       {/* Header Banner */}
-      <div className={`${PORTAL_ROLE.banner} rounded-lg p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-2xs`}>
+      <div className={`${PORTAL_ROLE.banner} rounded-xl p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-2xs`}>
         <div className="space-y-1">
-          <p className={`font-mono text-xs uppercase tracking-widest ${PORTAL_ROLE.onDarkMuted} flex items-center gap-1.5 text-left`}>
+          <p className={`font-mono text-xs uppercase tracking-widest ${PORTAL_ROLE.secondary} flex items-center gap-1.5 text-left`}>
             <Workflow className="w-3.5 h-3.5 shrink-0" />
             Automated Cross-Office Orchestration
           </p>
-          <h2 className={`font-serif text-2xl font-medium ${PORTAL_ROLE.onDark}`}>
+          <h2 className={`font-serif text-2xl font-medium ${PORTAL_ROLE.heading}`}>
             {user.role === 'student'
               ? 'Automated Campus Clearance & Service Readiness'
               : 'Automated Office Flow & Batch Queue Center'}
           </h2>
-          <p className={`text-sm ${PORTAL_ROLE.onDarkMuted} max-w-2xl text-left`}>
+          <p className={`text-sm ${PORTAL_ROLE.secondary} max-w-2xl text-left`}>
             {user.role === 'student'
               ? 'Live prerequisite checks across Residential Hall, Central Library, Proctorial Standing, Examinations, and 4-Office Graduation Clearances.'
               : 'Evaluate live inter-office prerequisites, advance eligible approvals in one click, or run an automated sweep across your authorized queues.'}

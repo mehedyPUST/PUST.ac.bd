@@ -237,20 +237,20 @@ export function HallPanel({ user }: HallPanelProps) {
   return (
     <div className="space-y-6">
       {/* Role-Specific Header Banner */}
-      <div className={`${PORTAL_ROLE.banner} rounded-lg shadow-2xs p-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4`}>
+      <div className={`${PORTAL_ROLE.banner} rounded-xl shadow-2xs p-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4`}>
         <div>
-          <p className={`font-mono text-xs uppercase tracking-widest ${PORTAL_ROLE.onDarkMuted}`}>
+          <p className={`font-mono text-xs uppercase tracking-widest ${PORTAL_ROLE.secondary}`}>
             {user.role === 'student'
               ? `Residential Affiliation · ${user.hallAffiliation}`
               : 'Residential Hall Administration & Financial Clearance'}
           </p>
-          <h2 className={`font-serif text-2xl font-medium ${PORTAL_ROLE.onDark} mt-1`}>
+          <h2 className={`font-serif text-2xl font-medium ${PORTAL_ROLE.heading} mt-1`}>
             {user.role === 'student'
               ? 'My Hall Seat Allocation, Vacancies & Financial Dues'
               : 'July 06 Hall & Dormitories — Seats, History & Clearances'}
           </h2>
         </div>
-        <p className={`font-mono text-xs ${PORTAL_ROLE.onDarkMuted} tabular-nums`}>
+        <p className={`font-mono text-xs ${PORTAL_ROLE.secondary} tabular-nums`}>
           {circulars.length} vacancy circular(s) · {pendingApps} pending app(s) · {unclearedDues}{' '}
           uncleared due(s)
         </p>

@@ -43,13 +43,13 @@ export function AdminModeSwitch({
         aria-checked={checked}
         onClick={onToggle}
         title="Toggle inline CMS edit mode (Alt+E)"
-        className={`h-8.5 inline-flex items-center gap-1.5 px-2.5 rounded-md text-xs font-semibold border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+        className={`h-8.5 inline-flex items-center gap-1.5 px-2.5 rounded-lg text-xs font-semibold border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
           checked
-            ? 'bg-amber-500 text-slate-900 border-amber-500'
+            ? 'bg-[var(--app-chip-gold-bg)] text-[var(--app-chip-gold-fg)] border-[var(--app-chip-gold-border)] shadow-2xs'
             : 'portal-chrome-btn'
         }`}
       >
-        {checked ? <Pencil className="w-3.5 h-3.5" /> : <Lock className="w-3.5 h-3.5" />}
+        {checked ? <Pencil className="w-3.5 h-3.5" /> : <Lock className="w-3.5 h-3.5 opacity-75" />}
         <span>{checked ? 'Edit Mode: On' : 'Edit Mode'}</span>
       </button>
     );

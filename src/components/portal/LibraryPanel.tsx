@@ -193,16 +193,16 @@ export function LibraryPanel({ user }: LibraryPanelProps) {
   return (
     <div className="space-y-6">
       {/* Role-Specific Module Banner */}
-      <div className={`${PORTAL_ROLE.banner} rounded-lg shadow-2xs p-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4`}>
+      <div className={`${PORTAL_ROLE.banner} rounded-xl shadow-2xs p-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4`}>
         <div>
-          <p className={`font-mono text-xs uppercase tracking-widest ${PORTAL_ROLE.onDarkMuted}`}>
+          <p className={`font-mono text-xs uppercase tracking-widest ${PORTAL_ROLE.secondary}`}>
             {user.role === 'student'
               ? 'Central Library Membership & Books'
               : user.role === 'chairman'
               ? `Department of ${user.departmentCode} · Chairman Endorsement`
               : 'Central Library Verification & Circulation'}
           </p>
-          <h2 className={`font-serif text-2xl font-medium ${PORTAL_ROLE.onDark} mt-1`}>
+          <h2 className={`font-serif text-2xl font-medium ${PORTAL_ROLE.heading} mt-1`}>
             {user.role === 'student'
               ? 'My Digital Library Card & Borrowing Ledger'
               : user.role === 'chairman'
@@ -210,7 +210,7 @@ export function LibraryPanel({ user }: LibraryPanelProps) {
               : 'Library Clearance, Card Issuance & Borrowing Desk'}
           </h2>
         </div>
-        <p className={`font-mono text-xs ${PORTAL_ROLE.onDarkMuted} tabular-nums`}>
+        <p className={`font-mono text-xs ${PORTAL_ROLE.secondary} tabular-nums`}>
           {user.role === 'chairman'
             ? `${pendingChairmanCount} awaiting seal · ${cards.length} dept cards`
             : user.role === 'library' || user.role === 'admin'

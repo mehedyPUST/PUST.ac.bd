@@ -565,16 +565,16 @@ export function TeacherProfilePanel({
       {error && (
         <div
           role="alert"
-          className={`px-4 py-3 rounded-lg ${PORTAL_ROLE.calloutDanger} text-xs font-medium text-white flex items-center justify-between gap-3`}
+          className={`px-4 py-3 rounded-lg ${PORTAL_ROLE.calloutDanger} text-xs font-medium flex items-center justify-between gap-3`}
         >
           <span className="flex items-center gap-2">
-            <AlertTriangle className="w-4 h-4 text-white shrink-0" />
-            <span className="text-white">{error}</span>
+            <AlertTriangle className="w-4 h-4 shrink-0" />
+            <span>{error}</span>
           </span>
           <button
             type="button"
             onClick={() => setError(null)}
-            className="text-white/80 hover:text-white cursor-pointer shrink-0"
+            className="opacity-80 hover:opacity-100 cursor-pointer shrink-0"
             aria-label="Dismiss error"
           >
             <X className="w-4 h-4" />
@@ -633,14 +633,14 @@ export function TeacherProfilePanel({
       )}
 
       {!pendingRequest && latestFinalizedRequest && latestFinalizedRequest.status === 'rejected' && (
-        <div className={`rounded-lg ${PORTAL_ROLE.calloutDanger} px-5 py-4 flex items-start justify-between gap-3 text-white`}>
+        <div className={`rounded-lg ${PORTAL_ROLE.calloutDanger} px-5 py-4 flex items-start justify-between gap-3`}>
           <div className="flex items-start gap-3">
-            <XCircle className="w-5 h-5 text-white shrink-0 mt-0.5" />
+            <XCircle className="w-5 h-5 shrink-0 mt-0.5" />
             <div className="space-y-0.5">
-              <p className="text-sm font-semibold text-white">
+              <p className="text-sm font-semibold">
                 Previous Profile Request Declined by Administrator
               </p>
-              <p className="text-xs text-white/90">
+              <p className="text-xs opacity-90">
                 Reviewer Note: {latestFinalizedRequest.adminNote || 'No note provided.'} — Click Edit / Update Profile to revise and resubmit.
               </p>
             </div>
@@ -2087,13 +2087,13 @@ export function TeacherProfilePanel({
                   )}
                 </div>
                 <div className="min-w-0">
-                  <p className={`font-mono text-[11px] ${PORTAL_ROLE.onDarkMuted} font-semibold`}>
+                  <p className={`font-mono text-[11px] ${PORTAL_ROLE.secondary} font-semibold`}>
                     {user.departmentCode} · {previewCandidate.groupLabel}
                   </p>
-                  <h3 className={`font-serif text-lg font-medium ${PORTAL_ROLE.onDark} truncate`}>
+                  <h3 className={`font-serif text-lg font-medium ${PORTAL_ROLE.heading} truncate`}>
                     {previewCandidate.member.name}
                   </h3>
-                  <p className={`text-xs ${PORTAL_ROLE.onDarkMuted} truncate`}>
+                  <p className={`text-xs ${PORTAL_ROLE.secondary} truncate`}>
                     {previewCandidate.member.designation}
                   </p>
                 </div>

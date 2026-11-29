@@ -54,7 +54,7 @@ export const PORTAL_ROLE = {
   progressBar: 'portal-progress-bar',
   progressFill: 'portal-progress-fill',
 
-  // Semantic Fill Badges (slate-900 text on 500 semantic fills; white on brand/danger)
+  // Semantic Fill Badges (aligned with active app chip & accent tokens)
   badgeBrand: 'portal-badge-brand',
   badgeTint: 'portal-badge-tint',
   badgeTintStrong: 'portal-badge-tint-strong',
@@ -65,7 +65,7 @@ export const PORTAL_ROLE = {
   badgeMetric: 'portal-badge-metric',
   badgeNeutral: 'portal-badge-neutral',
 
-  // Semantic Left-Border Callouts
+  // Semantic Callout Surfaces (uniform 1px border, theme-aware elevation)
   calloutTint: 'portal-callout-tint',
   calloutDanger: 'portal-callout-danger',
   calloutWarning: 'portal-callout-warning',

@@ -305,13 +305,13 @@ export function AdminFacultyRequestsPanel({
           className={`${PORTAL_ROLE.calloutDanger} px-4 py-3 rounded-lg text-xs font-medium flex items-center justify-between gap-3`}
         >
           <span className="flex items-center gap-2">
-            <AlertTriangle className="w-4 h-4 text-white shrink-0" />
+            <AlertTriangle className="w-4 h-4 shrink-0" />
             <span>{error}</span>
           </span>
           <button
             type="button"
             onClick={() => setError(null)}
-            className="text-white/80 hover:text-white cursor-pointer"
+            className="opacity-80 hover:opacity-100 cursor-pointer"
             aria-label="Dismiss error"
           >
             <X className="w-4 h-4" />
@@ -549,19 +549,19 @@ export function AdminFacultyRequestsPanel({
             className={`${PORTAL_ROLE.modal} rounded-lg w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden`}
           >
             {/* Modal Header */}
-            <div className={`px-6 py-4 ${PORTAL_ROLE.banner} flex items-start justify-between gap-4 shrink-0`}>
+            <div className={`px-6 py-4 border-b ${PORTAL_ROLE.dividerSubtle} ${PORTAL_ROLE.banner} flex items-start justify-between gap-4 shrink-0`}>
               <div className="space-y-0.5 min-w-0">
-                <p className={`font-mono text-[11px] font-semibold ${PORTAL_ROLE.onDarkMuted}`}>
+                <p className={`font-mono text-[11px] font-semibold ${PORTAL_ROLE.secondary}`}>
                   {inspecting.departmentCode} ·{' '}
                   {inspecting.requestType === 'create_new'
                     ? 'New Directory Entry'
                     : 'Claimed Profile Update'}{' '}
                   · Submitted {formatDateTime(inspecting.updatedAt)}
                 </p>
-                <h3 className={`font-serif text-lg sm:text-xl font-medium ${PORTAL_ROLE.onDark} truncate`}>
+                <h3 className={`font-serif text-lg sm:text-xl font-medium ${PORTAL_ROLE.heading} truncate`}>
                   {inspecting.proposedProfile.name} ({inspecting.proposedProfile.designation})
                 </h3>
-                <p className={`text-xs ${PORTAL_ROLE.onDarkMuted}`}>
+                <p className={`text-xs ${PORTAL_ROLE.secondary}`}>
                   Requested by {inspecting.teacherName} ({inspecting.teacherEmail} · ID{' '}
                   {inspecting.teacherAcademicId})
                 </p>
@@ -588,13 +588,13 @@ export function AdminFacultyRequestsPanel({
                   className={`${PORTAL_ROLE.calloutDanger} px-4 py-3 rounded-lg text-xs font-medium flex items-center justify-between gap-3`}
                 >
                   <span className="flex items-center gap-2">
-                    <AlertTriangle className="w-4 h-4 text-white shrink-0" />
+                    <AlertTriangle className="w-4 h-4 shrink-0" />
                     <span>{error}</span>
                   </span>
                   <button
                     type="button"
                     onClick={() => setError(null)}
-                    className="text-white/80 hover:text-white cursor-pointer"
+                    className="opacity-80 hover:opacity-100 cursor-pointer"
                     aria-label="Dismiss error"
                   >
                     <X className="w-4 h-4" />

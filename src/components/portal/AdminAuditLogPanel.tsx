@@ -501,12 +501,12 @@ export function AdminAuditLogPanel() {
             className={`w-full max-w-xl ${PORTAL_ROLE.modal} rounded-lg overflow-hidden`}
             onClick={(e) => e.stopPropagation()}
           >
-            <div className={`px-6 py-4 ${PORTAL_ROLE.banner} flex items-center justify-between gap-3`}>
+            <div className={`px-6 py-4 border-b ${PORTAL_ROLE.dividerSubtle} ${PORTAL_ROLE.banner} flex items-center justify-between gap-3`}>
               <div>
-                <p className={`font-mono text-[11px] uppercase tracking-[0.14em] ${PORTAL_ROLE.onDarkMuted}`}>
+                <p className={`font-mono text-[11px] uppercase tracking-[0.14em] ${PORTAL_ROLE.secondary}`}>
                   Audit Event Inspector
                 </p>
-                <h3 id="audit-detail-title" className={`font-serif text-lg font-medium ${PORTAL_ROLE.onDark}`}>
+                <h3 id="audit-detail-title" className={`font-serif text-lg font-medium ${PORTAL_ROLE.heading}`}>
                   {selectedLog.action}
                 </h3>
               </div>

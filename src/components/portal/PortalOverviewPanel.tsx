@@ -97,10 +97,10 @@ export function PortalOverviewPanel({
 
   return (
     <div className="space-y-3">
-      {/* Band 1: Emerald-900 / 950 Institutional University Banner */}
+      {/* Band 1: Theme-Harmonized Institutional Workspace Banner */}
       <section
         aria-label="Workspace summary banner"
-        className={`rounded-2xl px-5 py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4 ${PORTAL_ROLE.banner}`}
+        className={`rounded-xl px-5 py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4 ${PORTAL_ROLE.banner}`}
       >
         <div className="min-w-0 space-y-1.5">
           <div className={`flex flex-wrap items-center gap-x-2 gap-y-1 text-xs ${PORTAL_ROLE.secondary}`}>
@@ -118,7 +118,7 @@ export function PortalOverviewPanel({
               </>
             )}
             <span aria-hidden="true">·</span>
-            <span className={`px-2 py-0.5 rounded-full font-semibold tabular-nums ${PORTAL_ROLE.badgeUrgent}`}>
+            <span className={`px-2 py-0.5 rounded-md font-semibold tabular-nums ${PORTAL_ROLE.badgeUrgent}`}>
               {targetedNotifications.length} active{' '}
               {targetedNotifications.length === 1 ? 'circular' : 'circulars'}
             </span>
@@ -135,7 +135,7 @@ export function PortalOverviewPanel({
             <button
               type="button"
               onClick={onAddCoAdmin}
-              className={`h-9 inline-flex items-center gap-1.5 px-3.5 rounded-full text-xs font-semibold cursor-pointer whitespace-nowrap shrink-0 ${PORTAL_ROLE.btnPrimary}`}
+              className={`h-9 inline-flex items-center gap-1.5 px-3.5 rounded-lg text-xs font-semibold cursor-pointer whitespace-nowrap shrink-0 ${PORTAL_ROLE.btnPrimary}`}
             >
               <ShieldPlus className="w-3.5 h-3.5" />
               <span>Add Co-Admin</span>
@@ -144,7 +144,7 @@ export function PortalOverviewPanel({
           <button
             type="button"
             onClick={onNavigateVerify}
-            className={`h-9 inline-flex items-center gap-1.5 px-3.5 rounded-full text-xs font-semibold cursor-pointer whitespace-nowrap shrink-0 ${PORTAL_ROLE.chromeBtn}`}
+            className={`h-9 inline-flex items-center gap-1.5 px-3.5 rounded-lg text-xs font-semibold cursor-pointer whitespace-nowrap shrink-0 ${PORTAL_ROLE.chromeBtn}`}
           >
             <ShieldCheck className={`w-3.5 h-3.5 ${PORTAL_ROLE.iconMetric}`} />
             <span>Verify Documents</span>
@@ -186,19 +186,19 @@ export function PortalOverviewPanel({
         </div>
       )}
 
-      {/* Band 2: 4 Calibrated Institutional KPI Stat Cards */}
+      {/* Band 2: 4 Calibrated Institutional KPI Stat Cards (Theme-Harmonized) */}
       <dl className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
         {user.role === 'student' && studentSelf ? (
           <>
-            <div className="rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-3 border border-[var(--app-border)] card-gradient-emerald shadow-sm">
+            <div className={`rounded-xl p-4 sm:p-5 flex flex-col justify-between gap-3 ${PORTAL_ROLE.card}`}>
               <div className="flex items-start justify-between gap-2">
                 <dt className={`text-xs font-medium ${PORTAL_ROLE.secondary}`}>Cumulative CGPA</dt>
-                <span className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 bg-emerald-500 text-white shadow-sm">
+                <span className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${PORTAL_ROLE.badgeTint}`}>
                   <GraduationCap className="w-4 h-4" />
                 </span>
               </div>
               <div>
-                <dd className="font-mono text-2xl sm:text-[28px] font-bold text-emerald-700 dark:text-emerald-300 tabular-nums leading-none">
+                <dd className="font-mono text-2xl sm:text-[28px] font-bold text-[var(--app-accent-text)] tabular-nums leading-none">
                   {studentSelf.cgpa.toFixed(2)}
                 </dd>
                 <p className={`text-xs mt-2 text-left ${PORTAL_ROLE.secondary}`}>
@@ -207,15 +207,15 @@ export function PortalOverviewPanel({
               </div>
             </div>
 
-            <div className="rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-3 border border-[var(--app-border)] card-gradient-lapis shadow-sm">
+            <div className={`rounded-xl p-4 sm:p-5 flex flex-col justify-between gap-3 ${PORTAL_ROLE.card}`}>
               <div className="flex items-start justify-between gap-2">
                 <dt className={`text-xs font-medium ${PORTAL_ROLE.secondary}`}>Current Semester</dt>
-                <span className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 bg-blue-500 text-white shadow-sm">
+                <span className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${PORTAL_ROLE.badgeHonor}`}>
                   <ShieldCheck className="w-4 h-4" />
                 </span>
               </div>
               <div>
-                <dd className="font-mono text-2xl sm:text-[28px] font-bold text-blue-700 dark:text-blue-300 tabular-nums leading-none">
+                <dd className="font-mono text-2xl sm:text-[28px] font-bold text-[var(--app-info-text)] tabular-nums leading-none">
                   Sem {studentSelf.currentSemester}
                 </dd>
                 <p className={`text-xs mt-2 truncate text-left ${PORTAL_ROLE.secondary}`}>
@@ -224,15 +224,15 @@ export function PortalOverviewPanel({
               </div>
             </div>
 
-            <div className="rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-3 border border-[var(--app-border)] card-gradient-gold shadow-sm">
+            <div className={`rounded-xl p-4 sm:p-5 flex flex-col justify-between gap-3 ${PORTAL_ROLE.card}`}>
               <div className="flex items-start justify-between gap-2">
                 <dt className={`text-xs font-medium ${PORTAL_ROLE.secondary}`}>Settled Payments</dt>
-                <span className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 bg-amber-500 text-white shadow-sm">
+                <span className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${PORTAL_ROLE.badgeWarning}`}>
                   <Receipt className="w-4 h-4" />
                 </span>
               </div>
               <div>
-                <dd className="font-mono text-2xl sm:text-[28px] font-bold text-amber-700 dark:text-amber-300 tabular-nums leading-none">
+                <dd className="font-mono text-2xl sm:text-[28px] font-bold text-[var(--app-chip-gold-fg)] tabular-nums leading-none">
                   ৳{totalSettledBdt.toLocaleString('en-US')}
                 </dd>
                 <p className={`text-xs mt-2 tabular-nums text-left ${PORTAL_ROLE.secondary}`}>
@@ -241,15 +241,15 @@ export function PortalOverviewPanel({
               </div>
             </div>
 
-            <div className="rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-3 border border-[var(--app-border)] card-gradient-violet shadow-sm">
+            <div className={`rounded-xl p-4 sm:p-5 flex flex-col justify-between gap-3 ${PORTAL_ROLE.card}`}>
               <div className="flex items-start justify-between gap-2">
                 <dt className={`text-xs font-medium ${PORTAL_ROLE.secondary}`}>Conduct Standing</dt>
-                <span className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 bg-violet-500 text-white shadow-sm">
+                <span className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${PORTAL_ROLE.badgeMetric}`}>
                   <CheckCircle2 className="w-4 h-4" />
                 </span>
               </div>
               <div>
-                <dd className="text-xl sm:text-2xl font-bold leading-none truncate text-violet-800 dark:text-violet-200">
+                <dd className={`text-xl sm:text-2xl font-bold leading-none truncate ${PORTAL_ROLE.heading}`}>
                   {studentSelf.disciplinaryStatus}
                 </dd>
                 <p className={`text-xs mt-2 text-left ${PORTAL_ROLE.secondary}`}>
@@ -260,15 +260,15 @@ export function PortalOverviewPanel({
           </>
         ) : (
           <>
-            <div className="rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-3 border border-[var(--app-border)] card-gradient-emerald shadow-sm">
+            <div className={`rounded-xl p-4 sm:p-5 flex flex-col justify-between gap-3 ${PORTAL_ROLE.card}`}>
               <div className="flex items-start justify-between gap-2">
                 <dt className={`text-xs font-medium ${PORTAL_ROLE.secondary}`}>Visible Student Records</dt>
-                <span className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 bg-emerald-500 text-white shadow-sm">
+                <span className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${PORTAL_ROLE.badgeTint}`}>
                   <Users className="w-4 h-4" />
                 </span>
               </div>
               <div>
-                <dd className="font-mono text-2xl sm:text-[28px] font-bold text-emerald-700 dark:text-emerald-300 tabular-nums leading-none">
+                <dd className="font-mono text-2xl sm:text-[28px] font-bold text-[var(--app-accent-text)] tabular-nums leading-none">
                   {loadingStudents ? '...' : studentsCount.toLocaleString('en-US')}
                 </dd>
                 <p className={`text-xs mt-2 text-left ${PORTAL_ROLE.secondary}`}>
@@ -277,15 +277,15 @@ export function PortalOverviewPanel({
               </div>
             </div>
 
-            <div className="rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-3 border border-[var(--app-border)] card-gradient-rose shadow-sm">
+            <div className={`rounded-xl p-4 sm:p-5 flex flex-col justify-between gap-3 ${PORTAL_ROLE.card}`}>
               <div className="flex items-start justify-between gap-2">
                 <dt className={`text-xs font-medium ${PORTAL_ROLE.secondary}`}>Targeted Circulars</dt>
-                <span className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 bg-orange-500 text-white shadow-sm">
+                <span className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${PORTAL_ROLE.badgeHonor}`}>
                   <Bell className="w-4 h-4" />
                 </span>
               </div>
               <div>
-                <dd className="font-mono text-2xl sm:text-[28px] font-bold text-orange-700 dark:text-orange-300 tabular-nums leading-none">
+                <dd className="font-mono text-2xl sm:text-[28px] font-bold text-[var(--app-info-text)] tabular-nums leading-none">
                   {targetedNotifications.length}
                 </dd>
                 <p className={`text-xs mt-2 text-left ${PORTAL_ROLE.secondary}`}>
@@ -294,15 +294,15 @@ export function PortalOverviewPanel({
               </div>
             </div>
 
-            <div className="rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-3 border border-[var(--app-border)] card-gradient-gold shadow-sm">
+            <div className={`rounded-xl p-4 sm:p-5 flex flex-col justify-between gap-3 ${PORTAL_ROLE.card}`}>
               <div className="flex items-start justify-between gap-2">
                 <dt className={`text-xs font-medium ${PORTAL_ROLE.secondary}`}>Assigned Unit</dt>
-                <span className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 bg-amber-500 text-white shadow-sm">
+                <span className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${PORTAL_ROLE.badgeWarning}`}>
                   <Building2 className="w-4 h-4" />
                 </span>
               </div>
               <div>
-                <dd className={`font-mono text-2xl sm:text-[28px] font-bold leading-none truncate text-amber-800 dark:text-amber-200`}>
+                <dd className="font-mono text-2xl sm:text-[28px] font-bold leading-none truncate text-[var(--app-chip-gold-fg)]">
                   {user.officeCode || user.departmentCode}
                 </dd>
                 <p className={`text-xs mt-2 truncate text-left ${PORTAL_ROLE.secondary}`}>
@@ -311,15 +311,15 @@ export function PortalOverviewPanel({
               </div>
             </div>
 
-            <div className="rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-3 border border-[var(--app-border)] card-gradient-violet shadow-sm">
+            <div className={`rounded-xl p-4 sm:p-5 flex flex-col justify-between gap-3 ${PORTAL_ROLE.card}`}>
               <div className="flex items-start justify-between gap-2">
                 <dt className={`text-xs font-medium ${PORTAL_ROLE.secondary}`}>Workspace Modules</dt>
-                <span className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 bg-violet-500 text-white shadow-sm">
+                <span className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${PORTAL_ROLE.badgeMetric}`}>
                   <LayoutGrid className="w-4 h-4" />
                 </span>
               </div>
               <div>
-                <dd className="font-mono text-2xl sm:text-[28px] font-bold text-violet-700 dark:text-violet-300 tabular-nums leading-none">
+                <dd className={`font-mono text-2xl sm:text-[28px] font-bold tabular-nums leading-none ${PORTAL_ROLE.heading}`}>
                   {quickModules.length}
                 </dd>
                 <p className={`text-xs mt-2 tabular-nums text-left ${PORTAL_ROLE.secondary}`}>
@@ -334,7 +334,7 @@ export function PortalOverviewPanel({
 
       {/* Band 3: Unified 4-Cell Operational Summary Strip */}
       <div
-        className={`rounded-2xl grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[var(--color-border-default)] overflow-hidden ${PORTAL_ROLE.card}`}
+        className={`rounded-xl grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[var(--color-border-default)] overflow-hidden ${PORTAL_ROLE.card}`}
       >
         {/* Cell 1 */}
         <div className="p-4 space-y-2.5">
@@ -448,11 +448,11 @@ export function PortalOverviewPanel({
       </div>
 
       {/* Band 4: Dual Operational Cards */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-2.5 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 items-start">
         {/* Left Operational Card */}
         <section
           aria-label="Workspace actions and modules"
-          className={`rounded-lg overflow-hidden shadow-2xs ${PORTAL_ROLE.card}`}
+          className={`rounded-xl overflow-hidden shadow-2xs ${PORTAL_ROLE.card}`}
         >
           <div className={`px-5 py-4 border-b flex items-center justify-between gap-2 ${PORTAL_ROLE.cardSubtle} ${PORTAL_ROLE.dividerSubtle}`}>
             <h3 className={`text-sm sm:text-base font-bold ${PORTAL_ROLE.heading}`}>
@@ -560,7 +560,7 @@ export function PortalOverviewPanel({
         {/* Right Operational Card */}
         <section
           aria-label="Recent notices and portal records"
-          className={`rounded-lg overflow-hidden shadow-2xs ${PORTAL_ROLE.card}`}
+          className={`rounded-xl overflow-hidden shadow-2xs ${PORTAL_ROLE.card}`}
         >
           <div className={`px-5 py-3.5 border-b flex flex-wrap items-center justify-between gap-3 ${PORTAL_ROLE.cardSubtle} ${PORTAL_ROLE.dividerSubtle}`}>
             <div className="flex items-center gap-2">

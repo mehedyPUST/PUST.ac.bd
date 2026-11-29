@@ -21,7 +21,6 @@ import { getAvailableRoleContexts } from '../lib/roleContext';
 import { pustApi } from '../lib/api';
 import { AdminModeSwitch } from './AdminModeSwitch';
 import { PustCrest } from './PustCrest';
-import { ThemeSwitcher } from './ThemeSwitcher';
 import { usePust } from './PustContext';
 import { AdminAuditLogPanel } from './portal/AdminAuditLogPanel';
 import { AdminCmsPanel } from './portal/AdminCmsPanel';
@@ -653,17 +652,17 @@ export function PortalView({
       ref={workspaceTopRef}
       className={`portal-shell flex-1 w-full transition-colors ${PORTAL_ROLE.canvas}`}
     >
-      <div className="max-w-[1600px] mx-auto px-3 sm:px-4 pb-4 min-h-screen flex flex-col lg:flex-row gap-3 items-stretch">
+      <div className="max-w-[1600px] mx-auto px-3 sm:px-4 lg:pl-[60px] min-[1720px]:pl-4 pb-4 min-h-screen flex flex-col lg:flex-row gap-3 items-stretch">
         {/* Left Sidebar Column (Desktop — Sticky Grid 1 & Grid 3) */}
         <div
           className={`hidden lg:flex flex-col gap-3 shrink-0 transition-all duration-200 lg:sticky lg:top-0 lg:pt-3 lg:pb-3 lg:self-start lg:h-dvh ${
             sidebarCollapsed ? 'w-[56px]' : 'w-[252px]'
           }`}
         >
-          {/* Grid 1: Floating Brand Card (Emerald-950 elevated card) */}
+          {/* Grid 1: Floating Brand Card */}
           <div
             data-portal-grid="user-dashboard"
-            className={`shrink-0 rounded-2xl py-2.5 h-[60px] flex items-center border ${PORTAL_ROLE.card} ${
+            className={`shrink-0 rounded-xl py-2.5 h-[60px] flex items-center border ${PORTAL_ROLE.card} ${
               sidebarCollapsed ? 'justify-center px-1.5' : 'gap-2.5 px-3'
             }`}
           >
@@ -682,11 +681,11 @@ export function PortalView({
             )}
           </div>
 
-          {/* Grid 3: Floating Sidebar Navigation Card (Emerald-900 main nav sidebar) */}
+          {/* Grid 3: Floating Sidebar Navigation Card */}
           <aside
             data-portal-grid="sidebar-links"
             aria-label="Portal workspace navigation"
-            className={`relative flex-1 min-h-0 flex flex-col rounded-2xl border overflow-hidden ${PORTAL_ROLE.chrome}`}
+            className={`relative flex-1 min-h-0 flex flex-col rounded-xl border overflow-hidden ${PORTAL_ROLE.chrome}`}
           >
             {/* Floating Collapse Edge Toggle */}
             <button
@@ -763,11 +762,6 @@ export function PortalView({
                 <nav className="flex-1 min-h-0 overflow-y-auto px-2.5 py-3 space-y-4">
                   {renderNavGroup('Academics & Services', primaryGroupTabs, false)}
                   {renderNavGroup('Governance & Account', secondaryGroupTabs, false)}
-                  <div className="pt-2 px-1 md:hidden space-y-1.5">
-                    <p className={`text-[10px] font-mono uppercase tracking-[0.14em] ${PORTAL_ROLE.onDarkMuted}`}>
-                      Color Theme
-                    </p>
-                  </div>
                 </nav>
 
                 {renderSidebarFooter(false)}
@@ -778,11 +772,11 @@ export function PortalView({
 
         {/* Right Workspace Column */}
         <div className="flex-1 min-w-0 flex flex-col">
-          {/* Grid 2: Sticky Top Header (Emerald-900 chrome) */}
+          {/* Grid 2: Sticky Top Header */}
           <div className="sticky top-0 z-30 pt-2.5 pb-2.5 bg-[var(--color-surface-canvas)]">
             <header
               data-portal-grid="university-name"
-              className={`rounded-lg border px-3.5 sm:px-4 py-2 min-h-[58px] flex items-center justify-between gap-2.5 shadow-2xs ${PORTAL_ROLE.chrome}`}
+              className={`rounded-xl border px-3.5 sm:px-4 py-2 min-h-[58px] flex items-center justify-between gap-2.5 shadow-2xs ${PORTAL_ROLE.chrome}`}
             >
               {/* Left: Mobile Trigger + Breadcrumb */}
               <div className="flex items-center gap-2 min-w-0">
@@ -790,17 +784,19 @@ export function PortalView({
                   type="button"
                   onClick={() => setMobileMenuOpen(true)}
                   aria-label="Open portal navigation menu"
-                  className={`lg:hidden h-8.5 w-8.5 inline-flex items-center justify-center rounded-md cursor-pointer shrink-0 ${PORTAL_ROLE.chromeBtn}`}
+                  className={`lg:hidden h-8.5 w-8.5 inline-flex items-center justify-center rounded-lg cursor-pointer shrink-0 ${PORTAL_ROLE.chromeBtn}`}
                 >
                   <Menu className="w-4 h-4" />
                 </button>
 
                 <nav aria-label="Portal breadcrumb" className="flex items-center gap-2 text-sm min-w-0">
-                  <span className={`font-medium hidden sm:inline whitespace-nowrap ${PORTAL_ROLE.onDarkMuted}`}>
+                  <span className={`font-medium hidden sm:inline whitespace-nowrap ${PORTAL_ROLE.secondary}`}>
                     PUST Portal
                   </span>
-                  <span className="text-white/35 hidden sm:inline">/</span>
-                  <span className={`font-semibold truncate ${PORTAL_ROLE.onDark}`}>
+                  <span aria-hidden="true" className={`${PORTAL_ROLE.secondary} opacity-45 hidden sm:inline`}>
+                    /
+                  </span>
+                  <span className={`font-semibold truncate ${PORTAL_ROLE.heading}`}>
                     {activeTabMeta.label}
                   </span>
                 </nav>
@@ -811,9 +807,9 @@ export function PortalView({
                 <button
                   type="button"
                   onClick={onBackToSite}
-                  className={`h-8.5 inline-flex items-center gap-1.5 px-2.5 rounded-md text-xs font-medium whitespace-nowrap shrink-0 cursor-pointer ${PORTAL_ROLE.chromeBtn}`}
+                  className={`h-8.5 inline-flex items-center gap-1.5 px-2.5 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 cursor-pointer ${PORTAL_ROLE.chromeBtn}`}
                 >
-                  <Home className={`w-3.5 h-3.5 ${PORTAL_ROLE.onDarkMuted}`} />
+                  <Home className={`w-3.5 h-3.5 ${PORTAL_ROLE.secondary}`} />
                   <span>Home</span>
                 </button>
 
@@ -837,7 +833,7 @@ export function PortalView({
                     onClick={() => setNotificationsOpen((v) => !v)}
                     aria-label="Toggle targeted circulars"
                     aria-expanded={notificationsOpen}
-                    className={`relative h-8.5 w-8.5 inline-flex items-center justify-center rounded-md cursor-pointer shrink-0 ${PORTAL_ROLE.chromeBtn}`}
+                    className={`relative h-8.5 w-8.5 inline-flex items-center justify-center rounded-lg cursor-pointer shrink-0 ${PORTAL_ROLE.chromeBtn}`}
                   >
                     <Bell className="w-4 h-4" />
                     {targetedNotifications.length > 0 && (
@@ -848,9 +844,9 @@ export function PortalView({
                   </button>
 
                   {notificationsOpen && (
-                    <div className={`absolute right-0 mt-2 w-80 max-w-[calc(100vw-2rem)] rounded-lg shadow-xl z-40 overflow-hidden ${PORTAL_ROLE.modal}`}>
-                      <div className={`px-4 py-3 border-b flex items-center justify-between ${PORTAL_ROLE.banner}`}>
-                        <p className="text-xs font-bold text-white">
+                    <div className={`absolute right-0 mt-2 w-80 max-w-[calc(100vw-2rem)] rounded-xl shadow-xl z-40 overflow-hidden ${PORTAL_ROLE.modal}`}>
+                      <div className={`px-4 py-3 border-b ${PORTAL_ROLE.dividerSubtle} flex items-center justify-between ${PORTAL_ROLE.banner}`}>
+                        <p className={`text-xs font-bold ${PORTAL_ROLE.heading}`}>
                           Targeted Circulars
                         </p>
                         <span className={`font-mono text-[11px] font-bold px-2 py-0.5 rounded tabular-nums ${PORTAL_ROLE.badgeUrgent}`}>

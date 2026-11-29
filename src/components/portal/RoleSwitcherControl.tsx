@@ -55,13 +55,13 @@ export function RoleSwitcherControl({
 
   if (variant === 'sidebar') {
     return (
-      <div ref={containerRef} className="pt-2 border-t border-white/15 space-y-1.5">
+      <div ref={containerRef} className={`pt-2 border-t ${PORTAL_ROLE.dividerSubtle} space-y-1.5`}>
         <button
           type="button"
           disabled={disabled || switching}
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
-          className={`w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-md text-left cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed ${PORTAL_ROLE.chromeBtn}`}
+          className={`w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg text-left cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed ${PORTAL_ROLE.chromeBtn}`}
         >
           <span className="flex items-center gap-2 min-w-0">
             {switching ? (
@@ -70,16 +70,16 @@ export function RoleSwitcherControl({
               <ArrowLeftRight className={`w-3.5 h-3.5 shrink-0 ${PORTAL_ROLE.iconBrand}`} />
             )}
             <span className="min-w-0">
-              <span className={`block text-[10px] font-mono uppercase tracking-wider text-left ${PORTAL_ROLE.onDarkMuted}`}>
+              <span className={`block text-[10px] font-mono uppercase tracking-wider text-left ${PORTAL_ROLE.secondary}`}>
                 Switch Role ({contexts.length})
               </span>
-              <span className={`block text-xs font-semibold truncate text-left ${PORTAL_ROLE.onDark}`}>
+              <span className={`block text-xs font-semibold truncate text-left ${PORTAL_ROLE.heading}`}>
                 {active.title}
               </span>
             </span>
           </span>
           <ChevronDown
-            className={`w-3.5 h-3.5 shrink-0 transition-transform ${PORTAL_ROLE.onDarkMuted} ${
+            className={`w-3.5 h-3.5 shrink-0 transition-transform ${PORTAL_ROLE.secondary} ${
               open ? 'rotate-180' : ''
             }`}
           />
@@ -131,7 +131,7 @@ export function RoleSwitcherControl({
         aria-haspopup="listbox"
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
-        className={`h-8.5 inline-flex items-center gap-1.5 px-2.5 rounded-md text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed ${PORTAL_ROLE.chromeBtn}`}
+        className={`h-8.5 inline-flex items-center gap-1.5 px-2.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed ${PORTAL_ROLE.chromeBtn}`}
       >
         {switching ? (
           <RefreshCw className={`w-3.5 h-3.5 animate-spin ${PORTAL_ROLE.iconBrand}`} />
@@ -140,7 +140,7 @@ export function RoleSwitcherControl({
         )}
         <span>Switch Role</span>
         <ChevronDown
-          className={`w-3.5 h-3.5 transition-transform ${PORTAL_ROLE.onDarkMuted} ${
+          className={`w-3.5 h-3.5 transition-transform ${PORTAL_ROLE.secondary} ${
             open ? 'rotate-180' : ''
           }`}
         />

@@ -243,8 +243,8 @@ export function DigitalDocumentModal({ doc, onClose, onOpenVerify }: DigitalDocu
         onClick={(e) => e.stopPropagation()}
       >
         {/* Toolbar hidden when printing */}
-        <div className={`print:hidden px-6 py-3.5 border-b flex flex-wrap items-center justify-between gap-2 ${PORTAL_ROLE.banner}`}>
-          <div className="flex items-center gap-2 text-xs font-medium text-white">
+        <div className={`print:hidden px-6 py-3.5 border-b ${PORTAL_ROLE.dividerSubtle} flex flex-wrap items-center justify-between gap-2 ${PORTAL_ROLE.banner}`}>
+          <div className={`flex items-center gap-2 text-xs font-medium ${PORTAL_ROLE.heading}`}>
             <ShieldCheck className={`w-4 h-4 ${PORTAL_ROLE.iconMetric}`} />
             <span>Official Verified Digital Record</span>
           </div>

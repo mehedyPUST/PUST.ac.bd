@@ -148,7 +148,7 @@ export function AccountSecurityPasswordCard({
           role="alert"
           className={`mx-5 sm:mx-6 mt-4 px-4 py-3 rounded-lg text-xs font-medium flex items-center gap-2 ${PORTAL_ROLE.calloutDanger}`}
         >
-          <AlertTriangle className="w-4 h-4 text-white shrink-0" />
+          <AlertTriangle className="w-4 h-4 shrink-0" />
           <span>{error}</span>
         </div>
       )}

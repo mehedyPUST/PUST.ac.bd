@@ -246,15 +246,15 @@ export function CertificatePanel({ user }: CertificatePanelProps) {
       {/* Role-Specific Banner Card */}
       <div className={`${PORTAL_ROLE.banner} rounded-lg shadow-2xs p-6 flex flex-wrap items-center justify-between gap-4`}>
         <div className="space-y-1">
-          <p className={`font-mono text-[11px] font-semibold uppercase tracking-[0.14em] ${PORTAL_ROLE.onDarkMuted}`}>
+          <p className={`font-mono text-[11px] font-semibold uppercase tracking-[0.14em] ${PORTAL_ROLE.secondary}`}>
             {user.role === 'student'
               ? 'Student Graduation Workflow'
               : myOfficeRole
               ? `Clearance Authority · ${myOfficeRole.toUpperCase()} Office`
               : 'Central Admin Final Issuance'}
           </p>
-          <h2 className={`font-serif text-2xl font-medium ${PORTAL_ROLE.onDark}`}>{headerTitle}</h2>
-          <p className={`text-xs ${PORTAL_ROLE.onDarkMuted} max-w-2xl`}>{headerSubtitle}</p>
+          <h2 className={`font-serif text-2xl font-medium ${PORTAL_ROLE.heading}`}>{headerTitle}</h2>
+          <p className={`text-xs ${PORTAL_ROLE.secondary} max-w-2xl`}>{headerSubtitle}</p>
         </div>
         <div className="flex flex-wrap items-center gap-3 text-xs font-mono tabular-nums">
           <div className={`${PORTAL_ROLE.badgeWarning} px-3.5 py-2 rounded-xl`}>

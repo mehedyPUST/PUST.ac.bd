@@ -1325,7 +1325,7 @@ export function AdminUserDirectoryPanel({
               <button
                 type="button"
                 onClick={() => setError(null)}
-                className="text-white/90 hover:text-white cursor-pointer"
+                className="opacity-80 hover:opacity-100 cursor-pointer"
                 aria-label="Dismiss error"
               >
                 <X className="w-4 h-4" />

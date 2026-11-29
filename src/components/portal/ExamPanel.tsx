@@ -1805,7 +1805,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                               </span>
                               <span
                                 className={`block text-[11px] truncate ${
-                                  checked ? 'text-white/85' : PORTAL_ROLE.secondary
+                                  checked ? 'opacity-80' : PORTAL_ROLE.secondary
                                 }`}
                               >
                                 {c.title}
@@ -2094,7 +2094,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                             {active ? '✓ ' : ''}
                             {f.name}
                           </span>
-                          <span className={`text-[11px] ${active ? 'text-white/85' : PORTAL_ROLE.secondary}`}>
+                          <span className={`text-[11px] ${active ? 'opacity-80' : PORTAL_ROLE.secondary}`}>
                             {f.designation || f.role}
                           </span>
                         </button>
@@ -2510,7 +2510,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                             </span>
                             <span
                               className={`block text-[11px] truncate ${
-                                active ? 'text-white/85' : PORTAL_ROLE.secondary
+                                active ? 'opacity-80' : PORTAL_ROLE.secondary
                               }`}
                             >
                               {c.title}
@@ -2519,7 +2519,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                         </div>
                         <span
                           className={`font-mono text-[11px] tabular-nums shrink-0 ${
-                            active ? 'text-white/90' : PORTAL_ROLE.secondary
+                            active ? 'opacity-90' : PORTAL_ROLE.secondary
                           }`}
                         >
                           {c.credits} Cr

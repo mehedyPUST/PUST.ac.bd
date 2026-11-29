@@ -214,7 +214,7 @@ export function PortalProfilePanel({
                         <span>{ctx.title}</span>
                         <span
                           className={`font-mono text-[10px] ${
-                            isActive ? PORTAL_ROLE.onDarkMuted : PORTAL_ROLE.secondary
+                            isActive ? 'opacity-80' : PORTAL_ROLE.secondary
                           }`}
                         >
                           ({ctx.scopeLabel})

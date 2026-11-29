@@ -438,10 +438,10 @@ html[data-theme="dark"] {
   --app-footer-to: #06080C;
   --app-footer-border: rgba(45, 212, 191, 0.34);
   --app-footer-bottom: rgba(0, 0, 0, 0.72);
-  --app-btn-from: #14B8A6;
-  --app-btn-to: #0D9488;
-  --app-btn-hover-from: #2DD4BF;
-  --app-btn-hover-to: #14B8A6;
+  --app-btn-from: #0F766E;
+  --app-btn-to: #115E59;
+  --app-btn-hover-from: #0D9488;
+  --app-btn-hover-to: #0F766E;
   --app-btn-sec-from: #3B82F6;
   --app-btn-sec-to: #2563EB;
   --app-btn-sec-hover-from: #60A5FA;
@@ -1020,7 +1020,7 @@ html[data-theme] .portal-shell {
   --color-surface-tint-strong: var(--app-chip-primary-border);
   --color-surface-chrome: var(--app-header-from);
   --color-surface-hero: var(--app-footer-from);
-  --color-surface-hero-gradient: linear-gradient(160deg, var(--app-header-from) 0%, var(--app-header-via) 48%, var(--app-header-to) 100%);
+  --color-surface-hero-gradient: linear-gradient(155deg, var(--app-header-from) 0%, var(--app-header-via) 100%);
   --color-surface-banner-gradient: linear-gradient(120deg, var(--app-header-from) 0%, var(--app-header-via) 50%, var(--app-header-to) 100%);
 
   --color-border-default: var(--app-border);
@@ -1032,7 +1032,7 @@ html[data-theme] .portal-shell {
   --color-text-body: var(--app-text-secondary);
   --color-text-secondary: var(--app-text-muted);
   --color-text-on-dark: #ffffff;
-  --color-text-on-dark-muted: rgba(255, 255, 255, 0.78);
+  --color-text-on-dark-muted: rgba(255, 255, 255, 0.86);
   --color-text-tint: var(--app-chip-primary-fg);
   --color-link: var(--app-accent-text);
   --color-link-hover: var(--app-accent-hover);
@@ -1075,18 +1075,10 @@ html[data-theme="dark"] .portal-shell {
   color: var(--color-text-primary);
 }
 
-.portal-shell .portal-banner h1,
-.portal-shell .portal-banner h2,
-.portal-shell .portal-banner h3,
-.portal-shell .portal-banner h4,
 .portal-shell .portal-hero-card h1,
 .portal-shell .portal-hero-card h2,
 .portal-shell .portal-hero-card h3,
-.portal-shell .portal-hero-card h4,
-.portal-shell .portal-chrome h1,
-.portal-shell .portal-chrome h2,
-.portal-shell .portal-chrome h3,
-.portal-shell .portal-chrome h4 {
+.portal-shell .portal-hero-card h4 {
   color: var(--color-text-on-dark);
 }
 
@@ -1242,7 +1234,7 @@ html[data-theme="dark"] .portal-shell {
   background-color: var(--color-surface-subtle);
   color: var(--color-text-primary);
   border: 1px solid var(--color-border-default);
-  border-radius: 999px;
+  border-radius: 0.55rem;
   transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
 }
 
@@ -1457,7 +1449,7 @@ html[data-theme="dark"] .portal-shell {
 /* Semantic Fill Badges (harmonized with main web theme chips) */
 .portal-badge-brand {
   background-color: var(--color-action-primary);
-  color: #ffffff;
+  color: var(--app-accent-ink);
 }
 
 .portal-badge-tint {
@@ -1511,8 +1503,8 @@ html[data-theme="dark"] .portal-shell {
 /* Semantic Callouts — uniform borders (no one-sided accent bar) */
 .portal-callout-tint {
   background: var(--app-card-grad);
-  color: var(--app-chip-primary-fg);
-  border: 1px solid var(--app-border);
+  color: var(--color-text-primary);
+  border: 1px solid var(--app-accent-border);
   border-radius: 0.85rem;
   box-shadow: var(--app-shadow);
 }
