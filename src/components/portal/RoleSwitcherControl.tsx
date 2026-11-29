@@ -138,7 +138,8 @@ export function RoleSwitcherControl({
         ) : (
           <ArrowLeftRight className={`w-3.5 h-3.5 ${PORTAL_ROLE.iconBrand}`} />
         )}
-        <span>Switch Role</span>
+        <span className="hidden sm:inline">Switch Role</span>
+        <span className="sm:hidden">Role</span>
         <ChevronDown
           className={`w-3.5 h-3.5 transition-transform ${PORTAL_ROLE.secondary} ${
             open ? 'rotate-180' : ''

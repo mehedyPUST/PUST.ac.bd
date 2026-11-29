@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import {
   BookOpen,
   Calendar,
@@ -519,9 +520,14 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
       setFeedback(
         `Loaded ${payload.rows.length} reviewed course grade(s) for Academic ID ${trimmedId} (Semester ${targetSem}) into the SGPA Gradebook.`
       );
-      document
-        .getElementById('gradebook-builder-section')
-        ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setExamTab('results');
+      if (typeof window !== 'undefined') {
+        window.requestAnimationFrame(() => {
+          document
+            .getElementById('gradebook-builder-section')
+            ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      }
     },
     []
   );
@@ -1114,63 +1120,174 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
     [user.assignedCourses]
   );
 
+  type ExamWorkspaceTab =
+    | 'courses'
+    | 'committees'
+    | 'admits'
+    | 'raw-grades'
+    | 'results'
+    | 'form-fillup';
+
+  const prefersReducedMotion = useReducedMotion();
+
+  const examTabs = useMemo(() => {
+    const list: Array<{ id: ExamWorkspaceTab; label: string; count?: number }> = [];
+    if (user.role === 'student') {
+      list.push(
+        { id: 'form-fillup', label: 'Form Fill-up & Courses', count: circulars.length },
+        { id: 'admits', label: 'Registrations & Admits', count: applications.length },
+        { id: 'results', label: 'My Results', count: publishedResults.length }
+      );
+    } else if (user.role === 'chairman' || user.role === 'admin') {
+      list.push(
+        { id: 'courses', label: 'Courses & Faculty', count: deptCourses.length },
+        { id: 'committees', label: 'Committees & Circulars', count: committees.length },
+        { id: 'admits', label: 'Registrations & Admits', count: pendingVerifyCount },
+        { id: 'raw-grades', label: 'Raw Grades' },
+        { id: 'results', label: 'Gradebook & Results', count: pendingResults.length }
+      );
+    } else if (canEnterMarks) {
+      list.push({
+        id: 'courses',
+        label: myActiveCommittees.length > 0 ? 'Committees & Courses' : 'Courses & Circulars',
+        count: deptCourses.length,
+      });
+      if (canArrangeExams) {
+        list.push({
+          id: 'committees',
+          label: 'Arrange Exam & Admits',
+          count: pendingVerifyCount > 0 ? pendingVerifyCount : applications.length,
+        });
+      }
+      list.push(
+        { id: 'raw-grades', label: 'Raw Grades' },
+        { id: 'results', label: 'Gradebook & Results', count: pendingResults.length }
+      );
+    } else {
+      list.push(
+        { id: 'admits', label: 'Exam Registrations', count: applications.length },
+        { id: 'results', label: 'Published Results', count: publishedResults.length }
+      );
+    }
+    return list;
+  }, [
+    user.role,
+    circulars.length,
+    applications.length,
+    publishedResults.length,
+    deptCourses.length,
+    committees.length,
+    pendingVerifyCount,
+    pendingResults.length,
+    canEnterMarks,
+    canArrangeExams,
+    myActiveCommittees.length,
+  ]);
+
+  const [examTab, setExamTab] = useState<ExamWorkspaceTab>(() =>
+    user.role === 'student'
+      ? 'form-fillup'
+      : user.role === 'chairman' || user.role === 'admin' || canEnterMarks
+      ? 'courses'
+      : 'admits'
+  );
+  const examTabBarRef = useRef<HTMLDivElement | null>(null);
+  const examTabBtnRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+
+  useEffect(() => {
+    if (!examTabs.some((t) => t.id === examTab) && examTabs.length > 0) {
+      setExamTab(examTabs[0].id);
+    }
+  }, [examTabs, examTab]);
+
+  useEffect(() => {
+    const container = examTabBarRef.current;
+    const btn = examTabBtnRefs.current[examTab];
+    if (!container || !btn) return;
+    const targetLeft = btn.offsetLeft - (container.clientWidth - btn.offsetWidth) / 2;
+    container.scrollTo({
+      left: Math.max(0, targetLeft),
+      behavior: prefersReducedMotion ? 'auto' : 'smooth',
+    });
+  }, [examTab, prefersReducedMotion]);
+
   return (
     <div className="space-y-6">
-      {/* Role-Specific Module Header */}
-      <div className={`${PORTAL_ROLE.card} rounded-lg shadow-2xs p-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4`}>
-        <div>
-          <p className={`font-mono text-[11px] font-semibold uppercase tracking-[0.14em] ${PORTAL_ROLE.secondary}`}>
-            {user.role === 'student'
-              ? 'Controller of Examinations · Student Desk'
-              : user.role === 'teacher'
-              ? `Department of ${user.departmentCode} · Gradebook & Exam Desk`
-              : 'Examinations, Hall Dues Clearance & Results'}
-          </p>
-          <h2 className={`font-serif text-2xl font-medium ${PORTAL_ROLE.heading} mt-1`}>
-            {user.role === 'student'
-              ? 'Exam Form Fill-up, Admit Cards & My SGPA Results'
-              : user.role === 'teacher'
-              ? `${user.departmentCode} Courses, Circulars & Marksheet Submission`
-              : 'Exam Form Fill-up, Admit Cards & SGPA Publishing'}
-          </h2>
+      {/* Role-Specific Module Header & Segmented Workspace Navigation */}
+      <div className={`${PORTAL_ROLE.card} rounded-xl shadow-2xs p-5 sm:p-6 space-y-4`}>
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <p className={`font-mono text-[11px] font-semibold uppercase tracking-[0.14em] ${PORTAL_ROLE.secondary}`}>
+              {user.role === 'student'
+                ? 'Controller of Examinations · Student Desk'
+                : user.role === 'teacher'
+                ? `Department of ${user.departmentCode} · Gradebook & Exam Desk`
+                : 'Examinations, Hall Dues Clearance & Results'}
+            </p>
+            <h2 className={`font-serif text-xl sm:text-2xl font-medium ${PORTAL_ROLE.heading} mt-1`}>
+              {user.role === 'student'
+                ? 'Exam Form Fill-up, Admit Cards & My SGPA Results'
+                : user.role === 'teacher'
+                ? `${user.departmentCode} Courses, Circulars & Marksheet Submission`
+                : 'Exam Form Fill-up, Admit Cards & SGPA Publishing'}
+            </h2>
+          </div>
+          {myActiveCommittees.length > 0 && (
+            <span className={`font-mono text-[11px] font-semibold px-2.5 py-1 rounded-lg self-start sm:self-auto ${PORTAL_ROLE.badgeHonor} tabular-nums`}>
+              {myActiveCommittees.length} Active Committee{myActiveCommittees.length > 1 ? 's' : ''}
+            </span>
+          )}
         </div>
-        <div className="flex flex-wrap items-center gap-3 text-xs font-mono tabular-nums">
-          {(user.role === 'chairman' || user.role === 'admin') && (
-            <>
-              <div className={`px-3.5 py-2 rounded-xl ${PORTAL_ROLE.calloutWarning}`}>
-                <span className={`block text-[10px] uppercase tracking-wider ${PORTAL_ROLE.secondary}`}>
-                  Admit Queue
+
+        <div
+          ref={examTabBarRef}
+          role="tablist"
+          aria-label="Examination workspace sections"
+          className={`flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap items-center gap-1.5 p-1.5 rounded-xl border ${PORTAL_ROLE.divider} bg-[var(--app-surface-2)]`}
+        >
+          {examTabs.map((tab) => {
+            const active = examTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                ref={(el) => {
+                  examTabBtnRefs.current[tab.id] = el;
+                }}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setExamTab(tab.id)}
+                className={`relative px-3.5 py-2 text-xs font-medium rounded-lg whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
+                  active ? 'text-[var(--app-surface)]' : `${PORTAL_ROLE.body} hover:text-[var(--app-heading)]`
+                }`}
+              >
+                {active && (
+                  <motion.span
+                    layoutId="exam-workspace-tab-pill"
+                    transition={
+                      prefersReducedMotion
+                        ? { duration: 0 }
+                        : { type: 'spring', stiffness: 460, damping: 36 }
+                    }
+                    className={`absolute inset-0 rounded-lg ${PORTAL_ROLE.btnPrimary} shadow-xs`}
+                    aria-hidden="true"
+                  />
+                )}
+                <span className="relative z-10 inline-flex items-center gap-1.5 tabular-nums">
+                  <span>{tab.label}</span>
+                  {typeof tab.count === 'number' && (
+                    <span
+                      className={`font-mono text-[11px] ${
+                        active ? 'opacity-85' : PORTAL_ROLE.secondary
+                      }`}
+                    >
+                      ({tab.count})
+                    </span>
+                  )}
                 </span>
-                <span className={`text-base font-semibold ${PORTAL_ROLE.heading}`}>{pendingVerifyCount}</span>
-              </div>
-              <div className={`px-3.5 py-2 rounded-xl ${PORTAL_ROLE.calloutHonor}`}>
-                <span className={`block text-[10px] uppercase tracking-wider ${PORTAL_ROLE.secondary}`}>
-                  Pending Results
-                </span>
-                <span className={`text-base font-semibold ${PORTAL_ROLE.heading}`}>
-                  {pendingResults.length}
-                </span>
-              </div>
-            </>
-          )}
-          {user.role === 'teacher' && (
-            <div className={`px-3.5 py-2 rounded-xl ${PORTAL_ROLE.calloutMetric}`}>
-              <span className={`block text-[10px] uppercase tracking-wider ${PORTAL_ROLE.secondary}`}>
-                Dept Courses
-              </span>
-              <span className={`text-base font-semibold ${PORTAL_ROLE.heading}`}>{deptCourses.length}</span>
-            </div>
-          )}
-          {user.role === 'student' && (
-            <div className={`px-3.5 py-2 rounded-xl ${PORTAL_ROLE.calloutMetric}`}>
-              <span className={`block text-[10px] uppercase tracking-wider ${PORTAL_ROLE.secondary}`}>
-                Forms · Results
-              </span>
-              <span className={`text-base font-semibold ${PORTAL_ROLE.heading}`}>
-                {applications.length} · {publishedResults.length}
-              </span>
-            </div>
-          )}
+              </button>
+            );
+          })}
         </div>
       </div>
 
@@ -1185,8 +1302,17 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
         </div>
       )}
 
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.div
+          key={examTab}
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 6 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={prefersReducedMotion ? undefined : { opacity: 0, y: -4 }}
+          transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.16, ease: 'easeOut' }}
+          className="space-y-6"
+        >
       {/* Active Exam Committee Appointments (Visible for appointed faculty operators & teachers) */}
-      {(user.role === 'teacher' || isCommitteeOperator) && (
+      {examTab === 'courses' && (user.role === 'teacher' || isCommitteeOperator) && (
         <div className="space-y-6">
           {myActiveCommittees.length > 0 && (
             <div className={`${PORTAL_ROLE.card} rounded-lg p-6 space-y-4 shadow-2xs`}>
@@ -1201,7 +1327,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                   </h3>
                 </div>
                 <span className={`font-mono text-xs ${PORTAL_ROLE.secondary}`}>
-                  Arrange exam schedules below &amp; calculate/forward results to Chairman or Admin Office
+                  Arrange exam schedules &amp; scrutinize raw grades from your appointed term
                 </span>
               </div>
 
@@ -1239,14 +1365,17 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                       <div className="mt-3 flex flex-wrap gap-2">
                         <button
                           type="button"
-                          onClick={() => setActiveCommitteeIdForArrange(cm.id)}
+                          onClick={() => {
+                            setActiveCommitteeIdForArrange(cm.id);
+                            setExamTab('committees');
+                          }}
                           className={`px-3 py-1.5 text-xs rounded-lg cursor-pointer whitespace-nowrap shrink-0 transition-colors ${
                             isSelected
                               ? PORTAL_ROLE.btnPrimary
                               : PORTAL_ROLE.btnNeutral
                           }`}
                         >
-                          {isSelected ? 'Active for Exam Arrangement' : 'Select Term to Arrange'}
+                          {isSelected ? 'Arrange Exam (Selected)' : 'Arrange Term Exam'}
                         </button>
                         <button
                           type="button"
@@ -1254,9 +1383,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                             setRawGradesTermKey(
                               `${cm.departmentCode.toUpperCase()}::${cm.session}::${cm.semester}`
                             );
-                            document
-                              .getElementById('exam-committee-raw-grades-dashboard')
-                              ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                            setExamTab('raw-grades');
                           }}
                           className={`px-3 py-1.5 text-xs rounded-lg cursor-pointer whitespace-nowrap shrink-0 transition-colors ${PORTAL_ROLE.btnNeutral}`}
                         >
@@ -1358,7 +1485,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
       )}
 
       {/* Student: Department Courses for Your Session & Semester + Exam Form Fill-up */}
-      {user.role === 'student' && (
+      {examTab === 'form-fillup' && user.role === 'student' && (
         <div className="space-y-6">
           <div className={`${PORTAL_ROLE.card} rounded-lg p-6 space-y-4 shadow-2xs`}>
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -1515,7 +1642,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
       )}
 
       {/* Chairman / Admin: 1) Add Course & Assign Courses to Faculty Members */}
-      {(user.role === 'chairman' || user.role === 'admin') && (
+      {examTab === 'courses' && (user.role === 'chairman' || user.role === 'admin') && (
         <div className="space-y-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             <form
@@ -1886,68 +2013,120 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
             {filteredCatalogCourses.length === 0 ? (
               <p className={`text-xs ${PORTAL_ROLE.secondary}`}>No courses match the selected filter.</p>
             ) : (
-              <div className={`overflow-x-auto rounded-xl border ${PORTAL_ROLE.divider}`}>
-                <table className="w-full text-left border-collapse text-xs">
-                  <thead>
-                    <tr className={`${PORTAL_ROLE.tableHead} font-mono text-[11px] uppercase tracking-wider`}>
-                      <th className="px-3 py-2.5">Code</th>
-                      <th className="px-3 py-2.5">Title</th>
-                      <th className="px-3 py-2.5">Session · Sem</th>
-                      <th className="px-3 py-2.5">Credits</th>
-                      <th className="px-3 py-2.5">Assigned Faculty</th>
-                      <th className="px-3 py-2.5 text-right">Remove</th>
-                    </tr>
-                  </thead>
-                  <tbody className={`divide-y ${PORTAL_ROLE.divider}`}>
-                    {filteredCatalogCourses.map((c) => (
-                      <tr key={c.id} className={PORTAL_ROLE.row}>
-                        <td className="px-3 py-2.5 whitespace-nowrap">
-                          <span className={`font-mono font-semibold px-2 py-0.5 rounded ${PORTAL_ROLE.badgeTint}`}>
+              <>
+                <div className={`hidden md:block overflow-x-auto rounded-xl border ${PORTAL_ROLE.divider}`}>
+                  <table className="w-full text-left border-collapse text-xs">
+                    <thead>
+                      <tr className={`${PORTAL_ROLE.tableHead} font-mono text-[11px] uppercase tracking-wider`}>
+                        <th className="px-3 py-2.5">Code</th>
+                        <th className="px-3 py-2.5">Title</th>
+                        <th className="px-3 py-2.5">Session · Sem</th>
+                        <th className="px-3 py-2.5">Credits</th>
+                        <th className="px-3 py-2.5">Assigned Faculty</th>
+                        <th className="px-3 py-2.5 text-right">Remove</th>
+                      </tr>
+                    </thead>
+                    <tbody className={`divide-y ${PORTAL_ROLE.divider}`}>
+                      {filteredCatalogCourses.map((c) => (
+                        <tr key={c.id} className={PORTAL_ROLE.row}>
+                          <td className="px-3 py-2.5 whitespace-nowrap">
+                            <span className={`font-mono font-semibold px-2 py-0.5 rounded ${PORTAL_ROLE.badgeTint}`}>
+                              {c.code}
+                            </span>
+                          </td>
+                          <td className={`px-3 py-2.5 ${PORTAL_ROLE.heading} font-medium`}>{c.title}</td>
+                          <td className={`px-3 py-2.5 font-mono ${PORTAL_ROLE.secondary} whitespace-nowrap tabular-nums`}>
+                            {c.session} · Sem {c.semester}
+                          </td>
+                          <td className={`px-3 py-2.5 font-mono ${PORTAL_ROLE.body} tabular-nums`}>
+                            {c.credits}
+                          </td>
+                          <td className="px-3 py-2.5">
+                            <select
+                              value={c.teacherUserId || ''}
+                              disabled={busyCourseId === c.id}
+                              onChange={(e) => handleQuickAssignCourseTeacher(c, e.target.value)}
+                              className={`w-full min-w-[180px] px-2.5 py-1.5 text-xs ${PORTAL_ROLE.input}`}
+                            >
+                              <option value="">Unassigned</option>
+                              {scopedDeptFaculty.map((f) => (
+                                <option key={f.id} value={f.id}>
+                                  {f.name}
+                                </option>
+                              ))}
+                            </select>
+                          </td>
+                          <td className="px-3 py-2.5 text-right">
+                            <button
+                              type="button"
+                              disabled={busyCourseId === c.id}
+                              onClick={() => handleDeleteCourse(c)}
+                              aria-label={`Remove ${c.code}`}
+                              className={`p-1.5 rounded-lg ${PORTAL_ROLE.btnDanger} disabled:opacity-40 cursor-pointer`}
+                            >
+                              <Trash2 className="w-3.5 h-3.5" />
+                            </button>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+
+                <div className={`md:hidden divide-y ${PORTAL_ROLE.divider} rounded-xl border ${PORTAL_ROLE.divider} overflow-hidden`}>
+                  {filteredCatalogCourses.map((c) => (
+                    <div key={c.id} className={`p-3.5 space-y-2.5 ${PORTAL_ROLE.row}`}>
+                      <div className="flex items-center justify-between gap-2 text-xs">
+                        <div className="flex items-center gap-2 min-w-0">
+                          <span className={`font-mono font-semibold px-2 py-0.5 rounded shrink-0 ${PORTAL_ROLE.badgeTint}`}>
                             {c.code}
                           </span>
-                        </td>
-                        <td className={`px-3 py-2.5 ${PORTAL_ROLE.heading} font-medium`}>{c.title}</td>
-                        <td className={`px-3 py-2.5 font-mono ${PORTAL_ROLE.secondary} whitespace-nowrap tabular-nums`}>
-                          {c.session} · Sem {c.semester}
-                        </td>
-                        <td className={`px-3 py-2.5 font-mono ${PORTAL_ROLE.body} tabular-nums`}>
-                          {c.credits}
-                        </td>
-                        <td className="px-3 py-2.5">
-                          <select
-                            value={c.teacherUserId || ''}
-                            disabled={busyCourseId === c.id}
-                            onChange={(e) => handleQuickAssignCourseTeacher(c, e.target.value)}
-                            className={`w-full min-w-[180px] px-2.5 py-1.5 text-xs ${PORTAL_ROLE.input}`}
-                          >
-                            <option value="">Unassigned</option>
-                            {scopedDeptFaculty.map((f) => (
-                              <option key={f.id} value={f.id}>
-                                {f.name}
-                              </option>
-                            ))}
-                          </select>
-                        </td>
-                        <td className="px-3 py-2.5 text-right">
-                          <button
-                            type="button"
-                            disabled={busyCourseId === c.id}
-                            onClick={() => handleDeleteCourse(c)}
-                            aria-label={`Remove ${c.code}`}
-                            className={`p-1.5 rounded-lg ${PORTAL_ROLE.btnDanger} disabled:opacity-40 cursor-pointer`}
-                          >
-                            <Trash2 className="w-3.5 h-3.5" />
-                          </button>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+                          <span className={`font-mono ${PORTAL_ROLE.secondary} truncate tabular-nums`}>
+                            {c.session} · Sem {c.semester}
+                          </span>
+                        </div>
+                        <span className={`font-mono font-semibold ${PORTAL_ROLE.body} shrink-0 tabular-nums`}>
+                          {c.credits} Cr
+                        </span>
+                      </div>
+                      <p className={`text-sm font-medium ${PORTAL_ROLE.heading} leading-snug`}>{c.title}</p>
+                      <div className="flex items-center gap-2">
+                        <select
+                          aria-label={`Assign faculty for ${c.code}`}
+                          value={c.teacherUserId || ''}
+                          disabled={busyCourseId === c.id}
+                          onChange={(e) => handleQuickAssignCourseTeacher(c, e.target.value)}
+                          className={`flex-1 min-w-0 px-2.5 py-2 text-xs ${PORTAL_ROLE.input}`}
+                        >
+                          <option value="">Unassigned Faculty</option>
+                          {scopedDeptFaculty.map((f) => (
+                            <option key={f.id} value={f.id}>
+                              {f.name}
+                            </option>
+                          ))}
+                        </select>
+                        <button
+                          type="button"
+                          disabled={busyCourseId === c.id}
+                          onClick={() => handleDeleteCourse(c)}
+                          aria-label={`Remove ${c.code}`}
+                          className={`p-2 rounded-lg ${PORTAL_ROLE.btnDanger} disabled:opacity-40 cursor-pointer shrink-0`}
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </>
             )}
           </div>
+        </div>
+      )}
 
-          {/* 2) Chairman / Admin: Exam Committee Formation (Session + Semester) */}
+      {/* 2) Chairman / Admin: Exam Committee Formation (Session + Semester) */}
+      {examTab === 'committees' && (user.role === 'chairman' || user.role === 'admin') && (
+        <div className="space-y-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             <form
               onSubmit={handleCreateExamCommittee}
@@ -2200,7 +2379,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
       )}
 
       {/* Chairman / Admin / Exam Committee: Arrange Examination & Publish Exam Circular */}
-      {canArrangeExams && (
+      {examTab === 'committees' && canArrangeExams && (
         <div className={`${PORTAL_ROLE.card} rounded-xl p-6 space-y-4`}>
           <form onSubmit={handleCreateExamCircular} className="space-y-4">
             <div className={`border-b ${PORTAL_ROLE.divider} pb-3 flex flex-wrap items-start justify-between gap-2`}>
@@ -2555,11 +2734,47 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
         </div>
       )}
 
+      {/* Active Circulars Overview inside Committees Tab */}
+      {examTab === 'committees' && canArrangeExams && circulars.length > 0 && (
+        <div className={`${PORTAL_ROLE.card} rounded-xl p-6 space-y-4`}>
+          <h3 className={`font-serif text-lg font-medium ${PORTAL_ROLE.heading}`}>
+            Published Examination Circulars ({circulars.length})
+          </h3>
+          <div className={`divide-y ${PORTAL_ROLE.divider} rounded-xl border ${PORTAL_ROLE.divider} overflow-hidden text-sm`}>
+            {circulars.map((c) => (
+              <div key={c.id} className={`p-3.5 space-y-1 ${PORTAL_ROLE.row}`}>
+                <p className={`font-mono text-xs ${PORTAL_ROLE.secondary} tabular-nums`}>
+                  {c.departmentCode} · Sem {c.semester} ({c.session}) · Deadline {c.deadline} · Fee ৳
+                  {c.feeBdt.toLocaleString('en-US')}
+                </p>
+                <p className={`font-medium ${PORTAL_ROLE.heading}`}>{c.title}</p>
+                {(c.examStartDate || c.examVenue) && (
+                  <p className={`text-xs ${PORTAL_ROLE.secondary}`}>
+                    {c.examStartDate ? `Starts ${c.examStartDate}` : ''}
+                    {c.examStartDate && c.examVenue ? ' · ' : ''}
+                    {c.examVenue || ''}
+                  </p>
+                )}
+                <p className={`font-mono text-xs ${PORTAL_ROLE.secondary}`}>
+                  Courses: {c.eligibleCourseCodes.join(', ')}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
       {/* Exam Form Applications, Payment, Admit Card Issuance (Student, Chairman, Admin & Exam Committee) */}
-      {(user.role === 'student' ||
-        user.role === 'chairman' ||
-        user.role === 'admin' ||
-        myActiveCommittees.length > 0) && (
+      {((examTab === 'admits' &&
+        user.role !== 'teacher') ||
+        (examTab === 'committees' && isCommitteeOperator)) &&
+        (user.role === 'student' ||
+          user.role === 'chairman' ||
+          user.role === 'admin' ||
+          user.role === 'registrar' ||
+          user.role === 'vc' ||
+          user.role === 'dean' ||
+          myActiveCommittees.length > 0) && (
         <div className={`${PORTAL_ROLE.card} rounded-xl p-6 space-y-4`}>
           <h3 className={`font-serif text-lg font-medium ${PORTAL_ROLE.heading}`}>
             Examination Registrations, Digital Payments &amp; Admit Cards
@@ -2672,7 +2887,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
       )}
 
       {/* Dedicated Exam Committee Raw Course Grades Scrutiny & Pre-Finalization Dashboard */}
-      {canEnterMarks && (
+      {examTab === 'raw-grades' && canEnterMarks && (
         <ExamCommitteeGradesDashboard
           user={user}
           departments={departments}
@@ -2685,54 +2900,28 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
       )}
 
       {/* Teacher / Chairman / Admin Interactive Multi-Course Gradebook Builder */}
-      {canEnterMarks && (
+      {examTab === 'results' && canEnterMarks && (
         <form
           id="gradebook-builder-section"
           onSubmit={handlePublishResult}
           className={`${PORTAL_ROLE.card} rounded-xl p-6 space-y-5`}
         >
-          <div className={`flex flex-wrap items-start justify-between gap-4 border-b ${PORTAL_ROLE.divider} pb-4`}>
-            <div>
-              <p className="mb-1">
-                <span className={`inline-block px-2 py-0.5 rounded font-mono text-[11px] font-semibold ${PORTAL_ROLE.badgeWarning}`}>
-                  {user.role === 'teacher'
-                    ? 'Step 1 · Teacher Marksheet Preparation'
-                    : 'Direct Result Entry & Publication'}
-                </span>
-              </p>
-              <h3 className={`font-serif text-lg font-medium ${PORTAL_ROLE.heading} mt-0.5`}>
-                Interactive Multi-Course Gradebook &amp; SGPA Calculator
-              </h3>
-              <p className={`text-xs ${PORTAL_ROLE.secondary} mt-0.5`}>
+          <div className={`border-b ${PORTAL_ROLE.divider} pb-4`}>
+            <p className="mb-1">
+              <span className={`inline-block px-2 py-0.5 rounded font-mono text-[11px] font-semibold ${PORTAL_ROLE.badgeWarning}`}>
                 {user.role === 'teacher'
-                  ? 'Retrieve a student by Academic ID, choose Year & Semester, and submit marks for Chairman review.'
-                  : 'Retrieve a student by Academic ID, enter semester marks, and calculate live SGPA & cumulative CGPA.'}
-              </p>
-            </div>
-            <div className="flex flex-wrap items-center gap-3 font-mono tabular-nums">
-              <div className={`${PORTAL_ROLE.calloutWarning} px-4 py-2 text-right`}>
-                <span className={`block text-[11px] ${PORTAL_ROLE.secondary}`}>
-                  This Semester GPA
-                </span>
-                <span className={`text-lg font-semibold ${PORTAL_ROLE.heading}`}>
-                  {estimatedSgpa.toFixed(2)}{' '}
-                  <span className={`text-xs font-normal ${PORTAL_ROLE.secondary}`}>
-                    ({totalGradebookCredits} Cr)
-                  </span>
-                </span>
-              </div>
-              <div className={`${PORTAL_ROLE.calloutHonor} px-4 py-2 text-right`}>
-                <span className={`block text-[11px] ${PORTAL_ROLE.secondary}`}>
-                  CGPA (With Prev.)
-                </span>
-                <span className={`text-lg font-semibold ${PORTAL_ROLE.heading}`}>
-                  {projectedCumulativeCgpa.toFixed(2)}{' '}
-                  <span className={`text-xs font-normal ${PORTAL_ROLE.secondary}`}>
-                    ({projectedCombinedCredits} Cr)
-                  </span>
-                </span>
-              </div>
-            </div>
+                  ? 'Step 1 · Teacher Marksheet Preparation'
+                  : 'Direct Result Entry & Publication'}
+              </span>
+            </p>
+            <h3 className={`font-serif text-lg font-medium ${PORTAL_ROLE.heading} mt-0.5`}>
+              Interactive Multi-Course Gradebook &amp; SGPA Calculator
+            </h3>
+            <p className={`text-xs ${PORTAL_ROLE.secondary} mt-0.5`}>
+              {user.role === 'teacher'
+                ? 'Retrieve a student by Academic ID, choose Year & Semester, and submit marks for Chairman review.'
+                : 'Retrieve a student by Academic ID, enter semester marks, and calculate live SGPA & cumulative CGPA.'}
+            </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
@@ -2974,15 +3163,15 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
             </div>
           )}
 
-          {/* Dynamic Multi-Course Table (This Semester Result) */}
-          <div className={`rounded-xl border ${PORTAL_ROLE.divider} overflow-x-auto`}>
-            <table className="w-full min-w-[680px] text-left border-collapse text-xs">
+          {/* Dynamic Multi-Course Table (Desktop) + Stacked Cards (Mobile) */}
+          <div className={`hidden md:block rounded-xl border ${PORTAL_ROLE.divider} overflow-x-auto`}>
+            <table className="w-full text-left border-collapse text-xs">
               <thead>
                 <tr className={`${PORTAL_ROLE.tableHead} border-b ${PORTAL_ROLE.divider} font-mono text-[11px] uppercase tracking-wider`}>
                   <th className="px-3 py-2.5">Course Code</th>
                   <th className="px-3 py-2.5">Course Title</th>
                   <th className="px-3 py-2.5 w-24">Credits</th>
-                  <th className="px-3 py-2.5 w-24">Marks (0–100)</th>
+                  <th className="px-3 py-2.5 w-28">Marks (0–100)</th>
                   <th className="px-3 py-2.5 w-28">Grade · GP</th>
                   <th className="px-3 py-2.5 w-12 text-right">Act</th>
                 </tr>
@@ -3064,6 +3253,87 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                 })}
               </tbody>
             </table>
+          </div>
+
+          <div className={`md:hidden divide-y ${PORTAL_ROLE.divider} rounded-xl border ${PORTAL_ROLE.divider} overflow-hidden`}>
+            {courseRows.map((row) => {
+              const { letter, gp } = computePustGrade(row.marks);
+              return (
+                <div key={row.key} className={`p-3.5 space-y-2.5 ${PORTAL_ROLE.row} text-xs`}>
+                  <div className="flex items-center gap-2">
+                    <input
+                      type="text"
+                      required
+                      value={row.code}
+                      onChange={(e) => updateCourseRow(row.key, { code: e.target.value })}
+                      placeholder="CSE-3201"
+                      aria-label="Course Code"
+                      className={`flex-1 min-w-0 px-2.5 py-2 font-mono ${PORTAL_ROLE.input}`}
+                    />
+                    <span
+                      className={`px-2 py-1 rounded font-mono font-semibold tabular-nums whitespace-nowrap shrink-0 ${
+                        letter === 'F' ? PORTAL_ROLE.badgeDanger : PORTAL_ROLE.badgeTint
+                      }`}
+                    >
+                      {letter} · {gp.toFixed(2)}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => removeCourseRow(row.key)}
+                      disabled={courseRows.length <= 1}
+                      aria-label="Remove course row"
+                      className={`p-2 rounded-lg ${PORTAL_ROLE.btnNeutral} disabled:opacity-30 cursor-pointer shrink-0`}
+                    >
+                      <Trash2 className={`w-3.5 h-3.5 ${PORTAL_ROLE.iconDanger}`} />
+                    </button>
+                  </div>
+                  <input
+                    type="text"
+                    required
+                    value={row.title}
+                    onChange={(e) => updateCourseRow(row.key, { title: e.target.value })}
+                    placeholder="Course Title"
+                    aria-label="Course Title"
+                    className={`w-full px-2.5 py-2 ${PORTAL_ROLE.input}`}
+                  />
+                  <div className="grid grid-cols-2 gap-2">
+                    <label className="space-y-1">
+                      <span className={`block font-mono text-[10px] uppercase tracking-wider ${PORTAL_ROLE.secondary}`}>
+                        Credits
+                      </span>
+                      <input
+                        type="number"
+                        step="0.5"
+                        min={0.5}
+                        max={6}
+                        required
+                        value={row.credits}
+                        onChange={(e) =>
+                          updateCourseRow(row.key, { credits: Number(e.target.value) })
+                        }
+                        className={`w-full px-2.5 py-2 font-mono ${PORTAL_ROLE.input} tabular-nums`}
+                      />
+                    </label>
+                    <label className="space-y-1">
+                      <span className={`block font-mono text-[10px] uppercase tracking-wider ${PORTAL_ROLE.secondary}`}>
+                        Marks (0–100)
+                      </span>
+                      <input
+                        type="number"
+                        min={0}
+                        max={100}
+                        required
+                        value={row.marks}
+                        onChange={(e) =>
+                          updateCourseRow(row.key, { marks: Number(e.target.value) })
+                        }
+                        className={`w-full px-2.5 py-2 font-mono ${PORTAL_ROLE.input} tabular-nums`}
+                      />
+                    </label>
+                  </div>
+                </div>
+              );
+            })}
           </div>
 
           {/* Live Term GPA & Combined CGPA Breakdown */}
@@ -3179,7 +3449,8 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
       )}
 
       {/* Pending Verification & Forwarding Queue */}
-      {pendingResults.length > 0 &&
+      {examTab === 'results' &&
+        pendingResults.length > 0 &&
         (user.role === 'teacher' ||
           user.role === 'chairman' ||
           user.role === 'admin' ||
@@ -3314,6 +3585,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
         )}
 
       {/* Published Results Ledger */}
+      {examTab === 'results' && (
       <div className={`${PORTAL_ROLE.card} rounded-xl p-6 space-y-4`}>
         <h3 className={`font-serif text-lg font-medium ${PORTAL_ROLE.heading}`}>
           Published Semester Results &amp; Promotion Standing
@@ -3368,6 +3640,9 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
           </div>
         )}
       </div>
+      )}
+        </motion.div>
+      </AnimatePresence>
 
       {/* Unified Digital Payment Checkout Modal */}
       <DigitalCheckoutModal

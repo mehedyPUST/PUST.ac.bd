@@ -9,14 +9,13 @@ import {
   ChevronDown,
   ChevronLeft,
   ChevronRight,
-  FileCheck2,
   Maximize2,
   PlayCircle,
   RefreshCw,
   ShieldCheck,
   X,
 } from 'lucide-react';
-import { AnimatePresence, motion } from 'motion/react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { resolveUniversityContent } from '../lib/cmsDefaults';
 import { gsap, prefersReducedMotion } from '../lib/gsap';
 import {
@@ -105,6 +104,7 @@ export function HomePage({
   const [eventCategory, setEventCategory] =
     useState<'All' | GalleryItemRecord['category']>('All');
   const [activeMedia, setActiveMedia] = useState<GalleryItemRecord | null>(null);
+  const shouldReduceMotion = useReducedMotion();
 
   const slides = bannerSlides;
 
@@ -447,17 +447,17 @@ export function HomePage({
 
             <div
               data-gsap-hero
-              className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-center gap-2.5 sm:gap-3 pt-1"
+              className="grid grid-cols-2 sm:flex sm:flex-wrap items-stretch sm:items-center justify-center gap-2 sm:gap-3 pt-1 max-w-md sm:max-w-none mx-auto"
             >
               <Link
                 href="/portal"
-                className="inline-flex items-center justify-center min-h-[44px] px-5 py-3 rounded-lg text-sm font-semibold btn-primary-sheen transition-all duration-200 whitespace-nowrap shrink-0"
+                className="col-span-2 sm:col-span-1 inline-flex items-center justify-center min-h-[44px] px-5 py-3 rounded-lg text-sm font-semibold btn-primary-sheen transition-all duration-200 whitespace-nowrap shrink-0"
               >
                 Open Digital Campus Portal
               </Link>
               <Link
                 href="/academics/departments"
-                className="inline-flex items-center justify-center text-center min-h-[44px] px-4 sm:px-5 py-2.5 sm:py-3 rounded-lg text-xs sm:text-sm font-semibold border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 hover:border-pust-700 hover:text-pust-800 dark:hover:border-emerald-500 dark:hover:text-emerald-300 transition-all duration-200 leading-tight whitespace-nowrap shrink-0"
+                className="inline-flex items-center justify-center text-center min-h-[44px] px-2.5 sm:px-5 py-2.5 sm:py-3 rounded-lg text-[11.5px] sm:text-sm font-semibold border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 hover:border-pust-700 hover:text-pust-800 dark:hover:border-emerald-500 dark:hover:text-emerald-300 transition-all duration-200 leading-tight whitespace-nowrap shrink-0"
               >
                 {profile?.departmentsCount
                   ? `Explore ${profile.departmentsCount} Departments`
@@ -465,7 +465,7 @@ export function HomePage({
               </Link>
               <Link
                 href="/verify"
-                className="group inline-flex items-center justify-center text-center min-h-[44px] gap-1.5 px-4 py-2.5 sm:py-3 rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 hover:border-pust-700 hover:text-pust-900 dark:hover:border-emerald-500 dark:hover:text-emerald-300 text-xs sm:text-sm font-semibold transition-colors leading-tight whitespace-nowrap shrink-0"
+                className="group inline-flex items-center justify-center text-center min-h-[44px] gap-1 sm:gap-1.5 px-2.5 sm:px-4 py-2.5 sm:py-3 rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 hover:border-pust-700 hover:text-pust-900 dark:hover:border-emerald-500 dark:hover:text-emerald-300 text-[11.5px] sm:text-sm font-semibold transition-colors leading-tight whitespace-nowrap shrink-0"
               >
                 <ShieldCheck className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-700 dark:text-emerald-400 shrink-0" />
                 <span>Verify Document</span>
@@ -474,48 +474,43 @@ export function HomePage({
             </div>
           </div>
 
-          {/* Operational Utility Ribbon (1-Column Stack) */}
+          {/* Operational Utility Ribbon (4-Column Horizontal Fact Bar on Desktop) */}
           {profile && (
             <MotionReveal distance={22} delay={0.04}>
-              <dl className="mt-8 grid grid-cols-1 divide-y divide-stone-200 dark:divide-zinc-800 rounded-2xl border border-stone-200 dark:border-zinc-800 card-surface-gradient overflow-hidden">
-                <div className="px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4">
+              <dl className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-stone-200 dark:divide-zinc-800 rounded-2xl border border-stone-200 dark:border-zinc-800 card-surface-gradient overflow-hidden">
+                <div className="px-5 py-4 flex flex-col gap-1 sm:border-b lg:border-b-0 border-stone-200 dark:border-zinc-800">
                   <dt className="text-[11px] uppercase tracking-[0.14em] text-stone-500 dark:text-zinc-400 font-semibold">
                     Established
                   </dt>
-                  <dd className="font-mono tabular-nums text-[clamp(0.875rem,0.82rem+0.15vw,1rem)] font-semibold text-slate-950 dark:text-zinc-100">
+                  <dd className="font-mono tabular-nums text-sm font-semibold text-slate-950 dark:text-zinc-100">
                     {profile.establishedYear} · Act No. 43 of 2001
                   </dd>
                 </div>
-                <div className="px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4">
+                <div className="px-5 py-4 flex flex-col gap-1 sm:border-b lg:border-b-0 border-stone-200 dark:border-zinc-800">
                   <dt className="text-[11px] uppercase tracking-[0.14em] text-stone-500 dark:text-zinc-400 font-semibold">
                     Academic Scope
                   </dt>
-                  <dd className="font-mono tabular-nums text-[clamp(0.875rem,0.82rem+0.15vw,1rem)] font-semibold text-slate-950 dark:text-zinc-100">
+                  <dd className="font-mono tabular-nums text-sm font-semibold text-slate-950 dark:text-zinc-100">
                     {profile.facultiesCount} Faculties · {profile.departmentsCount} Departments
                   </dd>
                 </div>
-                <div className="px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4">
+                <div className="px-5 py-4 flex flex-col gap-1">
                   <dt className="text-[11px] uppercase tracking-[0.14em] text-stone-500 dark:text-zinc-400 font-semibold">
-                    Community
+                    Campus Community
                   </dt>
-                  <dd className="font-mono tabular-nums text-[clamp(0.875rem,0.82rem+0.15vw,1rem)] font-semibold text-slate-950 dark:text-zinc-100">
+                  <dd className="font-mono tabular-nums text-sm font-semibold text-slate-950 dark:text-zinc-100">
                     {profile.facultyMembersCount} Faculty · ~{profile.studentsCount.toLocaleString('en-US')} Students
                   </dd>
                 </div>
-                <div className="bg-pust-700 hover:bg-pust-800 text-white transition-colors group">
-                  <Link
-                    href="/verify"
-                    className="px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4"
-                  >
-                    <dt className="text-[11px] uppercase tracking-[0.14em] font-semibold text-gold-300 flex items-center gap-2">
-                      <FileCheck2 className="w-4 h-4 transition-transform duration-200 group-hover:scale-105" />
-                      <span>Public Registry</span>
-                    </dt>
-                    <dd className="font-mono tabular-nums text-sm font-semibold text-white flex items-center gap-1.5">
-                      <span>Verify Certificates &amp; Receipts</span>
-                      <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
-                    </dd>
-                  </Link>
+                <div className="px-5 py-4 flex flex-col gap-1">
+                  <dt className="text-[11px] uppercase tracking-[0.14em] text-stone-500 dark:text-zinc-400 font-semibold">
+                    {profile.convocationDate ? 'First Convocation' : 'University Campus'}
+                  </dt>
+                  <dd className="font-mono tabular-nums text-sm font-semibold text-pust-800 dark:text-emerald-300">
+                    {profile.convocationDate
+                      ? `${profile.convocationDate} · Rajapur`
+                      : 'Rajapur, Pabna-6600'}
+                  </dd>
                 </div>
               </dl>
             </MotionReveal>
@@ -614,7 +609,7 @@ export function HomePage({
                     <header className="pb-5 border-b border-stone-200 dark:border-zinc-800 space-y-2">
                       <div className="flex flex-wrap items-center justify-between gap-3">
                         <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-pust-700 dark:text-emerald-400">
-                          Welcome Message · {currentVc.tenure}
+                          Chancellery Address · Rajapur, Pabna-6600
                         </p>
                         <EditTriggerButton
                           target={{ kind: 'vc' }}
@@ -623,11 +618,8 @@ export function HomePage({
                         />
                       </div>
                       <h2 className="font-serif text-fluid-h2 font-semibold text-slate-950 dark:text-zinc-50 leading-tight">
-                        {currentVc.name}
+                        Message from the Vice-Chancellor
                       </h2>
-                      <p className="text-sm text-stone-600 dark:text-zinc-400 text-left">
-                        Pabna University of Science and Technology · Rajapur, Pabna-6600
-                      </p>
                     </header>
 
                     {vcBodyParagraphs.length > 0 ? (
@@ -662,9 +654,9 @@ export function HomePage({
                         Chancellery · Rajapur Campus
                       </span>
                     )}
-                    <p className="text-sm font-semibold text-slate-800 dark:text-zinc-200 text-left">
-                      {currentVc.name} · Vice-Chancellor
-                    </p>
+                    <span className="font-mono text-xs text-stone-500 dark:text-zinc-400">
+                      {currentVc.title}
+                    </span>
                   </footer>
                 </div>
               </article>
@@ -843,15 +835,15 @@ export function HomePage({
         </div>
       </section>
 
-      {/* 3. Notice Board */}
+      {/* 3. Notice Board & Institutional Directory (2-Column Editorial Split on Desktop) */}
       <section
         id="notice-board"
         className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-16 scroll-mt-28"
       >
-        <div className="grid grid-cols-1 gap-12">
-          <div className="editable-region space-y-5">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          <div className="lg:col-span-8 editable-region space-y-5 min-w-0">
             <MotionReveal>
-              <div className="space-y-5">
+              <div className="space-y-4">
                 <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-stone-200 dark:border-zinc-800">
                   <div>
                     <p className="font-mono text-xs font-semibold uppercase tracking-widest text-pust-700 dark:text-emerald-400">
@@ -879,24 +871,39 @@ export function HomePage({
                 </div>
 
                 <div
-                  className="inline-flex flex-wrap gap-1 p-1 rounded-lg bg-stone-100 dark:bg-zinc-900 border border-stone-200/80 dark:border-zinc-800"
+                  className="flex flex-nowrap overflow-x-auto no-scrollbar sm:inline-flex sm:flex-wrap gap-1 p-1 rounded-lg bg-stone-100 dark:bg-zinc-900 border border-stone-200/80 dark:border-zinc-800 max-w-full"
                   role="group"
                   aria-label="Filter circulars by category"
                 >
-                  {NOTICE_CATS.map((cat) => (
-                    <button
-                      key={cat}
-                      type="button"
-                      onClick={() => setNoticeCategory(cat)}
-                      className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                        noticeCategory === cat
-                          ? 'bg-white dark:bg-zinc-800 text-slate-950 dark:text-zinc-50 shadow-xs'
-                          : 'text-stone-600 dark:text-zinc-400 hover:text-slate-950 dark:hover:text-zinc-100'
-                      }`}
-                    >
-                      {cat}
-                    </button>
-                  ))}
+                  {NOTICE_CATS.map((cat) => {
+                    const active = noticeCategory === cat;
+                    return (
+                      <button
+                        key={cat}
+                        type="button"
+                        onClick={() => setNoticeCategory(cat)}
+                        className={`relative px-3 py-1.5 rounded-md text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                          active
+                            ? 'text-slate-950 dark:text-zinc-50'
+                            : 'text-stone-600 dark:text-zinc-400 hover:text-slate-950 dark:hover:text-zinc-100'
+                        }`}
+                      >
+                        {active && (
+                          <motion.span
+                            layoutId="home-notice-cat-pill"
+                            transition={
+                              shouldReduceMotion
+                                ? { duration: 0 }
+                                : { type: 'spring', stiffness: 460, damping: 36 }
+                            }
+                            aria-hidden="true"
+                            className="absolute inset-0 rounded-md bg-white dark:bg-zinc-800 shadow-xs"
+                          />
+                        )}
+                        <span className="relative z-10">{cat}</span>
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
             </MotionReveal>
@@ -904,12 +911,12 @@ export function HomePage({
             {loadingData && notices.length === 0 ? (
               <NoticeListSkeleton rows={4} />
             ) : (
-              <MotionReveal key={`notice-list-${noticeCategory}`} distance={26} delay={0.04}>
+              <MotionReveal key={`notice-list-${noticeCategory}`} distance={22} delay={0.04}>
                 <div className="rounded-2xl border border-stone-200 dark:border-zinc-800 card-surface-gradient overflow-hidden">
                   {featuredNotices.length > 0 && (
-                    <div className="hidden lg:grid lg:grid-cols-12 lg:gap-6 px-6 py-3 bg-[var(--app-surface-2)] border-b border-stone-200 dark:border-zinc-800 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 dark:text-zinc-400 items-center">
-                      <div className="lg:col-span-2">Date &amp; Category</div>
-                      <div className="lg:col-span-7">Official Circular</div>
+                    <div className="hidden lg:grid lg:grid-cols-12 lg:gap-4 px-5 py-3 bg-[var(--app-surface-2)] border-b border-stone-200 dark:border-zinc-800 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 dark:text-zinc-400 items-center">
+                      <div className="lg:col-span-3">Date &amp; Category</div>
+                      <div className="lg:col-span-6">Official Circular</div>
                       <div className="lg:col-span-3 text-right">Memo &amp; Action</div>
                     </div>
                   )}
@@ -932,7 +939,7 @@ export function HomePage({
                       featuredNotices.map((notice, idx) => {
                         const isLead = idx === 0;
                         return (
-                          <MotionReveal key={notice.id} distance={18} delay={idx * 0.04}>
+                          <MotionReveal key={notice.id} distance={16} delay={idx * 0.035}>
                             <div
                               role="button"
                               tabIndex={0}
@@ -943,12 +950,12 @@ export function HomePage({
                                   onSelectNotice(notice);
                                 }
                               }}
-                              className={`w-full text-left px-5 sm:px-6 py-5 hover:bg-pust-50/55 dark:hover:bg-zinc-800/70 transition-colors grid grid-cols-1 lg:grid-cols-12 gap-y-3 lg:gap-x-6 items-start group cursor-pointer ${
+                              className={`w-full text-left px-5 py-4.5 hover:bg-pust-50/55 dark:hover:bg-zinc-800/70 transition-colors grid grid-cols-1 lg:grid-cols-12 gap-y-2.5 lg:gap-x-4 items-start group cursor-pointer ${
                                 isLead || idx % 2 === 0 ? 'bg-[var(--app-surface)]' : 'bg-[var(--app-surface-2)]/80'
                               }`}
                             >
                               {/* Left: Date & Category */}
-                              <div className="lg:col-span-2 flex flex-row lg:flex-col items-center lg:items-start justify-between lg:justify-start gap-2 lg:gap-1 pt-0.5 font-mono text-xs tabular-nums">
+                              <div className="lg:col-span-3 flex flex-row lg:flex-col items-center lg:items-start justify-between lg:justify-start gap-2 lg:gap-1 pt-0.5 font-mono text-xs tabular-nums">
                                 <span className="text-slate-700 dark:text-zinc-300 font-medium whitespace-nowrap">
                                   {notice.publishedAt}
                                 </span>
@@ -958,7 +965,7 @@ export function HomePage({
                               </div>
 
                               {/* Center: Circular Title & Left-Aligned Summary */}
-                              <div className="lg:col-span-7 min-w-0 space-y-1.5">
+                              <div className="lg:col-span-6 min-w-0 space-y-1">
                                 {(isLead || notice.pinned || notice.visibility === 'registered') && (
                                   <p className="font-mono text-[11px] text-slate-500 dark:text-zinc-400 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-left">
                                     {notice.pinned ? (
@@ -983,19 +990,19 @@ export function HomePage({
                                 )}
                                 <h3
                                   className={`font-serif font-semibold text-slate-950 dark:text-zinc-50 group-hover:text-pust-800 dark:group-hover:text-emerald-300 transition-colors leading-snug text-left [text-wrap:pretty] ${
-                                    isLead ? 'text-lg sm:text-xl' : 'text-lg'
+                                    isLead ? 'text-base sm:text-lg' : 'text-base'
                                   }`}
                                 >
                                   {notice.title}
                                 </h3>
-                                <p className="text-sm text-slate-700 dark:text-zinc-300 leading-relaxed line-clamp-2 text-left max-w-3xl">
+                                <p className="text-xs sm:text-sm text-slate-700 dark:text-zinc-300 leading-relaxed line-clamp-2 text-left">
                                   {notice.summary}
                                 </p>
                               </div>
 
                               {/* Right: Memo Reference & Action */}
-                              <div className="lg:col-span-3 min-w-0 self-stretch pt-3 border-t border-stone-200/80 dark:border-zinc-800 lg:border-0 lg:pt-0.5 flex flex-row lg:flex-col items-center lg:items-end justify-between gap-2 font-mono text-xs tabular-nums">
-                                <span className="font-medium text-slate-700 dark:text-zinc-300 lg:text-right break-words">
+                              <div className="lg:col-span-3 min-w-0 self-stretch pt-2.5 border-t border-stone-200/80 dark:border-zinc-800 lg:border-0 lg:pt-0.5 flex flex-row lg:flex-col items-center lg:items-end justify-between gap-2 font-mono text-xs tabular-nums">
+                                <span className="min-w-0 truncate lg:whitespace-normal font-medium text-slate-700 dark:text-zinc-300 lg:text-right break-words">
                                   {notice.referenceNo}
                                 </span>
                                 <div className="flex items-center gap-2.5 shrink-0">
@@ -1005,7 +1012,7 @@ export function HomePage({
                                     variant="compact"
                                   />
                                   <span className="inline-flex items-center gap-1 font-sans text-xs font-semibold text-pust-800 dark:text-emerald-300 group-hover:text-pust-950 dark:group-hover:text-emerald-200 whitespace-nowrap">
-                                    Read Circular
+                                    Read
                                     <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
                                   </span>
                                 </div>
@@ -1021,9 +1028,9 @@ export function HomePage({
             )}
           </div>
 
-          <div className="editable-region space-y-5">
+          <aside className="lg:col-span-4 editable-region space-y-5 min-w-0">
             <MotionReveal>
-              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-stone-200 dark:border-zinc-800">
+              <div className="flex items-end justify-between gap-4 pb-4 border-b border-stone-200 dark:border-zinc-800">
                 <div>
                   <p className="font-mono text-xs font-semibold uppercase tracking-widest text-pust-700 dark:text-emerald-400">
                     {institutionalLinksEyebrow || 'Digital Services & Directory'}
@@ -1047,46 +1054,45 @@ export function HomePage({
                 No institutional directory links configured yet.
               </div>
             ) : (
-              <MotionReveal distance={24} delay={0.04}>
+              <MotionReveal distance={22} delay={0.04}>
                 <div className="rounded-2xl border border-stone-200 dark:border-zinc-800 card-surface-gradient overflow-hidden">
                   <div className="divide-y divide-stone-200 dark:divide-zinc-800">
                     {institutionalLinks.map((item, idx) => (
-                      <MotionReveal key={item.id} distance={16} delay={idx * 0.045}>
-                        <Link
-                          href={item.route}
-                          className={`w-full text-left px-6 py-4 hover:bg-stone-50 dark:hover:bg-zinc-800/70 transition-colors flex items-center justify-between gap-4 group cursor-pointer ${
-                            idx % 2 === 0 ? 'bg-[var(--app-surface)]' : 'bg-[var(--app-surface-2)]'
-                          }`}
-                        >
-                          <div>
-                            <h3 className="font-serif text-base font-semibold text-slate-950 dark:text-zinc-50 group-hover:text-pust-800 dark:group-hover:text-emerald-300 transition-colors">
-                              {item.title}
-                            </h3>
-                            <p className="text-xs sm:text-sm text-slate-700 dark:text-zinc-300 mt-0.5 leading-relaxed text-left">
-                              {item.desc}
-                            </p>
-                          </div>
-                          <ArrowRight className="w-4 h-4 text-slate-400 dark:text-zinc-500 group-hover:text-pust-800 dark:group-hover:text-emerald-300 group-hover:translate-x-1 shrink-0 transition-all duration-200" />
-                        </Link>
-                      </MotionReveal>
+                      <Link
+                        key={item.id}
+                        href={item.route}
+                        className={`w-full text-left px-5 py-3.5 hover:bg-stone-50 dark:hover:bg-zinc-800/70 transition-colors flex items-center justify-between gap-3 group cursor-pointer ${
+                          idx % 2 === 0 ? 'bg-[var(--app-surface)]' : 'bg-[var(--app-surface-2)]'
+                        }`}
+                      >
+                        <div className="min-w-0">
+                          <h3 className="font-serif text-[15px] font-semibold text-slate-950 dark:text-zinc-50 group-hover:text-pust-800 dark:group-hover:text-emerald-300 transition-colors">
+                            {item.title}
+                          </h3>
+                          <p className="text-xs text-slate-700 dark:text-zinc-300 mt-0.5 leading-snug line-clamp-2 text-left">
+                            {item.desc}
+                          </p>
+                        </div>
+                        <ArrowRight className="w-4 h-4 text-slate-400 dark:text-zinc-500 group-hover:text-pust-800 dark:group-hover:text-emerald-300 group-hover:translate-x-1 shrink-0 transition-all duration-200" />
+                      </Link>
                     ))}
                   </div>
                 </div>
               </MotionReveal>
             )}
-          </div>
+          </aside>
         </div>
       </section>
 
-      {/* 4. Recent Publications */}
+      {/* 4. Recent Publications & Official Journals (2-Column Desktop Split) */}
       <section
         id="recent-publications"
         className="bg-[var(--app-surface)] border-t border-b border-stone-200 dark:border-zinc-800 py-14 lg:py-16 scroll-mt-28"
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 gap-12">
-          <div className="editable-region space-y-6">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          <div className="lg:col-span-8 editable-region space-y-6 min-w-0">
             <MotionReveal>
-              <div className="space-y-6">
+              <div className="space-y-4">
                 <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-stone-200 dark:border-zinc-800">
                   <div>
                     <p className="font-mono text-xs font-semibold uppercase tracking-widest text-pust-700 dark:text-emerald-400">
@@ -1114,34 +1120,49 @@ export function HomePage({
                 </div>
 
                 <div
-                  className="inline-flex flex-wrap gap-1 p-1 rounded-lg bg-stone-100 dark:bg-zinc-900 border border-stone-200/80 dark:border-zinc-800"
+                  className="flex flex-nowrap overflow-x-auto no-scrollbar sm:inline-flex sm:flex-wrap gap-1 p-1 rounded-lg bg-stone-100 dark:bg-zinc-900 border border-stone-200/80 dark:border-zinc-800 max-w-full"
                   role="group"
                   aria-label="Filter publications by department"
                 >
-                  {pubDeptFilters.map((code) => (
-                    <button
-                      key={code}
-                      type="button"
-                      onClick={() => setPubDeptFilter(code)}
-                      className={`px-3 py-1.5 text-xs font-mono font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                        pubDeptFilter === code
-                          ? 'bg-white dark:bg-zinc-800 text-slate-950 dark:text-zinc-50 shadow-xs'
-                          : 'text-stone-600 dark:text-zinc-400 hover:text-slate-950 dark:hover:text-zinc-100'
-                      }`}
-                    >
-                      {code}
-                    </button>
-                  ))}
+                  {pubDeptFilters.map((code) => {
+                    const active = pubDeptFilter === code;
+                    return (
+                      <button
+                        key={code}
+                        type="button"
+                        onClick={() => setPubDeptFilter(code)}
+                        className={`relative px-3 py-1.5 text-xs font-mono font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                          active
+                            ? 'text-slate-950 dark:text-zinc-50'
+                            : 'text-stone-600 dark:text-zinc-400 hover:text-slate-950 dark:hover:text-zinc-100'
+                        }`}
+                      >
+                        {active && (
+                          <motion.span
+                            layoutId="home-pub-dept-pill"
+                            transition={
+                              shouldReduceMotion
+                                ? { duration: 0 }
+                                : { type: 'spring', stiffness: 460, damping: 36 }
+                            }
+                            aria-hidden="true"
+                            className="absolute inset-0 rounded-md bg-white dark:bg-zinc-800 shadow-xs"
+                          />
+                        )}
+                        <span className="relative z-10">{code}</span>
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
             </MotionReveal>
 
-            <MotionReveal key={`pub-list-${pubDeptFilter}`} distance={26} delay={0.04}>
+            <MotionReveal key={`pub-list-${pubDeptFilter}`} distance={22} delay={0.04}>
               <div className="rounded-2xl border border-stone-200 dark:border-zinc-800 card-surface-gradient overflow-hidden">
                 {visiblePublications.length > 0 && (
-                  <div className="hidden lg:grid lg:grid-cols-12 lg:gap-6 px-6 py-3 bg-[var(--app-surface-2)] border-b border-stone-200 dark:border-zinc-800 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 dark:text-zinc-400 items-center">
-                    <div className="lg:col-span-2">Year &amp; Dept</div>
-                    <div className="lg:col-span-7">Publication &amp; Authors</div>
+                  <div className="hidden lg:grid lg:grid-cols-12 lg:gap-4 px-5 py-3 bg-[var(--app-surface-2)] border-b border-stone-200 dark:border-zinc-800 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 dark:text-zinc-400 items-center">
+                    <div className="lg:col-span-3">Year &amp; Dept</div>
+                    <div className="lg:col-span-6">Publication &amp; Authors</div>
                     <div className="lg:col-span-3 text-right">Index &amp; Action</div>
                   </div>
                 )}
@@ -1155,14 +1176,14 @@ export function HomePage({
                       const externalUrl =
                         pub.url || (pub.doi ? `https://doi.org/${pub.doi}` : undefined);
                       return (
-                        <MotionReveal key={pub.id} distance={18} delay={idx * 0.055}>
+                        <MotionReveal key={pub.id} distance={16} delay={idx * 0.04}>
                           <article
-                            className={`px-5 sm:px-6 py-5 hover:bg-pust-50/45 dark:hover:bg-zinc-800/70 transition-colors grid grid-cols-1 lg:grid-cols-12 gap-y-3 lg:gap-x-6 items-start ${
+                            className={`px-5 py-4.5 hover:bg-pust-50/45 dark:hover:bg-zinc-800/70 transition-colors grid grid-cols-1 lg:grid-cols-12 gap-y-2.5 lg:gap-x-4 items-start ${
                               idx % 2 === 0 ? 'bg-[var(--app-surface)]' : 'bg-[var(--app-surface-2)]/80'
                             }`}
                           >
                             {/* Left: Year & Department */}
-                            <div className="lg:col-span-2 flex flex-row lg:flex-col items-center lg:items-start justify-between lg:justify-start gap-2 lg:gap-1 pt-0.5 font-mono text-xs tabular-nums">
+                            <div className="lg:col-span-3 flex flex-row lg:flex-col items-center lg:items-start justify-between lg:justify-start gap-2 lg:gap-1 pt-0.5 font-mono text-xs tabular-nums">
                               <span className="text-slate-700 dark:text-zinc-300 font-semibold whitespace-nowrap">
                                 {pub.year}
                               </span>
@@ -1172,23 +1193,23 @@ export function HomePage({
                             </div>
 
                             {/* Center: Title, Authors & Venue */}
-                            <div className="lg:col-span-7 min-w-0 space-y-1.5">
-                              <h3 className="font-serif text-lg font-semibold text-slate-950 dark:text-zinc-50 leading-snug text-left [text-wrap:pretty]">
+                            <div className="lg:col-span-6 min-w-0 space-y-1">
+                              <h3 className="font-serif text-base font-semibold text-slate-950 dark:text-zinc-50 leading-snug text-left [text-wrap:pretty]">
                                 {pub.title}
                               </h3>
-                              <p className="text-xs sm:text-sm text-slate-700 dark:text-zinc-300 leading-relaxed text-left max-w-3xl">
+                              <p className="text-xs sm:text-sm text-slate-700 dark:text-zinc-300 leading-relaxed text-left">
                                 <span className="text-slate-500 dark:text-zinc-400">Authors:</span> {pub.authors}
                               </p>
                               {pub.venue && (
-                                <p className="text-xs text-slate-600 dark:text-zinc-400 leading-relaxed text-left max-w-3xl">
+                                <p className="text-xs text-slate-600 dark:text-zinc-400 leading-relaxed text-left">
                                   <span className="text-slate-500 dark:text-zinc-500">Venue:</span> {pub.venue}
                                 </p>
                               )}
                             </div>
 
                             {/* Right: DOI / Index & Action */}
-                            <div className="lg:col-span-3 min-w-0 self-stretch pt-3 border-t border-stone-200/80 dark:border-zinc-800 lg:border-0 lg:pt-0.5 flex flex-row lg:flex-col items-center lg:items-end justify-between gap-2 font-mono text-xs tabular-nums">
-                              <span className="font-medium text-slate-600 dark:text-zinc-400 lg:text-right break-all">
+                            <div className="lg:col-span-3 min-w-0 self-stretch pt-2.5 border-t border-stone-200/80 dark:border-zinc-800 lg:border-0 lg:pt-0.5 flex flex-row lg:flex-col items-center lg:items-end justify-between gap-2 font-mono text-xs tabular-nums">
+                              <span className="min-w-0 truncate lg:whitespace-normal font-medium text-slate-600 dark:text-zinc-400 lg:text-right break-all">
                                 {pub.doi ? `DOI: ${pub.doi}` : `${pub.departmentCode} Indexed`}
                               </span>
                               <div className="flex items-center gap-2.5 shrink-0">
@@ -1228,10 +1249,10 @@ export function HomePage({
             </MotionReveal>
           </div>
 
-          {/* Official PUST Journals (1-Column Stack) */}
-          <aside className="editable-region space-y-5">
+          {/* Official PUST Journals Side Column */}
+          <aside className="lg:col-span-4 editable-region space-y-5 min-w-0">
             <MotionReveal>
-              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-stone-200 dark:border-zinc-800 pb-4">
+              <div className="flex flex-wrap items-end justify-between gap-3 border-b border-stone-200 dark:border-zinc-800 pb-4">
                 <div>
                   <p className="font-mono text-xs font-semibold uppercase tracking-widest text-pust-700 dark:text-emerald-400">
                     University Periodicals
@@ -1248,16 +1269,16 @@ export function HomePage({
                   />
                   <Link
                     href="/academics/journals"
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-pust-800 dark:text-emerald-300 hover:underline whitespace-nowrap shrink-0"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-pust-800 dark:text-emerald-300 hover:underline whitespace-nowrap shrink-0"
                   >
-                    All Journals
-                    <ArrowRight className="w-4 h-4" />
+                    All
+                    <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
                 </div>
               </div>
             </MotionReveal>
 
-            <MotionReveal distance={24} delay={0.04}>
+            <MotionReveal distance={22} delay={0.04}>
               <div className="rounded-2xl border border-stone-200 dark:border-zinc-800 card-surface-gradient overflow-hidden divide-y divide-stone-200 dark:divide-zinc-800">
                 {loadingData && !profile ? (
                   <div className="p-6">
@@ -1269,26 +1290,25 @@ export function HomePage({
                   </p>
                 ) : (
                   (profile?.journals ?? []).map((journal, idx) => (
-                    <MotionReveal key={journal.id} distance={16} delay={idx * 0.05}>
-                      <div
-                        className={`px-6 py-5 space-y-1.5 ${
-                          idx % 2 === 0 ? 'bg-[var(--app-surface)]' : 'bg-[var(--app-surface-2)]'
-                        }`}
-                      >
-                        <p className="font-mono text-xs font-medium text-stone-500 dark:text-zinc-400 tabular-nums">
-                          {journal.issn}
-                        </p>
-                        <h3 className="font-serif text-lg font-semibold text-slate-950 dark:text-zinc-50 text-left">
-                          {journal.title}
-                        </h3>
-                        <p className="text-xs sm:text-sm text-slate-700 dark:text-zinc-300 leading-relaxed text-left">
-                          {journal.scope}
-                        </p>
-                        <p className="text-xs font-semibold text-gold-700 dark:text-orange-400 text-left">
-                          {journal.currentIssue}
-                        </p>
-                      </div>
-                    </MotionReveal>
+                    <div
+                      key={journal.id}
+                      className={`px-5 py-4 space-y-1.5 ${
+                        idx % 2 === 0 ? 'bg-[var(--app-surface)]' : 'bg-[var(--app-surface-2)]'
+                      }`}
+                    >
+                      <p className="font-mono text-[11px] font-medium text-stone-500 dark:text-zinc-400 tabular-nums">
+                        {journal.issn}
+                      </p>
+                      <h3 className="font-serif text-[15px] font-semibold text-slate-950 dark:text-zinc-50 text-left leading-snug">
+                        {journal.title}
+                      </h3>
+                      <p className="text-xs text-slate-700 dark:text-zinc-300 leading-relaxed text-left">
+                        {journal.scope}
+                      </p>
+                      <p className="text-xs font-semibold text-gold-700 dark:text-orange-400 text-left">
+                        {journal.currentIssue}
+                      </p>
+                    </div>
                   ))
                 )}
               </div>
@@ -1333,24 +1353,39 @@ export function HomePage({
               </div>
 
               <div
-                className="inline-flex flex-wrap gap-1 p-1 rounded-lg bg-stone-100 dark:bg-zinc-900 border border-stone-200/80 dark:border-zinc-800"
+                className="flex flex-nowrap overflow-x-auto no-scrollbar sm:inline-flex sm:flex-wrap gap-1 p-1 rounded-lg bg-stone-100 dark:bg-zinc-900 border border-stone-200/80 dark:border-zinc-800 max-w-full"
                 role="group"
                 aria-label="Filter news and events by category"
               >
-                {NEWS_EVENT_CATS.map((cat) => (
-                  <button
-                    key={cat}
-                    type="button"
-                    onClick={() => setEventCategory(cat)}
-                    className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                      eventCategory === cat
-                        ? 'bg-white dark:bg-zinc-800 text-slate-950 dark:text-zinc-50 shadow-xs'
-                        : 'text-stone-600 dark:text-zinc-400 hover:text-slate-950 dark:hover:text-zinc-100'
-                    }`}
-                  >
-                    {cat}
-                  </button>
-                ))}
+                {NEWS_EVENT_CATS.map((cat) => {
+                  const active = eventCategory === cat;
+                  return (
+                    <button
+                      key={cat}
+                      type="button"
+                      onClick={() => setEventCategory(cat)}
+                      className={`relative px-3 py-1.5 rounded-md text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                        active
+                          ? 'text-slate-950 dark:text-zinc-50'
+                          : 'text-stone-600 dark:text-zinc-400 hover:text-slate-950 dark:hover:text-zinc-100'
+                      }`}
+                    >
+                      {active && (
+                        <motion.span
+                          layoutId="home-event-cat-pill"
+                          transition={
+                            shouldReduceMotion
+                              ? { duration: 0 }
+                              : { type: 'spring', stiffness: 460, damping: 36 }
+                          }
+                          aria-hidden="true"
+                          className="absolute inset-0 rounded-md bg-white dark:bg-zinc-800 shadow-xs"
+                        />
+                      )}
+                      <span className="relative z-10">{cat}</span>
+                    </button>
+                  );
+                })}
               </div>
             </div>
           </MotionReveal>
@@ -1471,24 +1506,25 @@ export function HomePage({
                   No upcoming seminars or workshops are currently scheduled.
                 </p>
               ) : (
-                <div className="grid grid-cols-1 divide-y divide-stone-200 dark:divide-zinc-800">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-stone-200 dark:divide-zinc-800">
                   {upcomingSeminars.map((ev, idx) => (
-                    <MotionReveal key={ev.id} distance={16} delay={idx * 0.055}>
-                      <div
-                        className={`px-6 py-4 space-y-1.5 transition-colors ${
-                          idx % 2 === 0
-                            ? 'bg-[var(--app-surface)] hover:bg-[var(--app-surface-2)]'
-                            : 'bg-[var(--app-surface-2)] hover:bg-[var(--app-surface)]'
-                        }`}
-                      >
-                        <p className="font-mono text-xs font-semibold tabular-nums text-pust-700 dark:text-emerald-400">
-                          {ev.date} · {ev.organizer}
-                        </p>
-                        <h3 className="font-serif text-base font-semibold text-slate-950 dark:text-zinc-50 leading-snug">
-                          {ev.title}
-                        </h3>
-                      </div>
-                    </MotionReveal>
+                    <div
+                      key={ev.id}
+                      className={`px-5 py-4 space-y-1.5 transition-colors ${
+                        idx >= 2 ? 'md:border-t lg:border-t-0 border-stone-200 dark:border-zinc-800' : ''
+                      } ${
+                        idx % 2 === 0
+                          ? 'bg-[var(--app-surface)] hover:bg-[var(--app-surface-2)]'
+                          : 'bg-[var(--app-surface-2)] hover:bg-[var(--app-surface)]'
+                      }`}
+                    >
+                      <p className="font-mono text-xs font-semibold tabular-nums text-pust-700 dark:text-emerald-400">
+                        {ev.date} · {ev.organizer}
+                      </p>
+                      <h3 className="font-serif text-base font-semibold text-slate-950 dark:text-zinc-50 leading-snug">
+                        {ev.title}
+                      </h3>
+                    </div>
                   ))}
                 </div>
               )}

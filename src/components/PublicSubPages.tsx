@@ -1947,14 +1947,37 @@ export function PublicSubPages({
                           onSelectNotice(n);
                         }
                       }}
-                      className={`w-full text-left px-5 sm:px-6 py-5 hover:bg-pust-50/45 dark:hover:bg-zinc-800/70 transition-colors flex flex-col sm:flex-row sm:items-stretch justify-between gap-4 group cursor-pointer ${
+                      className={`w-full text-left px-5 sm:px-6 py-5 hover:bg-pust-50/45 dark:hover:bg-zinc-800/70 transition-colors grid grid-cols-1 lg:grid-cols-12 gap-y-3 lg:gap-x-6 items-start group cursor-pointer ${
                         idx % 2 === 0 ? 'bg-white dark:bg-zinc-900' : 'bg-[var(--app-surface-2)]/70 dark:bg-zinc-900/60'
                       }`}
                     >
-                      <div className="min-w-0 flex-1 space-y-1.5">
-                        <p className="font-mono text-xs text-pust-800 dark:text-emerald-400 tabular-nums text-left">
-                          {n.publishedAt} · {n.category}
-                        </p>
+                      <div className="flex items-center justify-between gap-3 pb-2.5 border-b border-stone-200/70 dark:border-zinc-800/80 lg:hidden font-mono text-xs tabular-nums">
+                        <div className="flex items-center gap-2 min-w-0">
+                          <span className="font-semibold text-slate-500 dark:text-zinc-400">
+                            S.N {String(idx + 1).padStart(2, '0')}
+                          </span>
+                          <span aria-hidden="true" className="text-slate-300 dark:text-zinc-600">
+                            ·
+                          </span>
+                          <span className="text-slate-700 dark:text-zinc-300 font-medium whitespace-nowrap">
+                            {n.publishedAt}
+                          </span>
+                        </div>
+                        <span className="font-semibold text-pust-800 dark:text-emerald-400 uppercase tracking-wide text-[11px] leading-tight whitespace-nowrap shrink-0">
+                          {n.category}
+                        </span>
+                      </div>
+
+                      <div className="hidden lg:flex lg:col-span-2 flex-col items-start gap-1 pt-0.5 font-mono text-xs tabular-nums">
+                        <span className="text-slate-600 dark:text-zinc-400 font-medium whitespace-nowrap">
+                          {n.publishedAt}
+                        </span>
+                        <span className="font-semibold text-pust-800 dark:text-emerald-400 uppercase tracking-wide text-[11px] leading-tight">
+                          {n.category}
+                        </span>
+                      </div>
+
+                      <div className="lg:col-span-7 min-w-0 space-y-1.5">
                         <h2 className="font-serif text-lg font-medium text-slate-950 dark:text-zinc-100 group-hover:text-pust-800 dark:group-hover:text-emerald-300 transition-colors leading-snug text-left [text-wrap:pretty]">
                           {n.title}
                         </h2>
@@ -1962,8 +1985,9 @@ export function PublicSubPages({
                           {n.summary}
                         </p>
                       </div>
-                      <div className="flex flex-row sm:flex-col items-center sm:items-end justify-between gap-2 pt-3 border-t border-stone-200/80 dark:border-zinc-800 sm:border-0 sm:pt-0.5 shrink-0">
-                        <span className="font-mono text-xs text-slate-600 dark:text-zinc-400 tabular-nums">
+
+                      <div className="lg:col-span-3 min-w-0 self-stretch pt-3 border-t border-stone-200/80 dark:border-zinc-800 lg:border-0 lg:pt-0.5 flex flex-row lg:flex-col items-center lg:items-end justify-between gap-3 font-mono text-xs tabular-nums">
+                        <span className="min-w-0 truncate lg:whitespace-normal font-medium text-slate-600 dark:text-zinc-400 lg:text-right break-words">
                           {n.referenceNo}
                         </span>
                         <div className="flex items-center gap-2.5 shrink-0">
@@ -1972,7 +1996,7 @@ export function PublicSubPages({
                             label="Edit"
                             variant="compact"
                           />
-                          <span className="inline-flex items-center gap-1 text-xs font-semibold text-pust-800 dark:text-emerald-400 group-hover:text-pust-950 dark:group-hover:text-emerald-300 whitespace-nowrap">
+                          <span className="inline-flex items-center gap-1 font-sans text-xs font-semibold text-pust-800 dark:text-emerald-400 group-hover:text-pust-950 dark:group-hover:text-emerald-300 whitespace-nowrap">
                             Read Circular
                             <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
                           </span>

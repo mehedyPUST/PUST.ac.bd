@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { AnimatePresence, motion } from 'motion/react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import {
   BadgeCheck,
   Bell,
@@ -138,8 +138,11 @@ export function PortalView({
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [refreshingWorkspace, setRefreshingWorkspace] = useState(false);
 
+  const shouldReduceMotion = useReducedMotion();
   const workspaceTopRef = useRef<HTMLElement>(null);
   const navRailRef = useRef<HTMLElement>(null);
+  const mobileTabBarRef = useRef<HTMLElement>(null);
+  const mobileTabBtnRefs = useRef<Partial<Record<PortalTab, HTMLButtonElement | null>>>({});
   const notificationsRef = useRef<HTMLDivElement>(null);
   const tabButtonRefs = useRef<Partial<Record<PortalTab, HTMLButtonElement | null>>>({});
 
@@ -368,9 +371,24 @@ export function PortalView({
     if (!user) return;
     const id = window.requestAnimationFrame(() => {
       ensureActiveSidebarLinkVisible();
+      const strip = mobileTabBarRef.current;
+      const activeBtn = mobileTabBtnRefs.current[activeTab];
+      if (strip && activeBtn && strip.scrollWidth > strip.clientWidth) {
+        const stripRect = strip.getBoundingClientRect();
+        const btnRect = activeBtn.getBoundingClientRect();
+        const centerOffset = btnRect.left - stripRect.left + btnRect.width / 2 - stripRect.width / 2;
+        const nextLeft = Math.max(
+          0,
+          Math.min(strip.scrollWidth - strip.clientWidth, strip.scrollLeft + centerOffset)
+        );
+        strip.scrollTo({
+          left: nextLeft,
+          behavior: shouldReduceMotion ? 'auto' : 'smooth',
+        });
+      }
     });
     return () => window.cancelAnimationFrame(id);
-  }, [user, activeTab, ensureActiveSidebarLinkVisible]);
+  }, [user, activeTab, ensureActiveSidebarLinkVisible, shouldReduceMotion]);
 
   const roleContexts = useMemo(() => (user ? getAvailableRoleContexts(user) : []), [user]);
   const activeRoleKey = user?.activeRoleKey || 'primary';
@@ -814,16 +832,14 @@ export function PortalView({
                 </button>
 
                 {roleContexts.length > 1 && (
-                  <div className="hidden md:block">
-                    <RoleSwitcherControl
-                      variant="header"
-                      contexts={roleContexts}
-                      activeKey={activeRoleKey}
-                      switching={switchingRole}
-                      disabled={mustChangePassword}
-                      onSwitch={handleSwitchRole}
-                    />
-                  </div>
+                  <RoleSwitcherControl
+                    variant="header"
+                    contexts={roleContexts}
+                    activeKey={activeRoleKey}
+                    switching={switchingRole}
+                    disabled={mustChangePassword}
+                    onSwitch={handleSwitchRole}
+                  />
                 )}
 
                 {/* Notifications Popover */}
@@ -913,9 +929,6 @@ export function PortalView({
                   </button>
                 )}
 
-                <div className="hidden md:flex items-center">
-                </div>
-
                 <button
                   type="button"
                   onClick={() => void handleRefreshWorkspace()}
@@ -929,6 +942,53 @@ export function PortalView({
                 </button>
               </div>
             </header>
+
+            {/* Mobile Single-Line Quick Tab Strip (< lg) */}
+            <nav
+              ref={mobileTabBarRef}
+              aria-label="Quick portal modules"
+              className={`lg:hidden mt-2 flex flex-nowrap items-center gap-1 overflow-x-auto no-scrollbar p-1 rounded-xl border ${PORTAL_ROLE.chrome}`}
+            >
+              {portalTabs.map((tab) => {
+                const Icon = tab.icon;
+                const isActive = resolvedTab === tab.id;
+                const isLocked = mustChangePassword && tab.id !== 'profile';
+                return (
+                  <button
+                    key={tab.id}
+                    ref={(el) => {
+                      mobileTabBtnRefs.current[tab.id] = el;
+                    }}
+                    type="button"
+                    disabled={isLocked}
+                    aria-current={isActive ? 'page' : undefined}
+                    onClick={() => selectTab(tab.id)}
+                    className={`relative inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 transition-colors ${
+                      isLocked
+                        ? `${PORTAL_ROLE.secondary} opacity-45 cursor-not-allowed`
+                        : isActive
+                        ? 'text-[var(--app-accent-text)] cursor-pointer'
+                        : `${PORTAL_ROLE.body} cursor-pointer`
+                    }`}
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId="portal-mobile-tab-pill"
+                        transition={
+                          shouldReduceMotion
+                            ? { duration: 0 }
+                            : { type: 'spring', stiffness: 450, damping: 35 }
+                        }
+                        aria-hidden="true"
+                        className={`absolute inset-0 rounded-lg ${PORTAL_ROLE.navItemActive} shadow-2xs`}
+                      />
+                    )}
+                    <Icon className="relative z-10 w-3.5 h-3.5 shrink-0" />
+                    <span className="relative z-10">{tab.label}</span>
+                  </button>
+                );
+              })}
+            </nav>
           </div>
 
           {/* Grid 4: Main Workspace Canvas */}
