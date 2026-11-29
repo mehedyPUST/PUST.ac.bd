@@ -1355,7 +1355,7 @@ export function ExamCommitteeGradesDashboard({
               ) : (
                 <>
                   {/* Desktop High-Density Table (lg and up — zero horizontal overflow) */}
-                  <div className={`hidden lg:block rounded-lg border ${PORTAL_ROLE.divider} overflow-hidden`}>
+                  <div className={`hidden lg:block rounded-lg border ${PORTAL_ROLE.divider} overflow-x-auto`}>
                     <table className="w-full text-left border-collapse text-xs">
                       <thead>
                         <tr

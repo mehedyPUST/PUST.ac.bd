@@ -282,12 +282,12 @@ export function AdminCmsDirectoryModal({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-5xl modal-surface-gradient rounded-2xl border border-stone-200 dark:border-zinc-800 shadow-2xl overflow-hidden my-auto max-h-[90vh] flex flex-col"
+        className="w-full max-w-5xl modal-surface-gradient rounded-2xl border border-[var(--app-border-strong)] shadow-2xl overflow-hidden my-auto max-h-[90vh] flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="px-6 py-4 bg-[linear-gradient(90deg,var(--app-header-from),var(--app-header-via),var(--app-header-to))] text-white flex flex-wrap items-center justify-between gap-3 shrink-0">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-amber-300">
+            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-amber-200">
               Administrator Control Surface
             </p>
             <h2 id="cms-directory-title" className="font-serif text-xl font-medium text-white">
@@ -310,12 +310,12 @@ export function AdminCmsDirectoryModal({
 
         <div className="flex-1 overflow-y-auto p-6 space-y-6">
           {/* Quick Contextual Actions */}
-          <div className="rounded-xl border grad-surface-amber p-4 flex flex-wrap items-center justify-between gap-3">
+          <div className="rounded-xl border border-[var(--app-chip-gold-border)] bg-[var(--app-chip-gold-bg)] p-4 flex flex-wrap items-center justify-between gap-3">
             <div>
-              <p className="font-mono text-[11px] uppercase tracking-wider text-amber-800 dark:text-amber-300 font-semibold">
+              <p className="font-mono text-[11px] uppercase tracking-wider text-[var(--app-chip-gold-fg)] font-semibold">
                 Current Route: {route || '/'}
               </p>
-              <p className="text-xs text-slate-700 dark:text-zinc-300 mt-0.5">
+              <p className="text-xs text-[var(--app-text-secondary)] mt-0.5">
                 Jump directly into editing the current section or manage portal user accounts.
               </p>
             </div>
@@ -324,7 +324,7 @@ export function AdminCmsDirectoryModal({
                 <button
                   type="button"
                   onClick={triggerContextual}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold btn-primary-sheen cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold btn-primary-sheen text-white cursor-pointer whitespace-nowrap"
                 >
                   <Pencil className="w-3.5 h-3.5" />
                   {contextual.label}
@@ -334,7 +334,7 @@ export function AdminCmsDirectoryModal({
                 <button
                   type="button"
                   onClick={() => trigger({ kind: 'department', department: currentDepartment })}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold portal-surface-gradient border border-amber-400/70 dark:border-amber-700/60 text-amber-900 dark:text-amber-200 hover:border-amber-500 transition-colors cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-[var(--app-surface)] border border-[var(--app-chip-gold-border)] text-[var(--app-chip-gold-fg)] hover:border-[var(--app-accent)] transition-colors cursor-pointer whitespace-nowrap"
                 >
                   <Pencil className="w-3.5 h-3.5" />
                   Edit {currentDepartment.code} Department
@@ -346,7 +346,7 @@ export function AdminCmsDirectoryModal({
                   onClose();
                   onNavigate('/portal?tab=users');
                 }}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold border border-stone-300 dark:border-zinc-700 portal-surface-gradient text-slate-800 dark:text-zinc-200 hover:border-amber-500/70 dark:hover:border-amber-400 hover:text-amber-900 dark:hover:text-amber-200 transition-colors cursor-pointer whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold border border-[var(--app-border-strong)] bg-[var(--app-surface)] text-[var(--app-text)] hover:border-[var(--app-accent)] hover:text-[var(--app-accent-text)] transition-colors cursor-pointer whitespace-nowrap"
               >
                 <Users className="w-3.5 h-3.5" />
                 User Directory
@@ -357,7 +357,7 @@ export function AdminCmsDirectoryModal({
                   onClose();
                   onNavigate('/portal?tab=users&action=create-admin');
                 }}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold border grad-surface-violet text-violet-900 dark:text-violet-200 hover:brightness-95 dark:hover:brightness-110 transition-all cursor-pointer whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold border border-[var(--app-info-border)] bg-[var(--app-info-bg)] text-[var(--app-info-text)] hover:brightness-95 transition-all cursor-pointer whitespace-nowrap"
               >
                 <ShieldPlus className="w-3.5 h-3.5" />
                 Add Co-Admin
@@ -368,7 +368,7 @@ export function AdminCmsDirectoryModal({
                   onClose();
                   onNavigate('/portal?tab=audit');
                 }}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold border border-stone-300 dark:border-zinc-700 portal-surface-gradient text-slate-800 dark:text-zinc-200 hover:border-amber-500/70 dark:hover:border-amber-400 hover:text-amber-900 dark:hover:text-amber-200 transition-colors cursor-pointer whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold border border-[var(--app-border-strong)] bg-[var(--app-surface)] text-[var(--app-text)] hover:border-[var(--app-accent)] hover:text-[var(--app-accent-text)] transition-colors cursor-pointer whitespace-nowrap"
               >
                 <ScrollText className="w-3.5 h-3.5" />
                 Audit Log
@@ -380,30 +380,30 @@ export function AdminCmsDirectoryModal({
             const sectionTone =
               sIdx === 0
                 ? {
-                    card: 'grad-surface-amber',
-                    heading: 'text-amber-800 dark:text-amber-300',
-                    icon: 'grad-surface-amber text-amber-800 dark:text-amber-300',
+                    card: 'bg-[var(--app-surface)] border-[var(--app-border)] hover:border-[var(--app-chip-gold-border)]',
+                    heading: 'text-[var(--app-chip-gold-fg)]',
+                    icon: 'bg-[var(--app-chip-gold-bg)] border-[var(--app-chip-gold-border)] text-[var(--app-chip-gold-fg)]',
                   }
                 : sIdx === 1
                 ? {
-                    card: 'grad-surface-violet',
-                    heading: 'text-violet-800 dark:text-violet-300',
-                    icon: 'grad-surface-violet text-violet-800 dark:text-violet-300',
+                    card: 'bg-[var(--app-surface)] border-[var(--app-border)] hover:border-[var(--app-info-border)]',
+                    heading: 'text-[var(--app-info-text)]',
+                    icon: 'bg-[var(--app-info-bg)] border-[var(--app-info-border)] text-[var(--app-info-text)]',
                   }
                 : sIdx === 2
                 ? {
-                    card: 'grad-surface-orange',
-                    heading: 'text-orange-800 dark:text-orange-300',
-                    icon: 'grad-surface-orange text-orange-800 dark:text-orange-300',
+                    card: 'bg-[var(--app-surface)] border-[var(--app-border)] hover:border-[var(--app-warning-border)]',
+                    heading: 'text-[var(--app-warning-text)]',
+                    icon: 'bg-[var(--app-warning-bg)] border-[var(--app-warning-border)] text-[var(--app-warning-text)]',
                   }
                 : {
-                    card: 'grad-surface-teal',
-                    heading: 'text-teal-800 dark:text-teal-300',
-                    icon: 'grad-surface-teal text-teal-800 dark:text-teal-300',
+                    card: 'bg-[var(--app-surface)] border-[var(--app-border)] hover:border-[var(--app-accent-border)]',
+                    heading: 'text-[var(--app-accent-text)]',
+                    icon: 'bg-[var(--app-accent-dim)] border-[var(--app-accent-border)] text-[var(--app-accent-text)]',
                   };
             return (
               <div key={section.group} className="space-y-3">
-                <h3 className={`font-mono text-xs font-semibold uppercase tracking-[0.12em] ${sectionTone.heading} border-b border-stone-200 dark:border-zinc-800 pb-1.5`}>
+                <h3 className={`font-mono text-xs font-semibold uppercase tracking-[0.12em] ${sectionTone.heading} border-b border-[var(--app-border)] pb-1.5`}>
                   {section.group}
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -414,14 +414,14 @@ export function AdminCmsDirectoryModal({
                         key={item.label}
                         type="button"
                         onClick={item.onClick}
-                        className={`p-4 rounded-xl border ${sectionTone.card} hover:brightness-97 dark:hover:brightness-110 text-left transition-all cursor-pointer flex items-start gap-3 card-hover-lift`}
+                        className={`p-4 rounded-xl border ${sectionTone.card} text-left transition-all cursor-pointer flex items-start gap-3 card-hover-lift`}
                       >
                         <div className={`w-9 h-9 rounded-lg border ${sectionTone.icon} flex items-center justify-center shrink-0`}>
                           <Icon className="w-4 h-4" />
                         </div>
                         <div className="min-w-0">
-                          <p className="text-sm font-semibold text-slate-900 dark:text-zinc-100">{item.label}</p>
-                          <p className="text-xs text-slate-600 dark:text-zinc-400 mt-0.5 leading-snug">{item.desc}</p>
+                          <p className="text-sm font-semibold text-[var(--app-text)]">{item.label}</p>
+                          <p className="text-xs text-[var(--app-text-muted)] mt-0.5 leading-snug">{item.desc}</p>
                         </div>
                       </button>
                     );

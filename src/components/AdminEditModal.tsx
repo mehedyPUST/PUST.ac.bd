@@ -85,8 +85,8 @@ const UNIT_CATEGORIES: AdministrativeUnit['category'][] = [
 ];
 
 const INPUT_CLASS =
-  'w-full px-3.5 py-2 text-sm rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400 focus:bg-white dark:focus:bg-zinc-900';
-const LABEL_CLASS = 'block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-zinc-400 mb-1.5';
+  'w-full px-3.5 py-2 text-sm rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-text)] focus:outline-none focus:border-[var(--app-accent)] focus:bg-[var(--app-surface)]';
+const LABEL_CLASS = 'block text-xs font-semibold uppercase tracking-wider text-[var(--app-text-muted)] mb-1.5';
 
 export function AdminEditModal({
   target,
@@ -915,17 +915,17 @@ export function AdminEditModal({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-3xl rounded-2xl modal-surface-gradient border border-stone-200 dark:border-zinc-800 shadow-2xl max-h-[92vh] flex flex-col overflow-hidden"
+        className="w-full max-w-3xl rounded-2xl modal-surface-gradient border border-[var(--app-border)] shadow-2xl max-h-[92vh] flex flex-col overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-3 sm:gap-4 px-4 sm:px-6 py-4 border-b grad-surface-amber">
           <div className="min-w-0">
-            <p className="font-mono text-[11px] uppercase tracking-widest text-amber-800 dark:text-amber-300 font-semibold">
+            <p className="font-mono text-[11px] uppercase tracking-widest text-[var(--app-warning-text)] font-semibold">
               Admin Edit Mode · Live CMS Editor
             </p>
             <h2
               id="admin-edit-modal-title"
-              className="font-serif text-lg sm:text-2xl font-medium text-slate-900 dark:text-zinc-100 mt-0.5"
+              className="font-serif text-lg sm:text-2xl font-medium text-[var(--app-text)] mt-0.5"
             >
               {modalTitle}
             </h2>
@@ -934,7 +934,7 @@ export function AdminEditModal({
             type="button"
             onClick={onClose}
             aria-label="Close editor"
-            className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-lg text-amber-900 dark:text-amber-200 hover:bg-amber-900/10 dark:hover:bg-white/10 transition-colors cursor-pointer shrink-0"
+            className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-lg text-[var(--app-warning-text)] hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer shrink-0"
           >
             <X className="w-5 h-5" />
           </button>
@@ -943,7 +943,7 @@ export function AdminEditModal({
         {isModularTarget ? (
           <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5">
             {error && (
-              <div className="p-3.5 rounded-xl border grad-surface-rose text-sm text-rose-900 dark:text-rose-200">
+              <div className="p-3.5 rounded-xl border grad-surface-rose text-sm text-[var(--app-danger-text)]">
                 {error}
               </div>
             )}
@@ -1025,7 +1025,7 @@ export function AdminEditModal({
         ) : (
         <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5">
           {error && (
-            <div className="p-3.5 rounded-xl border grad-surface-rose text-sm text-rose-900 dark:text-rose-200">
+            <div className="p-3.5 rounded-xl border grad-surface-rose text-sm text-[var(--app-danger-text)]">
               {error}
             </div>
           )}
@@ -1072,7 +1072,7 @@ export function AdminEditModal({
                   className={INPUT_CLASS}
                 />
               </div>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 border-t border-stone-200 dark:border-zinc-800">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 border-t border-[var(--app-border)]">
                 <div>
                   <label className={LABEL_CLASS}>Established</label>
                   <input
@@ -1150,7 +1150,7 @@ export function AdminEditModal({
           {/* 2. BANNER CAROUSEL */}
           {target.kind === 'banner' && (
             <div className="space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-stone-200 dark:border-zinc-800">
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--app-border)]">
                 <div className="flex flex-wrap gap-1.5">
                   {bannerSlides.map((s, idx) => (
                     <button
@@ -1160,7 +1160,7 @@ export function AdminEditModal({
                       className={`px-3 py-1.5 rounded-lg text-xs font-mono cursor-pointer border ${
                         bannerMode === 'edit' && selectedSlideId === s.id
                           ? 'btn-primary-sheen text-white border-transparent'
-                          : 'card-surface-gradient-alt text-slate-700 dark:text-zinc-300 border-stone-200 dark:border-zinc-700 hover:border-amber-500/70 dark:hover:border-amber-400/70'
+                          : 'card-surface-gradient-alt text-[var(--app-text-secondary)] border-[var(--app-border)] hover:border-[var(--app-accent-border)]'
                       }`}
                     >
                       Slide {idx + 1}
@@ -1177,7 +1177,7 @@ export function AdminEditModal({
                     className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer border ${
                       bannerMode === 'create'
                         ? 'btn-primary-sheen text-white border-transparent'
-                        : 'grad-surface-emerald text-emerald-900 dark:text-emerald-200 hover:brightness-95 dark:hover:brightness-110'
+                        : 'grad-surface-emerald text-[var(--app-accent-text)] hover:brightness-95 dark:hover:brightness-110'
                     }`}
                   >
                     <Plus className="w-3.5 h-3.5" />
@@ -1192,7 +1192,7 @@ export function AdminEditModal({
                       disabled={saving}
                       onClick={() => handleMoveBanner(-1)}
                       title="Move slide earlier"
-                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs border border-stone-300 dark:border-zinc-700 portal-surface-gradient text-slate-700 dark:text-zinc-200 hover:border-amber-500/70 cursor-pointer"
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs border border-[var(--app-border-strong)] portal-surface-gradient text-[var(--app-text-secondary)] hover:border-[var(--app-accent-border)] cursor-pointer"
                     >
                       <ArrowUp className="w-3.5 h-3.5" />
                       Earlier
@@ -1202,7 +1202,7 @@ export function AdminEditModal({
                       disabled={saving}
                       onClick={() => handleMoveBanner(1)}
                       title="Move slide later"
-                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs border border-stone-300 dark:border-zinc-700 portal-surface-gradient text-slate-700 dark:text-zinc-200 hover:border-amber-500/70 cursor-pointer"
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs border border-[var(--app-border-strong)] portal-surface-gradient text-[var(--app-text-secondary)] hover:border-[var(--app-accent-border)] cursor-pointer"
                     >
                       <ArrowDown className="w-3.5 h-3.5" />
                       Later
@@ -1213,10 +1213,10 @@ export function AdminEditModal({
 
               <div>
                 <div className="flex items-center justify-between gap-2 mb-1.5">
-                  <label className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-zinc-400">
+                  <label className="text-xs font-semibold uppercase tracking-wider text-[var(--app-text-muted)]">
                     Banner Image URL
                   </label>
-                  <label className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium portal-surface-gradient border border-stone-300 dark:border-zinc-700 hover:border-amber-500/70 text-slate-800 dark:text-zinc-200 cursor-pointer">
+                  <label className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium portal-surface-gradient border border-[var(--app-border-strong)] hover:border-[var(--app-accent-border)] text-[var(--app-text-secondary)] cursor-pointer">
                     <Upload className="w-3.5 h-3.5" />
                     {uploading ? 'Uploading...' : 'Upload Image'}
                     <input
@@ -1311,10 +1311,10 @@ export function AdminEditModal({
 
               <div>
                 <div className="flex items-center justify-between gap-2 mb-1.5">
-                  <label className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-zinc-400">
+                  <label className="text-xs font-semibold uppercase tracking-wider text-[var(--app-text-muted)]">
                     Portrait Photo URL (Optional)
                   </label>
-                  <label className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium portal-surface-gradient border border-stone-300 dark:border-zinc-700 hover:border-amber-500/70 text-slate-800 dark:text-zinc-200 cursor-pointer">
+                  <label className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium portal-surface-gradient border border-[var(--app-border-strong)] hover:border-[var(--app-accent-border)] text-[var(--app-text-secondary)] cursor-pointer">
                     <Upload className="w-3.5 h-3.5" />
                     {uploading ? 'Uploading...' : 'Upload Portrait'}
                     <input
@@ -1353,12 +1353,12 @@ export function AdminEditModal({
               </div>
 
               {!isCreatingFormerVc && !isEditingFormerVc && (
-                <label className="flex items-center gap-2.5 text-xs text-amber-950 dark:text-amber-200 grad-surface-amber border rounded-lg p-3 cursor-pointer">
+                <label className="flex items-center gap-2.5 text-xs text-[var(--app-warning-text)] grad-surface-amber border rounded-lg p-3 cursor-pointer">
                   <input
                     type="checkbox"
                     checked={vcPromoteNew}
                     onChange={(e) => setVcPromoteNew(e.target.checked)}
-                    className="rounded border-stone-300 dark:border-zinc-700 accent-amber-600"
+                    className="rounded border-[var(--app-border-strong)] accent-[var(--app-accent)]"
                   />
                   <span>
                     Appoint as a <strong>new Vice-Chancellor</strong> and archive the current VC into
@@ -1390,7 +1390,7 @@ export function AdminEditModal({
                       className={`px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer border ${
                         aboutSlug === item.slug
                           ? 'btn-primary-sheen text-white border-transparent'
-                          : 'card-surface-gradient-alt text-slate-700 dark:text-zinc-200 border-stone-200 dark:border-zinc-700 hover:border-amber-500/70'
+                          : 'card-surface-gradient-alt text-[var(--app-text-secondary)] border-[var(--app-border)] hover:border-[var(--app-accent-border)]'
                       }`}
                     >
                       {item.label}
@@ -1497,12 +1497,12 @@ export function AdminEditModal({
                   </select>
                 </div>
                 <div className="flex items-end pb-1">
-                  <label className="flex items-center gap-2 text-xs font-medium text-slate-800 dark:text-zinc-200 cursor-pointer">
+                  <label className="flex items-center gap-2 text-xs font-medium text-[var(--app-text-secondary)] cursor-pointer">
                     <input
                       type="checkbox"
                       checked={noticePinned}
                       onChange={(e) => setNoticePinned(e.target.checked)}
-                      className="rounded border-stone-300 dark:border-zinc-700 accent-amber-600"
+                      className="rounded border-[var(--app-border-strong)] accent-[var(--app-accent)]"
                     />
                     Pin to top of Notice Board
                   </label>
@@ -1556,7 +1556,7 @@ export function AdminEditModal({
                 />
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-stone-200 dark:border-zinc-800">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-[var(--app-border)]">
                 <div>
                   <label className={LABEL_CLASS}>Attachment Label (Optional)</label>
                   <input
@@ -1569,10 +1569,10 @@ export function AdminEditModal({
                 </div>
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-1.5">
-                    <label className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-zinc-400">
+                    <label className="text-xs font-semibold uppercase tracking-wider text-[var(--app-text-muted)]">
                       Attachment URL (PDF / Image)
                     </label>
-                    <label className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-medium portal-surface-gradient border border-stone-300 dark:border-zinc-700 hover:border-amber-500/70 text-slate-800 dark:text-zinc-200 cursor-pointer">
+                    <label className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-medium portal-surface-gradient border border-[var(--app-border-strong)] hover:border-[var(--app-accent-border)] text-[var(--app-text-secondary)] cursor-pointer">
                       <Upload className="w-3 h-3" />
                       {uploading ? 'Uploading...' : 'Upload'}
                       <input
@@ -1669,11 +1669,11 @@ export function AdminEditModal({
               </div>
               <div>
                 <div className="flex items-center justify-between gap-2 mb-1.5">
-                  <label className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-zinc-400">
+                  <label className="text-xs font-semibold uppercase tracking-wider text-[var(--app-text-muted)]">
                     Media URL (Image, MP4, or YouTube Link)
                   </label>
                   {galMediaType === 'photo' && (
-                    <label className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium portal-surface-gradient border border-stone-300 dark:border-zinc-700 hover:border-amber-500/70 text-slate-800 dark:text-zinc-200 cursor-pointer">
+                    <label className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium portal-surface-gradient border border-[var(--app-border-strong)] hover:border-[var(--app-accent-border)] text-[var(--app-text-secondary)] cursor-pointer">
                       <Upload className="w-3.5 h-3.5" />
                       {uploading ? 'Uploading...' : 'Upload Photo'}
                       <input
@@ -1808,7 +1808,7 @@ export function AdminEditModal({
           {target.kind === 'journals' && (
             <div className="space-y-4">
               <div className="flex items-center justify-between">
-                <p className="text-xs text-slate-600 dark:text-zinc-400">
+                <p className="text-xs text-[var(--app-text-muted)]">
                   Manage official peer-reviewed university periodicals displayed across Research &amp;
                   Homepage sections.
                 </p>
@@ -1826,7 +1826,7 @@ export function AdminEditModal({
                       },
                     ])
                   }
-                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold grad-surface-emerald text-emerald-900 dark:text-emerald-200 border hover:brightness-95 dark:hover:brightness-110 cursor-pointer"
+                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold grad-surface-emerald text-[var(--app-accent-text)] border hover:brightness-95 dark:hover:brightness-110 cursor-pointer"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   Add Journal
@@ -1836,10 +1836,10 @@ export function AdminEditModal({
                 {journalsList.map((j, idx) => (
                   <div
                     key={j.id}
-                    className="p-4 rounded-xl border border-stone-200 dark:border-zinc-800 card-surface-gradient-alt space-y-3"
+                    className="p-4 rounded-xl border border-[var(--app-border)] card-surface-gradient-alt space-y-3"
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-xs font-semibold text-amber-800 dark:text-amber-300">
+                      <span className="font-mono text-xs font-semibold text-[var(--app-warning-text)]">
                         Periodical #{idx + 1}
                       </span>
                       {journalsList.length > 1 && (
@@ -1848,7 +1848,7 @@ export function AdminEditModal({
                           onClick={() =>
                             setJournalsList((prev) => prev.filter((_, i) => i !== idx))
                           }
-                          className="inline-flex items-center gap-1 text-xs text-rose-700 dark:text-rose-400 hover:underline cursor-pointer"
+                          className="inline-flex items-center gap-1 text-xs text-[var(--app-danger-text)] hover:underline cursor-pointer"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                           Remove
@@ -2104,7 +2104,7 @@ export function AdminEditModal({
           {/* 10. LEADERSHIP OFFICER */}
           {target.kind === 'leadership' && (
             <div className="space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-stone-200 dark:border-zinc-800">
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--app-border)]">
                 <div className="flex flex-wrap gap-1.5 max-h-28 overflow-y-auto">
                   {leadershipList.map((officer, idx) => (
                     <button
@@ -2114,7 +2114,7 @@ export function AdminEditModal({
                       className={`px-2.5 py-1 rounded-lg text-xs cursor-pointer border ${
                         selectedOfficerIdx === idx
                           ? 'btn-primary-sheen text-white border-transparent'
-                          : 'card-surface-gradient-alt text-slate-700 dark:text-zinc-200 border-stone-200 dark:border-zinc-700 hover:border-amber-500/70'
+                          : 'card-surface-gradient-alt text-[var(--app-text-secondary)] border-[var(--app-border)] hover:border-[var(--app-accent-border)]'
                       }`}
                     >
                       {officer.role}
@@ -2137,7 +2137,7 @@ export function AdminEditModal({
                     ]);
                     setSelectedOfficerIdx(nextIdx);
                   }}
-                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold grad-surface-emerald text-emerald-900 dark:text-emerald-200 border hover:brightness-95 dark:hover:brightness-110 cursor-pointer shrink-0"
+                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold grad-surface-emerald text-[var(--app-accent-text)] border hover:brightness-95 dark:hover:brightness-110 cursor-pointer shrink-0"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   Add Officer
@@ -2235,7 +2235,7 @@ export function AdminEditModal({
                         setLeadershipList((prev) => prev.filter((_, i) => i !== selectedOfficerIdx));
                         setSelectedOfficerIdx(0);
                       }}
-                      className="inline-flex items-center gap-1 text-xs font-medium text-rose-700 dark:text-rose-400 hover:underline cursor-pointer"
+                      className="inline-flex items-center gap-1 text-xs font-medium text-[var(--app-danger-text)] hover:underline cursor-pointer"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                       Remove This Officer Entry
@@ -2249,7 +2249,7 @@ export function AdminEditModal({
           {/* 11. STATUTORY & ADMINISTRATIVE UNIT */}
           {target.kind === 'unit' && (
             <div className="space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-stone-200 dark:border-zinc-800">
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--app-border)]">
                 <div className="flex flex-wrap gap-1.5 max-h-28 overflow-y-auto">
                   {unitsList.map((u, idx) => (
                     <button
@@ -2259,7 +2259,7 @@ export function AdminEditModal({
                       className={`px-2.5 py-1 rounded-lg text-xs font-mono cursor-pointer border ${
                         selectedUnitIdx === idx
                           ? 'btn-primary-sheen text-white border-transparent'
-                          : 'card-surface-gradient-alt text-slate-700 dark:text-zinc-200 border-stone-200 dark:border-zinc-700 hover:border-amber-500/70'
+                          : 'card-surface-gradient-alt text-[var(--app-text-secondary)] border-[var(--app-border)] hover:border-[var(--app-accent-border)]'
                       }`}
                     >
                       {u.code}
@@ -2281,7 +2281,7 @@ export function AdminEditModal({
                     ]);
                     setSelectedUnitIdx(nextIdx);
                   }}
-                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold grad-surface-emerald text-emerald-900 dark:text-emerald-200 border hover:brightness-95 dark:hover:brightness-110 cursor-pointer shrink-0"
+                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold grad-surface-emerald text-[var(--app-accent-text)] border hover:brightness-95 dark:hover:brightness-110 cursor-pointer shrink-0"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   Add Unit
@@ -2372,7 +2372,7 @@ export function AdminEditModal({
                         setUnitsList((prev) => prev.filter((_, i) => i !== selectedUnitIdx));
                         setSelectedUnitIdx(0);
                       }}
-                      className="inline-flex items-center gap-1 text-xs font-medium text-rose-700 dark:text-rose-400 hover:underline cursor-pointer"
+                      className="inline-flex items-center gap-1 text-xs font-medium text-[var(--app-danger-text)] hover:underline cursor-pointer"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                       Remove This Unit
@@ -2384,14 +2384,14 @@ export function AdminEditModal({
           )}
 
           {/* Footer Action Bar */}
-          <div className="pt-4 border-t border-stone-200 dark:border-zinc-800 flex flex-wrap items-center justify-between gap-3">
+          <div className="pt-4 border-t border-[var(--app-border)] flex flex-wrap items-center justify-between gap-3">
             <div>
               {canDelete && !confirmDelete && (
                 <button
                   type="button"
                   disabled={saving}
                   onClick={() => setConfirmDelete(true)}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold border grad-surface-rose text-rose-800 dark:text-rose-300 hover:brightness-95 dark:hover:brightness-110 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold border grad-surface-rose text-[var(--app-danger-text)] hover:brightness-95 dark:hover:brightness-110 cursor-pointer"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                   Delete
@@ -2411,7 +2411,7 @@ export function AdminEditModal({
                     type="button"
                     disabled={saving}
                     onClick={() => setConfirmDelete(false)}
-                    className="px-2.5 py-2 rounded-lg text-xs text-slate-600 dark:text-zinc-300 card-surface-gradient-alt border border-stone-300 dark:border-zinc-700 cursor-pointer"
+                    className="px-2.5 py-2 rounded-lg text-xs text-[var(--app-text-secondary)] card-surface-gradient-alt border border-[var(--app-border-strong)] cursor-pointer"
                   >
                     Cancel
                   </button>
@@ -2424,7 +2424,7 @@ export function AdminEditModal({
                 type="button"
                 onClick={onClose}
                 disabled={saving}
-                className="px-4 py-2 rounded-lg text-sm font-medium border border-stone-300 dark:border-zinc-700 card-surface-gradient-alt text-slate-700 dark:text-zinc-200 hover:border-amber-500/70 cursor-pointer"
+                className="px-4 py-2 rounded-lg text-sm font-medium border border-[var(--app-border-strong)] card-surface-gradient-alt text-[var(--app-text-secondary)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-text)] cursor-pointer"
               >
                 Cancel
               </button>

@@ -579,9 +579,9 @@ export function GlobalSearchBar({
   }
 
   function renderIcon(group: SearchResultGroup) {
-    if (group === 'Departments') return <GraduationCap className="w-4 h-4 text-pust-800 dark:text-emerald-400 shrink-0" />;
-    if (group === 'Notices') return <Bell className="w-4 h-4 text-pust-800 dark:text-emerald-400 shrink-0" />;
-    return <BookOpen className="w-4 h-4 text-pust-800 dark:text-emerald-400 shrink-0" />;
+    if (group === 'Departments') return <GraduationCap className="w-4 h-4 text-[var(--app-accent-text)] shrink-0" />;
+    if (group === 'Notices') return <Bell className="w-4 h-4 text-[var(--app-accent-text)] shrink-0" />;
+    return <BookOpen className="w-4 h-4 text-[var(--app-accent-text)] shrink-0" />;
   }
 
   const activeItem = flatResults[activeIndex];
@@ -596,11 +596,15 @@ export function GlobalSearchBar({
       }
     >
       <div className="relative flex items-center">
+        <label htmlFor={`pust-global-search-input-${variant}`} className="sr-only">
+          Search departments, notices, and academic resources
+        </label>
         <Search
-          className="w-3.5 h-3.5 absolute left-2.5 pointer-events-none text-slate-500 dark:text-zinc-400"
+          className="w-3.5 h-3.5 absolute left-2.5 pointer-events-none text-[var(--app-text-faint)]"
           aria-hidden="true"
         />
         <input
+          id={`pust-global-search-input-${variant}`}
           ref={inputRef}
           type="search"
           role="combobox"
@@ -608,7 +612,6 @@ export function GlobalSearchBar({
           aria-expanded={open}
           aria-controls={listboxId}
           aria-activedescendant={activeItem ? `${listboxId}-${activeItem.id}` : undefined}
-          aria-label="Search departments, notices, and academic resources"
           value={query}
           onFocus={() => setOpen(true)}
           onChange={(e) => {
@@ -623,8 +626,8 @@ export function GlobalSearchBar({
           }
           className={`w-full pl-8 pr-8 text-xs rounded-lg border transition-colors focus:outline-none ${
             variant === 'desktop'
-              ? 'py-1.5 portal-surface-gradient text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 border-stone-200 dark:border-zinc-700 shadow-xs focus:border-amber-500 dark:focus:border-amber-400 focus:ring-2 focus:ring-white/30 dark:focus:ring-amber-500/30'
-              : 'py-2 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 placeholder:text-slate-500 dark:placeholder:text-zinc-400 border-stone-300 dark:border-zinc-700 focus:bg-white dark:focus:bg-zinc-900 focus:border-amber-600 dark:focus:border-amber-400'
+              ? 'h-8 bg-[var(--app-surface)] text-[var(--app-text)] placeholder:text-[var(--app-text-faint)] border-[var(--app-border)] shadow-xs focus:border-[var(--app-accent)] focus:ring-2 focus:ring-[var(--app-accent-dim)]'
+              : 'min-h-[40px] py-2 bg-[var(--app-surface)] text-[var(--app-text)] placeholder:text-[var(--app-text-faint)] border-[var(--app-border)] focus:border-[var(--app-accent)]'
           }`}
         />
 
@@ -636,14 +639,14 @@ export function GlobalSearchBar({
               inputRef.current?.focus();
             }}
             aria-label="Clear search query"
-            className="absolute right-2 p-1 rounded text-slate-400 dark:text-zinc-400 hover:text-slate-700 dark:hover:text-zinc-200 cursor-pointer"
+            className="absolute right-1.5 w-7 h-7 inline-flex items-center justify-center rounded text-[var(--app-text-faint)] hover:text-[var(--app-text)] cursor-pointer"
           >
             <X className="w-3.5 h-3.5" />
           </button>
         ) : variant === 'desktop' ? (
           <kbd
             aria-hidden="true"
-            className="hidden xl:inline-flex items-center px-1.5 py-0.5 text-[10px] font-mono leading-none text-slate-400 dark:text-zinc-400 bg-[var(--app-surface-2)] rounded border border-stone-200 dark:border-zinc-700 pointer-events-none absolute right-2"
+            className="hidden xl:inline-flex items-center px-1.5 py-0.5 text-[10px] font-mono leading-none text-[var(--app-text-faint)] bg-[var(--app-surface-2)] rounded border border-[var(--app-border)] pointer-events-none absolute right-2"
           >
             /
           </kbd>
@@ -660,27 +663,27 @@ export function GlobalSearchBar({
             id={listboxId}
             role="listbox"
             aria-label="Site-wide search results"
-            className={`absolute z-50 mt-2 rounded-xl border border-stone-200 dark:border-zinc-800 drawer-surface-gradient shadow-xl dark:shadow-2xl overflow-hidden ${
+            className={`absolute z-50 mt-2 rounded-xl border border-[var(--app-border-strong)] bg-[var(--app-surface)] shadow-[var(--app-shadow-lg)] overflow-hidden ${
               variant === 'desktop'
                 ? 'right-0 w-[min(92vw,480px)]'
                 : 'left-0 right-0 w-full'
             }`}
           >
-            <div className="px-3.5 py-2 border-b border-stone-200 dark:border-zinc-800 card-surface-gradient-alt flex items-center justify-between gap-2">
-              <span className="font-mono text-[10px] uppercase tracking-widest text-amber-800 dark:text-amber-300 font-semibold">
+            <div className="px-3.5 py-2 border-b border-[var(--app-border)] bg-[var(--app-surface-2)] flex items-center justify-between gap-2">
+              <span className="font-mono text-[10px] uppercase tracking-widest text-[var(--app-accent-text)] font-semibold">
                 {query.trim() ? `Matches for "${query.trim()}"` : 'Quick Academic & Campus Access'}
               </span>
-              <span className="font-mono text-[10px] text-slate-500 dark:text-zinc-400 tabular-nums">
+              <span className="font-mono text-[10px] text-[var(--app-text-faint)] tabular-nums">
                 {flatResults.length} shown
               </span>
             </div>
 
-            <div className="max-h-[65vh] overflow-y-auto divide-y divide-stone-100 dark:divide-zinc-800">
+            <div className="max-h-[65vh] overflow-y-auto divide-y divide-[var(--app-border)]">
               {flatResults.length === 0 ? (
-                <div className="p-5 text-center space-y-2.5">
-                  <p className="text-xs text-slate-600 dark:text-zinc-300">
+                <div className="p-5 text-center space-y-3">
+                  <p className="text-xs text-[var(--app-text-muted)]">
                     No departments, circulars, or academic resources matched{' '}
-                    <span className="font-semibold text-slate-900 dark:text-zinc-100">“{query.trim()}”</span>.
+                    <span className="font-semibold text-[var(--app-text)]">“{query.trim()}”</span>.
                   </p>
                   <div className="flex flex-wrap justify-center gap-2">
                     <button
@@ -690,7 +693,7 @@ export function GlobalSearchBar({
                         navigateTo('/academics/departments');
                         onActionComplete?.();
                       }}
-                      className="px-3 py-1.5 rounded-lg text-xs font-medium portal-surface-gradient border border-stone-200 dark:border-zinc-700 text-amber-800 dark:text-amber-300 hover:border-amber-500/70 cursor-pointer"
+                      className="min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--app-surface-2)] border border-[var(--app-border)] text-[var(--app-accent-text)] hover:border-[var(--app-accent-border)] cursor-pointer"
                     >
                       Browse 21 Departments
                     </button>
@@ -701,7 +704,7 @@ export function GlobalSearchBar({
                         navigateTo('/notices');
                         onActionComplete?.();
                       }}
-                      className="px-3 py-1.5 rounded-lg text-xs font-medium portal-surface-gradient border border-stone-200 dark:border-zinc-700 text-amber-800 dark:text-amber-300 hover:border-amber-500/70 cursor-pointer"
+                      className="min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--app-surface-2)] border border-[var(--app-border)] text-[var(--app-accent-text)] hover:border-[var(--app-accent-border)] cursor-pointer"
                     >
                       All Official Notices
                     </button>
@@ -711,7 +714,7 @@ export function GlobalSearchBar({
                 groupedResults.map((group) => (
                   <div key={group.label} className="py-1.5">
                     <div className="px-3.5 py-1 flex items-center justify-between">
-                      <span className="font-mono text-[10px] uppercase tracking-widest text-slate-500 dark:text-zinc-400">
+                      <span className="font-mono text-[10px] uppercase tracking-widest text-[var(--app-text-faint)]">
                         {group.label}
                       </span>
                       {group.label === 'Departments' && (
@@ -722,7 +725,7 @@ export function GlobalSearchBar({
                             navigateTo('/academics/departments');
                             onActionComplete?.();
                           }}
-                          className="font-mono text-[10px] text-pust-800 dark:text-emerald-400 hover:underline cursor-pointer"
+                          className="font-mono text-[10px] text-[var(--app-accent-text)] hover:underline cursor-pointer"
                         >
                           All 21 →
                         </button>
@@ -735,7 +738,7 @@ export function GlobalSearchBar({
                             navigateTo('/notices');
                             onActionComplete?.();
                           }}
-                          className="font-mono text-[10px] text-pust-800 dark:text-emerald-400 hover:underline cursor-pointer"
+                          className="font-mono text-[10px] text-[var(--app-accent-text)] hover:underline cursor-pointer"
                         >
                           Notice Board →
                         </button>
@@ -755,22 +758,24 @@ export function GlobalSearchBar({
                           aria-selected={isActive}
                           onMouseEnter={() => setActiveIndex(itemIdx)}
                           onClick={() => selectEntry(entry)}
-                          className={`w-full text-left px-3.5 py-2 flex items-start gap-2.5 transition-colors cursor-pointer ${
-                            isActive ? 'grad-surface-amber' : 'hover:bg-black/[0.03] dark:hover:bg-white/[0.04]'
+                          className={`w-full text-left px-3.5 py-2.5 flex items-start gap-2.5 transition-colors cursor-pointer ${
+                            isActive
+                              ? 'bg-[var(--app-accent-dim)] text-[var(--app-text)]'
+                              : 'hover:bg-[var(--app-surface-2)]'
                           }`}
                         >
                           <span className="mt-0.5">{renderIcon(entry.group)}</span>
                           <div className="min-w-0 flex-1">
-                            <p className="text-xs font-semibold text-slate-900 dark:text-zinc-100 truncate">
+                            <p className="text-xs font-semibold text-[var(--app-text)] truncate">
                               {entry.title}
                             </p>
-                            <p className="font-mono text-[11px] text-slate-500 dark:text-zinc-400 truncate mt-0.5">
+                            <p className="font-mono text-[11px] text-[var(--app-text-faint)] truncate mt-0.5">
                               {entry.subtitle}
                             </p>
                           </div>
                           <ArrowRight
                             className={`w-3.5 h-3.5 mt-1 shrink-0 transition-colors ${
-                              isActive ? 'text-amber-700 dark:text-amber-300' : 'text-slate-300 dark:text-zinc-600'
+                              isActive ? 'text-[var(--app-accent-text)]' : 'text-[var(--app-border-strong)]'
                             }`}
                           />
                         </button>
@@ -781,7 +786,7 @@ export function GlobalSearchBar({
               )}
             </div>
 
-            <div className="px-3.5 py-2 border-t border-stone-200 dark:border-zinc-800 card-surface-gradient-alt flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono text-slate-500 dark:text-zinc-400">
+            <div className="px-3.5 py-2 border-t border-[var(--app-border)] bg-[var(--app-surface-2)] flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono text-[var(--app-text-faint)]">
               <span className="inline-flex items-center gap-2">
                 <span className="inline-flex items-center gap-1">
                   <Building2 className="w-3 h-3" /> Depts

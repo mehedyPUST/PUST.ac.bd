@@ -161,7 +161,7 @@ export function CampusAndGovernanceEditors({
     return (
       <form onSubmit={submitCampusMap} className="space-y-5">
         <div className="p-4 rounded-xl border grad-surface-amber space-y-3">
-          <p className="font-mono text-xs font-semibold uppercase tracking-wider text-amber-800 dark:text-amber-300">
+          <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--app-warning-text)]">
             Campus Map Header &amp; Coordinates
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -208,7 +208,7 @@ export function CampusAndGovernanceEditors({
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-stone-200 dark:border-zinc-800">
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--app-border)]">
           <div className="flex flex-wrap gap-1.5 max-h-28 overflow-y-auto">
             {buildings.map((b, idx) => (
               <button
@@ -218,7 +218,7 @@ export function CampusAndGovernanceEditors({
                 className={`px-2.5 py-1 rounded-lg text-xs font-mono cursor-pointer border ${
                   selectedBuildingIdx === idx
                     ? 'btn-primary-sheen text-white border-transparent'
-                    : 'card-surface-gradient-alt text-slate-700 dark:text-zinc-300 border-stone-200 dark:border-zinc-700 hover:text-slate-950 dark:hover:text-zinc-100'
+                    : 'card-surface-gradient-alt text-[var(--app-text-secondary)] border-[var(--app-border)] hover:text-[var(--app-text)] hover:border-[var(--app-accent-border)]'
                 }`}
               >
                 {b.code} · {b.shortName}
@@ -252,7 +252,7 @@ export function CampusAndGovernanceEditors({
               ]);
               setSelectedBuildingIdx(nextIdx);
             }}
-            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold grad-surface-emerald border text-emerald-900 dark:text-emerald-200 hover:brightness-95 dark:hover:brightness-110 transition-all cursor-pointer shrink-0"
+            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold grad-surface-emerald border text-[var(--app-accent-text)] hover:brightness-95 dark:hover:brightness-110 transition-all cursor-pointer shrink-0"
           >
             <Plus className="w-3.5 h-3.5" />
             Add Building
@@ -534,7 +534,7 @@ export function CampusAndGovernanceEditors({
                   setBuildings((prev) => prev.filter((_, i) => i !== selectedBuildingIdx));
                   setSelectedBuildingIdx(0);
                 }}
-                className="inline-flex items-center gap-1 text-xs font-medium text-red-700 dark:text-red-400 hover:underline cursor-pointer"
+                className="inline-flex items-center gap-1 text-xs font-medium text-[var(--app-danger-text)] hover:underline cursor-pointer"
               >
                 <Trash2 className="w-3.5 h-3.5" />
                 Remove This Building Pin
@@ -551,7 +551,7 @@ export function CampusAndGovernanceEditors({
   if (target.kind === 'governance') {
     return (
       <form onSubmit={submitGovernance} className="space-y-4">
-        <div className="flex flex-wrap gap-1.5 pb-3 border-b border-stone-200 dark:border-zinc-800">
+        <div className="flex flex-wrap gap-1.5 pb-3 border-b border-[var(--app-border)]">
           {GOVERNANCE_TABS.map((t) => (
             <button
               key={t.id}
@@ -560,7 +560,7 @@ export function CampusAndGovernanceEditors({
               className={`px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer border ${
                 govTab === t.id
                   ? 'btn-primary-sheen text-white border-transparent'
-                  : 'card-surface-gradient-alt text-slate-700 dark:text-zinc-300 border-stone-200 dark:border-zinc-700 hover:text-slate-950 dark:hover:text-zinc-100'
+                  : 'card-surface-gradient-alt text-[var(--app-text-secondary)] border-[var(--app-border)] hover:text-[var(--app-text)] hover:border-[var(--app-accent-border)]'
               }`}
             >
               {t.label}
@@ -604,13 +604,13 @@ export function CampusAndGovernanceEditors({
                       ],
                     }))
                   }
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-semibold grad-surface-emerald border text-emerald-900 dark:text-emerald-200 hover:brightness-95 dark:hover:brightness-110 transition-all cursor-pointer"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-semibold grad-surface-emerald border text-[var(--app-accent-text)] hover:brightness-95 dark:hover:brightness-110 transition-all cursor-pointer"
                 >
                   <Plus className="w-3 h-3" /> Add Clause
                 </button>
               </div>
               {gov.actClauses.map((c, idx) => (
-                <div key={idx} className="p-3 rounded-lg border border-stone-200 dark:border-zinc-800 card-surface-gradient-alt space-y-2">
+                <div key={idx} className="p-3 rounded-lg border border-[var(--app-border)] card-surface-gradient-alt space-y-2">
                   <div className="flex items-center justify-between gap-2">
                     <input
                       type="text"
@@ -635,7 +635,7 @@ export function CampusAndGovernanceEditors({
                             actClauses: prev.actClauses.filter((_, i) => i !== idx),
                           }))
                         }
-                        className="text-xs text-red-700 dark:text-red-400 hover:underline cursor-pointer shrink-0"
+                        className="text-xs text-[var(--app-danger-text)] hover:underline cursor-pointer shrink-0"
                       >
                         Del
                       </button>
@@ -669,7 +669,7 @@ export function CampusAndGovernanceEditors({
                       actCitations: [...prev.actCitations, { label: 'Reference', value: 'Value' }],
                     }))
                   }
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-semibold grad-surface-emerald border text-emerald-900 dark:text-emerald-200 hover:brightness-95 dark:hover:brightness-110 transition-all cursor-pointer"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-semibold grad-surface-emerald border text-[var(--app-accent-text)] hover:brightness-95 dark:hover:brightness-110 transition-all cursor-pointer"
                 >
                   <Plus className="w-3 h-3" /> Add Row
                 </button>
@@ -713,7 +713,7 @@ export function CampusAndGovernanceEditors({
                           actCitations: prev.actCitations.filter((_, i) => i !== idx),
                         }))
                       }
-                      className="text-xs text-red-700 dark:text-red-400 hover:underline sm:col-span-1 cursor-pointer"
+                      className="text-xs text-[var(--app-danger-text)] hover:underline sm:col-span-1 cursor-pointer"
                     >
                       Del
                     </button>
@@ -740,7 +740,7 @@ export function CampusAndGovernanceEditors({
                       ],
                     }))
                   }
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-semibold grad-surface-emerald border text-emerald-900 dark:text-emerald-200 hover:brightness-95 dark:hover:brightness-110 transition-all cursor-pointer"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-semibold grad-surface-emerald border text-[var(--app-accent-text)] hover:brightness-95 dark:hover:brightness-110 transition-all cursor-pointer"
                 >
                   <Plus className="w-3 h-3" /> Add Member
                 </button>
@@ -801,7 +801,7 @@ export function CampusAndGovernanceEditors({
                           regentBoardMembers: prev.regentBoardMembers.filter((_, i) => i !== idx),
                         }))
                       }
-                      className="text-xs text-red-700 dark:text-red-400 hover:underline sm:col-span-1 cursor-pointer"
+                      className="text-xs text-[var(--app-danger-text)] hover:underline sm:col-span-1 cursor-pointer"
                     >
                       Del
                     </button>
@@ -850,13 +850,13 @@ export function CampusAndGovernanceEditors({
                       ],
                     }))
                   }
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-semibold grad-surface-emerald border text-emerald-900 dark:text-emerald-200 hover:brightness-95 dark:hover:brightness-110 transition-all cursor-pointer"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-semibold grad-surface-emerald border text-[var(--app-accent-text)] hover:brightness-95 dark:hover:brightness-110 transition-all cursor-pointer"
                 >
                   <Plus className="w-3 h-3" /> Add Card
                 </button>
               </div>
               {gov.academicCouncilCards.map((c, idx) => (
-                <div key={idx} className="p-3 rounded-lg border border-stone-200 dark:border-zinc-800 card-surface-gradient-alt space-y-2">
+                <div key={idx} className="p-3 rounded-lg border border-[var(--app-border)] card-surface-gradient-alt space-y-2">
                   <div className="flex items-center justify-between gap-2">
                     <input
                       type="text"
@@ -881,7 +881,7 @@ export function CampusAndGovernanceEditors({
                             academicCouncilCards: prev.academicCouncilCards.filter((_, i) => i !== idx),
                           }))
                         }
-                        className="text-xs text-red-700 dark:text-red-400 hover:underline cursor-pointer"
+                        className="text-xs text-[var(--app-danger-text)] hover:underline cursor-pointer"
                       >
                         Del
                       </button>
@@ -968,13 +968,13 @@ export function CampusAndGovernanceEditors({
                       ],
                     }))
                   }
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-semibold grad-surface-emerald border text-emerald-900 dark:text-emerald-200 hover:brightness-95 dark:hover:brightness-110 transition-all cursor-pointer"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-semibold grad-surface-emerald border text-[var(--app-accent-text)] hover:brightness-95 dark:hover:brightness-110 transition-all cursor-pointer"
                 >
                   <Plus className="w-3 h-3" /> Add Scope
                 </button>
               </div>
               {gov.financeCommitteeScopes.map((s, idx) => (
-                <div key={idx} className="p-3 rounded-lg border border-stone-200 dark:border-zinc-800 card-surface-gradient-alt space-y-2">
+                <div key={idx} className="p-3 rounded-lg border border-[var(--app-border)] card-surface-gradient-alt space-y-2">
                   <div className="flex items-center justify-between gap-2">
                     <input
                       type="text"
@@ -1001,7 +1001,7 @@ export function CampusAndGovernanceEditors({
                             ),
                           }))
                         }
-                        className="text-xs text-red-700 dark:text-red-400 hover:underline cursor-pointer"
+                        className="text-xs text-[var(--app-danger-text)] hover:underline cursor-pointer"
                       >
                         Del
                       </button>
@@ -1233,7 +1233,7 @@ export function CampusAndGovernanceEditors({
         </div>
       </div>
 
-      <div className="space-y-3 pt-2 border-t border-stone-200 dark:border-zinc-800">
+      <div className="space-y-3 pt-2 border-t border-[var(--app-border)]">
         <div className="flex items-center justify-between">
           <label className={LABEL_CLASS}>Annual Performance Agreement (APA) Benchmarks</label>
           <button
@@ -1251,13 +1251,13 @@ export function CampusAndGovernanceEditors({
                 ],
               }))
             }
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-semibold grad-surface-emerald border text-emerald-900 dark:text-emerald-200 hover:brightness-95 dark:hover:brightness-110 transition-all cursor-pointer"
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-semibold grad-surface-emerald border text-[var(--app-accent-text)] hover:brightness-95 dark:hover:brightness-110 transition-all cursor-pointer"
           >
             <Plus className="w-3 h-3" /> Add Benchmark
           </button>
         </div>
         {showcase.apaBenchmarks.map((item, idx) => (
-          <div key={idx} className="p-3 rounded-xl border border-stone-200 dark:border-zinc-800 card-surface-gradient-alt space-y-2">
+          <div key={idx} className="p-3 rounded-xl border border-[var(--app-border)] card-surface-gradient-alt space-y-2">
             <div className="flex items-center justify-between gap-2">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 flex-1">
                 <input
@@ -1298,7 +1298,7 @@ export function CampusAndGovernanceEditors({
                       apaBenchmarks: prev.apaBenchmarks.filter((_, i) => i !== idx),
                     }))
                   }
-                  className="text-xs text-red-700 dark:text-red-400 hover:underline cursor-pointer shrink-0"
+                  className="text-xs text-[var(--app-danger-text)] hover:underline cursor-pointer shrink-0"
                 >
                   Del
                 </button>

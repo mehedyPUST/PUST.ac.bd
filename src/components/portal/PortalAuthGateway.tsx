@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, type FormEvent } from 'react';
-import { ArrowLeft, KeyRound, Lock, ShieldCheck, UserCheck, UserPlus } from 'lucide-react';
+import { ArrowLeft, Eye, EyeOff, KeyRound, Lock, ShieldCheck, UserCheck, UserPlus } from 'lucide-react';
 import { pustApi } from '../../lib/api';
 import type {
   AuthUser,
@@ -55,18 +55,21 @@ export function PortalAuthGateway({
   // Sign In
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showLoginPassword, setShowLoginPassword] = useState(false);
 
   // Student Registration (Token)
   const [signupToken, setSignupToken] = useState('');
   const [stuName, setStuName] = useState('');
   const [stuEmail, setStuEmail] = useState('');
   const [stuPassword, setStuPassword] = useState('');
+  const [showStuPassword, setShowStuPassword] = useState(false);
   const [stuDocs, setStuDocs] = useState('SSC & HSC Marksheets, GST Admit Card');
 
   // Officer / Teacher Registration
   const [offName, setOffName] = useState('');
   const [offEmail, setOffEmail] = useState('');
   const [offPassword, setOffPassword] = useState('');
+  const [showOffPassword, setShowOffPassword] = useState(false);
   const [offSelection, setOffSelection] = useState<string>('role:teacher');
   const [offRole, setOffRole] = useState<Exclude<UserRole, 'admin' | 'student'>>('teacher');
   const [offDept, setOffDept] = useState(departments[0]?.code || 'CSE');
@@ -79,6 +82,7 @@ export function PortalAuthGateway({
   const [admName, setAdmName] = useState('');
   const [admEmail, setAdmEmail] = useState('');
   const [admSecret, setAdmSecret] = useState('');
+  const [showAdmSecret, setShowAdmSecret] = useState(false);
 
   async function handleLogin(e: FormEvent) {
     e.preventDefault();
@@ -216,7 +220,7 @@ export function PortalAuthGateway({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
         {/* Left Institutional Context Column (Brand-950 Hero Card) */}
         <div
-          className={`lg:col-span-5 rounded-lg p-7 sm:p-8 flex flex-col justify-between gap-6 ${PORTAL_ROLE.heroCard}`}
+          className={`lg:col-span-5 rounded-xl p-7 sm:p-8 flex flex-col justify-between gap-6 ${PORTAL_ROLE.heroCard}`}
         >
           <div className="space-y-4">
             <div className="flex items-center gap-3">
@@ -256,10 +260,12 @@ export function PortalAuthGateway({
         </div>
 
         {/* Right Interactive Auth Forms (Raised Card) */}
-        <div className={`lg:col-span-7 rounded-lg p-6 sm:p-8 space-y-5 shadow-2xs ${PORTAL_ROLE.card}`}>
-          <div className={`flex flex-wrap gap-1.5 p-1 rounded-lg ${PORTAL_ROLE.tabBar}`}>
+        <div className={`lg:col-span-7 rounded-xl p-6 sm:p-8 space-y-5 shadow-2xs ${PORTAL_ROLE.card}`}>
+          <div role="tablist" aria-label="Portal authentication mode" className={`flex flex-wrap gap-1.5 p-1 rounded-lg ${PORTAL_ROLE.tabBar}`}>
             <button
               type="button"
+              role="tab"
+              aria-selected={mode === 'login'}
               onClick={() => {
                 setMode('login');
                 setError(null);
@@ -273,6 +279,8 @@ export function PortalAuthGateway({
             </button>
             <button
               type="button"
+              role="tab"
+              aria-selected={mode === 'register-student'}
               onClick={() => {
                 setMode('register-student');
                 setError(null);
@@ -286,6 +294,8 @@ export function PortalAuthGateway({
             </button>
             <button
               type="button"
+              role="tab"
+              aria-selected={mode === 'register-officer'}
               onClick={() => {
                 setMode('register-officer');
                 setError(null);
@@ -300,6 +310,8 @@ export function PortalAuthGateway({
             {showAdminTab && (
               <button
                 type="button"
+                role="tab"
+                aria-selected={mode === 'admin-bootstrap'}
                 onClick={() => {
                   setMode('admin-bootstrap');
                   setError(null);
@@ -352,6 +364,7 @@ export function PortalAuthGateway({
                 <input
                   id="portal-signin-email"
                   type="email"
+                  autoComplete="email"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
@@ -360,22 +373,34 @@ export function PortalAuthGateway({
                 />
               </div>
               <div>
-                <label className={`block font-medium mb-1 ${PORTAL_ROLE.body}`}>
+                <label htmlFor="portal-signin-password" className={`block font-medium mb-1 ${PORTAL_ROLE.body}`}>
                   Password or Temporary Login Token
                 </label>
-                <input
-                  type="password"
-                  required
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Enter password or temporary token"
-                  className={`w-full px-3.5 py-2.5 rounded-lg ${PORTAL_ROLE.input}`}
-                />
+                <div className="relative">
+                  <input
+                    id="portal-signin-password"
+                    type={showLoginPassword ? 'text' : 'password'}
+                    autoComplete="current-password"
+                    required
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    placeholder="Enter password or temporary token"
+                    className={`w-full pl-3.5 pr-10 py-2.5 rounded-lg ${PORTAL_ROLE.input}`}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowLoginPassword((prev) => !prev)}
+                    aria-label={showLoginPassword ? 'Hide password' : 'Show password'}
+                    className={`absolute right-1.5 top-1/2 -translate-y-1/2 p-1.5 rounded-md cursor-pointer ${PORTAL_ROLE.secondary} hover:text-[var(--app-text)]`}
+                  >
+                    {showLoginPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                  </button>
+                </div>
               </div>
               <button
                 type="submit"
                 disabled={submitting}
-                className={`w-full py-2.5 rounded-lg font-semibold cursor-pointer ${PORTAL_ROLE.btnPrimary}`}
+                className={`w-full py-2.5 min-h-[40px] rounded-lg font-semibold cursor-pointer ${PORTAL_ROLE.btnPrimary}`}
               >
                 {submitting ? 'Signing In...' : 'Sign In to Portal'}
               </button>
@@ -393,52 +418,96 @@ export function PortalAuthGateway({
                 </p>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label htmlFor="portal-stu-token" className={`block font-medium mb-1 ${PORTAL_ROLE.body}`}>
+                    Signup Token
+                  </label>
+                  <input
+                    id="portal-stu-token"
+                    type="text"
+                    autoComplete="off"
+                    required
+                    value={signupToken}
+                    onChange={(e) => setSignupToken(e.target.value.toUpperCase())}
+                    placeholder="PUST-CSE-..."
+                    className={`w-full px-3 py-2 font-mono rounded-lg ${PORTAL_ROLE.input}`}
+                  />
+                </div>
+                <div>
+                  <label htmlFor="portal-stu-name" className={`block font-medium mb-1 ${PORTAL_ROLE.body}`}>
+                    Full Student Name
+                  </label>
+                  <input
+                    id="portal-stu-name"
+                    type="text"
+                    autoComplete="name"
+                    required
+                    value={stuName}
+                    onChange={(e) => setStuName(e.target.value)}
+                    placeholder="Full Student Name"
+                    className={`w-full px-3 py-2 rounded-lg ${PORTAL_ROLE.input}`}
+                  />
+                </div>
+                <div>
+                  <label htmlFor="portal-stu-email" className={`block font-medium mb-1 ${PORTAL_ROLE.body}`}>
+                    Student Email
+                  </label>
+                  <input
+                    id="portal-stu-email"
+                    type="email"
+                    autoComplete="email"
+                    required
+                    value={stuEmail}
+                    onChange={(e) => setStuEmail(e.target.value)}
+                    placeholder="student@pust.ac.bd"
+                    className={`w-full px-3 py-2 rounded-lg ${PORTAL_ROLE.input}`}
+                  />
+                </div>
+                <div>
+                  <label htmlFor="portal-stu-password" className={`block font-medium mb-1 ${PORTAL_ROLE.body}`}>
+                    Password (8+ chars)
+                  </label>
+                  <div className="relative">
+                    <input
+                      id="portal-stu-password"
+                      type={showStuPassword ? 'text' : 'password'}
+                      autoComplete="new-password"
+                      required
+                      minLength={8}
+                      value={stuPassword}
+                      onChange={(e) => setStuPassword(e.target.value)}
+                      placeholder="Minimum 8 characters"
+                      className={`w-full pl-3 pr-9 py-2 rounded-lg ${PORTAL_ROLE.input}`}
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowStuPassword((prev) => !prev)}
+                      aria-label={showStuPassword ? 'Hide password' : 'Show password'}
+                      className={`absolute right-1 top-1/2 -translate-y-1/2 p-1.5 rounded-md cursor-pointer ${PORTAL_ROLE.secondary} hover:text-[var(--app-text)]`}
+                    >
+                      {showStuPassword ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <label htmlFor="portal-stu-docs" className={`block font-medium mb-1 ${PORTAL_ROLE.body}`}>
+                  Admission Verification Documents
+                </label>
                 <input
+                  id="portal-stu-docs"
                   type="text"
                   required
-                  value={signupToken}
-                  onChange={(e) => setSignupToken(e.target.value.toUpperCase())}
-                  placeholder="Signup Token (PUST-CSE-...)"
-                  className={`px-3 py-2 font-mono rounded-lg ${PORTAL_ROLE.input}`}
-                />
-                <input
-                  type="text"
-                  required
-                  value={stuName}
-                  onChange={(e) => setStuName(e.target.value)}
-                  placeholder="Full Student Name"
-                  className={`px-3 py-2 rounded-lg ${PORTAL_ROLE.input}`}
-                />
-                <input
-                  type="email"
-                  required
-                  value={stuEmail}
-                  onChange={(e) => setStuEmail(e.target.value)}
-                  placeholder="Student Email"
-                  className={`px-3 py-2 rounded-lg ${PORTAL_ROLE.input}`}
-                />
-                <input
-                  type="password"
-                  required
-                  minLength={8}
-                  value={stuPassword}
-                  onChange={(e) => setStuPassword(e.target.value)}
-                  placeholder="Password (8+ chars)"
-                  className={`px-3 py-2 rounded-lg ${PORTAL_ROLE.input}`}
+                  value={stuDocs}
+                  onChange={(e) => setStuDocs(e.target.value)}
+                  placeholder="Admission documents (comma-separated)"
+                  className={`w-full px-3 py-2 rounded-lg ${PORTAL_ROLE.input}`}
                 />
               </div>
-              <input
-                type="text"
-                required
-                value={stuDocs}
-                onChange={(e) => setStuDocs(e.target.value)}
-                placeholder="Admission documents (comma-separated)"
-                className={`w-full px-3 py-2 rounded-lg ${PORTAL_ROLE.input}`}
-              />
               <button
                 type="submit"
                 disabled={submitting}
-                className={`w-full py-2.5 rounded-lg font-semibold cursor-pointer ${PORTAL_ROLE.btnPrimary}`}
+                className={`w-full py-2.5 min-h-[40px] rounded-lg font-semibold cursor-pointer ${PORTAL_ROLE.btnPrimary}`}
               >
                 {submitting ? 'Submitting...' : 'Submit Student Activation'}
               </button>
@@ -456,30 +525,44 @@ export function PortalAuthGateway({
                 </p>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <input
-                  type="text"
-                  required
-                  value={offName}
-                  onChange={(e) => setOffName(e.target.value)}
-                  placeholder="Full Name"
-                  className={`px-3 py-2 rounded-lg ${PORTAL_ROLE.input}`}
-                />
-                <input
-                  type="email"
-                  required
-                  value={offEmail}
-                  onChange={(e) => setOffEmail(e.target.value)}
-                  placeholder="Institutional Email"
-                  className={`px-3 py-2 rounded-lg ${PORTAL_ROLE.input}`}
-                />
+                <div>
+                  <label htmlFor="portal-off-name" className={`block font-medium mb-1 ${PORTAL_ROLE.body}`}>
+                    Full Name
+                  </label>
+                  <input
+                    id="portal-off-name"
+                    type="text"
+                    autoComplete="name"
+                    required
+                    value={offName}
+                    onChange={(e) => setOffName(e.target.value)}
+                    placeholder="Full Name"
+                    className={`w-full px-3 py-2 rounded-lg ${PORTAL_ROLE.input}`}
+                  />
+                </div>
+                <div>
+                  <label htmlFor="portal-off-email" className={`block font-medium mb-1 ${PORTAL_ROLE.body}`}>
+                    Institutional Email
+                  </label>
+                  <input
+                    id="portal-off-email"
+                    type="email"
+                    autoComplete="email"
+                    required
+                    value={offEmail}
+                    onChange={(e) => setOffEmail(e.target.value)}
+                    placeholder="officer@pust.ac.bd"
+                    className={`w-full px-3 py-2 rounded-lg ${PORTAL_ROLE.input}`}
+                  />
+                </div>
                 <div className="sm:col-span-2">
-                  <label className={`block font-medium mb-1 ${PORTAL_ROLE.body}`}>
+                  <label htmlFor="portal-off-role" className={`block font-medium mb-1 ${PORTAL_ROLE.body}`}>
                     Official Role / University Office
                   </label>
                   <select
+                    id="portal-off-role"
                     value={offSelection}
                     onChange={(e) => handleOfficerSelectionChange(e.target.value)}
-                    aria-label="Official Role or University Office"
                     className={`w-full px-3 py-2 rounded-lg ${PORTAL_ROLE.input}`}
                   >
                     <optgroup label="Academic Faculty & Leadership">
@@ -514,58 +597,91 @@ export function PortalAuthGateway({
                     </span>
                   </div>
                 ) : (
+                  <div>
+                    <label htmlFor="portal-off-dept" className={`block font-medium mb-1 ${PORTAL_ROLE.body}`}>
+                      Department or Unit
+                    </label>
+                    <select
+                      id="portal-off-dept"
+                      value={offDept}
+                      onChange={(e) => setOffDept(e.target.value)}
+                      className={`w-full px-3 py-2 rounded-lg ${PORTAL_ROLE.input}`}
+                    >
+                      <option value="REG">REG — Registrar / Central Office</option>
+                      {departments.map((d) => (
+                        <option key={d.id} value={d.code}>
+                          {d.code} — {d.name}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                )}
+
+                <div>
+                  <label htmlFor="portal-off-id" className={`block font-medium mb-1 ${PORTAL_ROLE.body}`}>
+                    Employee / Academic ID
+                  </label>
+                  <input
+                    id="portal-off-id"
+                    type="text"
+                    required
+                    value={offId}
+                    onChange={(e) => setOffId(e.target.value)}
+                    placeholder="e.g. PUST-FAC-104"
+                    className={`w-full px-3 py-2 font-mono rounded-lg ${PORTAL_ROLE.input}`}
+                  />
+                </div>
+                <div className="sm:col-span-2">
+                  <label htmlFor="portal-off-hall" className={`block font-medium mb-1 ${PORTAL_ROLE.body}`}>
+                    Building or Hall Affiliation
+                  </label>
                   <select
-                    value={offDept}
-                    onChange={(e) => setOffDept(e.target.value)}
-                    aria-label="Department or Unit"
-                    className={`px-3 py-2 rounded-lg ${PORTAL_ROLE.input}`}
+                    id="portal-off-hall"
+                    value={offHall}
+                    onChange={(e) => setOffHall(e.target.value)}
+                    className={`w-full px-3 py-2 rounded-lg ${PORTAL_ROLE.input}`}
                   >
-                    <option value="REG">REG — Registrar / Central Office</option>
-                    {departments.map((d) => (
-                      <option key={d.id} value={d.code}>
-                        {d.code} — {d.name}
+                    {!HALL_OPTIONS.includes(offHall) && offHall ? (
+                      <option value={offHall}>{offHall}</option>
+                    ) : null}
+                    {HALL_OPTIONS.map((h) => (
+                      <option key={h} value={h}>
+                        {h}
                       </option>
                     ))}
                   </select>
-                )}
-
-                <input
-                  type="text"
-                  required
-                  value={offId}
-                  onChange={(e) => setOffId(e.target.value)}
-                  placeholder="Employee / Academic ID"
-                  className={`px-3 py-2 font-mono rounded-lg ${PORTAL_ROLE.input}`}
-                />
-                <select
-                  value={offHall}
-                  onChange={(e) => setOffHall(e.target.value)}
-                  aria-label="Building or Hall Affiliation"
-                  className={`sm:col-span-2 px-3 py-2 rounded-lg ${PORTAL_ROLE.input}`}
-                >
-                  {!HALL_OPTIONS.includes(offHall) && offHall ? (
-                    <option value={offHall}>{offHall}</option>
-                  ) : null}
-                  {HALL_OPTIONS.map((h) => (
-                    <option key={h} value={h}>
-                      {h}
-                    </option>
-                  ))}
-                </select>
-                <input
-                  type="password"
-                  required
-                  minLength={8}
-                  value={offPassword}
-                  onChange={(e) => setOffPassword(e.target.value)}
-                  placeholder="Password (8+ chars)"
-                  className={`sm:col-span-2 px-3 py-2 rounded-lg ${PORTAL_ROLE.input}`}
-                />
+                </div>
+                <div className="sm:col-span-2">
+                  <label htmlFor="portal-off-password" className={`block font-medium mb-1 ${PORTAL_ROLE.body}`}>
+                    Password (8+ chars)
+                  </label>
+                  <div className="relative">
+                    <input
+                      id="portal-off-password"
+                      type={showOffPassword ? 'text' : 'password'}
+                      autoComplete="new-password"
+                      required
+                      minLength={8}
+                      value={offPassword}
+                      onChange={(e) => setOffPassword(e.target.value)}
+                      placeholder="Minimum 8 characters"
+                      className={`w-full pl-3 pr-10 py-2 rounded-lg ${PORTAL_ROLE.input}`}
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowOffPassword((prev) => !prev)}
+                      aria-label={showOffPassword ? 'Hide password' : 'Show password'}
+                      className={`absolute right-1.5 top-1/2 -translate-y-1/2 p-1.5 rounded-md cursor-pointer ${PORTAL_ROLE.secondary} hover:text-[var(--app-text)]`}
+                    >
+                      {showOffPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                    </button>
+                  </div>
+                </div>
               </div>
               <button
                 type="submit"
                 disabled={submitting}
-                className={`w-full py-2.5 rounded-lg font-semibold cursor-pointer ${PORTAL_ROLE.btnPrimary}`}
+                className={`w-full py-2.5 min-h-[40px] rounded-lg font-semibold cursor-pointer ${PORTAL_ROLE.btnPrimary}`}
               >
                 {submitting ? 'Submitting...' : 'Submit Account Request'}
               </button>
@@ -586,37 +702,68 @@ export function PortalAuthGateway({
                     : 'Create the first Administrator account to manage the portal and User Directory.'}
                 </p>
               </div>
-              <input
-                type="text"
-                required={!bootstrapStatus.envAdminActive}
-                value={admName}
-                onChange={(e) => setAdmName(e.target.value)}
-                placeholder="Administrator Full Name"
-                className={`w-full px-3 py-2 rounded-lg ${PORTAL_ROLE.input}`}
-              />
-              <input
-                type="email"
-                required
-                value={admEmail}
-                onChange={(e) => setAdmEmail(e.target.value)}
-                placeholder="admin@pust.ac.bd"
-                className={`w-full px-3 py-2 rounded-lg ${PORTAL_ROLE.input}`}
-              />
-              <input
-                type="password"
-                required
-                minLength={bootstrapStatus.envAdminActive ? 1 : 8}
-                value={admSecret}
-                onChange={(e) => setAdmSecret(e.target.value)}
-                placeholder={
-                  bootstrapStatus.envAdminActive ? 'Server Admin Passcode' : 'Password (8+ chars)'
-                }
-                className={`w-full px-3 py-2 rounded-lg ${PORTAL_ROLE.input}`}
-              />
+              <div>
+                <label htmlFor="portal-adm-name" className={`block font-medium mb-1 ${PORTAL_ROLE.body}`}>
+                  Administrator Full Name
+                </label>
+                <input
+                  id="portal-adm-name"
+                  type="text"
+                  autoComplete="name"
+                  required={!bootstrapStatus.envAdminActive}
+                  value={admName}
+                  onChange={(e) => setAdmName(e.target.value)}
+                  placeholder="Administrator Full Name"
+                  className={`w-full px-3 py-2 rounded-lg ${PORTAL_ROLE.input}`}
+                />
+              </div>
+              <div>
+                <label htmlFor="portal-adm-email" className={`block font-medium mb-1 ${PORTAL_ROLE.body}`}>
+                  Administrator Email
+                </label>
+                <input
+                  id="portal-adm-email"
+                  type="email"
+                  autoComplete="email"
+                  required
+                  value={admEmail}
+                  onChange={(e) => setAdmEmail(e.target.value)}
+                  placeholder="admin@pust.ac.bd"
+                  className={`w-full px-3 py-2 rounded-lg ${PORTAL_ROLE.input}`}
+                />
+              </div>
+              <div>
+                <label htmlFor="portal-adm-secret" className={`block font-medium mb-1 ${PORTAL_ROLE.body}`}>
+                  {bootstrapStatus.envAdminActive ? 'Server Admin Passcode' : 'Password (8+ chars)'}
+                </label>
+                <div className="relative">
+                  <input
+                    id="portal-adm-secret"
+                    type={showAdmSecret ? 'text' : 'password'}
+                    autoComplete="current-password"
+                    required
+                    minLength={bootstrapStatus.envAdminActive ? 1 : 8}
+                    value={admSecret}
+                    onChange={(e) => setAdmSecret(e.target.value)}
+                    placeholder={
+                      bootstrapStatus.envAdminActive ? 'Server Admin Passcode' : 'Password (8+ chars)'
+                    }
+                    className={`w-full pl-3 pr-10 py-2 rounded-lg ${PORTAL_ROLE.input}`}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowAdmSecret((prev) => !prev)}
+                    aria-label={showAdmSecret ? 'Hide passcode' : 'Show passcode'}
+                    className={`absolute right-1.5 top-1/2 -translate-y-1/2 p-1.5 rounded-md cursor-pointer ${PORTAL_ROLE.secondary} hover:text-[var(--app-text)]`}
+                  >
+                    {showAdmSecret ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                  </button>
+                </div>
+              </div>
               <button
                 type="submit"
                 disabled={submitting}
-                className={`w-full py-2.5 rounded-lg font-semibold cursor-pointer ${PORTAL_ROLE.btnPrimary}`}
+                className={`w-full py-2.5 min-h-[40px] rounded-lg font-semibold cursor-pointer ${PORTAL_ROLE.btnPrimary}`}
               >
                 {submitting
                   ? 'Authenticating...'

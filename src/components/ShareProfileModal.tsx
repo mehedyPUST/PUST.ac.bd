@@ -83,13 +83,13 @@ export function ShareProfileModal({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-md modal-surface-gradient rounded-2xl border border-zinc-200 dark:border-zinc-800 shadow-2xl overflow-hidden"
+        className="w-full max-w-md modal-surface-gradient rounded-2xl border border-[var(--app-border-strong)] shadow-2xl overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="px-5 py-4 border-b border-teal-200/70 dark:border-teal-800/40 grad-surface-teal flex items-center justify-between gap-3">
+        <div className="px-5 py-4 border-b border-[var(--app-border)] bg-[var(--app-surface-2)] flex items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <QrCode className="w-4 h-4 text-teal-700 dark:text-teal-300" />
-            <h2 id="share-profile-title" className="font-serif text-lg font-medium text-zinc-900 dark:text-zinc-100">
+            <QrCode className="w-4 h-4 text-[var(--app-accent-text)]" />
+            <h2 id="share-profile-title" className="font-serif text-lg font-medium text-[var(--app-text)]">
               Share Profile &amp; Contact QR
             </h2>
           </div>
@@ -97,45 +97,45 @@ export function ShareProfileModal({
             type="button"
             onClick={onClose}
             aria-label="Close share dialog"
-            className="p-1.5 rounded-lg text-zinc-500 dark:text-zinc-400 hover:bg-black/10 dark:hover:bg-white/10 hover:text-zinc-900 dark:hover:text-zinc-100 cursor-pointer"
+            className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-lg text-[var(--app-text-muted)] hover:bg-[var(--app-surface-3)] hover:text-[var(--app-text)] cursor-pointer transition-colors"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
         <div className="p-5 space-y-4">
-          <div className="p-4 rounded-xl border grad-surface-violet space-y-1">
-            <p className="font-mono text-[11px] uppercase tracking-wider text-violet-700 dark:text-violet-300 font-semibold">
+          <div className="p-4 rounded-xl border border-[var(--app-border)] bg-[var(--app-surface-2)] space-y-1">
+            <p className="font-mono text-[11px] uppercase tracking-wider text-[var(--app-accent-text)] font-semibold">
               {department.code} · {roleCategory}
             </p>
-            <p className="font-serif text-lg font-medium text-zinc-900 dark:text-zinc-100">{person.name}</p>
-            <p className="text-xs text-zinc-600 dark:text-zinc-400">{person.designation}</p>
+            <p className="font-serif text-lg font-medium text-[var(--app-text)]">{person.name}</p>
+            <p className="text-xs text-[var(--app-text-muted)]">{person.designation}</p>
           </div>
 
-          <div className="p-4 rounded-xl border border-zinc-200 dark:border-zinc-800 card-surface-gradient-alt flex flex-col items-center gap-3 text-center">
+          <div className="p-4 rounded-xl border border-[var(--app-border)] bg-[var(--app-surface)] flex flex-col items-center gap-3 text-center">
             {qrGenerated ? (
               <>
                 <div
                   ref={qrContainerRef}
-                  className="p-3 rounded-xl bg-white border border-zinc-200 dark:border-zinc-700 shadow-xs"
+                  className="p-3 rounded-xl bg-white border border-zinc-200 shadow-xs"
                 >
                   <QRCodeSVG
                     value={fullUrl}
                     size={168}
                     level="M"
                     bgColor="#FFFFFF"
-                    fgColor="#27272A"
+                    fgColor="#0F172A"
                     title={`QR code for ${person.name} profile`}
                   />
                 </div>
-                <p className="text-[11px] text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-xs">
+                <p className="text-[11px] text-[var(--app-text-muted)] leading-relaxed max-w-xs">
                   Scan with any mobile camera to open this faculty profile URL or save contact details directly.
                 </p>
                 <div className="flex flex-wrap items-center justify-center gap-2">
                   <button
                     type="button"
                     onClick={handleDownloadQrSvg}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-zinc-300 dark:border-zinc-700 portal-surface-gradient text-zinc-800 dark:text-zinc-200 hover:border-teal-500/70 dark:hover:border-teal-400 hover:text-teal-800 dark:hover:text-teal-300 transition-colors cursor-pointer"
+                    className="min-h-[38px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-text)] hover:border-[var(--app-accent)] hover:text-[var(--app-accent-text)] transition-colors cursor-pointer"
                   >
                     <Download className="w-3.5 h-3.5" />
                     Save QR (.svg)
@@ -143,7 +143,7 @@ export function ShareProfileModal({
                   <button
                     type="button"
                     onClick={() => setQrGenerated(true)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-zinc-300 dark:border-zinc-700 portal-surface-gradient text-zinc-700 dark:text-zinc-200 hover:border-teal-500/70 dark:hover:border-teal-400 hover:text-teal-800 dark:hover:text-teal-300 transition-colors cursor-pointer"
+                    className="min-h-[38px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-text)] hover:border-[var(--app-accent)] hover:text-[var(--app-accent-text)] transition-colors cursor-pointer"
                   >
                     <RefreshCw className="w-3.5 h-3.5" />
                     Regenerate QR
@@ -154,7 +154,7 @@ export function ShareProfileModal({
               <button
                 type="button"
                 onClick={() => setQrGenerated(true)}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-xs font-semibold btn-primary-sheen text-white cursor-pointer"
+                className="min-h-[40px] inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-xs font-semibold bg-[var(--app-accent)] hover:bg-[var(--app-accent-hover)] text-[var(--app-accent-ink)] cursor-pointer transition-colors"
               >
                 <QrCode className="w-4 h-4" />
                 Generate QR Code
@@ -163,21 +163,25 @@ export function ShareProfileModal({
           </div>
 
           <div>
-            <label className="block font-mono text-[10px] uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-1.5">
+            <label
+              htmlFor="share-profile-url"
+              className="block font-mono text-[10px] uppercase tracking-wider text-[var(--app-text-faint)] mb-1.5"
+            >
               Official Profile URL
             </label>
             <div className="flex items-center gap-2">
               <input
+                id="share-profile-url"
                 type="text"
                 readOnly
                 value={fullUrl}
                 aria-label="Official profile URL"
-                className="flex-1 px-3 py-2 text-xs font-mono rounded-lg border border-zinc-300 dark:border-zinc-700 bg-[var(--app-bg)] text-zinc-700 dark:text-zinc-200"
+                className="flex-1 min-h-[38px] px-3 py-2 text-xs font-mono rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-bg)] text-[var(--app-text)]"
               />
               <button
                 type="button"
                 onClick={handleCopyLink}
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold btn-primary-sheen text-white cursor-pointer whitespace-nowrap shrink-0"
+                className="min-h-[38px] inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-[var(--app-accent)] hover:bg-[var(--app-accent-hover)] text-[var(--app-accent-ink)] cursor-pointer whitespace-nowrap shrink-0 transition-colors"
               >
                 {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                 {copied ? 'Copied' : 'Copy'}
@@ -185,11 +189,11 @@ export function ShareProfileModal({
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-zinc-200 dark:border-zinc-800">
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--app-border)]">
             <button
               type="button"
               onClick={() => downloadPersonVCard(person, department, fullUrl)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium border border-zinc-300 dark:border-zinc-700 card-surface-gradient-alt text-zinc-800 dark:text-zinc-200 hover:border-teal-500/70 dark:hover:border-teal-400 hover:text-teal-800 dark:hover:text-teal-300 transition-colors cursor-pointer whitespace-nowrap"
+              className="min-h-[40px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-text)] hover:border-[var(--app-accent)] hover:text-[var(--app-accent-text)] transition-colors cursor-pointer whitespace-nowrap"
             >
               <Download className="w-3.5 h-3.5" />
               Save Contact (.vcf)
@@ -197,7 +201,7 @@ export function ShareProfileModal({
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 rounded-lg text-xs font-semibold border border-zinc-300 dark:border-zinc-700 card-surface-gradient-alt text-zinc-800 dark:text-zinc-200 hover:border-amber-500/70 dark:hover:border-amber-400 transition-colors cursor-pointer"
+              className="min-h-[40px] px-4 py-2 rounded-lg text-xs font-semibold border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-text)] hover:border-[var(--app-accent)] hover:text-[var(--app-accent-text)] transition-colors cursor-pointer"
             >
               Done
             </button>

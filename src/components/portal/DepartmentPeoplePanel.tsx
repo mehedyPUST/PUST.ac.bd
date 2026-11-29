@@ -904,7 +904,7 @@ export function DepartmentPeoplePanel({
           <button
             type="button"
             onClick={() => setError(null)}
-            className="text-white/90 hover:text-white cursor-pointer shrink-0"
+            className="p-1 rounded-lg text-[var(--app-danger-text)] opacity-80 hover:opacity-100 cursor-pointer shrink-0"
             aria-label="Dismiss error"
           >
             <X className="w-4 h-4" />

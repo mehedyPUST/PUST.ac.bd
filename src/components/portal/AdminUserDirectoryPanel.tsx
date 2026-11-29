@@ -1869,7 +1869,7 @@ export function AdminUserDirectoryPanel({
             {[1, 2, 3, 4].map((row) => (
               <div
                 key={row}
-                className="h-14 rounded-xl bg-zinc-200 dark:bg-zinc-800 animate-pulse"
+                className="h-14 rounded-xl bg-[var(--app-surface-3)] animate-pulse"
               />
             ))}
           </div>

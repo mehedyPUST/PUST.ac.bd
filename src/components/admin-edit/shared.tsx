@@ -6,9 +6,9 @@ import { pustApi } from '../../lib/api';
 import type { EditModalTarget, UniversityProfile } from '../../types/pust';
 
 export const INPUT_CLASS =
-  'w-full px-3.5 py-2 text-sm rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400 focus:bg-white dark:focus:bg-zinc-900';
+  'w-full px-3.5 py-2 text-sm rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-text)] placeholder:text-[var(--app-text-faint)] focus:outline-none focus:border-[var(--app-accent)] focus:bg-[var(--app-surface)]';
 export const LABEL_CLASS =
-  'block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-zinc-400 mb-1.5';
+  'block text-xs font-semibold uppercase tracking-wider text-[var(--app-text-muted)] mb-1.5';
 
 export interface SubEditorProps {
   target: EditModalTarget;
@@ -71,10 +71,10 @@ export function CmsImageField({
   return (
     <div>
       <div className="flex items-center justify-between gap-2 mb-1.5">
-        <label className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-zinc-400">
+        <label className="text-xs font-semibold uppercase tracking-wider text-[var(--app-text-muted)]">
           {label}
         </label>
-        <label className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium portal-surface-gradient border border-stone-300 dark:border-zinc-700 text-slate-800 dark:text-zinc-200 hover:border-amber-500/70 transition-colors cursor-pointer">
+        <label className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-[var(--app-surface)] border border-[var(--app-border-strong)] text-[var(--app-text)] hover:border-[var(--app-accent)] hover:text-[var(--app-accent-text)] transition-colors cursor-pointer">
           <Upload className="w-3.5 h-3.5" />
           {uploading ? 'Uploading...' : 'Upload Image'}
           <input
@@ -106,12 +106,12 @@ export function SubEditorFooter({
   onClose: () => void;
 }) {
   return (
-    <div className="pt-4 border-t border-stone-200 dark:border-zinc-800 flex items-center justify-end gap-2.5">
+    <div className="pt-4 border-t border-[var(--app-border)] flex items-center justify-end gap-2.5">
       <button
         type="button"
         onClick={onClose}
         disabled={saving}
-        className="px-4 py-2 rounded-lg text-sm font-medium card-surface-gradient-alt border border-stone-300 dark:border-zinc-700 text-slate-700 dark:text-zinc-200 hover:border-stone-400 dark:hover:border-zinc-600 transition-colors cursor-pointer"
+        className="px-4 py-2 rounded-lg text-sm font-medium bg-[var(--app-surface-2)] border border-[var(--app-border-strong)] text-[var(--app-text)] hover:border-[var(--app-accent)] transition-colors cursor-pointer"
       >
         Cancel
       </button>

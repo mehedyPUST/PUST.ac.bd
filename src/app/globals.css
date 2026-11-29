@@ -44,11 +44,11 @@ html[data-theme="standard"] {
   --app-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 6px 16px -4px rgba(15, 23, 42, 0.08);
   --app-shadow-lg: 0 4px 10px -2px rgba(15, 23, 42, 0.07), 0 16px 36px -8px rgba(15, 23, 42, 0.12);
   --app-hover-shadow: 0 10px 28px -6px rgba(0, 96, 70, 0.22), 0 6px 14px -4px rgba(15, 23, 42, 0.10);
-  --app-radial: rgba(0, 96, 70, 0.07);
-  --app-card-grad: linear-gradient(160deg, #FFFFFF 0%, #E4F2EC 100%);
-  --app-card-grad-alt: linear-gradient(160deg, #F5FAF7 0%, #D0EBE0 100%);
-  --app-modal-grad: linear-gradient(165deg, #FFFFFF 0%, #E6F3EC 100%);
-  --app-drawer-grad: linear-gradient(170deg, #FFFFFF 0%, #E2F0E9 100%);
+  --app-radial: rgba(0, 96, 70, 0.055);
+  --app-card-grad: linear-gradient(180deg, #FFFFFF 0%, #FAFCFB 100%);
+  --app-card-grad-alt: linear-gradient(180deg, #F6FAF8 0%, #EFF6F2 100%);
+  --app-modal-grad: linear-gradient(180deg, #FFFFFF 0%, #F8FBFA 100%);
+  --app-drawer-grad: linear-gradient(180deg, #FFFFFF 0%, #F4F9F6 100%);
   --app-selection: #006046;
   --app-focus: #006046;
   --app-scroll-thumb: linear-gradient(180deg, #CBD5E1, #94A3B8);
@@ -303,11 +303,11 @@ html[data-theme="basic"] {
   --app-shadow: 0 1px 2px rgba(28, 25, 23, 0.06), 0 8px 20px -6px rgba(28, 25, 23, 0.10);
   --app-shadow-lg: 0 6px 14px -3px rgba(28, 25, 23, 0.10), 0 18px 40px -10px rgba(28, 25, 23, 0.14);
   --app-hover-shadow: 0 12px 28px -6px rgba(139, 26, 34, 0.20), 0 6px 14px -4px rgba(28, 25, 23, 0.10);
-  --app-radial: rgba(139, 26, 34, 0.05);
-  --app-card-grad: linear-gradient(160deg, #FFFEFB 0%, #F9EDEC 100%);
-  --app-card-grad-alt: linear-gradient(160deg, #FBF6F0 0%, #F3E4E3 100%);
-  --app-modal-grad: linear-gradient(165deg, #FFFEFB 0%, #F9EDEC 100%);
-  --app-drawer-grad: linear-gradient(170deg, #FFFEFB 0%, #F7E9E8 100%);
+  --app-radial: rgba(139, 26, 34, 0.045);
+  --app-card-grad: linear-gradient(180deg, #FFFEFB 0%, #FCF9F4 100%);
+  --app-card-grad-alt: linear-gradient(180deg, #FAF5EE 0%, #F4ECE1 100%);
+  --app-modal-grad: linear-gradient(180deg, #FFFEFB 0%, #FAF5EE 100%);
+  --app-drawer-grad: linear-gradient(180deg, #FFFEFB 0%, #F8F2EA 100%);
   --app-selection: #8B1A22;
   --app-focus: #8B1A22;
   --app-scroll-thumb: linear-gradient(180deg, #D4C4B0, #A8A29E);
@@ -419,11 +419,11 @@ html[data-theme="dark"] {
   --app-shadow: 0 2px 4px rgba(0, 0, 0, 0.40), 0 8px 20px -4px rgba(0, 0, 0, 0.50);
   --app-shadow-lg: 0 10px 24px -4px rgba(0, 0, 0, 0.55), 0 22px 48px -12px rgba(0, 0, 0, 0.60);
   --app-hover-shadow: 0 12px 32px -6px rgba(45, 212, 191, 0.28), 0 6px 16px -4px rgba(0, 0, 0, 0.45);
-  --app-radial: rgba(45, 212, 191, 0.09);
-  --app-card-grad: linear-gradient(160deg, #121820 0%, #0E221E 100%);
-  --app-card-grad-alt: linear-gradient(160deg, #161E28 0%, #122620 100%);
-  --app-modal-grad: linear-gradient(165deg, #141C26 0%, #0F221E 100%);
-  --app-drawer-grad: linear-gradient(170deg, #121820 0%, #0C1E1A 100%);
+  --app-radial: rgba(45, 212, 191, 0.07);
+  --app-card-grad: linear-gradient(180deg, #121820 0%, #10171F 100%);
+  --app-card-grad-alt: linear-gradient(180deg, #17202B 0%, #131B24 100%);
+  --app-modal-grad: linear-gradient(180deg, #141C26 0%, #111821 100%);
+  --app-drawer-grad: linear-gradient(180deg, #121820 0%, #0F151C 100%);
   --app-selection: #2DD4BF;
   --app-focus: #5EEAD4;
   --app-scroll-thumb: linear-gradient(180deg, #2C384C, #3D4A60);
@@ -495,15 +495,13 @@ html[data-theme="dark"] {
     color: var(--app-text);
   }
 
-  :where(p):not(.font-mono):not(.text-center):not(.text-right):not(.text-left):not([class*="line-clamp-"]):not(.text-center *):not(.text-right *):not(.portal-shell *) {
-    text-align: justify;
-    text-justify: inter-word;
-    hyphens: auto;
+  html[data-theme="dark"] body {
+    letter-spacing: 0.006em;
   }
 
   ::selection {
     background-color: var(--app-selection);
-    color: #ffffff;
+    color: var(--app-accent-ink);
   }
 
   a:focus-visible,
@@ -601,217 +599,151 @@ html[data-theme="dark"] {
   background: var(--app-card-grad);
 }
 
-/* ── Named single-hue component gradients (each uses ONE color only) ── */
-/* Crimson / maroon */
-.card-gradient-crimson {
-  background: linear-gradient(160deg, #FFFFFF 0%, #F9E8E9 55%, #F2D4D6 100%);
-  box-shadow: var(--app-shadow);
-  border: 1px solid rgba(139, 26, 34, 0.18);
-}
-html[data-theme="dark"] .card-gradient-crimson {
-  background: linear-gradient(160deg, #1A1416 0%, #2A181A 55%, #321A1E 100%);
-  border-color: rgba(248, 113, 113, 0.28);
-}
-
-/* Gold */
-.card-gradient-gold {
-  background: linear-gradient(160deg, #FFFFFF 0%, #FBF6E4 55%, #F5ECC8 100%);
-  box-shadow: var(--app-shadow);
-  border: 1px solid rgba(201, 162, 39, 0.22);
-}
-html[data-theme="dark"] .card-gradient-gold {
-  background: linear-gradient(160deg, #1A1812 0%, #2A2414 55%, #322A18 100%);
-  border-color: rgba(251, 191, 36, 0.28);
-}
-
-/* Lapis / blue */
-.card-gradient-lapis {
-  background: linear-gradient(160deg, #FFFFFF 0%, #EAF1FB 55%, #D6E4F7 100%);
-  box-shadow: var(--app-shadow);
-  border: 1px solid rgba(37, 99, 235, 0.18);
-}
-html[data-theme="dark"] .card-gradient-lapis {
-  background: linear-gradient(160deg, #12161E 0%, #182030 55%, #1C2840 100%);
-  border-color: rgba(96, 165, 250, 0.28);
-}
-
-/* Sage */
-.card-gradient-sage {
-  background: linear-gradient(160deg, #FFFFFF 0%, #EAF4EE 55%, #D6E9DE 100%);
-  box-shadow: var(--app-shadow);
-  border: 1px solid rgba(45, 122, 80, 0.18);
-}
-html[data-theme="dark"] .card-gradient-sage {
-  background: linear-gradient(160deg, #121816 0%, #182420 55%, #1C2C26 100%);
-  border-color: rgba(74, 222, 128, 0.26);
-}
-
-/* Cerulean / sky */
-.card-gradient-cerulean {
-  background: linear-gradient(160deg, #FFFFFF 0%, #E8F4FC 55%, #D4EAF8 100%);
-  box-shadow: var(--app-shadow);
-  border: 1px solid rgba(14, 165, 233, 0.18);
-}
-html[data-theme="dark"] .card-gradient-cerulean {
-  background: linear-gradient(160deg, #12181E 0%, #182430 55%, #1C2C3A 100%);
-  border-color: rgba(56, 189, 248, 0.28);
-}
-
-/* Emerald */
-.card-gradient-emerald {
-  background: linear-gradient(160deg, #FFFFFF 0%, #E8F8F2 55%, #D4F0E6 100%);
-  box-shadow: var(--app-shadow);
-  border: 1px solid rgba(5, 150, 105, 0.18);
-}
-html[data-theme="dark"] .card-gradient-emerald {
-  background: linear-gradient(160deg, #121A18 0%, #162420 55%, #1A2C26 100%);
-  border-color: rgba(52, 211, 153, 0.28);
-}
-
-/* Teal */
-.card-gradient-teal {
-  background: linear-gradient(160deg, #FFFFFF 0%, #E6F7F4 55%, #D0EFE9 100%);
-  box-shadow: var(--app-shadow);
-  border: 1px solid rgba(13, 148, 136, 0.18);
-}
-html[data-theme="dark"] .card-gradient-teal {
-  background: linear-gradient(160deg, #121A1A 0%, #162424 55%, #1A2C2A 100%);
-  border-color: rgba(45, 212, 191, 0.28);
-}
-
-/* Rose */
+/* ── Unified institutional surfaces (restrained ≤4% tint, no rainbow patchwork) ── */
+.card-gradient-crimson,
 .card-gradient-rose {
-  background: linear-gradient(160deg, #FFFFFF 0%, #FCEEF0 55%, #F8DEE2 100%);
+  background: var(--app-surface);
   box-shadow: var(--app-shadow);
-  border: 1px solid rgba(225, 29, 72, 0.16);
+  border: 1px solid var(--app-border);
 }
+html[data-theme="dark"] .card-gradient-crimson,
 html[data-theme="dark"] .card-gradient-rose {
-  background: linear-gradient(160deg, #1A1416 0%, #2A1820 55%, #321A24 100%);
-  border-color: rgba(251, 113, 133, 0.28);
+  background: var(--app-surface);
+  border-color: var(--app-border);
 }
 
-/* Parchment / warm neutral */
+.card-gradient-gold,
 .card-gradient-parchment {
-  background: linear-gradient(160deg, #FFFEFB 0%, #F7F1E8 55%, #EFE6D8 100%);
+  background: var(--app-surface-2);
   box-shadow: var(--app-shadow);
-  border: 1px solid rgba(120, 100, 70, 0.14);
+  border: 1px solid var(--app-border);
 }
+html[data-theme="dark"] .card-gradient-gold,
 html[data-theme="dark"] .card-gradient-parchment {
-  background: linear-gradient(160deg, #181614 0%, #242018 55%, #2C261C 100%);
-  border-color: rgba(180, 160, 120, 0.22);
+  background: var(--app-surface-2);
+  border-color: var(--app-border);
 }
 
-/* Violet */
+.card-gradient-lapis,
+.card-gradient-cerulean,
 .card-gradient-violet {
-  background: linear-gradient(160deg, #FFFFFF 0%, #F2EEFC 55%, #E6DFF8 100%);
+  background: var(--app-surface);
   box-shadow: var(--app-shadow);
-  border: 1px solid rgba(124, 58, 237, 0.16);
+  border: 1px solid var(--app-border);
 }
+html[data-theme="dark"] .card-gradient-lapis,
+html[data-theme="dark"] .card-gradient-cerulean,
 html[data-theme="dark"] .card-gradient-violet {
-  background: linear-gradient(160deg, #16141C 0%, #221C30 55%, #2A223A 100%);
-  border-color: rgba(167, 139, 250, 0.28);
+  background: var(--app-surface);
+  border-color: var(--app-border);
 }
 
-/* Single-hue tonal surfaces — each class = one color only */
-.grad-surface-amber {
-  background: linear-gradient(155deg, #FFFFFF 0%, #FEF6D8 50%, #FDE68A 100%);
-  border-color: rgba(217, 119, 6, 0.30);
+.card-gradient-sage,
+.card-gradient-emerald,
+.card-gradient-teal {
+  background: var(--app-card-grad);
   box-shadow: var(--app-shadow);
+  border: 1px solid var(--app-border);
+}
+html[data-theme="dark"] .card-gradient-sage,
+html[data-theme="dark"] .card-gradient-emerald,
+html[data-theme="dark"] .card-gradient-teal {
+  background: var(--app-card-grad);
+  border-color: var(--app-border);
+}
+
+/* Restrained semantic tonal surfaces */
+.grad-surface-amber {
+  background: var(--app-warning-bg);
+  border-color: var(--app-warning-border);
 }
 .dark .grad-surface-amber,
 html[data-theme="dark"] .grad-surface-amber {
-  background: linear-gradient(155deg, #1A1810 0%, #2A220E 50%, #3A2E10 100%);
-  border-color: rgba(251, 191, 36, 0.36);
+  background: var(--app-warning-bg);
+  border-color: var(--app-warning-border);
 }
 
 .grad-surface-orange {
-  background: linear-gradient(155deg, #FFFFFF 0%, #FFEDD5 50%, #FED7AA 100%);
-  border-color: rgba(234, 88, 12, 0.28);
-  box-shadow: var(--app-shadow);
+  background: #FFF7ED;
+  border-color: #FED7AA;
 }
 .dark .grad-surface-orange,
 html[data-theme="dark"] .grad-surface-orange {
-  background: linear-gradient(155deg, #1A1612 0%, #2C1E12 50%, #3A2614 100%);
-  border-color: rgba(251, 146, 60, 0.36);
+  background: rgba(234, 88, 12, 0.14);
+  border-color: rgba(251, 146, 60, 0.34);
 }
 
 .grad-surface-violet {
-  background: linear-gradient(155deg, #FFFFFF 0%, #EDE9FE 50%, #DDD6FE 100%);
-  border-color: rgba(124, 58, 237, 0.26);
-  box-shadow: var(--app-shadow);
+  background: var(--app-chip-violet-bg);
+  border-color: var(--app-chip-violet-border);
 }
 .dark .grad-surface-violet,
 html[data-theme="dark"] .grad-surface-violet {
-  background: linear-gradient(155deg, #16141C 0%, #241C34 50%, #2E2242 100%);
-  border-color: rgba(167, 139, 250, 0.36);
+  background: var(--app-chip-violet-bg);
+  border-color: var(--app-chip-violet-border);
 }
 
 .grad-surface-emerald {
-  background: linear-gradient(155deg, #FFFFFF 0%, #D1FAE5 50%, #A7F3D0 100%);
-  border-color: rgba(5, 150, 105, 0.28);
-  box-shadow: var(--app-shadow);
+  background: var(--app-chip-emerald-bg);
+  border-color: var(--app-chip-emerald-border);
 }
 .dark .grad-surface-emerald,
 html[data-theme="dark"] .grad-surface-emerald {
-  background: linear-gradient(155deg, #121A16 0%, #162820 50%, #1A3228 100%);
-  border-color: rgba(52, 211, 153, 0.36);
+  background: var(--app-chip-emerald-bg);
+  border-color: var(--app-chip-emerald-border);
 }
 
 .grad-surface-blue {
-  background: linear-gradient(155deg, #FFFFFF 0%, #DBEAFE 50%, #BFDBFE 100%);
-  border-color: rgba(37, 99, 235, 0.26);
-  box-shadow: var(--app-shadow);
+  background: var(--app-info-bg);
+  border-color: var(--app-info-border);
 }
 .dark .grad-surface-blue,
 html[data-theme="dark"] .grad-surface-blue {
-  background: linear-gradient(155deg, #12161E 0%, #182436 50%, #1C2C44 100%);
-  border-color: rgba(96, 165, 250, 0.36);
+  background: var(--app-info-bg);
+  border-color: var(--app-info-border);
 }
 
 .grad-surface-teal {
-  background: linear-gradient(155deg, #FFFFFF 0%, #CCFBF1 50%, #99F6E4 100%);
-  border-color: rgba(13, 148, 136, 0.28);
-  box-shadow: var(--app-shadow);
+  background: var(--app-chip-teal-bg);
+  border-color: var(--app-chip-teal-border);
 }
 .dark .grad-surface-teal,
 html[data-theme="dark"] .grad-surface-teal {
-  background: linear-gradient(155deg, #121A1A 0%, #162828 50%, #1A3230 100%);
-  border-color: rgba(45, 212, 191, 0.36);
+  background: var(--app-chip-teal-bg);
+  border-color: var(--app-chip-teal-border);
 }
 
 .grad-surface-rose {
-  background: linear-gradient(155deg, #FFFFFF 0%, #FFE4E6 50%, #FECDD3 100%);
-  border-color: rgba(225, 29, 72, 0.26);
-  box-shadow: var(--app-shadow);
+  background: var(--app-danger-bg);
+  border-color: var(--app-danger-border);
 }
 .dark .grad-surface-rose,
 html[data-theme="dark"] .grad-surface-rose {
-  background: linear-gradient(155deg, #1A1416 0%, #2C1820 50%, #3A1E28 100%);
-  border-color: rgba(251, 113, 133, 0.36);
+  background: var(--app-danger-bg);
+  border-color: var(--app-danger-border);
 }
 
 .grad-surface-slate {
-  background: linear-gradient(155deg, #FFFFFF 0%, #F1F5F9 50%, #E2E8F0 100%);
-  border-color: rgba(100, 116, 139, 0.24);
-  box-shadow: var(--app-shadow);
+  background: var(--app-surface-2);
+  border-color: var(--app-border);
 }
 .dark .grad-surface-slate,
 html[data-theme="dark"] .grad-surface-slate {
-  background: linear-gradient(155deg, #14161A 0%, #1E222A 50%, #282C36 100%);
-  border-color: rgba(148, 163, 184, 0.32);
+  background: var(--app-surface-2);
+  border-color: var(--app-border);
 }
 
 .card-hover-lift {
   transition:
-    transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 220ms ease,
-    background 220ms ease;
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms ease,
+    background-color 180ms ease;
   box-shadow: var(--app-shadow);
 }
 
 .card-hover-lift:hover {
-  transform: translateY(-4px);
+  transform: translateY(-2px);
   box-shadow: var(--app-hover-shadow);
   border-color: var(--app-accent-border);
 }
@@ -1113,42 +1045,42 @@ html[data-theme="dark"] .portal-shell {
 }
 
 .portal-banner {
-  background: var(--app-card-grad);
+  background: var(--app-surface);
   color: var(--color-text-primary);
   border: 1px solid var(--app-border);
-  box-shadow: var(--app-shadow);
+  box-shadow: var(--portal-shadow-sm);
 }
 
 .portal-card {
-  background: var(--app-card-grad);
+  background: var(--app-surface);
   color: var(--color-text-body);
   border: 1px solid var(--app-border);
-  box-shadow: var(--app-shadow);
-  border-radius: 0.85rem;
+  box-shadow: var(--portal-shadow-sm);
+  border-radius: 0.75rem;
 }
 
 .portal-card-strong {
-  background: var(--app-card-grad);
+  background: var(--app-surface);
   color: var(--color-text-body);
   border: 1px solid var(--app-border-strong);
-  box-shadow: var(--app-shadow-lg);
-  border-radius: 0.85rem;
+  box-shadow: var(--portal-shadow-md);
+  border-radius: 0.75rem;
 }
 
 .portal-card-subtle {
-  background: var(--app-card-grad-alt);
+  background-color: var(--app-surface-2);
   color: var(--color-text-body);
   border: 1px solid var(--app-border);
-  box-shadow: var(--app-shadow);
-  border-radius: 0.75rem;
+  box-shadow: none;
+  border-radius: 0.625rem;
 }
 
 .portal-card-tint {
   background-color: var(--app-chip-primary-bg);
   color: var(--app-chip-primary-fg);
   border: 1px solid var(--app-chip-primary-border);
-  border-radius: 0.75rem;
-  box-shadow: var(--app-shadow);
+  border-radius: 0.625rem;
+  box-shadow: none;
 }
 
 .portal-modal-backdrop {
@@ -1379,8 +1311,8 @@ html[data-theme="dark"] .portal-shell {
 
 .portal-input:focus {
   outline: none;
-  border-width: 2px;
   border-color: var(--color-border-brand);
+  box-shadow: 0 0 0 3px var(--app-accent-dim);
 }
 
 .portal-input:disabled {
@@ -1500,53 +1432,53 @@ html[data-theme="dark"] .portal-shell {
   border: 1px solid var(--color-border-default);
 }
 
-/* Semantic Callouts — uniform borders (no one-sided accent bar) */
+/* Semantic Callouts — flat hairline surfaces (no multi-shadow nesting) */
 .portal-callout-tint {
-  background: var(--app-card-grad);
+  background-color: var(--app-surface-2);
   color: var(--color-text-primary);
   border: 1px solid var(--app-accent-border);
-  border-radius: 0.85rem;
-  box-shadow: var(--app-shadow);
+  border-radius: 0.75rem;
+  box-shadow: none;
 }
 
 .portal-callout-danger {
   background-color: var(--app-danger-bg);
   color: var(--app-danger-text);
   border: 1px solid var(--app-danger-border);
-  border-radius: 0.85rem;
-  box-shadow: var(--app-shadow);
+  border-radius: 0.75rem;
+  box-shadow: none;
 }
 
 .portal-callout-warning {
-  background: linear-gradient(160deg, var(--app-surface) 0%, var(--app-warning-bg) 100%);
+  background-color: var(--app-warning-bg);
   color: var(--color-text-primary);
-  border: 1px solid var(--app-border);
-  border-radius: 0.85rem;
-  box-shadow: var(--app-shadow);
+  border: 1px solid var(--app-warning-border);
+  border-radius: 0.75rem;
+  box-shadow: none;
 }
 
 .portal-callout-urgent {
-  background: linear-gradient(160deg, var(--app-surface) 0%, var(--app-warning-bg) 100%);
+  background-color: var(--app-warning-bg);
   color: var(--color-text-primary);
-  border: 1px solid var(--app-border);
-  border-radius: 0.85rem;
-  box-shadow: var(--app-shadow);
+  border: 1px solid var(--app-warning-border);
+  border-radius: 0.75rem;
+  box-shadow: none;
 }
 
 .portal-callout-honor {
-  background: linear-gradient(160deg, var(--app-surface) 0%, var(--app-info-bg) 100%);
+  background-color: var(--app-info-bg);
   color: var(--color-text-primary);
-  border: 1px solid var(--app-border);
-  border-radius: 0.85rem;
-  box-shadow: var(--app-shadow);
+  border: 1px solid var(--app-info-border);
+  border-radius: 0.75rem;
+  box-shadow: none;
 }
 
 .portal-callout-metric {
-  background: var(--app-card-grad-alt);
+  background-color: var(--app-surface-2);
   color: var(--color-text-primary);
   border: 1px solid var(--app-border);
-  border-radius: 0.85rem;
-  box-shadow: var(--app-shadow);
+  border-radius: 0.75rem;
+  box-shadow: none;
 }
 
 /* Semantic Icon Indicators */

@@ -142,7 +142,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
           }}
         />
       </head>
-      <body className="bg-[var(--app-bg)] text-[var(--app-text)] antialiased selection:bg-pust-700 selection:text-white transition-colors duration-150">
+      <body className="bg-[var(--app-bg)] text-[var(--app-text)] antialiased transition-colors duration-150">
         <PustShell initialData={initialData}>{children}</PustShell>
       </body>
     </html>

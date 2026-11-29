@@ -31,7 +31,6 @@ import {
   type AppTheme,
 } from '../lib/theme';
 import { PageReveal } from './MotionPrimitives';
-import { ThemeSwitcher } from './ThemeSwitcher';
 import { OfflineIndicator, PwaRegistrar } from './PwaManager';
 import { GoToTopButton, ScrollMarkerBar } from './ScrollControls';
 import type {
@@ -992,7 +991,6 @@ export function PustShell({
                 />
               )}
             </AnimatePresence>
-            <ThemeSwitcher variant="rail" />
             {!(pathname === '/portal' && Boolean(user)) &&
               (parsedDepartmentRoute ? (
                 <DepartmentNavbar

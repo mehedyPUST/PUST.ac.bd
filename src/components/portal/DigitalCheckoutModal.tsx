@@ -158,7 +158,7 @@ export function DigitalCheckoutModal({
         <div className={`px-4 sm:px-6 py-3.5 sm:py-4 border-b flex items-center justify-between gap-3 ${PORTAL_ROLE.banner}`}>
           <div className="flex items-center gap-2 min-w-0">
             <Lock className={`w-4 h-4 shrink-0 ${PORTAL_ROLE.iconWarning}`} />
-            <span className="text-xs font-semibold uppercase tracking-wider text-white truncate">
+            <span className={`text-xs font-semibold uppercase tracking-wider truncate ${PORTAL_ROLE.heading}`}>
               PUST Digital Payment Checkout
             </span>
           </div>
@@ -270,10 +270,10 @@ export function DigitalCheckoutModal({
               ) : (
                 <>
                   <div className="space-y-2">
-                    <label className={`block text-xs font-semibold ${PORTAL_ROLE.body}`}>
+                    <p className={`block text-xs font-semibold ${PORTAL_ROLE.body}`}>
                       Select Payment Channel
-                    </label>
-                    <div className="grid grid-cols-1 gap-2">
+                    </p>
+                    <div role="radiogroup" aria-label="Select Payment Channel" className="grid grid-cols-1 gap-2">
                       {enabledGateways.map((gw) => {
                         const Icon = gatewayIcon(gw.code);
                         const active = gw.code === activeGateway?.code;
@@ -281,6 +281,8 @@ export function DigitalCheckoutModal({
                           <button
                             key={gw.id}
                             type="button"
+                            role="radio"
+                            aria-checked={active}
                             onClick={() => setSelectedCode(gw.code)}
                             className={`text-left p-3 rounded-xl border transition-all flex items-start gap-3 cursor-pointer ${
                               active
@@ -325,7 +327,10 @@ export function DigitalCheckoutModal({
 
                   <div className="space-y-3">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <label className={`text-xs font-medium ${PORTAL_ROLE.body}`}>
+                      <label
+                        htmlFor={useManualRef ? 'checkout-manual-ref' : 'checkout-account-mask'}
+                        className={`text-xs font-medium ${PORTAL_ROLE.body}`}
+                      >
                         {useManualRef
                           ? 'Pre-Paid Bank / MFS Transaction ID'
                           : 'Account / Wallet Reference (optional)'}
@@ -341,6 +346,7 @@ export function DigitalCheckoutModal({
 
                     {useManualRef ? (
                       <input
+                        id="checkout-manual-ref"
                         value={manualRef}
                         onChange={(e) => setManualRef(e.target.value)}
                         placeholder="e.g. TXN-902184 or Bank Scroll Ref"
@@ -349,6 +355,7 @@ export function DigitalCheckoutModal({
                       />
                     ) : (
                       <input
+                        id="checkout-account-mask"
                         value={accountMask}
                         onChange={(e) => setAccountMask(e.target.value)}
                         placeholder={

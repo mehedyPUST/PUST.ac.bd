@@ -8,6 +8,7 @@ import { MotionReveal } from './MotionPrimitives';
 import { usePust } from './PustContext';
 import { PustCrest } from './PustCrest';
 import { PwaInstallButton } from './PwaManager';
+import { ThemeSwitcher } from './ThemeSwitcher';
 
 interface FooterProps {
   onNavigate?: (route: AppRoute | string) => void;
@@ -80,8 +81,8 @@ export function Footer({ onNavigate }: FooterProps) {
             <p className="text-sm text-zinc-200 leading-relaxed text-left">{resolvedDescription}</p>
           ) : loadingData ? (
             <div className="space-y-2 py-1">
-              <div className="h-3 w-5/6 rounded bg-white/10 animate-pulse" />
-              <div className="h-3 w-2/3 rounded bg-white/10 animate-pulse" />
+              <div className="h-3 w-5/6 rounded bg-white/10" />
+              <div className="h-3 w-2/3 rounded bg-white/10" />
             </div>
           ) : null}
           <div className="pt-1 flex flex-wrap items-center gap-2 empty:hidden">
@@ -222,15 +223,18 @@ export function Footer({ onNavigate }: FooterProps) {
       </MotionReveal>
 
       <div className="border-t border-white/10 bg-[var(--app-footer-bottom)]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-zinc-200">
-          <p className="text-center sm:text-left">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-zinc-200">
+          <p className="text-center md:text-left">
             {profile ? footerConfig.copyrightText : 'Pabna University of Science and Technology'}
           </p>
-          {profile?.convocationDate && (
-            <p className="font-mono tabular-nums">
-              First Convocation: {profile.convocationDate} · Rajapur Campus
-            </p>
-          )}
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            {profile?.convocationDate && (
+              <p className="font-mono tabular-nums text-zinc-300">
+                First Convocation: {profile.convocationDate} · Rajapur Campus
+              </p>
+            )}
+            <ThemeSwitcher variant="footer" />
+          </div>
         </div>
       </div>
     </footer>

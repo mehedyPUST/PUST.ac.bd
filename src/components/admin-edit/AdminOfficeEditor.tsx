@@ -227,7 +227,7 @@ export function AdminOfficeEditor({
 
       {/* Office Head */}
       <div className="rounded-xl border grad-surface-violet p-4 space-y-3">
-        <p className="font-mono text-xs font-semibold uppercase tracking-wider text-violet-800 dark:text-violet-300">
+        <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--app-chip-violet-fg)]">
           Office Head / Director / Provost
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -281,13 +281,13 @@ export function AdminOfficeEditor({
       {/* Officers List */}
       <div className="space-y-3">
         <div className="flex items-center justify-between gap-2">
-          <p className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-zinc-300">
+          <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--app-text-secondary)]">
             Office Personnel ({currentOffice.officers.length})
           </p>
           <button
             type="button"
             onClick={handleAddOfficer}
-            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold grad-surface-emerald border text-emerald-900 dark:text-emerald-200 hover:brightness-95 dark:hover:brightness-110 transition-all cursor-pointer"
+            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold grad-surface-emerald border text-[var(--app-accent-text)] hover:brightness-95 dark:hover:brightness-110 transition-all cursor-pointer"
           >
             <Plus className="w-3.5 h-3.5" />
             Add Officer
@@ -298,18 +298,18 @@ export function AdminOfficeEditor({
           {currentOffice.officers.map((off, idx) => (
             <div
               key={off.id || idx}
-              className={`p-3.5 rounded-xl border border-stone-200 dark:border-zinc-800 space-y-2.5 ${
+              className={`p-3.5 rounded-xl border border-[var(--app-border)] space-y-2.5 ${
                 idx % 2 === 0 ? 'portal-surface-gradient' : 'card-surface-gradient-alt'
               }`}
             >
               <div className="flex items-center justify-between">
-                <span className="font-mono text-[11px] font-semibold text-slate-500 dark:text-zinc-400">
+                <span className="font-mono text-[11px] font-semibold text-[var(--app-text-muted)]">
                   Officer #{idx + 1}
                 </span>
                 <button
                   type="button"
                   onClick={() => handleRemoveOfficer(idx)}
-                  className="inline-flex items-center gap-1 text-xs text-red-700 dark:text-red-400 hover:underline cursor-pointer"
+                  className="inline-flex items-center gap-1 text-xs text-[var(--app-danger-text)] hover:underline cursor-pointer"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                   Remove

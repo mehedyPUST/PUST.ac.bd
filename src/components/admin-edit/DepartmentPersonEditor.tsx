@@ -284,11 +284,11 @@ export function DepartmentPersonEditor({
 
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
-      <div className="rounded-xl border grad-surface-amber px-4 py-3 text-xs text-slate-700 dark:text-zinc-300 flex flex-wrap items-center justify-between gap-2">
+      <div className="rounded-xl border grad-surface-amber px-4 py-3 text-xs text-[var(--app-text-secondary)] flex flex-wrap items-center justify-between gap-2">
         <span>
-          <strong className="text-slate-900 dark:text-zinc-100">Department of {department.name}</strong> ({department.code})
+          <strong className="text-[var(--app-text)]">Department of {department.name}</strong> ({department.code})
         </span>
-        <span className="font-mono text-[11px] uppercase tracking-wider text-amber-800 dark:text-amber-300 font-semibold">
+        <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--app-warning-text)] font-semibold">
           {isNew ? `New ${groupLabel}` : groupLabel}
         </span>
       </div>
@@ -347,9 +347,9 @@ export function DepartmentPersonEditor({
           type="checkbox"
           checked={onStudyLeave}
           onChange={(e) => setOnStudyLeave(e.target.checked)}
-          className="w-4 h-4 rounded border-stone-300 dark:border-zinc-700 text-pust-700 focus:ring-pust-700 cursor-pointer"
+          className="w-4 h-4 rounded border-[var(--app-border-strong)] accent-[var(--app-accent)] cursor-pointer"
         />
-        <label htmlFor="person-study-leave" className="text-xs sm:text-sm font-medium text-slate-800 dark:text-zinc-200 cursor-pointer">
+        <label htmlFor="person-study-leave" className="text-xs sm:text-sm font-medium text-[var(--app-text-secondary)] cursor-pointer">
           Currently on approved study leave
         </label>
       </div>
@@ -398,18 +398,18 @@ export function DepartmentPersonEditor({
       </div>
 
       {/* Contact Phones & Emails */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-stone-200 dark:border-zinc-800">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-[var(--app-border)]">
         {/* Phones */}
         <div className="space-y-2.5">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-zinc-400">
+            <span className="text-xs font-semibold uppercase tracking-wider text-[var(--app-text-muted)]">
               Phone Numbers ({phones.length})
             </span>
             {phones.length < 6 && (
               <button
                 type="button"
                 onClick={() => setPhones((prev) => [...prev, { value: '', type: 'Personal' }])}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium portal-surface-gradient border border-stone-300 dark:border-zinc-700 text-slate-800 dark:text-zinc-200 hover:border-amber-500/70 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium portal-surface-gradient border border-[var(--app-border-strong)] text-[var(--app-text-secondary)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-accent-text)] transition-colors cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" />
                 Add Phone
@@ -417,7 +417,7 @@ export function DepartmentPersonEditor({
             )}
           </div>
           {phones.length === 0 ? (
-            <p className="text-xs text-slate-500 dark:text-zinc-400">No phone numbers listed.</p>
+            <p className="text-xs text-[var(--app-text-muted)]">No phone numbers listed.</p>
           ) : (
             <div className="space-y-2">
               {phones.map((phone, idx) => (
@@ -444,7 +444,7 @@ export function DepartmentPersonEditor({
                         )
                       )
                     }
-                    className="px-2 py-2 text-xs rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-800 dark:text-zinc-200 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
+                    className="px-2 py-2 text-xs rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-text)] focus:outline-none focus:border-[var(--app-accent)]"
                   >
                     {PHONE_TYPES.map((t) => (
                       <option key={t} value={t}>
@@ -456,7 +456,7 @@ export function DepartmentPersonEditor({
                     type="button"
                     aria-label="Remove phone"
                     onClick={() => setPhones((prev) => prev.filter((_, i) => i !== idx))}
-                    className="p-2 rounded-lg text-rose-700 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/30 cursor-pointer shrink-0"
+                    className="p-2 rounded-lg text-[var(--app-danger-text)] hover:bg-[var(--app-danger-bg)] cursor-pointer shrink-0"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>
@@ -469,14 +469,14 @@ export function DepartmentPersonEditor({
         {/* Emails */}
         <div className="space-y-2.5">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-zinc-400">
+            <span className="text-xs font-semibold uppercase tracking-wider text-[var(--app-text-muted)]">
               Email Addresses ({emails.length})
             </span>
             {emails.length < 6 && (
               <button
                 type="button"
                 onClick={() => setEmails((prev) => [...prev, { value: '', type: 'Office' }])}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium portal-surface-gradient border border-stone-300 dark:border-zinc-700 text-slate-800 dark:text-zinc-200 hover:border-amber-500/70 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium portal-surface-gradient border border-[var(--app-border-strong)] text-[var(--app-text-secondary)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-accent-text)] transition-colors cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" />
                 Add Email
@@ -484,7 +484,7 @@ export function DepartmentPersonEditor({
             )}
           </div>
           {emails.length === 0 ? (
-            <p className="text-xs text-slate-500 dark:text-zinc-400">No email addresses listed.</p>
+            <p className="text-xs text-[var(--app-text-muted)]">No email addresses listed.</p>
           ) : (
             <div className="space-y-2">
               {emails.map((email, idx) => (
@@ -511,7 +511,7 @@ export function DepartmentPersonEditor({
                         )
                       )
                     }
-                    className="px-2 py-2 text-xs rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-800 dark:text-zinc-200 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
+                    className="px-2 py-2 text-xs rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-text)] focus:outline-none focus:border-[var(--app-accent)]"
                   >
                     {EMAIL_TYPES.map((t) => (
                       <option key={t} value={t}>
@@ -523,7 +523,7 @@ export function DepartmentPersonEditor({
                     type="button"
                     aria-label="Remove email"
                     onClick={() => setEmails((prev) => prev.filter((_, i) => i !== idx))}
-                    className="p-2 rounded-lg text-rose-700 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/30 cursor-pointer shrink-0"
+                    className="p-2 rounded-lg text-[var(--app-danger-text)] hover:bg-[var(--app-danger-bg)] cursor-pointer shrink-0"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>
@@ -535,12 +535,12 @@ export function DepartmentPersonEditor({
       </div>
 
       {/* Collapsible Full Academic CV & Publications Lists */}
-      <div className="rounded-xl border border-stone-200 dark:border-zinc-800 card-surface-gradient-alt overflow-hidden">
+      <div className="rounded-xl border border-[var(--app-border)] card-surface-gradient-alt overflow-hidden">
         <button
           type="button"
           onClick={() => setShowAdvancedCv((prev) => !prev)}
           aria-expanded={showAdvancedCv}
-          className="w-full px-4 py-3 flex items-center justify-between gap-2 text-left text-xs font-semibold uppercase tracking-wider text-violet-800 dark:text-violet-300 hover:bg-violet-50/60 dark:hover:bg-zinc-800/70 transition-colors cursor-pointer"
+          className="w-full px-4 py-3 flex items-center justify-between gap-2 text-left text-xs font-semibold uppercase tracking-wider text-[var(--app-chip-violet-fg)] hover:bg-[var(--app-surface-2)] transition-colors cursor-pointer"
         >
           <span>Detailed Academic CV &amp; Publications Lists (One Entry Per Line)</span>
           <ChevronDown
@@ -549,7 +549,7 @@ export function DepartmentPersonEditor({
         </button>
 
         {showAdvancedCv && (
-          <div className="p-4 border-t border-stone-200 dark:border-zinc-800 portal-surface-gradient space-y-4">
+          <div className="p-4 border-t border-[var(--app-border)] portal-surface-gradient space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className={LABEL_CLASS}>Education</label>
@@ -645,7 +645,7 @@ export function DepartmentPersonEditor({
               </div>
             </div>
 
-            <div className="space-y-4 pt-2 border-t border-stone-200 dark:border-zinc-800">
+            <div className="space-y-4 pt-2 border-t border-[var(--app-border)]">
               <div>
                 <label className={LABEL_CLASS}>Journal Articles (one citation per line)</label>
                 <textarea
@@ -692,14 +692,14 @@ export function DepartmentPersonEditor({
       </div>
 
       {/* Footer Actions */}
-      <div className="pt-4 border-t border-stone-200 dark:border-zinc-800 flex flex-wrap items-center justify-between gap-3">
+      <div className="pt-4 border-t border-[var(--app-border)] flex flex-wrap items-center justify-between gap-3">
         <div>
           {canDelete && !confirmDelete && (
             <button
               type="button"
               disabled={saving}
               onClick={() => setConfirmDelete(true)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold grad-surface-rose border text-rose-700 dark:text-rose-300 hover:brightness-95 transition-all cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold grad-surface-rose border text-[var(--app-danger-text)] hover:brightness-95 dark:hover:brightness-110 transition-all cursor-pointer"
             >
               <Trash2 className="w-3.5 h-3.5" />
               Remove Member
@@ -719,7 +719,7 @@ export function DepartmentPersonEditor({
                 type="button"
                 disabled={saving}
                 onClick={() => setConfirmDelete(false)}
-                className="px-2.5 py-2 rounded-lg text-xs card-surface-gradient-alt border border-stone-300 dark:border-zinc-700 text-slate-700 dark:text-zinc-200 hover:border-stone-400 dark:hover:border-zinc-600 cursor-pointer"
+                className="px-2.5 py-2 rounded-lg text-xs card-surface-gradient-alt border border-[var(--app-border-strong)] text-[var(--app-text-secondary)] hover:border-[var(--app-accent-border)] cursor-pointer"
               >
                 Cancel
               </button>
@@ -732,7 +732,7 @@ export function DepartmentPersonEditor({
             type="button"
             onClick={onClose}
             disabled={saving}
-            className="px-4 py-2 rounded-lg text-sm font-medium card-surface-gradient-alt border border-stone-300 dark:border-zinc-700 text-slate-700 dark:text-zinc-200 hover:border-stone-400 dark:hover:border-zinc-600 cursor-pointer"
+            className="px-4 py-2 rounded-lg text-sm font-medium card-surface-gradient-alt border border-[var(--app-border-strong)] text-[var(--app-text-secondary)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-text)] cursor-pointer"
           >
             Cancel
           </button>

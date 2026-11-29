@@ -2677,7 +2677,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                             aria-hidden="true"
                             className={`w-4 h-4 rounded border flex items-center justify-center text-[10px] font-bold shrink-0 ${
                               active
-                                ? 'bg-white text-zinc-900 border-white'
+                                ? 'bg-[var(--app-accent-ink)] text-[var(--app-accent)] border-[var(--app-accent-ink)]'
                                 : 'bg-[var(--app-surface)] border-[var(--app-border-strong)] text-transparent'
                             }`}
                           >

@@ -90,7 +90,7 @@ export function ScrollMarkerBar() {
       className="pointer-events-none fixed bottom-0 inset-x-0 z-50 h-[3px] bg-transparent overflow-hidden print:hidden"
     >
       <div
-        className="h-full w-full bg-gradient-to-r from-pust-800 via-amber-500 to-amber-300 shadow-[0_-1px_8px_rgba(139,9,18,0.28)] transition-opacity duration-150"
+        className="h-full w-full bg-gradient-to-r from-[var(--app-accent)] via-[var(--app-highlight)] to-[var(--app-accent-hover)] transition-opacity duration-150"
         style={{
           transform: `scaleX(${isScrollable ? progress : 0})`,
           transformOrigin: 'left center',
@@ -121,20 +121,20 @@ export function GoToTopButton() {
       aria-hidden={!showGoToTop}
       tabIndex={showGoToTop ? 0 : -1}
       data-go-to-top="true"
-      className={`fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-30 print:hidden group inline-flex items-center gap-2 overflow-hidden rounded-xl border border-stone-300/90 dark:border-zinc-700 bg-white/95 dark:bg-zinc-900/95 backdrop-blur-sm px-3.5 py-2.5 text-xs font-semibold text-slate-900 dark:text-zinc-100 shadow-md hover:border-pust-700 hover:bg-pust-700 hover:text-white dark:hover:border-emerald-500 dark:hover:bg-emerald-600 transition-all duration-200 cursor-pointer ${
+      className={`fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-30 print:hidden group min-h-[40px] inline-flex items-center gap-2 overflow-hidden rounded-xl border border-[var(--app-border-strong)] bg-[var(--app-panel-bg)] backdrop-blur-sm px-3.5 py-2 text-xs font-semibold text-[var(--app-text)] shadow-[var(--app-shadow)] hover:border-[var(--app-accent)] hover:bg-[var(--app-accent)] hover:text-[var(--app-accent-ink)] transition-all duration-200 cursor-pointer ${
         showGoToTop
           ? 'opacity-100 translate-y-0 pointer-events-auto'
           : 'opacity-0 translate-y-3 pointer-events-none'
       }`}
     >
-      <ArrowUp className="w-3.5 h-3.5 text-pust-700 dark:text-emerald-400 group-hover:text-amber-300 transition-colors shrink-0" />
+      <ArrowUp className="w-3.5 h-3.5 text-[var(--app-accent-text)] group-hover:text-current transition-colors shrink-0" />
       <span>Top</span>
-      <span className="font-mono text-[11px] text-slate-500 dark:text-zinc-400 group-hover:text-amber-200 tabular-nums border-l border-stone-200 dark:border-zinc-700 group-hover:border-white/25 pl-2">
+      <span className="font-mono text-[11px] text-[var(--app-text-faint)] group-hover:text-current tabular-nums border-l border-[var(--app-border)] group-hover:border-white/25 pl-2">
         {percent}%
       </span>
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-pust-800 dark:bg-emerald-400 group-hover:bg-amber-300 transition-colors"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-[var(--app-accent)] group-hover:bg-[var(--app-highlight)] transition-colors"
         style={{
           transform: `scaleX(${percent / 100})`,
           transformOrigin: 'left center',

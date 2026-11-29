@@ -106,16 +106,16 @@ export function GstEligibilityChecker({
   return (
     <div
       id="gst-eligibility-checker"
-      className="rounded-2xl border border-stone-200 dark:border-zinc-800 card-surface-gradient overflow-hidden scroll-mt-28"
+      className="rounded-2xl border border-[var(--app-border)] card-surface-gradient overflow-hidden scroll-mt-28"
     >
-      <div className="px-6 py-4 border-b border-stone-200 dark:border-zinc-800 bg-[var(--app-surface-2)] flex flex-wrap items-center justify-between gap-3">
+      <div className="px-6 py-4 border-b border-[var(--app-border)] bg-[var(--app-surface-2)] flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
-          <Compass className="w-5 h-5 text-pust-800 dark:text-emerald-400 shrink-0" />
+          <Compass className="w-5 h-5 text-[var(--app-accent-text)] shrink-0" />
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-wider text-pust-800 dark:text-emerald-400">
+            <p className="font-mono text-[11px] uppercase tracking-wider text-[var(--app-accent-text)]">
               Interactive GST Admission Matcher
             </p>
-            <h2 className="font-serif text-xl font-medium text-slate-900 dark:text-zinc-100">
+            <h2 className="font-serif text-xl font-medium text-[var(--app-text)]">
               Check Department Eligibility by GST Unit &amp; GPA
             </h2>
           </div>
@@ -137,10 +137,10 @@ export function GstEligibilityChecker({
               key={u.key}
               type="button"
               onClick={() => setUnit(u.key)}
-              className={`px-3 py-2 text-xs font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`min-h-[38px] px-3 py-2 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 unit === u.key
-                  ? 'bg-pust-700 text-white'
-                  : 'bg-white dark:bg-zinc-900 border border-stone-200 dark:border-zinc-700 text-slate-700 dark:text-zinc-300 hover:border-pust-700/50 dark:hover:border-emerald-500/60'
+                  ? 'bg-[var(--app-accent)] text-[var(--app-accent-ink)] border-[var(--app-accent)]'
+                  : 'bg-[var(--app-surface)] border-[var(--app-border)] text-[var(--app-text-secondary)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-accent-text)]'
               }`}
             >
               {u.label}
@@ -153,47 +153,55 @@ export function GstEligibilityChecker({
         <div className="lg:col-span-4 space-y-4">
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-[11px] font-mono uppercase tracking-wider text-slate-600 dark:text-zinc-400 mb-1">
+              <label
+                htmlFor="gst-ssc-gpa"
+                className="block text-[11px] font-mono uppercase tracking-wider text-[var(--app-text-muted)] mb-1"
+              >
                 SSC GPA (out of 5.00)
               </label>
               <input
+                id="gst-ssc-gpa"
                 type="number"
                 min="1"
                 max="5"
                 step="0.01"
                 value={sscGpa}
                 onChange={(e) => setSscGpa(e.target.value)}
-                className="w-full px-3 py-2 text-sm font-mono tabular-nums rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-950 focus:border-pust-700 dark:focus:border-emerald-500 focus:outline-none"
+                className="w-full min-h-[40px] px-3 py-2 text-sm font-mono tabular-nums rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-text)] focus:bg-[var(--app-surface)] focus:border-[var(--app-accent)] focus:outline-none"
               />
             </div>
             <div>
-              <label className="block text-[11px] font-mono uppercase tracking-wider text-slate-600 dark:text-zinc-400 mb-1">
+              <label
+                htmlFor="gst-hsc-gpa"
+                className="block text-[11px] font-mono uppercase tracking-wider text-[var(--app-text-muted)] mb-1"
+              >
                 HSC GPA (out of 5.00)
               </label>
               <input
+                id="gst-hsc-gpa"
                 type="number"
                 min="1"
                 max="5"
                 step="0.01"
                 value={hscGpa}
                 onChange={(e) => setHscGpa(e.target.value)}
-                className="w-full px-3 py-2 text-sm font-mono tabular-nums rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-950 focus:border-pust-700 dark:focus:border-emerald-500 focus:outline-none"
+                className="w-full min-h-[40px] px-3 py-2 text-sm font-mono tabular-nums rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-text)] focus:bg-[var(--app-surface)] focus:border-[var(--app-accent)] focus:outline-none"
               />
             </div>
           </div>
 
-          <div className="p-3.5 rounded-xl border border-stone-200 dark:border-zinc-800 card-surface-gradient-alt space-y-2 text-xs">
+          <div className="p-3.5 rounded-xl border border-[var(--app-border)] card-surface-gradient-alt space-y-2 text-xs">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-slate-600 dark:text-zinc-400">Combined SSC + HSC GPA</span>
-              <span className="font-mono font-semibold text-slate-900 dark:text-zinc-100 tabular-nums">
+              <span className="text-[var(--app-text-muted)]">Combined SSC + HSC GPA</span>
+              <span className="font-mono font-semibold text-[var(--app-text)] tabular-nums">
                 {evaluation.combined.toFixed(2)} / 10.00
               </span>
             </div>
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-slate-600 dark:text-zinc-400">Unit {unit} Baseline</span>
+              <span className="text-[var(--app-text-muted)]">Unit {unit} Baseline</span>
               <span
                 className={`font-mono font-semibold tabular-nums sm:text-right ${
-                  evaluation.meetsBaselineGpa ? 'text-emerald-700 dark:text-emerald-400' : 'text-red-700 dark:text-red-400'
+                  evaluation.meetsBaselineGpa ? 'text-[var(--app-accent-text)]' : 'text-[var(--app-danger-text)]'
                 }`}
               >
                 {evaluation.meetsBaselineGpa
@@ -204,15 +212,15 @@ export function GstEligibilityChecker({
           </div>
 
           {unit === 'A' && (
-            <label className="flex items-start gap-2.5 p-3 rounded-xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-xs text-slate-700 dark:text-zinc-300 cursor-pointer">
+            <label className="flex items-start gap-2.5 p-3 rounded-xl border border-[var(--app-border)] bg-[var(--app-surface)] text-xs text-[var(--app-text-secondary)] cursor-pointer">
               <input
                 type="checkbox"
                 checked={archDrawingAptitude}
                 onChange={(e) => setArchDrawingAptitude(e.target.checked)}
-                className="mt-0.5 accent-pust-700"
+                className="mt-0.5 accent-[var(--app-accent)]"
               />
               <span>
-                Include <strong className="text-slate-900 dark:text-zinc-100">Architecture (ARCH)</strong> Drawing
+                Include <strong className="text-[var(--app-text)]">Architecture (ARCH)</strong> Drawing
                 Aptitude Exam qualification
               </span>
             </label>
@@ -220,43 +228,43 @@ export function GstEligibilityChecker({
 
           {unit === 'B' && (
             <div className="space-y-2">
-              <label className="flex items-start gap-2.5 p-3 rounded-xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-xs text-slate-700 dark:text-zinc-300 cursor-pointer">
+              <label className="flex items-start gap-2.5 p-3 rounded-xl border border-[var(--app-border)] bg-[var(--app-surface)] text-xs text-[var(--app-text-secondary)] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={englishTwentyPct}
                   onChange={(e) => setEnglishTwentyPct(e.target.checked)}
-                  className="mt-0.5 accent-pust-700"
+                  className="mt-0.5 accent-[var(--app-accent)]"
                 />
                 <span>
-                  Scored <strong className="text-slate-900 dark:text-zinc-100">≥ 20% in English</strong> on GST Unit B
+                  Scored <strong className="text-[var(--app-text)]">≥ 20% in English</strong> on GST Unit B
                   (Required for ENG &amp; PA)
                 </span>
               </label>
-              <label className="flex items-start gap-2.5 p-3 rounded-xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-xs text-slate-700 dark:text-zinc-300 cursor-pointer">
+              <label className="flex items-start gap-2.5 p-3 rounded-xl border border-[var(--app-border)] bg-[var(--app-surface)] text-xs text-[var(--app-text-secondary)] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={hscMathOrEcon}
                   onChange={(e) => setHscMathOrEcon(e.target.checked)}
-                  className="mt-0.5 accent-pust-700"
+                  className="mt-0.5 accent-[var(--app-accent)]"
                 />
                 <span>
-                  Studied <strong className="text-slate-900 dark:text-zinc-100">Math / Economics / Statistics</strong>{' '}
+                  Studied <strong className="text-[var(--app-text)]">Math / Economics / Statistics</strong>{' '}
                   in HSC (Required for ECON)
                 </span>
               </label>
             </div>
           )}
 
-          <p className="text-[11px] text-slate-500 dark:text-zinc-400 flex items-start gap-1.5 leading-relaxed">
-            <Info className="w-3.5 h-3.5 shrink-0 mt-0.5 text-pust-800 dark:text-emerald-400" />
+          <p className="text-[11px] text-[var(--app-text-muted)] flex items-start gap-1.5 leading-relaxed">
+            <Info className="w-3.5 h-3.5 shrink-0 mt-0.5 text-[var(--app-accent-text)]" />
             Click any matching department card to inspect intake seats and labs, or prefill an
             admission inquiry.
           </p>
         </div>
 
         <div className="lg:col-span-8 space-y-3">
-          <div className="flex items-center justify-between text-xs text-slate-600 dark:text-zinc-400">
-            <span className="font-mono uppercase tracking-wider text-pust-800 dark:text-emerald-400">
+          <div className="flex items-center justify-between text-xs text-[var(--app-text-muted)]">
+            <span className="font-mono uppercase tracking-wider text-[var(--app-accent-text)]">
               Unit {unit} Eligible Departments: {evaluation.eligibleCount} /{' '}
               {evaluation.matchedDepts.length}
             </span>
@@ -270,9 +278,9 @@ export function GstEligibilityChecker({
                 const statusOcc = eligible ? eligibleIdx++ : ineligibleIdx++;
                 const cardSurface = eligible
                   ? statusOcc % 2 === 0
-                    ? 'card-surface-gradient border-stone-200 dark:border-zinc-800 hover:border-pust-700/45 dark:hover:border-emerald-500/50'
-                    : 'card-surface-gradient-alt border-stone-200 dark:border-zinc-800 hover:border-pust-700/45 dark:hover:border-emerald-500/50'
-                  : 'border-stone-200 dark:border-zinc-800 card-surface-gradient-alt opacity-70';
+                    ? 'card-surface-gradient border-[var(--app-border)] hover:border-[var(--app-accent-border)]'
+                    : 'card-surface-gradient-alt border-[var(--app-border)] hover:border-[var(--app-accent-border)]'
+                  : 'border-[var(--app-border)] card-surface-gradient-alt opacity-70';
 
                 return (
                   <div
@@ -281,24 +289,24 @@ export function GstEligibilityChecker({
                   >
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-xs font-semibold text-pust-800 dark:text-emerald-400 tabular-nums">
+                    <span className="font-mono text-xs font-semibold text-[var(--app-accent-text)] tabular-nums">
                       {dept.code} · {dept.intakeSeats} Seats
                     </span>
                     {eligible && (
-                      <CheckCircle2 className="w-4 h-4 text-emerald-700 dark:text-emerald-400 shrink-0" />
+                      <CheckCircle2 className="w-4 h-4 text-[var(--app-accent-text)] shrink-0" />
                     )}
                   </div>
-                  <h3 className="font-serif text-base font-medium text-slate-900 dark:text-zinc-100 mt-1 text-left">
+                  <h3 className="font-serif text-base font-medium text-[var(--app-text)] mt-1 text-left">
                     {dept.name}
                   </h3>
-                  <p className="text-[11px] text-slate-600 dark:text-zinc-400 mt-1 text-left">{note}</p>
+                  <p className="text-[11px] text-[var(--app-text-muted)] mt-1 text-left">{note}</p>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-stone-200/80 dark:border-zinc-800 text-xs">
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--app-border)] text-xs">
                   <Link
                     href={`/academics/departments/${encodeURIComponent(dept.code.toLowerCase())}`}
                     prefetch={true}
-                    className="font-medium text-slate-800 dark:text-zinc-200 hover:text-pust-900 dark:hover:text-emerald-400 hover:underline cursor-pointer"
+                    className="font-medium text-[var(--app-text-secondary)] hover:text-[var(--app-accent-text)] hover:underline cursor-pointer"
                   >
                     View Prospectus
                   </Link>
@@ -310,7 +318,7 @@ export function GstEligibilityChecker({
                         `Hello Admissions Desk, I am checking GST Unit ${unit} eligibility for Department of ${dept.name} (${dept.code}) with SSC GPA ${evaluation.ssc.toFixed(2)} and HSC GPA ${evaluation.hsc.toFixed(2)}.`
                       )
                     }
-                    className="inline-flex items-center gap-1 font-semibold text-pust-900 dark:text-emerald-400 hover:underline cursor-pointer"
+                    className="inline-flex items-center gap-1 font-semibold text-[var(--app-accent-text)] hover:underline cursor-pointer"
                   >
                     Ask Desk
                     <ArrowRight className="w-3 h-3" />

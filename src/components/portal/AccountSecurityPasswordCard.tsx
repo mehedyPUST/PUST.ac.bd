@@ -161,12 +161,14 @@ export function AccountSecurityPasswordCard({
         <form onSubmit={handleSubmit} className="p-5 sm:p-6 space-y-4 text-xs">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div>
-              <label className={`block font-medium mb-1 ${PORTAL_ROLE.body}`}>
+              <label htmlFor="sec-current-password" className={`block font-medium mb-1 ${PORTAL_ROLE.body}`}>
                 {mustChange ? 'Temporary Password / Token' : 'Current Password'}
               </label>
               <div className="relative">
                 <input
+                  id="sec-current-password"
                   type={showCurrent ? 'text' : 'password'}
+                  autoComplete="current-password"
                   required
                   value={currentPassword}
                   onChange={(e) => setCurrentPassword(e.target.value)}
@@ -185,12 +187,14 @@ export function AccountSecurityPasswordCard({
             </div>
 
             <div>
-              <label className={`block font-medium mb-1 ${PORTAL_ROLE.body}`}>
+              <label htmlFor="sec-new-password" className={`block font-medium mb-1 ${PORTAL_ROLE.body}`}>
                 New Personal Password
               </label>
               <div className="relative">
                 <input
+                  id="sec-new-password"
                   type={showNew ? 'text' : 'password'}
+                  autoComplete="new-password"
                   required
                   minLength={8}
                   value={newPassword}
@@ -216,11 +220,13 @@ export function AccountSecurityPasswordCard({
             </div>
 
             <div>
-              <label className={`block font-medium mb-1 ${PORTAL_ROLE.body}`}>
+              <label htmlFor="sec-confirm-password" className={`block font-medium mb-1 ${PORTAL_ROLE.body}`}>
                 Confirm New Password
               </label>
               <input
+                id="sec-confirm-password"
                 type={showNew ? 'text' : 'password'}
+                autoComplete="new-password"
                 required
                 minLength={8}
                 value={confirmPassword}

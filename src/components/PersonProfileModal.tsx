@@ -85,7 +85,7 @@ export function PersonProfileModal({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-3xl modal-surface-gradient rounded-2xl border border-stone-200 dark:border-zinc-800 shadow-2xl overflow-hidden my-auto max-h-[90vh] flex flex-col"
+        className="w-full max-w-3xl modal-surface-gradient rounded-2xl border border-[var(--app-border-strong)] shadow-2xl overflow-hidden my-auto max-h-[90vh] flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
@@ -93,7 +93,7 @@ export function PersonProfileModal({
           <div className="flex items-center gap-4 min-w-0">
             <PersonThumbnail person={person} roleCategory={roleCategory} size="md" />
             <div className="min-w-0 space-y-1">
-              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-pust-200">
+              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-white/80">
                 {department.name} ({department.code}) · {roleCategory}
               </p>
               <h2
@@ -102,36 +102,36 @@ export function PersonProfileModal({
               >
                 {person.name}
               </h2>
-              <p className="text-xs sm:text-sm text-pust-100">{person.designation}</p>
+              <p className="text-xs sm:text-sm text-white/90">{person.designation}</p>
             </div>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close profile dialog"
-            className="p-2 rounded-lg text-white/80 hover:text-white hover:bg-white/15 cursor-pointer shrink-0"
+            className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-lg text-white/80 hover:text-white hover:bg-white/15 cursor-pointer shrink-0 transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Scrollable Body */}
-        <div className="flex-1 overflow-y-auto p-6 space-y-6 text-sm text-slate-700 dark:text-zinc-300">
+        <div className="flex-1 overflow-y-auto p-6 space-y-6 text-sm text-[var(--app-text-secondary)]">
           {person.onStudyLeave && (
-            <div className="px-4 py-2.5 rounded-xl grad-surface-amber border text-xs font-medium text-amber-900 dark:text-amber-200">
+            <div className="px-4 py-2.5 rounded-xl bg-[var(--app-warning-bg)] border border-[var(--app-warning-border)] text-xs font-medium text-[var(--app-warning-text)]">
               Academic Status: Currently on Study Leave
             </div>
           )}
 
           {/* Quick Metrics & Contact Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="rounded-xl border grad-surface-teal p-4 space-y-2.5">
-              <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-teal-800 dark:text-teal-300">
+            <div className="rounded-xl border border-[var(--app-border)] bg-[var(--app-surface)] p-4 space-y-2.5">
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--app-accent-text)]">
                 Contact &amp; Chamber
               </p>
               {person.officeLocation && (
-                <p className="flex items-start gap-2 text-xs text-slate-800 dark:text-zinc-200">
-                  <Building2 className="w-4 h-4 text-pust-800 dark:text-emerald-400 shrink-0 mt-0.5" />
+                <p className="flex items-start gap-2 text-xs text-[var(--app-text)]">
+                  <Building2 className="w-4 h-4 text-[var(--app-accent-text)] shrink-0 mt-0.5" />
                   <span>{person.officeLocation}</span>
                 </p>
               )}
@@ -139,61 +139,61 @@ export function PersonProfileModal({
                 <a
                   key={`${phone.value}-${idx}`}
                   href={`tel:${sanitizeTelHref(phone.value)}`}
-                  className="flex items-center justify-between gap-2 text-xs font-mono text-slate-800 dark:text-zinc-200 hover:text-pust-900 dark:hover:text-emerald-300 hover:underline tabular-nums"
+                  className="flex items-center justify-between gap-2 text-xs font-mono text-[var(--app-text)] hover:text-[var(--app-accent-text)] hover:underline tabular-nums"
                 >
                   <span className="inline-flex items-center gap-2">
-                    <Phone className="w-3.5 h-3.5 text-pust-700 dark:text-emerald-400 shrink-0" />
+                    <Phone className="w-3.5 h-3.5 text-[var(--app-accent-text)] shrink-0" />
                     {phone.value}
                   </span>
-                  <span className="text-slate-500 dark:text-zinc-400">({phone.type})</span>
+                  <span className="text-[var(--app-text-faint)]">({phone.type})</span>
                 </a>
               ))}
               {person.emails.map((email, idx) => (
                 <a
                   key={`${email.value}-${idx}`}
                   href={`mailto:${email.value}`}
-                  className="flex items-center justify-between gap-2 text-xs font-mono text-slate-800 dark:text-zinc-200 hover:text-pust-900 dark:hover:text-emerald-300 hover:underline"
+                  className="flex items-center justify-between gap-2 text-xs font-mono text-[var(--app-text)] hover:text-[var(--app-accent-text)] hover:underline"
                 >
                   <span className="inline-flex items-center gap-2 min-w-0 truncate">
-                    <Mail className="w-3.5 h-3.5 text-lapis-700 dark:text-blue-400 shrink-0" />
+                    <Mail className="w-3.5 h-3.5 text-[var(--app-info-text)] shrink-0" />
                     <span className="truncate">{email.value}</span>
                   </span>
-                  <span className="text-slate-500 dark:text-zinc-400 shrink-0">({email.type})</span>
+                  <span className="text-[var(--app-text-faint)] shrink-0">({email.type})</span>
                 </a>
               ))}
               {person.phones.length === 0 &&
                 person.emails.length === 0 &&
                 !person.officeLocation && (
-                  <p className="text-xs text-slate-500 dark:text-zinc-400">
+                  <p className="text-xs text-[var(--app-text-faint)]">
                     Contact via Department of {department.code} Office.
                   </p>
                 )}
             </div>
 
-            <div className="rounded-xl border grad-surface-violet p-4 space-y-2.5">
-              <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-violet-800 dark:text-violet-300">
+            <div className="rounded-xl border border-[var(--app-border)] bg-[var(--app-surface-2)] p-4 space-y-2.5">
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--app-accent-text)]">
                 Academic Credentials
               </p>
               {person.qualification && (
                 <div>
-                  <span className="text-[11px] font-mono text-slate-500 dark:text-zinc-400 block">Qualification</span>
-                  <span className="text-xs font-medium text-slate-900 dark:text-zinc-100">{person.qualification}</span>
+                  <span className="text-[11px] font-mono text-[var(--app-text-faint)] block">Qualification</span>
+                  <span className="text-xs font-medium text-[var(--app-text)]">{person.qualification}</span>
                 </div>
               )}
               {person.researchArea && (
                 <div>
-                  <span className="text-[11px] font-mono text-slate-500 dark:text-zinc-400 block">
+                  <span className="text-[11px] font-mono text-[var(--app-text-faint)] block">
                     Primary Research Area
                   </span>
-                  <span className="text-xs text-slate-800 dark:text-zinc-200 leading-relaxed">
+                  <span className="text-xs text-[var(--app-text-secondary)] leading-relaxed">
                     {person.researchArea}
                   </span>
                 </div>
               )}
               {person.totalPublications !== undefined && (
-                <div className="pt-1 flex items-center justify-between border-t border-stone-200/80 dark:border-zinc-700/80 text-xs">
-                  <span className="text-slate-600 dark:text-zinc-400">Indexed Publications</span>
-                  <span className="font-mono font-semibold text-pust-900 dark:text-emerald-300 tabular-nums">
+                <div className="pt-1 flex items-center justify-between border-t border-[var(--app-border)] text-xs">
+                  <span className="text-[var(--app-text-muted)]">Indexed Publications</span>
+                  <span className="font-mono font-semibold text-[var(--app-accent-text)] tabular-nums">
                     {person.totalPublications}
                   </span>
                 </div>
@@ -203,8 +203,8 @@ export function PersonProfileModal({
 
           {person.bio && (
             <div className="space-y-1.5">
-              <h3 className="font-serif text-base font-medium text-slate-950 dark:text-zinc-100">Biography</h3>
-              <p className="text-xs sm:text-sm text-slate-700 dark:text-zinc-300 leading-relaxed whitespace-pre-line">
+              <h3 className="font-serif text-base font-medium text-[var(--app-text)]">Biography</h3>
+              <p className="text-xs sm:text-sm text-[var(--app-text-secondary)] leading-relaxed whitespace-pre-line">
                 {person.bio}
               </p>
             </div>
@@ -212,11 +212,11 @@ export function PersonProfileModal({
 
           {person.education && person.education.length > 0 && (
             <div className="space-y-2">
-              <h3 className="font-serif text-base font-medium text-slate-950 dark:text-zinc-100 flex items-center gap-2">
-                <GraduationCap className="w-4 h-4 text-pust-800 dark:text-emerald-400" />
+              <h3 className="font-serif text-base font-medium text-[var(--app-text)] flex items-center gap-2">
+                <GraduationCap className="w-4 h-4 text-[var(--app-accent-text)]" />
                 Education
               </h3>
-              <ul className="list-disc pl-5 text-xs sm:text-sm space-y-1 text-slate-700 dark:text-zinc-300">
+              <ul className="list-disc pl-5 text-xs sm:text-sm space-y-1 text-[var(--app-text-secondary)]">
                 {person.education.map((item, idx) => (
                   <li key={idx}>{item}</li>
                 ))}
@@ -229,11 +229,11 @@ export function PersonProfileModal({
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {person.teachingExperience && person.teachingExperience.length > 0 && (
                 <div className="space-y-1.5">
-                  <h3 className="font-serif text-base font-medium text-slate-950 dark:text-zinc-100 flex items-center gap-2">
-                    <Briefcase className="w-4 h-4 text-pust-800 dark:text-emerald-400" />
+                  <h3 className="font-serif text-base font-medium text-[var(--app-text)] flex items-center gap-2">
+                    <Briefcase className="w-4 h-4 text-[var(--app-accent-text)]" />
                     Teaching Experience
                   </h3>
-                  <ul className="list-disc pl-5 text-xs space-y-1 text-slate-700 dark:text-zinc-300">
+                  <ul className="list-disc pl-5 text-xs space-y-1 text-[var(--app-text-secondary)]">
                     {person.teachingExperience.map((item, idx) => (
                       <li key={idx}>{item}</li>
                     ))}
@@ -242,11 +242,11 @@ export function PersonProfileModal({
               )}
               {person.administrativeExperience && person.administrativeExperience.length > 0 && (
                 <div className="space-y-1.5">
-                  <h3 className="font-serif text-base font-medium text-slate-950 dark:text-zinc-100 flex items-center gap-2">
-                    <Building2 className="w-4 h-4 text-pust-800 dark:text-emerald-400" />
+                  <h3 className="font-serif text-base font-medium text-[var(--app-text)] flex items-center gap-2">
+                    <Building2 className="w-4 h-4 text-[var(--app-accent-text)]" />
                     Administrative Roles
                   </h3>
-                  <ul className="list-disc pl-5 text-xs space-y-1 text-slate-700 dark:text-zinc-300">
+                  <ul className="list-disc pl-5 text-xs space-y-1 text-[var(--app-text-secondary)]">
                     {person.administrativeExperience.map((item, idx) => (
                       <li key={idx}>{item}</li>
                     ))}
@@ -258,11 +258,11 @@ export function PersonProfileModal({
 
           {person.researchInterests && person.researchInterests.length > 0 && (
             <div className="space-y-1.5">
-              <h3 className="font-serif text-base font-medium text-slate-950 dark:text-zinc-100 flex items-center gap-2">
-                <BookOpen className="w-4 h-4 text-pust-800 dark:text-emerald-400" />
+              <h3 className="font-serif text-base font-medium text-[var(--app-text)] flex items-center gap-2">
+                <BookOpen className="w-4 h-4 text-[var(--app-accent-text)]" />
                 Research Interests
               </h3>
-              <p className="text-xs sm:text-sm text-slate-700 dark:text-zinc-300">
+              <p className="text-xs sm:text-sm text-[var(--app-text-secondary)]">
                 {person.researchInterests.join(' · ')}
               </p>
             </div>
@@ -270,11 +270,11 @@ export function PersonProfileModal({
 
           {person.awards && person.awards.length > 0 && (
             <div className="space-y-1.5">
-              <h3 className="font-serif text-base font-medium text-slate-950 dark:text-zinc-100 flex items-center gap-2">
-                <Award className="w-4 h-4 text-amber-700 dark:text-orange-400" />
+              <h3 className="font-serif text-base font-medium text-[var(--app-text)] flex items-center gap-2">
+                <Award className="w-4 h-4 text-[var(--app-warning-text)]" />
                 Awards &amp; Fellowships
               </h3>
-              <ul className="list-disc pl-5 text-xs space-y-1 text-slate-700 dark:text-zinc-300">
+              <ul className="list-disc pl-5 text-xs space-y-1 text-[var(--app-text-secondary)]">
                 {person.awards.map((item, idx) => (
                   <li key={idx}>{item}</li>
                 ))}
@@ -285,27 +285,27 @@ export function PersonProfileModal({
           {(matchedPubs.length > 0 ||
             (person.journalArticles && person.journalArticles.length > 0) ||
             (person.conferenceProceedings && person.conferenceProceedings.length > 0)) && (
-            <div className="space-y-2.5 pt-2 border-t border-stone-200 dark:border-zinc-800">
-              <h3 className="font-serif text-base font-medium text-slate-950 dark:text-zinc-100">
+            <div className="space-y-2.5 pt-2 border-t border-[var(--app-border)]">
+              <h3 className="font-serif text-base font-medium text-[var(--app-text)]">
                 Selected Publications
               </h3>
-              <ul className="space-y-2 text-xs text-slate-700 dark:text-zinc-300">
+              <ul className="space-y-2 text-xs text-[var(--app-text-secondary)]">
                 {matchedPubs.slice(0, 6).map((pub) => (
-                  <li key={pub.id} className="p-3 rounded-lg card-surface-gradient-alt border border-stone-200 dark:border-zinc-800">
-                    <p className="font-medium text-slate-900 dark:text-zinc-100">{pub.title}</p>
-                    <p className="font-mono text-[11px] text-slate-500 dark:text-zinc-400 mt-0.5 tabular-nums">
+                  <li key={pub.id} className="p-3 rounded-lg card-surface-gradient-alt border border-[var(--app-border)]">
+                    <p className="font-medium text-[var(--app-text)]">{pub.title}</p>
+                    <p className="font-mono text-[11px] text-[var(--app-text-muted)] mt-0.5 tabular-nums">
                       {pub.venue} · {pub.year}
                       {pub.doi ? ` · DOI: ${pub.doi}` : ''}
                     </p>
                   </li>
                 ))}
                 {(person.journalArticles || []).slice(0, 5).map((art, idx) => (
-                  <li key={`j-${idx}`} className="p-2.5 rounded-lg card-surface-gradient-alt border border-stone-200 dark:border-zinc-800">
+                  <li key={`j-${idx}`} className="p-2.5 rounded-lg card-surface-gradient-alt border border-[var(--app-border)]">
                     {art}
                   </li>
                 ))}
                 {(person.conferenceProceedings || []).slice(0, 4).map((proc, idx) => (
-                  <li key={`c-${idx}`} className="p-2.5 rounded-lg card-surface-gradient border border-stone-200 dark:border-zinc-800">
+                  <li key={`c-${idx}`} className="p-2.5 rounded-lg card-surface-gradient border border-[var(--app-border)]">
                     {proc}
                   </li>
                 ))}
@@ -315,11 +315,11 @@ export function PersonProfileModal({
         </div>
 
         {/* Footer Actions */}
-        <div className="px-6 py-4 border-t border-stone-200 dark:border-zinc-800 card-surface-gradient-alt flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <div className="px-6 py-4 border-t border-[var(--app-border)] bg-[var(--app-surface-2)] flex flex-wrap items-center justify-between gap-2 shrink-0">
           <Link
             href={profileHref}
             onClick={onClose}
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-pust-900 dark:text-emerald-400 hover:underline"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--app-accent-text)] hover:underline"
           >
             <ExternalLink className="w-3.5 h-3.5" />
             Direct Profile Link
@@ -332,7 +332,7 @@ export function PersonProfileModal({
                 onClick={() => {
                   onAddAsUser(person, roleCategory);
                 }}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold btn-primary-sheen text-white transition-all cursor-pointer whitespace-nowrap"
+                className="min-h-[38px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--app-accent)] hover:bg-[var(--app-accent-hover)] text-[var(--app-accent-ink)] transition-colors cursor-pointer whitespace-nowrap"
               >
                 <UserPlus className="w-3.5 h-3.5" />
                 Add as site user
@@ -345,7 +345,7 @@ export function PersonProfileModal({
                   onClose();
                   onEditPerson(person, roleCategory);
                 }}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border grad-surface-amber text-amber-950 dark:text-amber-200 hover:brightness-95 dark:hover:brightness-110 transition-all cursor-pointer whitespace-nowrap"
+                className="min-h-[38px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--app-warning-border)] bg-[var(--app-warning-bg)] text-[var(--app-warning-text)] hover:brightness-95 dark:hover:brightness-110 transition-all cursor-pointer whitespace-nowrap"
               >
                 <Pencil className="w-3.5 h-3.5" />
                 Edit Profile
@@ -355,7 +355,7 @@ export function PersonProfileModal({
               <button
                 type="button"
                 onClick={() => onSharePerson(person, roleCategory)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-stone-300 dark:border-zinc-700 portal-surface-gradient text-slate-800 dark:text-zinc-200 hover:border-violet-500/70 dark:hover:border-violet-400 hover:text-violet-900 dark:hover:text-violet-200 transition-colors cursor-pointer whitespace-nowrap"
+                className="min-h-[38px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--app-border-strong)] bg-[var(--app-surface)] text-[var(--app-text)] hover:border-[var(--app-accent)] hover:text-[var(--app-accent-text)] transition-colors cursor-pointer whitespace-nowrap"
               >
                 <QrCode className="w-3.5 h-3.5" />
                 Share &amp; vCard
@@ -364,7 +364,7 @@ export function PersonProfileModal({
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-1.5 rounded-lg text-xs font-semibold btn-primary-sheen text-white transition-all cursor-pointer"
+              className="min-h-[38px] px-4 py-1.5 rounded-lg text-xs font-semibold bg-[var(--app-accent)] hover:bg-[var(--app-accent-hover)] text-[var(--app-accent-ink)] transition-colors cursor-pointer"
             >
               Close
             </button>
