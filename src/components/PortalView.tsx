@@ -53,6 +53,7 @@ import {
   type PortalTab,
   type PortalTabItem,
 } from './portal/portalMeta';
+import { PORTAL_ROLE } from './portal/portalTheme';
 import type {
   AboutContentRecord,
   AuthUser,
@@ -93,22 +94,6 @@ const PRIMARY_GROUP_TABS = new Set<PortalTab>([
   'certificates',
   'students',
 ]);
-
-const TAB_ICON_TONES: Record<PortalTab, string> = {
-  overview: 'text-amber-600 dark:text-amber-400',
-  'student-dashboard': 'text-blue-600 dark:text-blue-400',
-  exams: 'text-orange-600 dark:text-orange-400',
-  library: 'text-teal-600 dark:text-teal-400',
-  halls: 'text-emerald-600 dark:text-emerald-400',
-  certificates: 'text-violet-600 dark:text-violet-400',
-  students: 'text-blue-600 dark:text-blue-400',
-  profile: 'text-violet-600 dark:text-violet-400',
-  users: 'text-blue-600 dark:text-blue-400',
-  approvals: 'text-amber-600 dark:text-amber-400',
-  workflow: 'text-teal-600 dark:text-teal-400',
-  governance: 'text-violet-600 dark:text-violet-400',
-  audit: 'text-slate-600 dark:text-zinc-400',
-};
 
 function getInitials(name: string): string {
   const parts = name
@@ -517,20 +502,26 @@ export function PortalView({
 
   if (!user) {
     return (
-      <div className="space-y-2 pb-12">
-        <PortalAuthGateway
-          departments={departments}
-          bootstrapStatus={bootstrapStatus}
-          initialAuthError={logoutError}
-          requestedTab={requestedTabParam}
-          onAuthenticated={handleAuthenticated}
-          onNavigateVerify={() => navigateTo('/verify')}
-          onBackToSite={onBackToSite}
-        />
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <StudentDashboardSection onFocusSignIn={focusSignInGateway} />
+      <section
+        className={`portal-shell flex-1 w-full pb-12 ${PORTAL_ROLE.canvas} ${
+          portalDark ? 'dark' : ''
+        }`}
+      >
+        <div className="space-y-2">
+          <PortalAuthGateway
+            departments={departments}
+            bootstrapStatus={bootstrapStatus}
+            initialAuthError={logoutError}
+            requestedTab={requestedTabParam}
+            onAuthenticated={handleAuthenticated}
+            onNavigateVerify={() => navigateTo('/verify')}
+            onBackToSite={onBackToSite}
+          />
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <StudentDashboardSection onFocusSignIn={focusSignInGateway} />
+          </div>
         </div>
-      </div>
+      </section>
     );
   }
 
@@ -558,7 +549,7 @@ export function PortalView({
     return (
       <div className="space-y-0.5">
         {!collapsed && (
-          <p className="px-2.5 pt-0.5 pb-0.5 text-[10px] font-semibold uppercase tracking-wider text-slate-400 dark:text-zinc-500 text-left">
+          <p className={`px-2.5 pt-0.5 pb-0.5 text-[10px] font-semibold uppercase tracking-wider text-left ${PORTAL_ROLE.onDarkMuted}`}>
             {title}
           </p>
         )}
@@ -566,9 +557,6 @@ export function PortalView({
           const Icon = tab.icon;
           const isActive = resolvedTab === tab.id;
           const isLocked = mustChangePassword && tab.id !== 'profile';
-          const iconTone = isActive
-            ? 'text-amber-700 dark:text-amber-300'
-            : TAB_ICON_TONES[tab.id] || 'text-slate-500 dark:text-zinc-400';
           return (
             <button
               key={tab.id}
@@ -583,18 +571,22 @@ export function PortalView({
                 collapsed ? 'justify-center px-1 py-1.5' : 'px-2.5 py-1.5'
               } ${
                 isActive
-                  ? 'grad-surface-amber border text-amber-950 dark:text-amber-100 font-semibold cursor-pointer shadow-2xs'
+                  ? `${PORTAL_ROLE.navItemActive} font-semibold cursor-pointer shadow-2xs`
                   : isLocked
-                  ? 'border border-transparent text-slate-400 dark:text-zinc-600 opacity-60 cursor-not-allowed'
-                  : 'border border-transparent text-slate-700 dark:text-zinc-300 hover:bg-stone-100/75 dark:hover:bg-zinc-800/70 hover:text-slate-950 dark:hover:text-white font-medium cursor-pointer'
+                  ? `${PORTAL_ROLE.navItem} opacity-50 cursor-not-allowed`
+                  : `${PORTAL_ROLE.navItem} font-medium cursor-pointer`
               }`}
             >
-              <Icon className={`w-4 h-4 shrink-0 ${iconTone}`} />
+              <Icon
+                className={`w-4 h-4 shrink-0 ${
+                  isActive ? PORTAL_ROLE.onDark : PORTAL_ROLE.onDarkMuted
+                }`}
+              />
               {!collapsed && (
                 <span className="min-w-0 flex-1 flex items-center justify-between gap-1.5">
                   <span className="truncate">{tab.label}</span>
                   {tab.sourceBadge && !isLocked && (
-                    <span className="shrink-0 rounded px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide bg-orange-100 text-orange-900 dark:bg-orange-950/70 dark:text-orange-200 border border-orange-200/70 dark:border-orange-800/50">
+                    <span className={`shrink-0 rounded px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide ${PORTAL_ROLE.badgeWarning}`}>
                       {tab.sourceBadge}
                     </span>
                   )}
@@ -612,20 +604,20 @@ export function PortalView({
     if (!user) return null;
     return (
       <div
-        className={`shrink-0 border-t border-stone-200/80 dark:border-zinc-800 space-y-1.5 ${
+        className={`shrink-0 border-t border-white/15 space-y-1.5 ${
           collapsed ? 'p-1.5' : 'p-2'
         }`}
       >
-        {/* User Profile Card */}
+        {/* User Profile Card (Emerald-950 elevated dark card + Violet-500 role avatar) */}
         <div
-          className={`rounded-lg border grad-surface-violet ${
+          className={`rounded-lg ${PORTAL_ROLE.heroCard} ${
             collapsed ? 'p-1 flex justify-center' : 'p-2 space-y-1.5'
           }`}
         >
           <div className={`flex items-center gap-2.5 ${collapsed ? 'justify-center' : ''}`}>
             <span
               title={`${user.name} (${ROLE_LABELS[user.role]})`}
-              className={`rounded-full bg-violet-700 dark:bg-violet-600 text-white font-semibold flex items-center justify-center shrink-0 ${
+              className={`rounded-full font-bold flex items-center justify-center shrink-0 ${PORTAL_ROLE.badgeHonor} ${
                 collapsed ? 'w-7 h-7 text-[11px]' : 'w-8 h-8 text-xs'
               }`}
             >
@@ -634,12 +626,12 @@ export function PortalView({
             {!collapsed && (
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-1 min-w-0">
-                  <p className="text-xs font-bold text-slate-900 dark:text-white truncate text-left">
+                  <p className={`text-xs font-bold truncate text-left ${PORTAL_ROLE.onDark}`}>
                     {user.name}
                   </p>
-                  <BadgeCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                  <BadgeCheck className={`w-3.5 h-3.5 shrink-0 ${PORTAL_ROLE.iconBrand}`} />
                 </div>
-                <p className="text-[11px] text-violet-800 dark:text-violet-300 font-mono truncate text-left tabular-nums">
+                <p className={`text-[11px] font-mono truncate text-left tabular-nums ${PORTAL_ROLE.onDarkMuted}`}>
                   {ROLE_LABELS[user.role]} · {user.academicId}
                 </p>
               </div>
@@ -666,15 +658,15 @@ export function PortalView({
           aria-label="Toggle portal dark mode"
           title={collapsed ? (portalDark ? 'Switch to light mode' : 'Switch to dark mode') : undefined}
           onClick={togglePortalDark}
-          className={`w-full rounded-lg border border-stone-200 dark:border-zinc-800 card-surface-gradient-alt py-1.5 flex items-center ${
+          className={`w-full rounded-lg py-1.5 flex items-center ${PORTAL_ROLE.chromeBtn} ${
             collapsed ? 'justify-center px-1' : 'justify-between px-3'
-          } gap-2 hover:border-amber-400/60 dark:hover:border-amber-500/40 transition-colors cursor-pointer`}
+          } gap-2 cursor-pointer`}
         >
-          <span className="flex items-center gap-2 text-xs font-medium text-slate-700 dark:text-zinc-200">
+          <span className={`flex items-center gap-2 text-xs font-medium ${PORTAL_ROLE.onDark}`}>
             {portalDark ? (
-              <Sun className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+              <Sun className={`w-3.5 h-3.5 shrink-0 ${PORTAL_ROLE.iconWarning}`} />
             ) : (
-              <Moon className="w-3.5 h-3.5 text-violet-700 shrink-0" />
+              <Moon className={`w-3.5 h-3.5 shrink-0 ${PORTAL_ROLE.onDarkMuted}`} />
             )}
             {!collapsed && <span>Dark Mode</span>}
           </span>
@@ -682,7 +674,7 @@ export function PortalView({
             <span
               aria-hidden="true"
               className={`w-8 h-4.5 rounded-full p-0.5 transition-colors flex items-center ${
-                portalDark ? 'bg-amber-500 justify-end' : 'bg-stone-300 justify-start'
+                portalDark ? 'bg-emerald-600 justify-end' : 'bg-emerald-950 border border-white/20 justify-start'
               }`}
             >
               <span className="w-3.5 h-3.5 rounded-full bg-white shadow-2xs" />
@@ -695,7 +687,7 @@ export function PortalView({
           type="button"
           title={collapsed ? 'Sign Out' : undefined}
           onClick={handleLogout}
-          className={`w-full rounded-lg border grad-surface-rose hover:brightness-95 dark:hover:brightness-110 py-1.5 flex items-center justify-center gap-2 text-xs font-semibold text-rose-700 dark:text-rose-300 transition-all cursor-pointer whitespace-nowrap ${
+          className={`w-full rounded-lg py-1.5 flex items-center justify-center gap-2 text-xs font-semibold cursor-pointer whitespace-nowrap ${PORTAL_ROLE.btnDanger} ${
             collapsed ? 'px-1' : 'px-3'
           }`}
         >
@@ -709,7 +701,7 @@ export function PortalView({
   return (
     <section
       ref={workspaceTopRef}
-      className={`portal-shell flex-1 w-full bg-[var(--app-bg)] dark:bg-zinc-950 text-slate-900 dark:text-zinc-100 transition-colors ${
+      className={`portal-shell flex-1 w-full transition-colors ${PORTAL_ROLE.canvas} ${
         portalDark ? 'dark' : ''
       }`}
     >
@@ -720,40 +712,40 @@ export function PortalView({
             sidebarCollapsed ? 'w-[56px]' : 'w-[252px]'
           }`}
         >
-          {/* Grid 1: Floating Brand Card */}
+          {/* Grid 1: Floating Brand Card (Emerald-950 elevated card) */}
           <div
             data-portal-grid="user-dashboard"
-            className={`shrink-0 rounded-lg border border-stone-200 dark:border-zinc-800 portal-surface-gradient py-2 h-[58px] flex items-center shadow-2xs ${
+            className={`shrink-0 rounded-lg py-2 h-[58px] flex items-center shadow-2xs ${PORTAL_ROLE.heroCard} ${
               sidebarCollapsed ? 'justify-center px-1.5' : 'gap-2.5 px-3'
             }`}
           >
-            <div className="w-8 h-8 rounded-md grad-surface-amber border flex items-center justify-center shrink-0">
-              <PustCrest variant="primary" size={24} />
+            <div className="w-8 h-8 rounded-md bg-white/10 border border-white/20 flex items-center justify-center shrink-0">
+              <PustCrest variant="light" size={24} />
             </div>
             {!sidebarCollapsed && (
               <div className="min-w-0">
-                <p className="text-sm font-bold text-slate-950 dark:text-white leading-tight truncate text-left">
+                <p className={`text-sm font-bold leading-tight truncate text-left ${PORTAL_ROLE.onDark}`}>
                   PUST Portal
                 </p>
-                <p className="text-[11px] font-semibold text-amber-700 dark:text-amber-300 leading-tight truncate text-left">
-                  Dashboard
+                <p className={`text-[11px] font-semibold leading-tight truncate text-left ${PORTAL_ROLE.onDarkMuted}`}>
+                  University Workspace
                 </p>
               </div>
             )}
           </div>
 
-          {/* Grid 3: Floating Sidebar Navigation Card */}
+          {/* Grid 3: Floating Sidebar Navigation Card (Emerald-900 main nav sidebar) */}
           <aside
             data-portal-grid="sidebar-links"
             aria-label="Portal workspace navigation"
-            className="relative flex-1 min-h-0 flex flex-col rounded-lg border border-stone-200 dark:border-zinc-800 drawer-surface-gradient shadow-2xs"
+            className={`relative flex-1 min-h-0 flex flex-col rounded-lg border shadow-2xs ${PORTAL_ROLE.chrome}`}
           >
             {/* Floating Collapse Edge Toggle */}
             <button
               type="button"
               onClick={() => setSidebarCollapsed((v) => !v)}
               aria-label={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-              className="hidden lg:flex absolute -right-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full portal-surface-gradient border border-stone-200 dark:border-zinc-700 shadow-xs items-center justify-center text-slate-600 dark:text-zinc-300 hover:text-amber-700 dark:hover:text-amber-300 z-20 cursor-pointer transition-colors"
+              className={`hidden lg:flex absolute -right-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full shadow-xs items-center justify-center z-20 cursor-pointer ${PORTAL_ROLE.btnOutline}`}
             >
               {sidebarCollapsed ? (
                 <ChevronRight className="w-3.5 h-3.5" />
@@ -777,7 +769,7 @@ export function PortalView({
           </aside>
         </div>
 
-        {/* Mobile Drawer */}
+        {/* Mobile Drawer (Emerald-900 chrome) */}
         <AnimatePresence>
           {mobileMenuOpen && (
             <div className="fixed inset-0 z-50 lg:hidden flex">
@@ -786,7 +778,7 @@ export function PortalView({
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 onClick={() => setMobileMenuOpen(false)}
-                className="fixed inset-0 bg-zinc-950/55 backdrop-blur-2xs"
+                className={`fixed inset-0 ${PORTAL_ROLE.modalBackdrop}`}
               />
               <motion.aside
                 initial={{ x: -280 }}
@@ -794,19 +786,19 @@ export function PortalView({
                 exit={{ x: -280 }}
                 transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
                 aria-label="Mobile portal navigation"
-                className="relative z-10 w-[280px] max-w-[85vw] h-full drawer-surface-gradient border-r border-stone-200 dark:border-zinc-800 flex flex-col shadow-xl"
+                className={`relative z-10 w-[280px] max-w-[85vw] h-full border-r flex flex-col shadow-xl ${PORTAL_ROLE.chrome}`}
               >
-                <div className="px-4 py-3.5 border-b border-stone-200 dark:border-zinc-800 card-surface-gradient-alt flex items-center justify-between gap-2">
+                <div className="px-4 py-3.5 border-b border-white/15 bg-emerald-950/60 flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <div className="w-8 h-8 rounded-lg grad-surface-amber border flex items-center justify-center shrink-0">
-                      <PustCrest variant="primary" size={24} />
+                    <div className="w-8 h-8 rounded-lg bg-white/10 border border-white/20 flex items-center justify-center shrink-0">
+                      <PustCrest variant="light" size={24} />
                     </div>
                     <div className="min-w-0">
-                      <p className="text-sm font-bold text-slate-950 dark:text-white truncate">
+                      <p className={`text-sm font-bold truncate ${PORTAL_ROLE.onDark}`}>
                         PUST Portal
                       </p>
-                      <p className="text-[11px] font-semibold text-amber-700 dark:text-amber-300">
-                        Dashboard
+                      <p className={`text-[11px] font-semibold ${PORTAL_ROLE.onDarkMuted}`}>
+                        University Workspace
                       </p>
                     </div>
                   </div>
@@ -814,7 +806,7 @@ export function PortalView({
                     type="button"
                     onClick={() => setMobileMenuOpen(false)}
                     aria-label="Close portal menu"
-                    className="p-1.5 rounded-lg text-slate-500 dark:text-zinc-400 hover:bg-stone-100 dark:hover:bg-zinc-800 cursor-pointer"
+                    className={`p-1.5 rounded-lg cursor-pointer ${PORTAL_ROLE.chromeBtn}`}
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -833,173 +825,174 @@ export function PortalView({
 
         {/* Right Workspace Column */}
         <div className="flex-1 min-w-0 flex flex-col">
-          {/* Grid 2: Sticky Navbar Wrapper with Opaque Top Backdrop Mask */}
-          <div className="sticky top-0 z-30 pt-2.5 pb-2.5 bg-[var(--app-bg)] dark:bg-zinc-950">
+          {/* Grid 2: Sticky Top Header (Emerald-900 chrome) */}
+          <div className="sticky top-0 z-30 pt-2.5 pb-2.5 bg-[var(--color-surface-canvas)]">
             <header
               data-portal-grid="university-name"
-              className="rounded-lg border border-stone-200 dark:border-zinc-800 portal-surface-gradient px-3.5 sm:px-4 py-2 min-h-[58px] flex items-center justify-between gap-2.5 shadow-2xs"
+              className={`rounded-lg border px-3.5 sm:px-4 py-2 min-h-[58px] flex items-center justify-between gap-2.5 shadow-2xs ${PORTAL_ROLE.chrome}`}
             >
-            {/* Left: Mobile Trigger + Breadcrumb */}
-            <div className="flex items-center gap-2 min-w-0">
-              <button
-                type="button"
-                onClick={() => setMobileMenuOpen(true)}
-                aria-label="Open portal navigation menu"
-                className="lg:hidden h-8.5 w-8.5 inline-flex items-center justify-center rounded-md border border-stone-200 dark:border-zinc-700 card-surface-gradient-alt text-slate-700 dark:text-zinc-200 hover:border-amber-400/60 cursor-pointer shrink-0"
-              >
-                <Menu className="w-4 h-4" />
-              </button>
-
-              <nav aria-label="Portal breadcrumb" className="flex items-center gap-2 text-sm min-w-0">
-                <span className="text-slate-400 dark:text-zinc-500 font-medium hidden sm:inline whitespace-nowrap">
-                  PUST Portal
-                </span>
-                <span className="text-slate-300 dark:text-zinc-600 hidden sm:inline">/</span>
-                <span className="font-semibold text-slate-900 dark:text-white truncate">
-                  {activeTabMeta.label}
-                </span>
-              </nav>
-            </div>
-
-            {/* Right: Utility Action Controls */}
-            <div className="flex items-center gap-1.5 shrink-0">
-              <button
-                type="button"
-                onClick={onBackToSite}
-                className="h-8.5 inline-flex items-center gap-1.5 px-2.5 rounded-md border border-stone-200 dark:border-zinc-700 card-surface-gradient-alt text-xs font-medium text-slate-700 dark:text-zinc-200 hover:border-amber-400/60 dark:hover:border-amber-500/40 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-              >
-                <Home className="w-3.5 h-3.5 text-slate-500 dark:text-zinc-300" />
-                <span>Home</span>
-              </button>
-
-              {roleContexts.length > 1 && (
-                <div className="hidden md:block">
-                  <RoleSwitcherControl
-                    variant="header"
-                    contexts={roleContexts}
-                    activeKey={activeRoleKey}
-                    switching={switchingRole}
-                    disabled={mustChangePassword}
-                    onSwitch={handleSwitchRole}
-                  />
-                </div>
-              )}
-
-              {/* Notifications Popover */}
-              <div ref={notificationsRef} className="relative">
+              {/* Left: Mobile Trigger + Breadcrumb */}
+              <div className="flex items-center gap-2 min-w-0">
                 <button
                   type="button"
-                  onClick={() => setNotificationsOpen((v) => !v)}
-                  aria-label="Toggle targeted circulars"
-                  aria-expanded={notificationsOpen}
-                  className="relative h-8.5 w-8.5 inline-flex items-center justify-center rounded-md border border-stone-200 dark:border-zinc-700 card-surface-gradient-alt text-slate-600 dark:text-zinc-300 hover:border-orange-400/60 dark:hover:border-orange-500/40 transition-colors cursor-pointer shrink-0"
+                  onClick={() => setMobileMenuOpen(true)}
+                  aria-label="Open portal navigation menu"
+                  className={`lg:hidden h-8.5 w-8.5 inline-flex items-center justify-center rounded-md cursor-pointer shrink-0 ${PORTAL_ROLE.chromeBtn}`}
                 >
-                  <Bell className="w-4 h-4" />
-                  {targetedNotifications.length > 0 && (
-                    <span className="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-orange-600 dark:bg-orange-500 text-white font-mono text-[10px] font-bold flex items-center justify-center tabular-nums">
-                      {targetedNotifications.length}
-                    </span>
+                  <Menu className="w-4 h-4" />
+                </button>
+
+                <nav aria-label="Portal breadcrumb" className="flex items-center gap-2 text-sm min-w-0">
+                  <span className={`font-medium hidden sm:inline whitespace-nowrap ${PORTAL_ROLE.onDarkMuted}`}>
+                    PUST Portal
+                  </span>
+                  <span className="text-white/35 hidden sm:inline">/</span>
+                  <span className={`font-semibold truncate ${PORTAL_ROLE.onDark}`}>
+                    {activeTabMeta.label}
+                  </span>
+                </nav>
+              </div>
+
+              {/* Right: Utility Action Controls */}
+              <div className="flex items-center gap-1.5 shrink-0">
+                <button
+                  type="button"
+                  onClick={onBackToSite}
+                  className={`h-8.5 inline-flex items-center gap-1.5 px-2.5 rounded-md text-xs font-medium whitespace-nowrap shrink-0 cursor-pointer ${PORTAL_ROLE.chromeBtn}`}
+                >
+                  <Home className={`w-3.5 h-3.5 ${PORTAL_ROLE.onDarkMuted}`} />
+                  <span>Home</span>
+                </button>
+
+                {roleContexts.length > 1 && (
+                  <div className="hidden md:block">
+                    <RoleSwitcherControl
+                      variant="header"
+                      contexts={roleContexts}
+                      activeKey={activeRoleKey}
+                      switching={switchingRole}
+                      disabled={mustChangePassword}
+                      onSwitch={handleSwitchRole}
+                    />
+                  </div>
+                )}
+
+                {/* Notifications Popover */}
+                <div ref={notificationsRef} className="relative">
+                  <button
+                    type="button"
+                    onClick={() => setNotificationsOpen((v) => !v)}
+                    aria-label="Toggle targeted circulars"
+                    aria-expanded={notificationsOpen}
+                    className={`relative h-8.5 w-8.5 inline-flex items-center justify-center rounded-md cursor-pointer shrink-0 ${PORTAL_ROLE.chromeBtn}`}
+                  >
+                    <Bell className="w-4 h-4" />
+                    {targetedNotifications.length > 0 && (
+                      <span className={`absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full font-mono text-[10px] font-bold flex items-center justify-center tabular-nums ${PORTAL_ROLE.badgeUrgent}`}>
+                        {targetedNotifications.length}
+                      </span>
+                    )}
+                  </button>
+
+                  {notificationsOpen && (
+                    <div className={`absolute right-0 mt-2 w-80 max-w-[calc(100vw-2rem)] rounded-lg shadow-xl z-40 overflow-hidden ${PORTAL_ROLE.modal}`}>
+                      <div className={`px-4 py-3 border-b flex items-center justify-between ${PORTAL_ROLE.banner}`}>
+                        <p className="text-xs font-bold text-white">
+                          Targeted Circulars
+                        </p>
+                        <span className={`font-mono text-[11px] font-bold px-2 py-0.5 rounded tabular-nums ${PORTAL_ROLE.badgeUrgent}`}>
+                          {targetedNotifications.length}
+                        </span>
+                      </div>
+                      {targetedNotifications.length === 0 ? (
+                        <p className={`p-4 text-xs ${PORTAL_ROLE.secondary}`}>
+                          No recent circulars targeted to your unit.
+                        </p>
+                      ) : (
+                        <div className="divide-y divide-[var(--color-border-default)] max-h-72 overflow-y-auto">
+                          {targetedNotifications.map((n) => (
+                            <button
+                              key={n.id}
+                              type="button"
+                              onClick={() => {
+                                setNotificationsOpen(false);
+                                setActiveNotice(n);
+                              }}
+                              className={`w-full text-left px-4 py-2.5 cursor-pointer space-y-0.5 ${PORTAL_ROLE.row}`}
+                            >
+                              <p className={`text-xs font-semibold line-clamp-1 ${PORTAL_ROLE.heading}`}>
+                                {n.title}
+                              </p>
+                              <p className={`font-mono text-[10px] tabular-nums ${PORTAL_ROLE.secondary}`}>
+                                {n.publishedAt} · {n.departmentCode}
+                              </p>
+                            </button>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </div>
+
+                {user.role === 'admin' ? (
+                  <>
+                    <div className="hidden xl:block">
+                      <AdminModeSwitch
+                        checked={editMode}
+                        onToggle={toggleEditMode}
+                        variant="desktop"
+                        tone="chrome"
+                      />
+                    </div>
+                    <button
+                      type="button"
+                      onClick={openCmsDirectory}
+                      className={`h-8.5 inline-flex items-center gap-1.5 px-2.5 rounded-md text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer ${PORTAL_ROLE.chromeBtn}`}
+                    >
+                      <LayoutGrid className={`w-3.5 h-3.5 ${PORTAL_ROLE.iconHonor}`} />
+                      <span className="hidden sm:inline">CMS Directory</span>
+                    </button>
+                  </>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => navigateTo('/verify')}
+                    className={`h-8.5 inline-flex items-center gap-1.5 px-2.5 rounded-md text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer ${PORTAL_ROLE.chromeBtn}`}
+                  >
+                    <ShieldCheck className={`w-3.5 h-3.5 ${PORTAL_ROLE.iconMetric}`} />
+                    <span className="hidden sm:inline">Verify Registry</span>
+                  </button>
+                )}
+
+                <div className="hidden md:flex items-center">
+                  <ThemeSwitcher variant="header" />
+                </div>
+
+                <button
+                  type="button"
+                  onClick={togglePortalDark}
+                  aria-label={portalDark ? 'Switch to light mode' : 'Switch to dark mode'}
+                  className={`h-8.5 w-8.5 inline-flex items-center justify-center rounded-md cursor-pointer shrink-0 ${PORTAL_ROLE.chromeBtn}`}
+                >
+                  {portalDark ? (
+                    <Sun className={`w-4 h-4 ${PORTAL_ROLE.iconWarning}`} />
+                  ) : (
+                    <Moon className={`w-4 h-4 ${PORTAL_ROLE.onDark}`} />
                   )}
                 </button>
 
-                {notificationsOpen && (
-                  <div className="absolute right-0 mt-2 w-80 max-w-[calc(100vw-2rem)] rounded-lg border border-stone-200 dark:border-zinc-800 modal-surface-gradient shadow-xl z-40 overflow-hidden">
-                    <div className="px-4 py-3 border-b border-stone-200/80 dark:border-zinc-800 grad-surface-orange flex items-center justify-between">
-                      <p className="text-xs font-bold text-orange-950 dark:text-orange-100">
-                        Targeted Circulars
-                      </p>
-                      <span className="font-mono text-[11px] font-semibold text-orange-700 dark:text-orange-300 tabular-nums">
-                        {targetedNotifications.length}
-                      </span>
-                    </div>
-                    {targetedNotifications.length === 0 ? (
-                      <p className="p-4 text-xs text-slate-500 dark:text-zinc-400">
-                        No recent circulars targeted to your unit.
-                      </p>
-                    ) : (
-                      <div className="divide-y divide-stone-100 dark:divide-zinc-800 max-h-72 overflow-y-auto">
-                        {targetedNotifications.map((n) => (
-                          <button
-                            key={n.id}
-                            type="button"
-                            onClick={() => {
-                              setNotificationsOpen(false);
-                              setActiveNotice(n);
-                            }}
-                            className="w-full text-left px-4 py-2.5 hover:bg-orange-50/70 dark:hover:bg-zinc-800/70 transition-colors cursor-pointer space-y-0.5"
-                          >
-                            <p className="text-xs font-semibold text-slate-900 dark:text-zinc-100 line-clamp-1">
-                              {n.title}
-                            </p>
-                            <p className="font-mono text-[10px] text-slate-500 dark:text-zinc-400 tabular-nums">
-                              {n.publishedAt} · {n.departmentCode}
-                            </p>
-                          </button>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                )}
-              </div>
-
-              {user.role === 'admin' ? (
-                <>
-                  <div className="hidden xl:block">
-                    <AdminModeSwitch
-                      checked={editMode}
-                      onToggle={toggleEditMode}
-                      variant="desktop"
-                    />
-                  </div>
-                  <button
-                    type="button"
-                    onClick={openCmsDirectory}
-                    className="h-8.5 inline-flex items-center gap-1.5 px-2.5 rounded-md border grad-surface-violet text-xs font-semibold text-violet-900 dark:text-violet-200 hover:brightness-95 dark:hover:brightness-110 transition-all whitespace-nowrap shrink-0 cursor-pointer"
-                  >
-                    <LayoutGrid className="w-3.5 h-3.5" />
-                    <span className="hidden sm:inline">CMS Directory</span>
-                  </button>
-                </>
-              ) : (
                 <button
                   type="button"
-                  onClick={() => navigateTo('/verify')}
-                  className="h-8.5 inline-flex items-center gap-1.5 px-2.5 rounded-md border grad-surface-teal text-xs font-semibold text-teal-900 dark:text-teal-200 hover:brightness-95 dark:hover:brightness-110 transition-all whitespace-nowrap shrink-0 cursor-pointer"
+                  onClick={() => void handleRefreshWorkspace()}
+                  disabled={refreshingWorkspace}
+                  aria-label="Refresh portal data"
+                  className={`h-8.5 w-8.5 inline-flex items-center justify-center rounded-md cursor-pointer shrink-0 disabled:opacity-60 ${PORTAL_ROLE.chromeBtn}`}
                 >
-                  <ShieldCheck className="w-3.5 h-3.5" />
-                  <span className="hidden sm:inline">Verify Registry</span>
+                  <RefreshCw
+                    className={`w-4 h-4 ${refreshingWorkspace ? 'animate-spin' : ''}`}
+                  />
                 </button>
-              )}
-
-              <div className="hidden md:flex items-center">
-                <ThemeSwitcher variant="surface" />
               </div>
-
-              <button
-                type="button"
-                onClick={togglePortalDark}
-                aria-label={portalDark ? 'Switch to light mode' : 'Switch to dark mode'}
-                className="h-8.5 w-8.5 inline-flex items-center justify-center rounded-md border border-stone-200 dark:border-zinc-700 card-surface-gradient-alt text-slate-600 dark:text-zinc-300 hover:border-amber-400/60 dark:hover:border-amber-500/40 transition-colors cursor-pointer shrink-0"
-              >
-                {portalDark ? (
-                  <Sun className="w-4 h-4 text-amber-400" />
-                ) : (
-                  <Moon className="w-4 h-4 text-violet-700" />
-                )}
-              </button>
-
-              <button
-                type="button"
-                onClick={() => void handleRefreshWorkspace()}
-                disabled={refreshingWorkspace}
-                aria-label="Refresh portal data"
-                className="h-8.5 w-8.5 inline-flex items-center justify-center rounded-md border border-stone-200 dark:border-zinc-700 card-surface-gradient-alt text-slate-600 dark:text-zinc-300 hover:border-amber-400/60 dark:hover:border-amber-500/40 transition-colors cursor-pointer shrink-0 disabled:opacity-60"
-              >
-                <RefreshCw
-                  className={`w-4 h-4 ${refreshingWorkspace ? 'animate-spin' : ''}`}
-                />
-              </button>
-            </div>
             </header>
           </div>
 
@@ -1008,7 +1001,7 @@ export function PortalView({
             {(logoutError || roleSwitchError) && (
               <div
                 role="alert"
-                className="p-3 rounded-lg border grad-surface-rose text-xs text-rose-900 dark:text-rose-200"
+                className={`p-3 rounded-lg text-xs font-medium ${PORTAL_ROLE.calloutDanger}`}
               >
                 {roleSwitchError || logoutError}
               </div>

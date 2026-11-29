@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { Check, RefreshCw, X } from 'lucide-react';
 import { pustApi } from '../../lib/api';
+import { PORTAL_ROLE } from './portalTheme';
 import type {
   AuthUser,
   DepartmentApprovalOverviewResponse,
@@ -96,24 +97,24 @@ export function ApprovalDashboardPanel({
   return (
     <div className="space-y-6">
       {feedback && (
-        <div className="grad-surface-emerald p-3 rounded-lg border text-xs text-emerald-900 dark:text-emerald-200">
+        <div className={`${PORTAL_ROLE.calloutTint} p-3 rounded-lg text-xs`}>
           {feedback}
         </div>
       )}
       {error && (
-        <div className="grad-surface-rose p-3 rounded-lg border text-xs text-rose-900 dark:text-rose-200">
+        <div className={`${PORTAL_ROLE.calloutDanger} p-3 rounded-lg text-xs`}>
           {error}
         </div>
       )}
 
       {overview && (
-        <div className="portal-surface-gradient rounded-lg border border-stone-200 dark:border-zinc-800 p-6 space-y-4 shadow-2xs">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 dark:border-zinc-800 pb-3">
+        <div className={`${PORTAL_ROLE.card} rounded-lg p-6 space-y-4 shadow-2xs`}>
+          <div className={`flex flex-wrap items-center justify-between gap-3 border-b ${PORTAL_ROLE.dividerSubtle} pb-3`}>
             <div>
-              <h2 className="font-serif text-xl font-medium text-slate-950 dark:text-zinc-100">
+              <h2 className={`font-serif text-xl font-medium ${PORTAL_ROLE.heading}`}>
                 {user.departmentCode} Approval &amp; Cross-Check Summary
               </h2>
-              <p className="text-xs text-slate-600 dark:text-zinc-400">
+              <p className={`text-xs ${PORTAL_ROLE.secondary}`}>
                 Live departmental queue across accounts, library seals, exam forms, results, and clearances.
               </p>
             </div>
@@ -121,7 +122,7 @@ export function ApprovalDashboardPanel({
               type="button"
               onClick={() => void loadOverview()}
               disabled={loading}
-              className="card-surface-gradient-alt inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-stone-300 dark:border-zinc-700 text-xs font-medium text-slate-700 dark:text-zinc-200 hover:border-amber-500 dark:hover:border-amber-400 cursor-pointer"
+              className={`${PORTAL_ROLE.btnOutline} inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer`}
             >
               <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
               <span>Refresh</span>
@@ -134,50 +135,50 @@ export function ApprovalDashboardPanel({
               onClick={() =>
                 onOpenTab(user.role === 'chairman' || user.role === 'admin' ? 'users' : 'governance')
               }
-              className="grad-surface-amber text-left p-3 rounded-lg border hover:opacity-95 transition-opacity cursor-pointer"
+              className={`${PORTAL_ROLE.calloutWarning} text-left p-3 rounded-lg hover:opacity-95 transition-opacity cursor-pointer`}
             >
-              <p className="text-amber-800 dark:text-amber-300">Pending Accounts</p>
-              <p className="font-mono text-xl font-semibold text-slate-950 dark:text-zinc-100 tabular-nums">
+              <p className={PORTAL_ROLE.secondary}>Pending Accounts</p>
+              <p className={`font-mono text-xl font-semibold ${PORTAL_ROLE.heading} tabular-nums`}>
                 {overview.crossChecks.pendingAccounts}
               </p>
             </button>
             <button
               type="button"
               onClick={() => onOpenTab('library')}
-              className="grad-surface-violet text-left p-3 rounded-lg border hover:opacity-95 transition-opacity cursor-pointer"
+              className={`${PORTAL_ROLE.calloutHonor} text-left p-3 rounded-lg hover:opacity-95 transition-opacity cursor-pointer`}
             >
-              <p className="text-violet-800 dark:text-violet-300">Library Seals</p>
-              <p className="font-mono text-xl font-semibold text-slate-950 dark:text-zinc-100 tabular-nums">
+              <p className={PORTAL_ROLE.secondary}>Library Seals</p>
+              <p className={`font-mono text-xl font-semibold ${PORTAL_ROLE.heading} tabular-nums`}>
                 {overview.crossChecks.pendingLibrarySeals}
               </p>
             </button>
             <button
               type="button"
               onClick={() => onOpenTab('exams')}
-              className="grad-surface-orange text-left p-3 rounded-lg border hover:opacity-95 transition-opacity cursor-pointer"
+              className={`${PORTAL_ROLE.calloutUrgent} text-left p-3 rounded-lg hover:opacity-95 transition-opacity cursor-pointer`}
             >
-              <p className="text-orange-800 dark:text-orange-300">Exam Forms</p>
-              <p className="font-mono text-xl font-semibold text-slate-950 dark:text-zinc-100 tabular-nums">
+              <p className={PORTAL_ROLE.secondary}>Exam Forms</p>
+              <p className={`font-mono text-xl font-semibold ${PORTAL_ROLE.heading} tabular-nums`}>
                 {overview.crossChecks.pendingExamAdmits}
               </p>
             </button>
             <button
               type="button"
               onClick={() => onOpenTab('exams')}
-              className="grad-surface-blue text-left p-3 rounded-lg border hover:opacity-95 transition-opacity cursor-pointer"
+              className={`${PORTAL_ROLE.calloutMetric} text-left p-3 rounded-lg hover:opacity-95 transition-opacity cursor-pointer`}
             >
-              <p className="text-blue-800 dark:text-blue-300">Draft Results</p>
-              <p className="font-mono text-xl font-semibold text-slate-950 dark:text-zinc-100 tabular-nums">
+              <p className={PORTAL_ROLE.secondary}>Draft Results</p>
+              <p className={`font-mono text-xl font-semibold ${PORTAL_ROLE.heading} tabular-nums`}>
                 {overview.crossChecks.pendingDraftResults}
               </p>
             </button>
             <button
               type="button"
               onClick={() => onOpenTab('certificates')}
-              className="grad-surface-emerald text-left p-3 rounded-lg border hover:opacity-95 transition-opacity cursor-pointer"
+              className={`${PORTAL_ROLE.calloutTint} text-left p-3 rounded-lg hover:opacity-95 transition-opacity cursor-pointer`}
             >
-              <p className="text-emerald-800 dark:text-emerald-300">Cert Clearances</p>
-              <p className="font-mono text-xl font-semibold text-slate-950 dark:text-zinc-100 tabular-nums">
+              <p className={PORTAL_ROLE.secondary}>Cert Clearances</p>
+              <p className={`font-mono text-xl font-semibold ${PORTAL_ROLE.heading} tabular-nums`}>
                 {overview.crossChecks.pendingCertClearances}
               </p>
             </button>
@@ -188,9 +189,9 @@ export function ApprovalDashboardPanel({
       {user.role === 'teacher' && (
         <form
           onSubmit={handleSubmitRequest}
-          className="portal-surface-gradient rounded-lg border border-stone-200 dark:border-zinc-800 p-6 space-y-3 text-xs shadow-2xs"
+          className={`${PORTAL_ROLE.card} rounded-lg p-6 space-y-3 text-xs shadow-2xs`}
         >
-          <h3 className="font-serif text-lg font-medium text-slate-950 dark:text-zinc-100">
+          <h3 className={`font-serif text-lg font-medium ${PORTAL_ROLE.heading}`}>
             Submit Departmental Request to Chairman
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -201,12 +202,12 @@ export function ApprovalDashboardPanel({
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="Request Title"
-              className="px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:border-amber-600 dark:focus:border-amber-400 focus:outline-none"
+              className={`px-3 py-2 rounded-lg ${PORTAL_ROLE.input}`}
             />
             <select
               value={category}
               onChange={(e) => setCategory(e.target.value as DepartmentRequestCategory)}
-              className="px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:border-amber-600 dark:focus:border-amber-400 focus:outline-none"
+              className={`px-3 py-2 rounded-lg ${PORTAL_ROLE.input}`}
             >
               <option value="Leave & NOC">Leave &amp; NOC</option>
               <option value="Procurement & Lab">Procurement &amp; Lab</option>
@@ -218,7 +219,7 @@ export function ApprovalDashboardPanel({
             <select
               value={priority}
               onChange={(e) => setPriority(e.target.value as DepartmentRequestPriority)}
-              className="px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:border-amber-600 dark:focus:border-amber-400 focus:outline-none"
+              className={`px-3 py-2 rounded-lg ${PORTAL_ROLE.input}`}
             >
               <option value="Standard">Standard</option>
               <option value="Urgent">Urgent</option>
@@ -231,7 +232,7 @@ export function ApprovalDashboardPanel({
             value={summary}
             onChange={(e) => setSummary(e.target.value)}
             placeholder="Concise summary"
-            className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:border-amber-600 dark:focus:border-amber-400 focus:outline-none"
+            className={`w-full px-3 py-2 rounded-lg ${PORTAL_ROLE.input}`}
           />
           <textarea
             rows={3}
@@ -240,37 +241,50 @@ export function ApprovalDashboardPanel({
             value={justification}
             onChange={(e) => setJustification(e.target.value)}
             placeholder="Supporting justification..."
-            className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:border-amber-600 dark:focus:border-amber-400 focus:outline-none"
+            className={`w-full px-3 py-2 rounded-lg ${PORTAL_ROLE.input}`}
           />
           <button
             type="submit"
             disabled={submitting}
-            className="btn-primary-sheen px-4 py-2 rounded-lg text-white font-semibold disabled:opacity-60 cursor-pointer"
+            className={`${PORTAL_ROLE.btnPrimary} px-4 py-2 rounded-lg font-semibold cursor-pointer`}
           >
             {submitting ? 'Submitting...' : 'Submit Departmental Request'}
           </button>
         </form>
       )}
 
-      <div className="portal-surface-gradient rounded-lg border border-stone-200 dark:border-zinc-800 p-6 space-y-3 text-xs shadow-2xs">
-        <h3 className="font-serif text-lg font-medium text-slate-950 dark:text-zinc-100">
+      <div className={`${PORTAL_ROLE.card} rounded-lg p-6 space-y-3 text-xs shadow-2xs`}>
+        <h3 className={`font-serif text-lg font-medium ${PORTAL_ROLE.heading}`}>
           Departmental Requisitions ({overview?.requests.length ?? 0})
         </h3>
         {!overview || overview.requests.length === 0 ? (
-          <p className="text-slate-600 dark:text-zinc-400">No departmental requisitions recorded.</p>
+          <p className={PORTAL_ROLE.secondary}>No departmental requisitions recorded.</p>
         ) : (
-          <div className="divide-y divide-stone-200 dark:divide-zinc-800 rounded-lg border border-stone-200 dark:border-zinc-800 overflow-hidden">
+          <div className={`divide-y ${PORTAL_ROLE.dividerSubtle} rounded-lg border ${PORTAL_ROLE.divider} overflow-hidden`}>
             {overview.requests.map((req) => (
               <div
                 key={req.id}
-                className="p-4 flex flex-wrap items-center justify-between gap-3 hover:bg-amber-50/40 dark:hover:bg-zinc-800/50 transition-colors"
+                className={`${PORTAL_ROLE.row} p-4 flex flex-wrap items-center justify-between gap-3 transition-colors`}
               >
-                <div className="space-y-0.5">
-                  <p className="font-mono text-[11px] text-amber-700 dark:text-amber-300">
-                    {req.referenceCode} · {req.category} · {req.priority} · {req.status.toUpperCase()}
-                  </p>
-                  <p className="font-semibold text-sm text-slate-900 dark:text-zinc-100">{req.title}</p>
-                  <p className="text-slate-600 dark:text-zinc-300">
+                <div className="space-y-1">
+                  <div className="flex flex-wrap items-center gap-2 font-mono text-[11px]">
+                    <span className={`px-2 py-0.5 rounded font-semibold ${
+                      req.status === 'approved'
+                        ? PORTAL_ROLE.badgeTint
+                        : req.status === 'declined'
+                        ? PORTAL_ROLE.badgeDanger
+                        : req.priority === 'Urgent'
+                        ? PORTAL_ROLE.badgeUrgent
+                        : PORTAL_ROLE.badgeWarning
+                    }`}>
+                      {req.status.toUpperCase()}
+                    </span>
+                    <span className={PORTAL_ROLE.secondary}>
+                      {req.referenceCode} · {req.category} · {req.priority}
+                    </span>
+                  </div>
+                  <p className={`font-semibold text-sm ${PORTAL_ROLE.heading}`}>{req.title}</p>
+                  <p className={PORTAL_ROLE.body}>
                     {req.requesterName} ({req.requesterAcademicId}) — {req.summary}
                   </p>
                 </div>
@@ -280,7 +294,7 @@ export function ApprovalDashboardPanel({
                     <button
                       type="button"
                       onClick={() => void handleReview(req.id, 'approve')}
-                      className="btn-primary-sheen inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-white font-medium cursor-pointer"
+                      className={`${PORTAL_ROLE.btnPrimary} inline-flex items-center gap-1 px-3 py-1.5 rounded-lg font-medium cursor-pointer`}
                     >
                       <Check className="w-3.5 h-3.5" />
                       Approve
@@ -288,7 +302,7 @@ export function ApprovalDashboardPanel({
                     <button
                       type="button"
                       onClick={() => void handleReview(req.id, 'decline')}
-                      className="grad-surface-rose inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border text-rose-800 dark:text-rose-200 font-medium cursor-pointer"
+                      className={`${PORTAL_ROLE.btnDanger} inline-flex items-center gap-1 px-3 py-1.5 rounded-lg font-medium cursor-pointer`}
                     >
                       <X className="w-3.5 h-3.5" />
                       Decline

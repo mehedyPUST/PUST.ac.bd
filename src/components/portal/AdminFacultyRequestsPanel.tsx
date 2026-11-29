@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { pustApi } from '../../lib/api';
 import { isSafeMediaUrl } from '../../lib/media';
+import { PORTAL_ROLE } from './portalTheme';
 import type {
   DepartmentPersonRecord,
   FacultyProfileRequestRecord,
@@ -281,16 +282,16 @@ export function AdminFacultyRequestsPanel({
       {feedback && (
         <div
           role="status"
-          className="grad-surface-emerald px-4 py-3 rounded-lg border text-xs font-medium text-emerald-900 dark:text-emerald-200 flex items-center justify-between gap-3"
+          className={`${PORTAL_ROLE.calloutTint} px-4 py-3 rounded-lg text-xs font-medium flex items-center justify-between gap-3`}
         >
           <span className="flex items-center gap-2">
-            <CheckCircle2 className="w-4 h-4 text-emerald-700 dark:text-emerald-400 shrink-0" />
+            <CheckCircle2 className={`w-4 h-4 ${PORTAL_ROLE.iconBrand} shrink-0`} />
             <span>{feedback}</span>
           </span>
           <button
             type="button"
             onClick={() => setFeedback(null)}
-            className="text-emerald-700 dark:text-emerald-300 hover:text-emerald-950 dark:hover:text-emerald-100 cursor-pointer"
+            className={`${PORTAL_ROLE.secondary} cursor-pointer`}
             aria-label="Dismiss feedback"
           >
             <X className="w-4 h-4" />
@@ -301,16 +302,16 @@ export function AdminFacultyRequestsPanel({
       {error && (
         <div
           role="alert"
-          className="grad-surface-rose px-4 py-3 rounded-lg border text-xs font-medium text-rose-900 dark:text-rose-200 flex items-center justify-between gap-3"
+          className={`${PORTAL_ROLE.calloutDanger} px-4 py-3 rounded-lg text-xs font-medium flex items-center justify-between gap-3`}
         >
           <span className="flex items-center gap-2">
-            <AlertTriangle className="w-4 h-4 text-rose-700 dark:text-rose-400 shrink-0" />
+            <AlertTriangle className="w-4 h-4 text-white shrink-0" />
             <span>{error}</span>
           </span>
           <button
             type="button"
             onClick={() => setError(null)}
-            className="text-rose-700 dark:text-rose-300 hover:text-rose-950 dark:hover:text-rose-100 cursor-pointer"
+            className="text-white/80 hover:text-white cursor-pointer"
             aria-label="Dismiss error"
           >
             <X className="w-4 h-4" />
@@ -318,15 +319,15 @@ export function AdminFacultyRequestsPanel({
         </div>
       )}
 
-      <div className="portal-surface-gradient rounded-lg border border-stone-200 dark:border-zinc-800 p-5 sm:p-6 space-y-5 shadow-2xs">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-stone-200 dark:border-zinc-800 pb-4">
+      <div className={`${PORTAL_ROLE.card} rounded-lg p-5 sm:p-6 space-y-5 shadow-2xs`}>
+        <div className={`flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b ${PORTAL_ROLE.dividerSubtle} pb-4`}>
           <div className="space-y-1">
-            <h2 className="font-serif text-xl font-medium text-slate-950 dark:text-zinc-100">
+            <h2 className={`font-serif text-xl font-medium ${PORTAL_ROLE.heading}`}>
               {actorRole === 'chairman' && departmentCode
                 ? `${departmentCode} Faculty Directory Profile Approvals`
                 : 'Faculty Directory Profile Approvals'}
             </h2>
-            <p className="text-xs text-slate-600 dark:text-zinc-400">
+            <p className={`text-xs ${PORTAL_ROLE.secondary}`}>
               {actorRole === 'chairman' && departmentCode
                 ? `Inspect ${departmentCode} teacher-submitted edits and new directory profile requests before publishing changes to the live department page.`
                 : 'Inspect teacher-submitted edits and new directory profile requests before publishing changes to live public department pages.'}
@@ -336,7 +337,7 @@ export function AdminFacultyRequestsPanel({
             type="button"
             onClick={() => void loadRequests()}
             disabled={loading}
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium card-surface-gradient-alt border border-stone-300 dark:border-zinc-700 text-slate-700 dark:text-zinc-200 hover:border-amber-500/70 transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50 self-start lg:self-auto"
+            className={`${PORTAL_ROLE.btnOutline} inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer self-start lg:self-auto`}
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
             <span>Refresh Queue</span>
@@ -345,35 +346,35 @@ export function AdminFacultyRequestsPanel({
 
         {/* 4-Column KPI Strip */}
         <dl className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-          <div className="grad-surface-amber rounded-lg border px-4 py-3">
-            <dt className="text-[11px] font-medium text-amber-800 dark:text-amber-300">
+          <div className={`${PORTAL_ROLE.calloutWarning} rounded-lg px-4 py-3`}>
+            <dt className={`text-[11px] font-medium ${PORTAL_ROLE.secondary}`}>
               {actorRole === 'chairman' ? 'Pending Dept Review' : 'Pending Admin Review'}
             </dt>
-            <dd className="font-mono text-2xl font-semibold text-amber-900 dark:text-amber-200 tabular-nums mt-0.5">
+            <dd className={`font-mono text-2xl font-semibold ${PORTAL_ROLE.heading} tabular-nums mt-0.5`}>
               {counts.pending}
             </dd>
           </div>
-          <div className="grad-surface-emerald rounded-lg border px-4 py-3">
-            <dt className="text-[11px] font-medium text-emerald-800 dark:text-emerald-300">
+          <div className={`${PORTAL_ROLE.calloutTint} rounded-lg px-4 py-3`}>
+            <dt className={`text-[11px] font-medium ${PORTAL_ROLE.secondary}`}>
               Approved &amp; Published
             </dt>
-            <dd className="font-mono text-2xl font-semibold text-emerald-800 dark:text-emerald-200 tabular-nums mt-0.5">
+            <dd className={`font-mono text-2xl font-semibold ${PORTAL_ROLE.heading} tabular-nums mt-0.5`}>
               {counts.approved}
             </dd>
           </div>
-          <div className="grad-surface-rose rounded-lg border px-4 py-3">
-            <dt className="text-[11px] font-medium text-rose-800 dark:text-rose-300">
+          <div className={`${PORTAL_ROLE.calloutUrgent} rounded-lg px-4 py-3`}>
+            <dt className={`text-[11px] font-medium ${PORTAL_ROLE.secondary}`}>
               Declined Requests
             </dt>
-            <dd className="font-mono text-2xl font-semibold text-rose-700 dark:text-rose-300 tabular-nums mt-0.5">
+            <dd className={`font-mono text-2xl font-semibold ${PORTAL_ROLE.heading} tabular-nums mt-0.5`}>
               {counts.rejected}
             </dd>
           </div>
-          <div className="grad-surface-violet rounded-lg border px-4 py-3">
-            <dt className="text-[11px] font-medium text-violet-800 dark:text-violet-300">
+          <div className={`${PORTAL_ROLE.calloutHonor} rounded-lg px-4 py-3`}>
+            <dt className={`text-[11px] font-medium ${PORTAL_ROLE.secondary}`}>
               Total Submissions
             </dt>
-            <dd className="font-mono text-2xl font-semibold text-violet-900 dark:text-violet-200 tabular-nums mt-0.5">
+            <dd className={`font-mono text-2xl font-semibold ${PORTAL_ROLE.heading} tabular-nums mt-0.5`}>
               {counts.total}
             </dd>
           </div>
@@ -381,7 +382,7 @@ export function AdminFacultyRequestsPanel({
 
         {/* Filter Toolbar */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div className="inline-flex items-center gap-1 p-1 rounded-lg card-surface-gradient-alt border border-stone-200 dark:border-zinc-700">
+          <div className={`${PORTAL_ROLE.tabBar} inline-flex items-center gap-1 p-1 rounded-lg`}>
             {(
               [
                 { id: 'pending', label: `Pending (${counts.pending})` },
@@ -395,9 +396,7 @@ export function AdminFacultyRequestsPanel({
                 type="button"
                 onClick={() => setStatusFilter(item.id)}
                 className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                  statusFilter === item.id
-                    ? 'btn-primary-sheen text-white shadow-xs'
-                    : 'text-slate-600 dark:text-zinc-300 hover:text-slate-900 dark:hover:text-white'
+                  statusFilter === item.id ? PORTAL_ROLE.tabActive : PORTAL_ROLE.tab
                 }`}
               >
                 {item.label}
@@ -406,13 +405,13 @@ export function AdminFacultyRequestsPanel({
           </div>
 
           <div className="relative w-full sm:w-80">
-            <Search className="w-3.5 h-3.5 text-slate-400 dark:text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className={`w-3.5 h-3.5 ${PORTAL_ROLE.secondary} absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none`} />
             <input
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search teacher, department, or designation..."
-              className="w-full pl-9 pr-3 py-2 text-xs rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
+              className={`w-full pl-9 pr-3 py-2 text-xs rounded-lg ${PORTAL_ROLE.input}`}
             />
           </div>
         </div>
@@ -423,25 +422,25 @@ export function AdminFacultyRequestsPanel({
             {[1, 2, 3].map((row) => (
               <div
                 key={row}
-                className="h-12 rounded-lg bg-stone-100 dark:bg-zinc-800 animate-pulse border border-stone-200 dark:border-zinc-700"
+                className="h-12 rounded-lg bg-slate-200 dark:bg-slate-700 animate-pulse"
               />
             ))}
           </div>
         ) : filteredRequests.length === 0 ? (
-          <div className="card-surface-gradient-alt rounded-lg border border-stone-200 dark:border-zinc-800 p-8 text-center space-y-1.5">
-            <UserCheck className="w-6 h-6 text-slate-400 dark:text-zinc-500 mx-auto" />
-            <p className="text-sm font-medium text-slate-900 dark:text-zinc-100">
+          <div className={`${PORTAL_ROLE.cardSubtle} rounded-lg p-8 text-center space-y-1.5`}>
+            <UserCheck className={`w-6 h-6 ${PORTAL_ROLE.secondary} mx-auto`} />
+            <p className={`text-sm font-medium ${PORTAL_ROLE.heading}`}>
               No faculty profile requests match the active filter
             </p>
-            <p className="text-xs text-slate-600 dark:text-zinc-400">
+            <p className={`text-xs ${PORTAL_ROLE.secondary}`}>
               Teacher submissions to update claimed directory profiles or create new entries will appear here for verification.
             </p>
           </div>
         ) : (
-          <div className="overflow-x-auto rounded-lg border border-stone-200 dark:border-zinc-800">
+          <div className={`overflow-x-auto rounded-lg border ${PORTAL_ROLE.divider}`}>
             <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="card-surface-gradient-alt border-b border-stone-200 dark:border-zinc-800 text-slate-600 dark:text-zinc-400 font-semibold">
+                <tr className={`${PORTAL_ROLE.tableHead} font-semibold`}>
                   <th className="py-2.5 px-3 w-12 font-mono">S.N</th>
                   <th className="py-2.5 px-3">Teacher Account</th>
                   <th className="py-2.5 px-3">Department &amp; Group</th>
@@ -451,59 +450,57 @@ export function AdminFacultyRequestsPanel({
                   <th className="py-2.5 px-3 text-right">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-stone-200 dark:divide-zinc-800">
+              <tbody className={`divide-y ${PORTAL_ROLE.dividerSubtle}`}>
                 {filteredRequests.map((reqItem, idx) => (
                   <tr
                     key={reqItem.id}
-                    className={`hover:bg-amber-50/40 dark:hover:bg-zinc-800/50 transition-colors ${
-                      idx % 2 === 0 ? 'portal-surface-gradient' : 'card-surface-gradient-alt'
-                    }`}
+                    className={PORTAL_ROLE.row}
                   >
-                    <td className="py-2.5 px-3 font-mono text-slate-500 dark:text-zinc-400 tabular-nums">
+                    <td className={`py-2.5 px-3 font-mono ${PORTAL_ROLE.secondary} tabular-nums`}>
                       {idx + 1}
                     </td>
                     <td className="py-2.5 px-3">
-                      <p className="font-medium text-slate-950 dark:text-zinc-100">{reqItem.teacherName}</p>
-                      <p className="font-mono text-[11px] text-slate-500 dark:text-zinc-400 tabular-nums">
+                      <p className={`font-medium ${PORTAL_ROLE.heading}`}>{reqItem.teacherName}</p>
+                      <p className={`font-mono text-[11px] ${PORTAL_ROLE.secondary} tabular-nums`}>
                         ID {reqItem.teacherAcademicId} · {reqItem.teacherEmail}
                       </p>
                     </td>
                     <td className="py-2.5 px-3">
-                      <p className="font-mono font-semibold text-amber-700 dark:text-amber-300">
+                      <span className={`${PORTAL_ROLE.badgeNeutral} inline-block px-2 py-0.5 rounded font-mono font-semibold`}>
                         {reqItem.departmentCode}
-                      </p>
-                      <p className="text-[11px] text-slate-500 dark:text-zinc-400">
+                      </span>
+                      <p className={`text-[11px] ${PORTAL_ROLE.secondary} mt-0.5`}>
                         {reqItem.facultyGroup === 'contractual'
                           ? 'Contractual Faculty'
                           : 'Regular Faculty'}
                       </p>
                     </td>
-                    <td className="py-2.5 px-3 font-medium text-slate-800 dark:text-zinc-200">
+                    <td className={`py-2.5 px-3 font-medium ${PORTAL_ROLE.body}`}>
                       {reqItem.requestType === 'create_new'
                         ? 'New Directory Profile'
                         : 'Edit Claimed Profile'}
                     </td>
                     <td className="py-2.5 px-3">
-                      <p className="font-medium text-slate-950 dark:text-zinc-100">
+                      <p className={`font-medium ${PORTAL_ROLE.heading}`}>
                         {reqItem.proposedProfile.name}
                       </p>
-                      <p className="text-[11px] text-slate-500 dark:text-zinc-400">
+                      <p className={`text-[11px] ${PORTAL_ROLE.secondary}`}>
                         {reqItem.proposedProfile.designation}
                       </p>
                     </td>
                     <td className="py-2.5 px-3 whitespace-nowrap">
                       {reqItem.status === 'pending' ? (
-                        <span className="inline-flex items-center gap-1 font-semibold text-amber-800 dark:text-amber-300">
+                        <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded font-semibold ${PORTAL_ROLE.badgeWarning}`}>
                           <Clock className="w-3.5 h-3.5" />
                           <span>Pending Review</span>
                         </span>
                       ) : reqItem.status === 'approved' ? (
-                        <span className="inline-flex items-center gap-1 font-semibold text-emerald-700 dark:text-emerald-400">
-                          <CheckCircle2 className="w-3.5 h-3.5" />
+                        <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded font-semibold ${PORTAL_ROLE.badgeTint}`}>
+                          <CheckCircle2 className={`w-3.5 h-3.5 ${PORTAL_ROLE.iconBrand}`} />
                           <span>Approved</span>
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1 font-semibold text-rose-700 dark:text-rose-400">
+                        <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded font-semibold ${PORTAL_ROLE.badgeDanger}`}>
                           <XCircle className="w-3.5 h-3.5" />
                           <span>Declined</span>
                         </span>
@@ -515,8 +512,8 @@ export function AdminFacultyRequestsPanel({
                         onClick={() => openInspectModal(reqItem)}
                         className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                           reqItem.status === 'pending'
-                            ? 'btn-primary-sheen text-white'
-                            : 'card-surface-gradient-alt border border-stone-300 dark:border-zinc-700 text-slate-700 dark:text-zinc-200 hover:border-amber-500/70'
+                            ? PORTAL_ROLE.btnPrimary
+                            : PORTAL_ROLE.btnOutline
                         }`}
                       >
                         <Eye className="w-3.5 h-3.5" />
@@ -545,26 +542,26 @@ export function AdminFacultyRequestsPanel({
               setError(null);
             }
           }}
-          className="fixed inset-0 z-50 bg-zinc-950/65 backdrop-blur-[2px] flex items-center justify-center p-4"
+          className={`fixed inset-0 z-50 ${PORTAL_ROLE.modalBackdrop} flex items-center justify-center p-4`}
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="modal-surface-gradient rounded-lg border border-stone-200 dark:border-zinc-800 shadow-2xl w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden"
+            className={`${PORTAL_ROLE.modal} rounded-lg w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden`}
           >
             {/* Modal Header */}
-            <div className="px-6 py-4 border-b border-stone-200 dark:border-zinc-800 card-surface-gradient-alt flex items-start justify-between gap-4 shrink-0">
+            <div className={`px-6 py-4 ${PORTAL_ROLE.banner} flex items-start justify-between gap-4 shrink-0`}>
               <div className="space-y-0.5 min-w-0">
-                <p className="font-mono text-[11px] font-semibold text-amber-700 dark:text-amber-300">
+                <p className={`font-mono text-[11px] font-semibold ${PORTAL_ROLE.onDarkMuted}`}>
                   {inspecting.departmentCode} ·{' '}
                   {inspecting.requestType === 'create_new'
                     ? 'New Directory Entry'
                     : 'Claimed Profile Update'}{' '}
                   · Submitted {formatDateTime(inspecting.updatedAt)}
                 </p>
-                <h3 className="font-serif text-lg sm:text-xl font-medium text-slate-950 dark:text-zinc-100 truncate">
+                <h3 className={`font-serif text-lg sm:text-xl font-medium ${PORTAL_ROLE.onDark} truncate`}>
                   {inspecting.proposedProfile.name} ({inspecting.proposedProfile.designation})
                 </h3>
-                <p className="text-xs text-slate-600 dark:text-zinc-400">
+                <p className={`text-xs ${PORTAL_ROLE.onDarkMuted}`}>
                   Requested by {inspecting.teacherName} ({inspecting.teacherEmail} · ID{' '}
                   {inspecting.teacherAcademicId})
                 </p>
@@ -577,7 +574,7 @@ export function AdminFacultyRequestsPanel({
                   setError(null);
                 }}
                 aria-label="Close review modal"
-                className="p-2 rounded-lg card-surface-gradient-alt border border-stone-200 dark:border-zinc-700 text-slate-600 dark:text-zinc-300 hover:text-slate-950 dark:hover:text-white hover:border-amber-500/70 cursor-pointer shrink-0 transition-colors"
+                className={`p-2 rounded-lg ${PORTAL_ROLE.chromeBtn} cursor-pointer shrink-0 transition-colors`}
               >
                 <X className="w-4 h-4" />
               </button>
@@ -588,16 +585,16 @@ export function AdminFacultyRequestsPanel({
               {error && (
                 <div
                   role="alert"
-                  className="grad-surface-rose px-4 py-3 rounded-lg border text-xs font-medium text-rose-900 dark:text-rose-200 flex items-center justify-between gap-3"
+                  className={`${PORTAL_ROLE.calloutDanger} px-4 py-3 rounded-lg text-xs font-medium flex items-center justify-between gap-3`}
                 >
                   <span className="flex items-center gap-2">
-                    <AlertTriangle className="w-4 h-4 text-rose-700 dark:text-rose-400 shrink-0" />
+                    <AlertTriangle className="w-4 h-4 text-white shrink-0" />
                     <span>{error}</span>
                   </span>
                   <button
                     type="button"
                     onClick={() => setError(null)}
-                    className="text-rose-700 dark:text-rose-300 hover:text-rose-950 dark:hover:text-rose-100 cursor-pointer"
+                    className="text-white/80 hover:text-white cursor-pointer"
                     aria-label="Dismiss error"
                   >
                     <X className="w-4 h-4" />
@@ -606,9 +603,9 @@ export function AdminFacultyRequestsPanel({
               )}
               {/* Portrait Comparison */}
               {(inspecting.currentMember?.photoUrl || inspecting.proposedProfile.photoUrl) && (
-                <div className="card-surface-gradient-alt grid grid-cols-1 sm:grid-cols-2 gap-4 rounded-lg border border-stone-200 dark:border-zinc-800 p-4">
+                <div className={`${PORTAL_ROLE.cardSubtle} grid grid-cols-1 sm:grid-cols-2 gap-4 rounded-lg p-4`}>
                   <div className="flex items-center gap-3">
-                    <div className="w-16 h-16 rounded-lg border border-stone-200 dark:border-zinc-700 portal-surface-gradient overflow-hidden shrink-0 flex items-center justify-center">
+                    <div className={`w-16 h-16 rounded-lg border ${PORTAL_ROLE.divider} ${PORTAL_ROLE.card} overflow-hidden shrink-0 flex items-center justify-center`}>
                       {inspecting.currentMember?.photoUrl &&
                       isSafeMediaUrl(inspecting.currentMember.photoUrl) ? (
                         <img
@@ -618,20 +615,20 @@ export function AdminFacultyRequestsPanel({
                           className="w-full h-full object-cover"
                         />
                       ) : (
-                        <span className="text-xs text-slate-400 dark:text-zinc-500">None</span>
+                        <span className={`text-xs ${PORTAL_ROLE.secondary}`}>None</span>
                       )}
                     </div>
                     <div className="text-xs">
-                      <p className="font-semibold text-slate-700 dark:text-zinc-200">
+                      <p className={`font-semibold ${PORTAL_ROLE.heading}`}>
                         Current Live Portrait
                       </p>
-                      <p className="text-slate-500 dark:text-zinc-400 font-mono text-[11px] break-all line-clamp-2">
+                      <p className={`${PORTAL_ROLE.secondary} font-mono text-[11px] break-all line-clamp-2`}>
                         {inspecting.currentMember?.photoUrl || 'Not set'}
                       </p>
                     </div>
                   </div>
                   <div className="flex items-center gap-3">
-                    <div className="w-16 h-16 rounded-lg border border-stone-200 dark:border-zinc-700 portal-surface-gradient overflow-hidden shrink-0 flex items-center justify-center">
+                    <div className={`w-16 h-16 rounded-lg border ${PORTAL_ROLE.divider} ${PORTAL_ROLE.card} overflow-hidden shrink-0 flex items-center justify-center`}>
                       {inspecting.proposedProfile.photoUrl &&
                       isSafeMediaUrl(inspecting.proposedProfile.photoUrl) ? (
                         <img
@@ -641,12 +638,12 @@ export function AdminFacultyRequestsPanel({
                           className="w-full h-full object-cover"
                         />
                       ) : (
-                        <span className="text-xs text-slate-400 dark:text-zinc-500">None</span>
+                        <span className={`text-xs ${PORTAL_ROLE.secondary}`}>None</span>
                       )}
                     </div>
                     <div className="text-xs">
-                      <p className="font-semibold text-amber-700 dark:text-amber-300">Proposed Portrait</p>
-                      <p className="text-slate-600 dark:text-zinc-400 font-mono text-[11px] break-all line-clamp-2">
+                      <p className={`font-semibold ${PORTAL_ROLE.heading}`}>Proposed Portrait</p>
+                      <p className={`${PORTAL_ROLE.secondary} font-mono text-[11px] break-all line-clamp-2`}>
                         {inspecting.proposedProfile.photoUrl || 'Not set'}
                       </p>
                     </div>
@@ -655,39 +652,33 @@ export function AdminFacultyRequestsPanel({
               )}
 
               {/* Field-by-Field Diff Table */}
-              <div className="overflow-x-auto rounded-lg border border-stone-200 dark:border-zinc-800">
+              <div className={`overflow-x-auto rounded-lg border ${PORTAL_ROLE.divider}`}>
                 <table className="w-full text-left border-collapse text-xs">
                   <thead>
-                    <tr className="card-surface-gradient-alt border-b border-stone-200 dark:border-zinc-800 text-slate-600 dark:text-zinc-400 font-semibold">
+                    <tr className={`${PORTAL_ROLE.tableHead} font-semibold`}>
                       <th className="py-2.5 px-3 w-44">Profile Field</th>
                       <th className="py-2.5 px-3">Current Live Directory</th>
                       <th className="py-2.5 px-3">Proposed Submission</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-stone-200 dark:divide-zinc-800">
-                    {comparisonRows.map((row, idx) => (
+                  <tbody className={`divide-y ${PORTAL_ROLE.dividerSubtle}`}>
+                    {comparisonRows.map((row) => (
                       <tr
                         key={row.label}
-                        className={
-                          row.changed
-                            ? 'grad-surface-amber'
-                            : idx % 2 === 0
-                            ? 'portal-surface-gradient'
-                            : 'card-surface-gradient-alt'
-                        }
+                        className={row.changed ? PORTAL_ROLE.calloutWarning : PORTAL_ROLE.row}
                       >
-                        <td className="py-2.5 px-3 font-semibold text-slate-800 dark:text-zinc-200 align-top">
+                        <td className={`py-2.5 px-3 font-semibold ${PORTAL_ROLE.heading} align-top`}>
                           <span>{row.label}</span>
                           {row.changed && (
-                            <span className="block text-[10px] font-mono text-amber-800 dark:text-amber-300 mt-0.5">
+                            <span className={`inline-block ml-1.5 px-1.5 py-0.5 rounded text-[10px] font-mono ${PORTAL_ROLE.badgeWarning}`}>
                               Modified
                             </span>
                           )}
                         </td>
-                        <td className="py-2.5 px-3 text-slate-600 dark:text-zinc-400 align-top whitespace-pre-wrap break-words">
+                        <td className={`py-2.5 px-3 ${PORTAL_ROLE.secondary} align-top whitespace-pre-wrap break-words`}>
                           {row.currentVal}
                         </td>
-                        <td className="py-2.5 px-3 text-slate-950 dark:text-zinc-100 font-medium align-top whitespace-pre-wrap break-words">
+                        <td className={`py-2.5 px-3 ${PORTAL_ROLE.heading} font-medium align-top whitespace-pre-wrap break-words`}>
                           {row.proposedVal}
                         </td>
                       </tr>
@@ -699,7 +690,7 @@ export function AdminFacultyRequestsPanel({
               {/* Admin Note */}
               {inspecting.status === 'pending' ? (
                 <label className="block space-y-1.5 text-xs">
-                  <span className="font-semibold text-slate-800 dark:text-zinc-200">
+                  <span className={`font-semibold ${PORTAL_ROLE.heading}`}>
                     {actorRole === 'chairman'
                       ? 'Department Chairman Decision Note'
                       : 'Administrator Decision Note'}{' '}
@@ -711,17 +702,17 @@ export function AdminFacultyRequestsPanel({
                     value={adminNote}
                     onChange={(e) => setAdminNote(e.target.value)}
                     placeholder="Verified against departmental records, or explain requested corrections..."
-                    className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
+                    className={`w-full px-3 py-2 rounded-lg ${PORTAL_ROLE.input}`}
                   />
                 </label>
               ) : (
-                <div className="card-surface-gradient-alt rounded-lg border border-stone-200 dark:border-zinc-800 px-4 py-3 text-xs space-y-1">
-                  <p className="font-semibold text-slate-900 dark:text-zinc-100">
+                <div className={`${PORTAL_ROLE.cardSubtle} rounded-lg px-4 py-3 text-xs space-y-1`}>
+                  <p className={`font-semibold ${PORTAL_ROLE.heading}`}>
                     Finalized Status: {inspecting.status === 'approved' ? 'Approved' : 'Declined'}{' '}
                     {inspecting.reviewedBy ? `by ${inspecting.reviewedBy}` : ''} (
                     {formatDateTime(inspecting.reviewedAt)})
                   </p>
-                  <p className="text-slate-600 dark:text-zinc-400">
+                  <p className={PORTAL_ROLE.secondary}>
                     {inspecting.adminNote || 'No note recorded.'}
                   </p>
                 </div>
@@ -729,7 +720,7 @@ export function AdminFacultyRequestsPanel({
             </div>
 
             {/* Modal Footer */}
-            <div className="px-6 py-4 border-t border-stone-200 dark:border-zinc-800 card-surface-gradient-alt flex flex-wrap items-center justify-between gap-3 shrink-0">
+            <div className={`px-6 py-4 border-t ${PORTAL_ROLE.dividerSubtle} ${PORTAL_ROLE.tableHead} flex flex-wrap items-center justify-between gap-3 shrink-0`}>
               <button
                 type="button"
                 disabled={Boolean(submittingDecision)}
@@ -737,7 +728,7 @@ export function AdminFacultyRequestsPanel({
                   setInspecting(null);
                   setError(null);
                 }}
-                className="px-4 py-2 rounded-lg text-xs font-medium card-surface-gradient-alt border border-stone-300 dark:border-zinc-700 text-slate-700 dark:text-zinc-200 hover:border-amber-500/70 cursor-pointer whitespace-nowrap transition-colors"
+                className={`${PORTAL_ROLE.btnOutline} px-4 py-2 rounded-lg text-xs font-medium cursor-pointer whitespace-nowrap transition-colors`}
               >
                 Close
               </button>
@@ -748,7 +739,7 @@ export function AdminFacultyRequestsPanel({
                     type="button"
                     disabled={Boolean(submittingDecision)}
                     onClick={() => void handleDecision('reject')}
-                    className="grad-surface-rose inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold border text-rose-800 dark:text-rose-200 hover:brightness-95 dark:hover:brightness-110 transition-all cursor-pointer whitespace-nowrap disabled:opacity-50"
+                    className={`${PORTAL_ROLE.btnDanger} inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap`}
                   >
                     <XCircle className="w-3.5 h-3.5" />
                     <span>
@@ -759,7 +750,7 @@ export function AdminFacultyRequestsPanel({
                     type="button"
                     disabled={Boolean(submittingDecision)}
                     onClick={() => void handleDecision('approve')}
-                    className="btn-primary-sheen inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold text-white cursor-pointer whitespace-nowrap disabled:opacity-50"
+                    className={`${PORTAL_ROLE.btnPrimary} inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold cursor-pointer whitespace-nowrap`}
                   >
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     <span>

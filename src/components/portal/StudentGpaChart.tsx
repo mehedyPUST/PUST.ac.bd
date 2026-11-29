@@ -14,6 +14,7 @@ import {
 } from 'recharts';
 import type { GpaChartPoint } from '../../lib/studentDashboard';
 import { usePust } from '../PustContext';
+import { PORTAL_ROLE } from './portalTheme';
 
 interface StudentGpaChartProps {
   data: GpaChartPoint[];
@@ -38,30 +39,36 @@ function GpaTooltip({
   if (!point) return null;
 
   return (
-    <div className="rounded-xl border border-stone-200 dark:border-zinc-700 modal-surface-gradient px-3.5 py-2.5 shadow-md text-xs space-y-1.5 min-w-[180px]">
-      <div className="flex items-center justify-between gap-3 border-b border-stone-200 dark:border-zinc-800 pb-1">
-        <span className="font-semibold text-slate-950 dark:text-zinc-100">
+    <div
+      className={`rounded-xl ${PORTAL_ROLE.modal} px-3.5 py-2.5 shadow-md text-xs space-y-1.5 min-w-[185px]`}
+    >
+      <div
+        className={`flex items-center justify-between gap-3 border-b ${PORTAL_ROLE.dividerSubtle} pb-1`}
+      >
+        <span className={`font-semibold ${PORTAL_ROLE.heading}`}>
           Semester {point.semester}
         </span>
-        <span className="font-mono text-[11px] text-slate-500 dark:text-zinc-400 tabular-nums">
+        <span className={`font-mono text-[11px] ${PORTAL_ROLE.secondary} tabular-nums`}>
           {point.session}
         </span>
       </div>
       <div className="grid grid-cols-2 gap-x-4 gap-y-1 tabular-nums">
-        <span className="text-slate-600 dark:text-zinc-300">Term SGPA</span>
-        <span className="font-mono font-bold text-amber-700 dark:text-amber-300 text-right">
+        <span className={PORTAL_ROLE.body}>Term SGPA</span>
+        <span className={`font-mono font-bold ${PORTAL_ROLE.heading} text-right`}>
           {point.sgpa.toFixed(2)}
         </span>
-        <span className="text-slate-600 dark:text-zinc-300">Running CGPA</span>
-        <span className="font-mono font-semibold text-slate-900 dark:text-zinc-100 text-right">
+        <span className={PORTAL_ROLE.body}>Running CGPA</span>
+        <span className={`font-mono font-semibold ${PORTAL_ROLE.heading} text-right`}>
           {point.runningCgpa.toFixed(2)}
         </span>
-        <span className="text-slate-600 dark:text-zinc-300">Credits</span>
-        <span className="font-mono text-slate-800 dark:text-zinc-200 text-right">
+        <span className={PORTAL_ROLE.body}>Credits</span>
+        <span className={`font-mono ${PORTAL_ROLE.body} text-right`}>
           {point.credits.toFixed(1)} ({point.coursesCount} cr.)
         </span>
       </div>
-      <p className="font-mono text-[10px] text-slate-500 dark:text-zinc-400 pt-0.5 border-t border-stone-200/70 dark:border-zinc-800">
+      <p
+        className={`font-mono text-[10px] ${PORTAL_ROLE.secondary} pt-1 border-t ${PORTAL_ROLE.dividerSubtle}`}
+      >
         {point.isSample
           ? 'Representative PUST progression sample'
           : `${point.promotionStatus} · ${point.publishedAt}`}
@@ -103,15 +110,15 @@ export function StudentGpaChart({
       : data[data.length - 1]?.runningCgpa;
 
   return (
-    <div className="rounded-xl border border-stone-200 dark:border-zinc-800 card-surface-gradient-alt p-4 space-y-3">
+    <div className={`rounded-xl ${PORTAL_ROLE.cardSubtle} p-4 space-y-3`}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="space-y-0.5">
-          <p className="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-zinc-400 font-semibold">
+          <p className={`font-mono text-[11px] uppercase tracking-wider ${PORTAL_ROLE.secondary} font-semibold`}>
             {isPreview
               ? 'Historical GPA Trajectory (Sample Departmental Preview)'
               : 'Historical Semester GPA Progression'}
           </p>
-          <p className="text-xs text-slate-600 dark:text-zinc-300">
+          <p className={`text-xs ${PORTAL_ROLE.body}`}>
             {isPreview
               ? 'Illustrative 4-semester SGPA curve on the 4.00 scale · Sign in to plot your official transcript'
               : onSelectSemester
@@ -120,14 +127,18 @@ export function StudentGpaChart({
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-4 text-[11px] font-mono text-slate-600 dark:text-zinc-300 tabular-nums shrink-0">
+        <div className={`flex flex-wrap items-center gap-4 text-[11px] font-mono ${PORTAL_ROLE.body} tabular-nums shrink-0`}>
           <span className="inline-flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-xs bg-emerald-600 dark:bg-emerald-400 inline-block" />
+            <span className="w-2.5 h-2.5 rounded-xs bg-[#14b8a6] inline-block" />
             <span>Term SGPA</span>
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <span className="w-2.5 h-2.5 rounded-xs bg-[#047857] inline-block" />
+            <span>Active / Latest</span>
           </span>
           {effectiveReferenceCgpa && effectiveReferenceCgpa > 0 && (
             <span className="inline-flex items-center gap-1.5">
-              <span className="w-3.5 border-t-2 border-dashed border-amber-600 dark:border-amber-400 inline-block" />
+              <span className="w-3.5 border-t-2 border-dashed border-[#f59e0b] inline-block" />
               <span>CGPA {effectiveReferenceCgpa.toFixed(2)}</span>
             </span>
           )}
@@ -144,14 +155,18 @@ export function StudentGpaChart({
             >
               <CartesianGrid
                 vertical={false}
-                stroke={isDark ? 'rgba(161, 161, 170, 0.2)' : '#E7E5E4'}
+                stroke={isDark ? '#334155' : '#e2e8f0'}
                 strokeDasharray="3 3"
               />
               <XAxis
                 dataKey="label"
-                axisLine={{ stroke: isDark ? '#3F3F46' : '#D6D3D1' }}
+                axisLine={{ stroke: isDark ? '#475569' : '#cbd5e1' }}
                 tickLine={false}
-                tick={{ fill: isDark ? '#D4D4D8' : '#475569', fontSize: 11, fontFamily: 'monospace' }}
+                tick={{
+                  fill: isDark ? '#94a3b8' : '#64748b',
+                  fontSize: 11,
+                  fontFamily: 'monospace',
+                }}
                 dy={6}
               />
               <YAxis
@@ -161,17 +176,23 @@ export function StudentGpaChart({
                 tickLine={false}
                 width={38}
                 tickFormatter={(value) => Number(value).toFixed(1)}
-                tick={{ fill: isDark ? '#A1A1AA' : '#64748B', fontSize: 11, fontFamily: 'monospace' }}
+                tick={{
+                  fill: isDark ? '#94a3b8' : '#64748b',
+                  fontSize: 11,
+                  fontFamily: 'monospace',
+                }}
               />
               <Tooltip
-                cursor={{ fill: isDark ? 'rgba(245, 158, 11, 0.08)' : 'rgba(249, 115, 22, 0.06)' }}
+                cursor={{
+                  fill: isDark ? 'rgba(16, 185, 129, 0.14)' : 'rgba(5, 150, 105, 0.08)',
+                }}
                 content={<GpaTooltip />}
               />
               {effectiveReferenceCgpa && effectiveReferenceCgpa > 0 && (
                 <ReferenceLine
                   y={effectiveReferenceCgpa}
-                  stroke={isDark ? '#EAB308' : '#B48318'}
-                  strokeWidth={1.5}
+                  stroke="#f59e0b"
+                  strokeWidth={1.75}
                   strokeDasharray="4 4"
                 />
               )}
@@ -200,29 +221,11 @@ export function StudentGpaChart({
                     selectedSemester !== 'all' && selectedSemester !== entry.semester;
                   const isLatest = entry.semester === latestSemester;
 
-                  let fill = isDark
-                    ? isPreview
-                      ? '#34D399'
-                      : '#10B981'
-                    : theme === 'basic'
-                    ? isPreview
-                      ? '#851217'
-                      : '#720E13'
-                    : isPreview
-                    ? '#10B981'
-                    : '#059669';
+                  let fill = isPreview ? '#10b981' : '#14b8a6';
                   if (isSelected || (selectedSemester === 'all' && isLatest && !isPreview)) {
-                    fill = isDark
-                      ? '#FB923C'
-                      : theme === 'basic'
-                      ? '#5B0A0E'
-                      : '#F97316';
+                    fill = isDark ? '#10b981' : '#047857';
                   } else if (isDimmed) {
-                    fill = isDark
-                      ? '#3F3F46'
-                      : theme === 'basic'
-                      ? '#D6B6B8'
-                      : '#D4D4D8';
+                    fill = isDark ? '#334155' : '#cbd5e1';
                   }
 
                   return (
@@ -239,7 +242,7 @@ export function StudentGpaChart({
         ) : (
           <div
             aria-hidden="true"
-            className="h-full w-full rounded-lg border border-stone-200/80 dark:border-zinc-700 portal-surface-gradient animate-pulse"
+            className={`h-full w-full rounded-lg ${PORTAL_ROLE.cardSubtle} animate-pulse`}
           />
         )}
       </div>

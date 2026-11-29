@@ -6,12 +6,14 @@ interface AdminModeSwitchProps {
   checked: boolean;
   onToggle: () => void;
   variant?: 'desktop' | 'mobile';
+  tone?: 'surface' | 'chrome';
 }
 
 export function AdminModeSwitch({
   checked,
   onToggle,
   variant = 'desktop',
+  tone = 'surface',
 }: AdminModeSwitchProps) {
   if (variant === 'mobile') {
     return (
@@ -29,6 +31,26 @@ export function AdminModeSwitch({
       >
         {checked ? <Pencil className="w-3 h-3" /> : <Lock className="w-3 h-3" />}
         <span>{checked ? 'Edit On' : 'Edit'}</span>
+      </button>
+    );
+  }
+
+  if (tone === 'chrome') {
+    return (
+      <button
+        type="button"
+        role="switch"
+        aria-checked={checked}
+        onClick={onToggle}
+        title="Toggle inline CMS edit mode (Alt+E)"
+        className={`h-8.5 inline-flex items-center gap-1.5 px-2.5 rounded-md text-xs font-semibold border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+          checked
+            ? 'bg-amber-500 text-slate-900 border-amber-500'
+            : 'portal-chrome-btn'
+        }`}
+      >
+        {checked ? <Pencil className="w-3.5 h-3.5" /> : <Lock className="w-3.5 h-3.5" />}
+        <span>{checked ? 'Edit Mode: On' : 'Edit Mode'}</span>
       </button>
     );
   }

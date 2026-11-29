@@ -34,6 +34,7 @@ import { usePust } from '../PustContext';
 import { PortalRecordsSkeleton } from '../PustSkeletons';
 import { StudentGpaChart } from './StudentGpaChart';
 import type { PortalTab } from './portalMeta';
+import { PORTAL_ROLE } from './portalTheme';
 
 interface StudentDashboardSectionProps {
   onSelectTab?: (tab: PortalTab) => void;
@@ -223,22 +224,26 @@ export function StudentDashboardSection({
       className="space-y-2.5"
     >
       {/* Top Overview Bar */}
-      <div className="portal-surface-gradient rounded-lg border border-stone-200 dark:border-zinc-800 shadow-2xs p-5 sm:p-6 space-y-5">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-stone-200 dark:border-zinc-800 pb-4">
-          <div className="space-y-1 min-w-0">
-            <p className="font-mono text-[11px] uppercase tracking-wider text-pust-800 dark:text-amber-300 font-semibold text-left">
+      <div className={`${PORTAL_ROLE.card} rounded-lg shadow-2xs p-5 sm:p-6 space-y-5`}>
+        <div
+          className={`flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b ${PORTAL_ROLE.dividerSubtle} pb-4`}
+        >
+          <div className="space-y-1.5 min-w-0">
+            <span
+              className={`inline-block px-2 py-0.5 rounded font-mono text-[11px] uppercase tracking-wider font-semibold ${PORTAL_ROLE.badgeTint}`}
+            >
               {isStudent
                 ? 'Student Academic & Fee Workspace'
                 : 'Student Portal Preview · Academic & Fee Overview'}
-            </p>
+            </span>
             <h2
               id="student-dashboard-heading"
-              className="font-serif text-xl sm:text-2xl font-medium text-slate-950 dark:text-zinc-100 leading-tight text-left"
+              className={`font-serif text-xl sm:text-2xl font-medium ${PORTAL_ROLE.heading} leading-tight text-left`}
             >
               Student Dashboard
             </h2>
             {isStudent && user ? (
-              <p className="text-xs text-slate-600 dark:text-zinc-400 font-mono tabular-nums text-left truncate">
+              <p className={`text-xs ${PORTAL_ROLE.secondary} font-mono tabular-nums text-left truncate`}>
                 {user.name} · ID {user.academicId} · {user.departmentCode}
                 {studentProfile?.currentSemester
                   ? ` · Semester ${studentProfile.currentSemester}`
@@ -246,7 +251,7 @@ export function StudentDashboardSection({
                 {user.session ? ` · Session ${user.session}` : ''}
               </p>
             ) : (
-              <p className="text-xs sm:text-sm text-slate-600 dark:text-zinc-400 text-left">
+              <p className={`text-xs sm:text-sm ${PORTAL_ROLE.body} text-left`}>
                 Explore Academic Progress, weekly Sun–Thu Schedules, and university Finance details. Sign in above to load your personal GPA history, course grades, and fee ledger.
               </p>
             )}
@@ -258,10 +263,10 @@ export function StudentDashboardSection({
                 type="button"
                 onClick={() => void loadStudentDashboard()}
                 disabled={loadingStudentDashboard}
-                className="h-9 inline-flex items-center gap-1.5 px-3.5 rounded-lg border border-stone-300 dark:border-zinc-700 card-surface-gradient-alt text-xs font-semibold text-slate-800 dark:text-zinc-100 hover:border-pust-700 dark:hover:border-amber-400 hover:text-pust-800 dark:hover:text-amber-300 disabled:opacity-60 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className={`h-9 inline-flex items-center gap-1.5 px-3.5 rounded-lg ${PORTAL_ROLE.btnOutline} text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer`}
               >
                 <RefreshCw
-                  className={`w-3.5 h-3.5 text-pust-800 dark:text-amber-300 ${
+                  className={`w-3.5 h-3.5 ${
                     loadingStudentDashboard ? 'animate-spin' : ''
                   }`}
                 />
@@ -272,7 +277,7 @@ export function StudentDashboardSection({
                 <button
                   type="button"
                   onClick={onFocusSignIn}
-                  className="h-9 inline-flex items-center gap-1.5 px-4 rounded-lg btn-primary-sheen text-white text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  className={`h-9 inline-flex items-center gap-1.5 px-4 rounded-lg ${PORTAL_ROLE.btnPrimary} text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer`}
                 >
                   <Lock className="w-3.5 h-3.5" />
                   <span>Sign In to Personal Records</span>
@@ -285,16 +290,16 @@ export function StudentDashboardSection({
         {studentDashboardError && (
           <div
             role="alert"
-            className="rounded-lg border grad-surface-rose px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs text-rose-900 dark:text-rose-200"
+            className={`rounded-lg ${PORTAL_ROLE.calloutDanger} px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs`}
           >
             <span className="flex items-center gap-2">
-              <AlertCircle className="w-4 h-4 shrink-0 text-rose-700 dark:text-rose-400" />
+              <AlertCircle className="w-4 h-4 shrink-0" />
               <span>{studentDashboardError}</span>
             </span>
             <button
               type="button"
               onClick={() => void loadStudentDashboard()}
-              className="px-3 py-1.5 rounded-lg card-surface-gradient-alt border border-rose-300 dark:border-rose-700 font-semibold text-rose-900 dark:text-rose-200 hover:opacity-90 whitespace-nowrap shrink-0 cursor-pointer"
+              className={`px-3 py-1.5 rounded-lg ${PORTAL_ROLE.btnNeutral} font-semibold whitespace-nowrap shrink-0 cursor-pointer`}
             >
               Retry
             </button>
@@ -303,18 +308,20 @@ export function StudentDashboardSection({
 
         {/* 4-Column Summary Strip */}
         {isStudent ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-stone-200 dark:divide-zinc-800 rounded-lg border border-stone-200 dark:border-zinc-800 card-surface-gradient-alt overflow-hidden">
+          <div
+            className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x ${PORTAL_ROLE.dividerSubtle} rounded-lg ${PORTAL_ROLE.cardSubtle} overflow-hidden`}
+          >
             <div className="p-4 space-y-1">
-              <p className="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-zinc-400">
+              <p className={`font-mono text-[11px] uppercase tracking-wider ${PORTAL_ROLE.secondary}`}>
                 Cumulative CGPA
               </p>
-              <p className="font-serif text-2xl font-medium text-slate-950 dark:text-zinc-100 tabular-nums">
+              <p className={`font-serif text-2xl font-medium ${PORTAL_ROLE.heading} tabular-nums`}>
                 {resultsSummary.cumulativeCgpa > 0
                   ? resultsSummary.cumulativeCgpa.toFixed(2)
                   : 'N/A'}
-                <span className="text-xs font-mono text-slate-500 dark:text-zinc-400 font-normal"> / 4.00</span>
+                <span className={`text-xs font-mono ${PORTAL_ROLE.secondary} font-normal`}> / 4.00</span>
               </p>
-              <p className="font-mono text-[11px] text-slate-600 dark:text-zinc-400 tabular-nums">
+              <p className={`font-mono text-[11px] ${PORTAL_ROLE.secondary} tabular-nums`}>
                 {resultsSummary.completedSemesters} sem completed ·{' '}
                 {resultsSummary.latestResult
                   ? `Latest SGPA ${resultsSummary.latestResult.sgpa.toFixed(2)}`
@@ -323,106 +330,102 @@ export function StudentDashboardSection({
             </div>
 
             <div className="p-4 space-y-1">
-              <p className="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-zinc-400">
+              <p className={`font-mono text-[11px] uppercase tracking-wider ${PORTAL_ROLE.secondary}`}>
                 Weekly Schedule
               </p>
-              <p className="font-serif text-2xl font-medium text-slate-950 dark:text-zinc-100 tabular-nums">
+              <p className={`font-serif text-2xl font-medium ${PORTAL_ROLE.heading} tabular-nums`}>
                 {effectiveSchedules.length}{' '}
-                <span className="text-xs font-sans font-normal text-slate-600 dark:text-zinc-400">sessions / wk</span>
+                <span className={`text-xs font-sans font-normal ${PORTAL_ROLE.secondary}`}>sessions / wk</span>
               </p>
-              <p className="font-mono text-[11px] text-slate-600 dark:text-zinc-400 tabular-nums">
+              <p className={`font-mono text-[11px] ${PORTAL_ROLE.secondary} tabular-nums`}>
                 {uniqueScheduleCourses} courses · Sun–Thu
               </p>
             </div>
 
             <div className="p-4 space-y-1">
-              <p className="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-zinc-400">
+              <p className={`font-mono text-[11px] uppercase tracking-wider ${PORTAL_ROLE.secondary}`}>
                 Fee Balance Due
               </p>
-              <p
-                className={`font-serif text-2xl font-medium tabular-nums ${
-                  feeSummary.totalOutstandingBdt > 0
-                    ? 'text-amber-800 dark:text-amber-300'
-                    : 'text-emerald-800 dark:text-emerald-300'
-                }`}
-              >
+              <p className={`font-serif text-2xl font-medium ${PORTAL_ROLE.heading} tabular-nums`}>
                 BDT {feeSummary.totalOutstandingBdt.toLocaleString('en-US')}
               </p>
               <p className="text-[11px] flex items-center gap-1.5 font-medium">
                 {feeSummary.totalOutstandingBdt > 0 ? (
                   <>
-                    <AlertCircle className="w-3.5 h-3.5 text-amber-700 dark:text-amber-400 shrink-0" />
-                    <span className="text-amber-800 dark:text-amber-300 tabular-nums">
+                    <AlertCircle className={`w-3.5 h-3.5 ${PORTAL_ROLE.iconWarning} shrink-0`} />
+                    <span className={`${PORTAL_ROLE.body} tabular-nums`}>
                       {feeSummary.pendingCount} pending item(s)
                     </span>
                   </>
                 ) : (
                   <>
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400 shrink-0" />
-                    <span className="text-emerald-800 dark:text-emerald-300">All university dues cleared</span>
+                    <CheckCircle2 className={`w-3.5 h-3.5 ${PORTAL_ROLE.iconBrand} shrink-0`} />
+                    <span className={PORTAL_ROLE.body}>All university dues cleared</span>
                   </>
                 )}
               </p>
             </div>
 
             <div className="p-4 space-y-1">
-              <p className="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-zinc-400">
+              <p className={`font-mono text-[11px] uppercase tracking-wider ${PORTAL_ROLE.secondary}`}>
                 Settled Fees
               </p>
-              <p className="font-serif text-2xl font-medium text-slate-950 dark:text-zinc-100 tabular-nums">
+              <p className={`font-serif text-2xl font-medium ${PORTAL_ROLE.heading} tabular-nums`}>
                 BDT {feeSummary.totalSettledBdt.toLocaleString('en-US')}
               </p>
-              <p className="font-mono text-[11px] text-slate-600 dark:text-zinc-400 tabular-nums">
+              <p className={`font-mono text-[11px] ${PORTAL_ROLE.secondary} tabular-nums`}>
                 {studentPaymentReceipts.length} verified receipt(s) ·{' '}
                 {studentProfile?.hallName || user?.hallAffiliation || 'Hall'}
               </p>
             </div>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-stone-200 dark:divide-zinc-800 rounded-lg border border-stone-200 dark:border-zinc-800 card-surface-gradient-alt overflow-hidden">
+          <div
+            className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x ${PORTAL_ROLE.dividerSubtle} rounded-lg ${PORTAL_ROLE.cardSubtle} overflow-hidden`}
+          >
             <div className="p-4 space-y-1">
-              <p className="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-zinc-400">
+              <p className={`font-mono text-[11px] uppercase tracking-wider ${PORTAL_ROLE.secondary}`}>
                 Grading Standard
               </p>
-              <p className="font-serif text-2xl font-medium text-slate-950 dark:text-zinc-100 tabular-nums">
-                4.00 <span className="text-xs font-sans font-normal text-slate-600 dark:text-zinc-400">CGPA scale</span>
+              <p className={`font-serif text-2xl font-medium ${PORTAL_ROLE.heading} tabular-nums`}>
+                4.00 <span className={`text-xs font-sans font-normal ${PORTAL_ROLE.secondary}`}>CGPA scale</span>
               </p>
-              <p className="text-[11px] text-slate-600 dark:text-zinc-400">
+              <p className={`text-[11px] ${PORTAL_ROLE.secondary}`}>
                 PUST Academic Ordinance · OBE
               </p>
             </div>
 
             <div className="p-4 space-y-1">
-              <p className="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-zinc-400">
+              <p className={`font-mono text-[11px] uppercase tracking-wider ${PORTAL_ROLE.secondary}`}>
                 Academic Week
               </p>
-              <p className="font-serif text-2xl font-medium text-slate-950 dark:text-zinc-100">Sun – Thu</p>
-              <p className="font-mono text-[11px] text-slate-600 dark:text-zinc-400 tabular-nums">
+              <p className={`font-serif text-2xl font-medium ${PORTAL_ROLE.heading}`}>Sun – Thu</p>
+              <p className={`font-mono text-[11px] ${PORTAL_ROLE.secondary} tabular-nums`}>
                 09:00 – 17:00 · {departments.length} departments
               </p>
             </div>
 
             <div className="p-4 space-y-1">
-              <p className="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-zinc-400">
+              <p className={`font-mono text-[11px] uppercase tracking-wider ${PORTAL_ROLE.secondary}`}>
                 Exam &amp; Cert Fees
               </p>
-              <p className="font-serif text-2xl font-medium text-slate-950 dark:text-zinc-100 tabular-nums">
+              <p className={`font-serif text-2xl font-medium ${PORTAL_ROLE.heading} tabular-nums`}>
                 BDT {defaultExamFeeBdt} / {certificateFeeBdt}
               </p>
-              <p className="text-[11px] text-slate-600 dark:text-zinc-400">
+              <p className={`text-[11px] ${PORTAL_ROLE.secondary}`}>
                 Exam form · Provisional certificate
               </p>
             </div>
 
             <div className="p-4 space-y-1">
-              <p className="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-zinc-400">
+              <p className={`font-mono text-[11px] uppercase tracking-wider ${PORTAL_ROLE.secondary}`}>
                 Personal Records
               </p>
-              <p className="font-serif text-lg font-medium text-slate-950 dark:text-zinc-100 flex items-center gap-1.5 pt-1">
-                <Lock className="w-4 h-4 text-pust-800 dark:text-amber-300 shrink-0" />
+              <p className={`font-serif text-lg font-medium ${PORTAL_ROLE.heading} flex items-center gap-1.5 pt-1`}>
+                <Lock className={`w-4 h-4 ${PORTAL_ROLE.iconWarning} shrink-0`} />
                 <span>Sign In Required</span>
               </p>
-              <p className="text-[11px] text-slate-600 dark:text-zinc-400">
+              <p className={`text-[11px] ${PORTAL_ROLE.secondary}`}>
                 Protects grades, admit &amp; fee receipts
               </p>
             </div>
@@ -435,21 +438,23 @@ export function StudentDashboardSection({
         {/* Card 1: Academic Progress */}
         <article
           aria-labelledby="card-academic-progress"
-          className="xl:col-span-7 portal-surface-gradient rounded-lg border border-stone-200 dark:border-zinc-800 shadow-2xs overflow-hidden"
+          className={`xl:col-span-7 ${PORTAL_ROLE.card} rounded-lg shadow-2xs overflow-hidden`}
         >
-          <div className="px-5 sm:px-6 py-4 card-surface-gradient-alt border-b border-stone-200 dark:border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div
+            className={`px-5 sm:px-6 py-4 ${PORTAL_ROLE.cardSubtle} border-x-0 border-t-0 flex flex-col sm:flex-row sm:items-center justify-between gap-3`}
+          >
             <div className="flex items-start sm:items-center gap-3 min-w-0">
-              <div className="w-9 h-9 rounded-lg grad-surface-violet border flex items-center justify-center shrink-0">
-                <GraduationCap className="w-4.5 h-4.5 text-violet-700 dark:text-violet-300" />
+              <div className={`w-9 h-9 rounded-lg ${PORTAL_ROLE.badgeHonor} flex items-center justify-center shrink-0`}>
+                <GraduationCap className="w-4.5 h-4.5" />
               </div>
               <div className="min-w-0">
                 <h3
                   id="card-academic-progress"
-                  className="font-serif text-lg font-medium text-slate-950 dark:text-zinc-100 leading-snug"
+                  className={`font-serif text-lg font-medium ${PORTAL_ROLE.heading} leading-snug`}
                 >
                   Academic Progress
                 </h3>
-                <p className="text-xs text-slate-600 dark:text-zinc-400">
+                <p className={`text-xs ${PORTAL_ROLE.secondary}`}>
                   {isStudent
                     ? 'Historical semester GPA chart, course marks, and promotion standing'
                     : 'Sample GPA trajectory and official PUST Outcome-Based grading scale'}
@@ -459,14 +464,12 @@ export function StudentDashboardSection({
 
             <div className="flex flex-wrap items-center gap-2 shrink-0">
               {isStudent && resultsSummary.sortedResults.length > 1 && (
-                <div className="inline-flex items-center gap-1 p-1 rounded-lg card-surface-gradient-alt border border-stone-200 dark:border-zinc-700 overflow-x-auto">
+                <div className={`inline-flex items-center gap-1 p-1 rounded-lg ${PORTAL_ROLE.tabBar} overflow-x-auto`}>
                   <button
                     type="button"
                     onClick={() => setSelectedSemester('all')}
-                    className={`px-2.5 py-1 rounded-md text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                      selectedSemester === 'all'
-                        ? 'btn-primary-sheen text-white'
-                        : 'text-slate-600 dark:text-zinc-300 hover:text-slate-950 dark:hover:text-white'
+                    className={`px-2.5 py-1 rounded-md text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer ${
+                      selectedSemester === 'all' ? PORTAL_ROLE.tabActive : PORTAL_ROLE.tab
                     }`}
                   >
                     All Terms
@@ -476,10 +479,8 @@ export function StudentDashboardSection({
                       key={point.semester}
                       type="button"
                       onClick={() => setSelectedSemester(point.semester)}
-                      className={`px-2.5 py-1 rounded-md font-mono text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer tabular-nums ${
-                        selectedSemester === point.semester
-                          ? 'btn-primary-sheen text-white'
-                          : 'text-slate-600 dark:text-zinc-300 hover:text-slate-950 dark:hover:text-white'
+                      className={`px-2.5 py-1 rounded-md font-mono text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer tabular-nums ${
+                        selectedSemester === point.semester ? PORTAL_ROLE.tabActive : PORTAL_ROLE.tab
                       }`}
                     >
                       {point.label}
@@ -492,9 +493,9 @@ export function StudentDashboardSection({
                 <button
                   type="button"
                   onClick={() => onSelectTab('exams')}
-                  className="h-8 inline-flex items-center gap-1.5 px-3 rounded-lg border border-stone-300 dark:border-zinc-700 portal-surface-gradient text-xs font-semibold text-slate-800 dark:text-zinc-200 hover:border-pust-700 dark:hover:border-amber-400 hover:text-pust-800 dark:hover:text-amber-300 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  className={`h-8 inline-flex items-center gap-1.5 px-3 rounded-lg ${PORTAL_ROLE.btnOutline} text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer`}
                 >
-                  <FileCheck2 className="w-3.5 h-3.5 text-violet-700 dark:text-violet-300" />
+                  <FileCheck2 className={`w-3.5 h-3.5 ${PORTAL_ROLE.iconHonor}`} />
                   <span>Transcript</span>
                 </button>
               )}
@@ -523,50 +524,50 @@ export function StudentDashboardSection({
                       return (
                         <div
                           key={result.id}
-                          className="rounded-lg border border-stone-200 dark:border-zinc-800 portal-surface-gradient overflow-hidden"
+                          className={`rounded-lg ${PORTAL_ROLE.card} overflow-hidden`}
                         >
-                          <div className="px-4 py-3 card-surface-gradient-alt border-b border-stone-200 dark:border-zinc-800 flex flex-wrap items-center justify-between gap-3">
+                          <div
+                            className={`px-4 py-3 ${PORTAL_ROLE.cardSubtle} border-x-0 border-t-0 flex flex-wrap items-center justify-between gap-3`}
+                          >
                             <div className="space-y-0.5">
-                              <p className="text-sm font-semibold text-slate-950 dark:text-zinc-100 tabular-nums">
+                              <p className={`text-sm font-semibold ${PORTAL_ROLE.heading} tabular-nums`}>
                                 Semester {result.semester} · {result.departmentCode} ({result.session})
                               </p>
-                              <p className="font-mono text-[11px] text-slate-500 dark:text-zinc-400 tabular-nums">
+                              <p className={`font-mono text-[11px] ${PORTAL_ROLE.secondary} tabular-nums`}>
                                 {result.courses.length} courses · {termCredits.toFixed(1)} credits ·
                                 Published {result.publishedAt}
                               </p>
                             </div>
                             <div className="flex flex-wrap items-center gap-4 text-xs">
                               <div className="text-right">
-                                <span className="font-mono text-[10px] uppercase tracking-wider text-slate-500 dark:text-zinc-400 block">
+                                <span
+                                  className={`font-mono text-[10px] uppercase tracking-wider ${PORTAL_ROLE.secondary} block`}
+                                >
                                   Term SGPA
                                 </span>
-                                <span className="font-mono text-base font-bold text-violet-700 dark:text-violet-300 tabular-nums">
+                                <span className={`font-mono text-base font-bold ${PORTAL_ROLE.heading} tabular-nums`}>
                                   {result.sgpa.toFixed(2)}
                                 </span>
                               </div>
-                              <div className="flex items-center gap-1.5 font-medium">
+                              <span
+                                className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-xs font-semibold ${
+                                  isProbation ? PORTAL_ROLE.badgeWarning : PORTAL_ROLE.badgeTint
+                                }`}
+                              >
                                 {isProbation ? (
-                                  <AlertCircle className="w-4 h-4 text-amber-700 dark:text-amber-400 shrink-0" />
+                                  <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                                 ) : (
-                                  <CheckCircle2 className="w-4 h-4 text-emerald-700 dark:text-emerald-400 shrink-0" />
+                                  <CheckCircle2 className={`w-3.5 h-3.5 ${PORTAL_ROLE.iconBrand} shrink-0`} />
                                 )}
-                                <span
-                                  className={
-                                    isProbation
-                                      ? 'text-amber-800 dark:text-amber-300'
-                                      : 'text-emerald-800 dark:text-emerald-300'
-                                  }
-                                >
-                                  {result.promotionStatus}
-                                </span>
-                              </div>
+                                <span>{result.promotionStatus}</span>
+                              </span>
                             </div>
                           </div>
 
                           <div className="overflow-x-auto">
                             <table className="w-full text-left border-collapse text-xs">
                               <thead>
-                                <tr className="border-b border-stone-200 dark:border-zinc-800 text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-zinc-400 card-surface-gradient-alt">
+                                <tr className={`font-mono text-[11px] uppercase tracking-wider ${PORTAL_ROLE.tableHead}`}>
                                   <th className="py-2.5 px-4 font-semibold">Code</th>
                                   <th className="py-2.5 px-4 font-semibold">Course Title</th>
                                   <th className="py-2.5 px-4 font-semibold text-right">Cr</th>
@@ -575,26 +576,33 @@ export function StudentDashboardSection({
                                   <th className="py-2.5 px-4 font-semibold text-right">GP</th>
                                 </tr>
                               </thead>
-                              <tbody className="divide-y divide-stone-200 dark:divide-zinc-800">
+                              <tbody className={`divide-y ${PORTAL_ROLE.dividerSubtle}`}>
                                 {result.courses.map((course) => (
-                                  <tr
-                                    key={`${result.id}-${course.code}`}
-                                    className="hover:bg-amber-50/40 dark:hover:bg-zinc-800/50 transition-colors"
-                                  >
-                                    <td className="py-2.5 px-4 font-mono font-semibold text-pust-800 dark:text-amber-300 whitespace-nowrap tabular-nums">
+                                  <tr key={`${result.id}-${course.code}`} className={PORTAL_ROLE.row}>
+                                    <td
+                                      className={`py-2.5 px-4 font-mono font-semibold ${PORTAL_ROLE.heading} whitespace-nowrap tabular-nums`}
+                                    >
                                       {course.code}
                                     </td>
-                                    <td className="py-2.5 px-4 text-slate-800 dark:text-zinc-200">{course.title}</td>
-                                    <td className="py-2.5 px-4 font-mono text-right text-slate-700 dark:text-zinc-300 tabular-nums">
+                                    <td className={`py-2.5 px-4 ${PORTAL_ROLE.body}`}>{course.title}</td>
+                                    <td
+                                      className={`py-2.5 px-4 font-mono text-right ${PORTAL_ROLE.body} tabular-nums`}
+                                    >
                                       {course.credits.toFixed(1)}
                                     </td>
-                                    <td className="py-2.5 px-4 font-mono text-right text-slate-700 dark:text-zinc-300 tabular-nums">
+                                    <td
+                                      className={`py-2.5 px-4 font-mono text-right ${PORTAL_ROLE.body} tabular-nums`}
+                                    >
                                       {course.marks}
                                     </td>
-                                    <td className="py-2.5 px-4 font-mono text-right font-semibold text-slate-950 dark:text-zinc-100">
+                                    <td
+                                      className={`py-2.5 px-4 font-mono text-right font-semibold ${PORTAL_ROLE.heading}`}
+                                    >
                                       {course.letterGrade}
                                     </td>
-                                    <td className="py-2.5 px-4 font-mono text-right font-semibold text-pust-800 dark:text-amber-300 tabular-nums">
+                                    <td
+                                      className={`py-2.5 px-4 font-mono text-right font-semibold ${PORTAL_ROLE.heading} tabular-nums`}
+                                    >
                                       {course.gradePoint.toFixed(2)}
                                     </td>
                                   </tr>
@@ -607,12 +615,14 @@ export function StudentDashboardSection({
                     })}
                   </div>
                 ) : (
-                  <div className="rounded-lg border border-stone-200 dark:border-zinc-800 card-surface-gradient-alt p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div
+                    className={`rounded-lg ${PORTAL_ROLE.cardSubtle} p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4`}
+                  >
                     <div className="space-y-1">
-                      <p className="text-sm font-semibold text-slate-900 dark:text-zinc-100">
+                      <p className={`text-sm font-semibold ${PORTAL_ROLE.heading}`}>
                         No published semester results yet
                       </p>
-                      <p className="text-xs text-slate-600 dark:text-zinc-400">
+                      <p className={`text-xs ${PORTAL_ROLE.secondary}`}>
                         Published course grades for student ID {user?.academicId} will appear here once finalized by the Exam Committee.
                       </p>
                     </div>
@@ -620,7 +630,7 @@ export function StudentDashboardSection({
                       <button
                         type="button"
                         onClick={() => onSelectTab('exams')}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg btn-primary-sheen text-white text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer"
+                        className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg ${PORTAL_ROLE.btnPrimary} text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer`}
                       >
                         <span>Open Exams &amp; Results</span>
                         <ArrowRight className="w-3.5 h-3.5" />
@@ -638,29 +648,31 @@ export function StudentDashboardSection({
                 />
 
                 {gradingScale.length > 0 && (
-                  <div className="overflow-x-auto rounded-lg border border-stone-200 dark:border-zinc-800">
+                  <div className={`overflow-x-auto rounded-lg ${PORTAL_ROLE.card}`}>
                     <table className="w-full text-left border-collapse text-xs">
                       <thead>
-                        <tr className="border-b border-stone-200 dark:border-zinc-800 card-surface-gradient-alt font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-zinc-400">
+                        <tr className={`font-mono text-[11px] uppercase tracking-wider ${PORTAL_ROLE.tableHead}`}>
                           <th className="py-2.5 px-4 font-semibold">Numerical Range</th>
                           <th className="py-2.5 px-4 font-semibold">Letter Grade</th>
                           <th className="py-2.5 px-4 font-semibold">Grade Point</th>
                           <th className="py-2.5 px-4 font-semibold">Standing</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-stone-200 dark:divide-zinc-800">
+                      <tbody className={`divide-y ${PORTAL_ROLE.dividerSubtle}`}>
                         {gradingScale.slice(0, 6).map((row) => (
-                          <tr key={row.letter} className="hover:bg-amber-50/40 dark:hover:bg-zinc-800/50">
-                            <td className="py-2 px-4 font-mono text-slate-800 dark:text-zinc-200 tabular-nums">
+                          <tr key={row.letter} className={PORTAL_ROLE.row}>
+                            <td className={`py-2 px-4 font-mono ${PORTAL_ROLE.body} tabular-nums`}>
                               {row.range}
                             </td>
-                            <td className="py-2 px-4 font-mono font-semibold text-pust-800 dark:text-amber-300">
+                            <td className={`py-2 px-4 font-mono font-semibold ${PORTAL_ROLE.heading}`}>
                               {row.letter}
                             </td>
-                            <td className="py-2 px-4 font-mono font-semibold text-slate-950 dark:text-zinc-100 tabular-nums">
+                            <td
+                              className={`py-2 px-4 font-mono font-semibold ${PORTAL_ROLE.heading} tabular-nums`}
+                            >
                               {row.gp}
                             </td>
-                            <td className="py-2 px-4 text-slate-600 dark:text-zinc-400">{row.remarks}</td>
+                            <td className={`py-2 px-4 ${PORTAL_ROLE.secondary}`}>{row.remarks}</td>
                           </tr>
                         ))}
                       </tbody>
@@ -668,9 +680,11 @@ export function StudentDashboardSection({
                   </div>
                 )}
 
-                <div className="rounded-lg border border-stone-200 dark:border-zinc-800 card-surface-gradient-alt px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
-                  <span className="text-slate-700 dark:text-zinc-300 flex items-center gap-2">
-                    <Lock className="w-3.5 h-3.5 text-amber-700 dark:text-amber-300 shrink-0" />
+                <div
+                  className={`rounded-lg ${PORTAL_ROLE.cardSubtle} px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs`}
+                >
+                  <span className={`${PORTAL_ROLE.body} flex items-center gap-2`}>
+                    <Lock className={`w-3.5 h-3.5 ${PORTAL_ROLE.iconWarning} shrink-0`} />
                     <span>
                       Sign in with a student account to plot your semester GPA chart and course marks.
                     </span>
@@ -679,7 +693,7 @@ export function StudentDashboardSection({
                     <button
                       type="button"
                       onClick={onFocusSignIn}
-                      className="font-semibold text-pust-800 dark:text-amber-300 hover:underline whitespace-nowrap shrink-0 cursor-pointer"
+                      className={`font-semibold ${PORTAL_ROLE.link} whitespace-nowrap shrink-0 cursor-pointer`}
                     >
                       Sign In Above →
                     </button>
@@ -693,21 +707,23 @@ export function StudentDashboardSection({
         {/* Card 2: Finance */}
         <article
           aria-labelledby="card-student-finance"
-          className="xl:col-span-5 portal-surface-gradient rounded-lg border border-stone-200 dark:border-zinc-800 shadow-2xs overflow-hidden"
+          className={`xl:col-span-5 ${PORTAL_ROLE.card} rounded-lg shadow-2xs overflow-hidden`}
         >
-          <div className="px-5 sm:px-6 py-4 card-surface-gradient-alt border-b border-stone-200 dark:border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div
+            className={`px-5 sm:px-6 py-4 ${PORTAL_ROLE.cardSubtle} border-x-0 border-t-0 flex flex-col sm:flex-row sm:items-center justify-between gap-3`}
+          >
             <div className="flex items-start sm:items-center gap-3 min-w-0">
-              <div className="w-9 h-9 rounded-lg grad-surface-amber border flex items-center justify-center shrink-0">
-                <Wallet className="w-4.5 h-4.5 text-amber-700 dark:text-amber-300" />
+              <div className={`w-9 h-9 rounded-lg ${PORTAL_ROLE.badgeWarning} flex items-center justify-center shrink-0`}>
+                <Wallet className="w-4.5 h-4.5" />
               </div>
               <div className="min-w-0">
                 <h3
                   id="card-student-finance"
-                  className="font-serif text-lg font-medium text-slate-950 dark:text-zinc-100 leading-snug"
+                  className={`font-serif text-lg font-medium ${PORTAL_ROLE.heading} leading-snug`}
                 >
                   Finance
                 </h3>
-                <p className="text-xs text-slate-600 dark:text-zinc-400">
+                <p className={`text-xs ${PORTAL_ROLE.secondary}`}>
                   {isStudent
                     ? 'Hall dues, exam form fees, certificates & verified receipts'
                     : 'Examination, certificate & payment gateway schedule'}
@@ -716,7 +732,7 @@ export function StudentDashboardSection({
             </div>
 
             {isStudent && (
-              <div className="inline-flex items-center gap-1 p-1 rounded-lg card-surface-gradient-alt border border-stone-200 dark:border-zinc-700 shrink-0 self-start sm:self-auto">
+              <div className={`inline-flex items-center gap-1 p-1 rounded-lg ${PORTAL_ROLE.tabBar} shrink-0 self-start sm:self-auto`}>
                 {(
                   [
                     { id: 'all', label: `All (${feeSummary.items.length})` },
@@ -728,10 +744,8 @@ export function StudentDashboardSection({
                     key={tab.id}
                     type="button"
                     onClick={() => setFeeFilter(tab.id)}
-                    className={`px-2.5 py-1 rounded-md text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer tabular-nums ${
-                      feeFilter === tab.id
-                        ? 'btn-primary-sheen text-white'
-                        : 'text-slate-600 dark:text-zinc-300 hover:text-slate-950 dark:hover:text-white'
+                    className={`px-2.5 py-1 rounded-md text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer tabular-nums ${
+                      feeFilter === tab.id ? PORTAL_ROLE.tabActive : PORTAL_ROLE.tab
                     }`}
                   >
                     {tab.label}
@@ -745,26 +759,22 @@ export function StudentDashboardSection({
             {isStudent ? (
               <>
                 {/* Compact Balance Breakdown */}
-                <div className="grid grid-cols-2 divide-x divide-stone-200 dark:divide-zinc-800 rounded-lg border border-stone-200 dark:border-zinc-800 card-surface-gradient-alt">
+                <div
+                  className={`grid grid-cols-2 divide-x ${PORTAL_ROLE.dividerSubtle} rounded-lg ${PORTAL_ROLE.cardSubtle}`}
+                >
                   <div className="p-3.5 space-y-0.5">
-                    <p className="font-mono text-[10px] uppercase tracking-wider text-slate-500 dark:text-zinc-400">
+                    <p className={`font-mono text-[10px] uppercase tracking-wider ${PORTAL_ROLE.secondary}`}>
                       Outstanding Due
                     </p>
-                    <p
-                      className={`font-mono text-base font-bold tabular-nums ${
-                        feeSummary.totalOutstandingBdt > 0
-                          ? 'text-amber-800 dark:text-amber-300'
-                          : 'text-emerald-800 dark:text-emerald-300'
-                      }`}
-                    >
+                    <p className={`font-mono text-base font-bold ${PORTAL_ROLE.heading} tabular-nums`}>
                       BDT {feeSummary.totalOutstandingBdt.toLocaleString('en-US')}
                     </p>
                   </div>
                   <div className="p-3.5 space-y-0.5">
-                    <p className="font-mono text-[10px] uppercase tracking-wider text-slate-500 dark:text-zinc-400">
+                    <p className={`font-mono text-[10px] uppercase tracking-wider ${PORTAL_ROLE.secondary}`}>
                       Settled Total
                     </p>
-                    <p className="font-mono text-base font-bold text-slate-950 dark:text-zinc-100 tabular-nums">
+                    <p className={`font-mono text-base font-bold ${PORTAL_ROLE.heading} tabular-nums`}>
                       BDT {feeSummary.totalSettledBdt.toLocaleString('en-US')}
                     </p>
                   </div>
@@ -773,10 +783,10 @@ export function StudentDashboardSection({
                 {feeSummary.hallClearanceBlocked && (
                   <div
                     role="status"
-                    className="rounded-lg border grad-surface-amber p-3.5 space-y-2.5 text-xs text-amber-950 dark:text-amber-200"
+                    className={`rounded-lg ${PORTAL_ROLE.calloutWarning} p-3.5 space-y-2.5 text-xs`}
                   >
                     <div className="flex items-start gap-2">
-                      <AlertCircle className="w-4 h-4 text-amber-700 dark:text-amber-400 shrink-0 mt-0.5" />
+                      <AlertCircle className={`w-4 h-4 ${PORTAL_ROLE.iconWarning} shrink-0 mt-0.5`} />
                       <span>
                         Unpaid hall dues temporarily block new semester exam form submissions.
                       </span>
@@ -785,7 +795,7 @@ export function StudentDashboardSection({
                       <button
                         type="button"
                         onClick={() => onSelectTab('halls')}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg card-surface-gradient-alt border border-amber-300 dark:border-amber-700 font-semibold text-amber-950 dark:text-amber-200 hover:opacity-90 whitespace-nowrap shrink-0 cursor-pointer"
+                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg ${PORTAL_ROLE.btnOutline} font-semibold whitespace-nowrap shrink-0 cursor-pointer`}
                       >
                         <Building2 className="w-3.5 h-3.5" />
                         <span>Open Hall Desk</span>
@@ -795,60 +805,57 @@ export function StudentDashboardSection({
                 )}
 
                 {filteredFeeItems.length > 0 ? (
-                  <div className="divide-y divide-stone-200 dark:divide-zinc-800 rounded-lg border border-stone-200 dark:border-zinc-800 overflow-hidden">
+                  <div className={`divide-y ${PORTAL_ROLE.dividerSubtle} rounded-lg ${PORTAL_ROLE.card} overflow-hidden`}>
                     {filteredFeeItems.map((item) => {
                       const isDue = item.status === 'due';
                       const isSubmitted = item.status === 'submitted';
 
                       return (
-                        <div
-                          key={item.id}
-                          className="p-4 space-y-3 hover:bg-amber-50/40 dark:hover:bg-zinc-800/50 transition-colors"
-                        >
+                        <div key={item.id} className={`p-4 space-y-3 ${PORTAL_ROLE.row}`}>
                           <div className="flex items-start justify-between gap-3">
                             <div className="min-w-0 space-y-0.5">
-                              <p className="font-mono text-[11px] text-slate-500 dark:text-zinc-400 tabular-nums truncate">
+                              <p className={`font-mono text-[11px] ${PORTAL_ROLE.secondary} tabular-nums truncate`}>
                                 {item.category}
                                 {item.referenceNo ? ` · ${item.referenceNo}` : ''}
                               </p>
-                              <p className="text-sm font-semibold text-slate-950 dark:text-zinc-100 leading-snug">
+                              <p className={`text-sm font-semibold ${PORTAL_ROLE.heading} leading-snug`}>
                                 {item.title}
                               </p>
-                              <p className="text-xs text-slate-600 dark:text-zinc-400">{item.subtitle}</p>
+                              <p className={`text-xs ${PORTAL_ROLE.secondary}`}>{item.subtitle}</p>
                             </div>
-                            <p className="font-mono text-sm font-bold text-slate-950 dark:text-zinc-100 tabular-nums whitespace-nowrap shrink-0">
+                            <p className={`font-mono text-sm font-bold ${PORTAL_ROLE.heading} tabular-nums whitespace-nowrap shrink-0`}>
                               BDT {item.amountBdt.toLocaleString('en-US')}
                             </p>
                           </div>
 
                           <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-                            <p className="text-xs font-medium flex items-center gap-1.5">
+                            <span
+                              className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-xs font-semibold ${
+                                isDue
+                                  ? PORTAL_ROLE.badgeUrgent
+                                  : isSubmitted
+                                    ? PORTAL_ROLE.badgeWarning
+                                    : PORTAL_ROLE.badgeTint
+                              }`}
+                            >
                               {isDue ? (
-                                <>
-                                  <AlertCircle className="w-3.5 h-3.5 text-amber-700 dark:text-amber-400 shrink-0" />
-                                  <span className="text-amber-800 dark:text-amber-300">{item.statusLabel}</span>
-                                </>
+                                <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                               ) : isSubmitted ? (
-                                <>
-                                  <Clock className="w-3.5 h-3.5 text-amber-700 dark:text-amber-400 shrink-0" />
-                                  <span className="text-amber-800 dark:text-amber-300">{item.statusLabel}</span>
-                                </>
+                                <Clock className="w-3.5 h-3.5 shrink-0" />
                               ) : (
-                                <>
-                                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400 shrink-0" />
-                                  <span className="text-emerald-800 dark:text-emerald-300">{item.statusLabel}</span>
-                                </>
+                                <CheckCircle2 className={`w-3.5 h-3.5 ${PORTAL_ROLE.iconBrand} shrink-0`} />
                               )}
-                            </p>
+                              <span>{item.statusLabel}</span>
+                            </span>
 
                             <div className="flex items-center gap-2 shrink-0">
                               {item.receipt && onOpenReceipt && (
                                 <button
                                   type="button"
                                   onClick={() => onOpenReceipt(item.receipt!)}
-                                  className="h-7 inline-flex items-center gap-1 px-2.5 rounded-lg border border-stone-300 dark:border-zinc-700 card-surface-gradient-alt text-[11px] font-semibold text-slate-800 dark:text-zinc-200 hover:border-pust-700 dark:hover:border-amber-400 hover:text-pust-800 dark:hover:text-amber-300 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                                  className={`h-7 inline-flex items-center gap-1 px-2.5 rounded-lg ${PORTAL_ROLE.btnNeutral} text-[11px] font-semibold whitespace-nowrap shrink-0 cursor-pointer`}
                                 >
-                                  <Receipt className="w-3 h-3 text-amber-700 dark:text-amber-300" />
+                                  <Receipt className={`w-3 h-3 ${PORTAL_ROLE.iconWarning}`} />
                                   <span>Receipt</span>
                                 </button>
                               )}
@@ -856,10 +863,8 @@ export function StudentDashboardSection({
                                 <button
                                   type="button"
                                   onClick={() => onSelectTab(item.actionTab)}
-                                  className={`h-7 inline-flex items-center gap-1 px-2.5 rounded-lg text-[11px] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                                    isDue
-                                      ? 'btn-primary-sheen text-white'
-                                      : 'border border-stone-300 dark:border-zinc-700 card-surface-gradient-alt text-slate-800 dark:text-zinc-200 hover:border-pust-700 dark:hover:border-amber-400 hover:text-pust-800 dark:hover:text-amber-300'
+                                  className={`h-7 inline-flex items-center gap-1 px-2.5 rounded-lg text-[11px] font-semibold whitespace-nowrap shrink-0 cursor-pointer ${
+                                    isDue ? PORTAL_ROLE.btnPrimary : PORTAL_ROLE.btnOutline
                                   }`}
                                 >
                                   <CreditCard className="w-3 h-3" />
@@ -873,7 +878,7 @@ export function StudentDashboardSection({
                     })}
                   </div>
                 ) : (
-                  <div className="rounded-lg border border-stone-200 dark:border-zinc-800 card-surface-gradient-alt p-4 text-xs text-slate-600 dark:text-zinc-400 space-y-2">
+                  <div className={`rounded-lg ${PORTAL_ROLE.cardSubtle} p-4 text-xs ${PORTAL_ROLE.secondary} space-y-2`}>
                     <p>
                       {feeFilter === 'due'
                         ? 'No pending or unpaid fees found on your ledger.'
@@ -884,14 +889,14 @@ export function StudentDashboardSection({
                         <button
                           type="button"
                           onClick={() => onSelectTab('halls')}
-                          className="font-semibold text-pust-800 dark:text-amber-300 hover:underline whitespace-nowrap cursor-pointer"
+                          className={`font-semibold ${PORTAL_ROLE.link} whitespace-nowrap cursor-pointer`}
                         >
                           Hall Dues →
                         </button>
                         <button
                           type="button"
                           onClick={() => onSelectTab('exams')}
-                          className="font-semibold text-pust-800 dark:text-amber-300 hover:underline whitespace-nowrap cursor-pointer"
+                          className={`font-semibold ${PORTAL_ROLE.link} whitespace-nowrap cursor-pointer`}
                         >
                           Exam Forms →
                         </button>
@@ -902,58 +907,62 @@ export function StudentDashboardSection({
               </>
             ) : (
               <div className="space-y-3">
-                <div className="divide-y divide-stone-200 dark:divide-zinc-800 rounded-lg border border-stone-200 dark:border-zinc-800 card-surface-gradient-alt overflow-hidden">
+                <div
+                  className={`divide-y ${PORTAL_ROLE.dividerSubtle} rounded-lg ${PORTAL_ROLE.cardSubtle} overflow-hidden`}
+                >
                   <div className="p-4 flex items-start justify-between gap-3">
                     <div className="space-y-0.5">
-                      <p className="font-mono text-[10px] uppercase tracking-wider text-slate-500 dark:text-zinc-400">
+                      <p className={`font-mono text-[10px] uppercase tracking-wider ${PORTAL_ROLE.secondary}`}>
                         Semester Exam Form Fee
                       </p>
-                      <p className="text-xs text-slate-600 dark:text-zinc-400">
+                      <p className={`text-xs ${PORTAL_ROLE.secondary}`}>
                         Required per semester exam registration with hall clearance check.
                       </p>
                     </div>
-                    <p className="font-mono text-sm font-bold text-slate-950 dark:text-zinc-100 tabular-nums whitespace-nowrap shrink-0">
+                    <p className={`font-mono text-sm font-bold ${PORTAL_ROLE.heading} tabular-nums whitespace-nowrap shrink-0`}>
                       BDT {defaultExamFeeBdt.toLocaleString('en-US')}
                     </p>
                   </div>
 
                   <div className="p-4 flex items-start justify-between gap-3">
                     <div className="space-y-0.5">
-                      <p className="font-mono text-[10px] uppercase tracking-wider text-slate-500 dark:text-zinc-400">
+                      <p className={`font-mono text-[10px] uppercase tracking-wider ${PORTAL_ROLE.secondary}`}>
                         Certificate &amp; Transcript
                       </p>
-                      <p className="text-xs text-slate-600 dark:text-zinc-400">
+                      <p className={`text-xs ${PORTAL_ROLE.secondary}`}>
                         Includes 4-office digital clearance &amp; QR-verified temporary issuance.
                       </p>
                     </div>
-                    <p className="font-mono text-sm font-bold text-slate-950 dark:text-zinc-100 tabular-nums whitespace-nowrap shrink-0">
+                    <p className={`font-mono text-sm font-bold ${PORTAL_ROLE.heading} tabular-nums whitespace-nowrap shrink-0`}>
                       BDT {certificateFeeBdt.toLocaleString('en-US')}
                     </p>
                   </div>
 
                   <div className="p-4 space-y-0.5">
-                    <p className="font-mono text-[10px] uppercase tracking-wider text-slate-500 dark:text-zinc-400">
+                    <p className={`font-mono text-[10px] uppercase tracking-wider ${PORTAL_ROLE.secondary}`}>
                       Authorized Payment Gateways
                     </p>
-                    <p className="text-sm font-semibold text-slate-950 dark:text-zinc-100">
+                    <p className={`text-sm font-semibold ${PORTAL_ROLE.heading}`}>
                       Sonali eSheba · bKash · Nagad
                     </p>
-                    <p className="text-xs text-slate-600 dark:text-zinc-400">
+                    <p className={`text-xs ${PORTAL_ROLE.secondary}`}>
                       Instant verified digital payment receipts issued to your ledger.
                     </p>
                   </div>
                 </div>
 
-                <div className="rounded-lg border border-stone-200 dark:border-zinc-800 card-surface-gradient-alt px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
-                  <span className="text-slate-700 dark:text-zinc-300 flex items-center gap-2">
-                    <Lock className="w-3.5 h-3.5 text-amber-700 dark:text-amber-300 shrink-0" />
+                <div
+                  className={`rounded-lg ${PORTAL_ROLE.cardSubtle} px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs`}
+                >
+                  <span className={`${PORTAL_ROLE.body} flex items-center gap-2`}>
+                    <Lock className={`w-3.5 h-3.5 ${PORTAL_ROLE.iconWarning} shrink-0`} />
                     <span>Sign in to settle dues and download receipts.</span>
                   </span>
                   {onFocusSignIn && (
                     <button
                       type="button"
                       onClick={onFocusSignIn}
-                      className="font-semibold text-pust-800 dark:text-amber-300 hover:underline whitespace-nowrap shrink-0 cursor-pointer"
+                      className={`font-semibold ${PORTAL_ROLE.link} whitespace-nowrap shrink-0 cursor-pointer`}
                     >
                       Sign In Above →
                     </button>
@@ -967,21 +976,23 @@ export function StudentDashboardSection({
         {/* Card 3: Course History */}
         <article
           aria-labelledby="card-course-history"
-          className="xl:col-span-12 portal-surface-gradient rounded-lg border border-stone-200 dark:border-zinc-800 shadow-2xs overflow-hidden"
+          className={`xl:col-span-12 ${PORTAL_ROLE.card} rounded-lg shadow-2xs overflow-hidden`}
         >
-          <div className="px-5 sm:px-6 py-4 card-surface-gradient-alt border-b border-stone-200 dark:border-zinc-800 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div
+            className={`px-5 sm:px-6 py-4 ${PORTAL_ROLE.cardSubtle} border-x-0 border-t-0 flex flex-col lg:flex-row lg:items-center justify-between gap-3`}
+          >
             <div className="flex items-start sm:items-center gap-3">
-              <div className="w-9 h-9 rounded-lg grad-surface-orange border flex items-center justify-center shrink-0">
-                <BookOpen className="w-4.5 h-4.5 text-orange-700 dark:text-orange-300" />
+              <div className={`w-9 h-9 rounded-lg ${PORTAL_ROLE.badgeUrgent} flex items-center justify-center shrink-0`}>
+                <BookOpen className="w-4.5 h-4.5" />
               </div>
               <div>
                 <h3
                   id="card-course-history"
-                  className="font-serif text-lg font-medium text-slate-950 dark:text-zinc-100 leading-snug"
+                  className={`font-serif text-lg font-medium ${PORTAL_ROLE.heading} leading-snug`}
                 >
                   Course History
                 </h3>
-                <p className="text-xs text-slate-600 dark:text-zinc-400">
+                <p className={`text-xs ${PORTAL_ROLE.secondary}`}>
                   {isStudent
                     ? 'Current semester enrollments and previously completed courses from your university transcript'
                     : `Sample ${activePreviewDeptCode} departmental courses · Sign in to load completed grades and active enrollments`}
@@ -990,7 +1001,7 @@ export function StudentDashboardSection({
             </div>
 
             {isStudent && (
-              <div className="inline-flex items-center gap-1 p-1 rounded-lg card-surface-gradient-alt border border-stone-200 dark:border-zinc-700 shrink-0 self-start lg:self-auto">
+              <div className={`inline-flex items-center gap-1 p-1 rounded-lg ${PORTAL_ROLE.tabBar} shrink-0 self-start lg:self-auto`}>
                 {(
                   [
                     {
@@ -1011,10 +1022,8 @@ export function StudentDashboardSection({
                     key={tab.id}
                     type="button"
                     onClick={() => setCourseHistoryFilter(tab.id)}
-                    className={`px-2.5 py-1 rounded-md text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer tabular-nums ${
-                      courseHistoryFilter === tab.id
-                        ? 'btn-primary-sheen text-white'
-                        : 'text-slate-600 dark:text-zinc-300 hover:text-slate-950 dark:hover:text-white'
+                    className={`px-2.5 py-1 rounded-md text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer tabular-nums ${
+                      courseHistoryFilter === tab.id ? PORTAL_ROLE.tabActive : PORTAL_ROLE.tab
                     }`}
                   >
                     {tab.label}
@@ -1028,30 +1037,32 @@ export function StudentDashboardSection({
             {isStudent ? (
               <>
                 {/* Credit & Course Count Strip */}
-                <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-stone-200 dark:divide-zinc-800 rounded-lg border border-stone-200 dark:border-zinc-800 card-surface-gradient-alt">
+                <div
+                  className={`grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x ${PORTAL_ROLE.dividerSubtle} rounded-lg ${PORTAL_ROLE.cardSubtle}`}
+                >
                   <div className="p-3.5 space-y-0.5">
-                    <p className="font-mono text-[10px] uppercase tracking-wider text-slate-500 dark:text-zinc-400">
+                    <p className={`font-mono text-[10px] uppercase tracking-wider ${PORTAL_ROLE.secondary}`}>
                       Current Enrollments
                     </p>
-                    <p className="font-mono text-sm font-bold text-slate-950 dark:text-zinc-100 tabular-nums">
+                    <p className={`font-mono text-sm font-bold ${PORTAL_ROLE.heading} tabular-nums`}>
                       {courseHistory.enrolledCourses.length} courses ·{' '}
                       {courseHistory.enrolledCredits.toFixed(1)} cr
                     </p>
                   </div>
                   <div className="p-3.5 space-y-0.5">
-                    <p className="font-mono text-[10px] uppercase tracking-wider text-slate-500 dark:text-zinc-400">
+                    <p className={`font-mono text-[10px] uppercase tracking-wider ${PORTAL_ROLE.secondary}`}>
                       Previously Completed
                     </p>
-                    <p className="font-mono text-sm font-bold text-slate-950 dark:text-zinc-100 tabular-nums">
+                    <p className={`font-mono text-sm font-bold ${PORTAL_ROLE.heading} tabular-nums`}>
                       {courseHistory.completedCourses.length} courses ·{' '}
                       {courseHistory.completedCredits.toFixed(1)} cr
                     </p>
                   </div>
                   <div className="p-3.5 space-y-0.5">
-                    <p className="font-mono text-[10px] uppercase tracking-wider text-slate-500 dark:text-zinc-400">
+                    <p className={`font-mono text-[10px] uppercase tracking-wider ${PORTAL_ROLE.secondary}`}>
                       Total Tracked Credits
                     </p>
-                    <p className="font-mono text-sm font-bold text-orange-700 dark:text-orange-300 tabular-nums">
+                    <p className={`font-mono text-sm font-bold ${PORTAL_ROLE.heading} tabular-nums`}>
                       {courseHistory.totalCredits.toFixed(1)} credits
                     </p>
                   </div>
@@ -1061,14 +1072,14 @@ export function StudentDashboardSection({
                 {(courseHistoryFilter === 'all' || courseHistoryFilter === 'enrolled') && (
                   <div className="space-y-2.5">
                     <div className="flex items-center justify-between gap-2">
-                      <p className="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-zinc-400 font-semibold">
+                      <p className={`font-mono text-[11px] uppercase tracking-wider ${PORTAL_ROLE.secondary} font-semibold`}>
                         Current Semester Enrollments
                       </p>
                       {onSelectTab && (
                         <button
                           type="button"
                           onClick={() => onSelectTab('exams')}
-                          className="text-xs font-semibold text-pust-800 dark:text-amber-300 hover:underline whitespace-nowrap shrink-0 cursor-pointer"
+                          className={`text-xs font-semibold ${PORTAL_ROLE.link} whitespace-nowrap shrink-0 cursor-pointer`}
                         >
                           Exam Registration →
                         </button>
@@ -1076,10 +1087,10 @@ export function StudentDashboardSection({
                     </div>
 
                     {courseHistory.enrolledCourses.length > 0 ? (
-                      <div className="overflow-x-auto rounded-lg border border-stone-200 dark:border-zinc-800">
+                      <div className={`overflow-x-auto rounded-lg ${PORTAL_ROLE.card}`}>
                         <table className="w-full text-left border-collapse text-xs">
                           <thead>
-                            <tr className="border-b border-stone-200 dark:border-zinc-800 card-surface-gradient-alt font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-zinc-400">
+                            <tr className={`font-mono text-[11px] uppercase tracking-wider ${PORTAL_ROLE.tableHead}`}>
                               <th className="py-2.5 px-4 font-semibold">Course</th>
                               <th className="py-2.5 px-4 font-semibold">Title</th>
                               <th className="py-2.5 px-4 font-semibold">Term</th>
@@ -1088,29 +1099,35 @@ export function StudentDashboardSection({
                               <th className="py-2.5 px-4 font-semibold">Status</th>
                             </tr>
                           </thead>
-                          <tbody className="divide-y divide-stone-200 dark:divide-zinc-800">
+                          <tbody className={`divide-y ${PORTAL_ROLE.dividerSubtle}`}>
                             {courseHistory.enrolledCourses.map((course) => (
-                              <tr key={course.id} className="hover:bg-amber-50/40 dark:hover:bg-zinc-800/50 transition-colors">
-                                <td className="py-2.5 px-4 font-mono font-semibold text-pust-800 dark:text-amber-300 whitespace-nowrap tabular-nums">
+                              <tr key={course.id} className={PORTAL_ROLE.row}>
+                                <td
+                                  className={`py-2.5 px-4 font-mono font-semibold ${PORTAL_ROLE.heading} whitespace-nowrap tabular-nums`}
+                                >
                                   {course.code}
                                 </td>
                                 <td className="py-2.5 px-4">
-                                  <p className="font-medium text-slate-900 dark:text-zinc-100">{course.title}</p>
-                                  <p className="text-[11px] text-slate-500 dark:text-zinc-400">{course.sessionType}</p>
+                                  <p className={`font-medium ${PORTAL_ROLE.heading}`}>{course.title}</p>
+                                  <p className={`text-[11px] ${PORTAL_ROLE.secondary}`}>{course.sessionType}</p>
                                 </td>
-                                <td className="py-2.5 px-4 font-mono text-slate-700 dark:text-zinc-300 whitespace-nowrap tabular-nums">
+                                <td className={`py-2.5 px-4 font-mono ${PORTAL_ROLE.body} whitespace-nowrap tabular-nums`}>
                                   Sem {course.semester} · {course.session}
                                 </td>
-                                <td className="py-2.5 px-4 font-mono text-right text-slate-700 dark:text-zinc-300 tabular-nums">
+                                <td className={`py-2.5 px-4 font-mono text-right ${PORTAL_ROLE.body} tabular-nums`}>
                                   {course.credits.toFixed(1)}
                                 </td>
-                                <td className="py-2.5 px-4 text-slate-700 dark:text-zinc-300">{course.instructor}</td>
+                                <td className={`py-2.5 px-4 ${PORTAL_ROLE.body}`}>{course.instructor}</td>
                                 <td className="py-2.5 px-4 whitespace-nowrap">
-                                  <span className="inline-flex items-center gap-1.5 font-medium text-slate-800 dark:text-zinc-200">
+                                  <span
+                                    className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded font-medium ${
+                                      course.isExamRegistered ? PORTAL_ROLE.badgeTint : PORTAL_ROLE.badgeWarning
+                                    }`}
+                                  >
                                     {course.isExamRegistered ? (
-                                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400 shrink-0" />
+                                      <CheckCircle2 className={`w-3.5 h-3.5 ${PORTAL_ROLE.iconBrand} shrink-0`} />
                                     ) : (
-                                      <Clock className="w-3.5 h-3.5 text-amber-700 dark:text-amber-300 shrink-0" />
+                                      <Clock className="w-3.5 h-3.5 shrink-0" />
                                     )}
                                     <span>{course.enrollmentStatus}</span>
                                   </span>
@@ -1121,7 +1138,7 @@ export function StudentDashboardSection({
                         </table>
                       </div>
                     ) : (
-                      <div className="rounded-lg border border-stone-200 dark:border-zinc-800 card-surface-gradient-alt p-4 text-xs text-slate-600 dark:text-zinc-400">
+                      <div className={`rounded-lg ${PORTAL_ROLE.cardSubtle} p-4 text-xs ${PORTAL_ROLE.secondary}`}>
                         No active course enrollments found for your current department and semester.
                       </div>
                     )}
@@ -1131,15 +1148,15 @@ export function StudentDashboardSection({
                 {/* Previously Completed Courses Table */}
                 {(courseHistoryFilter === 'all' || courseHistoryFilter === 'completed') && (
                   <div className="space-y-2.5">
-                    <p className="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-zinc-400 font-semibold">
+                    <p className={`font-mono text-[11px] uppercase tracking-wider ${PORTAL_ROLE.secondary} font-semibold`}>
                       Previously Completed Courses
                     </p>
 
                     {courseHistory.completedCourses.length > 0 ? (
-                      <div className="overflow-x-auto rounded-lg border border-stone-200 dark:border-zinc-800">
+                      <div className={`overflow-x-auto rounded-lg ${PORTAL_ROLE.card}`}>
                         <table className="w-full text-left border-collapse text-xs">
                           <thead>
-                            <tr className="border-b border-stone-200 dark:border-zinc-800 card-surface-gradient-alt font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-zinc-400">
+                            <tr className={`font-mono text-[11px] uppercase tracking-wider ${PORTAL_ROLE.tableHead}`}>
                               <th className="py-2.5 px-4 font-semibold">Course</th>
                               <th className="py-2.5 px-4 font-semibold">Title</th>
                               <th className="py-2.5 px-4 font-semibold">Term</th>
@@ -1149,30 +1166,36 @@ export function StudentDashboardSection({
                               <th className="py-2.5 px-4 font-semibold">Status</th>
                             </tr>
                           </thead>
-                          <tbody className="divide-y divide-stone-200 dark:divide-zinc-800">
+                          <tbody className={`divide-y ${PORTAL_ROLE.dividerSubtle}`}>
                             {courseHistory.completedCourses.map((course) => (
-                              <tr key={course.id} className="hover:bg-amber-50/40 dark:hover:bg-zinc-800/50 transition-colors">
-                                <td className="py-2.5 px-4 font-mono font-semibold text-pust-800 dark:text-amber-300 whitespace-nowrap tabular-nums">
+                              <tr key={course.id} className={PORTAL_ROLE.row}>
+                                <td
+                                  className={`py-2.5 px-4 font-mono font-semibold ${PORTAL_ROLE.heading} whitespace-nowrap tabular-nums`}
+                                >
                                   {course.code}
                                 </td>
-                                <td className="py-2.5 px-4 font-medium text-slate-900 dark:text-zinc-100">
+                                <td className={`py-2.5 px-4 font-medium ${PORTAL_ROLE.heading}`}>
                                   {course.title}
                                 </td>
-                                <td className="py-2.5 px-4 font-mono text-slate-700 dark:text-zinc-300 whitespace-nowrap tabular-nums">
+                                <td className={`py-2.5 px-4 font-mono ${PORTAL_ROLE.body} whitespace-nowrap tabular-nums`}>
                                   Sem {course.semester} · {course.session}
                                 </td>
-                                <td className="py-2.5 px-4 font-mono text-right text-slate-700 dark:text-zinc-300 tabular-nums">
+                                <td className={`py-2.5 px-4 font-mono text-right ${PORTAL_ROLE.body} tabular-nums`}>
                                   {course.credits.toFixed(1)}
                                 </td>
-                                <td className="py-2.5 px-4 font-mono text-right text-slate-700 dark:text-zinc-300 tabular-nums">
+                                <td className={`py-2.5 px-4 font-mono text-right ${PORTAL_ROLE.body} tabular-nums`}>
                                   {course.marks}
                                 </td>
-                                <td className="py-2.5 px-4 font-mono text-right font-semibold text-slate-950 dark:text-zinc-100 whitespace-nowrap tabular-nums">
+                                <td
+                                  className={`py-2.5 px-4 font-mono text-right font-semibold ${PORTAL_ROLE.heading} whitespace-nowrap tabular-nums`}
+                                >
                                   {course.letterGrade} ({course.gradePoint.toFixed(2)})
                                 </td>
                                 <td className="py-2.5 px-4 whitespace-nowrap">
-                                  <span className="inline-flex items-center gap-1.5 font-medium text-emerald-800 dark:text-emerald-300">
-                                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400 shrink-0" />
+                                  <span
+                                    className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded font-medium ${PORTAL_ROLE.badgeTint}`}
+                                  >
+                                    <CheckCircle2 className={`w-3.5 h-3.5 ${PORTAL_ROLE.iconBrand} shrink-0`} />
                                     <span>Completed</span>
                                   </span>
                                 </td>
@@ -1182,7 +1205,7 @@ export function StudentDashboardSection({
                         </table>
                       </div>
                     ) : (
-                      <div className="rounded-lg border border-stone-200 dark:border-zinc-800 card-surface-gradient-alt p-4 text-xs text-slate-600 dark:text-zinc-400">
+                      <div className={`rounded-lg ${PORTAL_ROLE.cardSubtle} p-4 text-xs ${PORTAL_ROLE.secondary}`}>
                         No previously completed courses published on your transcript yet.
                       </div>
                     )}
@@ -1192,10 +1215,10 @@ export function StudentDashboardSection({
             ) : (
               <div className="space-y-4">
                 {previewCurriculumCourses.length > 0 && (
-                  <div className="overflow-x-auto rounded-lg border border-stone-200 dark:border-zinc-800">
+                  <div className={`overflow-x-auto rounded-lg ${PORTAL_ROLE.card}`}>
                     <table className="w-full text-left border-collapse text-xs">
                       <thead>
-                        <tr className="border-b border-stone-200 dark:border-zinc-800 card-surface-gradient-alt font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-zinc-400">
+                        <tr className={`font-mono text-[11px] uppercase tracking-wider ${PORTAL_ROLE.tableHead}`}>
                           <th className="py-2.5 px-4 font-semibold">Course</th>
                           <th className="py-2.5 px-4 font-semibold">Title</th>
                           <th className="py-2.5 px-4 font-semibold">Format</th>
@@ -1203,22 +1226,24 @@ export function StudentDashboardSection({
                           <th className="py-2.5 px-4 font-semibold">Faculty Lead</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-stone-200 dark:divide-zinc-800">
+                      <tbody className={`divide-y ${PORTAL_ROLE.dividerSubtle}`}>
                         {previewCurriculumCourses.map((course) => (
-                          <tr key={course.code} className="hover:bg-amber-50/40 dark:hover:bg-zinc-800/50">
-                            <td className="py-2.5 px-4 font-mono font-semibold text-pust-800 dark:text-amber-300 whitespace-nowrap tabular-nums">
+                          <tr key={course.code} className={PORTAL_ROLE.row}>
+                            <td
+                              className={`py-2.5 px-4 font-mono font-semibold ${PORTAL_ROLE.heading} whitespace-nowrap tabular-nums`}
+                            >
                               {course.code}
                             </td>
-                            <td className="py-2.5 px-4 font-medium text-slate-900 dark:text-zinc-100">
+                            <td className={`py-2.5 px-4 font-medium ${PORTAL_ROLE.heading}`}>
                               {course.title}
                             </td>
-                            <td className="py-2.5 px-4 text-slate-700 dark:text-zinc-300 whitespace-nowrap">
+                            <td className={`py-2.5 px-4 ${PORTAL_ROLE.body} whitespace-nowrap`}>
                               {course.sessionType} · Sem {course.semester}
                             </td>
-                            <td className="py-2.5 px-4 font-mono text-right text-slate-700 dark:text-zinc-300 tabular-nums">
+                            <td className={`py-2.5 px-4 font-mono text-right ${PORTAL_ROLE.body} tabular-nums`}>
                               {course.credits.toFixed(1)}
                             </td>
-                            <td className="py-2.5 px-4 text-slate-700 dark:text-zinc-300">{course.instructor}</td>
+                            <td className={`py-2.5 px-4 ${PORTAL_ROLE.body}`}>{course.instructor}</td>
                           </tr>
                         ))}
                       </tbody>
@@ -1226,9 +1251,11 @@ export function StudentDashboardSection({
                   </div>
                 )}
 
-                <div className="rounded-lg border border-stone-200 dark:border-zinc-800 card-surface-gradient-alt px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
-                  <span className="text-slate-700 dark:text-zinc-300 flex items-center gap-2">
-                    <Lock className="w-3.5 h-3.5 text-amber-700 dark:text-amber-300 shrink-0" />
+                <div
+                  className={`rounded-lg ${PORTAL_ROLE.cardSubtle} px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs`}
+                >
+                  <span className={`${PORTAL_ROLE.body} flex items-center gap-2`}>
+                    <Lock className={`w-3.5 h-3.5 ${PORTAL_ROLE.iconWarning} shrink-0`} />
                     <span>
                       Sign in with a student account to view your previously completed courses and active semester enrollments.
                     </span>
@@ -1237,7 +1264,7 @@ export function StudentDashboardSection({
                     <button
                       type="button"
                       onClick={onFocusSignIn}
-                      className="font-semibold text-pust-800 dark:text-amber-300 hover:underline whitespace-nowrap shrink-0 cursor-pointer"
+                      className={`font-semibold ${PORTAL_ROLE.link} whitespace-nowrap shrink-0 cursor-pointer`}
                     >
                       Sign In Above →
                     </button>
@@ -1251,21 +1278,23 @@ export function StudentDashboardSection({
         {/* Card 4: Schedule */}
         <article
           aria-labelledby="card-student-schedule"
-          className="xl:col-span-12 portal-surface-gradient rounded-lg border border-stone-200 dark:border-zinc-800 shadow-2xs overflow-hidden"
+          className={`xl:col-span-12 ${PORTAL_ROLE.card} rounded-lg shadow-2xs overflow-hidden`}
         >
-          <div className="px-5 sm:px-6 py-4 card-surface-gradient-alt border-b border-stone-200 dark:border-zinc-800 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div
+            className={`px-5 sm:px-6 py-4 ${PORTAL_ROLE.cardSubtle} border-x-0 border-t-0 flex flex-col lg:flex-row lg:items-center justify-between gap-3`}
+          >
             <div className="flex items-start sm:items-center gap-3">
-              <div className="w-9 h-9 rounded-lg grad-surface-teal border flex items-center justify-center shrink-0">
-                <Calendar className="w-4.5 h-4.5 text-teal-700 dark:text-teal-300" />
+              <div className={`w-9 h-9 rounded-lg ${PORTAL_ROLE.badgeMetric} flex items-center justify-center shrink-0`}>
+                <Calendar className="w-4.5 h-4.5" />
               </div>
               <div>
                 <h3
                   id="card-student-schedule"
-                  className="font-serif text-lg font-medium text-slate-950 dark:text-zinc-100 leading-snug"
+                  className={`font-serif text-lg font-medium ${PORTAL_ROLE.heading} leading-snug`}
                 >
                   Schedule
                 </h3>
-                <p className="text-xs text-slate-600 dark:text-zinc-400">
+                <p className={`text-xs ${PORTAL_ROLE.secondary}`}>
                   {activePreviewDeptCode} weekly Sun–Thu routine ·{' '}
                   {isReferenceTimetable
                     ? 'Department reference timetable'
@@ -1280,7 +1309,7 @@ export function StudentDashboardSection({
                   aria-label="Select department timetable"
                   value={activePreviewDeptCode}
                   onChange={(e) => setPreviewDeptCode(e.target.value)}
-                  className="h-8 px-2.5 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-xs font-medium text-slate-800 dark:text-zinc-200 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
+                  className={`h-8 px-2.5 rounded-lg ${PORTAL_ROLE.input} text-xs font-medium`}
                 >
                   {departments.map((dept) => (
                     <option key={dept.id} value={dept.code}>
@@ -1290,14 +1319,12 @@ export function StudentDashboardSection({
                 </select>
               )}
 
-              <div className="inline-flex items-center gap-1 p-1 rounded-lg card-surface-gradient-alt border border-stone-200 dark:border-zinc-700 overflow-x-auto">
+              <div className={`inline-flex items-center gap-1 p-1 rounded-lg ${PORTAL_ROLE.tabBar} overflow-x-auto`}>
                 <button
                   type="button"
                   onClick={() => setDayFilter('ALL')}
-                  className={`px-2.5 py-1 rounded-md text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                    dayFilter === 'ALL'
-                      ? 'btn-primary-sheen text-white'
-                      : 'text-slate-600 dark:text-zinc-300 hover:text-slate-950 dark:hover:text-white'
+                  className={`px-2.5 py-1 rounded-md text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer ${
+                    dayFilter === 'ALL' ? PORTAL_ROLE.tabActive : PORTAL_ROLE.tab
                   }`}
                 >
                   All Days ({effectiveSchedules.length})
@@ -1309,10 +1336,8 @@ export function StudentDashboardSection({
                       key={day.key}
                       type="button"
                       onClick={() => setDayFilter(day.key)}
-                      className={`px-2.5 py-1 rounded-md font-mono text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer tabular-nums ${
-                        dayFilter === day.key
-                          ? 'btn-primary-sheen text-white'
-                          : 'text-slate-600 dark:text-zinc-300 hover:text-slate-950 dark:hover:text-white'
+                      className={`px-2.5 py-1 rounded-md font-mono text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer tabular-nums ${
+                        dayFilter === day.key ? PORTAL_ROLE.tabActive : PORTAL_ROLE.tab
                       }`}
                     >
                       {day.key} ({count})
@@ -1325,10 +1350,10 @@ export function StudentDashboardSection({
 
           <div className="p-5 sm:p-6 space-y-5">
             {filteredSchedules.length > 0 ? (
-              <div className="overflow-x-auto rounded-lg border border-stone-200 dark:border-zinc-800">
+              <div className={`overflow-x-auto rounded-lg ${PORTAL_ROLE.card}`}>
                 <table className="w-full text-left border-collapse text-xs">
                   <thead>
-                    <tr className="border-b border-stone-200 dark:border-zinc-800 card-surface-gradient-alt font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-zinc-400">
+                    <tr className={`font-mono text-[11px] uppercase tracking-wider ${PORTAL_ROLE.tableHead}`}>
                       <th className="py-2.5 px-4 font-semibold">Day &amp; Time</th>
                       <th className="py-2.5 px-4 font-semibold">Course</th>
                       <th className="py-2.5 px-4 font-semibold">Session</th>
@@ -1336,43 +1361,43 @@ export function StudentDashboardSection({
                       <th className="py-2.5 px-4 font-semibold">Instructor</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-stone-200 dark:divide-zinc-800">
+                  <tbody className={`divide-y ${PORTAL_ROLE.dividerSubtle}`}>
                     {filteredSchedules.map((slot) => (
-                      <tr key={slot.id} className="hover:bg-amber-50/40 dark:hover:bg-zinc-800/50 transition-colors">
+                      <tr key={slot.id} className={PORTAL_ROLE.row}>
                         <td className="py-3 px-4 whitespace-nowrap">
-                          <p className="font-semibold text-slate-950 dark:text-zinc-100">{slot.dayLabel}</p>
-                          <p className="font-mono text-[11px] text-slate-500 dark:text-zinc-400 tabular-nums">
+                          <p className={`font-semibold ${PORTAL_ROLE.heading}`}>{slot.dayLabel}</p>
+                          <p className={`font-mono text-[11px] ${PORTAL_ROLE.secondary} tabular-nums`}>
                             {slot.startTime} – {slot.endTime}
                           </p>
                         </td>
                         <td className="py-3 px-4">
-                          <p className="font-mono font-semibold text-pust-800 dark:text-amber-300 tabular-nums">
+                          <p className={`font-mono font-semibold ${PORTAL_ROLE.heading} tabular-nums`}>
                             {slot.courseCode} · {slot.credits.toFixed(1)} cr
                           </p>
-                          <p className="text-slate-800 dark:text-zinc-200 font-medium">{slot.courseTitle}</p>
+                          <p className={`${PORTAL_ROLE.body} font-medium`}>{slot.courseTitle}</p>
                         </td>
-                        <td className="py-3 px-4 whitespace-nowrap text-slate-700 dark:text-zinc-300">
+                        <td className={`py-3 px-4 whitespace-nowrap ${PORTAL_ROLE.body}`}>
                           {slot.sessionType} · Sem {slot.semester}
                         </td>
                         <td className="py-3 px-4">
-                          <p className="font-medium text-slate-900 dark:text-zinc-100">{slot.room}</p>
-                          <p className="text-[11px] text-slate-500 dark:text-zinc-400">{slot.building}</p>
+                          <p className={`font-medium ${PORTAL_ROLE.heading}`}>{slot.room}</p>
+                          <p className={`text-[11px] ${PORTAL_ROLE.secondary}`}>{slot.building}</p>
                         </td>
-                        <td className="py-3 px-4 text-slate-700 dark:text-zinc-300">{slot.instructor}</td>
+                        <td className={`py-3 px-4 ${PORTAL_ROLE.body}`}>{slot.instructor}</td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
               </div>
             ) : (
-              <div className="rounded-lg border border-stone-200 dark:border-zinc-800 card-surface-gradient-alt p-4 text-xs text-slate-600 dark:text-zinc-400 flex items-center justify-between gap-3">
+              <div className={`rounded-lg ${PORTAL_ROLE.cardSubtle} p-4 text-xs ${PORTAL_ROLE.secondary} flex items-center justify-between gap-3`}>
                 <span>
                   No classes scheduled for {dayFilter}. Select &ldquo;All Days&rdquo; to inspect the full Sunday–Thursday week.
                 </span>
                 <button
                   type="button"
                   onClick={() => setDayFilter('ALL')}
-                  className="font-semibold text-pust-800 dark:text-amber-300 hover:underline whitespace-nowrap shrink-0 cursor-pointer"
+                  className={`font-semibold ${PORTAL_ROLE.link} whitespace-nowrap shrink-0 cursor-pointer`}
                 >
                   Show All Days
                 </button>
@@ -1381,21 +1406,21 @@ export function StudentDashboardSection({
 
             {upcomingAcademicEvents.length > 0 && (
               <div className="space-y-2.5">
-                <p className="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-zinc-400 font-semibold">
+                <p className={`font-mono text-[11px] uppercase tracking-wider ${PORTAL_ROLE.secondary} font-semibold`}>
                   Academic Calendar Milestones
                 </p>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
                   {upcomingAcademicEvents.map((ev) => (
                     <div
                       key={`${ev.term}-${ev.event}`}
-                      className="rounded-lg border grad-surface-amber p-3.5 space-y-1"
+                      className={`rounded-lg ${PORTAL_ROLE.calloutWarning} p-3.5 space-y-1`}
                     >
-                      <p className="font-mono text-[11px] text-amber-800 dark:text-amber-300 font-semibold tabular-nums">
+                      <p className={`font-mono text-[11px] ${PORTAL_ROLE.secondary} font-semibold tabular-nums`}>
                         {ev.date}
                         {ev.endDate ? ` → ${ev.endDate}` : ''}
                       </p>
-                      <p className="text-xs font-semibold text-slate-950 dark:text-zinc-100 leading-snug">{ev.event}</p>
-                      <p className="text-[11px] text-slate-600 dark:text-zinc-400 truncate">
+                      <p className={`text-xs font-semibold ${PORTAL_ROLE.heading} leading-snug`}>{ev.event}</p>
+                      <p className={`text-[11px] ${PORTAL_ROLE.secondary} truncate`}>
                         {ev.term}
                         {ev.venue ? ` · ${ev.venue}` : ''}
                       </p>

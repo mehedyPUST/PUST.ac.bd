@@ -14,6 +14,7 @@ import { usePust } from '../PustContext';
 import { PortalRecordsSkeleton } from '../PustSkeletons';
 import { DigitalCheckoutModal, type CheckoutTarget } from './DigitalCheckoutModal';
 import { DigitalDocumentModal, type DigitalDocumentData } from './DigitalDocumentModal';
+import { PORTAL_ROLE } from './portalTheme';
 import type {
   AuthUser,
   CertificateApplicationRecord,
@@ -242,72 +243,70 @@ export function CertificatePanel({ user }: CertificatePanelProps) {
 
   return (
     <div className="space-y-6">
-      {/* Role-Specific Header Card */}
-      <div className="portal-surface-gradient rounded-lg border border-stone-200 dark:border-zinc-800 shadow-2xs p-6 flex flex-wrap items-center justify-between gap-4">
+      {/* Role-Specific Banner Card */}
+      <div className={`${PORTAL_ROLE.banner} rounded-lg shadow-2xs p-6 flex flex-wrap items-center justify-between gap-4`}>
         <div className="space-y-1">
-          <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-amber-700 dark:text-amber-300">
+          <p className={`font-mono text-[11px] font-semibold uppercase tracking-[0.14em] ${PORTAL_ROLE.onDarkMuted}`}>
             {user.role === 'student'
               ? 'Student Graduation Workflow'
               : myOfficeRole
               ? `Clearance Authority · ${myOfficeRole.toUpperCase()} Office`
               : 'Central Admin Final Issuance'}
           </p>
-          <h2 className="font-serif text-2xl font-medium text-slate-900 dark:text-zinc-100">{headerTitle}</h2>
-          <p className="text-xs text-slate-600 dark:text-zinc-300 max-w-2xl">{headerSubtitle}</p>
+          <h2 className={`font-serif text-2xl font-medium ${PORTAL_ROLE.onDark}`}>{headerTitle}</h2>
+          <p className={`text-xs ${PORTAL_ROLE.onDarkMuted} max-w-2xl`}>{headerSubtitle}</p>
         </div>
         <div className="flex flex-wrap items-center gap-3 text-xs font-mono tabular-nums">
-          <div className="grad-surface-amber px-3.5 py-2 rounded-xl border">
-            <span className="block text-[10px] uppercase tracking-wider text-amber-800 dark:text-amber-300">
+          <div className={`${PORTAL_ROLE.badgeWarning} px-3.5 py-2 rounded-xl`}>
+            <span className="block text-[10px] uppercase tracking-wider font-semibold">
               {myOfficeRole
                 ? 'Pending My Office'
                 : user.role === 'admin'
                 ? 'Ready to Issue'
                 : 'In Progress'}
             </span>
-            <span className="text-base font-semibold text-amber-900 dark:text-amber-200">{pendingMyOfficeCount}</span>
+            <span className="text-base font-bold">{pendingMyOfficeCount}</span>
           </div>
-          <div className="grad-surface-orange px-3.5 py-2 rounded-xl border">
-            <span className="block text-[10px] uppercase tracking-wider text-orange-800 dark:text-orange-300">
+          <div className={`${PORTAL_ROLE.badgeUrgent} px-3.5 py-2 rounded-xl`}>
+            <span className="block text-[10px] uppercase tracking-wider font-semibold">
               Waiting 4-Office
             </span>
-            <span className="text-base font-semibold text-slate-900 dark:text-zinc-100">{waitingOfficesCount}</span>
+            <span className="text-base font-bold">{waitingOfficesCount}</span>
           </div>
-          <div className="grad-surface-violet px-3.5 py-2 rounded-xl border">
-            <span className="block text-[10px] uppercase tracking-wider text-violet-800 dark:text-violet-300">
+          <div className={`${PORTAL_ROLE.badgeHonor} px-3.5 py-2 rounded-xl`}>
+            <span className="block text-[10px] uppercase tracking-wider font-semibold">
               Issued
             </span>
-            <span className="text-base font-semibold text-violet-900 dark:text-violet-200">{issuedCount}</span>
+            <span className="text-base font-bold">{issuedCount}</span>
           </div>
         </div>
       </div>
 
       {error && (
-        <div className="grad-surface-rose p-3.5 rounded-xl border text-sm text-rose-900 dark:text-rose-200">
+        <div className={`${PORTAL_ROLE.calloutDanger} p-3.5 rounded-xl text-sm`}>
           {error}
         </div>
       )}
       {feedback && (
-        <div className="grad-surface-emerald p-3.5 rounded-xl border text-sm text-emerald-900 dark:text-emerald-200">
+        <div className={`${PORTAL_ROLE.calloutTint} p-3.5 rounded-xl text-sm`}>
           {feedback}
         </div>
       )}
 
       {/* Student Eligibility & Digital Checkout */}
       {user.role === 'student' && (
-        <div className="portal-surface-gradient rounded-lg border border-stone-200 dark:border-zinc-800 shadow-2xs p-6 space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-stone-200 dark:border-zinc-800 pb-3.5">
+        <div className={`${PORTAL_ROLE.card} rounded-lg shadow-2xs p-6 space-y-4`}>
+          <div className={`flex flex-wrap items-center justify-between gap-4 border-b ${PORTAL_ROLE.dividerSubtle} pb-3.5`}>
             <div>
-              <h3 className="font-serif text-lg font-medium text-slate-900 dark:text-zinc-100">
+              <h3 className={`font-serif text-lg font-medium ${PORTAL_ROLE.heading}`}>
                 Graduation Eligibility &amp; Digital Fee Submission
               </h3>
-              <p className="font-mono text-xs text-slate-600 dark:text-zinc-300 mt-1 tabular-nums">
+              <p className={`font-mono text-xs ${PORTAL_ROLE.secondary} mt-1 tabular-nums`}>
                 Completed Semesters: {student?.completedSemesters ?? 0}/8 · All Results Published:{' '}
                 <span
-                  className={
-                    student?.allResultsPublished
-                      ? 'text-emerald-700 dark:text-emerald-400 font-semibold'
-                      : 'text-amber-700 dark:text-amber-300 font-semibold'
-                  }
+                  className={`px-1.5 py-0.5 rounded font-semibold ${
+                    student?.allResultsPublished ? PORTAL_ROLE.badgeTint : PORTAL_ROLE.badgeWarning
+                  }`}
                 >
                   {student?.allResultsPublished ? 'YES' : 'NO'}
                 </span>{' '}
@@ -315,13 +314,13 @@ export function CertificatePanel({ user }: CertificatePanelProps) {
               </p>
             </div>
             <span
-              className={`inline-flex items-center gap-1.5 font-mono text-xs font-semibold ${
-                studentEligible ? 'text-emerald-700 dark:text-emerald-400' : 'text-amber-700 dark:text-amber-300'
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded font-mono text-xs font-semibold ${
+                studentEligible ? PORTAL_ROLE.badgeTint : PORTAL_ROLE.badgeWarning
               }`}
             >
               {studentEligible ? (
                 <>
-                  <CheckCircle2 className="w-4 h-4" />
+                  <CheckCircle2 className={`w-4 h-4 ${PORTAL_ROLE.iconBrand}`} />
                   Eligible to Apply
                 </>
               ) : (
@@ -334,14 +333,14 @@ export function CertificatePanel({ user }: CertificatePanelProps) {
           </div>
 
           {!studentEligible ? (
-            <div className="grad-surface-amber p-4 rounded-xl border text-sm text-amber-950 dark:text-amber-200">
+            <div className={`${PORTAL_ROLE.calloutWarning} p-4 rounded-xl text-sm`}>
               Eligibility check: You must complete all 8 academic semesters with published final
               results before applying for a Temporary Certificate or Provisional Transcript.
             </div>
           ) : (
             <div className="flex flex-col sm:flex-row sm:items-center gap-3">
               <div className="flex-1">
-                <label className="block font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-zinc-400 mb-1">
+                <label className={`block font-mono text-[11px] uppercase tracking-wider ${PORTAL_ROLE.secondary} mb-1`}>
                   Select Credential Type
                 </label>
                 <select
@@ -349,7 +348,7 @@ export function CertificatePanel({ user }: CertificatePanelProps) {
                   onChange={(e) =>
                     setCertType(e.target.value as CertificateApplicationRecord['certificateType'])
                   }
-                  className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
+                  className={`w-full px-3.5 py-2.5 text-sm rounded-lg ${PORTAL_ROLE.input}`}
                 >
                   <option value="Temporary Certificate">Temporary Certificate</option>
                   <option value="Provisional Transcript">Provisional Transcript</option>
@@ -359,7 +358,7 @@ export function CertificatePanel({ user }: CertificatePanelProps) {
                 <button
                   type="button"
                   onClick={handleOpenCertificateCheckout}
-                  className="btn-primary-sheen w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-lg text-white cursor-pointer whitespace-nowrap shrink-0 tabular-nums"
+                  className={`${PORTAL_ROLE.btnPrimary} w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-lg cursor-pointer whitespace-nowrap shrink-0 tabular-nums`}
                 >
                   <CreditCard className="w-4 h-4" />
                   Pay Fee &amp; Submit Application (৳{feeConfig.certificateFeeBdt.toLocaleString('en-US')})
@@ -371,18 +370,18 @@ export function CertificatePanel({ user }: CertificatePanelProps) {
       )}
 
       {/* Certificate Applications & 4-Office Independent Clearance Tracker */}
-      <div className="portal-surface-gradient rounded-lg border border-stone-200 dark:border-zinc-800 shadow-2xs p-6 space-y-5">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 dark:border-zinc-800 pb-4">
+      <div className={`${PORTAL_ROLE.card} rounded-lg shadow-2xs p-6 space-y-5`}>
+        <div className={`flex flex-wrap items-center justify-between gap-3 border-b ${PORTAL_ROLE.dividerSubtle} pb-4`}>
           <div>
-            <h3 className="font-serif text-lg font-medium text-slate-900 dark:text-zinc-100">
+            <h3 className={`font-serif text-lg font-medium ${PORTAL_ROLE.heading}`}>
               Live 4-Office Clearance Status &amp; Resubmission History
             </h3>
-            <p className="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">
+            <p className={`text-xs ${PORTAL_ROLE.secondary} mt-0.5`}>
               Each application requires independent clearance from Chairman, Hall, Library, and
               Proctor offices.
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-1.5">
+          <div className={`inline-flex flex-wrap items-center gap-1 p-1 rounded-lg ${PORTAL_ROLE.tabBar}`}>
             {(
               [
                 { id: 'all', label: `All (${applications.length})` },
@@ -401,10 +400,8 @@ export function CertificatePanel({ user }: CertificatePanelProps) {
                 key={tab.id}
                 type="button"
                 onClick={() => setStatusFilter(tab.id)}
-                className={`px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer tabular-nums ${
-                  statusFilter === tab.id
-                    ? 'btn-primary-sheen border-transparent text-white'
-                    : 'card-surface-gradient-alt border-stone-300 dark:border-zinc-700 text-slate-700 dark:text-zinc-200 hover:border-amber-500 dark:hover:border-amber-400'
+                className={`px-3 py-1.5 text-xs font-medium rounded-md whitespace-nowrap shrink-0 cursor-pointer tabular-nums ${
+                  statusFilter === tab.id ? PORTAL_ROLE.tabActive : PORTAL_ROLE.tab
                 }`}
               >
                 {tab.label}
@@ -416,7 +413,7 @@ export function CertificatePanel({ user }: CertificatePanelProps) {
         {loading ? (
           <PortalRecordsSkeleton rows={2} />
         ) : filteredApplications.length === 0 ? (
-          <div className="card-surface-gradient-alt p-6 rounded-xl border border-stone-200 dark:border-zinc-700 text-center text-sm text-slate-600 dark:text-zinc-300">
+          <div className={`${PORTAL_ROLE.cardSubtle} p-6 rounded-xl text-center text-sm ${PORTAL_ROLE.secondary}`}>
             No certificate applications match the selected filter.
           </div>
         ) : (
@@ -427,35 +424,37 @@ export function CertificatePanel({ user }: CertificatePanelProps) {
               return (
                 <div
                   key={app.id}
-                  className="card-surface-gradient-alt rounded-xl border border-stone-200 dark:border-zinc-800 p-5 space-y-4"
+                  className={`${PORTAL_ROLE.cardSubtle} rounded-xl p-5 space-y-4`}
                 >
-                  <div className="flex flex-wrap justify-between items-start gap-3 border-b border-stone-200 dark:border-zinc-800 pb-3">
+                  <div className={`flex flex-wrap justify-between items-start gap-3 border-b ${PORTAL_ROLE.dividerSubtle} pb-3`}>
                     <div className="space-y-1">
-                      <p className="font-medium text-slate-900 dark:text-zinc-100">
+                      <p className={`font-medium ${PORTAL_ROLE.heading}`}>
                         {app.studentName} ·{' '}
                         <span className="font-mono tabular-nums">{app.academicId}</span> (
                         {app.departmentCode} · {app.session})
                       </p>
-                      <p className="font-mono text-xs text-slate-500 dark:text-zinc-400 tabular-nums">
-                        {app.certificateType} · Paid ৳{app.feeBdt.toLocaleString('en-US')} via{' '}
-                        {app.paymentMethod} ({app.receiptNo || app.transactionId}) · Status:{' '}
+                      <div className="flex flex-wrap items-center gap-2 font-mono text-xs tabular-nums">
+                        <span className={PORTAL_ROLE.secondary}>
+                          {app.certificateType} · Paid ৳{app.feeBdt.toLocaleString('en-US')} via{' '}
+                          {app.paymentMethod} ({app.receiptNo || app.transactionId})
+                        </span>
                         <span
-                          className={`font-semibold ${
+                          className={`px-2 py-0.5 rounded font-semibold ${
                             app.finalAdminStatus === 'approved'
-                              ? 'text-violet-700 dark:text-violet-300'
-                              : 'text-amber-700 dark:text-amber-300'
+                              ? PORTAL_ROLE.badgeHonor
+                              : PORTAL_ROLE.badgeWarning
                           }`}
                         >
                           {app.finalAdminStatus.replace(/_/g, ' ').toUpperCase()}
                         </span>
-                      </p>
+                      </div>
                     </div>
 
                     {app.certificateSerial && (
                       <button
                         type="button"
                         onClick={() => openCertificateDocument(app)}
-                        className="btn-primary-sheen inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-lg text-white cursor-pointer whitespace-nowrap shrink-0 tabular-nums"
+                        className={`${PORTAL_ROLE.btnPrimary} inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-lg cursor-pointer whitespace-nowrap shrink-0 tabular-nums`}
                       >
                         <Award className="w-3.5 h-3.5" />
                         View Official Certificate ({app.certificateSerial})
@@ -469,50 +468,52 @@ export function CertificatePanel({ user }: CertificatePanelProps) {
                       const state = app.clearances[key];
                       const resKey = `${app.id}-${key}`;
                       const isMyOffice = myOfficeRole === key;
+                      const panelClass = isMyOffice
+                        ? PORTAL_ROLE.calloutHonor
+                        : state.status === 'approved'
+                          ? PORTAL_ROLE.calloutTint
+                          : state.status === 'declined'
+                            ? PORTAL_ROLE.calloutUrgent
+                            : PORTAL_ROLE.card;
+                      const statusBadge =
+                        state.status === 'approved'
+                          ? PORTAL_ROLE.badgeTint
+                          : state.status === 'declined'
+                            ? PORTAL_ROLE.badgeDanger
+                            : PORTAL_ROLE.badgeWarning;
+
                       return (
                         <div
                           key={key}
-                          className={`p-3.5 rounded-xl border text-xs space-y-2 transition-colors ${
-                            isMyOffice
-                              ? 'grad-surface-violet shadow-2xs'
-                              : state.status === 'approved'
-                              ? 'grad-surface-emerald'
-                              : state.status === 'declined'
-                              ? 'grad-surface-rose'
-                              : 'portal-surface-gradient border-stone-200 dark:border-zinc-700'
-                          }`}
+                          className={`p-3.5 rounded-xl text-xs space-y-2 transition-colors ${panelClass}`}
                         >
                           <div className="flex items-start justify-between gap-2">
-                            <p className="font-semibold text-slate-900 dark:text-zinc-100">{state.officeLabel}</p>
+                            <p className={`font-semibold ${PORTAL_ROLE.heading}`}>{state.officeLabel}</p>
                             {isMyOffice && (
-                              <span className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider text-violet-700 dark:text-violet-300 font-semibold shrink-0">
+                              <span
+                                className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded font-mono text-[10px] uppercase tracking-wider ${PORTAL_ROLE.badgeHonor} font-semibold shrink-0`}
+                              >
                                 <ShieldCheck className="w-3 h-3" />
                                 Your Office
                               </span>
                             )}
                           </div>
-                          <p
-                            className={`inline-flex items-center gap-1 font-mono uppercase font-semibold ${
-                              state.status === 'approved'
-                                ? 'text-emerald-700 dark:text-emerald-400'
-                                : state.status === 'declined'
-                                ? 'text-rose-700 dark:text-rose-400'
-                                : 'text-amber-700 dark:text-amber-300'
-                            }`}
+                          <span
+                            className={`inline-flex items-center gap-1 px-2 py-0.5 rounded font-mono uppercase font-semibold ${statusBadge}`}
                           >
                             {state.status === 'approved' ? (
-                              <CheckCircle2 className="w-3.5 h-3.5" />
+                              <CheckCircle2 className={`w-3.5 h-3.5 ${PORTAL_ROLE.iconBrand}`} />
                             ) : state.status === 'declined' ? (
                               <AlertCircle className="w-3.5 h-3.5" />
                             ) : (
                               <Clock className="w-3.5 h-3.5" />
                             )}
                             {state.status}
-                          </p>
-                          <p className="text-slate-700 dark:text-zinc-300 leading-relaxed">{state.note}</p>
+                          </span>
+                          <p className={`${PORTAL_ROLE.body} leading-relaxed`}>{state.note}</p>
 
                           {state.history.length > 0 && (
-                            <div className="border-t border-stone-200/80 dark:border-zinc-700/80 pt-1.5 space-y-0.5 text-[11px] text-slate-500 dark:text-zinc-400 font-mono">
+                            <div className={`border-t ${PORTAL_ROLE.dividerSubtle} pt-1.5 space-y-0.5 text-[11px] ${PORTAL_ROLE.secondary} font-mono`}>
                               {state.history.map((h, idx) => (
                                 <p key={`${h.timestamp}-${idx}`}>
                                   [{h.action}] {h.actor}: {h.note}
@@ -533,12 +534,12 @@ export function CertificatePanel({ user }: CertificatePanelProps) {
                                   }))
                                 }
                                 placeholder="Resolution note..."
-                                className="w-full px-2.5 py-1.5 text-xs rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
+                                className={`w-full px-2.5 py-1.5 text-xs rounded-lg ${PORTAL_ROLE.input}`}
                               />
                               <button
                                 type="button"
                                 onClick={() => handleResubmit(app.id, key)}
-                                className="btn-primary-sheen w-full py-1.5 text-xs font-medium rounded-lg text-white cursor-pointer"
+                                className={`${PORTAL_ROLE.btnPrimary} w-full py-1.5 text-xs font-medium rounded-lg cursor-pointer`}
                               >
                                 Resubmit Clearance
                               </button>
@@ -551,7 +552,7 @@ export function CertificatePanel({ user }: CertificatePanelProps) {
 
                   {/* Independent Office Action Bar */}
                   {myOfficeRole && app.finalAdminStatus !== 'approved' && (
-                    <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-stone-200 dark:border-zinc-800">
+                    <div className={`flex flex-wrap items-center gap-2 pt-3 border-t ${PORTAL_ROLE.dividerSubtle}`}>
                       <input
                         type="text"
                         value={officeNotes[app.id] ?? ''}
@@ -559,19 +560,19 @@ export function CertificatePanel({ user }: CertificatePanelProps) {
                           setOfficeNotes((prev) => ({ ...prev, [app.id]: e.target.value }))
                         }
                         placeholder={`Written ${myOfficeRole.toUpperCase()} note (required for decline)...`}
-                        className="w-full sm:w-auto sm:flex-1 sm:min-w-[220px] px-3 py-2 text-xs rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
+                        className={`w-full sm:w-auto sm:flex-1 sm:min-w-[220px] px-3 py-2 text-xs rounded-lg ${PORTAL_ROLE.input}`}
                       />
                       <button
                         type="button"
                         onClick={() => handleOfficeDecision(app.id, 'approved')}
-                        className="btn-primary-sheen px-4 py-1.5 text-xs font-medium rounded-lg text-white cursor-pointer whitespace-nowrap shrink-0"
+                        className={`${PORTAL_ROLE.btnPrimary} px-4 py-1.5 text-xs font-medium rounded-lg cursor-pointer whitespace-nowrap shrink-0`}
                       >
                         Approve ({myOfficeRole.toUpperCase()})
                       </button>
                       <button
                         type="button"
                         onClick={() => handleOfficeDecision(app.id, 'declined')}
-                        className="grad-surface-rose px-4 py-1.5 text-xs font-medium rounded-lg border text-rose-800 dark:text-rose-200 cursor-pointer whitespace-nowrap shrink-0"
+                        className={`${PORTAL_ROLE.btnDanger} px-4 py-1.5 text-xs font-medium rounded-lg cursor-pointer whitespace-nowrap shrink-0`}
                       >
                         Decline with Note
                       </button>
@@ -580,8 +581,8 @@ export function CertificatePanel({ user }: CertificatePanelProps) {
 
                   {/* Admin Office Final Verification */}
                   {user.role === 'admin' && app.finalAdminStatus !== 'approved' && (
-                    <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-stone-200 dark:border-zinc-800">
-                      <p className="text-xs text-slate-600 dark:text-zinc-300">
+                    <div className={`flex flex-wrap items-center justify-between gap-3 pt-3 border-t ${PORTAL_ROLE.dividerSubtle}`}>
+                      <p className={`text-xs ${PORTAL_ROLE.secondary}`}>
                         {allCleared
                           ? 'All 4 offices cleared. Ready for Final Verification & Digital Certificate issuance.'
                           : 'Waiting for all 4 independent offices to clear before issuance.'}
@@ -590,7 +591,7 @@ export function CertificatePanel({ user }: CertificatePanelProps) {
                         type="button"
                         disabled={!allCleared}
                         onClick={() => handleAdminFinal(app.id, 'approved')}
-                        className="btn-primary-sheen px-4 py-2 text-xs font-semibold rounded-lg text-white disabled:opacity-40 cursor-pointer whitespace-nowrap shrink-0"
+                        className={`${PORTAL_ROLE.btnPrimary} px-4 py-2 text-xs font-semibold rounded-lg cursor-pointer whitespace-nowrap shrink-0`}
                       >
                         Final Approve &amp; Issue Digital Certificate
                       </button>

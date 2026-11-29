@@ -77,8 +77,8 @@ export function ThemeSwitcher({
               onClick={() => setTheme(option.id)}
               className={`h-7 inline-flex items-center gap-1 px-2 rounded-md text-[11px] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 active
-                  ? 'bg-white text-zinc-900 shadow-2xs'
-                  : 'text-white/85 hover:text-white hover:bg-white/10'
+                  ? 'bg-white text-slate-900 shadow-2xs'
+                  : 'text-white/90 hover:text-white hover:bg-white/15'
               }`}
             >
               <Icon className="w-3 h-3 shrink-0" />

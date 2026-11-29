@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowLeftRight, Check, ChevronDown, RefreshCw } from 'lucide-react';
 import type { RoleContextOption } from '../../lib/roleContext';
+import { PORTAL_ROLE } from './portalTheme';
 
 interface RoleSwitcherControlProps {
   contexts: RoleContextOption[];
@@ -54,34 +55,31 @@ export function RoleSwitcherControl({
 
   if (variant === 'sidebar') {
     return (
-      <div
-        ref={containerRef}
-        className="pt-2 border-t border-stone-200/80 dark:border-zinc-800 space-y-1.5"
-      >
+      <div ref={containerRef} className="pt-2 border-t border-white/15 space-y-1.5">
         <button
           type="button"
           disabled={disabled || switching}
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
-          className="w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-md card-surface-gradient-alt hover:border-amber-400/60 dark:hover:border-amber-500/40 border border-stone-200 dark:border-zinc-700 text-left transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+          className={`w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-md text-left cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed ${PORTAL_ROLE.chromeBtn}`}
         >
           <span className="flex items-center gap-2 min-w-0">
             {switching ? (
-              <RefreshCw className="w-3.5 h-3.5 text-amber-700 dark:text-amber-300 animate-spin shrink-0" />
+              <RefreshCw className={`w-3.5 h-3.5 animate-spin shrink-0 ${PORTAL_ROLE.iconBrand}`} />
             ) : (
-              <ArrowLeftRight className="w-3.5 h-3.5 text-amber-700 dark:text-amber-300 shrink-0" />
+              <ArrowLeftRight className={`w-3.5 h-3.5 shrink-0 ${PORTAL_ROLE.iconBrand}`} />
             )}
             <span className="min-w-0">
-              <span className="block text-[10px] font-mono uppercase tracking-wider text-slate-500 dark:text-zinc-400 text-left">
+              <span className={`block text-[10px] font-mono uppercase tracking-wider text-left ${PORTAL_ROLE.onDarkMuted}`}>
                 Switch Role ({contexts.length})
               </span>
-              <span className="block text-xs font-semibold text-slate-900 dark:text-white truncate text-left">
+              <span className={`block text-xs font-semibold truncate text-left ${PORTAL_ROLE.onDark}`}>
                 {active.title}
               </span>
             </span>
           </span>
           <ChevronDown
-            className={`w-3.5 h-3.5 text-slate-500 dark:text-zinc-400 shrink-0 transition-transform ${
+            className={`w-3.5 h-3.5 shrink-0 transition-transform ${PORTAL_ROLE.onDarkMuted} ${
               open ? 'rotate-180' : ''
             }`}
           />
@@ -91,7 +89,7 @@ export function RoleSwitcherControl({
           <div
             role="listbox"
             aria-label="Available portal roles"
-            className="rounded-md modal-surface-gradient border border-stone-200 dark:border-zinc-700 p-1 space-y-1 shadow-lg"
+            className={`rounded-md p-1 space-y-1 shadow-lg ${PORTAL_ROLE.modal}`}
           >
             {contexts.map((ctx) => {
               const isSelected = ctx.key === active.key;
@@ -103,27 +101,19 @@ export function RoleSwitcherControl({
                   aria-selected={isSelected}
                   disabled={switching || disabled}
                   onClick={() => handleSelect(ctx.key)}
-                  className={`w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg text-left transition-colors cursor-pointer ${
+                  className={`w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-md text-left transition-colors cursor-pointer ${
                     isSelected
-                      ? 'grad-surface-violet border text-violet-950 dark:text-violet-100 font-semibold'
-                      : 'text-slate-700 dark:text-zinc-200 hover:bg-amber-50/50 dark:hover:bg-zinc-800/70'
+                      ? `${PORTAL_ROLE.rowSelected} font-semibold`
+                      : `${PORTAL_ROLE.row} ${PORTAL_ROLE.body}`
                   }`}
                 >
                   <span className="min-w-0 flex-1">
                     <span className="block text-xs truncate text-left">{ctx.title}</span>
-                    <span
-                      className={`block text-[10px] font-mono truncate text-left ${
-                        isSelected
-                          ? 'text-violet-800 dark:text-violet-300'
-                          : 'text-slate-500 dark:text-zinc-400'
-                      }`}
-                    >
+                    <span className={`block text-[10px] font-mono truncate text-left ${PORTAL_ROLE.secondary}`}>
                       {ctx.isPrimary ? `Primary · ${ctx.scopeLabel}` : ctx.scopeLabel}
                     </span>
                   </span>
-                  {isSelected && (
-                    <Check className="w-3.5 h-3.5 text-violet-700 dark:text-violet-300 shrink-0" />
-                  )}
+                  {isSelected && <Check className={`w-3.5 h-3.5 shrink-0 ${PORTAL_ROLE.iconBrand}`} />}
                 </button>
               );
             })}
@@ -141,16 +131,16 @@ export function RoleSwitcherControl({
         aria-haspopup="listbox"
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
-        className="h-9 inline-flex items-center gap-1.5 px-3 rounded-md text-xs font-semibold border border-stone-200 dark:border-zinc-700 card-surface-gradient-alt text-slate-800 dark:text-zinc-100 hover:border-amber-400/60 dark:hover:border-amber-500/40 transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+        className={`h-8.5 inline-flex items-center gap-1.5 px-2.5 rounded-md text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed ${PORTAL_ROLE.chromeBtn}`}
       >
         {switching ? (
-          <RefreshCw className="w-3.5 h-3.5 animate-spin text-amber-700 dark:text-amber-300" />
+          <RefreshCw className={`w-3.5 h-3.5 animate-spin ${PORTAL_ROLE.iconBrand}`} />
         ) : (
-          <ArrowLeftRight className="w-3.5 h-3.5 text-amber-700 dark:text-amber-300" />
+          <ArrowLeftRight className={`w-3.5 h-3.5 ${PORTAL_ROLE.iconBrand}`} />
         )}
         <span>Switch Role</span>
         <ChevronDown
-          className={`w-3.5 h-3.5 text-slate-500 dark:text-zinc-400 transition-transform ${
+          className={`w-3.5 h-3.5 transition-transform ${PORTAL_ROLE.onDarkMuted} ${
             open ? 'rotate-180' : ''
           }`}
         />
@@ -160,9 +150,9 @@ export function RoleSwitcherControl({
         <div
           role="listbox"
           aria-label="Switch active portal role"
-          className="absolute right-0 mt-2 w-72 max-w-[calc(100vw-2rem)] rounded-lg border border-stone-200 dark:border-zinc-700 modal-surface-gradient shadow-lg z-40 p-1.5 space-y-1"
+          className={`absolute right-0 mt-2 w-72 max-w-[calc(100vw-2rem)] rounded-lg shadow-lg z-40 p-1.5 space-y-1 ${PORTAL_ROLE.modal}`}
         >
-          <p className="px-2.5 pt-1 pb-1 font-mono text-[10px] uppercase tracking-wider text-slate-500 dark:text-zinc-400 text-left">
+          <p className={`px-2.5 pt-1 pb-1 font-mono text-[10px] uppercase tracking-wider text-left ${PORTAL_ROLE.secondary}`}>
             Assigned Roles ({contexts.length})
           </p>
           {contexts.map((ctx) => {
@@ -177,27 +167,19 @@ export function RoleSwitcherControl({
                 onClick={() => handleSelect(ctx.key)}
                 className={`w-full flex items-center justify-between gap-2.5 px-2.5 py-2 rounded-md text-left transition-colors cursor-pointer ${
                   isSelected
-                    ? 'grad-surface-violet border text-violet-950 dark:text-violet-100 font-semibold'
-                    : 'text-slate-800 dark:text-zinc-200 hover:bg-amber-50/50 dark:hover:bg-zinc-800/70'
+                    ? `${PORTAL_ROLE.rowSelected} font-semibold`
+                    : `${PORTAL_ROLE.row} ${PORTAL_ROLE.body}`
                 }`}
               >
                 <span className="min-w-0 flex-1">
                   <span className="block text-xs font-semibold truncate text-left">
                     {ctx.title}
                   </span>
-                  <span
-                    className={`block text-[11px] font-mono truncate text-left ${
-                      isSelected
-                        ? 'text-violet-800 dark:text-violet-300'
-                        : 'text-slate-500 dark:text-zinc-400'
-                    }`}
-                  >
+                  <span className={`block text-[11px] font-mono truncate text-left ${PORTAL_ROLE.secondary}`}>
                     {ctx.isPrimary ? `Primary · ${ctx.scopeLabel}` : ctx.scopeLabel}
                   </span>
                 </span>
-                {isSelected && (
-                  <Check className="w-4 h-4 text-violet-700 dark:text-violet-300 shrink-0" />
-                )}
+                {isSelected && <Check className={`w-4 h-4 shrink-0 ${PORTAL_ROLE.iconBrand}`} />}
               </button>
             );
           })}

@@ -36,6 +36,7 @@ import {
 import { pustApi } from '../../lib/api';
 import { isSafeMediaUrl } from '../../lib/media';
 import { AccountSecurityPasswordCard } from './AccountSecurityPasswordCard';
+import { PORTAL_ROLE } from './portalTheme';
 import type {
   AuthUser,
   ContactDetailItem,
@@ -544,16 +545,16 @@ export function TeacherProfilePanel({
       {feedback && (
         <div
           role="status"
-          className="px-4 py-3 rounded-lg border grad-surface-emerald text-xs font-medium text-emerald-900 dark:text-emerald-200 flex items-center justify-between gap-3"
+          className={`px-4 py-3 rounded-lg ${PORTAL_ROLE.calloutTint} text-xs font-medium flex items-center justify-between gap-3`}
         >
           <span className="flex items-center gap-2">
-            <CheckCircle2 className="w-4 h-4 text-emerald-700 dark:text-emerald-400 shrink-0" />
+            <CheckCircle2 className={`w-4 h-4 ${PORTAL_ROLE.iconBrand} shrink-0`} />
             <span>{feedback}</span>
           </span>
           <button
             type="button"
             onClick={() => setFeedback(null)}
-            className="text-emerald-700 dark:text-emerald-400 hover:text-emerald-950 dark:hover:text-emerald-200 cursor-pointer shrink-0"
+            className={`${PORTAL_ROLE.secondary} hover:opacity-80 cursor-pointer shrink-0`}
             aria-label="Dismiss notification"
           >
             <X className="w-4 h-4" />
@@ -564,16 +565,16 @@ export function TeacherProfilePanel({
       {error && (
         <div
           role="alert"
-          className="px-4 py-3 rounded-lg border grad-surface-rose text-xs font-medium text-rose-900 dark:text-rose-200 flex items-center justify-between gap-3"
+          className={`px-4 py-3 rounded-lg ${PORTAL_ROLE.calloutDanger} text-xs font-medium text-white flex items-center justify-between gap-3`}
         >
           <span className="flex items-center gap-2">
-            <AlertTriangle className="w-4 h-4 text-rose-700 dark:text-rose-400 shrink-0" />
-            <span>{error}</span>
+            <AlertTriangle className="w-4 h-4 text-white shrink-0" />
+            <span className="text-white">{error}</span>
           </span>
           <button
             type="button"
             onClick={() => setError(null)}
-            className="text-rose-700 dark:text-rose-400 hover:text-rose-950 dark:hover:text-rose-200 cursor-pointer shrink-0"
+            className="text-white/80 hover:text-white cursor-pointer shrink-0"
             aria-label="Dismiss error"
           >
             <X className="w-4 h-4" />
@@ -583,14 +584,14 @@ export function TeacherProfilePanel({
 
       {/* Pending / Finalized Approval Status Banner */}
       {pendingRequest && (
-        <div className="rounded-lg border grad-surface-amber px-5 py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div className={`rounded-lg ${PORTAL_ROLE.calloutWarning} px-5 py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3`}>
           <div className="flex items-start gap-3">
-            <Clock className="w-5 h-5 text-amber-800 dark:text-amber-300 shrink-0 mt-0.5" />
+            <Clock className={`w-5 h-5 ${PORTAL_ROLE.iconWarning} shrink-0 mt-0.5`} />
             <div className="space-y-0.5">
-              <p className="text-sm font-semibold text-amber-950 dark:text-amber-200">
+              <p className={`text-sm font-semibold ${PORTAL_ROLE.heading}`}>
                 Pending Chairman / Admin Approval
               </p>
-              <p className="text-xs text-amber-900 dark:text-amber-300/90">
+              <p className={`text-xs ${PORTAL_ROLE.body}`}>
                 Your{' '}
                 <span className="font-semibold">
                   {pendingRequest.requestType === 'create_new'
@@ -603,14 +604,14 @@ export function TeacherProfilePanel({
             </div>
           </div>
           {!isEditing && claimedMember && (
-            <div className="inline-flex items-center gap-1 p-1 rounded-lg card-surface-gradient-alt border border-amber-200 dark:border-amber-800/60 shrink-0 self-start lg:self-auto">
+            <div className={`inline-flex items-center gap-1 p-1 rounded-lg ${PORTAL_ROLE.tabBar} shrink-0 self-start lg:self-auto`}>
               <button
                 type="button"
                 onClick={() => setReadingSource('live')}
                 className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   readingSource === 'live'
-                    ? 'portal-surface-gradient text-slate-950 dark:text-zinc-100 shadow-sm'
-                    : 'text-amber-950 dark:text-amber-200 hover:bg-white/60 dark:hover:bg-zinc-800/60'
+                    ? PORTAL_ROLE.tabActive
+                    : PORTAL_ROLE.tab
                 }`}
               >
                 Live Profile
@@ -620,8 +621,8 @@ export function TeacherProfilePanel({
                 onClick={() => setReadingSource('pending')}
                 className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   readingSource === 'pending'
-                    ? 'portal-surface-gradient text-slate-950 dark:text-zinc-100 shadow-sm'
-                    : 'text-amber-950 dark:text-amber-200 hover:bg-white/60 dark:hover:bg-zinc-800/60'
+                    ? PORTAL_ROLE.tabActive
+                    : PORTAL_ROLE.tab
                 }`}
               >
                 Pending Draft
@@ -632,14 +633,14 @@ export function TeacherProfilePanel({
       )}
 
       {!pendingRequest && latestFinalizedRequest && latestFinalizedRequest.status === 'rejected' && (
-        <div className="rounded-lg border grad-surface-rose px-5 py-4 flex items-start justify-between gap-3">
+        <div className={`rounded-lg ${PORTAL_ROLE.calloutDanger} px-5 py-4 flex items-start justify-between gap-3 text-white`}>
           <div className="flex items-start gap-3">
-            <XCircle className="w-5 h-5 text-rose-700 dark:text-rose-400 shrink-0 mt-0.5" />
+            <XCircle className="w-5 h-5 text-white shrink-0 mt-0.5" />
             <div className="space-y-0.5">
-              <p className="text-sm font-semibold text-rose-950 dark:text-rose-200">
+              <p className="text-sm font-semibold text-white">
                 Previous Profile Request Declined by Administrator
               </p>
-              <p className="text-xs text-rose-900 dark:text-rose-300">
+              <p className="text-xs text-white/90">
                 Reviewer Note: {latestFinalizedRequest.adminNote || 'No note provided.'} — Click Edit / Update Profile to revise and resubmit.
               </p>
             </div>
@@ -648,13 +649,13 @@ export function TeacherProfilePanel({
       )}
 
       {!pendingRequest && latestFinalizedRequest && latestFinalizedRequest.status === 'approved' && (
-        <div className="rounded-lg border grad-surface-emerald px-5 py-3.5 flex items-start gap-3">
-          <CheckCircle2 className="w-5 h-5 text-emerald-700 dark:text-emerald-400 shrink-0 mt-0.5" />
+        <div className={`rounded-lg ${PORTAL_ROLE.calloutTint} px-5 py-3.5 flex items-start gap-3`}>
+          <CheckCircle2 className={`w-5 h-5 ${PORTAL_ROLE.iconBrand} shrink-0 mt-0.5`} />
           <div className="space-y-0.5">
-            <p className="text-xs font-semibold text-emerald-950 dark:text-emerald-200">
+            <p className={`text-xs font-semibold ${PORTAL_ROLE.heading}`}>
               Latest Profile Change Approved &amp; Published ({formatDateTime(latestFinalizedRequest.reviewedAt)})
             </p>
-            <p className="text-xs text-emerald-900 dark:text-emerald-300">
+            <p className={`text-xs ${PORTAL_ROLE.body}`}>
               {latestFinalizedRequest.adminNote ||
                 `Your profile is published live in the ${user.departmentCode} Department directory.`}
             </p>
@@ -664,18 +665,18 @@ export function TeacherProfilePanel({
 
       {/* Loading Skeleton for Claimed Profile */}
       {waitingInitialClaimCheck && (
-        <div className="portal-surface-gradient rounded-lg border border-stone-200 dark:border-zinc-800 p-6 space-y-4">
+        <div className={`${PORTAL_ROLE.card} rounded-lg p-6 space-y-4`}>
           <div className="flex items-center gap-4">
-            <div className="w-20 h-20 rounded-lg bg-stone-100 dark:bg-zinc-800 animate-pulse" />
+            <div className="w-20 h-20 rounded-lg bg-slate-200 dark:bg-slate-700 animate-pulse" />
             <div className="space-y-2 flex-1">
-              <div className="h-4 w-48 bg-stone-100 dark:bg-zinc-800 animate-pulse rounded" />
-              <div className="h-6 w-72 bg-stone-100 dark:bg-zinc-800 animate-pulse rounded" />
-              <div className="h-3 w-60 bg-stone-100 dark:bg-zinc-800 animate-pulse rounded" />
+              <div className="h-4 w-48 bg-slate-200 dark:bg-slate-700 animate-pulse rounded" />
+              <div className="h-6 w-72 bg-slate-200 dark:bg-slate-700 animate-pulse rounded" />
+              <div className="h-3 w-60 bg-slate-200 dark:bg-slate-700 animate-pulse rounded" />
             </div>
           </div>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
             {[1, 2, 3, 4].map((n) => (
-              <div key={n} className="h-16 rounded-lg bg-stone-100 dark:bg-zinc-800 animate-pulse" />
+              <div key={n} className="h-16 rounded-lg bg-slate-200 dark:bg-slate-700 animate-pulse" />
             ))}
           </div>
         </div>
@@ -686,10 +687,10 @@ export function TeacherProfilePanel({
         !claimedMember &&
         !isEditing &&
         (browseDirectoryWhenUnclaimed || pendingRequest?.requestType !== 'create_new') && (
-        <div className="portal-surface-gradient rounded-lg border border-stone-200 dark:border-zinc-800 shadow-2xs overflow-hidden">
-          <div className="card-surface-gradient-alt border-b border-stone-200 dark:border-zinc-800 px-5 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-2 text-xs font-mono text-pust-800 dark:text-amber-300 font-semibold">
-              <Building2 className="w-3.5 h-3.5 shrink-0" />
+        <div className={`${PORTAL_ROLE.card} rounded-lg shadow-2xs overflow-hidden`}>
+          <div className={`${PORTAL_ROLE.cardSubtle} border-0 border-b ${PORTAL_ROLE.dividerSubtle} px-5 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3`}>
+            <div className={`flex items-center gap-2 text-xs font-mono ${PORTAL_ROLE.heading} font-semibold`}>
+              <Building2 className={`w-3.5 h-3.5 ${PORTAL_ROLE.iconBrand} shrink-0`} />
               <span>
                 {department
                   ? `${department.name} (${department.code})`
@@ -702,7 +703,7 @@ export function TeacherProfilePanel({
                 <button
                   type="button"
                   onClick={() => onViewDepartment(user.departmentCode)}
-                  className="h-8 inline-flex items-center gap-1.5 px-3 rounded-lg text-xs font-medium border border-stone-300 dark:border-zinc-700 portal-surface-gradient text-slate-800 dark:text-zinc-200 hover:border-pust-700 dark:hover:border-amber-400 hover:text-pust-800 dark:hover:text-amber-300 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  className={`h-8 inline-flex items-center gap-1.5 px-3 rounded-lg text-xs font-medium ${PORTAL_ROLE.btnOutline} whitespace-nowrap shrink-0 cursor-pointer`}
                 >
                   <ExternalLink className="w-3.5 h-3.5" />
                   <span>Public Dept Page</span>
@@ -712,7 +713,7 @@ export function TeacherProfilePanel({
                 type="button"
                 onClick={() => void loadStatus()}
                 disabled={loading}
-                className="h-8 inline-flex items-center gap-1.5 px-3 rounded-lg text-xs font-medium border border-stone-300 dark:border-zinc-700 portal-surface-gradient text-slate-700 dark:text-zinc-200 hover:border-pust-700 dark:hover:border-amber-400 hover:text-slate-950 dark:hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50"
+                className={`h-8 inline-flex items-center gap-1.5 px-3 rounded-lg text-xs font-medium ${PORTAL_ROLE.btnNeutral} whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50`}
               >
                 <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
                 <span>Refresh</span>
@@ -722,27 +723,27 @@ export function TeacherProfilePanel({
 
           <div className="p-5 sm:p-6 space-y-5">
             <div className="space-y-1">
-              <h2 className="font-serif text-xl sm:text-2xl font-medium text-slate-950 dark:text-zinc-100">
+              <h2 className={`font-serif text-xl sm:text-2xl font-medium ${PORTAL_ROLE.heading}`}>
                 Claim Your Profile in the Department Directory
               </h2>
-              <p className="text-xs sm:text-sm text-slate-600 dark:text-zinc-400 max-w-2xl">
+              <p className={`text-xs sm:text-sm ${PORTAL_ROLE.secondary} max-w-2xl`}>
                 Select your existing faculty entry below to link your account and inspect your profile in reading mode. Not listed yet? Create a new faculty profile for Administrator approval.
               </p>
             </div>
 
-            <div className="rounded-lg border border-stone-200 dark:border-zinc-800 card-surface-gradient-alt px-4 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className={`rounded-lg ${PORTAL_ROLE.cardSubtle} px-4 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3`}>
               <div className="space-y-0.5">
-                <p className="text-xs font-semibold text-slate-900 dark:text-zinc-100">
+                <p className={`text-xs font-semibold ${PORTAL_ROLE.heading}`}>
                   Not listed in the {user.departmentCode} directory?
                 </p>
-                <p className="text-xs text-slate-600 dark:text-zinc-400">
+                <p className={`text-xs ${PORTAL_ROLE.secondary}`}>
                   Compose your full academic profile directly and submit it for Administrator verification.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => enterEditMode('create_new')}
-                className="h-9 inline-flex items-center gap-1.5 px-4 rounded-lg text-xs font-semibold btn-primary-sheen text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className={`h-9 inline-flex items-center gap-1.5 px-4 rounded-lg text-xs font-semibold ${PORTAL_ROLE.btnPrimary} whitespace-nowrap shrink-0 cursor-pointer`}
               >
                 <UserPlus className="w-3.5 h-3.5" />
                 <span>Create &amp; Edit My Profile</span>
@@ -753,16 +754,16 @@ export function TeacherProfilePanel({
             <div className="space-y-3">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div className="relative flex-1 max-w-md">
-                  <Search className="w-3.5 h-3.5 text-slate-400 dark:text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <Search className={`w-3.5 h-3.5 ${PORTAL_ROLE.secondary} absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none`} />
                   <input
                     type="search"
                     value={directorySearch}
                     onChange={(e) => setDirectorySearch(e.target.value)}
                     placeholder={`Search ${user.departmentCode} faculty by name, designation, or email...`}
-                    className="w-full h-9 pl-9 pr-3 text-xs rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
+                    className={`w-full h-9 pl-9 pr-3 text-xs rounded-lg ${PORTAL_ROLE.input}`}
                   />
                 </div>
-                <span className="font-mono text-xs text-slate-500 dark:text-zinc-400 tabular-nums">
+                <span className={`font-mono text-xs ${PORTAL_ROLE.secondary} tabular-nums`}>
                   {directoryEntries.length} listed
                 </span>
               </div>
@@ -772,32 +773,32 @@ export function TeacherProfilePanel({
                 {[1, 2, 3].map((row) => (
                   <div
                     key={row}
-                    className="h-12 rounded-lg bg-stone-100 dark:bg-zinc-800 animate-pulse border border-stone-200 dark:border-zinc-800"
+                    className={`h-12 rounded-lg bg-slate-200 dark:bg-slate-700 animate-pulse border ${PORTAL_ROLE.dividerSubtle}`}
                   />
                 ))}
               </div>
             ) : directoryEntries.length === 0 ? (
-              <div className="rounded-lg border border-stone-200 dark:border-zinc-800 card-surface-gradient-alt p-6 text-center space-y-2">
-                <p className="text-sm font-medium text-slate-900 dark:text-zinc-100">
+              <div className={`rounded-lg ${PORTAL_ROLE.cardSubtle} p-6 text-center space-y-2`}>
+                <p className={`text-sm font-medium ${PORTAL_ROLE.heading}`}>
                   No matching faculty entries found in {user.departmentCode}
                 </p>
-                <p className="text-xs text-slate-600 dark:text-zinc-400">
+                <p className={`text-xs ${PORTAL_ROLE.secondary}`}>
                   If your profile is not yet listed, create a new profile and submit it for Administrator approval.
                 </p>
                 <button
                   type="button"
                   onClick={() => enterEditMode('create_new')}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold btn-primary-sheen text-white transition-colors cursor-pointer"
+                  className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold ${PORTAL_ROLE.btnPrimary} cursor-pointer`}
                 >
                   <UserPlus className="w-3.5 h-3.5" />
                   <span>Create New Profile for Admin Approval</span>
                 </button>
               </div>
             ) : (
-              <div className="overflow-x-auto rounded-lg border border-stone-200 dark:border-zinc-800">
+              <div className={`overflow-x-auto rounded-lg border ${PORTAL_ROLE.dividerSubtle}`}>
                 <table className="w-full text-left border-collapse text-xs">
                   <thead>
-                    <tr className="card-surface-gradient-alt border-b border-stone-200 dark:border-zinc-800 text-slate-600 dark:text-zinc-300 font-semibold">
+                    <tr className={`${PORTAL_ROLE.tableHead} font-semibold`}>
                       <th className="py-2.5 px-3 w-12 font-mono">S.N</th>
                       <th className="py-2.5 px-3">Faculty Member</th>
                       <th className="py-2.5 px-3">Designation &amp; Group</th>
@@ -806,7 +807,7 @@ export function TeacherProfilePanel({
                       <th className="py-2.5 px-3 text-right">Actions</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-stone-200 dark:divide-zinc-800">
+                  <tbody className={`divide-y ${PORTAL_ROLE.dividerSubtle}`}>
                     {directoryEntries.map(({ member, group, groupLabel }, idx) => {
                       const claimInfo = claimedMap[member.id];
                       const claimedByMe = Boolean(claimInfo?.claimedByMe);
@@ -816,18 +817,14 @@ export function TeacherProfilePanel({
                       return (
                         <tr
                           key={`${group}-${member.id}`}
-                          className={
-                            idx % 2 === 0
-                              ? 'portal-surface-gradient'
-                              : 'card-surface-gradient-alt'
-                          }
+                          className={PORTAL_ROLE.row}
                         >
-                          <td className="py-2.5 px-3 font-mono text-slate-500 dark:text-zinc-400 tabular-nums">
+                          <td className={`py-2.5 px-3 font-mono ${PORTAL_ROLE.secondary} tabular-nums`}>
                             {idx + 1}
                           </td>
                           <td className="py-2.5 px-3">
                             <div className="flex items-center gap-2.5">
-                              <div className="w-8 h-8 rounded-full grad-surface-amber border text-amber-900 dark:text-amber-200 flex items-center justify-center font-serif text-xs font-semibold shrink-0 overflow-hidden">
+                              <div className={`w-8 h-8 rounded-full ${PORTAL_ROLE.badgeTint} flex items-center justify-center font-serif text-xs font-semibold shrink-0 overflow-hidden`}>
                                 {member.photoUrl && isSafeMediaUrl(member.photoUrl) ? (
                                   <img
                                     src={member.photoUrl}
@@ -840,27 +837,29 @@ export function TeacherProfilePanel({
                                 )}
                               </div>
                               <div className="min-w-0">
-                                <p className="font-medium text-slate-950 dark:text-zinc-100 truncate">{member.name}</p>
-                                <p className="font-mono text-[11px] text-slate-500 dark:text-zinc-400 truncate">
+                                <p className={`font-medium ${PORTAL_ROLE.heading} truncate`}>{member.name}</p>
+                                <p className={`font-mono text-[11px] ${PORTAL_ROLE.secondary} truncate`}>
                                   {member.officeLocation || user.departmentCode}
                                 </p>
                               </div>
                             </div>
                           </td>
-                          <td className="py-2.5 px-3 text-slate-700 dark:text-zinc-300">
-                            <p className="font-medium text-slate-900 dark:text-zinc-100">{member.designation}</p>
-                            <p className="text-[11px] text-slate-500 dark:text-zinc-400">{groupLabel}</p>
+                          <td className={`py-2.5 px-3 ${PORTAL_ROLE.body}`}>
+                            <p className={`font-medium ${PORTAL_ROLE.heading}`}>{member.designation}</p>
+                            <p className={`text-[11px] ${PORTAL_ROLE.secondary}`}>{groupLabel}</p>
                           </td>
-                          <td className="py-2.5 px-3 font-mono text-[11px] text-slate-600 dark:text-zinc-400">
+                          <td className={`py-2.5 px-3 font-mono text-[11px] ${PORTAL_ROLE.secondary}`}>
                             {primaryEmail}
                           </td>
                           <td className="py-2.5 px-3">
                             {claimedByOther ? (
-                              <span className="text-slate-500 dark:text-zinc-400">
+                              <span className={PORTAL_ROLE.secondary}>
                                 Claimed by {claimInfo.claimedByName || 'another teacher'}
                               </span>
                             ) : (
-                              <span className="text-pust-800 dark:text-amber-300 font-medium">Available to Claim</span>
+                              <span className={`inline-flex items-center px-2 py-0.5 rounded font-medium text-[11px] ${PORTAL_ROLE.badgeTint}`}>
+                                Available to Claim
+                              </span>
                             )}
                           </td>
                           <td className="py-2.5 px-3 text-right whitespace-nowrap">
@@ -870,7 +869,7 @@ export function TeacherProfilePanel({
                                 onClick={() =>
                                   setPreviewCandidate({ member, group, groupLabel })
                                 }
-                                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-stone-300 dark:border-zinc-700 card-surface-gradient-alt text-slate-700 dark:text-zinc-200 hover:border-pust-700 dark:hover:border-amber-400 hover:text-pust-800 dark:hover:text-amber-300 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                                className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium ${PORTAL_ROLE.btnOutline} whitespace-nowrap shrink-0 cursor-pointer`}
                               >
                                 <Eye className="w-3.5 h-3.5" />
                                 <span>View</span>
@@ -879,7 +878,7 @@ export function TeacherProfilePanel({
                                 type="button"
                                 disabled={claimedByOther || claimingId === member.id}
                                 onClick={() => void handleClaimProfile(member, group)}
-                                className="px-3 py-1.5 rounded-lg text-xs font-semibold btn-primary-sheen text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
+                                className={`px-3 py-1.5 rounded-lg text-xs font-semibold ${PORTAL_ROLE.btnPrimary} whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed`}
                               >
                                 {claimingId === member.id ? 'Claiming...' : 'Claim'}
                               </button>
@@ -904,11 +903,11 @@ export function TeacherProfilePanel({
         (Boolean(claimedMember) || !browseDirectoryWhenUnclaimed) && (
         <div className="space-y-6">
           {/* Identity & Actions Header Card */}
-          <div className="portal-surface-gradient rounded-lg border border-stone-200 dark:border-zinc-800 shadow-2xs overflow-hidden">
+          <div className={`${PORTAL_ROLE.card} rounded-lg shadow-2xs overflow-hidden`}>
             {/* Dedicated Uniform Top Action Toolbar */}
-            <div className="card-surface-gradient-alt border-b border-stone-200 dark:border-zinc-800 px-5 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
-              <div className="flex flex-wrap items-center gap-2 text-xs text-slate-600 dark:text-zinc-300 min-w-0">
-                <span className="font-mono font-semibold text-pust-800 dark:text-amber-300">
+            <div className={`${PORTAL_ROLE.cardSubtle} border-0 border-b ${PORTAL_ROLE.dividerSubtle} px-5 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3`}>
+              <div className={`flex flex-wrap items-center gap-2 text-xs ${PORTAL_ROLE.secondary} min-w-0`}>
+                <span className={`font-mono font-semibold ${PORTAL_ROLE.heading}`}>
                   {department ? `${department.name} (${department.code})` : user.departmentCode}
                 </span>
                 <span aria-hidden="true">·</span>
@@ -926,13 +925,17 @@ export function TeacherProfilePanel({
                 {readingProfile.onStudyLeave && (
                   <>
                     <span aria-hidden="true">·</span>
-                    <span className="font-semibold text-amber-800 dark:text-amber-300">On Study Leave</span>
+                    <span className={`px-2 py-0.5 rounded font-semibold text-[11px] ${PORTAL_ROLE.badgeWarning}`}>
+                      On Study Leave
+                    </span>
                   </>
                 )}
                 {pendingRequest && readingSource === 'pending' && (
                   <>
                     <span aria-hidden="true">·</span>
-                    <span className="font-semibold text-amber-800 dark:text-amber-300">Draft Preview</span>
+                    <span className={`px-2 py-0.5 rounded font-semibold text-[11px] ${PORTAL_ROLE.badgeWarning}`}>
+                      Draft Preview
+                    </span>
                   </>
                 )}
               </div>
@@ -941,7 +944,7 @@ export function TeacherProfilePanel({
                 <button
                   type="button"
                   onClick={() => enterEditMode(claimedMember ? 'edit_claimed' : 'create_new')}
-                  className="h-8 inline-flex items-center gap-1.5 px-3.5 rounded-lg text-xs font-semibold btn-primary-sheen text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  className={`h-8 inline-flex items-center gap-1.5 px-3.5 rounded-lg text-xs font-semibold ${PORTAL_ROLE.btnPrimary} whitespace-nowrap shrink-0 cursor-pointer`}
                 >
                   <Edit3 className="w-3.5 h-3.5" />
                   <span>
@@ -953,7 +956,7 @@ export function TeacherProfilePanel({
                   <button
                     type="button"
                     onClick={() => onViewDepartment(user.departmentCode)}
-                    className="h-8 inline-flex items-center gap-1.5 px-3 rounded-lg text-xs font-medium border border-stone-300 dark:border-zinc-700 portal-surface-gradient text-slate-800 dark:text-zinc-200 hover:border-pust-700 dark:hover:border-amber-400 hover:text-pust-800 dark:hover:text-amber-300 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                    className={`h-8 inline-flex items-center gap-1.5 px-3 rounded-lg text-xs font-medium ${PORTAL_ROLE.btnOutline} whitespace-nowrap shrink-0 cursor-pointer`}
                   >
                     <ExternalLink className="w-3.5 h-3.5" />
                     <span>Public Dept Page</span>
@@ -965,7 +968,7 @@ export function TeacherProfilePanel({
                   onClick={() => void loadStatus()}
                   disabled={loading}
                   aria-label="Refresh profile"
-                  className="h-8 inline-flex items-center gap-1.5 px-3 rounded-lg text-xs font-medium border border-stone-300 dark:border-zinc-700 portal-surface-gradient text-slate-700 dark:text-zinc-200 hover:border-pust-700 dark:hover:border-amber-400 hover:text-slate-950 dark:hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50"
+                  className={`h-8 inline-flex items-center gap-1.5 px-3 rounded-lg text-xs font-medium ${PORTAL_ROLE.btnNeutral} whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50`}
                 >
                   <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
                   <span>Refresh</span>
@@ -978,14 +981,14 @@ export function TeacherProfilePanel({
                         type="button"
                         onClick={() => void handleUnclaimProfile()}
                         disabled={unclaiming}
-                        className="h-8 px-3 rounded-lg text-xs font-semibold bg-rose-700 text-white hover:bg-rose-800 transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50"
+                        className={`h-8 px-3 rounded-lg text-xs font-semibold ${PORTAL_ROLE.btnDanger} whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50`}
                       >
                         {unclaiming ? 'Releasing...' : 'Confirm Release'}
                       </button>
                       <button
                         type="button"
                         onClick={() => setConfirmRelease(false)}
-                        className="h-8 px-2.5 rounded-lg text-xs font-medium border border-stone-300 dark:border-zinc-700 portal-surface-gradient text-slate-700 dark:text-zinc-200 hover:text-slate-950 dark:hover:text-white whitespace-nowrap shrink-0 cursor-pointer"
+                        className={`h-8 px-2.5 rounded-lg text-xs font-medium ${PORTAL_ROLE.btnNeutral} whitespace-nowrap shrink-0 cursor-pointer`}
                       >
                         Cancel
                       </button>
@@ -994,9 +997,9 @@ export function TeacherProfilePanel({
                     <button
                       type="button"
                       onClick={() => setConfirmRelease(true)}
-                      className="h-8 inline-flex items-center gap-1.5 px-3 rounded-lg text-xs font-medium border border-stone-300 dark:border-zinc-700 portal-surface-gradient text-slate-700 dark:text-zinc-200 hover:border-rose-300 dark:hover:border-rose-700 hover:text-rose-700 dark:hover:text-rose-300 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                      className={`h-8 inline-flex items-center gap-1.5 px-3 rounded-lg text-xs font-medium ${PORTAL_ROLE.btnNeutral} whitespace-nowrap shrink-0 cursor-pointer`}
                     >
-                      <UserX className="w-3.5 h-3.5" />
+                      <UserX className={`w-3.5 h-3.5 ${PORTAL_ROLE.iconDanger}`} />
                       <span>Release Claim</span>
                     </button>
                   ))}
@@ -1005,7 +1008,7 @@ export function TeacherProfilePanel({
                   <button
                     type="button"
                     onClick={() => setBrowseDirectoryWhenUnclaimed(true)}
-                    className="h-8 inline-flex items-center gap-1.5 px-3 rounded-lg text-xs font-medium border border-stone-300 dark:border-zinc-700 portal-surface-gradient text-slate-700 dark:text-zinc-200 hover:border-pust-700 dark:hover:border-amber-400 hover:text-pust-800 dark:hover:text-amber-300 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                    className={`h-8 inline-flex items-center gap-1.5 px-3 rounded-lg text-xs font-medium ${PORTAL_ROLE.btnOutline} whitespace-nowrap shrink-0 cursor-pointer`}
                   >
                     <Building2 className="w-3.5 h-3.5" />
                     <span>Browse Dept Directory</span>
@@ -1016,7 +1019,7 @@ export function TeacherProfilePanel({
 
             <div className="p-5 sm:p-6 space-y-6">
               <div className="flex flex-col sm:flex-row sm:items-center gap-5">
-                <div className="w-20 h-20 rounded-lg bg-violet-700 text-white border border-violet-300/30 dark:border-zinc-700 flex items-center justify-center font-serif text-2xl font-semibold shrink-0 overflow-hidden shadow-2xs">
+                <div className={`w-20 h-20 rounded-lg ${PORTAL_ROLE.badgeBrand} border border-emerald-700/30 flex items-center justify-center font-serif text-2xl font-semibold shrink-0 overflow-hidden shadow-2xs`}>
                   {readingProfile.photoUrl && isSafeMediaUrl(readingProfile.photoUrl) ? (
                     <img
                       src={readingProfile.photoUrl}
@@ -1030,25 +1033,25 @@ export function TeacherProfilePanel({
                 </div>
 
                 <div className="min-w-0 flex-1 space-y-1.5">
-                  <h2 className="font-serif text-2xl sm:text-3xl font-medium text-slate-950 dark:text-zinc-100 leading-tight">
+                  <h2 className={`font-serif text-2xl sm:text-3xl font-medium ${PORTAL_ROLE.heading} leading-tight`}>
                     {readingProfile.name}
                   </h2>
 
-                  <p className="text-sm font-medium text-pust-800 dark:text-amber-300">
+                  <p className={`text-sm font-medium ${PORTAL_ROLE.body}`}>
                     {readingProfile.designation}
                     {readingProfile.qualification ? ` · ${readingProfile.qualification}` : ''}
                   </p>
 
-                  <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-slate-600 dark:text-zinc-400 pt-0.5">
+                  <div className={`flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs ${PORTAL_ROLE.secondary} pt-0.5`}>
                     {readingProfile.officeLocation && (
                       <span className="inline-flex items-center gap-1.5">
-                        <MapPin className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 shrink-0" />
+                        <MapPin className={`w-3.5 h-3.5 ${PORTAL_ROLE.iconBrand} shrink-0`} />
                         <span>{readingProfile.officeLocation}</span>
                       </span>
                     )}
                     {readingProfile.researchArea && (
                       <span className="inline-flex items-center gap-1.5">
-                        <FlaskConical className="w-3.5 h-3.5 text-violet-600 dark:text-violet-400 shrink-0" />
+                        <FlaskConical className={`w-3.5 h-3.5 ${PORTAL_ROLE.iconHonor} shrink-0`} />
                         <span>{readingProfile.researchArea}</span>
                       </span>
                     )}
@@ -1058,35 +1061,35 @@ export function TeacherProfilePanel({
 
               {/* Uniform 4-Column Quantitative Academic Overview */}
               <dl className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
-                <div className="rounded-xl border grad-surface-blue p-4 flex flex-col justify-between gap-1">
-                  <dt className="font-mono text-[11px] uppercase tracking-wider text-blue-800 dark:text-blue-300">
+                <div className={`rounded-xl ${PORTAL_ROLE.calloutMetric} p-4 flex flex-col justify-between gap-1`}>
+                  <dt className={`font-mono text-[11px] uppercase tracking-wider ${PORTAL_ROLE.secondary}`}>
                     Conducted Courses
                   </dt>
-                  <dd className="font-serif text-2xl font-medium text-blue-950 dark:text-blue-100 tabular-nums">
+                  <dd className={`font-serif text-2xl font-medium ${PORTAL_ROLE.heading} tabular-nums`}>
                     {readingMetrics.courses}
                   </dd>
                 </div>
-                <div className="rounded-xl border grad-surface-violet p-4 flex flex-col justify-between gap-1">
-                  <dt className="font-mono text-[11px] uppercase tracking-wider text-violet-800 dark:text-violet-300">
+                <div className={`rounded-xl ${PORTAL_ROLE.calloutHonor} p-4 flex flex-col justify-between gap-1`}>
+                  <dt className={`font-mono text-[11px] uppercase tracking-wider ${PORTAL_ROLE.secondary}`}>
                     Research Projects
                   </dt>
-                  <dd className="font-serif text-2xl font-medium text-violet-950 dark:text-violet-100 tabular-nums">
+                  <dd className={`font-serif text-2xl font-medium ${PORTAL_ROLE.heading} tabular-nums`}>
                     {readingMetrics.projects}
                   </dd>
                 </div>
-                <div className="rounded-xl border grad-surface-orange p-4 flex flex-col justify-between gap-1">
-                  <dt className="font-mono text-[11px] uppercase tracking-wider text-orange-800 dark:text-orange-300">
+                <div className={`rounded-xl ${PORTAL_ROLE.calloutUrgent} p-4 flex flex-col justify-between gap-1`}>
+                  <dt className={`font-mono text-[11px] uppercase tracking-wider ${PORTAL_ROLE.secondary}`}>
                     Publications
                   </dt>
-                  <dd className="font-serif text-2xl font-medium text-orange-950 dark:text-orange-100 tabular-nums">
+                  <dd className={`font-serif text-2xl font-medium ${PORTAL_ROLE.heading} tabular-nums`}>
                     {readingMetrics.publications}
                   </dd>
                 </div>
-                <div className="rounded-xl border grad-surface-amber p-4 flex flex-col justify-between gap-1">
-                  <dt className="font-mono text-[11px] uppercase tracking-wider text-amber-800 dark:text-amber-300">
+                <div className={`rounded-xl ${PORTAL_ROLE.calloutWarning} p-4 flex flex-col justify-between gap-1`}>
+                  <dt className={`font-mono text-[11px] uppercase tracking-wider ${PORTAL_ROLE.secondary}`}>
                     Awards &amp; Honors
                   </dt>
-                  <dd className="font-serif text-2xl font-medium text-amber-950 dark:text-amber-100 tabular-nums">
+                  <dd className={`font-serif text-2xl font-medium ${PORTAL_ROLE.heading} tabular-nums`}>
                     {readingMetrics.awards}
                   </dd>
                 </div>
@@ -1099,26 +1102,26 @@ export function TeacherProfilePanel({
             {/* Left Rail: Contact, Research Focus & Education */}
             <div className="xl:col-span-4 space-y-5">
               {/* Contact & Office Card */}
-              <div className="portal-surface-gradient rounded-lg border border-stone-200 dark:border-zinc-800 shadow-2xs p-5 space-y-3.5">
-                <div className="flex items-center gap-2 border-b border-stone-200 dark:border-zinc-800 pb-2.5">
-                  <Phone className="w-4 h-4 text-amber-700 dark:text-amber-300 shrink-0" />
-                  <h3 className="font-serif text-base font-medium text-slate-950 dark:text-zinc-100">
+              <div className={`${PORTAL_ROLE.card} rounded-lg shadow-2xs p-5 space-y-3.5`}>
+                <div className={`flex items-center gap-2 border-b ${PORTAL_ROLE.dividerSubtle} pb-2.5`}>
+                  <Phone className={`w-4 h-4 ${PORTAL_ROLE.iconBrand} shrink-0`} />
+                  <h3 className={`font-serif text-base font-medium ${PORTAL_ROLE.heading}`}>
                     Contact &amp; Office
                   </h3>
                 </div>
 
-                <dl className="divide-y divide-stone-200 dark:divide-zinc-800 text-xs">
+                <dl className={`divide-y ${PORTAL_ROLE.dividerSubtle} text-xs`}>
                   <div className="py-2.5 first:pt-0 last:pb-0 space-y-1">
-                    <dt className="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-zinc-400">
+                    <dt className={`font-mono text-[11px] uppercase tracking-wider ${PORTAL_ROLE.secondary}`}>
                       Office Location
                     </dt>
-                    <dd className="font-medium text-slate-900 dark:text-zinc-100">
+                    <dd className={`font-medium ${PORTAL_ROLE.heading}`}>
                       {readingProfile.officeLocation || 'Not specified'}
                     </dd>
                   </div>
 
                   <div className="py-2.5 first:pt-0 last:pb-0 space-y-1">
-                    <dt className="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-zinc-400">
+                    <dt className={`font-mono text-[11px] uppercase tracking-wider ${PORTAL_ROLE.secondary}`}>
                       Telephone
                     </dt>
                     <dd>
@@ -1128,24 +1131,24 @@ export function TeacherProfilePanel({
                             <li key={idx} className="flex items-center justify-between gap-2">
                               <a
                                 href={`tel:${sanitizeTelHref(p.value)}`}
-                                className="font-mono text-slate-800 dark:text-zinc-200 hover:text-pust-900 dark:hover:text-amber-300 hover:underline tabular-nums truncate"
+                                className={`font-mono ${PORTAL_ROLE.link} tabular-nums truncate`}
                               >
                                 {p.value}
                               </a>
-                              <span className="font-mono text-[11px] text-slate-500 dark:text-zinc-400 shrink-0">
+                              <span className={`font-mono text-[11px] ${PORTAL_ROLE.secondary} shrink-0`}>
                                 {p.type}
                               </span>
                             </li>
                           ))}
                         </ul>
                       ) : (
-                        <span className="text-slate-500 dark:text-zinc-400">No phone numbers listed</span>
+                        <span className={PORTAL_ROLE.secondary}>No phone numbers listed</span>
                       )}
                     </dd>
                   </div>
 
                   <div className="py-2.5 first:pt-0 last:pb-0 space-y-1">
-                    <dt className="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-zinc-400">
+                    <dt className={`font-mono text-[11px] uppercase tracking-wider ${PORTAL_ROLE.secondary}`}>
                       Email
                     </dt>
                     <dd>
@@ -1155,18 +1158,18 @@ export function TeacherProfilePanel({
                             <li key={idx} className="flex items-center justify-between gap-2">
                               <a
                                 href={`mailto:${em.value}`}
-                                className="font-mono text-slate-800 dark:text-zinc-200 hover:text-pust-900 dark:hover:text-amber-300 hover:underline truncate"
+                                className={`font-mono ${PORTAL_ROLE.link} truncate`}
                               >
                                 {em.value}
                               </a>
-                              <span className="font-mono text-[11px] text-slate-500 dark:text-zinc-400 shrink-0">
+                              <span className={`font-mono text-[11px] ${PORTAL_ROLE.secondary} shrink-0`}>
                                 {em.type}
                               </span>
                             </li>
                           ))}
                         </ul>
                       ) : (
-                        <span className="text-slate-500 dark:text-zinc-400">No email addresses listed</span>
+                        <span className={PORTAL_ROLE.secondary}>No email addresses listed</span>
                       )}
                     </dd>
                   </div>
@@ -1174,21 +1177,21 @@ export function TeacherProfilePanel({
               </div>
 
               {/* Research Interests Card */}
-              <div className="portal-surface-gradient rounded-lg border border-stone-200 dark:border-zinc-800 shadow-2xs p-5 space-y-3">
-                <div className="flex items-center gap-2 border-b border-stone-200 dark:border-zinc-800 pb-2.5">
-                  <FlaskConical className="w-4 h-4 text-violet-700 dark:text-violet-300 shrink-0" />
-                  <h3 className="font-serif text-base font-medium text-slate-950 dark:text-zinc-100">
+              <div className={`${PORTAL_ROLE.card} rounded-lg shadow-2xs p-5 space-y-3`}>
+                <div className={`flex items-center gap-2 border-b ${PORTAL_ROLE.dividerSubtle} pb-2.5`}>
+                  <FlaskConical className={`w-4 h-4 ${PORTAL_ROLE.iconHonor} shrink-0`} />
+                  <h3 className={`font-serif text-base font-medium ${PORTAL_ROLE.heading}`}>
                     Research Focus
                   </h3>
                 </div>
                 {readingProfile.researchArea && (
-                  <p className="text-xs font-medium text-slate-900 dark:text-zinc-100 leading-relaxed">
+                  <p className={`text-xs font-medium ${PORTAL_ROLE.heading} leading-relaxed`}>
                     {readingProfile.researchArea}
                   </p>
                 )}
                 {readingProfile.researchInterests &&
                 readingProfile.researchInterests.length > 0 ? (
-                  <ul className="divide-y divide-stone-200 dark:divide-zinc-800 text-xs text-slate-700 dark:text-zinc-300">
+                  <ul className={`divide-y ${PORTAL_ROLE.dividerSubtle} text-xs ${PORTAL_ROLE.body}`}>
                     {readingProfile.researchInterests.map((item, idx) => (
                       <li key={idx} className="py-2 first:pt-0 last:pb-0">
                         {item}
@@ -1197,7 +1200,7 @@ export function TeacherProfilePanel({
                   </ul>
                 ) : (
                   !readingProfile.researchArea && (
-                    <p className="text-xs text-slate-500 dark:text-zinc-400">
+                    <p className={`text-xs ${PORTAL_ROLE.secondary}`}>
                       No research areas listed yet.
                     </p>
                   )
@@ -1205,18 +1208,18 @@ export function TeacherProfilePanel({
               </div>
 
               {/* Education Card */}
-              <div className="portal-surface-gradient rounded-lg border border-stone-200 dark:border-zinc-800 shadow-2xs p-5 space-y-3">
-                <div className="flex items-center gap-2 border-b border-stone-200 dark:border-zinc-800 pb-2.5">
-                  <GraduationCap className="w-4 h-4 text-amber-700 dark:text-amber-300 shrink-0" />
-                  <h3 className="font-serif text-base font-medium text-slate-950 dark:text-zinc-100">
+              <div className={`${PORTAL_ROLE.card} rounded-lg shadow-2xs p-5 space-y-3`}>
+                <div className={`flex items-center gap-2 border-b ${PORTAL_ROLE.dividerSubtle} pb-2.5`}>
+                  <GraduationCap className={`w-4 h-4 ${PORTAL_ROLE.iconBrand} shrink-0`} />
+                  <h3 className={`font-serif text-base font-medium ${PORTAL_ROLE.heading}`}>
                     Education &amp; Degrees
                   </h3>
                 </div>
                 {readingProfile.education && readingProfile.education.length > 0 ? (
-                  <ol className="divide-y divide-stone-200 dark:divide-zinc-800 text-xs text-slate-800 dark:text-zinc-200">
+                  <ol className={`divide-y ${PORTAL_ROLE.dividerSubtle} text-xs ${PORTAL_ROLE.body}`}>
                     {readingProfile.education.map((deg, idx) => (
                       <li key={idx} className="py-2 first:pt-0 last:pb-0 flex items-start gap-2.5 leading-relaxed">
-                        <span className="font-mono text-[11px] font-semibold text-pust-800 dark:text-amber-300 tabular-nums mt-0.5 shrink-0">
+                        <span className={`font-mono text-[11px] font-semibold ${PORTAL_ROLE.secondary} tabular-nums mt-0.5 shrink-0`}>
                           {String(idx + 1).padStart(2, '0')}.
                         </span>
                         <span>{deg}</span>
@@ -1224,7 +1227,7 @@ export function TeacherProfilePanel({
                     ))}
                   </ol>
                 ) : (
-                  <p className="text-xs text-slate-500 dark:text-zinc-400">
+                  <p className={`text-xs ${PORTAL_ROLE.secondary}`}>
                     No academic degrees added yet.
                   </p>
                 )}
@@ -1234,11 +1237,11 @@ export function TeacherProfilePanel({
             {/* Right Rail: Biography, Experience, Courses, Projects & Publications */}
             <div className="xl:col-span-8 space-y-5">
               {/* Academic Biography */}
-              <div className="portal-surface-gradient rounded-lg border border-stone-200 dark:border-zinc-800 shadow-2xs p-5 sm:p-6 space-y-3">
-                <div className="flex items-center justify-between gap-2 border-b border-stone-200 dark:border-zinc-800 pb-2.5">
+              <div className={`${PORTAL_ROLE.card} rounded-lg shadow-2xs p-5 sm:p-6 space-y-3`}>
+                <div className={`flex items-center justify-between gap-2 border-b ${PORTAL_ROLE.dividerSubtle} pb-2.5`}>
                   <div className="flex items-center gap-2">
-                    <FileText className="w-4 h-4 text-orange-700 dark:text-orange-300 shrink-0" />
-                    <h3 className="font-serif text-lg font-medium text-slate-950 dark:text-zinc-100">
+                    <FileText className={`w-4 h-4 ${PORTAL_ROLE.iconUrgent} shrink-0`} />
+                    <h3 className={`font-serif text-lg font-medium ${PORTAL_ROLE.heading}`}>
                       Academic Biography
                     </h3>
                   </div>
@@ -1246,18 +1249,18 @@ export function TeacherProfilePanel({
                     <button
                       type="button"
                       onClick={() => enterEditMode(claimedMember ? 'edit_claimed' : 'create_new')}
-                      className="text-xs font-semibold text-pust-900 dark:text-amber-300 hover:underline cursor-pointer"
+                      className={`text-xs font-semibold ${PORTAL_ROLE.link} cursor-pointer`}
                     >
                       Add Biography
                     </button>
                   )}
                 </div>
                 {readingProfile.bio ? (
-                  <p className="text-sm text-slate-700 dark:text-zinc-300 leading-relaxed whitespace-pre-line max-w-[72ch] prose-justify">
+                  <p className={`text-sm ${PORTAL_ROLE.body} leading-relaxed whitespace-pre-line max-w-[72ch] prose-justify`}>
                     {readingProfile.bio}
                   </p>
                 ) : (
-                  <p className="text-xs text-slate-500 dark:text-zinc-400">
+                  <p className={`text-xs ${PORTAL_ROLE.secondary}`}>
                     No biography published yet. Click &quot;Edit / Update Profile&quot; above to compose your academic summary for Administrator review.
                   </p>
                 )}
@@ -1265,16 +1268,16 @@ export function TeacherProfilePanel({
 
               {/* Teaching Experience & Conducted Courses (Equal-Height Row) */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5 items-stretch">
-                <div className="portal-surface-gradient rounded-lg border border-stone-200 dark:border-zinc-800 shadow-2xs p-5 flex flex-col space-y-3 h-full">
-                  <div className="flex items-center gap-2 border-b border-stone-200 dark:border-zinc-800 pb-2.5 shrink-0">
-                    <Briefcase className="w-4 h-4 text-amber-700 dark:text-amber-300 shrink-0" />
-                    <h3 className="font-serif text-base font-medium text-slate-950 dark:text-zinc-100">
+                <div className={`${PORTAL_ROLE.card} rounded-lg shadow-2xs p-5 flex flex-col space-y-3 h-full`}>
+                  <div className={`flex items-center gap-2 border-b ${PORTAL_ROLE.dividerSubtle} pb-2.5 shrink-0`}>
+                    <Briefcase className={`w-4 h-4 ${PORTAL_ROLE.iconWarning} shrink-0`} />
+                    <h3 className={`font-serif text-base font-medium ${PORTAL_ROLE.heading}`}>
                       Teaching Experience
                     </h3>
                   </div>
                   {readingProfile.teachingExperience &&
                   readingProfile.teachingExperience.length > 0 ? (
-                    <ul className="divide-y divide-stone-200 dark:divide-zinc-800 text-xs text-slate-800 dark:text-zinc-200">
+                    <ul className={`divide-y ${PORTAL_ROLE.dividerSubtle} text-xs ${PORTAL_ROLE.body}`}>
                       {readingProfile.teachingExperience.map((item, idx) => (
                         <li key={idx} className="py-2 first:pt-0 last:pb-0 leading-relaxed">
                           {item}
@@ -1282,20 +1285,20 @@ export function TeacherProfilePanel({
                       ))}
                     </ul>
                   ) : (
-                    <p className="text-xs text-slate-500 dark:text-zinc-400">No teaching experience entries yet.</p>
+                    <p className={`text-xs ${PORTAL_ROLE.secondary}`}>No teaching experience entries yet.</p>
                   )}
                 </div>
 
-                <div className="portal-surface-gradient rounded-lg border border-stone-200 dark:border-zinc-800 shadow-2xs p-5 flex flex-col space-y-3 h-full">
-                  <div className="flex items-center gap-2 border-b border-stone-200 dark:border-zinc-800 pb-2.5 shrink-0">
-                    <BookOpen className="w-4 h-4 text-blue-700 dark:text-blue-300 shrink-0" />
-                    <h3 className="font-serif text-base font-medium text-slate-950 dark:text-zinc-100">
+                <div className={`${PORTAL_ROLE.card} rounded-lg shadow-2xs p-5 flex flex-col space-y-3 h-full`}>
+                  <div className={`flex items-center gap-2 border-b ${PORTAL_ROLE.dividerSubtle} pb-2.5 shrink-0`}>
+                    <BookOpen className={`w-4 h-4 ${PORTAL_ROLE.iconMetric} shrink-0`} />
+                    <h3 className={`font-serif text-base font-medium ${PORTAL_ROLE.heading}`}>
                       Conducted Courses
                     </h3>
                   </div>
                   {readingProfile.conductedCourses &&
                   readingProfile.conductedCourses.length > 0 ? (
-                    <ul className="divide-y divide-stone-200 dark:divide-zinc-800 text-xs text-slate-800 dark:text-zinc-200">
+                    <ul className={`divide-y ${PORTAL_ROLE.dividerSubtle} text-xs ${PORTAL_ROLE.body}`}>
                       {readingProfile.conductedCourses.map((course, idx) => (
                         <li key={idx} className="py-2 first:pt-0 last:pb-0 leading-relaxed">
                           {course}
@@ -1303,23 +1306,23 @@ export function TeacherProfilePanel({
                       ))}
                     </ul>
                   ) : (
-                    <p className="text-xs text-slate-500 dark:text-zinc-400">No conducted courses listed yet.</p>
+                    <p className={`text-xs ${PORTAL_ROLE.secondary}`}>No conducted courses listed yet.</p>
                   )}
                 </div>
               </div>
 
               {/* Active Research Projects & Awards (Equal-Height Row) */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5 items-stretch">
-                <div className="portal-surface-gradient rounded-lg border border-stone-200 dark:border-zinc-800 shadow-2xs p-5 flex flex-col space-y-3 h-full">
-                  <div className="flex items-center gap-2 border-b border-stone-200 dark:border-zinc-800 pb-2.5 shrink-0">
-                    <FlaskConical className="w-4 h-4 text-violet-700 dark:text-violet-300 shrink-0" />
-                    <h3 className="font-serif text-base font-medium text-slate-950 dark:text-zinc-100">
+                <div className={`${PORTAL_ROLE.card} rounded-lg shadow-2xs p-5 flex flex-col space-y-3 h-full`}>
+                  <div className={`flex items-center gap-2 border-b ${PORTAL_ROLE.dividerSubtle} pb-2.5 shrink-0`}>
+                    <FlaskConical className={`w-4 h-4 ${PORTAL_ROLE.iconHonor} shrink-0`} />
+                    <h3 className={`font-serif text-base font-medium ${PORTAL_ROLE.heading}`}>
                       Active Research Projects
                     </h3>
                   </div>
                   {readingProfile.activeResearchProjects &&
                   readingProfile.activeResearchProjects.length > 0 ? (
-                    <ul className="divide-y divide-stone-200 dark:divide-zinc-800 text-xs text-slate-800 dark:text-zinc-200">
+                    <ul className={`divide-y ${PORTAL_ROLE.dividerSubtle} text-xs ${PORTAL_ROLE.body}`}>
                       {readingProfile.activeResearchProjects.map((proj, idx) => (
                         <li key={idx} className="py-2 first:pt-0 last:pb-0 leading-relaxed">
                           {proj}
@@ -1327,19 +1330,19 @@ export function TeacherProfilePanel({
                       ))}
                     </ul>
                   ) : (
-                    <p className="text-xs text-slate-500 dark:text-zinc-400">No active research projects listed.</p>
+                    <p className={`text-xs ${PORTAL_ROLE.secondary}`}>No active research projects listed.</p>
                   )}
                 </div>
 
-                <div className="portal-surface-gradient rounded-lg border border-stone-200 dark:border-zinc-800 shadow-2xs p-5 flex flex-col space-y-3 h-full">
-                  <div className="flex items-center gap-2 border-b border-stone-200 dark:border-zinc-800 pb-2.5 shrink-0">
-                    <Award className="w-4 h-4 text-amber-700 dark:text-amber-300 shrink-0" />
-                    <h3 className="font-serif text-base font-medium text-slate-950 dark:text-zinc-100">
+                <div className={`${PORTAL_ROLE.card} rounded-lg shadow-2xs p-5 flex flex-col space-y-3 h-full`}>
+                  <div className={`flex items-center gap-2 border-b ${PORTAL_ROLE.dividerSubtle} pb-2.5 shrink-0`}>
+                    <Award className={`w-4 h-4 ${PORTAL_ROLE.iconWarning} shrink-0`} />
+                    <h3 className={`font-serif text-base font-medium ${PORTAL_ROLE.heading}`}>
                       Awards &amp; Distinctions
                     </h3>
                   </div>
                   {readingProfile.awards && readingProfile.awards.length > 0 ? (
-                    <ul className="divide-y divide-stone-200 dark:divide-zinc-800 text-xs text-slate-800 dark:text-zinc-200">
+                    <ul className={`divide-y ${PORTAL_ROLE.dividerSubtle} text-xs ${PORTAL_ROLE.body}`}>
                       {readingProfile.awards.map((award, idx) => (
                         <li key={idx} className="py-2 first:pt-0 last:pb-0 leading-relaxed">
                           {award}
@@ -1347,21 +1350,21 @@ export function TeacherProfilePanel({
                       ))}
                     </ul>
                   ) : (
-                    <p className="text-xs text-slate-500 dark:text-zinc-400">No awards recorded yet.</p>
+                    <p className={`text-xs ${PORTAL_ROLE.secondary}`}>No awards recorded yet.</p>
                   )}
                 </div>
               </div>
 
               {/* Scholarly Publications (Journals & Conferences) */}
-              <div className="portal-surface-gradient rounded-lg border border-stone-200 dark:border-zinc-800 shadow-2xs p-5 sm:p-6 space-y-4">
-                <div className="flex items-center justify-between gap-2 border-b border-stone-200 dark:border-zinc-800 pb-2.5">
+              <div className={`${PORTAL_ROLE.card} rounded-lg shadow-2xs p-5 sm:p-6 space-y-4`}>
+                <div className={`flex items-center justify-between gap-2 border-b ${PORTAL_ROLE.dividerSubtle} pb-2.5`}>
                   <div className="flex items-center gap-2">
-                    <BookOpen className="w-4 h-4 text-orange-700 dark:text-orange-300 shrink-0" />
-                    <h3 className="font-serif text-lg font-medium text-slate-950 dark:text-zinc-100">
+                    <BookOpen className={`w-4 h-4 ${PORTAL_ROLE.iconUrgent} shrink-0`} />
+                    <h3 className={`font-serif text-lg font-medium ${PORTAL_ROLE.heading}`}>
                       Publications &amp; Scholarly Works
                     </h3>
                   </div>
-                  <span className="font-mono text-xs text-slate-500 dark:text-zinc-400 tabular-nums">
+                  <span className={`font-mono text-xs ${PORTAL_ROLE.secondary} tabular-nums`}>
                     {readingMetrics.publications} listed
                   </span>
                 </div>
@@ -1369,7 +1372,7 @@ export function TeacherProfilePanel({
                 {(!readingProfile.journalArticles || readingProfile.journalArticles.length === 0) &&
                 (!readingProfile.conferenceProceedings ||
                   readingProfile.conferenceProceedings.length === 0) ? (
-                  <p className="text-xs text-slate-500 dark:text-zinc-400">
+                  <p className={`text-xs ${PORTAL_ROLE.secondary}`}>
                     No journal articles or conference proceedings added yet.
                   </p>
                 ) : (
@@ -1377,16 +1380,16 @@ export function TeacherProfilePanel({
                     {readingProfile.journalArticles &&
                       readingProfile.journalArticles.length > 0 && (
                         <div className="space-y-2">
-                          <h4 className="font-mono text-xs font-semibold text-pust-800 dark:text-amber-300">
+                          <h4 className={`font-mono text-xs font-semibold ${PORTAL_ROLE.heading}`}>
                             Journal Articles ({readingProfile.journalArticles.length})
                           </h4>
-                          <ol className="divide-y divide-stone-200 dark:divide-zinc-800 text-xs text-slate-800 dark:text-zinc-200">
+                          <ol className={`divide-y ${PORTAL_ROLE.dividerSubtle} text-xs ${PORTAL_ROLE.body}`}>
                             {readingProfile.journalArticles.map((art, idx) => (
                               <li
                                 key={idx}
                                 className="py-2 flex items-start gap-2.5 leading-relaxed"
                               >
-                                <span className="font-mono text-[11px] text-slate-500 dark:text-zinc-400 tabular-nums shrink-0 mt-0.5">
+                                <span className={`font-mono text-[11px] ${PORTAL_ROLE.secondary} tabular-nums shrink-0 mt-0.5`}>
                                   {String(idx + 1).padStart(2, '0')}.
                                 </span>
                                 <span>{art}</span>
@@ -1398,17 +1401,17 @@ export function TeacherProfilePanel({
 
                     {readingProfile.conferenceProceedings &&
                       readingProfile.conferenceProceedings.length > 0 && (
-                        <div className="space-y-2 pt-2 border-t border-stone-200 dark:border-zinc-800">
-                          <h4 className="font-mono text-xs font-semibold text-pust-800 dark:text-amber-300">
+                        <div className={`space-y-2 pt-2 border-t ${PORTAL_ROLE.dividerSubtle}`}>
+                          <h4 className={`font-mono text-xs font-semibold ${PORTAL_ROLE.heading}`}>
                             Conference Proceedings ({readingProfile.conferenceProceedings.length})
                           </h4>
-                          <ol className="divide-y divide-stone-200 dark:divide-zinc-800 text-xs text-slate-800 dark:text-zinc-200">
+                          <ol className={`divide-y ${PORTAL_ROLE.dividerSubtle} text-xs ${PORTAL_ROLE.body}`}>
                             {readingProfile.conferenceProceedings.map((conf, idx) => (
                               <li
                                 key={idx}
                                 className="py-2 flex items-start gap-2.5 leading-relaxed"
                               >
-                                <span className="font-mono text-[11px] text-slate-500 dark:text-zinc-400 tabular-nums shrink-0 mt-0.5">
+                                <span className={`font-mono text-[11px] ${PORTAL_ROLE.secondary} tabular-nums shrink-0 mt-0.5`}>
                                   {String(idx + 1).padStart(2, '0')}.
                                 </span>
                                 <span>{conf}</span>
@@ -1433,18 +1436,18 @@ export function TeacherProfilePanel({
       {isEditing && (
         <form
           onSubmit={handleSubmitProfileRequest}
-          className="portal-surface-gradient rounded-lg border border-stone-200 dark:border-zinc-800 shadow-2xs overflow-hidden"
+          className={`${PORTAL_ROLE.card} rounded-lg shadow-2xs overflow-hidden`}
         >
-          <div className="grad-surface-amber border-b border-amber-200 dark:border-amber-800/60 px-5 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
-            <p className="text-xs font-mono text-amber-900 dark:text-amber-200 font-semibold flex items-center gap-1.5">
-              <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
+          <div className={`${PORTAL_ROLE.calloutWarning} border-0 border-b ${PORTAL_ROLE.dividerSubtle} rounded-none px-5 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3`}>
+            <p className={`text-xs font-mono ${PORTAL_ROLE.heading} font-semibold flex items-center gap-1.5`}>
+              <ShieldCheck className={`w-3.5 h-3.5 shrink-0 ${PORTAL_ROLE.iconWarning}`} />
               <span>Administrator Approval Required Before Publishing Live</span>
             </p>
 
             <button
               type="button"
               onClick={() => setIsEditing(false)}
-              className="h-8 inline-flex items-center gap-1.5 px-3.5 rounded-lg text-xs font-medium border border-stone-300 dark:border-zinc-700 card-surface-gradient-alt text-slate-800 dark:text-zinc-200 hover:border-pust-700 dark:hover:border-amber-400 hover:text-slate-950 dark:hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className={`h-8 inline-flex items-center gap-1.5 px-3.5 rounded-lg text-xs whitespace-nowrap shrink-0 cursor-pointer ${PORTAL_ROLE.btnNeutral}`}
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>
@@ -1454,13 +1457,13 @@ export function TeacherProfilePanel({
           </div>
 
           <div className="p-5 sm:p-6 space-y-6">
-            <div className="space-y-1 border-b border-stone-200 dark:border-zinc-800 pb-4">
-              <h2 className="font-serif text-xl sm:text-2xl font-medium text-slate-950 dark:text-zinc-100">
+            <div className={`space-y-1 border-b ${PORTAL_ROLE.divider} pb-4`}>
+              <h2 className={`font-serif text-xl sm:text-2xl font-medium ${PORTAL_ROLE.heading}`}>
                 {editorMode === 'edit_claimed'
                   ? 'Update Faculty Profile'
                   : 'Create New Directory Profile'}
               </h2>
-              <p className="text-xs sm:text-sm text-slate-600 dark:text-zinc-400">
+              <p className={`text-xs sm:text-sm ${PORTAL_ROLE.secondary}`}>
                 {editorMode === 'edit_claimed' && claimedMember
                   ? `Proposing updates for "${claimedMember.name}" (${user.departmentCode}). Changes stay pending until reviewed by an Administrator.`
                   : `Composing a new faculty entry for the ${user.departmentCode} Department directory. Upon Administrator approval, this profile publishes and links to your account.`}
@@ -1469,17 +1472,15 @@ export function TeacherProfilePanel({
 
           {/* Portrait Photo Upload or Direct Link */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-            <div className="lg:col-span-4 rounded-xl border border-stone-200 dark:border-zinc-800 card-surface-gradient-alt p-4 space-y-3">
+            <div className={`lg:col-span-4 rounded-xl p-4 space-y-3 ${PORTAL_ROLE.cardSubtle}`}>
               <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-semibold text-slate-900 dark:text-zinc-100">Faculty Portrait</span>
-                <div className="inline-flex items-center gap-1 p-0.5 rounded-md bg-stone-200/70 dark:bg-zinc-800">
+                <span className={`text-xs font-semibold ${PORTAL_ROLE.heading}`}>Faculty Portrait</span>
+                <div className={`${PORTAL_ROLE.tabBar} inline-flex items-center gap-1 p-0.5 rounded-md`}>
                   <button
                     type="button"
                     onClick={() => setPhotoSourceMode('upload')}
-                    className={`inline-flex items-center gap-1 px-2 py-1 text-[11px] font-medium rounded transition-colors cursor-pointer whitespace-nowrap ${
-                      photoSourceMode === 'upload'
-                        ? 'portal-surface-gradient text-slate-950 dark:text-zinc-100 shadow-sm'
-                        : 'text-slate-600 dark:text-zinc-400'
+                    className={`inline-flex items-center gap-1 px-2 py-1 text-[11px] rounded transition-colors cursor-pointer whitespace-nowrap ${
+                      photoSourceMode === 'upload' ? PORTAL_ROLE.tabActive : PORTAL_ROLE.tab
                     }`}
                   >
                     <Upload className="w-3 h-3" />
@@ -1488,10 +1489,8 @@ export function TeacherProfilePanel({
                   <button
                     type="button"
                     onClick={() => setPhotoSourceMode('link')}
-                    className={`inline-flex items-center gap-1 px-2 py-1 text-[11px] font-medium rounded transition-colors cursor-pointer whitespace-nowrap ${
-                      photoSourceMode === 'link'
-                        ? 'portal-surface-gradient text-slate-950 dark:text-zinc-100 shadow-sm'
-                        : 'text-slate-600 dark:text-zinc-400'
+                    className={`inline-flex items-center gap-1 px-2 py-1 text-[11px] rounded transition-colors cursor-pointer whitespace-nowrap ${
+                      photoSourceMode === 'link' ? PORTAL_ROLE.tabActive : PORTAL_ROLE.tab
                     }`}
                   >
                     <Link2 className="w-3 h-3" />
@@ -1501,7 +1500,7 @@ export function TeacherProfilePanel({
               </div>
 
               <div className="flex items-center gap-3">
-                <div className="w-20 h-20 rounded-xl border border-stone-200 dark:border-zinc-700 portal-surface-gradient flex items-center justify-center overflow-hidden shrink-0">
+                <div className={`w-20 h-20 rounded-xl ${PORTAL_ROLE.card} flex items-center justify-center overflow-hidden shrink-0`}>
                   {draft.photoUrl && isSafeMediaUrl(draft.photoUrl) ? (
                     <img
                       src={draft.photoUrl}
@@ -1510,7 +1509,7 @@ export function TeacherProfilePanel({
                       className="w-full h-full object-cover"
                     />
                   ) : (
-                    <span className="font-serif text-lg font-semibold text-pust-800 dark:text-amber-300">
+                    <span className={`font-serif text-lg font-semibold ${PORTAL_ROLE.heading}`}>
                       {(draft.name || user.name).slice(0, 2).toUpperCase()}
                     </span>
                   )}
@@ -1518,7 +1517,7 @@ export function TeacherProfilePanel({
 
                 <div className="flex-1 min-w-0 space-y-2">
                   {photoSourceMode === 'upload' ? (
-                    <label className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold portal-surface-gradient border border-stone-300 dark:border-zinc-700 text-slate-800 dark:text-zinc-200 hover:border-pust-700 dark:hover:border-amber-400 hover:text-pust-900 dark:hover:text-amber-300 transition-colors cursor-pointer whitespace-nowrap">
+                    <label className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs cursor-pointer whitespace-nowrap ${PORTAL_ROLE.btnNeutral}`}>
                       <Upload className="w-3.5 h-3.5" />
                       <span>{uploadingPhoto ? 'Uploading...' : 'Choose Portrait'}</span>
                       <input
@@ -1535,14 +1534,14 @@ export function TeacherProfilePanel({
                       value={draft.photoUrl}
                       onChange={(e) => setDraft((prev) => ({ ...prev, photoUrl: e.target.value }))}
                       placeholder="https://ik.imagekit.io/..."
-                      className="w-full px-3 py-2 text-xs rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
+                      className={`w-full px-3 py-2 text-xs ${PORTAL_ROLE.input}`}
                     />
                   )}
                   {draft.photoUrl && (
                     <button
                       type="button"
                       onClick={() => setDraft((prev) => ({ ...prev, photoUrl: '' }))}
-                      className="block text-[11px] text-rose-700 dark:text-rose-400 hover:underline cursor-pointer"
+                      className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] cursor-pointer ${PORTAL_ROLE.btnDanger}`}
                     >
                       Remove portrait
                     </button>
@@ -1554,7 +1553,7 @@ export function TeacherProfilePanel({
             {/* Core Identity Fields */}
             <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
               <label className="space-y-1 text-xs">
-                <span className="font-semibold text-slate-700 dark:text-zinc-300">Full Name *</span>
+                <span className={`font-semibold ${PORTAL_ROLE.body}`}>Full Name *</span>
                 <input
                   type="text"
                   required
@@ -1563,12 +1562,12 @@ export function TeacherProfilePanel({
                   value={draft.name}
                   onChange={(e) => setDraft((prev) => ({ ...prev, name: e.target.value }))}
                   placeholder="Dr. Md. Ashikur Rahman"
-                  className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
+                  className={`w-full px-3 py-2 ${PORTAL_ROLE.input}`}
                 />
               </label>
 
               <label className="space-y-1 text-xs">
-                <span className="font-semibold text-slate-700 dark:text-zinc-300">Academic Designation *</span>
+                <span className={`font-semibold ${PORTAL_ROLE.body}`}>Academic Designation *</span>
                 <input
                   type="text"
                   required
@@ -1577,19 +1576,19 @@ export function TeacherProfilePanel({
                   value={draft.designation}
                   onChange={(e) => setDraft((prev) => ({ ...prev, designation: e.target.value }))}
                   placeholder="Associate Professor"
-                  className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
+                  className={`w-full px-3 py-2 ${PORTAL_ROLE.input}`}
                 />
               </label>
 
               <label className="space-y-1 text-xs">
-                <span className="font-semibold text-slate-700 dark:text-zinc-300">Directory Group</span>
+                <span className={`font-semibold ${PORTAL_ROLE.body}`}>Directory Group</span>
                 <select
                   value={facultyGroup}
                   disabled={editorMode === 'edit_claimed'}
                   onChange={(e) =>
                     setFacultyGroup(e.target.value as 'faculty' | 'contractual')
                   }
-                  className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400 disabled:opacity-60"
+                  className={`w-full px-3 py-2 ${PORTAL_ROLE.input} disabled:opacity-60`}
                 >
                   <option value="faculty">Regular Faculty Member</option>
                   <option value="contractual">Contractual / Adjunct Faculty</option>
@@ -1597,7 +1596,7 @@ export function TeacherProfilePanel({
               </label>
 
               <label className="space-y-1 text-xs">
-                <span className="font-semibold text-slate-700 dark:text-zinc-300">Office Location</span>
+                <span className={`font-semibold ${PORTAL_ROLE.body}`}>Office Location</span>
                 <input
                   type="text"
                   maxLength={240}
@@ -1606,12 +1605,12 @@ export function TeacherProfilePanel({
                     setDraft((prev) => ({ ...prev, officeLocation: e.target.value }))
                   }
                   placeholder="Room 402, Academic Building 2"
-                  className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
+                  className={`w-full px-3 py-2 ${PORTAL_ROLE.input}`}
                 />
               </label>
 
               <label className="space-y-1 text-xs">
-                <span className="font-semibold text-slate-700 dark:text-zinc-300">Highest Qualification</span>
+                <span className={`font-semibold ${PORTAL_ROLE.body}`}>Highest Qualification</span>
                 <input
                   type="text"
                   maxLength={400}
@@ -1620,19 +1619,19 @@ export function TeacherProfilePanel({
                     setDraft((prev) => ({ ...prev, qualification: e.target.value }))
                   }
                   placeholder="Ph.D. in Computer Science & Engineering"
-                  className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
+                  className={`w-full px-3 py-2 ${PORTAL_ROLE.input}`}
                 />
               </label>
 
               <label className="space-y-1 text-xs">
-                <span className="font-semibold text-slate-700 dark:text-zinc-300">Primary Research Area</span>
+                <span className={`font-semibold ${PORTAL_ROLE.body}`}>Primary Research Area</span>
                 <input
                   type="text"
                   maxLength={400}
                   value={draft.researchArea}
                   onChange={(e) => setDraft((prev) => ({ ...prev, researchArea: e.target.value }))}
                   placeholder="Machine Learning, Edge IoT & Distributed Systems"
-                  className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
+                  className={`w-full px-3 py-2 ${PORTAL_ROLE.input}`}
                 />
               </label>
             </div>
@@ -1640,37 +1639,37 @@ export function TeacherProfilePanel({
 
           {/* Study Leave Checkbox + Biography */}
           <div className="space-y-4">
-            <label className="inline-flex items-center gap-2 text-xs font-medium text-slate-800 dark:text-zinc-200 cursor-pointer">
+            <label className={`inline-flex items-center gap-2 text-xs font-medium ${PORTAL_ROLE.body} cursor-pointer`}>
               <input
                 type="checkbox"
                 checked={draft.onStudyLeave}
                 onChange={(e) =>
                   setDraft((prev) => ({ ...prev, onStudyLeave: e.target.checked }))
                 }
-                className="rounded border-stone-300 dark:border-zinc-700 accent-amber-600 text-amber-700 focus:ring-amber-600"
+                className="rounded border-slate-300 dark:border-slate-600 accent-emerald-600 focus:ring-emerald-600"
               />
               <span>Currently on Study Leave (displays Study Leave status on department page)</span>
             </label>
 
             <label className="block space-y-1 text-xs">
-              <span className="font-semibold text-slate-700 dark:text-zinc-300">Academic Biography</span>
+              <span className={`font-semibold ${PORTAL_ROLE.body}`}>Academic Biography</span>
               <textarea
                 rows={4}
                 maxLength={4000}
                 value={draft.bio}
                 onChange={(e) => setDraft((prev) => ({ ...prev, bio: e.target.value }))}
                 placeholder="Summarize academic background, teaching focus, and research leadership..."
-                className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
+                className={`w-full px-3 py-2 ${PORTAL_ROLE.input}`}
               />
             </label>
           </div>
 
           {/* Dynamic Contacts (Phones & Emails) */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-2 border-t border-stone-200 dark:border-zinc-800">
+          <div className={`grid grid-cols-1 lg:grid-cols-2 gap-6 pt-2 border-t ${PORTAL_ROLE.divider}`}>
             <div className="space-y-2.5">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold text-slate-800 dark:text-zinc-200 flex items-center gap-1.5">
-                  <Phone className="w-3.5 h-3.5 text-amber-700 dark:text-amber-300" />
+                <span className={`text-xs font-semibold ${PORTAL_ROLE.heading} flex items-center gap-1.5`}>
+                  <Phone className={`w-3.5 h-3.5 ${PORTAL_ROLE.iconBrand}`} />
                   <span>Phone Numbers</span>
                 </span>
                 {draft.phones.length < 6 && (
@@ -1682,7 +1681,7 @@ export function TeacherProfilePanel({
                         phones: [...prev.phones, { value: '', type: 'Office' }],
                       }))
                     }
-                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-pust-900 dark:text-amber-300 hover:underline cursor-pointer"
+                    className={`inline-flex items-center gap-1 text-[11px] font-semibold ${PORTAL_ROLE.link} cursor-pointer`}
                   >
                     <Plus className="w-3 h-3" />
                     <span>Add Phone</span>
@@ -1699,7 +1698,7 @@ export function TeacherProfilePanel({
                         next[idx] = { ...next[idx], type: e.target.value as ContactChannelType };
                         setDraft((prev) => ({ ...prev, phones: next }));
                       }}
-                      className="w-28 px-2.5 py-2 text-xs rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100"
+                      className={`w-28 px-2.5 py-2 text-xs ${PORTAL_ROLE.input}`}
                     >
                       {CONTACT_TYPES.map((t) => (
                         <option key={t} value={t}>
@@ -1716,7 +1715,7 @@ export function TeacherProfilePanel({
                         setDraft((prev) => ({ ...prev, phones: next }));
                       }}
                       placeholder="+880-17XX-XXXXXX"
-                      className="flex-1 px-3 py-2 text-xs rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
+                      className={`flex-1 px-3 py-2 text-xs ${PORTAL_ROLE.input}`}
                     />
                     {draft.phones.length > 1 && (
                       <button
@@ -1728,9 +1727,9 @@ export function TeacherProfilePanel({
                           }))
                         }
                         aria-label="Remove phone row"
-                        className="p-2 rounded-lg border border-stone-200 dark:border-zinc-700 text-slate-500 dark:text-zinc-400 hover:text-rose-700 dark:hover:text-rose-400 hover:border-rose-200 dark:hover:border-rose-800 cursor-pointer"
+                        className={`p-2 rounded-lg cursor-pointer ${PORTAL_ROLE.btnNeutral}`}
                       >
-                        <Trash2 className="w-3.5 h-3.5" />
+                        <Trash2 className={`w-3.5 h-3.5 ${PORTAL_ROLE.iconDanger}`} />
                       </button>
                     )}
                   </div>
@@ -1740,8 +1739,8 @@ export function TeacherProfilePanel({
 
             <div className="space-y-2.5">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold text-slate-800 dark:text-zinc-200 flex items-center gap-1.5">
-                  <Mail className="w-3.5 h-3.5 text-amber-700 dark:text-amber-300" />
+                <span className={`text-xs font-semibold ${PORTAL_ROLE.heading} flex items-center gap-1.5`}>
+                  <Mail className={`w-3.5 h-3.5 ${PORTAL_ROLE.iconBrand}`} />
                   <span>Email Addresses</span>
                 </span>
                 {draft.emails.length < 6 && (
@@ -1753,7 +1752,7 @@ export function TeacherProfilePanel({
                         emails: [...prev.emails, { value: '', type: 'Office' }],
                       }))
                     }
-                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-pust-900 dark:text-amber-300 hover:underline cursor-pointer"
+                    className={`inline-flex items-center gap-1 text-[11px] font-semibold ${PORTAL_ROLE.link} cursor-pointer`}
                   >
                     <Plus className="w-3 h-3" />
                     <span>Add Email</span>
@@ -1770,7 +1769,7 @@ export function TeacherProfilePanel({
                         next[idx] = { ...next[idx], type: e.target.value as ContactChannelType };
                         setDraft((prev) => ({ ...prev, emails: next }));
                       }}
-                      className="w-28 px-2.5 py-2 text-xs rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100"
+                      className={`w-28 px-2.5 py-2 text-xs ${PORTAL_ROLE.input}`}
                     >
                       {CONTACT_TYPES.map((t) => (
                         <option key={t} value={t}>
@@ -1787,7 +1786,7 @@ export function TeacherProfilePanel({
                         setDraft((prev) => ({ ...prev, emails: next }));
                       }}
                       placeholder="faculty@pust.ac.bd"
-                      className="flex-1 px-3 py-2 text-xs rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
+                      className={`flex-1 px-3 py-2 text-xs ${PORTAL_ROLE.input}`}
                     />
                     {draft.emails.length > 1 && (
                       <button
@@ -1799,9 +1798,9 @@ export function TeacherProfilePanel({
                           }))
                         }
                         aria-label="Remove email row"
-                        className="p-2 rounded-lg border border-stone-200 dark:border-zinc-700 text-slate-500 dark:text-zinc-400 hover:text-rose-700 dark:hover:text-rose-400 hover:border-rose-200 dark:hover:border-rose-800 cursor-pointer"
+                        className={`p-2 rounded-lg cursor-pointer ${PORTAL_ROLE.btnNeutral}`}
                       >
-                        <Trash2 className="w-3.5 h-3.5" />
+                        <Trash2 className={`w-3.5 h-3.5 ${PORTAL_ROLE.iconDanger}`} />
                       </button>
                     )}
                   </div>
@@ -1811,20 +1810,20 @@ export function TeacherProfilePanel({
           </div>
 
           {/* Multi-line Academic & Publication Fields */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-stone-200 dark:border-zinc-800">
+          <div className={`grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t ${PORTAL_ROLE.divider}`}>
             <label className="space-y-1 text-xs">
-              <span className="font-semibold text-slate-700 dark:text-zinc-300">Education (one degree per line)</span>
+              <span className={`font-semibold ${PORTAL_ROLE.body}`}>Education (one degree per line)</span>
               <textarea
                 rows={3}
                 value={draft.educationText}
                 onChange={(e) => setDraft((prev) => ({ ...prev, educationText: e.target.value }))}
                 placeholder="Ph.D. in CSE, BUET&#10;M.Sc. in CSE, PUST&#10;B.Sc. in CSE, PUST"
-                className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
+                className={`w-full px-3 py-2 ${PORTAL_ROLE.input}`}
               />
             </label>
 
             <label className="space-y-1 text-xs">
-              <span className="font-semibold text-slate-700 dark:text-zinc-300">
+              <span className={`font-semibold ${PORTAL_ROLE.body}`}>
                 Teaching Experience (one role per line)
               </span>
               <textarea
@@ -1834,12 +1833,12 @@ export function TeacherProfilePanel({
                   setDraft((prev) => ({ ...prev, teachingExperienceText: e.target.value }))
                 }
                 placeholder="Associate Professor, Dept. of CSE, PUST (2022–Present)&#10;Assistant Professor, Dept. of CSE, PUST (2018–2022)"
-                className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
+                className={`w-full px-3 py-2 ${PORTAL_ROLE.input}`}
               />
             </label>
 
             <label className="space-y-1 text-xs">
-              <span className="font-semibold text-slate-700 dark:text-zinc-300">
+              <span className={`font-semibold ${PORTAL_ROLE.body}`}>
                 Research Interests (one topic per line)
               </span>
               <textarea
@@ -1849,12 +1848,12 @@ export function TeacherProfilePanel({
                   setDraft((prev) => ({ ...prev, researchInterestsText: e.target.value }))
                 }
                 placeholder="Federated Learning&#10;Medical Image Segmentation"
-                className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
+                className={`w-full px-3 py-2 ${PORTAL_ROLE.input}`}
               />
             </label>
 
             <label className="space-y-1 text-xs">
-              <span className="font-semibold text-slate-700 dark:text-zinc-300">
+              <span className={`font-semibold ${PORTAL_ROLE.body}`}>
                 Conducted Courses (one course per line)
               </span>
               <textarea
@@ -1864,12 +1863,12 @@ export function TeacherProfilePanel({
                   setDraft((prev) => ({ ...prev, conductedCoursesText: e.target.value }))
                 }
                 placeholder="CSE-3101 Operating Systems&#10;CSE-4105 Machine Learning"
-                className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
+                className={`w-full px-3 py-2 ${PORTAL_ROLE.input}`}
               />
             </label>
 
             <label className="space-y-1 text-xs">
-              <span className="font-semibold text-slate-700 dark:text-zinc-300">
+              <span className={`font-semibold ${PORTAL_ROLE.body}`}>
                 Active Research Projects (one project per line)
               </span>
               <textarea
@@ -1879,12 +1878,12 @@ export function TeacherProfilePanel({
                   setDraft((prev) => ({ ...prev, activeResearchProjectsText: e.target.value }))
                 }
                 placeholder="Edge-AI Flood Telemetry Network for Pabna Basin (UGC Funded)"
-                className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
+                className={`w-full px-3 py-2 ${PORTAL_ROLE.input}`}
               />
             </label>
 
             <label className="space-y-1 text-xs">
-              <span className="font-semibold text-slate-700 dark:text-zinc-300">
+              <span className={`font-semibold ${PORTAL_ROLE.body}`}>
                 Awards &amp; Honors (one item per line)
               </span>
               <textarea
@@ -1892,12 +1891,12 @@ export function TeacherProfilePanel({
                 value={draft.awardsText}
                 onChange={(e) => setDraft((prev) => ({ ...prev, awardsText: e.target.value }))}
                 placeholder="Best Paper Award, IEEE Region 10 Symposium 2024"
-                className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
+                className={`w-full px-3 py-2 ${PORTAL_ROLE.input}`}
               />
             </label>
 
             <label className="space-y-1 text-xs">
-              <span className="font-semibold text-slate-700 dark:text-zinc-300">
+              <span className={`font-semibold ${PORTAL_ROLE.body}`}>
                 Journal Articles (one citation per line)
               </span>
               <textarea
@@ -1907,12 +1906,12 @@ export function TeacherProfilePanel({
                   setDraft((prev) => ({ ...prev, journalArticlesText: e.target.value }))
                 }
                 placeholder="Author et al., Title, IEEE Access, 2025."
-                className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
+                className={`w-full px-3 py-2 ${PORTAL_ROLE.input}`}
               />
             </label>
 
             <label className="space-y-1 text-xs">
-              <span className="font-semibold text-slate-700 dark:text-zinc-300">
+              <span className={`font-semibold ${PORTAL_ROLE.body}`}>
                 Conference Proceedings (one citation per line)
               </span>
               <textarea
@@ -1922,21 +1921,21 @@ export function TeacherProfilePanel({
                   setDraft((prev) => ({ ...prev, conferenceProceedingsText: e.target.value }))
                 }
                 placeholder="Author et al., Title, Proc. ICCIT, 2024."
-                className="w-full px-3 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
+                className={`w-full px-3 py-2 ${PORTAL_ROLE.input}`}
               />
             </label>
           </div>
 
           {/* Submit Actions */}
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-stone-200 dark:border-zinc-800">
-            <p className="text-xs text-slate-600 dark:text-zinc-400">
-              Submitted profiles remain in <span className="font-semibold text-slate-900 dark:text-zinc-100">Pending Approval</span> until verified by your Department Chairman or University Admin.
+          <div className={`flex flex-wrap items-center justify-between gap-3 pt-3 border-t ${PORTAL_ROLE.divider}`}>
+            <p className={`text-xs ${PORTAL_ROLE.secondary}`}>
+              Submitted profiles remain in <span className={`font-semibold ${PORTAL_ROLE.heading}`}>Pending Approval</span> until verified by your Department Chairman or University Admin.
             </p>
             <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
                 onClick={() => setIsEditing(false)}
-                className="px-3.5 py-2 rounded-lg text-xs font-medium border border-stone-300 dark:border-zinc-700 card-surface-gradient-alt text-slate-700 dark:text-zinc-200 hover:border-pust-700 dark:hover:border-amber-400 hover:text-slate-950 dark:hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className={`px-3.5 py-2 rounded-lg text-xs whitespace-nowrap shrink-0 cursor-pointer ${PORTAL_ROLE.btnNeutral}`}
               >
                 Cancel
               </button>
@@ -1944,7 +1943,7 @@ export function TeacherProfilePanel({
                 <button
                   type="button"
                   onClick={() => setDraft(draftFromPerson(claimedMember, user))}
-                  className="px-3.5 py-2 rounded-lg text-xs font-medium border border-stone-300 dark:border-zinc-700 card-surface-gradient-alt text-slate-700 dark:text-zinc-200 hover:border-pust-700 dark:hover:border-amber-400 hover:text-slate-950 dark:hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  className={`px-3.5 py-2 rounded-lg text-xs whitespace-nowrap shrink-0 cursor-pointer ${PORTAL_ROLE.btnNeutral}`}
                 >
                   Reset to Live Values
                 </button>
@@ -1952,7 +1951,7 @@ export function TeacherProfilePanel({
               <button
                 type="submit"
                 disabled={submittingRequest || uploadingPhoto}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold btn-primary-sheen text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50"
+                className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50 ${PORTAL_ROLE.btnPrimary}`}
               >
                 <Send className="w-3.5 h-3.5" />
                 <span>
@@ -1973,30 +1972,30 @@ export function TeacherProfilePanel({
 
       {/* Submission History Ledger */}
       {(claimedMember || requests.length > 0) && (
-        <div className="portal-surface-gradient rounded-lg border border-stone-200 dark:border-zinc-800 shadow-2xs p-5 sm:p-6 space-y-4">
-          <div className="flex items-center justify-between gap-2 border-b border-stone-200 dark:border-zinc-800 pb-3">
+        <div className={`${PORTAL_ROLE.card} rounded-lg shadow-2xs p-5 sm:p-6 space-y-4`}>
+          <div className={`flex items-center justify-between gap-2 border-b ${PORTAL_ROLE.divider} pb-3`}>
             <div>
-              <h3 className="font-serif text-lg font-medium text-slate-950 dark:text-zinc-100">
+              <h3 className={`font-serif text-lg font-medium ${PORTAL_ROLE.heading}`}>
                 Profile Approval Submission History
               </h3>
-              <p className="text-xs text-slate-600 dark:text-zinc-400">
+              <p className={`text-xs ${PORTAL_ROLE.secondary}`}>
                 Audit trail of directory updates and new faculty profile requests submitted from your account.
               </p>
             </div>
-            <span className="font-mono text-xs text-slate-500 dark:text-zinc-400 tabular-nums">
+            <span className={`font-mono text-xs ${PORTAL_ROLE.secondary} tabular-nums`}>
               {requests.length} total
             </span>
           </div>
 
           {requests.length === 0 ? (
-            <p className="text-xs text-slate-600 dark:text-zinc-400 py-2">
+            <p className={`text-xs ${PORTAL_ROLE.secondary} py-2`}>
               No profile change requests submitted yet. Click &quot;Edit / Update Profile&quot; above whenever you wish to propose updates for Administrator approval.
             </p>
           ) : (
-            <div className="overflow-x-auto rounded-xl border border-stone-200 dark:border-zinc-800">
+            <div className={`overflow-x-auto rounded-xl border ${PORTAL_ROLE.divider}`}>
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="card-surface-gradient-alt border-b border-stone-200 dark:border-zinc-800 text-slate-600 dark:text-zinc-300 font-semibold">
+                  <tr className={`${PORTAL_ROLE.tableHead} border-b ${PORTAL_ROLE.divider} font-semibold`}>
                     <th className="py-2.5 px-3 w-12 font-mono">S.N</th>
                     <th className="py-2.5 px-3">Submitted</th>
                     <th className="py-2.5 px-3">Request Type</th>
@@ -2005,49 +2004,49 @@ export function TeacherProfilePanel({
                     <th className="py-2.5 px-3">Admin Note</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-stone-200 dark:divide-zinc-800">
+                <tbody className={`divide-y ${PORTAL_ROLE.divider}`}>
                   {requests.map((reqItem, idx) => (
                     <tr
                       key={reqItem.id}
-                      className={idx % 2 === 0 ? 'portal-surface-gradient' : 'card-surface-gradient-alt'}
+                      className={PORTAL_ROLE.row}
                     >
-                      <td className="py-2.5 px-3 font-mono text-slate-500 dark:text-zinc-400 tabular-nums">
+                      <td className={`py-2.5 px-3 font-mono ${PORTAL_ROLE.secondary} tabular-nums`}>
                         {idx + 1}
                       </td>
-                      <td className="py-2.5 px-3 font-mono text-[11px] text-slate-600 dark:text-zinc-400 tabular-nums whitespace-nowrap">
+                      <td className={`py-2.5 px-3 font-mono text-[11px] ${PORTAL_ROLE.secondary} tabular-nums whitespace-nowrap`}>
                         {formatDateTime(reqItem.updatedAt)}
                       </td>
-                      <td className="py-2.5 px-3 text-slate-800 dark:text-zinc-200 font-medium">
+                      <td className={`py-2.5 px-3 ${PORTAL_ROLE.body} font-medium`}>
                         {reqItem.requestType === 'create_new'
                           ? 'New Directory Profile'
                           : 'Edit Claimed Profile'}
                       </td>
                       <td className="py-2.5 px-3">
-                        <p className="font-medium text-slate-950 dark:text-zinc-100">{reqItem.proposedProfile.name}</p>
-                        <p className="text-[11px] text-slate-500 dark:text-zinc-400">
+                        <p className={`font-medium ${PORTAL_ROLE.heading}`}>{reqItem.proposedProfile.name}</p>
+                        <p className={`text-[11px] ${PORTAL_ROLE.secondary}`}>
                           {reqItem.proposedProfile.designation} ·{' '}
                           {reqItem.facultyGroup === 'contractual' ? 'Contractual' : 'Regular'}
                         </p>
                       </td>
                       <td className="py-2.5 px-3 whitespace-nowrap">
                         {reqItem.status === 'pending' ? (
-                          <span className="inline-flex items-center gap-1 font-semibold text-amber-800 dark:text-amber-300">
+                          <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded font-semibold ${PORTAL_ROLE.badgeWarning}`}>
                             <Clock className="w-3.5 h-3.5" />
                             <span>Pending Admin Approval</span>
                           </span>
                         ) : reqItem.status === 'approved' ? (
-                          <span className="inline-flex items-center gap-1 font-semibold text-emerald-700 dark:text-emerald-400">
+                          <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded font-semibold ${PORTAL_ROLE.badgeTint}`}>
                             <CheckCircle2 className="w-3.5 h-3.5" />
                             <span>Approved &amp; Live</span>
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1 font-semibold text-rose-700 dark:text-rose-400">
+                          <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded font-semibold ${PORTAL_ROLE.badgeDanger}`}>
                             <XCircle className="w-3.5 h-3.5" />
                             <span>Declined</span>
                           </span>
                         )}
                       </td>
-                      <td className="py-2.5 px-3 text-slate-600 dark:text-zinc-400 max-w-xs">
+                      <td className={`py-2.5 px-3 ${PORTAL_ROLE.secondary} max-w-xs`}>
                         {reqItem.adminNote || '—'}
                       </td>
                     </tr>
@@ -2066,15 +2065,15 @@ export function TeacherProfilePanel({
           aria-modal="true"
           aria-label="Preview Directory Profile"
           onClick={() => setPreviewCandidate(null)}
-          className="fixed inset-0 z-50 bg-zinc-950/65 backdrop-blur-[2px] flex items-center justify-center p-4"
+          className={`fixed inset-0 z-50 ${PORTAL_ROLE.modalBackdrop} flex items-center justify-center p-4`}
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="modal-surface-gradient rounded-lg border border-stone-200 dark:border-zinc-800 shadow-2xl w-full max-w-2xl max-h-[85vh] flex flex-col overflow-hidden"
+            className={`${PORTAL_ROLE.modal} rounded-lg shadow-2xl w-full max-w-2xl max-h-[85vh] flex flex-col overflow-hidden`}
           >
-            <div className="px-6 py-4 border-b border-violet-200/70 dark:border-violet-800/50 grad-surface-violet flex items-start justify-between gap-4 shrink-0">
+            <div className={`px-6 py-4 border-b ${PORTAL_ROLE.dividerSubtle} ${PORTAL_ROLE.banner} flex items-start justify-between gap-4 shrink-0`}>
               <div className="flex items-center gap-3 min-w-0">
-                <div className="w-12 h-12 rounded-xl bg-violet-700 text-white flex items-center justify-center font-serif text-base font-semibold shrink-0 overflow-hidden shadow-2xs">
+                <div className={`w-12 h-12 rounded-xl ${PORTAL_ROLE.badgeHonor} flex items-center justify-center font-serif text-base font-semibold shrink-0 overflow-hidden shadow-2xs`}>
                   {previewCandidate.member.photoUrl &&
                   isSafeMediaUrl(previewCandidate.member.photoUrl) ? (
                     <img
@@ -2088,13 +2087,13 @@ export function TeacherProfilePanel({
                   )}
                 </div>
                 <div className="min-w-0">
-                  <p className="font-mono text-[11px] text-pust-800 dark:text-amber-300 font-semibold">
+                  <p className={`font-mono text-[11px] ${PORTAL_ROLE.onDarkMuted} font-semibold`}>
                     {user.departmentCode} · {previewCandidate.groupLabel}
                   </p>
-                  <h3 className="font-serif text-lg font-medium text-slate-950 dark:text-zinc-100 truncate">
+                  <h3 className={`font-serif text-lg font-medium ${PORTAL_ROLE.onDark} truncate`}>
                     {previewCandidate.member.name}
                   </h3>
-                  <p className="text-xs text-slate-600 dark:text-zinc-400 truncate">
+                  <p className={`text-xs ${PORTAL_ROLE.onDarkMuted} truncate`}>
                     {previewCandidate.member.designation}
                   </p>
                 </div>
@@ -2103,7 +2102,7 @@ export function TeacherProfilePanel({
                 type="button"
                 onClick={() => setPreviewCandidate(null)}
                 aria-label="Close preview modal"
-                className="p-2 rounded-lg border border-stone-200 dark:border-zinc-700 portal-surface-gradient text-slate-600 dark:text-zinc-300 hover:text-slate-950 dark:hover:text-white cursor-pointer shrink-0"
+                className={`p-2 rounded-lg cursor-pointer shrink-0 ${PORTAL_ROLE.chromeBtn}`}
               >
                 <X className="w-4 h-4" />
               </button>
@@ -2112,25 +2111,25 @@ export function TeacherProfilePanel({
             <div className="p-6 overflow-y-auto space-y-4 text-xs flex-1">
               {previewCandidate.member.bio && (
                 <div className="space-y-1">
-                  <p className="font-semibold text-slate-900 dark:text-zinc-100">Biography</p>
-                  <p className="text-slate-700 dark:text-zinc-300 leading-relaxed whitespace-pre-line">
+                  <p className={`font-semibold ${PORTAL_ROLE.heading}`}>Biography</p>
+                  <p className={`${PORTAL_ROLE.body} leading-relaxed whitespace-pre-line`}>
                     {previewCandidate.member.bio}
                   </p>
                 </div>
               )}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <p className="font-semibold text-slate-900 dark:text-zinc-100">Office &amp; Qualification</p>
-                  <p className="text-slate-700 dark:text-zinc-300 mt-1">
+                  <p className={`font-semibold ${PORTAL_ROLE.heading}`}>Office &amp; Qualification</p>
+                  <p className={`${PORTAL_ROLE.body} mt-1`}>
                     {previewCandidate.member.officeLocation || 'Not specified'}
                   </p>
                   {previewCandidate.member.qualification && (
-                    <p className="text-slate-600 dark:text-zinc-400 mt-1">{previewCandidate.member.qualification}</p>
+                    <p className={`${PORTAL_ROLE.secondary} mt-1`}>{previewCandidate.member.qualification}</p>
                   )}
                 </div>
                 <div>
-                  <p className="font-semibold text-slate-900 dark:text-zinc-100">Contact Details</p>
-                  <div className="space-y-1 mt-1 font-mono text-[11px] text-slate-700 dark:text-zinc-300">
+                  <p className={`font-semibold ${PORTAL_ROLE.heading}`}>Contact Details</p>
+                  <div className={`space-y-1 mt-1 font-mono text-[11px] ${PORTAL_ROLE.body}`}>
                     {previewCandidate.member.emails.map((em, i) => (
                       <p key={i}>
                         {em.value} ({em.type})
@@ -2146,15 +2145,15 @@ export function TeacherProfilePanel({
               </div>
               {previewCandidate.member.researchArea && (
                 <div>
-                  <p className="font-semibold text-slate-900 dark:text-zinc-100">Research Area</p>
-                  <p className="text-slate-700 dark:text-zinc-300 mt-1">{previewCandidate.member.researchArea}</p>
+                  <p className={`font-semibold ${PORTAL_ROLE.heading}`}>Research Area</p>
+                  <p className={`${PORTAL_ROLE.body} mt-1`}>{previewCandidate.member.researchArea}</p>
                 </div>
               )}
               {previewCandidate.member.education &&
                 previewCandidate.member.education.length > 0 && (
                   <div>
-                    <p className="font-semibold text-slate-900 dark:text-zinc-100">Education</p>
-                    <ul className="list-disc pl-4 text-slate-700 dark:text-zinc-300 mt-1 space-y-0.5">
+                    <p className={`font-semibold ${PORTAL_ROLE.heading}`}>Education</p>
+                    <ul className={`list-disc pl-4 ${PORTAL_ROLE.body} mt-1 space-y-0.5`}>
                       {previewCandidate.member.education.map((ed, i) => (
                         <li key={i}>{ed}</li>
                       ))}
@@ -2163,11 +2162,11 @@ export function TeacherProfilePanel({
                 )}
             </div>
 
-            <div className="px-6 py-4 border-t border-stone-200 dark:border-zinc-800 card-surface-gradient-alt flex items-center justify-between gap-3 shrink-0">
+            <div className={`px-6 py-4 border-0 border-t ${PORTAL_ROLE.divider} ${PORTAL_ROLE.cardSubtle} flex items-center justify-between gap-3 shrink-0`}>
               <button
                 type="button"
                 onClick={() => setPreviewCandidate(null)}
-                className="px-4 py-2 rounded-lg text-xs font-medium border border-stone-300 dark:border-zinc-700 portal-surface-gradient text-slate-700 dark:text-zinc-200 hover:border-pust-700 dark:hover:border-amber-400 cursor-pointer"
+                className={`px-4 py-2 rounded-lg text-xs cursor-pointer ${PORTAL_ROLE.btnNeutral}`}
               >
                 Close
               </button>
@@ -2178,7 +2177,7 @@ export function TeacherProfilePanel({
                   onClick={() =>
                     void handleClaimProfile(previewCandidate.member, previewCandidate.group)
                   }
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold btn-primary-sheen text-white transition-colors cursor-pointer disabled:opacity-50"
+                  className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs cursor-pointer disabled:opacity-50 ${PORTAL_ROLE.btnPrimary}`}
                 >
                   <UserCheck className="w-3.5 h-3.5" />
                   <span>

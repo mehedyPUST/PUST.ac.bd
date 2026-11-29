@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { pustApi } from '../../lib/api';
 import type { AuthUser } from '../../types/pust';
+import { PORTAL_ROLE } from './portalTheme';
 
 interface AccountSecurityPasswordCardProps {
   user: AuthUser;
@@ -89,40 +90,26 @@ export function AccountSecurityPasswordCard({
 
   return (
     <div
-      className={`rounded-lg border overflow-hidden shadow-2xs ${
-        mustChange
-          ? 'grad-surface-amber'
-          : 'portal-surface-gradient border-stone-200 dark:border-zinc-800'
+      className={`rounded-lg overflow-hidden ${
+        mustChange ? PORTAL_ROLE.calloutWarning : PORTAL_ROLE.card
       }`}
     >
       <div
-        className={`px-5 sm:px-6 py-3.5 border-b flex flex-wrap items-center justify-between gap-3 ${
-          mustChange
-            ? 'grad-surface-orange border-amber-200 dark:border-amber-800/60'
-            : 'card-surface-gradient-alt border-stone-200 dark:border-zinc-800'
-        }`}
+        className={`px-5 sm:px-6 py-3.5 border-b flex flex-wrap items-center justify-between gap-3 ${PORTAL_ROLE.cardSubtle} ${PORTAL_ROLE.dividerSubtle}`}
       >
         <div className="flex items-start gap-2.5 min-w-0">
           {mustChange ? (
-            <Lock className="w-4 h-4 text-amber-800 dark:text-amber-300 shrink-0 mt-0.5" />
+            <Lock className={`w-4 h-4 shrink-0 mt-0.5 ${PORTAL_ROLE.iconWarning}`} />
           ) : (
-            <ShieldCheck className="w-4 h-4 text-amber-700 dark:text-amber-300 shrink-0 mt-0.5" />
+            <ShieldCheck className={`w-4 h-4 shrink-0 mt-0.5 ${PORTAL_ROLE.iconBrand}`} />
           )}
           <div className="min-w-0">
-            <h3
-              className={`font-serif text-base sm:text-lg font-medium leading-tight ${
-                mustChange ? 'text-amber-950 dark:text-amber-100' : 'text-slate-950 dark:text-zinc-100'
-              }`}
-            >
+            <h3 className={`font-serif text-base sm:text-lg font-medium leading-tight ${PORTAL_ROLE.heading}`}>
               {mustChange
                 ? 'First-Login Password Update Required'
                 : 'Account Security & Password'}
             </h3>
-            <p
-              className={`text-xs mt-0.5 ${
-                mustChange ? 'text-amber-900 dark:text-amber-200' : 'text-slate-600 dark:text-zinc-300'
-              }`}
-            >
+            <p className={`text-xs mt-0.5 ${PORTAL_ROLE.secondary}`}>
               {mustChange
                 ? 'Replace your chairman-issued temporary password or login token with a personal password to unlock all portal modules.'
                 : `Manage sign-in credentials for ${user.email}.`}
@@ -138,9 +125,9 @@ export function AccountSecurityPasswordCard({
               setError(null);
               setSuccess(null);
             }}
-            className="h-8 px-3 inline-flex items-center gap-1.5 rounded-lg border border-stone-300 dark:border-zinc-700 card-surface-gradient-alt text-xs font-medium text-slate-800 dark:text-zinc-100 hover:border-amber-500/70 dark:hover:border-amber-400 hover:text-amber-800 dark:hover:text-amber-300 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className={`h-8 px-3 inline-flex items-center gap-1.5 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 cursor-pointer ${PORTAL_ROLE.btnOutline}`}
           >
-            <KeyRound className="w-3.5 h-3.5 text-amber-700 dark:text-amber-300" />
+            <KeyRound className="w-3.5 h-3.5" />
             <span>{expanded ? 'Hide Password Form' : 'Change Password'}</span>
           </button>
         )}
@@ -149,9 +136,9 @@ export function AccountSecurityPasswordCard({
       {success && (
         <div
           role="status"
-          className="mx-5 sm:mx-6 mt-4 px-4 py-3 rounded-xl border grad-surface-emerald text-xs font-medium text-emerald-900 dark:text-emerald-200 flex items-center gap-2"
+          className={`mx-5 sm:mx-6 mt-4 px-4 py-3 rounded-lg text-xs font-medium flex items-center gap-2 ${PORTAL_ROLE.calloutTint}`}
         >
-          <CheckCircle2 className="w-4 h-4 text-emerald-700 dark:text-emerald-400 shrink-0" />
+          <CheckCircle2 className={`w-4 h-4 shrink-0 ${PORTAL_ROLE.iconBrand}`} />
           <span>{success}</span>
         </div>
       )}
@@ -159,22 +146,22 @@ export function AccountSecurityPasswordCard({
       {error && (
         <div
           role="alert"
-          className="mx-5 sm:mx-6 mt-4 px-4 py-3 rounded-xl border grad-surface-rose text-xs font-medium text-rose-900 dark:text-rose-200 flex items-center gap-2"
+          className={`mx-5 sm:mx-6 mt-4 px-4 py-3 rounded-lg text-xs font-medium flex items-center gap-2 ${PORTAL_ROLE.calloutDanger}`}
         >
-          <AlertTriangle className="w-4 h-4 text-rose-700 dark:text-rose-400 shrink-0" />
+          <AlertTriangle className="w-4 h-4 text-white shrink-0" />
           <span>{error}</span>
         </div>
       )}
 
       {isEnvAdmin ? (
-        <div className="p-5 sm:p-6 text-xs text-slate-600 dark:text-zinc-300">
+        <div className={`p-5 sm:p-6 text-xs ${PORTAL_ROLE.body}`}>
           This session uses the server environment administrator passcode and cannot be rotated here.
         </div>
       ) : showForm ? (
-        <form onSubmit={handleSubmit} className="p-5 sm:p-6 space-y-4 text-xs portal-surface-gradient">
+        <form onSubmit={handleSubmit} className="p-5 sm:p-6 space-y-4 text-xs">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div>
-              <label className="block font-medium text-slate-700 dark:text-zinc-300 mb-1">
+              <label className={`block font-medium mb-1 ${PORTAL_ROLE.body}`}>
                 {mustChange ? 'Temporary Password / Token' : 'Current Password'}
               </label>
               <div className="relative">
@@ -184,13 +171,13 @@ export function AccountSecurityPasswordCard({
                   value={currentPassword}
                   onChange={(e) => setCurrentPassword(e.target.value)}
                   placeholder={mustChange ? 'Enter temporary password or token' : 'Current password'}
-                  className="w-full pr-9 pl-3 py-2 font-mono rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
+                  className={`w-full pr-9 pl-3 py-2 font-mono rounded-lg ${PORTAL_ROLE.input}`}
                 />
                 <button
                   type="button"
                   onClick={() => setShowCurrent((v) => !v)}
                   aria-label="Toggle current password visibility"
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-100 cursor-pointer"
+                  className={`absolute right-2.5 top-1/2 -translate-y-1/2 cursor-pointer ${PORTAL_ROLE.secondary}`}
                 >
                   {showCurrent ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
                 </button>
@@ -198,7 +185,7 @@ export function AccountSecurityPasswordCard({
             </div>
 
             <div>
-              <label className="block font-medium text-slate-700 dark:text-zinc-300 mb-1">
+              <label className={`block font-medium mb-1 ${PORTAL_ROLE.body}`}>
                 New Personal Password
               </label>
               <div className="relative">
@@ -209,13 +196,19 @@ export function AccountSecurityPasswordCard({
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
                   placeholder="Minimum 8 characters"
-                  className="w-full pr-9 pl-3 py-2 font-mono rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
+                  className={`w-full pr-9 pl-3 py-2 font-mono rounded-lg ${
+                    newPassword.length > 0 && newPassword.length < 8
+                      ? PORTAL_ROLE.inputError
+                      : newPassword.length >= 8
+                      ? PORTAL_ROLE.inputSuccess
+                      : PORTAL_ROLE.input
+                  }`}
                 />
                 <button
                   type="button"
                   onClick={() => setShowNew((v) => !v)}
                   aria-label="Toggle new password visibility"
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-100 cursor-pointer"
+                  className={`absolute right-2.5 top-1/2 -translate-y-1/2 cursor-pointer ${PORTAL_ROLE.secondary}`}
                 >
                   {showNew ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
                 </button>
@@ -223,7 +216,7 @@ export function AccountSecurityPasswordCard({
             </div>
 
             <div>
-              <label className="block font-medium text-slate-700 dark:text-zinc-300 mb-1">
+              <label className={`block font-medium mb-1 ${PORTAL_ROLE.body}`}>
                 Confirm New Password
               </label>
               <input
@@ -233,13 +226,19 @@ export function AccountSecurityPasswordCard({
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 placeholder="Re-enter new password"
-                className="w-full px-3 py-2 font-mono rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:border-amber-600 dark:focus:border-amber-400"
+                className={`w-full px-3 py-2 font-mono rounded-lg ${
+                  confirmPassword.length > 0 && confirmPassword !== newPassword
+                    ? PORTAL_ROLE.inputError
+                    : confirmPassword.length >= 8 && confirmPassword === newPassword
+                    ? PORTAL_ROLE.inputSuccess
+                    : PORTAL_ROLE.input
+                }`}
               />
             </div>
           </div>
 
-          <div className="pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-stone-200 dark:border-zinc-800">
-            <p className="text-[11px] text-slate-500 dark:text-zinc-400">
+          <div className={`pt-2 flex flex-wrap items-center justify-between gap-3 border-t ${PORTAL_ROLE.dividerSubtle}`}>
+            <p className={`text-[11px] ${PORTAL_ROLE.secondary}`}>
               Passwords are stored salted and hashed server-side; your temporary token stops working once updated.
             </p>
             <div className="flex items-center gap-2">
@@ -250,7 +249,7 @@ export function AccountSecurityPasswordCard({
                     setExpanded(false);
                     setError(null);
                   }}
-                  className="px-3.5 py-2 rounded-lg border border-stone-300 dark:border-zinc-700 card-surface-gradient-alt text-slate-700 dark:text-zinc-200 font-medium hover:text-slate-950 dark:hover:text-white cursor-pointer"
+                  className={`px-3.5 py-2 rounded-lg font-medium cursor-pointer ${PORTAL_ROLE.btnNeutral}`}
                 >
                   Cancel
                 </button>
@@ -258,7 +257,7 @@ export function AccountSecurityPasswordCard({
               <button
                 type="submit"
                 disabled={submitting}
-                className="px-4 py-2 rounded-lg btn-primary-sheen text-white font-semibold disabled:opacity-60 cursor-pointer whitespace-nowrap"
+                className={`px-4 py-2 rounded-lg font-semibold cursor-pointer whitespace-nowrap ${PORTAL_ROLE.btnPrimary}`}
               >
                 {submitting
                   ? 'Updating Password...'
@@ -270,9 +269,9 @@ export function AccountSecurityPasswordCard({
           </div>
         </form>
       ) : (
-        <div className="px-5 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 dark:text-zinc-300">
+        <div className={`px-5 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-2 text-xs ${PORTAL_ROLE.body}`}>
           <span>Your personal sign-in password is active.</span>
-          <span className="font-mono text-[11px] text-slate-500 dark:text-zinc-400">
+          <span className={`font-mono text-[11px] ${PORTAL_ROLE.secondary}`}>
             Use &ldquo;Change Password&rdquo; anytime to rotate credentials
           </span>
         </div>

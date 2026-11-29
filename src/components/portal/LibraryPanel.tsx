@@ -6,6 +6,7 @@ import { pustApi } from '../../lib/api';
 import { usePust } from '../PustContext';
 import { PortalRecordsSkeleton } from '../PustSkeletons';
 import { DigitalDocumentModal, type DigitalDocumentData } from './DigitalDocumentModal';
+import { PORTAL_ROLE } from './portalTheme';
 import type {
   AuthUser,
   LibraryApplicationRecord,
@@ -191,17 +192,17 @@ export function LibraryPanel({ user }: LibraryPanelProps) {
 
   return (
     <div className="space-y-6">
-      {/* Role-Specific Module Header */}
-      <div className="portal-surface-gradient rounded-lg border border-stone-200 dark:border-zinc-800 shadow-2xs p-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      {/* Role-Specific Module Banner */}
+      <div className={`${PORTAL_ROLE.banner} rounded-lg shadow-2xs p-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4`}>
         <div>
-          <p className="font-mono text-xs uppercase tracking-widest text-amber-700 dark:text-amber-300">
+          <p className={`font-mono text-xs uppercase tracking-widest ${PORTAL_ROLE.onDarkMuted}`}>
             {user.role === 'student'
               ? 'Central Library Membership & Books'
               : user.role === 'chairman'
               ? `Department of ${user.departmentCode} · Chairman Endorsement`
               : 'Central Library Verification & Circulation'}
           </p>
-          <h2 className="font-serif text-2xl font-medium text-slate-900 dark:text-zinc-100 mt-1">
+          <h2 className={`font-serif text-2xl font-medium ${PORTAL_ROLE.onDark} mt-1`}>
             {user.role === 'student'
               ? 'My Digital Library Card & Borrowing Ledger'
               : user.role === 'chairman'
@@ -209,7 +210,7 @@ export function LibraryPanel({ user }: LibraryPanelProps) {
               : 'Library Clearance, Card Issuance & Borrowing Desk'}
           </h2>
         </div>
-        <p className="font-mono text-xs text-slate-600 dark:text-zinc-300 tabular-nums">
+        <p className={`font-mono text-xs ${PORTAL_ROLE.onDarkMuted} tabular-nums`}>
           {user.role === 'chairman'
             ? `${pendingChairmanCount} awaiting seal · ${cards.length} dept cards`
             : user.role === 'library' || user.role === 'admin'
@@ -219,12 +220,12 @@ export function LibraryPanel({ user }: LibraryPanelProps) {
       </div>
 
       {error && (
-        <div className="grad-surface-rose p-3.5 rounded-xl border text-sm text-rose-900 dark:text-rose-200">
+        <div className={`${PORTAL_ROLE.calloutDanger} p-3.5 rounded-xl text-sm`}>
           {error}
         </div>
       )}
       {feedback && (
-        <div className="grad-surface-emerald p-3.5 rounded-xl border text-sm text-emerald-900 dark:text-emerald-200">
+        <div className={`${PORTAL_ROLE.calloutTint} p-3.5 rounded-xl text-sm`}>
           {feedback}
         </div>
       )}
@@ -232,9 +233,9 @@ export function LibraryPanel({ user }: LibraryPanelProps) {
       {/* Student Actions, Visual 3-Step Pipeline & Digital Library Card */}
       {user.role === 'student' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          <div className="lg:col-span-6 portal-surface-gradient rounded-lg border border-stone-200 dark:border-zinc-800 p-6 space-y-5 shadow-2xs flex flex-col justify-between">
+          <div className={`lg:col-span-6 ${PORTAL_ROLE.card} rounded-lg p-6 space-y-5 shadow-2xs flex flex-col justify-between`}>
             <div className="space-y-4">
-              <h3 className="font-serif text-lg font-medium text-slate-900 dark:text-zinc-100">
+              <h3 className={`font-serif text-lg font-medium ${PORTAL_ROLE.heading}`}>
                 Library Membership Pipeline
               </h3>
 
@@ -249,34 +250,30 @@ export function LibraryPanel({ user }: LibraryPanelProps) {
                   return (
                     <div
                       key={s.step}
-                      className={`p-3 rounded-xl border ${
-                        done
-                          ? 'grad-surface-emerald'
-                          : 'card-surface-gradient-alt border-stone-200 dark:border-zinc-800'
-                      }`}
+                      className={`p-3 rounded-xl ${done ? PORTAL_ROLE.calloutTint : PORTAL_ROLE.cardSubtle}`}
                     >
-                      <div className="flex items-center gap-1.5 font-mono font-semibold text-[11px] text-amber-700 dark:text-amber-300">
+                      <div className={`flex items-center gap-1.5 font-mono font-semibold text-[11px] ${PORTAL_ROLE.heading}`}>
                         {done ? (
-                          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400" />
+                          <CheckCircle2 className={`w-3.5 h-3.5 ${PORTAL_ROLE.iconBrand}`} />
                         ) : (
-                          <Clock className="w-3.5 h-3.5 text-slate-400 dark:text-zinc-500" />
+                          <Clock className={`w-3.5 h-3.5 ${PORTAL_ROLE.secondary}`} />
                         )}
                         Step {s.step}
                       </div>
-                      <p className="font-medium text-slate-900 dark:text-zinc-100 mt-1">{s.title}</p>
-                      <p className="text-[11px] text-slate-500 dark:text-zinc-400">{s.subtitle}</p>
+                      <p className={`font-medium ${PORTAL_ROLE.heading} mt-1`}>{s.title}</p>
+                      <p className={`text-[11px] ${PORTAL_ROLE.secondary}`}>{s.subtitle}</p>
                     </div>
                   );
                 })}
               </div>
 
               {latestApp && latestApp.status !== 'rejected' && (
-                <div className="card-surface-gradient-alt rounded-xl border border-stone-200 dark:border-zinc-800 p-4 space-y-2 text-sm">
-                  <p className="font-mono text-xs text-amber-700 dark:text-amber-300 uppercase font-semibold">
+                <div className={`${PORTAL_ROLE.cardSubtle} rounded-xl p-4 space-y-2 text-sm`}>
+                  <span className={`inline-block px-2 py-0.5 rounded font-mono text-xs uppercase font-semibold ${PORTAL_ROLE.badgeWarning}`}>
                     Current Stage: {latestApp.status.replace(/_/g, ' ')}
-                  </p>
+                  </span>
                   {latestApp.chairmanSeal && (
-                    <div className="grad-surface-amber text-xs text-slate-800 dark:text-zinc-200 rounded-lg border p-3 font-mono space-y-0.5">
+                    <div className={`${PORTAL_ROLE.calloutWarning} text-xs rounded-lg p-3 font-mono space-y-0.5`}>
                       <p>Seal: {latestApp.chairmanSeal.officialSeal}</p>
                       <p>Signed By: {latestApp.chairmanSeal.digitalSignature}</p>
                       <p>Hash: {latestApp.chairmanSeal.verificationHash}</p>
@@ -291,7 +288,7 @@ export function LibraryPanel({ user }: LibraryPanelProps) {
                 <button
                   type="button"
                   onClick={handleApplyLibrary}
-                  className="btn-primary-sheen px-5 py-2.5 text-sm font-medium rounded-lg text-white shadow-2xs transition-all cursor-pointer"
+                  className={`${PORTAL_ROLE.btnPrimary} px-5 py-2.5 text-sm font-medium rounded-lg shadow-2xs cursor-pointer`}
                 >
                   Apply for Central Library Membership
                 </button>
@@ -299,12 +296,12 @@ export function LibraryPanel({ user }: LibraryPanelProps) {
             )}
           </div>
 
-          <div className="lg:col-span-6 portal-surface-gradient rounded-lg border border-stone-200 dark:border-zinc-800 p-6 space-y-3 shadow-2xs">
-            <h3 className="font-serif text-lg font-medium text-slate-900 dark:text-zinc-100">
+          <div className={`lg:col-span-6 ${PORTAL_ROLE.card} rounded-lg p-6 space-y-3 shadow-2xs`}>
+            <h3 className={`font-serif text-lg font-medium ${PORTAL_ROLE.heading}`}>
               My Digital Library Card
             </h3>
             {cards.length === 0 ? (
-              <div className="card-surface-gradient-alt rounded-xl border border-stone-200 dark:border-zinc-800 p-5 text-sm text-slate-600 dark:text-zinc-300">
+              <div className={`${PORTAL_ROLE.cardSubtle} rounded-xl p-5 text-sm ${PORTAL_ROLE.secondary}`}>
                 No active Digital Library Card issued yet. Apply on the left to start Chairman
                 endorsement and Library verification.
               </div>
@@ -312,24 +309,24 @@ export function LibraryPanel({ user }: LibraryPanelProps) {
               cards.map((card) => (
                 <div
                   key={card.id}
-                  className="grad-surface-violet rounded-xl border p-6 space-y-3.5 shadow-sm"
+                  className={`${PORTAL_ROLE.heroCard} rounded-xl p-6 space-y-3.5 shadow-sm`}
                 >
-                  <div className="flex items-center justify-between gap-2 border-b border-violet-200/80 dark:border-violet-500/25 pb-2.5">
-                    <p className="font-mono text-[11px] uppercase tracking-widest text-violet-800 dark:text-violet-300 flex items-center gap-1.5">
-                      <ShieldCheck className="w-3.5 h-3.5" />
+                  <div className="flex items-center justify-between gap-2 border-b border-white/15 pb-2.5">
+                    <p className={`font-mono text-[11px] uppercase tracking-widest ${PORTAL_ROLE.onDarkMuted} flex items-center gap-1.5`}>
+                      <ShieldCheck className={`w-3.5 h-3.5 ${PORTAL_ROLE.iconBrand}`} />
                       PUST Central Library
                     </p>
-                    <p className="font-mono text-[11px] uppercase tracking-wider font-semibold text-violet-900 dark:text-violet-200">
+                    <span className={`px-2 py-0.5 rounded font-mono text-[11px] uppercase tracking-wider font-semibold ${PORTAL_ROLE.badgeHonor}`}>
                       {card.status}
-                    </p>
+                    </span>
                   </div>
-                  <p className="font-mono text-xl font-semibold text-slate-900 dark:text-zinc-100 tabular-nums tracking-wide">
+                  <p className={`font-mono text-xl font-semibold ${PORTAL_ROLE.onDark} tabular-nums tracking-wide`}>
                     {card.digitalCardNo}
                   </p>
-                  <p className="text-sm text-slate-700 dark:text-zinc-200">
+                  <p className={`text-sm ${PORTAL_ROLE.onDark}`}>
                     {card.studentName} · ID {card.academicId} · {card.departmentCode} ({card.session})
                   </p>
-                  <p className="font-mono text-xs text-violet-800 dark:text-violet-300 tabular-nums">
+                  <p className={`font-mono text-xs ${PORTAL_ROLE.onDarkMuted} tabular-nums`}>
                     Valid Until: {card.validUntil}
                     {card.physicalCardRef ? ` · Physical Ref: ${card.physicalCardRef}` : ''}
                   </p>
@@ -337,7 +334,7 @@ export function LibraryPanel({ user }: LibraryPanelProps) {
                     <button
                       type="button"
                       onClick={() => openCardModal(card)}
-                      className="btn-primary-sheen inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-lg text-white cursor-pointer"
+                      className={`${PORTAL_ROLE.btnPrimary} inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-lg cursor-pointer`}
                     >
                       <QrCode className="w-3.5 h-3.5" />
                       View Digital Card &amp; QR
@@ -347,7 +344,7 @@ export function LibraryPanel({ user }: LibraryPanelProps) {
                       onClick={() =>
                         navigateTo(`/verify?code=${encodeURIComponent(card.digitalCardNo)}`)
                       }
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-lg border border-violet-300 dark:border-violet-500/40 bg-white/75 dark:bg-zinc-900/70 text-violet-900 dark:text-violet-200 hover:bg-white dark:hover:bg-zinc-800 cursor-pointer"
+                      className={`${PORTAL_ROLE.chromeBtn} inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-lg cursor-pointer`}
                     >
                       Verify Serial
                     </button>
@@ -362,16 +359,16 @@ export function LibraryPanel({ user }: LibraryPanelProps) {
       {/* Chairman Queue */}
       {user.role === 'chairman' && (
         <div className="space-y-6">
-          <div className="portal-surface-gradient rounded-lg border border-stone-200 dark:border-zinc-800 p-6 space-y-4 shadow-2xs">
-            <h3 className="font-serif text-lg font-medium text-slate-900 dark:text-zinc-100">
+          <div className={`${PORTAL_ROLE.card} rounded-lg p-6 space-y-4 shadow-2xs`}>
+            <h3 className={`font-serif text-lg font-medium ${PORTAL_ROLE.heading}`}>
               Department Chairman Library Seal &amp; Forwarding Queue
             </h3>
             {loading ? (
               <PortalRecordsSkeleton rows={3} />
             ) : applications.length === 0 ? (
-              <p className="text-sm text-slate-600 dark:text-zinc-300">No departmental library applications yet.</p>
+              <p className={`text-sm ${PORTAL_ROLE.secondary}`}>No departmental library applications yet.</p>
             ) : (
-              <div className="rounded-xl divide-y divide-stone-200 dark:divide-zinc-800 border border-stone-200 dark:border-zinc-800 overflow-hidden">
+              <div className={`rounded-xl divide-y ${PORTAL_ROLE.dividerSubtle} ${PORTAL_ROLE.card} overflow-hidden`}>
                 {applications.map((app) => {
                   const input = sealInputs[app.id] || {
                     officialSeal: `OFFICIAL SEAL — Dept. of ${user.departmentCode}, PUST`,
@@ -379,21 +376,29 @@ export function LibraryPanel({ user }: LibraryPanelProps) {
                     note: 'Bonafide student verified for library access.',
                   };
                   return (
-                    <div key={app.id} className="p-4 space-y-3 hover:bg-amber-50/40 dark:hover:bg-zinc-800/50 transition-colors">
+                    <div key={app.id} className={`p-4 space-y-3 ${PORTAL_ROLE.row}`}>
                       <div className="flex flex-wrap justify-between gap-2">
-                        <div>
-                          <p className="font-medium text-slate-900 dark:text-zinc-100">
+                        <div className="space-y-1">
+                          <p className={`font-medium ${PORTAL_ROLE.heading}`}>
                             {app.studentName} · <span className="font-mono">{app.academicId}</span>
                           </p>
-                          <p className="font-mono text-xs text-slate-500 dark:text-zinc-400 tabular-nums">
-                            Session {app.session} · Status:{' '}
-                            <span className="text-amber-700 dark:text-amber-300 font-semibold">
+                          <div className="flex flex-wrap items-center gap-2 font-mono text-xs tabular-nums">
+                            <span className={PORTAL_ROLE.secondary}>Session {app.session}</span>
+                            <span
+                              className={`px-2 py-0.5 rounded font-semibold ${
+                                app.status === 'approved'
+                                  ? PORTAL_ROLE.badgeTint
+                                  : app.status === 'rejected'
+                                    ? PORTAL_ROLE.badgeDanger
+                                    : PORTAL_ROLE.badgeWarning
+                              }`}
+                            >
                               {app.status.replace(/_/g, ' ')}
                             </span>
-                          </p>
+                          </div>
                         </div>
                         {app.chairmanSeal && (
-                          <div className="grad-surface-amber font-mono text-[11px] text-slate-700 dark:text-zinc-200 rounded-lg border px-3 py-1.5">
+                          <div className={`${PORTAL_ROLE.calloutWarning} font-mono text-[11px] rounded-lg px-3 py-1.5`}>
                             Seal Hash: {app.chairmanSeal.verificationHash}
                           </div>
                         )}
@@ -411,7 +416,7 @@ export function LibraryPanel({ user }: LibraryPanelProps) {
                               }))
                             }
                             placeholder="Official Chairman Seal"
-                            className="px-3 py-2 text-xs rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:border-amber-600 dark:focus:border-amber-400 focus:outline-none"
+                            className={`px-3 py-2 text-xs rounded-lg ${PORTAL_ROLE.input}`}
                           />
                           <input
                             type="text"
@@ -423,20 +428,20 @@ export function LibraryPanel({ user }: LibraryPanelProps) {
                               }))
                             }
                             placeholder="Digital Signature"
-                            className="px-3 py-2 text-xs rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:border-amber-600 dark:focus:border-amber-400 focus:outline-none"
+                            className={`px-3 py-2 text-xs rounded-lg ${PORTAL_ROLE.input}`}
                           />
                           <div className="flex gap-2">
                             <button
                               type="button"
                               onClick={() => handleChairmanSeal(app, 'forward')}
-                              className="btn-primary-sheen px-3.5 py-2 text-xs font-medium rounded-lg text-white cursor-pointer whitespace-nowrap"
+                              className={`${PORTAL_ROLE.btnPrimary} px-3.5 py-2 text-xs font-medium rounded-lg cursor-pointer whitespace-nowrap`}
                             >
                               Seal JSON &amp; Forward
                             </button>
                             <button
                               type="button"
                               onClick={() => handleChairmanSeal(app, 'reject')}
-                              className="grad-surface-rose px-3.5 py-2 text-xs font-medium rounded-lg border text-rose-800 dark:text-rose-200 cursor-pointer whitespace-nowrap"
+                              className={`${PORTAL_ROLE.btnDanger} px-3.5 py-2 text-xs font-medium rounded-lg cursor-pointer whitespace-nowrap`}
                             >
                               Reject
                             </button>
@@ -450,29 +455,29 @@ export function LibraryPanel({ user }: LibraryPanelProps) {
             )}
           </div>
 
-          <div className="portal-surface-gradient rounded-lg border border-stone-200 dark:border-zinc-800 p-6 space-y-4 shadow-2xs">
-            <h3 className="font-serif text-lg font-medium text-slate-900 dark:text-zinc-100">
+          <div className={`${PORTAL_ROLE.card} rounded-lg p-6 space-y-4 shadow-2xs`}>
+            <h3 className={`font-serif text-lg font-medium ${PORTAL_ROLE.heading}`}>
               Issued Library Cards — Dept. of {user.departmentCode} ({cards.length})
             </h3>
             {cards.length === 0 ? (
-              <p className="text-sm text-slate-600 dark:text-zinc-300">
+              <p className={`text-sm ${PORTAL_ROLE.secondary}`}>
                 No departmental library cards issued yet.
               </p>
             ) : (
-              <div className="rounded-xl divide-y divide-stone-200 dark:divide-zinc-800 border border-stone-200 dark:border-zinc-800 text-sm overflow-hidden">
+              <div className={`rounded-xl divide-y ${PORTAL_ROLE.dividerSubtle} ${PORTAL_ROLE.card} text-sm overflow-hidden`}>
                 {cards.map((c) => (
-                  <div key={c.id} className="p-3.5 flex flex-wrap items-center justify-between gap-2 hover:bg-amber-50/40 dark:hover:bg-zinc-800/50 transition-colors">
-                    <p className="font-medium text-slate-900 dark:text-zinc-100">
+                  <div key={c.id} className={`p-3.5 flex flex-wrap items-center justify-between gap-2 ${PORTAL_ROLE.row}`}>
+                    <p className={`font-medium ${PORTAL_ROLE.heading}`}>
                       {c.studentName} · <span className="font-mono">{c.academicId}</span>
                     </p>
                     <div className="flex items-center gap-3">
-                      <p className="font-mono text-xs text-amber-700 dark:text-amber-300 tabular-nums">
+                      <span className={`px-2 py-0.5 rounded font-mono text-xs font-semibold ${PORTAL_ROLE.badgeTint} tabular-nums`}>
                         {c.digitalCardNo} · Valid {c.validUntil}
-                      </p>
+                      </span>
                       <button
                         type="button"
                         onClick={() => openCardModal(c)}
-                        className="card-surface-gradient-alt px-2.5 py-1 text-xs font-medium rounded-lg border border-stone-300 dark:border-zinc-700 text-slate-700 dark:text-zinc-200 hover:border-amber-500 dark:hover:border-amber-400 hover:text-amber-800 dark:hover:text-amber-300 cursor-pointer"
+                        className={`${PORTAL_ROLE.btnOutline} px-2.5 py-1 text-xs font-medium rounded-lg cursor-pointer`}
                       >
                         View Card
                       </button>
@@ -488,30 +493,38 @@ export function LibraryPanel({ user }: LibraryPanelProps) {
       {/* Library Office / Admin Queue & Borrowing Log */}
       {(user.role === 'library' || user.role === 'admin') && (
         <div className="space-y-6">
-          <div className="portal-surface-gradient rounded-lg border border-stone-200 dark:border-zinc-800 p-6 space-y-4 shadow-2xs">
-            <h3 className="font-serif text-lg font-medium text-slate-900 dark:text-zinc-100">
+          <div className={`${PORTAL_ROLE.card} rounded-lg p-6 space-y-4 shadow-2xs`}>
+            <h3 className={`font-serif text-lg font-medium ${PORTAL_ROLE.heading}`}>
               Library Verification &amp; Digital Card Issuance
             </h3>
             {loading ? (
               <PortalRecordsSkeleton rows={3} />
             ) : applications.length === 0 ? (
-              <p className="text-sm text-slate-600 dark:text-zinc-300">No applications awaiting library verification.</p>
+              <p className={`text-sm ${PORTAL_ROLE.secondary}`}>No applications awaiting library verification.</p>
             ) : (
-              <div className="rounded-xl divide-y divide-stone-200 dark:divide-zinc-800 border border-stone-200 dark:border-zinc-800 overflow-hidden">
+              <div className={`rounded-xl divide-y ${PORTAL_ROLE.dividerSubtle} ${PORTAL_ROLE.card} overflow-hidden`}>
                 {applications.map((app) => (
-                  <div key={app.id} className="p-4 space-y-2 hover:bg-amber-50/40 dark:hover:bg-zinc-800/50 transition-colors">
+                  <div key={app.id} className={`p-4 space-y-2 ${PORTAL_ROLE.row}`}>
                     <div className="flex flex-wrap justify-between gap-2">
-                      <div>
-                        <p className="font-medium text-slate-900 dark:text-zinc-100">
+                      <div className="space-y-1">
+                        <p className={`font-medium ${PORTAL_ROLE.heading}`}>
                           {app.studentName} · <span className="font-mono">{app.academicId}</span> (
                           {app.departmentCode})
                         </p>
-                        <p className="font-mono text-xs text-amber-700 dark:text-amber-300">
+                        <span
+                          className={`inline-block px-2 py-0.5 rounded font-mono text-xs font-semibold ${
+                            app.status === 'approved'
+                              ? PORTAL_ROLE.badgeTint
+                              : app.status === 'rejected'
+                                ? PORTAL_ROLE.badgeDanger
+                                : PORTAL_ROLE.badgeWarning
+                          }`}
+                        >
                           Status: {app.status.replace(/_/g, ' ')}
-                        </p>
+                        </span>
                       </div>
                       {app.chairmanSeal && (
-                        <div className="grad-surface-amber font-mono text-[11px] text-slate-700 dark:text-zinc-200 rounded-lg border px-3 py-1.5">
+                        <div className={`${PORTAL_ROLE.calloutWarning} font-mono text-[11px] rounded-lg px-3 py-1.5`}>
                           Seal JSON Verified: {app.chairmanSeal.officialSeal} ·{' '}
                           {app.chairmanSeal.verificationHash}
                         </div>
@@ -527,19 +540,19 @@ export function LibraryPanel({ user }: LibraryPanelProps) {
                             setPhysicalRefs((prev) => ({ ...prev, [app.id]: e.target.value }))
                           }
                           placeholder="Optional Physical Card Ref (e.g. PHY-2026-042)"
-                          className="px-3 py-2 text-xs rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:border-amber-600 dark:focus:border-amber-400 focus:outline-none w-full sm:w-72"
+                          className={`px-3 py-2 text-xs rounded-lg ${PORTAL_ROLE.input} w-full sm:w-72`}
                         />
                         <button
                           type="button"
                           onClick={() => handleLibraryVerify(app, 'approve')}
-                          className="btn-primary-sheen px-4 py-1.5 text-xs font-medium rounded-lg text-white cursor-pointer whitespace-nowrap"
+                          className={`${PORTAL_ROLE.btnPrimary} px-4 py-1.5 text-xs font-medium rounded-lg cursor-pointer whitespace-nowrap`}
                         >
                           Verify Seal &amp; Issue Card
                         </button>
                         <button
                           type="button"
                           onClick={() => handleLibraryVerify(app, 'reject')}
-                          className="grad-surface-rose px-4 py-1.5 text-xs font-medium rounded-lg border text-rose-800 dark:text-rose-200 cursor-pointer whitespace-nowrap"
+                          className={`${PORTAL_ROLE.btnDanger} px-4 py-1.5 text-xs font-medium rounded-lg cursor-pointer whitespace-nowrap`}
                         >
                           Decline
                         </button>
@@ -552,23 +565,25 @@ export function LibraryPanel({ user }: LibraryPanelProps) {
           </div>
 
           {cards.length > 0 && (
-            <div className="portal-surface-gradient rounded-lg border border-stone-200 dark:border-zinc-800 p-6 space-y-3 shadow-2xs">
-              <h3 className="font-serif text-lg font-medium text-slate-900 dark:text-zinc-100">
+            <div className={`${PORTAL_ROLE.card} rounded-lg p-6 space-y-3 shadow-2xs`}>
+              <h3 className={`font-serif text-lg font-medium ${PORTAL_ROLE.heading}`}>
                 Active Issued Library Cards ({cards.length})
               </h3>
-              <div className="rounded-xl divide-y divide-stone-200 dark:divide-zinc-800 border border-stone-200 dark:border-zinc-800 text-xs overflow-hidden">
+              <div className={`rounded-xl divide-y ${PORTAL_ROLE.dividerSubtle} ${PORTAL_ROLE.card} text-xs overflow-hidden`}>
                 {cards.map((c) => (
-                  <div key={c.id} className="p-3.5 flex flex-wrap items-center justify-between gap-2 hover:bg-amber-50/40 dark:hover:bg-zinc-800/50 transition-colors">
+                  <div key={c.id} className={`p-3.5 flex flex-wrap items-center justify-between gap-2 ${PORTAL_ROLE.row}`}>
                     <div>
-                      <span className="font-medium text-sm text-slate-900 dark:text-zinc-100">{c.studentName}</span> ·{' '}
-                      <span className="font-mono text-slate-600 dark:text-zinc-300">{c.academicId}</span> ({c.departmentCode})
+                      <span className={`font-medium text-sm ${PORTAL_ROLE.heading}`}>{c.studentName}</span> ·{' '}
+                      <span className={`font-mono ${PORTAL_ROLE.body}`}>{c.academicId}</span> ({c.departmentCode})
                     </div>
                     <div className="flex items-center gap-3">
-                      <span className="font-mono text-amber-700 dark:text-amber-300 font-semibold">{c.digitalCardNo}</span>
+                      <span className={`px-2 py-0.5 rounded font-mono font-semibold ${PORTAL_ROLE.badgeTint}`}>
+                        {c.digitalCardNo}
+                      </span>
                       <button
                         type="button"
                         onClick={() => openCardModal(c)}
-                        className="card-surface-gradient-alt px-2.5 py-1 rounded-lg border border-stone-300 dark:border-zinc-700 text-slate-700 dark:text-zinc-200 hover:border-amber-500 dark:hover:border-amber-400 hover:text-amber-800 dark:hover:text-amber-300 cursor-pointer"
+                        className={`${PORTAL_ROLE.btnOutline} px-2.5 py-1 rounded-lg font-medium cursor-pointer`}
                       >
                         View Card &amp; QR
                       </button>
@@ -581,9 +596,9 @@ export function LibraryPanel({ user }: LibraryPanelProps) {
 
           <form
             onSubmit={handleBorrowBook}
-            className="portal-surface-gradient rounded-lg border border-stone-200 dark:border-zinc-800 p-6 space-y-4 shadow-2xs"
+            className={`${PORTAL_ROLE.card} rounded-lg p-6 space-y-4 shadow-2xs`}
           >
-            <h3 className="font-serif text-lg font-medium text-slate-900 dark:text-zinc-100">
+            <h3 className={`font-serif text-lg font-medium ${PORTAL_ROLE.heading}`}>
               Record Book Borrowing
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
@@ -593,7 +608,7 @@ export function LibraryPanel({ user }: LibraryPanelProps) {
                 value={borrowAcademicId}
                 onChange={(e) => setBorrowAcademicId(e.target.value)}
                 placeholder="Student Academic ID"
-                className="px-3 py-2 text-sm rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:border-amber-600 dark:focus:border-amber-400 focus:outline-none"
+                className={`px-3 py-2 text-sm rounded-lg ${PORTAL_ROLE.input}`}
               />
               <input
                 type="text"
@@ -601,7 +616,7 @@ export function LibraryPanel({ user }: LibraryPanelProps) {
                 value={borrowTitle}
                 onChange={(e) => setBorrowTitle(e.target.value)}
                 placeholder="Book Title"
-                className="px-3 py-2 text-sm rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:border-amber-600 dark:focus:border-amber-400 focus:outline-none"
+                className={`px-3 py-2 text-sm rounded-lg ${PORTAL_ROLE.input}`}
               />
               <input
                 type="text"
@@ -609,19 +624,19 @@ export function LibraryPanel({ user }: LibraryPanelProps) {
                 value={borrowIsbn}
                 onChange={(e) => setBorrowIsbn(e.target.value)}
                 placeholder="ISBN / Call No."
-                className="px-3 py-2 text-sm rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:border-amber-600 dark:focus:border-amber-400 focus:outline-none"
+                className={`px-3 py-2 text-sm rounded-lg ${PORTAL_ROLE.input}`}
               />
               <input
                 type="date"
                 required
                 value={borrowDue}
                 onChange={(e) => setBorrowDue(e.target.value)}
-                className="px-3 py-2 text-sm rounded-lg border border-stone-300 dark:border-zinc-700 bg-[var(--app-surface-2)] dark:bg-zinc-900 text-slate-900 dark:text-zinc-100 focus:bg-white dark:focus:bg-zinc-900 focus:border-amber-600 dark:focus:border-amber-400 focus:outline-none"
+                className={`px-3 py-2 text-sm rounded-lg ${PORTAL_ROLE.input}`}
               />
             </div>
             <button
               type="submit"
-              className="btn-primary-sheen px-5 py-2 text-sm font-medium rounded-lg text-white cursor-pointer"
+              className={`${PORTAL_ROLE.btnPrimary} px-5 py-2 text-sm font-medium rounded-lg cursor-pointer`}
             >
               Checkout Book
             </button>
@@ -631,33 +646,41 @@ export function LibraryPanel({ user }: LibraryPanelProps) {
 
       {/* Borrowing & Return History Table */}
       {(user.role === 'student' || user.role === 'library' || user.role === 'admin') && (
-        <div className="portal-surface-gradient rounded-lg border border-stone-200 dark:border-zinc-800 p-6 space-y-4 shadow-2xs">
-          <h3 className="font-serif text-lg font-medium text-slate-900 dark:text-zinc-100">
+        <div className={`${PORTAL_ROLE.card} rounded-lg p-6 space-y-4 shadow-2xs`}>
+          <h3 className={`font-serif text-lg font-medium ${PORTAL_ROLE.heading}`}>
             Book Borrowing &amp; Return Ledger
           </h3>
           {loading ? (
             <PortalRecordsSkeleton rows={3} />
           ) : borrows.length === 0 ? (
-            <p className="text-sm text-slate-600 dark:text-zinc-300">No active or archived book checkouts recorded.</p>
+            <p className={`text-sm ${PORTAL_ROLE.secondary}`}>No active or archived book checkouts recorded.</p>
           ) : (
-            <div className="rounded-xl divide-y divide-stone-200 dark:divide-zinc-800 border border-stone-200 dark:border-zinc-800 overflow-hidden">
+            <div className={`rounded-xl divide-y ${PORTAL_ROLE.dividerSubtle} ${PORTAL_ROLE.card} overflow-hidden`}>
               {borrows.map((b) => (
                 <div
                   key={b.id}
-                  className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-sm hover:bg-amber-50/40 dark:hover:bg-zinc-800/50 transition-colors"
+                  className={`p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-sm ${PORTAL_ROLE.row}`}
                 >
                   <div>
-                    <p className="font-medium text-slate-900 dark:text-zinc-100">{b.bookTitle}</p>
-                    <p className="font-mono text-xs text-slate-500 dark:text-zinc-400 tabular-nums">
-                      {b.academicId} · ISBN {b.isbn} · Borrowed {b.borrowedAt} · Due {b.dueAt} ·{' '}
-                      <span className="text-amber-700 dark:text-amber-300 font-semibold">{b.status}</span>
-                    </p>
+                    <p className={`font-medium ${PORTAL_ROLE.heading}`}>{b.bookTitle}</p>
+                    <div className="flex flex-wrap items-center gap-2 font-mono text-xs tabular-nums mt-0.5">
+                      <span className={PORTAL_ROLE.secondary}>
+                        {b.academicId} · ISBN {b.isbn} · Borrowed {b.borrowedAt} · Due {b.dueAt}
+                      </span>
+                      <span
+                        className={`px-2 py-0.5 rounded font-semibold ${
+                          b.status === 'Returned' ? PORTAL_ROLE.badgeTint : PORTAL_ROLE.badgeUrgent
+                        }`}
+                      >
+                        {b.status}
+                      </span>
+                    </div>
                   </div>
                   {(user.role === 'library' || user.role === 'admin') && b.status === 'Borrowed' && (
                     <button
                       type="button"
                       onClick={() => handleReturnBook(b.id)}
-                      className="card-surface-gradient-alt px-3.5 py-1.5 text-xs font-medium rounded-lg border border-amber-600/60 dark:border-amber-400/50 text-amber-800 dark:text-amber-300 hover:border-amber-600 dark:hover:border-amber-400 cursor-pointer whitespace-nowrap"
+                      className={`${PORTAL_ROLE.btnOutline} px-3.5 py-1.5 text-xs font-medium rounded-lg cursor-pointer whitespace-nowrap`}
                     >
                       Mark Returned
                     </button>
