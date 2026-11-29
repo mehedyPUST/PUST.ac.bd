@@ -2913,14 +2913,31 @@ export function PublicSubPages({
                     idx % 2 === 0 ? 'bg-white dark:bg-zinc-900' : 'bg-[var(--app-surface-2)]/80 dark:bg-zinc-900/60'
                   }`}
                 >
-                  <div className="lg:col-span-1 pt-0.5 font-mono text-xs font-semibold text-slate-500 dark:text-zinc-400 tabular-nums">
-                    <span className="lg:hidden uppercase tracking-wider text-[10px] mr-1.5 text-slate-400 dark:text-zinc-500">
-                      S.N
+                  {/* Mobile single-line header row: S.N + Date (left) & Category (right) */}
+                  <div className="flex items-center justify-between gap-3 pb-2.5 border-b border-stone-200/70 dark:border-zinc-800/80 lg:hidden font-mono text-xs tabular-nums">
+                    <div className="flex items-center gap-2 min-w-0">
+                      <span className="font-semibold text-slate-500 dark:text-zinc-400">
+                        S.N {String(idx + 1).padStart(2, '0')}
+                      </span>
+                      <span aria-hidden="true" className="text-slate-300 dark:text-zinc-600">
+                        ·
+                      </span>
+                      <span className="text-slate-700 dark:text-zinc-300 font-medium whitespace-nowrap">
+                        {notice.publishedAt}
+                      </span>
+                    </div>
+                    <span className="font-semibold text-pust-700 dark:text-emerald-400 uppercase tracking-wide text-[11px] leading-tight whitespace-nowrap shrink-0">
+                      {notice.category}
                     </span>
+                  </div>
+
+                  {/* Desktop S.N column */}
+                  <div className="hidden lg:block lg:col-span-1 pt-0.5 font-mono text-xs font-semibold text-slate-500 dark:text-zinc-400 tabular-nums">
                     {String(idx + 1).padStart(2, '0')}
                   </div>
 
-                  <div className="lg:col-span-2 flex flex-row lg:flex-col items-center lg:items-start justify-between lg:justify-start gap-2 lg:gap-1 pt-0.5 font-mono text-xs tabular-nums">
+                  {/* Desktop Date & Category column */}
+                  <div className="hidden lg:flex lg:col-span-2 flex-col items-start gap-1 pt-0.5 font-mono text-xs tabular-nums">
                     <span className="text-slate-600 dark:text-zinc-400 font-medium whitespace-nowrap">
                       {notice.publishedAt}
                     </span>
@@ -2929,7 +2946,44 @@ export function PublicSubPages({
                     </span>
                   </div>
 
+                  {/* Center Title, inline metadata kicker & Summary */}
                   <div className="lg:col-span-6 min-w-0 space-y-1.5">
+                    {(notice.pinned ||
+                      notice.visibility === 'registered' ||
+                      notice.targetSession ||
+                      notice.targetCourseCode) && (
+                      <p className="font-mono text-[11px] text-slate-500 dark:text-zinc-400 tabular-nums flex flex-wrap items-center gap-x-2 gap-y-0.5 text-left">
+                        {notice.pinned && (
+                          <span className="uppercase tracking-wider font-semibold text-pust-800 dark:text-emerald-400">
+                            Pinned
+                          </span>
+                        )}
+                        {notice.visibility === 'registered' && (
+                          <>
+                            {notice.pinned && <span aria-hidden="true">·</span>}
+                            <span className="uppercase tracking-wider font-semibold text-amber-800 dark:text-orange-300">
+                              Registered Only
+                            </span>
+                          </>
+                        )}
+                        {notice.targetSession && (
+                          <>
+                            {(notice.pinned || notice.visibility === 'registered') && (
+                              <span aria-hidden="true">·</span>
+                            )}
+                            <span>Session {notice.targetSession}</span>
+                          </>
+                        )}
+                        {notice.targetCourseCode && (
+                          <>
+                            {(notice.pinned ||
+                              notice.visibility === 'registered' ||
+                              notice.targetSession) && <span aria-hidden="true">·</span>}
+                            <span>{notice.targetCourseCode}</span>
+                          </>
+                        )}
+                      </p>
+                    )}
                     <h2 className="font-serif text-lg font-semibold text-slate-950 dark:text-zinc-100 group-hover:text-pust-800 dark:group-hover:text-emerald-300 transition-colors leading-snug text-left [text-wrap:pretty]">
                       {notice.title}
                     </h2>
@@ -2938,17 +2992,11 @@ export function PublicSubPages({
                     </p>
                   </div>
 
-                  <div className="lg:col-span-3 min-w-0 self-stretch pt-3 border-t border-stone-200/80 dark:border-zinc-800 lg:border-0 lg:pt-0.5 flex flex-row lg:flex-col items-center lg:items-end justify-between gap-2 font-mono text-xs tabular-nums">
-                    <div className="lg:text-right min-w-0">
-                      <span className="block font-medium text-slate-700 dark:text-zinc-300 break-words">
-                        {notice.referenceNo}
-                      </span>
-                      {notice.visibility === 'registered' && (
-                        <span className="block text-[11px] text-pust-700 dark:text-emerald-400 font-semibold mt-0.5">
-                          Registered Only
-                        </span>
-                      )}
-                    </div>
+                  {/* Right / Bottom Footer: Memo Reference & Action */}
+                  <div className="lg:col-span-3 min-w-0 self-stretch pt-3 border-t border-stone-200/80 dark:border-zinc-800 lg:border-0 lg:pt-0.5 flex flex-row lg:flex-col items-center lg:items-end justify-between gap-3 font-mono text-xs tabular-nums">
+                    <span className="min-w-0 truncate lg:whitespace-normal font-medium text-slate-700 dark:text-zinc-300 lg:text-right break-words">
+                      {notice.referenceNo}
+                    </span>
                     <div className="flex items-center gap-2.5 shrink-0">
                       <EditTriggerButton
                         target={{ kind: 'notice', notice }}

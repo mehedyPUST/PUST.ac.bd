@@ -1,17 +1,18 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import {
   CheckCircle2,
   ClipboardCheck,
   Download,
-  Filter,
   Plus,
   RefreshCw,
   RotateCcw,
   Search,
   Send,
   SlidersHorizontal,
+  X,
 } from 'lucide-react';
 import { pustApi } from '../../lib/api';
 import { PortalRecordsSkeleton } from '../PustSkeletons';
@@ -40,6 +41,14 @@ interface ExamCommitteeGradesDashboardProps {
 
 type StatusFilter = 'all' | 'submitted' | 'reviewed' | 'finalized' | 'failing';
 type SortKey = 'academicId' | 'courseCode' | 'marks_desc' | 'marks_asc' | 'newest';
+
+const STATUS_FILTER_ORDER: StatusFilter[] = [
+  'all',
+  'submitted',
+  'reviewed',
+  'finalized',
+  'failing',
+];
 
 const ACADEMIC_SESSIONS = ['2025-26', '2024-25', '2023-24', '2022-23', '2021-22', '2020-21'];
 
@@ -70,6 +79,7 @@ export function ExamCommitteeGradesDashboard({
   onRefreshExamOverview,
   onLoadStudentGradesToGradebook,
 }: ExamCommitteeGradesDashboardProps) {
+  const shouldReduceMotion = useReducedMotion();
   const [rawGrades, setRawGrades] = useState<RawCourseGradeRecord[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -82,6 +92,10 @@ export function ExamCommitteeGradesDashboard({
   const [teacherFilter, setTeacherFilter] = useState('ALL');
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('all');
   const [sortBy, setSortBy] = useState<SortKey>('academicId');
+
+  // Refs for horizontal category tab auto-centering on mobile
+  const statusTabBarRef = useRef<HTMLDivElement>(null);
+  const statusTabBtnRefs = useRef<Record<string, HTMLButtonElement | null>>({});
 
   // Selection & moderation state
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
@@ -130,6 +144,49 @@ export function ExamCommitteeGradesDashboard({
       setTermFilter(preselectedTermKey);
     }
   }, [preselectedTermKey]);
+
+  // Keep active category filter button and its left/right neighbors visible on narrow viewports
+  useEffect(() => {
+    const raf = window.requestAnimationFrame(() => {
+      const container = statusTabBarRef.current;
+      const idx = STATUS_FILTER_ORDER.indexOf(statusFilter);
+      const activeBtn = statusTabBtnRefs.current[statusFilter] ?? null;
+      if (!container || !activeBtn || idx < 0) return;
+      if (container.scrollWidth <= container.clientWidth) return;
+
+      const prevBtn =
+        idx > 0 ? statusTabBtnRefs.current[STATUS_FILTER_ORDER[idx - 1]] ?? null : null;
+      const nextBtn =
+        idx < STATUS_FILTER_ORDER.length - 1
+          ? statusTabBtnRefs.current[STATUS_FILTER_ORDER[idx + 1]] ?? null
+          : null;
+
+      const cRect = container.getBoundingClientRect();
+      const aRect = activeBtn.getBoundingClientRect();
+      const pRect = prevBtn ? prevBtn.getBoundingClientRect() : aRect;
+      const nRect = nextBtn ? nextBtn.getBoundingClientRect() : aRect;
+
+      const viewWidth = container.clientWidth;
+      const maxScroll = container.scrollWidth - viewWidth;
+      const activeCenter = aRect.left - cRect.left + container.scrollLeft + aRect.width / 2;
+      let target = activeCenter - viewWidth / 2;
+
+      const leftEdge = pRect.left - cRect.left + container.scrollLeft - 12;
+      const rightEdge = nRect.right - cRect.left + container.scrollLeft + 12;
+
+      if (rightEdge - leftEdge <= viewWidth) {
+        if (target > leftEdge) target = leftEdge;
+        if (target + viewWidth < rightEdge) target = rightEdge - viewWidth;
+      }
+
+      const clamped = Math.max(0, Math.min(maxScroll, target));
+      container.scrollTo({
+        left: clamped,
+        behavior: shouldReduceMotion ? 'auto' : 'smooth',
+      });
+    });
+    return () => window.cancelAnimationFrame(raf);
+  }, [statusFilter, shouldReduceMotion]);
 
   const activeCommitteeKeys = useMemo(
     () =>
@@ -220,7 +277,7 @@ export function ExamCommitteeGradesDashboard({
       .sort((a, b) => a.name.localeCompare(b.name));
   }, [rawGrades, termFilter]);
 
-  // Term-scoped base set (before status/course/teacher/search filter) for KPI counts
+  // Term-scoped base set (before status/course/teacher/search filter) for counts & summary
   const termScopedGrades = useMemo(() => {
     if (termFilter === 'ALL') return rawGrades;
     return rawGrades.filter(
@@ -242,12 +299,14 @@ export function ExamCommitteeGradesDashboard({
       if (g.totalMarks < 40 || g.gradePoint === 0) failing += 1;
       sumMarks += g.totalMarks;
     }
+    const passRate = total > 0 ? Math.round(((total - failing) / total) * 100) : 0;
     return {
       total,
       submitted,
       reviewed,
       finalized,
       failing,
+      passRate,
       avgMarks: total > 0 ? Math.round((sumMarks / total) * 10) / 10 : 0,
     };
   }, [termScopedGrades]);
@@ -336,7 +395,6 @@ export function ExamCommitteeGradesDashboard({
     );
     if (!sameTerm) return null;
 
-    // Deduplicate course codes in case of anything unexpected
     let totalWeighted = 0;
     let totalCredits = 0;
     for (const g of selectedRecords) {
@@ -581,49 +639,62 @@ export function ExamCommitteeGradesDashboard({
   const subPreview = previewGrade(Number(subContinuous) + Number(subFinal));
   const editPreview = previewGrade(Number(editCa) + Number(editFinal));
 
+  const statusTabs = [
+    { id: 'all' as const, label: 'All', count: kpiStats.total },
+    { id: 'submitted' as const, label: 'Pending Review', count: kpiStats.submitted },
+    { id: 'reviewed' as const, label: 'Reviewed', count: kpiStats.reviewed },
+    { id: 'finalized' as const, label: 'Finalized', count: kpiStats.finalized },
+    { id: 'failing' as const, label: 'Failing < 40', count: kpiStats.failing },
+  ];
+
+  const listTransitionKey = `${statusFilter}:${termFilter}:${courseFilter}:${teacherFilter}:${sortBy}`;
+
   return (
     <section
       id="exam-committee-raw-grades-dashboard"
-      className={`${PORTAL_ROLE.card} rounded-lg overflow-hidden shadow-2xs`}
+      className={`${PORTAL_ROLE.card} rounded-xl overflow-hidden shadow-2xs`}
     >
-      {/* Top Workspace Bar */}
-      <div className={`px-6 py-5 border-b ${PORTAL_ROLE.dividerSubtle} flex flex-wrap items-start justify-between gap-4`}>
-        <div>
+      {/* Top Workspace Header */}
+      <div
+        className={`px-4 sm:px-6 py-4 sm:py-5 border-b ${PORTAL_ROLE.dividerSubtle} flex flex-col lg:flex-row lg:items-center justify-between gap-4`}
+      >
+        <div className="min-w-0">
           <p className={`text-xs font-medium ${PORTAL_ROLE.secondary} flex items-center gap-1.5`}>
-            <ClipboardCheck className={`w-3.5 h-3.5 ${PORTAL_ROLE.iconBrand}`} />
-            {activeCommittees.length > 0
-              ? `Exam Committee Scrutiny Desk · ${activeCommittees.length} active term(s)`
-              : user.role === 'chairman'
-              ? `${user.departmentCode} Department Raw Marks Oversight`
-              : user.role === 'admin'
-              ? 'University-Wide Raw Marks Scrutiny'
-              : 'Course Teacher Raw Grade Submissions'}
+            <ClipboardCheck className={`w-3.5 h-3.5 ${PORTAL_ROLE.iconBrand} shrink-0`} />
+            <span>
+              {activeCommittees.length > 0
+                ? `Exam Committee Scrutiny Desk · ${activeCommittees.length} active term(s)`
+                : user.role === 'chairman'
+                ? `${user.departmentCode} Department Raw Marks Oversight`
+                : user.role === 'admin'
+                ? 'University-Wide Raw Marks Scrutiny'
+                : 'Course Teacher Raw Grade Submissions'}
+            </span>
           </p>
-          <h3 className={`font-serif text-lg font-medium ${PORTAL_ROLE.heading} mt-0.5`}>
-            Raw Course Grades Scrutiny &amp; Pre-Finalization Filter
+          <h3 className={`font-serif text-lg sm:text-xl font-medium ${PORTAL_ROLE.heading} mt-0.5`}>
+            Raw Course Grades Scrutiny &amp; Pre-Finalization
           </h3>
-          <p className={`text-xs ${PORTAL_ROLE.secondary} mt-0.5`}>
-            Inspect raw continuous and final exam marks submitted by course teachers, filter anomalies or pending entries, and consolidate verified grades before forwarding results.
-          </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2 shrink-0">
           <button
             type="button"
             onClick={() => setShowSubmitForm((prev) => !prev)}
-            className={`${PORTAL_ROLE.btnOutline} inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-lg cursor-pointer whitespace-nowrap shrink-0`}
+            className={`${
+              showSubmitForm ? PORTAL_ROLE.btnPrimary : PORTAL_ROLE.btnOutline
+            } inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-lg cursor-pointer whitespace-nowrap shrink-0 transition-colors`}
           >
             <Plus className="w-3.5 h-3.5" />
-            {showSubmitForm ? 'Hide Grade Entry' : 'Submit Raw Course Marks'}
+            {showSubmitForm ? 'Close Entry Form' : 'Submit Raw Marks'}
           </button>
           <button
             type="button"
             onClick={handleExportCsv}
             disabled={filteredGrades.length === 0}
-            className={`${PORTAL_ROLE.btnNeutral} inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-lg disabled:opacity-40 cursor-pointer whitespace-nowrap shrink-0`}
+            className={`${PORTAL_ROLE.btnNeutral} inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg disabled:opacity-40 cursor-pointer whitespace-nowrap shrink-0`}
           >
             <Download className="w-3.5 h-3.5" />
-            Export CSV
+            <span>Export CSV</span>
           </button>
           <button
             type="button"
@@ -633,389 +704,385 @@ export function ExamCommitteeGradesDashboard({
             className={`${PORTAL_ROLE.btnNeutral} inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg disabled:opacity-50 cursor-pointer whitespace-nowrap shrink-0`}
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
-            Refresh
+            <span className="hidden sm:inline">Refresh</span>
           </button>
         </div>
       </div>
 
-      {/* Inline Teacher Raw Marks Submission Panel */}
-      {showSubmitForm && (
-        <form
-          onSubmit={handleSubmitRawGrade}
-          className={`${PORTAL_ROLE.cardSubtle} border-0 border-b ${PORTAL_ROLE.dividerSubtle} px-6 py-5 space-y-4`}
-        >
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h4 className={`text-sm font-semibold ${PORTAL_ROLE.heading}`}>
-                Submit Raw Course Grade (Course Teacher Entry)
-              </h4>
-              <p className={`text-xs ${PORTAL_ROLE.secondary}`}>
-                Record continuous assessment (0–40) and final script marks (0–60) for Exam Committee review.
-              </p>
-            </div>
-            <span className={`font-mono text-xs font-semibold px-2.5 py-1 rounded ${PORTAL_ROLE.badgeTint} tabular-nums`}>
-              Computed Total: {Math.min(100, Number(subContinuous) + Number(subFinal))}/100 ·{' '}
-              {subPreview.letter} ({subPreview.gp.toFixed(2)})
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-6 gap-3 text-xs">
-            <div>
-              <label
-                htmlFor="raw-sub-dept"
-                className={`block font-medium ${PORTAL_ROLE.body} mb-1`}
+      {/* Inline Teacher Raw Marks Submission Drawer */}
+      <AnimatePresence initial={false}>
+        {showSubmitForm && (
+          <motion.form
+            key="raw-submit-drawer"
+            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: -6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -4 }}
+            transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+            onSubmit={handleSubmitRawGrade}
+            className={`${PORTAL_ROLE.cardSubtle} border-0 border-b ${PORTAL_ROLE.dividerSubtle} px-4 sm:px-6 py-5 space-y-4`}
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h4 className={`text-sm font-semibold ${PORTAL_ROLE.heading}`}>
+                  Submit Raw Course Grade
+                </h4>
+                <p className={`text-xs ${PORTAL_ROLE.secondary}`}>
+                  Record continuous assessment (0–40) and final script marks (0–60) for Exam Committee review.
+                </p>
+              </div>
+              <span
+                className={`font-mono text-xs font-semibold px-2.5 py-1 rounded ${PORTAL_ROLE.badgeTint} tabular-nums`}
               >
-                Department
-              </label>
-              <select
-                id="raw-sub-dept"
-                value={subDept}
-                disabled={user.role !== 'admin'}
-                onChange={(e) => setSubDept(e.target.value)}
-                className={`w-full px-2.5 py-2 rounded-lg ${PORTAL_ROLE.input} disabled:opacity-75`}
-              >
-                {departments.map((d) => (
-                  <option key={d.id} value={d.code}>
-                    {d.code}
-                  </option>
-                ))}
-              </select>
+                Total: {Math.min(100, Number(subContinuous) + Number(subFinal))}/100 ·{' '}
+                {subPreview.letter} ({subPreview.gp.toFixed(2)})
+              </span>
             </div>
 
-            <div>
-              <label
-                htmlFor="raw-sub-session"
-                className={`block font-medium ${PORTAL_ROLE.body} mb-1`}
-              >
-                Session
-              </label>
-              <select
-                id="raw-sub-session"
-                value={subSession}
-                onChange={(e) => setSubSession(e.target.value)}
-                className={`w-full px-2.5 py-2 rounded-lg ${PORTAL_ROLE.input} tabular-nums`}
-              >
-                {ACADEMIC_SESSIONS.map((s) => (
-                  <option key={s} value={s}>
-                    {s}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div>
-              <label
-                htmlFor="raw-sub-sem"
-                className={`block font-medium ${PORTAL_ROLE.body} mb-1`}
-              >
-                Semester
-              </label>
-              <select
-                id="raw-sub-sem"
-                value={subSemester}
-                onChange={(e) => setSubSemester(Number(e.target.value))}
-                className={`w-full px-2.5 py-2 rounded-lg ${PORTAL_ROLE.input} tabular-nums`}
-              >
-                {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((sem) => (
-                  <option key={sem} value={sem}>
-                    Semester {sem}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div>
-              <label
-                htmlFor="raw-sub-course"
-                className={`block font-medium ${PORTAL_ROLE.body} mb-1`}
-              >
-                Course Code
-              </label>
-              {submissionCourseOptions.length > 0 ? (
-                <select
-                  id="raw-sub-course"
-                  value={subCourseCode}
-                  onChange={(e) => setSubCourseCode(e.target.value)}
-                  className={`w-full px-2.5 py-2 font-mono rounded-lg ${PORTAL_ROLE.input}`}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 text-xs">
+              <div>
+                <label
+                  htmlFor="raw-sub-dept"
+                  className={`block font-medium ${PORTAL_ROLE.body} mb-1`}
                 >
-                  {submissionCourseOptions.map((c) => (
-                    <option key={c.id} value={c.code}>
-                      {c.code} — {c.title.slice(0, 22)}
+                  Department
+                </label>
+                <select
+                  id="raw-sub-dept"
+                  value={subDept}
+                  disabled={user.role !== 'admin'}
+                  onChange={(e) => setSubDept(e.target.value)}
+                  className={`w-full px-2.5 py-2 rounded-lg ${PORTAL_ROLE.input} disabled:opacity-75`}
+                >
+                  {departments.map((d) => (
+                    <option key={d.id} value={d.code}>
+                      {d.code}
                     </option>
                   ))}
                 </select>
-              ) : (
+              </div>
+
+              <div>
+                <label
+                  htmlFor="raw-sub-session"
+                  className={`block font-medium ${PORTAL_ROLE.body} mb-1`}
+                >
+                  Session
+                </label>
+                <select
+                  id="raw-sub-session"
+                  value={subSession}
+                  onChange={(e) => setSubSession(e.target.value)}
+                  className={`w-full px-2.5 py-2 rounded-lg ${PORTAL_ROLE.input} tabular-nums`}
+                >
+                  {ACADEMIC_SESSIONS.map((s) => (
+                    <option key={s} value={s}>
+                      {s}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label
+                  htmlFor="raw-sub-sem"
+                  className={`block font-medium ${PORTAL_ROLE.body} mb-1`}
+                >
+                  Semester
+                </label>
+                <select
+                  id="raw-sub-sem"
+                  value={subSemester}
+                  onChange={(e) => setSubSemester(Number(e.target.value))}
+                  className={`w-full px-2.5 py-2 rounded-lg ${PORTAL_ROLE.input} tabular-nums`}
+                >
+                  {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((sem) => (
+                    <option key={sem} value={sem}>
+                      Semester {sem}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label
+                  htmlFor="raw-sub-course"
+                  className={`block font-medium ${PORTAL_ROLE.body} mb-1`}
+                >
+                  Course Code
+                </label>
+                {submissionCourseOptions.length > 0 ? (
+                  <select
+                    id="raw-sub-course"
+                    value={subCourseCode}
+                    onChange={(e) => setSubCourseCode(e.target.value)}
+                    className={`w-full px-2.5 py-2 font-mono rounded-lg ${PORTAL_ROLE.input}`}
+                  >
+                    {submissionCourseOptions.map((c) => (
+                      <option key={c.id} value={c.code}>
+                        {c.code} — {c.title.slice(0, 22)}
+                      </option>
+                    ))}
+                  </select>
+                ) : (
+                  <input
+                    id="raw-sub-course"
+                    type="text"
+                    required
+                    value={subCourseCode}
+                    onChange={(e) => setSubCourseCode(e.target.value.toUpperCase())}
+                    placeholder="CSE-3101"
+                    className={`w-full px-2.5 py-2 font-mono rounded-lg ${PORTAL_ROLE.input}`}
+                  />
+                )}
+              </div>
+
+              <div>
+                <label
+                  htmlFor="raw-sub-id"
+                  className={`block font-medium ${PORTAL_ROLE.body} mb-1`}
+                >
+                  Student ID
+                </label>
                 <input
-                  id="raw-sub-course"
+                  id="raw-sub-id"
                   type="text"
                   required
-                  value={subCourseCode}
-                  onChange={(e) => setSubCourseCode(e.target.value.toUpperCase())}
-                  placeholder="CSE-3101"
-                  className={`w-full px-2.5 py-2 font-mono rounded-lg ${PORTAL_ROLE.input}`}
-                />
-              )}
-            </div>
-
-            <div>
-              <label
-                htmlFor="raw-sub-id"
-                className={`block font-medium ${PORTAL_ROLE.body} mb-1`}
-              >
-                Student ID
-              </label>
-              <input
-                id="raw-sub-id"
-                type="text"
-                required
-                value={subAcademicId}
-                onChange={(e) => setSubAcademicId(e.target.value)}
-                placeholder="e.g. 220101"
-                className={`w-full px-2.5 py-2 font-mono rounded-lg ${PORTAL_ROLE.input} tabular-nums`}
-              />
-            </div>
-
-            <div className="grid grid-cols-2 gap-2">
-              <div>
-                <label
-                  htmlFor="raw-sub-ca"
-                  className={`block font-medium ${PORTAL_ROLE.body} mb-1`}
-                >
-                  CA (40)
-                </label>
-                <input
-                  id="raw-sub-ca"
-                  type="number"
-                  min={0}
-                  max={40}
-                  required
-                  value={subContinuous}
-                  onChange={(e) => setSubContinuous(Number(e.target.value))}
-                  className={`w-full px-2 py-2 font-mono rounded-lg ${PORTAL_ROLE.input} tabular-nums`}
+                  value={subAcademicId}
+                  onChange={(e) => setSubAcademicId(e.target.value)}
+                  placeholder="e.g. 220101"
+                  className={`w-full px-2.5 py-2 font-mono rounded-lg ${PORTAL_ROLE.input} tabular-nums`}
                 />
               </div>
-              <div>
-                <label
-                  htmlFor="raw-sub-final"
-                  className={`block font-medium ${PORTAL_ROLE.body} mb-1`}
-                >
-                  Final (60)
-                </label>
-                <input
-                  id="raw-sub-final"
-                  type="number"
-                  min={0}
-                  max={60}
-                  required
-                  value={subFinal}
-                  onChange={(e) => setSubFinal(Number(e.target.value))}
-                  className={`w-full px-2 py-2 font-mono rounded-lg ${PORTAL_ROLE.input} tabular-nums`}
-                />
+
+              <div className="grid grid-cols-2 gap-2">
+                <div>
+                  <label
+                    htmlFor="raw-sub-ca"
+                    className={`block font-medium ${PORTAL_ROLE.body} mb-1`}
+                  >
+                    CA (40)
+                  </label>
+                  <input
+                    id="raw-sub-ca"
+                    type="number"
+                    min={0}
+                    max={40}
+                    required
+                    value={subContinuous}
+                    onChange={(e) => setSubContinuous(Number(e.target.value))}
+                    className={`w-full px-2 py-2 font-mono rounded-lg ${PORTAL_ROLE.input} tabular-nums`}
+                  />
+                </div>
+                <div>
+                  <label
+                    htmlFor="raw-sub-final"
+                    className={`block font-medium ${PORTAL_ROLE.body} mb-1`}
+                  >
+                    Final (60)
+                  </label>
+                  <input
+                    id="raw-sub-final"
+                    type="number"
+                    min={0}
+                    max={60}
+                    required
+                    value={subFinal}
+                    onChange={(e) => setSubFinal(Number(e.target.value))}
+                    className={`w-full px-2 py-2 font-mono rounded-lg ${PORTAL_ROLE.input} tabular-nums`}
+                  />
+                </div>
               </div>
             </div>
-          </div>
 
-          <div className="flex justify-end gap-2">
-            <button
-              type="button"
-              onClick={() => setShowSubmitForm(false)}
-              className={`${PORTAL_ROLE.btnNeutral} px-3.5 py-1.5 text-xs font-medium rounded-lg cursor-pointer whitespace-nowrap shrink-0`}
-            >
-              Cancel
-            </button>
-            <button
-              type="submit"
-              disabled={submittingRaw}
-              className={`${PORTAL_ROLE.btnPrimary} px-4 py-1.5 text-xs font-semibold rounded-lg disabled:opacity-50 cursor-pointer whitespace-nowrap shrink-0`}
-            >
-              {submittingRaw ? 'Submitting Marks...' : 'Submit to Exam Committee'}
-            </button>
-          </div>
-        </form>
-      )}
-
-      {/* Single-Color KPI Summary Strip */}
-      <div className={`grid grid-cols-2 lg:grid-cols-5 gap-3 p-4 border-b ${PORTAL_ROLE.dividerSubtle} ${PORTAL_ROLE.cardSubtle} border-0`}>
-        <div className={`${PORTAL_ROLE.calloutMetric} rounded-lg px-4 py-3`}>
-          <span className={`block text-[11px] font-medium ${PORTAL_ROLE.secondary}`}>
-            Submitted Entries
-          </span>
-          <span className={`mt-0.5 block font-mono text-xl font-semibold ${PORTAL_ROLE.heading} tabular-nums`}>
-            {kpiStats.total}
-          </span>
-        </div>
-        <div className={`${PORTAL_ROLE.calloutWarning} rounded-lg px-4 py-3`}>
-          <span className={`block text-[11px] font-medium ${PORTAL_ROLE.secondary}`}>
-            Pending Committee Review
-          </span>
-          <span className={`mt-0.5 block font-mono text-xl font-semibold ${PORTAL_ROLE.heading} tabular-nums`}>
-            {kpiStats.submitted}
-          </span>
-        </div>
-        <div className={`${PORTAL_ROLE.calloutTint} rounded-lg px-4 py-3`}>
-          <span className={`block text-[11px] font-medium ${PORTAL_ROLE.secondary}`}>
-            Reviewed &amp; Ready
-          </span>
-          <span className={`mt-0.5 block font-mono text-xl font-semibold ${PORTAL_ROLE.heading} tabular-nums`}>
-            {kpiStats.reviewed}
-          </span>
-        </div>
-        <div className={`${PORTAL_ROLE.calloutUrgent} rounded-lg px-4 py-3`}>
-          <span className={`block text-[11px] font-medium ${PORTAL_ROLE.secondary}`}>
-            Flagged Failing (&lt; 40)
-          </span>
-          <span className={`mt-0.5 block font-mono text-xl font-semibold ${PORTAL_ROLE.heading} tabular-nums`}>
-            {kpiStats.failing}
-          </span>
-        </div>
-        <div className={`${PORTAL_ROLE.calloutHonor} rounded-lg px-4 py-3 col-span-2 lg:col-span-1`}>
-          <span className={`block text-[11px] font-medium ${PORTAL_ROLE.secondary}`}>
-            Finalized / Mean Marks
-          </span>
-          <span className={`mt-0.5 block font-mono text-xl font-semibold ${PORTAL_ROLE.heading} tabular-nums`}>
-            {kpiStats.finalized}{' '}
-            <span className={`text-xs font-normal ${PORTAL_ROLE.secondary}`}>
-              · Avg {kpiStats.avgMarks}
-            </span>
-          </span>
-        </div>
-      </div>
-
-      {/* Multi-Facet Filter & Segmented Status Toolbar */}
-      <div className={`px-6 py-4 border-b ${PORTAL_ROLE.dividerSubtle} space-y-3`}>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 text-xs">
-          <div className="lg:col-span-4 relative">
-            <Search className={`w-3.5 h-3.5 ${PORTAL_ROLE.secondary} absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none`} />
-            <input
-              type="search"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search student ID, name, course, or teacher..."
-              aria-label="Search raw course grades"
-              className={`w-full pl-8 pr-3 py-2 rounded-lg ${PORTAL_ROLE.input}`}
-            />
-          </div>
-
-          <div className="lg:col-span-3">
-            <select
-              value={termFilter}
-              onChange={(e) => {
-                setTermFilter(e.target.value);
-                setCourseFilter('ALL');
-                setTeacherFilter('ALL');
-              }}
-              aria-label="Filter by session and semester"
-              className={`w-full px-3 py-2 rounded-lg ${PORTAL_ROLE.input} tabular-nums`}
-            >
-              <option value="ALL">All Terms ({rawGrades.length})</option>
-              {termOptions.map((opt) => (
-                <option key={opt.key} value={opt.key}>
-                  {opt.label}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div className="lg:col-span-2">
-            <select
-              value={courseFilter}
-              onChange={(e) => setCourseFilter(e.target.value)}
-              aria-label="Filter by course"
-              className={`w-full px-3 py-2 font-mono rounded-lg ${PORTAL_ROLE.input}`}
-            >
-              <option value="ALL">All Courses ({courseOptions.length})</option>
-              {courseOptions.map((c) => (
-                <option key={c.code} value={c.code}>
-                  {c.code}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div className="lg:col-span-2">
-            <select
-              value={teacherFilter}
-              onChange={(e) => setTeacherFilter(e.target.value)}
-              aria-label="Filter by submitting teacher"
-              className={`w-full px-3 py-2 rounded-lg ${PORTAL_ROLE.input}`}
-            >
-              <option value="ALL">All Teachers ({teacherOptions.length})</option>
-              {teacherOptions.map((t) => (
-                <option key={t.email} value={t.email}>
-                  {t.name}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div className="lg:col-span-1">
-            <select
-              value={sortBy}
-              onChange={(e) => setSortBy(e.target.value as SortKey)}
-              aria-label="Sort raw course grades"
-              className={`w-full px-2.5 py-2 rounded-lg ${PORTAL_ROLE.input}`}
-            >
-              <option value="academicId">ID ↑</option>
-              <option value="courseCode">Course</option>
-              <option value="marks_desc">Marks ↓</option>
-              <option value="marks_asc">Marks ↑</option>
-              <option value="newest">Latest</option>
-            </select>
-          </div>
-        </div>
-
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div
-            role="group"
-            aria-label="Filter raw grades by status"
-            className={`${PORTAL_ROLE.tabBar} inline-flex flex-wrap items-center gap-1 p-1 rounded-lg`}
-          >
-            {(
-              [
-                { id: 'all', label: `All (${kpiStats.total})` },
-                { id: 'submitted', label: `Pending Review (${kpiStats.submitted})` },
-                { id: 'reviewed', label: `Reviewed (${kpiStats.reviewed})` },
-                { id: 'finalized', label: `Finalized (${kpiStats.finalized})` },
-                { id: 'failing', label: `Failing < 40 (${kpiStats.failing})` },
-              ] as const
-            ).map((tab) => (
+            <div className="flex justify-end gap-2">
               <button
-                key={tab.id}
                 type="button"
-                onClick={() => setStatusFilter(tab.id)}
-                className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap shrink-0 tabular-nums ${
-                  statusFilter === tab.id
-                    ? PORTAL_ROLE.tabActive
-                    : PORTAL_ROLE.tab
-                }`}
+                onClick={() => setShowSubmitForm(false)}
+                className={`${PORTAL_ROLE.btnNeutral} px-3.5 py-1.5 text-xs font-medium rounded-lg cursor-pointer whitespace-nowrap shrink-0`}
               >
-                {tab.label}
+                Cancel
               </button>
-            ))}
+              <button
+                type="submit"
+                disabled={submittingRaw}
+                className={`${PORTAL_ROLE.btnPrimary} px-4 py-1.5 text-xs font-semibold rounded-lg disabled:opacity-50 cursor-pointer whitespace-nowrap shrink-0`}
+              >
+                {submittingRaw ? 'Submitting Marks...' : 'Submit to Exam Committee'}
+              </button>
+            </div>
+          </motion.form>
+        )}
+      </AnimatePresence>
+
+      {/* Streamlined Filter Category Bar + Compact Facets (Zero Redundant KPI Strip) */}
+      <div className={`px-4 sm:px-6 py-4 border-b ${PORTAL_ROLE.dividerSubtle} space-y-3`}>
+        {/* Row 1: Animated Category Tabs + Mean/Pass Metrics */}
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div
+            ref={statusTabBarRef}
+            role="tablist"
+            aria-label="Filter raw grades by review category"
+            className={`${PORTAL_ROLE.tabBar} flex flex-nowrap items-center overflow-x-auto no-scrollbar sm:flex-wrap gap-1 p-1 rounded-xl max-w-full`}
+          >
+            {statusTabs.map((tab) => {
+              const active = statusFilter === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  ref={(el) => {
+                    statusTabBtnRefs.current[tab.id] = el;
+                  }}
+                  role="tab"
+                  aria-selected={active}
+                  type="button"
+                  onClick={() => setStatusFilter(tab.id)}
+                  className={`relative px-3 py-1.5 text-xs rounded-lg cursor-pointer whitespace-nowrap shrink-0 tabular-nums transition-colors ${
+                    active
+                      ? 'font-semibold text-[var(--color-tab-active)]'
+                      : `${PORTAL_ROLE.tab} hover:!bg-transparent`
+                  }`}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="exam-committee-status-pill"
+                      transition={
+                        shouldReduceMotion
+                          ? { duration: 0 }
+                          : { type: 'spring', stiffness: 460, damping: 34, mass: 0.85 }
+                      }
+                      className="absolute inset-0 rounded-lg bg-[var(--color-surface-raised)] border border-[var(--app-accent-border)] shadow-2xs pointer-events-none"
+                    />
+                  )}
+                  <span className="relative z-10 inline-flex items-center gap-1.5">
+                    <span>{tab.label}</span>
+                    <span
+                      className={`font-mono text-[11px] ${
+                        active ? 'opacity-90' : 'opacity-70'
+                      }`}
+                    >
+                      {tab.count}
+                    </span>
+                  </span>
+                </button>
+              );
+            })}
           </div>
 
-          <div className={`flex items-center gap-3 text-xs ${PORTAL_ROLE.secondary} tabular-nums`}>
-            <span className="inline-flex items-center gap-1.5">
-              <Filter className="w-3.5 h-3.5" />
-              Showing {filteredGrades.length} of {rawGrades.length}
+          <div
+            className={`flex flex-wrap items-center justify-between md:justify-end gap-x-3 gap-y-1 text-xs ${PORTAL_ROLE.secondary} font-mono tabular-nums shrink-0`}
+          >
+            <span>
+              Mean {kpiStats.avgMarks} · {kpiStats.passRate}% Pass
+            </span>
+            <span aria-hidden="true">·</span>
+            <span>
+              {hasActiveFilters
+                ? `${filteredGrades.length} of ${rawGrades.length}`
+                : `${rawGrades.length} total`}
             </span>
             {hasActiveFilters && (
               <button
                 type="button"
                 onClick={resetFilters}
-                className={`inline-flex items-center gap-1 ${PORTAL_ROLE.link} font-medium cursor-pointer whitespace-nowrap shrink-0`}
+                className={`inline-flex items-center gap-1 font-sans ${PORTAL_ROLE.link} font-semibold cursor-pointer whitespace-nowrap shrink-0`}
               >
                 <RotateCcw className="w-3 h-3" />
-                Reset Filters
+                Reset
               </button>
             )}
           </div>
+        </div>
+
+        {/* Row 2: Search & Facet Controls */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[minmax(210px,1.5fr)_minmax(160px,1.15fr)_minmax(125px,0.85fr)_minmax(145px,1fr)_minmax(120px,0.75fr)] gap-2.5 text-xs">
+          <div className="sm:col-span-2 lg:col-span-1 relative">
+            <Search
+              className={`w-3.5 h-3.5 ${PORTAL_ROLE.secondary} absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none`}
+            />
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search ID, student, course, or teacher..."
+              aria-label="Search raw course grades"
+              className={`w-full h-9 pl-8 ${searchQuery ? 'pr-8' : 'pr-3'} rounded-lg ${PORTAL_ROLE.input}`}
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery('')}
+                aria-label="Clear search query"
+                className={`absolute right-2 top-1/2 -translate-y-1/2 p-1 rounded ${PORTAL_ROLE.secondary} hover:opacity-100 cursor-pointer`}
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            )}
+          </div>
+
+          <select
+            value={termFilter}
+            onChange={(e) => {
+              setTermFilter(e.target.value);
+              setCourseFilter('ALL');
+              setTeacherFilter('ALL');
+            }}
+            aria-label="Filter by session and semester"
+            className={`w-full h-9 px-3 rounded-lg ${PORTAL_ROLE.input} tabular-nums`}
+          >
+            <option value="ALL">All Terms ({rawGrades.length})</option>
+            {termOptions.map((opt) => (
+              <option key={opt.key} value={opt.key}>
+                {opt.label}
+              </option>
+            ))}
+          </select>
+
+          <select
+            value={courseFilter}
+            onChange={(e) => setCourseFilter(e.target.value)}
+            aria-label="Filter by course"
+            className={`w-full h-9 px-3 font-mono rounded-lg ${PORTAL_ROLE.input}`}
+          >
+            <option value="ALL">All Courses ({courseOptions.length})</option>
+            {courseOptions.map((c) => (
+              <option key={c.code} value={c.code}>
+                {c.code}
+              </option>
+            ))}
+          </select>
+
+          <select
+            value={teacherFilter}
+            onChange={(e) => setTeacherFilter(e.target.value)}
+            aria-label="Filter by submitting teacher"
+            className={`w-full h-9 px-3 rounded-lg ${PORTAL_ROLE.input}`}
+          >
+            <option value="ALL">All Teachers ({teacherOptions.length})</option>
+            {teacherOptions.map((t) => (
+              <option key={t.email} value={t.email}>
+                {t.name}
+              </option>
+            ))}
+          </select>
+
+          <select
+            value={sortBy}
+            onChange={(e) => setSortBy(e.target.value as SortKey)}
+            aria-label="Sort raw course grades"
+            className={`w-full h-9 px-2.5 rounded-lg ${PORTAL_ROLE.input}`}
+          >
+            <option value="academicId">Sort: ID ↑</option>
+            <option value="courseCode">Sort: Course</option>
+            <option value="marks_desc">Sort: Marks ↓</option>
+            <option value="marks_asc">Sort: Marks ↑</option>
+            <option value="newest">Sort: Latest</option>
+          </select>
         </div>
       </div>
 
       {/* Feedback / Error Banners */}
       {(error || feedback) && (
-        <div className="px-6 pt-4">
+        <div className="px-4 sm:px-6 pt-4">
           {error && (
             <div
               role="alert"
@@ -1033,374 +1100,589 @@ export function ExamCommitteeGradesDashboard({
       )}
 
       {/* Inline Committee Moderation Drawer */}
-      {editingRow && (
-        <form
-          onSubmit={(e) => handleSaveModeration(e, 'reviewed')}
-          className={`${PORTAL_ROLE.calloutWarning} mx-6 mt-4 p-4 rounded-lg space-y-3 text-xs`}
-        >
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <p className={`font-semibold ${PORTAL_ROLE.heading}`}>
-                Scrutiny &amp; Moderation · {editingRow.courseCode} ({editingRow.studentName} ·{' '}
-                {editingRow.academicId})
-              </p>
-              <p className={PORTAL_ROLE.secondary}>
-                Submitted by {editingRow.submittedByName}. Update moderated marks or record an exam committee remark before finalizing.
-              </p>
+      <AnimatePresence initial={false}>
+        {editingRow && (
+          <motion.form
+            key={editingRow.id}
+            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: -6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -4 }}
+            transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
+            onSubmit={(e) => handleSaveModeration(e, 'reviewed')}
+            className={`${PORTAL_ROLE.calloutWarning} mx-4 sm:mx-6 mt-4 p-4 rounded-lg space-y-3 text-xs`}
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <p className={`font-semibold ${PORTAL_ROLE.heading}`}>
+                  Scrutiny &amp; Moderation · {editingRow.courseCode} ({editingRow.studentName} ·{' '}
+                  {editingRow.academicId})
+                </p>
+                <p className={PORTAL_ROLE.secondary}>
+                  Submitted by {editingRow.submittedByName}. Adjust marks or record a committee note before finalizing.
+                </p>
+              </div>
+              <span
+                className={`font-mono font-semibold px-2.5 py-1 rounded ${PORTAL_ROLE.badgeWarning} tabular-nums`}
+              >
+                New Total: {Math.min(100, Number(editCa) + Number(editFinal))}/100 · {editPreview.letter}{' '}
+                ({editPreview.gp.toFixed(2)})
+              </span>
             </div>
-            <span className={`font-mono font-semibold px-2.5 py-1 rounded ${PORTAL_ROLE.badgeWarning} tabular-nums`}>
-              New Total: {Math.min(100, Number(editCa) + Number(editFinal))}/100 · {editPreview.letter}{' '}
-              ({editPreview.gp.toFixed(2)})
-            </span>
-          </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
-            <div className="sm:col-span-2">
-              <label className={`block font-medium ${PORTAL_ROLE.body} mb-1`}>
-                Continuous (40)
-              </label>
-              <input
-                type="number"
-                min={0}
-                max={40}
-                required
-                value={editCa}
-                onChange={(e) => setEditCa(Number(e.target.value))}
-                className={`w-full px-2.5 py-1.5 font-mono tabular-nums ${PORTAL_ROLE.input}`}
-              />
+            <div className="grid grid-cols-2 sm:grid-cols-12 gap-3">
+              <div className="sm:col-span-2">
+                <label className={`block font-medium ${PORTAL_ROLE.body} mb-1`}>
+                  Continuous (40)
+                </label>
+                <input
+                  type="number"
+                  min={0}
+                  max={40}
+                  required
+                  value={editCa}
+                  onChange={(e) => setEditCa(Number(e.target.value))}
+                  className={`w-full px-2.5 py-1.5 font-mono tabular-nums rounded-lg ${PORTAL_ROLE.input}`}
+                />
+              </div>
+              <div className="sm:col-span-2">
+                <label className={`block font-medium ${PORTAL_ROLE.body} mb-1`}>
+                  Final Exam (60)
+                </label>
+                <input
+                  type="number"
+                  min={0}
+                  max={60}
+                  required
+                  value={editFinal}
+                  onChange={(e) => setEditFinal(Number(e.target.value))}
+                  className={`w-full px-2.5 py-1.5 font-mono tabular-nums rounded-lg ${PORTAL_ROLE.input}`}
+                />
+              </div>
+              <div className="col-span-2 sm:col-span-8">
+                <label className={`block font-medium ${PORTAL_ROLE.body} mb-1`}>
+                  Committee Scrutiny Note
+                </label>
+                <input
+                  type="text"
+                  maxLength={300}
+                  value={editNote}
+                  onChange={(e) => setEditNote(e.target.value)}
+                  placeholder="e.g. Script re-totaled; approved for final SGPA sheet"
+                  className={`w-full px-3 py-1.5 rounded-lg ${PORTAL_ROLE.input}`}
+                />
+              </div>
             </div>
-            <div className="sm:col-span-2">
-              <label className={`block font-medium ${PORTAL_ROLE.body} mb-1`}>
-                Final Exam (60)
-              </label>
-              <input
-                type="number"
-                min={0}
-                max={60}
-                required
-                value={editFinal}
-                onChange={(e) => setEditFinal(Number(e.target.value))}
-                className={`w-full px-2.5 py-1.5 font-mono tabular-nums ${PORTAL_ROLE.input}`}
-              />
-            </div>
-            <div className="sm:col-span-8">
-              <label className={`block font-medium ${PORTAL_ROLE.body} mb-1`}>
-                Committee Scrutiny Note
-              </label>
-              <input
-                type="text"
-                maxLength={300}
-                value={editNote}
-                onChange={(e) => setEditNote(e.target.value)}
-                placeholder="e.g. Script re-totaled; approved for final SGPA sheet"
-                className={`w-full px-3 py-1.5 ${PORTAL_ROLE.input}`}
-              />
-            </div>
-          </div>
 
-          <div className="flex flex-wrap items-center justify-end gap-2">
-            <button
-              type="button"
-              onClick={() => setEditingRow(null)}
-              className={`px-3 py-1.5 rounded-lg cursor-pointer whitespace-nowrap shrink-0 ${PORTAL_ROLE.btnNeutral}`}
-            >
-              Cancel
-            </button>
-            <button
-              type="button"
-              disabled={savingEdit}
-              onClick={(e) => handleSaveModeration(e, 'submitted')}
-              className={`px-3 py-1.5 rounded-lg cursor-pointer whitespace-nowrap shrink-0 disabled:opacity-50 ${PORTAL_ROLE.btnOutline}`}
-            >
-              Flag Needs Recheck
-            </button>
-            <button
-              type="submit"
-              disabled={savingEdit}
-              className={`px-4 py-1.5 rounded-lg disabled:opacity-50 cursor-pointer whitespace-nowrap shrink-0 ${PORTAL_ROLE.btnPrimary}`}
-            >
-              {savingEdit ? 'Saving...' : 'Approve & Mark Reviewed'}
-            </button>
-          </div>
-        </form>
-      )}
-
-      {/* Selection / Consolidation Action Bar */}
-      {selectedRecords.length > 0 && canReviewAny && (
-        <div className={`mx-6 mt-4 p-4 rounded-lg ${PORTAL_ROLE.calloutHonor} flex flex-wrap items-center justify-between gap-3 text-xs`}>
-          <div className="space-y-0.5">
-            <p className={`font-semibold ${PORTAL_ROLE.heading} tabular-nums`}>
-              {selectedRecords.length} raw course grade(s) selected
-              {consolidationTarget
-                ? ` · ${consolidationTarget.studentName} (${consolidationTarget.academicId}) · ${consolidationTarget.session} Sem ${consolidationTarget.semester}`
-                : ' · Select courses from a single student & semester to consolidate'}
-            </p>
-            {consolidationTarget && (
-              <p className={`font-mono text-[11px] ${PORTAL_ROLE.secondary} tabular-nums`}>
-                Projected Semester GPA: {consolidationTarget.projectedSgpa.toFixed(2)} (
-                {consolidationTarget.totalCredits} Credits)
-              </p>
-            )}
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              disabled={batchBusy}
-              onClick={handleBatchMarkReviewed}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg disabled:opacity-50 cursor-pointer whitespace-nowrap shrink-0 ${PORTAL_ROLE.btnNeutral}`}
-            >
-              <CheckCircle2 className={`w-3.5 h-3.5 ${PORTAL_ROLE.iconBrand}`} />
-              Mark Selected Reviewed
-            </button>
-
-            {consolidationTarget && onLoadStudentGradesToGradebook && (
+            <div className="flex flex-wrap items-center justify-end gap-2">
               <button
                 type="button"
-                onClick={() =>
-                  onLoadStudentGradesToGradebook({
-                    academicId: consolidationTarget.academicId,
-                    semester: consolidationTarget.semester,
-                    rows: consolidationTarget.records.map((r) => ({
-                      code: r.courseCode,
-                      title: r.courseTitle,
-                      credits: r.credits,
-                      marks: r.totalMarks,
-                    })),
-                  })
-                }
+                onClick={() => setEditingRow(null)}
                 className={`px-3 py-1.5 rounded-lg cursor-pointer whitespace-nowrap shrink-0 ${PORTAL_ROLE.btnNeutral}`}
               >
-                Load into Gradebook
+                Cancel
               </button>
-            )}
+              <button
+                type="button"
+                disabled={savingEdit}
+                onClick={(e) => handleSaveModeration(e, 'submitted')}
+                className={`px-3 py-1.5 rounded-lg cursor-pointer whitespace-nowrap shrink-0 disabled:opacity-50 ${PORTAL_ROLE.btnOutline}`}
+              >
+                Flag Needs Recheck
+              </button>
+              <button
+                type="submit"
+                disabled={savingEdit}
+                className={`px-4 py-1.5 rounded-lg disabled:opacity-50 cursor-pointer whitespace-nowrap shrink-0 ${PORTAL_ROLE.btnPrimary}`}
+              >
+                {savingEdit ? 'Saving...' : 'Approve & Mark Reviewed'}
+              </button>
+            </div>
+          </motion.form>
+        )}
+      </AnimatePresence>
 
-            {consolidationTarget && (
-              <>
+      {/* Selection / Consolidation Action Bar */}
+      <AnimatePresence initial={false}>
+        {selectedRecords.length > 0 && canReviewAny && (
+          <motion.div
+            key="consolidation-bar"
+            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: -6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -4 }}
+            transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
+            className={`mx-4 sm:mx-6 mt-4 p-4 rounded-lg ${PORTAL_ROLE.calloutHonor} flex flex-col xl:flex-row xl:items-center justify-between gap-3 text-xs`}
+          >
+            <div className="space-y-0.5 min-w-0">
+              <div className="flex flex-wrap items-center gap-2">
+                <p className={`font-semibold ${PORTAL_ROLE.heading} tabular-nums`}>
+                  {selectedRecords.length} selected
+                  {consolidationTarget
+                    ? ` · ${consolidationTarget.studentName} (${consolidationTarget.academicId}) · ${consolidationTarget.session} Sem ${consolidationTarget.semester}`
+                    : ' · Select courses from one student & semester to finalize'}
+                </p>
                 <button
                   type="button"
-                  disabled={batchBusy}
-                  onClick={() => handleConsolidateSelected('chairman')}
-                  className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg disabled:opacity-50 cursor-pointer whitespace-nowrap shrink-0 ${PORTAL_ROLE.btnPrimary}`}
+                  onClick={() => setSelectedIds([])}
+                  className={`font-medium underline cursor-pointer ${PORTAL_ROLE.secondary}`}
                 >
-                  <Send className="w-3.5 h-3.5" />
-                  Finalize &amp; Forward to Chairman
+                  Clear
                 </button>
+              </div>
+              {consolidationTarget && (
+                <p className={`font-mono text-[11px] ${PORTAL_ROLE.secondary} tabular-nums`}>
+                  Projected SGPA: {consolidationTarget.projectedSgpa.toFixed(2)} (
+                  {consolidationTarget.totalCredits} Credits)
+                </p>
+              )}
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
+              <button
+                type="button"
+                disabled={batchBusy}
+                onClick={handleBatchMarkReviewed}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg disabled:opacity-50 cursor-pointer whitespace-nowrap shrink-0 ${PORTAL_ROLE.btnNeutral}`}
+              >
+                <CheckCircle2 className={`w-3.5 h-3.5 ${PORTAL_ROLE.iconBrand}`} />
+                Mark Reviewed
+              </button>
+
+              {consolidationTarget && onLoadStudentGradesToGradebook && (
                 <button
                   type="button"
-                  disabled={batchBusy}
-                  onClick={() => handleConsolidateSelected('admin')}
-                  className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg disabled:opacity-50 cursor-pointer whitespace-nowrap shrink-0 ${PORTAL_ROLE.btnOutline}`}
+                  onClick={() =>
+                    onLoadStudentGradesToGradebook({
+                      academicId: consolidationTarget.academicId,
+                      semester: consolidationTarget.semester,
+                      rows: consolidationTarget.records.map((r) => ({
+                        code: r.courseCode,
+                        title: r.courseTitle,
+                        credits: r.credits,
+                        marks: r.totalMarks,
+                      })),
+                    })
+                  }
+                  className={`px-3 py-1.5 rounded-lg cursor-pointer whitespace-nowrap shrink-0 ${PORTAL_ROLE.btnNeutral}`}
                 >
-                  <Send className="w-3.5 h-3.5" />
-                  Forward to Admin Office
+                  Load to Gradebook
                 </button>
-                {(user.role === 'chairman' || user.role === 'admin') && (
+              )}
+
+              {consolidationTarget && (
+                <>
                   <button
                     type="button"
                     disabled={batchBusy}
-                    onClick={() => handleConsolidateSelected('publish')}
-                    className={`px-3.5 py-1.5 rounded-lg disabled:opacity-50 cursor-pointer whitespace-nowrap shrink-0 ${PORTAL_ROLE.btnPrimary}`}
+                    onClick={() => handleConsolidateSelected('chairman')}
+                    className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg disabled:opacity-50 cursor-pointer whitespace-nowrap shrink-0 ${PORTAL_ROLE.btnPrimary}`}
                   >
-                    Finalize &amp; Publish
+                    <Send className="w-3.5 h-3.5" />
+                    Forward to Chairman
                   </button>
-                )}
-              </>
-            )}
-          </div>
-        </div>
-      )}
-
-      {/* High-Density Tabular Grade Ledger */}
-      <div className="p-6">
-        {loading ? (
-          <PortalRecordsSkeleton rows={4} />
-        ) : filteredGrades.length === 0 ? (
-          <div className={`py-10 px-4 text-center rounded-lg border border-dashed ${PORTAL_ROLE.cardSubtle} space-y-2.5`}>
-            <p className={`text-sm font-medium ${PORTAL_ROLE.heading}`}>
-              {rawGrades.length === 0
-                ? 'No raw course grades have been submitted by teachers yet.'
-                : 'No raw course grades match the active filter criteria.'}
-            </p>
-            <p className={`text-xs ${PORTAL_ROLE.secondary} max-w-md mx-auto`}>
-              {rawGrades.length === 0
-                ? 'Course teachers can record continuous and final exam marks via the "Submit Raw Course Marks" button above.'
-                : 'Try clearing the search box or switching term, course, or status filters.'}
-            </p>
-            <div className="pt-1 flex justify-center gap-2">
-              {hasActiveFilters ? (
-                <button
-                  type="button"
-                  onClick={resetFilters}
-                  className={`px-4 py-2 text-xs rounded-lg cursor-pointer whitespace-nowrap shrink-0 ${PORTAL_ROLE.btnPrimary}`}
-                >
-                  Reset All Filters
-                </button>
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => setShowSubmitForm(true)}
-                  className={`px-4 py-2 text-xs rounded-lg cursor-pointer whitespace-nowrap shrink-0 ${PORTAL_ROLE.btnPrimary}`}
-                >
-                  Submit First Course Grade
-                </button>
+                  <button
+                    type="button"
+                    disabled={batchBusy}
+                    onClick={() => handleConsolidateSelected('admin')}
+                    className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg disabled:opacity-50 cursor-pointer whitespace-nowrap shrink-0 ${PORTAL_ROLE.btnOutline}`}
+                  >
+                    <Send className="w-3.5 h-3.5" />
+                    Forward to Admin
+                  </button>
+                  {(user.role === 'chairman' || user.role === 'admin') && (
+                    <button
+                      type="button"
+                      disabled={batchBusy}
+                      onClick={() => handleConsolidateSelected('publish')}
+                      className={`px-3.5 py-1.5 rounded-lg disabled:opacity-50 cursor-pointer whitespace-nowrap shrink-0 ${PORTAL_ROLE.btnPrimary}`}
+                    >
+                      Finalize &amp; Publish
+                    </button>
+                  )}
+                </>
               )}
             </div>
-          </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Dual-Adaptive Data Ledger (Desktop Table + Mobile Scrutiny Cards) */}
+      <div className="p-4 sm:p-6">
+        {loading ? (
+          <PortalRecordsSkeleton rows={4} />
         ) : (
-          <div className={`rounded-lg border ${PORTAL_ROLE.divider} overflow-x-auto`}>
-            <table className="w-full min-w-[920px] text-left border-collapse text-xs">
-              <thead>
-                <tr className={`${PORTAL_ROLE.tableHead} border-b ${PORTAL_ROLE.divider} text-[11px] font-medium`}>
-                  {canReviewAny && (
-                    <th className="px-3 py-2.5 w-9">
-                      <input
-                        type="checkbox"
-                        aria-label="Select all reviewable raw grades"
-                        checked={
-                          selectableFiltered.length > 0 &&
-                          selectableFiltered.every((g) => selectedIds.includes(g.id))
-                        }
-                        onChange={toggleSelectAllVisible}
-                        className="rounded border-[var(--app-border-strong)] accent-[var(--app-accent)] focus:ring-[var(--app-accent)] cursor-pointer"
-                      />
-                    </th>
-                  )}
-                  <th className="px-3 py-2.5">Student</th>
-                  <th className="px-3 py-2.5">Course &amp; Term</th>
-                  <th className="px-3 py-2.5 text-right">CA / Final</th>
-                  <th className="px-3 py-2.5 text-right">Total · Grade</th>
-                  <th className="px-3 py-2.5">Submitted By</th>
-                  <th className="px-3 py-2.5">Status</th>
-                  <th className="px-3 py-2.5 text-right">Actions</th>
-                </tr>
-              </thead>
-              <tbody className={`divide-y ${PORTAL_ROLE.divider}`}>
-                {filteredGrades.map((g) => {
-                  const isFailing = g.totalMarks < 40 || g.gradePoint === 0;
-                  const reviewable = canReviewRow(g);
-                  const checked = selectedIds.includes(g.id);
-                  return (
-                    <tr
-                      key={g.id}
-                      className={`transition-colors ${
-                        checked ? PORTAL_ROLE.rowSelected : PORTAL_ROLE.row
-                      }`}
-                    >
-                      {canReviewAny && (
-                        <td className="px-3 py-2.5 align-top">
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={listTransitionKey}
+              initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -4 }}
+              transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
+            >
+              {filteredGrades.length === 0 ? (
+                <div
+                  className={`py-10 px-4 text-center rounded-lg border border-dashed ${PORTAL_ROLE.cardSubtle} space-y-2.5`}
+                >
+                  <p className={`text-sm font-medium ${PORTAL_ROLE.heading}`}>
+                    {rawGrades.length === 0
+                      ? 'No raw course grades have been submitted by teachers yet.'
+                      : 'No raw course grades match the active filter criteria.'}
+                  </p>
+                  <p className={`text-xs ${PORTAL_ROLE.secondary} max-w-md mx-auto`}>
+                    {rawGrades.length === 0
+                      ? 'Course teachers can record continuous and final exam marks via the "Submit Raw Marks" button above.'
+                      : 'Try clearing the search box or switching category, term, or course filters.'}
+                  </p>
+                  <div className="pt-1 flex justify-center gap-2">
+                    {hasActiveFilters ? (
+                      <button
+                        type="button"
+                        onClick={resetFilters}
+                        className={`px-4 py-2 text-xs rounded-lg cursor-pointer whitespace-nowrap shrink-0 ${PORTAL_ROLE.btnPrimary}`}
+                      >
+                        Reset All Filters
+                      </button>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => setShowSubmitForm(true)}
+                        className={`px-4 py-2 text-xs rounded-lg cursor-pointer whitespace-nowrap shrink-0 ${PORTAL_ROLE.btnPrimary}`}
+                      >
+                        Submit First Course Grade
+                      </button>
+                    )}
+                  </div>
+                </div>
+              ) : (
+                <>
+                  {/* Desktop High-Density Table (lg and up — zero horizontal overflow) */}
+                  <div className={`hidden lg:block rounded-lg border ${PORTAL_ROLE.divider} overflow-hidden`}>
+                    <table className="w-full text-left border-collapse text-xs">
+                      <thead>
+                        <tr
+                          className={`${PORTAL_ROLE.tableHead} border-b ${PORTAL_ROLE.divider} text-[11px] font-medium`}
+                        >
+                          {canReviewAny && (
+                            <th className="px-3 py-2.5 w-9">
+                              <input
+                                type="checkbox"
+                                aria-label="Select all reviewable raw grades"
+                                checked={
+                                  selectableFiltered.length > 0 &&
+                                  selectableFiltered.every((g) => selectedIds.includes(g.id))
+                                }
+                                onChange={toggleSelectAllVisible}
+                                className="rounded border-[var(--app-border-strong)] accent-[var(--app-accent)] focus:ring-[var(--app-accent)] cursor-pointer"
+                              />
+                            </th>
+                          )}
+                          <th className="px-3 py-2.5">Student</th>
+                          <th className="px-3 py-2.5">Course</th>
+                          <th className="px-3 py-2.5 text-right">CA / Final</th>
+                          <th className="px-3 py-2.5 text-right">Total · Grade</th>
+                          <th className="px-3 py-2.5">Submitted By</th>
+                          <th className="px-3 py-2.5">Status</th>
+                          <th className="px-3 py-2.5 text-right">Actions</th>
+                        </tr>
+                      </thead>
+                      <tbody className={`divide-y ${PORTAL_ROLE.divider}`}>
+                        {filteredGrades.map((g) => {
+                          const isFailing = g.totalMarks < 40 || g.gradePoint === 0;
+                          const reviewable = canReviewRow(g);
+                          const checked = selectedIds.includes(g.id);
+                          return (
+                            <tr
+                              key={g.id}
+                              className={`transition-colors ${
+                                checked ? PORTAL_ROLE.rowSelected : PORTAL_ROLE.row
+                              }`}
+                            >
+                              {canReviewAny && (
+                                <td className="px-3 py-2.5 align-top">
+                                  <input
+                                    type="checkbox"
+                                    disabled={!reviewable}
+                                    checked={checked}
+                                    onChange={() => toggleRowSelection(g.id)}
+                                    aria-label={`Select ${g.courseCode} for ${g.academicId}`}
+                                    className="mt-0.5 rounded border-[var(--app-border-strong)] accent-[var(--app-accent)] focus:ring-[var(--app-accent)] cursor-pointer disabled:opacity-30"
+                                  />
+                                </td>
+                              )}
+                              <td className="px-3 py-2.5 align-top">
+                                <p className={`font-mono font-semibold ${PORTAL_ROLE.heading} tabular-nums`}>
+                                  {g.academicId}
+                                </p>
+                                <p className={PORTAL_ROLE.body}>{g.studentName}</p>
+                              </td>
+                              <td className="px-3 py-2.5 align-top">
+                                <p className={`font-mono font-semibold ${PORTAL_ROLE.heading} tabular-nums`}>
+                                  {g.courseCode}
+                                  {termFilter === 'ALL' && (
+                                    <span className={`font-normal ${PORTAL_ROLE.secondary}`}>
+                                      {' '}
+                                      · {g.departmentCode} · {g.session} · S{g.semester}
+                                    </span>
+                                  )}
+                                </p>
+                                <p
+                                  className={`${PORTAL_ROLE.body} truncate max-w-[230px]`}
+                                  title={g.courseTitle}
+                                >
+                                  {g.courseTitle} ({g.credits} Cr)
+                                </p>
+                                {g.committeeNote && (
+                                  <p className={`text-[11px] ${PORTAL_ROLE.secondary} mt-0.5`}>
+                                    Note: {g.committeeNote}
+                                  </p>
+                                )}
+                              </td>
+                              <td
+                                className={`px-3 py-2.5 text-right align-top font-mono ${PORTAL_ROLE.body} tabular-nums whitespace-nowrap`}
+                              >
+                                {g.continuousMarks}/40 + {g.finalExamMarks}/60
+                              </td>
+                              <td className="px-3 py-2.5 text-right align-top font-mono tabular-nums whitespace-nowrap">
+                                <span className={`font-semibold ${PORTAL_ROLE.heading}`}>
+                                  {g.totalMarks}/100 · {g.letterGrade} ({g.gradePoint.toFixed(2)})
+                                </span>
+                                {isFailing && (
+                                  <span
+                                    className={`block mt-1 inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold ${PORTAL_ROLE.badgeDanger}`}
+                                  >
+                                    Below Pass Threshold
+                                  </span>
+                                )}
+                              </td>
+                              <td className="px-3 py-2.5 align-top">
+                                <p className={`${PORTAL_ROLE.body} font-medium`}>{g.submittedByName}</p>
+                                <p className={`font-mono text-[11px] ${PORTAL_ROLE.secondary} tabular-nums`}>
+                                  {g.submittedAt.slice(0, 10)}
+                                </p>
+                              </td>
+                              <td className="px-3 py-2.5 align-top whitespace-nowrap">
+                                <span
+                                  className={`inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold ${
+                                    g.status === 'finalized'
+                                      ? PORTAL_ROLE.badgeHonor
+                                      : g.status === 'reviewed'
+                                      ? PORTAL_ROLE.badgeTint
+                                      : PORTAL_ROLE.badgeWarning
+                                  }`}
+                                >
+                                  {g.status === 'finalized'
+                                    ? 'Finalized'
+                                    : g.status === 'reviewed'
+                                    ? 'Reviewed'
+                                    : 'Pending Review'}
+                                </span>
+                                {g.reviewedBy && g.status !== 'submitted' && (
+                                  <span
+                                    className={`block text-[11px] ${PORTAL_ROLE.secondary} truncate max-w-[140px] mt-0.5`}
+                                  >
+                                    by {g.reviewedBy}
+                                  </span>
+                                )}
+                              </td>
+                              <td className="px-3 py-2.5 text-right align-top whitespace-nowrap">
+                                <div className="inline-flex items-center gap-1.5">
+                                  {reviewable && (
+                                    <>
+                                      <button
+                                        type="button"
+                                        disabled={busyRowId === g.id}
+                                        onClick={() =>
+                                          handleQuickReview(
+                                            g,
+                                            g.status === 'reviewed' ? 'submitted' : 'reviewed'
+                                          )
+                                        }
+                                        className={`px-2.5 py-1 rounded-md disabled:opacity-50 cursor-pointer whitespace-nowrap shrink-0 ${PORTAL_ROLE.btnOutline}`}
+                                      >
+                                        {g.status === 'reviewed' ? 'Unverify' : 'Verify'}
+                                      </button>
+                                      <button
+                                        type="button"
+                                        onClick={() => openModerationEditor(g)}
+                                        title="Moderate marks or add note"
+                                        className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md cursor-pointer whitespace-nowrap shrink-0 ${PORTAL_ROLE.btnNeutral}`}
+                                      >
+                                        <SlidersHorizontal className="w-3 h-3" />
+                                        Adjust
+                                      </button>
+                                    </>
+                                  )}
+                                  {!reviewable && g.status === 'finalized' && (
+                                    <span className={`text-[11px] ${PORTAL_ROLE.secondary}`}>Locked</span>
+                                  )}
+                                </div>
+                              </td>
+                            </tr>
+                          );
+                        })}
+                      </tbody>
+                    </table>
+                  </div>
+
+                  {/* Mobile & Tablet Scrutiny Cards (< lg — zero horizontal scrolling) */}
+                  <div className="lg:hidden space-y-2.5">
+                    {canReviewAny && selectableFiltered.length > 0 && (
+                      <div
+                        className={`flex items-center justify-between px-3 py-2 rounded-lg border ${PORTAL_ROLE.divider} ${PORTAL_ROLE.tableHead} text-xs`}
+                      >
+                        <label className="inline-flex items-center gap-2 font-medium cursor-pointer">
                           <input
                             type="checkbox"
-                            disabled={!reviewable}
-                            checked={checked}
-                            onChange={() => toggleRowSelection(g.id)}
-                            aria-label={`Select ${g.courseCode} for ${g.academicId}`}
-                            className="mt-0.5 rounded border-[var(--app-border-strong)] accent-[var(--app-accent)] focus:ring-[var(--app-accent)] cursor-pointer disabled:opacity-30"
+                            checked={selectableFiltered.every((g) => selectedIds.includes(g.id))}
+                            onChange={toggleSelectAllVisible}
+                            className="rounded border-[var(--app-border-strong)] accent-[var(--app-accent)] cursor-pointer"
                           />
-                        </td>
-                      )}
-                      <td className="px-3 py-2.5 align-top">
-                        <p className={`font-mono font-semibold ${PORTAL_ROLE.heading} tabular-nums`}>
-                          {g.academicId}
-                        </p>
-                        <p className={PORTAL_ROLE.body}>{g.studentName}</p>
-                      </td>
-                      <td className="px-3 py-2.5 align-top">
-                        <p className={`font-mono font-semibold ${PORTAL_ROLE.heading} tabular-nums`}>
-                          {g.courseCode} · {g.departmentCode} · {g.session} · Sem {g.semester}
-                        </p>
-                        <p
-                          className={`${PORTAL_ROLE.body} truncate max-w-[260px]`}
-                          title={g.courseTitle}
-                        >
-                          {g.courseTitle} ({g.credits} Cr)
-                        </p>
-                        {g.committeeNote && (
-                          <p className={`text-[11px] ${PORTAL_ROLE.secondary} mt-0.5`}>
-                            Note: {g.committeeNote}
-                          </p>
-                        )}
-                      </td>
-                      <td className={`px-3 py-2.5 text-right align-top font-mono ${PORTAL_ROLE.body} tabular-nums whitespace-nowrap`}>
-                        {g.continuousMarks}/40 + {g.finalExamMarks}/60
-                      </td>
-                      <td className="px-3 py-2.5 text-right align-top font-mono tabular-nums whitespace-nowrap">
-                        <span className={`font-semibold ${PORTAL_ROLE.heading}`}>
-                          {g.totalMarks}/100 · {g.letterGrade} ({g.gradePoint.toFixed(2)})
-                        </span>
-                        {isFailing && (
-                          <span className={`block mt-1 inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold ${PORTAL_ROLE.badgeDanger}`}>
-                            Below Pass Threshold
+                          <span>Select all reviewable ({selectableFiltered.length})</span>
+                        </label>
+                        {selectedRecords.length > 0 && (
+                          <span className="font-mono text-[11px] font-semibold tabular-nums">
+                            {selectedRecords.length} selected
                           </span>
                         )}
-                      </td>
-                      <td className="px-3 py-2.5 align-top">
-                        <p className={`${PORTAL_ROLE.body} font-medium`}>{g.submittedByName}</p>
-                        <p className={`font-mono text-[11px] ${PORTAL_ROLE.secondary} tabular-nums`}>
-                          {g.submittedAt.slice(0, 10)}
-                        </p>
-                      </td>
-                      <td className="px-3 py-2.5 align-top whitespace-nowrap">
-                        <span
-                          className={`inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold ${
-                            g.status === 'finalized'
-                              ? PORTAL_ROLE.badgeHonor
-                              : g.status === 'reviewed'
-                              ? PORTAL_ROLE.badgeTint
-                              : PORTAL_ROLE.badgeWarning
-                          }`}
-                        >
-                          {g.status === 'finalized'
-                            ? 'Finalized'
-                            : g.status === 'reviewed'
-                            ? 'Reviewed'
-                            : 'Pending Review'}
-                        </span>
-                        {g.reviewedBy && g.status !== 'submitted' && (
-                          <span className={`block text-[11px] ${PORTAL_ROLE.secondary} truncate max-w-[140px] mt-0.5`}>
-                            by {g.reviewedBy}
-                          </span>
-                        )}
-                      </td>
-                      <td className="px-3 py-2.5 text-right align-top whitespace-nowrap">
-                        <div className="inline-flex items-center gap-1.5">
-                          {reviewable && (
-                            <>
-                              <button
-                                type="button"
-                                disabled={busyRowId === g.id}
-                                onClick={() =>
-                                  handleQuickReview(
-                                    g,
-                                    g.status === 'reviewed' ? 'submitted' : 'reviewed'
+                      </div>
+                    )}
+
+                    <div className={`rounded-lg border ${PORTAL_ROLE.divider} divide-y ${PORTAL_ROLE.divider} overflow-hidden`}>
+                      {filteredGrades.map((g) => {
+                        const isFailing = g.totalMarks < 40 || g.gradePoint === 0;
+                        const reviewable = canReviewRow(g);
+                        const checked = selectedIds.includes(g.id);
+                        return (
+                          <div
+                            key={g.id}
+                            className={`p-3.5 space-y-2.5 text-xs transition-colors ${
+                              checked ? PORTAL_ROLE.rowSelected : PORTAL_ROLE.row
+                            }`}
+                          >
+                            {/* Top Line: Checkbox + Student ID & Name (left) | Status (right) */}
+                            <div className="flex items-start justify-between gap-2">
+                              <div className="flex items-start gap-2.5 min-w-0">
+                                {canReviewAny && (
+                                  <input
+                                    type="checkbox"
+                                    disabled={!reviewable}
+                                    checked={checked}
+                                    onChange={() => toggleRowSelection(g.id)}
+                                    aria-label={`Select ${g.courseCode} for ${g.academicId}`}
+                                    className="mt-0.5 rounded border-[var(--app-border-strong)] accent-[var(--app-accent)] cursor-pointer disabled:opacity-30 shrink-0"
+                                  />
+                                )}
+                                <div className="min-w-0">
+                                  <p className={`font-mono font-semibold ${PORTAL_ROLE.heading} tabular-nums`}>
+                                    {g.academicId}{' '}
+                                    <span className={`font-sans font-medium ${PORTAL_ROLE.body}`}>
+                                      · {g.studentName}
+                                    </span>
+                                  </p>
+                                  <p className={`font-mono text-[11px] ${PORTAL_ROLE.heading} mt-0.5 tabular-nums`}>
+                                    {g.courseCode} — {g.courseTitle} ({g.credits} Cr)
+                                    {termFilter === 'ALL' && (
+                                      <span className={`font-normal ${PORTAL_ROLE.secondary}`}>
+                                        {' '}
+                                        · {g.departmentCode} {g.session} S{g.semester}
+                                      </span>
+                                    )}
+                                  </p>
+                                </div>
+                              </div>
+
+                              <span
+                                className={`inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold shrink-0 whitespace-nowrap ${
+                                  g.status === 'finalized'
+                                    ? PORTAL_ROLE.badgeHonor
+                                    : g.status === 'reviewed'
+                                    ? PORTAL_ROLE.badgeTint
+                                    : PORTAL_ROLE.badgeWarning
+                                }`}
+                              >
+                                {g.status === 'finalized'
+                                  ? 'Finalized'
+                                  : g.status === 'reviewed'
+                                  ? 'Reviewed'
+                                  : 'Pending'}
+                              </span>
+                            </div>
+
+                            {/* Marks Summary Strip */}
+                            <div
+                              className={`${PORTAL_ROLE.cardSubtle} rounded-md px-3 py-2 flex flex-wrap items-center justify-between gap-2 font-mono tabular-nums`}
+                            >
+                              <span className={PORTAL_ROLE.body}>
+                                CA {g.continuousMarks}/40 + Final {g.finalExamMarks}/60
+                              </span>
+                              <div className="flex items-center gap-2">
+                                {isFailing && (
+                                  <span
+                                    className={`px-1.5 py-0.5 rounded text-[10px] font-semibold ${PORTAL_ROLE.badgeDanger}`}
+                                  >
+                                    Below Pass
+                                  </span>
+                                )}
+                                <span className={`font-semibold ${PORTAL_ROLE.heading}`}>
+                                  {g.totalMarks}/100 · {g.letterGrade} ({g.gradePoint.toFixed(2)})
+                                </span>
+                              </div>
+                            </div>
+
+                            {g.committeeNote && (
+                              <p className={`text-[11px] ${PORTAL_ROLE.secondary}`}>
+                                Note: {g.committeeNote}
+                              </p>
+                            )}
+
+                            {/* Footer Line: Submitted By & Actions */}
+                            <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+                              <span className={`text-[11px] ${PORTAL_ROLE.secondary} tabular-nums`}>
+                                By {g.submittedByName} · {g.submittedAt.slice(0, 10)}
+                              </span>
+
+                              <div className="flex items-center gap-1.5 shrink-0">
+                                {reviewable ? (
+                                  <>
+                                    <button
+                                      type="button"
+                                      disabled={busyRowId === g.id}
+                                      onClick={() =>
+                                        handleQuickReview(
+                                          g,
+                                          g.status === 'reviewed' ? 'submitted' : 'reviewed'
+                                        )
+                                      }
+                                      className={`px-3 py-1.5 rounded-md disabled:opacity-50 cursor-pointer whitespace-nowrap shrink-0 ${PORTAL_ROLE.btnOutline}`}
+                                    >
+                                      {g.status === 'reviewed' ? 'Unverify' : 'Verify'}
+                                    </button>
+                                    <button
+                                      type="button"
+                                      onClick={() => openModerationEditor(g)}
+                                      className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-md cursor-pointer whitespace-nowrap shrink-0 ${PORTAL_ROLE.btnNeutral}`}
+                                    >
+                                      <SlidersHorizontal className="w-3 h-3" />
+                                      Adjust
+                                    </button>
+                                  </>
+                                ) : (
+                                  g.status === 'finalized' && (
+                                    <span className={`text-[11px] ${PORTAL_ROLE.secondary}`}>
+                                      Locked
+                                    </span>
                                   )
-                                }
-                                className={`px-2.5 py-1 rounded-md disabled:opacity-50 cursor-pointer whitespace-nowrap shrink-0 ${PORTAL_ROLE.btnOutline}`}
-                              >
-                                {g.status === 'reviewed' ? 'Unverify' : 'Verify'}
-                              </button>
-                              <button
-                                type="button"
-                                onClick={() => openModerationEditor(g)}
-                                title="Moderate marks or add note"
-                                className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md cursor-pointer whitespace-nowrap shrink-0 ${PORTAL_ROLE.btnNeutral}`}
-                              >
-                                <SlidersHorizontal className="w-3 h-3" />
-                                Adjust
-                              </button>
-                            </>
-                          )}
-                          {!reviewable && g.status === 'finalized' && (
-                            <span className={`text-[11px] ${PORTAL_ROLE.secondary}`}>Locked</span>
-                          )}
-                        </div>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
+                                )}
+                              </div>
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </>
+              )}
+            </motion.div>
+          </AnimatePresence>
         )}
       </div>
     </section>
