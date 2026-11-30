@@ -349,13 +349,10 @@ export function PortalAuthGateway({
           </div>
 
           {requestedTabLabel && (
-            <div className={`rounded-lg px-4 py-2.5 flex items-center justify-between gap-3 text-xs ${PORTAL_ROLE.calloutWarning}`}>
+            <div className={`rounded-lg px-4 py-2.5 text-xs ${PORTAL_ROLE.calloutWarning}`}>
               <span className={PORTAL_ROLE.body}>
                 Sign in with your institutional account to open{' '}
                 <strong className={PORTAL_ROLE.heading}>{requestedTabLabel}</strong>.
-              </span>
-              <span className={`font-mono text-[11px] shrink-0 px-2 py-0.5 rounded font-semibold ${PORTAL_ROLE.badgeWarning}`}>
-                ?tab={requestedTab}
               </span>
             </div>
           )}

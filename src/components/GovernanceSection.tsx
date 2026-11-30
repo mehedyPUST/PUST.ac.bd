@@ -75,7 +75,7 @@ const GOVERNANCE_TABS: Array<{
 
 export function GovernanceSection({ route }: GovernanceSectionProps) {
   const { profile, loadingData, dataError, retryLoad } = usePust();
-  const [showActPreview, setShowActPreview] = useState(true);
+  const [showActPreview, setShowActPreview] = useState(false);
   const [expandedPreview, setExpandedPreview] = useState(false);
 
   if (loadingData && !profile) {

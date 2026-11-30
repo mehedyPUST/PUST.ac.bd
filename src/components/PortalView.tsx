@@ -4,7 +4,6 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import {
-  BadgeCheck,
   Bell,
   ChevronLeft,
   Home,
@@ -511,40 +510,20 @@ export function PortalView({
     });
   }
 
-  function focusSignInGateway() {
-    if (typeof window === 'undefined') return;
-    const emailEl = document.getElementById('portal-signin-email') as HTMLInputElement | null;
-    if (emailEl) {
-      emailEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      window.setTimeout(() => {
-        emailEl.focus({ preventScroll: true });
-      }, 250);
-    } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-  }
-
   if (!user) {
     return (
       <section
         className={`portal-shell flex-1 w-full pb-12 ${PORTAL_ROLE.canvas}`}
       >
-        <div className="space-y-2">
-          <PortalAuthGateway
-            departments={departments}
-            bootstrapStatus={bootstrapStatus}
-            initialAuthError={logoutError}
-            requestedTab={requestedTabParam}
-            onAuthenticated={handleAuthenticated}
-            onNavigateVerify={() => navigateTo('/verify')}
-            onBackToSite={onBackToSite}
-          />
-          <div className="pust-container">
-            <div className="max-w-5xl mx-auto">
-              <StudentDashboardSection onFocusSignIn={focusSignInGateway} />
-            </div>
-          </div>
-        </div>
+        <PortalAuthGateway
+          departments={departments}
+          bootstrapStatus={bootstrapStatus}
+          initialAuthError={logoutError}
+          requestedTab={requestedTabParam}
+          onAuthenticated={handleAuthenticated}
+          onNavigateVerify={() => navigateTo('/verify')}
+          onBackToSite={onBackToSite}
+        />
       </section>
     );
   }
@@ -720,12 +699,9 @@ export function PortalView({
               transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.18, ease: 'easeOut' }}
               className="min-w-0 flex-1"
             >
-              <div className="flex items-center gap-1 min-w-0">
-                <p className={`text-[12.5px] font-semibold truncate text-left ${PORTAL_ROLE.heading}`}>
-                  {user.name}
-                </p>
-                <BadgeCheck className={`w-3.5 h-3.5 shrink-0 ${PORTAL_ROLE.iconBrand}`} />
-              </div>
+              <p className={`text-[12.5px] font-semibold truncate text-left ${PORTAL_ROLE.heading}`}>
+                {user.name}
+              </p>
               <p className={`text-[11px] font-mono truncate text-left tabular-nums ${PORTAL_ROLE.secondary}`}>
                 {ROLE_LABELS[user.role]} · {user.academicId}
               </p>
