@@ -109,6 +109,15 @@ export function StudentGpaChart({
       ? cumulativeCgpa
       : data[data.length - 1]?.runningCgpa;
 
+  const barBaseColor =
+    theme === 'basic' ? '#2563EB' : isPreview ? '#0F967C' : '#0D7C66';
+  const barActiveColor = isDark
+    ? '#10B981'
+    : theme === 'basic'
+      ? '#B01C33'
+      : '#0B2239';
+  const refLineColor = '#D97706';
+
   return (
     <div className={`rounded-xl ${PORTAL_ROLE.cardSubtle} p-4 space-y-3`}>
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -129,16 +138,25 @@ export function StudentGpaChart({
 
         <div className={`flex flex-wrap items-center gap-4 text-[11px] font-mono ${PORTAL_ROLE.body} tabular-nums shrink-0`}>
           <span className="inline-flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-xs bg-[#14b8a6] inline-block" />
+            <span
+              className="w-2.5 h-2.5 rounded-xs inline-block"
+              style={{ backgroundColor: barBaseColor }}
+            />
             <span>Term SGPA</span>
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-xs bg-[#047857] inline-block" />
+            <span
+              className="w-2.5 h-2.5 rounded-xs inline-block"
+              style={{ backgroundColor: barActiveColor }}
+            />
             <span>Active / Latest</span>
           </span>
           {effectiveReferenceCgpa && effectiveReferenceCgpa > 0 && (
             <span className="inline-flex items-center gap-1.5">
-              <span className="w-3.5 border-t-2 border-dashed border-[#f59e0b] inline-block" />
+              <span
+                className="w-3.5 border-t-2 border-dashed inline-block"
+                style={{ borderColor: refLineColor }}
+              />
               <span>CGPA {effectiveReferenceCgpa.toFixed(2)}</span>
             </span>
           )}
@@ -184,14 +202,18 @@ export function StudentGpaChart({
               />
               <Tooltip
                 cursor={{
-                  fill: isDark ? 'rgba(16, 185, 129, 0.14)' : 'rgba(5, 150, 105, 0.08)',
+                  fill: isDark
+                    ? 'rgba(16, 185, 129, 0.14)'
+                    : theme === 'basic'
+                      ? 'rgba(176, 28, 51, 0.08)'
+                      : 'rgba(13, 124, 102, 0.08)',
                 }}
                 content={<GpaTooltip />}
               />
               {effectiveReferenceCgpa && effectiveReferenceCgpa > 0 && (
                 <ReferenceLine
                   y={effectiveReferenceCgpa}
-                  stroke="#f59e0b"
+                  stroke={refLineColor}
                   strokeWidth={1.75}
                   strokeDasharray="4 4"
                 />
@@ -221,9 +243,9 @@ export function StudentGpaChart({
                     selectedSemester !== 'all' && selectedSemester !== entry.semester;
                   const isLatest = entry.semester === latestSemester;
 
-                  let fill = isPreview ? '#10b981' : '#14b8a6';
+                  let fill = barBaseColor;
                   if (isSelected || (selectedSemester === 'all' && isLatest && !isPreview)) {
-                    fill = isDark ? '#10b981' : '#047857';
+                    fill = barActiveColor;
                   } else if (isDimmed) {
                     fill = isDark ? '#334155' : '#cbd5e1';
                   }

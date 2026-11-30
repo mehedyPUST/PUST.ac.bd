@@ -969,7 +969,7 @@ export function PustShell({
   );
 
   const skeletonBaseColor =
-    theme === 'dark' ? '#1E2836' : theme === 'basic' ? '#E4D3BE' : '#D5E2EE';
+    theme === 'dark' ? '#1E2836' : theme === 'basic' ? '#E5E1D8' : '#DEE6F0';
   const skeletonHighlightColor =
     theme === 'dark' ? '#283242' : theme === 'basic' ? '#FFFFFF' : '#FFFFFF';
 
