@@ -233,7 +233,7 @@ export function StudentDashboardSection({
             <p className="text-xs font-semibold text-[var(--app-accent-text)]">
               {isStudent
                 ? 'Student Academic & Fee Workspace'
-                : 'Student Portal Preview · Academic & Fee Overview'}
+                : 'Student Dashboard Preview · Academic & Fee Overview'}
             </p>
             <h2
               id="student-dashboard-heading"

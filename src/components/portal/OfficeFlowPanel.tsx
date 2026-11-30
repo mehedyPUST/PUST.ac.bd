@@ -260,7 +260,7 @@ export function OfficeFlowPanel({ user, onOpenTab }: OfficeFlowPanelProps) {
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
             {[
               {
-                title: '1. Portal Account Standing',
+                title: '1. Dashboard Account Standing',
                 passed: overview.studentReadiness.approvalStatus === 'approved',
                 detail: `Account status: ${overview.studentReadiness.approvalStatus.toUpperCase()}`,
                 tab: 'students',

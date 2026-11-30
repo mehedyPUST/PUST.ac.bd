@@ -895,7 +895,7 @@ export function AdminEditModal({
       : target.kind === 'scholarships'
       ? 'Manage Scholarships & Fellowships'
       : target.kind === 'download-forms'
-      ? 'Manage Printable & Digital Portal Forms'
+      ? 'Manage Printable & Digital Dashboard Forms'
       : target.kind === 'research-infra'
       ? 'Edit Research Infrastructure Showcase'
       : target.kind === 'admissions-info'

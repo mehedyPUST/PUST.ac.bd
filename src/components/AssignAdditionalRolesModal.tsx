@@ -367,7 +367,7 @@ export function AssignAdditionalRolesModal({
         <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4 text-xs">
           <div className="rounded-xl border grad-surface-amber px-3.5 py-3 text-[var(--app-text-secondary)] leading-relaxed space-y-1.5">
             <p>
-              <strong>Professional model:</strong> one portal identity per teacher. Home
+              <strong>Professional model:</strong> one dashboard identity per teacher. Home
               department and primary role stay fixed. Chairman, hall provost, proctor, student
               advisor, dean, and similar duties are recorded as <em>time-bound appointments</em>{' '}
               (as on VC/office orders), not as a second login account.

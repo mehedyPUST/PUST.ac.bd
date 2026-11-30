@@ -6,7 +6,7 @@ export const ROLE_DISPLAY_LABELS: Record<UserRole, string> = {
   vc: 'Vice-Chancellor Office',
   chairman: 'Department Chairman',
   teacher: 'Faculty / Teacher',
-  student: 'Student Portal',
+  student: 'Student Dashboard',
   proctor: 'Proctor Office',
   library: 'Central Library Office',
   hall: 'Residential Hall Provost',

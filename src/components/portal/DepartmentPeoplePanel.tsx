@@ -511,7 +511,7 @@ export function DepartmentPeoplePanel({
     setError(
       primaryEmail
         ? null
-        : 'This directory profile has no email on file. Enter a valid institutional email before creating the portal account.'
+        : 'This directory profile has no email on file. Enter a valid institutional email before creating the dashboard account.'
     );
     setTName(entry.member.name);
     setTDesignation(entry.member.designation || 'Lecturer');
@@ -578,7 +578,7 @@ export function DepartmentPeoplePanel({
     }
     const emailTrimmed = tEmail.trim();
     if (!emailTrimmed || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailTrimmed)) {
-      setError('A valid institutional email is required to create the portal account.');
+      setError('A valid institutional email is required to create the dashboard account.');
       return;
     }
     setCreatingTeacher(true);
@@ -756,8 +756,8 @@ export function DepartmentPeoplePanel({
       await pustApi.approveUser(u.id, nextStatus);
       setFeedback(
         nextStatus === 'approved'
-          ? `Approved ${u.name} (${u.role}) for ${deptCode} portal access.`
-          : `Suspended ${u.name} (${u.role}) portal access.`
+          ? `Approved ${u.name} (${u.role}) for ${deptCode} dashboard access.`
+          : `Suspended ${u.name} (${u.role}) dashboard access.`
       );
       await loadData();
       onUsersChanged?.();
@@ -803,7 +803,7 @@ export function DepartmentPeoplePanel({
     if (!issuedCredentialNotice) return;
     try {
       await navigator.clipboard.writeText(
-        `Portal Login: ${issuedCredentialNotice.email}\nTemporary Password/Token: ${issuedCredentialNotice.secret}`
+        `Dashboard Login: ${issuedCredentialNotice.email}\nTemporary Password/Token: ${issuedCredentialNotice.secret}`
       );
       setCopiedCredential(true);
       window.setTimeout(() => setCopiedCredential(false), 2000);
@@ -1400,7 +1400,7 @@ export function DepartmentPeoplePanel({
                 Existing {deptCode} Faculty &amp; Officer Profiles · Claim Status
               </h3>
               <p className={`text-xs ${PORTAL_ROLE.secondary} max-w-3xl`}>
-                Review every faculty and officer profile published under {deptTitle}. Profiles linked to a portal account are marked Claimed; click Add as People on any Unclaimed profile to create and link an account.
+                Review every faculty and officer profile published under {deptTitle}. Profiles linked to a dashboard account are marked Claimed; click Add as People on any Unclaimed profile to create and link an account.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-2 shrink-0">
@@ -1659,7 +1659,7 @@ export function DepartmentPeoplePanel({
                                   <span>Unclaimed</span>
                                 </span>
                                 <p className={`text-[11px] ${PORTAL_ROLE.secondary}`}>
-                                  No portal account linked
+                                  No dashboard account linked
                                 </p>
                               </div>
                             )}
@@ -2034,7 +2034,7 @@ export function DepartmentPeoplePanel({
                   {deptCode} Single-Use Student Signup Tokens ({filteredTokens.length})
                 </h3>
                 <p className={`text-xs ${PORTAL_ROLE.secondary}`}>
-                  Students can redeem an unused token on the Portal sign-up screen to self-register into {deptCode}.
+                  Students can redeem an unused token on the Dashboard sign-up screen to self-register into {deptCode}.
                 </p>
               </div>
               <button
@@ -3347,7 +3347,7 @@ export function DepartmentPeoplePanel({
                 }`}
               >
                 <span className={`font-mono text-[11px] uppercase tracking-wider ${PORTAL_ROLE.secondary}`}>
-                  Portal Claim Status
+                  Dashboard Claim Status
                 </span>
                 {previewProfile.claimedBy ? (
                   <span className={`px-2 py-0.5 rounded font-medium ${PORTAL_ROLE.badgeTintStrong}`}>
@@ -3355,7 +3355,7 @@ export function DepartmentPeoplePanel({
                   </span>
                 ) : (
                   <span className={`px-2 py-0.5 rounded font-semibold ${PORTAL_ROLE.badgeWarning}`}>
-                    Unclaimed — Not yet linked to a portal account
+                    Unclaimed — Not yet linked to a dashboard account
                   </span>
                 )}
               </div>

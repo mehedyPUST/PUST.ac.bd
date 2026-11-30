@@ -186,7 +186,7 @@ export function AddPersonAsUserModal({
       })
       .catch((err) => {
         if (cancelled) return;
-        setError(err instanceof Error ? err.message : 'Unable to load existing portal users.');
+        setError(err instanceof Error ? err.message : 'Unable to load existing dashboard users.');
         setUsers([]);
       })
       .finally(() => {
@@ -468,7 +468,7 @@ export function AddPersonAsUserModal({
                   />
                 </label>
                 <label className="block space-y-1">
-                  <span className="font-medium text-[var(--app-text-secondary)]">Portal role</span>
+                  <span className="font-medium text-[var(--app-text-secondary)]">Dashboard role</span>
                   <select
                     value={role}
                     onChange={(e) => setRole(e.target.value as UserRole)}

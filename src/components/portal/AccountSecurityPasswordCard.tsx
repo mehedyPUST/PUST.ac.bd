@@ -77,7 +77,7 @@ export function AccountSecurityPasswordCard({
       setExpanded(false);
       setSuccess(
         mustChange
-          ? 'Personal password saved. Full campus portal access is now unlocked.'
+          ? 'Personal password saved. Full campus dashboard access is now unlocked.'
           : 'Account password updated successfully.'
       );
       onUserChange?.(res.user);
@@ -111,7 +111,7 @@ export function AccountSecurityPasswordCard({
             </h3>
             <p className={`text-xs mt-0.5 break-words ${PORTAL_ROLE.secondary}`}>
               {mustChange
-                ? 'Replace your chairman-issued temporary password or login token with a personal password to unlock all portal modules.'
+                ? 'Replace your chairman-issued temporary password or login token with a personal password to unlock all dashboard modules.'
                 : `Manage sign-in credentials for ${user.email}.`}
             </p>
           </div>
@@ -268,7 +268,7 @@ export function AccountSecurityPasswordCard({
                 {submitting
                   ? 'Updating Password...'
                   : mustChange
-                  ? 'Save Password & Unlock Portal'
+                  ? 'Save Password & Unlock Dashboard'
                   : 'Update Password'}
               </button>
             </div>

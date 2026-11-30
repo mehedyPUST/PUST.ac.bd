@@ -88,7 +88,7 @@ export function RoleSwitcherControl({
         {open && (
           <div
             role="listbox"
-            aria-label="Available portal roles"
+            aria-label="Available dashboard roles"
             className={`rounded-lg p-1 space-y-0.5 shadow-lg ${PORTAL_ROLE.modal}`}
           >
             {contexts.map((ctx) => {
@@ -150,7 +150,7 @@ export function RoleSwitcherControl({
       {open && (
         <div
           role="listbox"
-          aria-label="Switch active portal role"
+          aria-label="Switch active dashboard role"
           className={`absolute right-0 mt-2 w-72 max-w-[calc(100vw-2rem)] rounded-lg shadow-lg z-40 p-1.5 space-y-1 ${PORTAL_ROLE.modal}`}
         >
           <p className={`px-2.5 pt-1 pb-1 font-mono text-[10px] uppercase tracking-wider text-left ${PORTAL_ROLE.secondary}`}>

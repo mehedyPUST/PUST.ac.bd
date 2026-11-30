@@ -237,7 +237,7 @@ export function DigitalCheckoutModal({
                 onClick={onClose}
                 className={`w-full py-2.5 min-h-[44px] rounded-lg text-xs font-semibold cursor-pointer ${PORTAL_ROLE.btnPrimary}`}
               >
-                Done &amp; Return to Portal
+                Done &amp; Return to Dashboard
               </button>
             </div>
           ) : (

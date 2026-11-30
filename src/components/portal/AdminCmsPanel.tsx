@@ -338,7 +338,7 @@ export function AdminCmsPanel({
         hallAffiliation: tokHall,
       });
       setFeedback(
-        `Generated Student Portal Token: ${res.token.token} (Share with ${res.token.studentName} for signup).`
+        `Generated Student Dashboard Token: ${res.token.token} (Share with ${res.token.studentName} for signup).`
       );
       setTokName('');
       setTokEmail('');
@@ -1452,16 +1452,16 @@ export function AdminCmsPanel({
         );
       })()}
 
-      {/* 2. Student Portal Signup Tokens & User Approvals (Admin & Chairman) */}
+      {/* 2. Student Dashboard Signup Tokens & User Approvals (Admin & Chairman) */}
       {activeSubTab === 'approvals' && (user.role === 'admin' || user.role === 'chairman') && (
         <div className="space-y-6">
           <div className={`${PORTAL_ROLE.card} rounded-xl p-4 sm:p-6 space-y-4`}>
             <div className={`border-b ${PORTAL_ROLE.divider} pb-3`}>
               <h3 className={`font-serif text-lg font-medium ${PORTAL_ROLE.heading}`}>
-                Generate Unique Student Portal Signup Token
+                Generate Unique Student Dashboard Signup Token
               </h3>
               <p className={`text-xs ${PORTAL_ROLE.secondary} mt-0.5`}>
-                Admitted students use this one-time token to activate their Student Portal account.
+                Admitted students use this one-time token to activate their Student Dashboard account.
               </p>
             </div>
             <form onSubmit={handleCreateToken} className="grid grid-cols-1 sm:grid-cols-4 gap-3">

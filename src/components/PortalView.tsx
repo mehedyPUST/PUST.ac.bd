@@ -483,7 +483,7 @@ export function PortalView({
       await onNoticesChange();
     } catch (err) {
       setRoleSwitchError(
-        err instanceof Error ? err.message : 'Unable to switch active portal role.'
+        err instanceof Error ? err.message : 'Unable to switch active dashboard role.'
       );
     } finally {
       setSwitchingRole(false);

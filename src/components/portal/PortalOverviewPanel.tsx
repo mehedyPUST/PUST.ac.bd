@@ -521,7 +521,7 @@ export function PortalOverviewPanel({
 
         {/* Right Column (7 cols): Recent Circulars & Ledger Feed */}
         <section
-          aria-label="Recent notices and portal records"
+          aria-label="Recent notices and dashboard records"
           className={`lg:col-span-7 p-4 sm:p-5 flex flex-col gap-3 ${PORTAL_ROLE.card}`}
         >
           <div className="flex flex-wrap items-center justify-between gap-2.5 pb-1">

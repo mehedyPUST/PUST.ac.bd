@@ -44,7 +44,7 @@ const MOBILE_BOTTOM_NAV_ITEMS: BottomNavItem[] = [
   },
   {
     id: 'portal',
-    label: 'Portal',
+    label: 'Dashboard',
     href: '/dashboard',
     icon: LayoutDashboard,
     isActive: (pathname) =>

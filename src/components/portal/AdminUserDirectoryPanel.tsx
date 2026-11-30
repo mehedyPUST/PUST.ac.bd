@@ -755,7 +755,7 @@ export function AdminUserDirectoryPanel({
       setError(
         primaryEmail
           ? null
-          : 'This directory profile has no email on file. Enter a valid institutional email before creating the portal account.'
+          : 'This directory profile has no email on file. Enter a valid institutional email before creating the dashboard account.'
       );
       setFeedback(null);
       setIssuedCredentialNotice(null);
@@ -864,7 +864,7 @@ export function AdminUserDirectoryPanel({
     }
     const emailTrimmed = officerEmail.trim();
     if (!emailTrimmed || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailTrimmed)) {
-      setError('A valid institutional email is required to create the portal account.');
+      setError('A valid institutional email is required to create the dashboard account.');
       return;
     }
     const hallTrimmed = officerHallAffiliation.trim();
@@ -901,7 +901,7 @@ export function AdminUserDirectoryPanel({
       if (linkingProfile && !canLinkProfile) {
         setError(
           linkingProfile.group === 'officer'
-            ? 'Linked officer profiles require a non-student, non-admin portal role in the same department.'
+            ? 'Linked officer profiles require a non-student, non-admin dashboard role in the same department.'
             : 'Linked faculty profiles require Teacher or Department Chairman role in the same department.'
         );
         setCreatingOfficer(false);
@@ -942,7 +942,7 @@ export function AdminUserDirectoryPanel({
       setLinkingProfile(null);
       setFeedback(
         canLinkProfile
-          ? `Added ${res.user.name} to portal and linked to existing ${res.user.departmentCode} directory profile.${officerMustChangePassword ? ' First-login temporary password/token change is required.' : ''}`
+          ? `Added ${res.user.name} to dashboard and linked to existing ${res.user.departmentCode} directory profile.${officerMustChangePassword ? ' First-login temporary password/token change is required.' : ''}`
           : `Created ${ROLE_DISPLAY_NAMES[res.user.role]} account for ${res.user.name} (${res.user.officeName || res.user.departmentCode}).`
       );
       await loadUsers();
@@ -1100,7 +1100,7 @@ export function AdminUserDirectoryPanel({
     if (!issuedCredentialNotice) return;
     try {
       await navigator.clipboard.writeText(
-        `Portal Login: ${issuedCredentialNotice.email}\nTemporary Password/Token: ${issuedCredentialNotice.secret}`
+        `Dashboard Login: ${issuedCredentialNotice.email}\nTemporary Password/Token: ${issuedCredentialNotice.secret}`
       );
       setCopiedCredential(true);
       window.setTimeout(() => setCopiedCredential(false), 2000);
@@ -1243,7 +1243,7 @@ export function AdminUserDirectoryPanel({
         </div>
         <p className={`text-xs ${PORTAL_ROLE.secondary} px-1`}>
           {activeSection === 'accounts'
-            ? 'Manage portal accounts, roles, office assignments & passwords'
+            ? 'Manage dashboard accounts, roles, office assignments & passwords'
             : activeSection === 'existing-profiles'
             ? 'Inspect public faculty profiles, claimed vs unclaimed status & add as people'
             : 'Review and approve teacher directory claims & profile edits'}
@@ -1292,7 +1292,7 @@ export function AdminUserDirectoryPanel({
                 </p>
                 <p className={`text-[11px] ${PORTAL_ROLE.secondary}`}>
                   {issuedCredentialNotice.mustChange
-                    ? 'User must replace this temporary credential from My Profile on first login before performing portal actions.'
+                    ? 'User must replace this temporary credential from My Profile on first login before performing dashboard actions.'
                     : 'Initial password stored cleanly. Share securely and dismiss once copied.'}
                 </p>
               </div>
@@ -1340,7 +1340,7 @@ export function AdminUserDirectoryPanel({
                   Existing Public Faculty Profiles &amp; Claim Status
                 </h2>
                 <p className={`text-xs ${PORTAL_ROLE.secondary} max-w-3xl`}>
-                  All faculty profiles currently listed across university academic departments. Check whether each profile is claimed by a portal user account or unclaimed, and add unclaimed profiles directly as portal people.
+                  All faculty profiles currently listed across university academic departments. Check whether each profile is claimed by a dashboard user account or unclaimed, and add unclaimed profiles directly as dashboard people.
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-2 shrink-0">
@@ -1656,7 +1656,7 @@ export function AdminUserDirectoryPanel({
                                     <span>Unclaimed</span>
                                   </span>
                                   <p className={`text-[11px] ${PORTAL_ROLE.secondary}`}>
-                                    No portal account linked
+                                    No dashboard account linked
                                   </p>
                                 </div>
                               )}
@@ -1737,7 +1737,7 @@ export function AdminUserDirectoryPanel({
             </p>
             <p className={`text-[11px] ${PORTAL_ROLE.secondary}`}>
               {issuedCredentialNotice.mustChange
-                ? 'User must replace this temporary credential from My Profile on first login before performing portal actions.'
+                ? 'User must replace this temporary credential from My Profile on first login before performing dashboard actions.'
                 : 'Initial password stored cleanly. Share securely and dismiss once copied.'}
             </p>
           </div>
@@ -2158,7 +2158,7 @@ export function AdminUserDirectoryPanel({
 
                     {deptUsers.length === 0 ? (
                       <div className={`px-5 py-4 flex flex-wrap items-center justify-between gap-2 text-xs ${PORTAL_ROLE.secondary}`}>
-                        <span>No portal accounts provisioned yet under {deptCode}.</span>
+                        <span>No dashboard accounts provisioned yet under {deptCode}.</span>
                         <button
                           type="button"
                           onClick={() => {
@@ -2563,7 +2563,7 @@ export function AdminUserDirectoryPanel({
                         University Administration Offices ({adminOfficeGroups.length} of {universityOffices.length})
                       </h3>
                       <p className={`text-xs ${PORTAL_ROLE.secondary}`}>
-                        All 33 executive, administrative, hall, welfare, and research/ICT offices. Create or manage portal accounts per office.
+                        All 33 executive, administrative, hall, welfare, and research/ICT offices. Create or manage dashboard accounts per office.
                       </p>
                     </div>
                     <span className={`px-2 py-0.5 rounded font-mono text-xs font-semibold ${PORTAL_ROLE.badgeTint} tabular-nums`}>
@@ -3629,12 +3629,12 @@ export function AdminUserDirectoryPanel({
                 <div className="min-w-0">
                   <h3 className={`font-serif text-lg font-medium ${PORTAL_ROLE.heading}`}>
                     {linkingProfile
-                      ? `Add ${linkingProfile.member.name} as Portal People`
+                      ? `Add ${linkingProfile.member.name} as Dashboard People`
                       : 'Create Officer or Teacher Account'}
                   </h3>
                   <p className={`text-xs ${PORTAL_ROLE.secondary}`}>
                     {linkingProfile
-                      ? `Creates a portal account for ${linkingProfile.departmentCode} and automatically claims this existing directory profile.`
+                      ? `Creates a dashboard account for ${linkingProfile.departmentCode} and automatically claims this existing directory profile.`
                       : 'Provision faculty or administrative officer credentials for any university office or department.'}
                   </p>
                 </div>
@@ -3706,7 +3706,7 @@ export function AdminUserDirectoryPanel({
 
                 <div>
                   <label className={`block font-medium ${PORTAL_ROLE.body} mb-1`}>
-                    Portal Account Role
+                    Dashboard Account Role
                     {linkingProfile && linkingProfile.group !== 'officer' ? (
                       <span className={`ml-1.5 font-normal ${PORTAL_ROLE.secondary}`}>
                         (Teacher or Chairman required to claim faculty profile)
@@ -4624,7 +4624,7 @@ export function AdminUserDirectoryPanel({
                 }`}
               >
                 <span className={`font-mono text-[11px] uppercase tracking-wider ${PORTAL_ROLE.secondary}`}>
-                  Portal Claim Status
+                  Dashboard Claim Status
                 </span>
                 {previewProfile.claimedBy ? (
                   <span className={`px-2 py-0.5 rounded font-medium ${PORTAL_ROLE.badgeTintStrong}`}>
@@ -4632,7 +4632,7 @@ export function AdminUserDirectoryPanel({
                   </span>
                 ) : (
                   <span className={`px-2 py-0.5 rounded font-semibold ${PORTAL_ROLE.badgeWarning}`}>
-                    Unclaimed — Not yet linked to a portal user account
+                    Unclaimed — Not yet linked to a dashboard user account
                   </span>
                 )}
               </div>

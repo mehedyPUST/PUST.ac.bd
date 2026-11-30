@@ -393,7 +393,7 @@ const ROUTE_NAV_DETAILS: Partial<Record<AppRoute, { description: string; icon: N
     icon: 'shield',
   },
   '/facilities/ict-sheba': {
-    description: 'Campus network, eduroam, and portal helpdesk',
+    description: 'Campus network, eduroam, and dashboard helpdesk',
     icon: 'sparkles',
   },
   '/notices/general': {
@@ -798,7 +798,7 @@ export function Navbar({
                     setMobileMenuOpen(false);
                     setMobileSearchOpen((v) => !v);
                   }}
-                  aria-label={mobileSearchOpen ? 'Close search bar' : 'Search university portal'}
+                  aria-label={mobileSearchOpen ? 'Close search bar' : 'Search university dashboard and site'}
                   aria-expanded={mobileSearchOpen}
                   aria-controls="mobile-header-search-strip"
                   className={`sm:hidden min-w-[44px] min-h-[44px] w-11 h-11 inline-flex items-center justify-center rounded-xl border transition-all active:scale-95 cursor-pointer ${
