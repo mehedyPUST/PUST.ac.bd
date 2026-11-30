@@ -41,6 +41,7 @@ import { EditTriggerButton } from './EditTriggerButton';
 import { FacultyDirectoryView } from './FacultyDirectoryView';
 import { GstEligibilityChecker } from './GstEligibilityChecker';
 import { MotionCard, MotionReveal, SubPagePanel } from './MotionPrimitives';
+import { NoticeBoardTable } from './NoticeBoardTable';
 import { ScrollableFilterBar, scrollFilterItemWithNeighbors } from './ScrollableFilterBar';
 import {
   CardsGridSkeleton,
@@ -2683,135 +2684,11 @@ export function PublicSubPages({
           </div>
         ) : (
           <MotionReveal>
-            <div
-              ref={noticesBoardRef}
-              className="editable-region rounded-2xl border border-[var(--app-border)] card-surface-gradient mt-6 overflow-hidden"
-            >
-            <div className="hidden lg:grid lg:grid-cols-12 lg:gap-6 px-6 py-3 bg-[var(--app-surface-2)] border-b border-[var(--app-border)] font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--app-text-muted)] items-center">
-              <div className="lg:col-span-1">S.N</div>
-              <div className="lg:col-span-2">Date &amp; Category</div>
-              <div className="lg:col-span-6">Official Circular</div>
-              <div className="lg:col-span-3 text-right">Memo Reference</div>
-            </div>
-
-            <div className="divide-y divide-[var(--app-border)]">
-              {filteredNotices.map((notice, idx) => (
-                <div
-                  key={notice.id}
-                  data-gsap-notice-row
-                  role="button"
-                  tabIndex={0}
-                  onClick={() => onSelectNotice(notice)}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault();
-                      onSelectNotice(notice);
-                    }
-                  }}
-                  className={`w-full text-left px-5 sm:px-6 py-5 hover:bg-[var(--app-accent-dim)]/35 transition-colors grid grid-cols-1 lg:grid-cols-12 gap-y-3 lg:gap-x-6 items-start group cursor-pointer ${
-                    idx % 2 === 0 ? 'bg-[var(--app-surface)]' : 'bg-[var(--app-surface-2)]'
-                  }`}
-                >
-                  {/* Mobile single-line header row: S.N + Date (left) & Category (right) */}
-                  <div className="flex items-center justify-between gap-3 pb-2.5 border-b border-[var(--app-border)] lg:hidden font-mono text-xs tabular-nums">
-                    <div className="flex items-center gap-2 min-w-0">
-                      <span className="font-semibold text-[var(--app-text-faint)]">
-                        S.N {String(idx + 1).padStart(2, '0')}
-                      </span>
-                      <span aria-hidden="true" className="text-[var(--app-border-strong)]">
-                        ·
-                      </span>
-                      <span className="text-[var(--app-text-secondary)] font-medium whitespace-nowrap">
-                        {notice.publishedAt}
-                      </span>
-                    </div>
-                    <span className="font-semibold text-[var(--app-accent-text)] uppercase tracking-wide text-[11px] leading-tight whitespace-nowrap shrink-0">
-                      {notice.category}
-                    </span>
-                  </div>
-
-                  {/* Desktop S.N column */}
-                  <div className="hidden lg:block lg:col-span-1 pt-0.5 font-mono text-xs font-semibold text-[var(--app-text-faint)] tabular-nums">
-                    {String(idx + 1).padStart(2, '0')}
-                  </div>
-
-                  {/* Desktop Date & Category column */}
-                  <div className="hidden lg:flex lg:col-span-2 flex-col items-start gap-1 pt-0.5 font-mono text-xs tabular-nums">
-                    <span className="text-[var(--app-text-muted)] font-medium whitespace-nowrap">
-                      {notice.publishedAt}
-                    </span>
-                    <span className="font-semibold text-[var(--app-accent-text)] uppercase tracking-wide text-[11px] leading-tight">
-                      {notice.category}
-                    </span>
-                  </div>
-
-                  {/* Center Title, inline metadata kicker & Summary */}
-                  <div className="lg:col-span-6 min-w-0 space-y-1.5">
-                    {(notice.pinned ||
-                      notice.visibility === 'registered' ||
-                      notice.targetSession ||
-                      notice.targetCourseCode) && (
-                      <p className="font-mono text-[11px] text-[var(--app-text-faint)] tabular-nums flex flex-wrap items-center gap-x-2 gap-y-0.5 text-left">
-                        {notice.pinned && (
-                          <span className="uppercase tracking-wider font-semibold text-[var(--app-accent-text)]">
-                            Pinned
-                          </span>
-                        )}
-                        {notice.visibility === 'registered' && (
-                          <>
-                            {notice.pinned && <span aria-hidden="true">·</span>}
-                            <span className="uppercase tracking-wider font-semibold text-[var(--app-warning-text)]">
-                              Registered Only
-                            </span>
-                          </>
-                        )}
-                        {notice.targetSession && (
-                          <>
-                            {(notice.pinned || notice.visibility === 'registered') && (
-                              <span aria-hidden="true">·</span>
-                            )}
-                            <span>Session {notice.targetSession}</span>
-                          </>
-                        )}
-                        {notice.targetCourseCode && (
-                          <>
-                            {(notice.pinned ||
-                              notice.visibility === 'registered' ||
-                              notice.targetSession) && <span aria-hidden="true">·</span>}
-                            <span>{notice.targetCourseCode}</span>
-                          </>
-                        )}
-                      </p>
-                    )}
-                    <h2 className="font-serif text-lg font-semibold text-[var(--app-text)] group-hover:text-[var(--app-accent-text)] transition-colors leading-snug text-left [text-wrap:pretty]">
-                      {notice.title}
-                    </h2>
-                    <p className="text-sm text-[var(--app-text-secondary)] leading-relaxed text-left max-w-3xl">
-                      {notice.summary}
-                    </p>
-                  </div>
-
-                  {/* Right / Bottom Footer: Memo Reference & Action */}
-                  <div className="lg:col-span-3 min-w-0 self-stretch pt-3 border-t border-[var(--app-border)] lg:border-0 lg:pt-0.5 flex flex-row lg:flex-col items-center lg:items-end justify-between gap-3 font-mono text-xs tabular-nums">
-                    <span className="min-w-0 truncate lg:whitespace-normal font-medium text-[var(--app-text-secondary)] lg:text-right break-words">
-                      {notice.referenceNo}
-                    </span>
-                    <div className="flex items-center gap-2.5 shrink-0">
-                      <EditTriggerButton
-                        target={{ kind: 'notice', notice }}
-                        label="Edit"
-                        variant="compact"
-                      />
-                      <span className="inline-flex items-center gap-1 font-sans text-xs font-semibold text-[var(--app-accent-text)] whitespace-nowrap">
-                        Read Circular
-                        <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
+            <NoticeBoardTable
+              notices={filteredNotices}
+              noticesBoardRef={noticesBoardRef}
+              onSelectNotice={onSelectNotice}
+            />
           </MotionReveal>
         )}
         </SubPagePanel>
