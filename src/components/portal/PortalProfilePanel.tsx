@@ -14,6 +14,7 @@ import {
   Trash2,
 } from 'lucide-react';
 import type { RoleContextOption } from '../../lib/roleContext';
+import { deduplicateById } from '../../lib/listKeys';
 import type {
   AuthUser,
   BookmarkRecord,
@@ -540,9 +541,9 @@ export function PortalProfilePanel({
               </p>
             ) : (
               <div className={`rounded-xl ${PORTAL_ROLE.cardSubtle} divide-y ${PORTAL_ROLE.dividerSubtle} overflow-hidden text-xs`}>
-                {bookmarks.map((b) => (
+                {deduplicateById(bookmarks).map((b, idx) => (
                   <div
-                    key={b.id}
+                    key={b.id || `bookmark-${idx}`}
                     className={`px-3.5 py-3 flex items-center justify-between gap-3 ${PORTAL_ROLE.row}`}
                   >
                     <div className="min-w-0">
@@ -583,9 +584,9 @@ export function PortalProfilePanel({
                 </button>
               </div>
               <div className={`rounded-xl ${PORTAL_ROLE.cardSubtle} divide-y ${PORTAL_ROLE.dividerSubtle} overflow-hidden text-xs`}>
-                {receipts.slice(0, 4).map((r) => (
+                {deduplicateById(receipts).slice(0, 4).map((r, idx) => (
                   <div
-                    key={r.id}
+                    key={r.id || `receipt-${idx}`}
                     className={`px-3.5 py-3 flex items-center justify-between gap-3 ${PORTAL_ROLE.row}`}
                   >
                     <div className="min-w-0">

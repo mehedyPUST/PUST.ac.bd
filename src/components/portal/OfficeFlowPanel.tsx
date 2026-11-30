@@ -15,6 +15,7 @@ import {
   Workflow,
 } from 'lucide-react';
 import { pustApi } from '../../lib/api';
+import { deduplicateById } from '../../lib/listKeys';
 import { PortalRecordsSkeleton } from '../PustSkeletons';
 import { PORTAL_ROLE } from './portalTheme';
 import type {
@@ -115,7 +116,7 @@ export function OfficeFlowPanel({ user, onOpenTab }: OfficeFlowPanelProps) {
   const filteredQueue = useMemo(() => {
     if (!overview) return [];
     const q = searchQuery.trim().toLowerCase();
-    return overview.queueItems.filter((item) => {
+    return deduplicateById(overview.queueItems || []).filter((item) => {
       if (filterMode !== 'all' && item.eligibility !== filterMode) return false;
       if (!q) return true;
       return (
@@ -629,9 +630,9 @@ export function OfficeFlowPanel({ user, onOpenTab }: OfficeFlowPanelProps) {
             </h3>
           </div>
           <div className={`divide-y ${PORTAL_ROLE.dividerSubtle} rounded-xl border ${PORTAL_ROLE.divider} overflow-hidden text-xs`}>
-            {overview.recentAuditLogs.slice(0, 8).map((log) => (
+            {deduplicateById(overview.recentAuditLogs).slice(0, 8).map((log, idx) => (
               <div
-                key={log.id}
+                key={log.id || `audit-${idx}`}
                 className={`${PORTAL_ROLE.row} px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 transition-colors`}
               >
                 <div className="min-w-0">

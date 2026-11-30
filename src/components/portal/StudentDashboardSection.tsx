@@ -481,9 +481,9 @@ export function StudentDashboardSection({
                   >
                     All Terms
                   </button>
-                  {historicalGpaSeries.map((point) => (
+                  {historicalGpaSeries.map((point, idx) => (
                     <button
-                      key={point.semester}
+                      key={`${point.semester}-${idx}`}
                       type="button"
                       onClick={() => setSelectedSemester(point.semester)}
                       className={`px-2.5 py-1 rounded-md font-mono text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer tabular-nums ${
@@ -584,8 +584,8 @@ export function StudentDashboardSection({
                                 </tr>
                               </thead>
                               <tbody className={`divide-y ${PORTAL_ROLE.dividerSubtle}`}>
-                                {result.courses.map((course) => (
-                                  <tr key={`${result.id}-${course.code}`} className={PORTAL_ROLE.row}>
+                                {result.courses.map((course, cIdx) => (
+                                  <tr key={`${result.id}-${course.code}-${cIdx}`} className={PORTAL_ROLE.row}>
                                     <td
                                       className={`py-2.5 px-4 font-mono font-semibold ${PORTAL_ROLE.heading} whitespace-nowrap tabular-nums`}
                                     >
@@ -666,8 +666,8 @@ export function StudentDashboardSection({
                         </tr>
                       </thead>
                       <tbody className={`divide-y ${PORTAL_ROLE.dividerSubtle}`}>
-                        {gradingScale.slice(0, 6).map((row) => (
-                          <tr key={row.letter} className={PORTAL_ROLE.row}>
+                        {gradingScale.slice(0, 6).map((row, idx) => (
+                          <tr key={`${row.letter}-${idx}`} className={PORTAL_ROLE.row}>
                             <td className={`py-2 px-4 font-mono ${PORTAL_ROLE.body} tabular-nums`}>
                               {row.range}
                             </td>
@@ -1234,8 +1234,8 @@ export function StudentDashboardSection({
                         </tr>
                       </thead>
                       <tbody className={`divide-y ${PORTAL_ROLE.dividerSubtle}`}>
-                        {previewCurriculumCourses.map((course) => (
-                          <tr key={course.code} className={PORTAL_ROLE.row}>
+                        {previewCurriculumCourses.map((course, idx) => (
+                          <tr key={`${course.code}-${idx}`} className={PORTAL_ROLE.row}>
                             <td
                               className={`py-2.5 px-4 font-mono font-semibold ${PORTAL_ROLE.heading} whitespace-nowrap tabular-nums`}
                             >
@@ -1423,9 +1423,9 @@ export function StudentDashboardSection({
                   Academic Calendar Milestones
                 </p>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
-                  {upcomingAcademicEvents.map((ev) => (
+                  {upcomingAcademicEvents.map((ev, idx) => (
                     <div
-                      key={`${ev.term}-${ev.event}`}
+                      key={`${ev.term}-${ev.event}-${idx}`}
                       className="rounded-lg border border-[var(--app-border)] bg-[var(--app-surface-2)]/55 p-3.5 space-y-1"
                     >
                       <p className="font-mono text-[11px] text-[var(--app-accent-text)] font-semibold tabular-nums">

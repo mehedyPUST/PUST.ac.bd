@@ -11,6 +11,7 @@ import type {
   StudentFeeItem,
   StudentRecord,
 } from '../types/pust';
+import { deduplicateById, deduplicateByKey } from './listKeys';
 
 export const PUST_WEEK_DAYS: Array<{ key: ClassScheduleDay; label: string }> = [
   { key: 'Sun', label: 'Sunday' },
@@ -91,7 +92,9 @@ export function buildStudentClassSchedules(params: {
   currentSemester?: number;
   session?: string;
 }): ClassScheduleSlot[] {
-  const { courses, departments, departmentCode, currentSemester, session } = params;
+  const { courses: rawCourses, departments: rawDepartments, departmentCode, currentSemester, session } = params;
+  const courses = deduplicateById(rawCourses);
+  const departments = deduplicateById(rawDepartments);
   const targetDeptCode = departmentCode?.toUpperCase() || '';
 
   const deptMatched = targetDeptCode
@@ -307,7 +310,7 @@ export function summarizeStudentResults(
   results: ExamResultRecord[],
   studentProfile: StudentRecord | null
 ): StudentResultsSummary {
-  const sortedResults = [...results].sort((a, b) => b.semester - a.semester);
+  const sortedResults = [...deduplicateById(results)].sort((a, b) => b.semester - a.semester);
   const latestResult = sortedResults[0] ?? null;
 
   let weightedPoints = 0;
@@ -410,7 +413,10 @@ export const REFERENCE_GPA_PROGRESSION: GpaChartPoint[] = [
 export function buildHistoricalGpaSeries(results: ExamResultRecord[]): GpaChartPoint[] {
   if (!results.length) return [];
 
-  const chronological = [...results].sort((a, b) => a.semester - b.semester);
+  const chronological = deduplicateByKey(
+    [...deduplicateById(results)].sort((a, b) => a.semester - b.semester),
+    (r) => String(r.semester)
+  );
   let cumulativeWeightedPoints = 0;
   let cumulativeCredits = 0;
 
@@ -465,12 +471,12 @@ export function buildStudentFeeSummary(params: {
   hallClearanceBlocked?: boolean;
 }): StudentFeeSummary {
   const {
-    hallDues,
-    examApplications,
-    certificateApps,
-    paymentReceipts,
     hallClearanceBlocked = false,
   } = params;
+  const hallDues = deduplicateById(params.hallDues);
+  const examApplications = deduplicateById(params.examApplications);
+  const certificateApps = deduplicateById(params.certificateApps);
+  const paymentReceipts = deduplicateById(params.paymentReceipts);
 
   const receiptByTarget = new Map<string, PaymentReceiptRecord>();
   const receiptByNo = new Map<string, PaymentReceiptRecord>();
@@ -669,13 +675,13 @@ export function buildStudentCourseHistory(params: {
   departmentCode?: string;
 }): StudentCourseHistorySummary {
   const {
-    results,
-    courses,
-    examApplications,
-    departments,
     studentProfile,
     departmentCode,
   } = params;
+  const results = deduplicateById(params.results);
+  const courses = deduplicateById(params.courses);
+  const examApplications = deduplicateById(params.examApplications);
+  const departments = deduplicateById(params.departments);
 
   const targetDept = (
     studentProfile?.departmentCode ||

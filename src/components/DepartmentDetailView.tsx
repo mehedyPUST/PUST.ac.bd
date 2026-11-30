@@ -1241,9 +1241,9 @@ export function DepartmentDetailView({
                     </button>
                   </div>
                   <ul className="space-y-2.5 text-sm text-[var(--app-text-secondary)] prose-justify">
-                    {department.researchFocus.map((topic) => (
+                    {department.researchFocus.map((topic, idx) => (
                       <li
-                        key={topic}
+                        key={`${topic}-${idx}`}
                         className="pb-2.5 border-b border-[var(--app-border)] last:border-b-0 last:pb-0 leading-relaxed"
                       >
                         {topic}
@@ -1268,9 +1268,9 @@ export function DepartmentDetailView({
                     </span>
                   </div>
                   <ul className="space-y-2.5 text-sm text-[var(--app-text-secondary)] prose-justify">
-                    {department.laboratories.map((lab) => (
+                    {department.laboratories.map((lab, idx) => (
                       <li
-                        key={lab}
+                        key={`${lab}-${idx}`}
                         className="pb-2.5 border-b border-[var(--app-border)] last:border-b-0 last:pb-0 leading-relaxed"
                       >
                         {lab}
@@ -1614,7 +1614,7 @@ export function DepartmentDetailView({
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                   {department.degrees.map((degree, idx) => (
                     <div
-                      key={degree}
+                      key={`${degree}-${idx}`}
                       className={`rounded-xl border border-[var(--app-border)] p-4 space-y-1.5 ${
                         idx % 2 === 0 ? 'bg-[var(--app-surface-2)]' : 'bg-[var(--app-surface)]'
                       }`}
@@ -1646,9 +1646,9 @@ export function DepartmentDetailView({
                     </h2>
                   </div>
                   <ul className="space-y-2.5 text-sm text-[var(--app-text-secondary)] prose-justify">
-                    {department.researchFocus.map((topic) => (
+                    {department.researchFocus.map((topic, idx) => (
                       <li
-                        key={topic}
+                        key={`${topic}-${idx}`}
                         className="pb-2.5 border-b border-[var(--app-border)] last:border-b-0 last:pb-0 leading-relaxed"
                       >
                         {topic}
@@ -1668,9 +1668,9 @@ export function DepartmentDetailView({
                     </h2>
                   </div>
                   <ul className="space-y-2.5 text-sm text-[var(--app-text-secondary)] prose-justify">
-                    {department.laboratories.map((lab) => (
+                    {department.laboratories.map((lab, idx) => (
                       <li
-                        key={lab}
+                        key={`${lab}-${idx}`}
                         className="pb-2.5 border-b border-[var(--app-border)] last:border-b-0 last:pb-0 leading-relaxed"
                       >
                         {lab}

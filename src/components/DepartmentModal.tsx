@@ -120,8 +120,8 @@ export function DepartmentModal({
                 Research Priorities
               </h4>
               <ul className="space-y-2 text-sm text-[var(--app-text-secondary)] prose-justify">
-                {department.researchFocus.map((topic) => (
-                  <li key={topic} className="pb-2 border-b border-[var(--app-border)] last:border-b-0 leading-relaxed">
+                {department.researchFocus.map((topic, idx) => (
+                  <li key={`${topic}-${idx}`} className="pb-2 border-b border-[var(--app-border)] last:border-b-0 leading-relaxed">
                     {topic}
                   </li>
                 ))}
@@ -133,8 +133,8 @@ export function DepartmentModal({
                 Academic Laboratories
               </h4>
               <ul className="space-y-2 text-sm text-[var(--app-text-secondary)] prose-justify">
-                {department.laboratories.map((lab) => (
-                  <li key={lab} className="pb-2 border-b border-[var(--app-border)] last:border-b-0 leading-relaxed">
+                {department.laboratories.map((lab, idx) => (
+                  <li key={`${lab}-${idx}`} className="pb-2 border-b border-[var(--app-border)] last:border-b-0 leading-relaxed">
                     {lab}
                   </li>
                 ))}

@@ -19,6 +19,7 @@ import {
   Users,
 } from 'lucide-react';
 import { pustApi } from '../../lib/api';
+import { deduplicateById } from '../../lib/listKeys';
 import { usePust } from '../PustContext';
 import { PortalRecordsSkeleton } from '../PustSkeletons';
 import { ScrollableFilterBar, scrollFilterItemWithNeighbors } from '../ScrollableFilterBar';
@@ -185,27 +186,20 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
     setLoading(true);
     try {
       const data = await pustApi.getExamsOverview();
-      setCourses(data.courses);
-      setCirculars(data.circulars);
-      setApplications(data.applications);
-      // Deduplicate by id — Mongo/seed can occasionally surface the same result twice
-      const seenResultIds = new Set<string>();
-      setResults(
-        (data.results || []).filter((r) => {
-          if (!r?.id || seenResultIds.has(r.id)) return false;
-          seenResultIds.add(r.id);
-          return true;
-        })
-      );
-      setGateways(data.gateways);
-      setCommittees(data.committees || []);
-      setDepartmentFaculty(data.departmentFaculty || []);
+      const nextCirculars = deduplicateById(data.circulars || []);
+      setCourses(deduplicateById(data.courses || []));
+      setCirculars(nextCirculars);
+      setApplications(deduplicateById(data.applications || []));
+      setResults(deduplicateById(data.results || []));
+      setGateways(deduplicateById(data.gateways || []));
+      setCommittees(deduplicateById(data.committees || []));
+      setDepartmentFaculty(deduplicateById(data.departmentFaculty || []));
       setHallBlocked(data.hallClearanceBlocked);
       setUnpaidHallDues(data.unpaidHallDues);
-      if (data.circulars.length > 0 && !initializedCircularRef.current) {
+      if (nextCirculars.length > 0 && !initializedCircularRef.current) {
         initializedCircularRef.current = true;
-        setSelectedCircularId(data.circulars[0].id);
-        setSelectedCourses(data.circulars[0].eligibleCourseCodes);
+        setSelectedCircularId(nextCirculars[0].id);
+        setSelectedCourses(nextCirculars[0].eligibleCourseCodes);
       }
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Unable to load examination records.');
@@ -1597,12 +1591,12 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                     Pre-Assigned Eligible Courses (Select Courses to Register)
                   </p>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    {activeCircular.eligibleCourseCodes.map((code) => {
+                    {activeCircular.eligibleCourseCodes.map((code, codeIdx) => {
                       const courseInfo = courses.find((c) => c.code === code);
                       const checked = selectedCourses.includes(code);
                       return (
                         <label
-                          key={code}
+                          key={`${code}-${codeIdx}`}
                           className={`flex items-start gap-2.5 p-3 rounded-xl text-sm cursor-pointer transition-colors ${
                             checked
                               ? `${PORTAL_ROLE.cardTint}`
@@ -3569,9 +3563,9 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                       </div>
                     </div>
                     <div className={`flex flex-wrap gap-2 font-mono text-xs ${PORTAL_ROLE.body}`}>
-                      {r.courses.map((c) => (
+                      {r.courses.map((c, cIdx) => (
                         <span
-                          key={c.code}
+                          key={`${c.code}-${cIdx}`}
                           className={`${PORTAL_ROLE.cardSubtle} px-2 py-1 rounded-md tabular-nums`}
                         >
                           {c.code}: {c.marks} ({c.letterGrade}, {c.gradePoint.toFixed(2)})
@@ -3627,9 +3621,9 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                   </div>
                 </div>
                 <div className={`flex flex-wrap gap-2.5 font-mono text-xs ${PORTAL_ROLE.secondary}`}>
-                  {r.courses.map((c) => (
+                  {r.courses.map((c, cIdx) => (
                     <span
-                      key={c.code}
+                      key={`${c.code}-${cIdx}`}
                       className={`${PORTAL_ROLE.card} px-2 py-1 rounded-md tabular-nums`}
                     >
                       {c.code}: {c.marks} ({c.letterGrade}, {c.gradePoint.toFixed(2)})

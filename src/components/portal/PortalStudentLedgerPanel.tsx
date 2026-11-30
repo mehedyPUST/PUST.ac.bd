@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { RefreshCw, Search } from 'lucide-react';
 import { pustApi } from '../../lib/api';
+import { deduplicateById } from '../../lib/listKeys';
 import type { AuthUser, DepartmentRecord, StudentRecord } from '../../types/pust';
 import { PORTAL_ROLE } from './portalTheme';
 
@@ -199,8 +200,8 @@ export function PortalStudentLedgerPanel({
           className={`px-3 py-2 rounded-lg ${PORTAL_ROLE.input}`}
         >
           <option value="ALL">All Departments</option>
-          {departments.map((d) => (
-            <option key={d.id} value={d.code}>
+          {deduplicateById(departments).map((d, idx) => (
+            <option key={d.id || `dept-${idx}`} value={d.code}>
               {d.code} — {d.name}
             </option>
           ))}
@@ -220,9 +221,9 @@ export function PortalStudentLedgerPanel({
         </p>
       ) : (
         <div className={`divide-y ${PORTAL_ROLE.dividerSubtle} rounded-lg ${PORTAL_ROLE.card} overflow-hidden text-xs`}>
-          {students.map((stu) => (
+          {deduplicateById(students).map((stu, idx) => (
             <div
-              key={stu.id}
+              key={stu.id || `stu-${idx}`}
               className={`p-4 space-y-3 ${editingId === stu.id ? PORTAL_ROLE.rowSelected : PORTAL_ROLE.row}`}
             >
               <div className="flex flex-wrap items-start justify-between gap-3">

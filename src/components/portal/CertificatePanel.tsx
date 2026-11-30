@@ -10,6 +10,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { pustApi } from '../../lib/api';
+import { deduplicateById } from '../../lib/listKeys';
 import { usePust } from '../PustContext';
 import { PortalRecordsSkeleton } from '../PustSkeletons';
 import { DigitalCheckoutModal, type CheckoutTarget } from './DigitalCheckoutModal';
@@ -60,9 +61,9 @@ export function CertificatePanel({ user }: CertificatePanelProps) {
     setLoading(true);
     try {
       const data = await pustApi.getCertificatesOverview();
-      setApplications(data.applications);
+      setApplications(deduplicateById(data.applications || []));
       setFeeConfig(data.feeConfig);
-      setGateways(data.gateways);
+      setGateways(deduplicateById(data.gateways || []));
       setStudent(data.student);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Unable to load certificate workflow.');

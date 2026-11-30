@@ -7,6 +7,7 @@ import {
   buildStudentFeeSummary,
   summarizeStudentResults,
 } from './studentDashboard';
+import { deduplicateById, deduplicateByKey } from './listKeys';
 import type {
   CourseRecord,
   DepartmentRecord,
@@ -419,4 +420,57 @@ test('buildStudentCourseHistory separates completed courses from current enrollm
   assert.equal(history.enrolledCourses[1].code, 'CSE-3106');
   assert.equal(history.enrolledCourses[1].sessionType, 'Laboratory');
   assert.equal(history.enrolledCourses[1].enrollmentStatus, 'Enrolled (Ongoing)');
+});
+
+test('deduplicateById, deduplicateByKey, and buildStudentFeeSummary collapse duplicate hdue-2 rows cleanly', () => {
+  const duplicated = [
+    { id: 'hdue-1', label: 'First' },
+    { id: 'hdue-2', label: 'Due 2' },
+    { id: 'hdue-2', label: 'Due 2 Duplicate' },
+    { id: '', label: 'Unkeyed 1' },
+    { id: '', label: 'Unkeyed 2' },
+  ];
+
+  const unique = deduplicateById(duplicated);
+  assert.equal(unique.length, 4);
+  assert.deepEqual(
+    unique.map((x) => x.label),
+    ['First', 'Due 2', 'Unkeyed 1', 'Unkeyed 2']
+  );
+
+  const uniqueByLabel = deduplicateByKey(
+    [{ code: 'CSE-3101' }, { code: 'CSE-3101' }, { code: 'CSE-3103' }],
+    (x) => x.code
+  );
+  assert.equal(uniqueByLabel.length, 2);
+
+  const dupDues: HallDueRecord[] = [
+    {
+      id: 'hdue-2',
+      academicId: '220108',
+      studentName: 'Nusrat Jahan',
+      hallName: 'Female Hall-1',
+      feeTitle: 'Annual Hall Seat Rent & Dining Fee (2026)',
+      amountBdt: 1500,
+      status: 'Unpaid',
+    },
+    {
+      id: 'hdue-2',
+      academicId: '220108',
+      studentName: 'Nusrat Jahan',
+      hallName: 'Female Hall-1',
+      feeTitle: 'Annual Hall Seat Rent & Dining Fee (2026)',
+      amountBdt: 1500,
+      status: 'Unpaid',
+    },
+  ];
+
+  const summary = buildStudentFeeSummary({
+    hallDues: dupDues,
+    examApplications: [],
+    certificateApps: [],
+    paymentReceipts: [],
+  });
+  assert.equal(summary.items.length, 1);
+  assert.equal(summary.totalOutstandingBdt, 1500);
 });

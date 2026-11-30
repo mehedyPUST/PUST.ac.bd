@@ -64,6 +64,7 @@ import {
   SEED_UNIVERSITY_PROFILE,
   SEED_VC_PROFILES,
 } from './seedData';
+import { deduplicateById } from '../src/lib/listKeys';
 
 export interface StoredUser extends AuthUser {
   passwordHash: string;
@@ -219,19 +220,100 @@ class PustRepository {
   }
 
   private async syncMongoBootstrap(db: Db): Promise<void> {
-    await db.collection('users').createIndex({ email: 1 }, { unique: true });
-    await db.collection('signup_tokens').createIndex({ token: 1 }, { unique: true });
-    await db.collection('students').createIndex({ academicId: 1 }, { unique: true });
-    await db.collection('notices').createIndex({ publishedAt: -1 });
-    await db.collection('bookmarks').createIndex({ userId: 1, itemId: 1 }, { unique: true });
-    await db.collection('exam_results').createIndex({ id: 1 }, { unique: true }).catch(() => undefined);
-    // Remove accidental duplicate exam result documents that share the same business id
-    await this.deduplicateCollectionByField(
-      db,
-      'exam_results',
-      (doc) => String(doc.id || ''),
-      (doc) => (doc.published ? 2 : 0) + (doc.reviewedBy ? 1 : 0)
+    const ensureUniqueIdIndex = async (
+      colName: string,
+      scoreDoc?: (doc: Record<string, unknown>) => number
+    ) => {
+      try {
+        await db.collection(colName).createIndex({ id: 1 }, { unique: true });
+      } catch {
+        await this.deduplicateCollectionByField(
+          db,
+          colName,
+          (doc) => String(doc.id || '').trim(),
+          scoreDoc
+        );
+        await db.collection(colName).createIndex({ id: 1 }, { unique: true }).catch(() => undefined);
+      }
+    };
+
+    await db.collection('users').createIndex({ email: 1 }, { unique: true }).catch(() => undefined);
+    await db.collection('signup_tokens').createIndex({ token: 1 }, { unique: true }).catch(() => undefined);
+    await db.collection('students').createIndex({ academicId: 1 }, { unique: true }).catch(() => undefined);
+    await db.collection('notices').createIndex({ publishedAt: -1 }).catch(() => undefined);
+    await db.collection('bookmarks').createIndex({ userId: 1, itemId: 1 }, { unique: true }).catch(() => undefined);
+
+    const scoreHallDue = (doc: Record<string, unknown>) =>
+      (doc.status === 'Cleared' ? 4 : doc.status === 'Payment Submitted' ? 2 : 1) +
+      (doc.clearanceRef ? 2 : 0) +
+      (doc.receiptNo ? 1 : 0);
+
+    const scoreHallApp = (doc: Record<string, unknown>) =>
+      (doc.status === 'accepted' ? 3 : doc.status === 'rejected' ? 2 : 1) +
+      (Array.isArray(doc.seatHistory) ? doc.seatHistory.length : 0);
+
+    const scoreExamApp = (doc: Record<string, unknown>) =>
+      (doc.verificationStatus === 'Approved' ? 3 : 0) +
+      (doc.paymentStatus === 'Paid' ? 2 : 0) +
+      (doc.admitCardNo ? 2 : 0);
+
+    const scoreExamResult = (doc: Record<string, unknown>) =>
+      (doc.published ? 2 : 0) + (doc.reviewedBy ? 1 : 0);
+
+    const scoreLibraryApp = (doc: Record<string, unknown>) =>
+      doc.status === 'approved'
+        ? 4
+        : doc.status === 'forwarded_to_library'
+          ? 3
+          : doc.status === 'rejected'
+            ? 2
+            : 1;
+
+    const scoreCertificateApp = (doc: Record<string, unknown>) =>
+      (doc.finalAdminStatus === 'approved'
+        ? 4
+        : doc.finalAdminStatus === 'ready_for_admin'
+          ? 3
+          : 1) + (doc.certificateSerial ? 2 : 0);
+
+    // Ensure unique { id: 1 } indexes (deduplicating any pre-existing duplicates first)
+    // BEFORE seedIfEmpty runs so concurrent cold starts can never insert duplicate IDs.
+    await ensureUniqueIdIndex('users', (doc) =>
+      (doc.approvalStatus === 'approved' ? 2 : 0) +
+      (Array.isArray(doc.additionalRoles) ? doc.additionalRoles.length : 0)
     );
+    await ensureUniqueIdIndex('signup_tokens', (doc) => (doc.used ? 2 : 1));
+    await ensureUniqueIdIndex('students', (doc) =>
+      Number(doc.completedSemesters || 0) + (doc.allResultsPublished ? 2 : 0)
+    );
+    await ensureUniqueIdIndex('publications');
+    await ensureUniqueIdIndex('notices');
+    await ensureUniqueIdIndex('courses');
+    await ensureUniqueIdIndex('library_applications', scoreLibraryApp);
+    await ensureUniqueIdIndex('library_cards', (doc) => (doc.status === 'Active' ? 2 : 0));
+    await ensureUniqueIdIndex('library_borrows', (doc) => (doc.status === 'Returned' ? 2 : 1));
+    await ensureUniqueIdIndex('hall_circulars');
+    await ensureUniqueIdIndex('hall_applications', scoreHallApp);
+    await ensureUniqueIdIndex('hall_dues', scoreHallDue);
+    await ensureUniqueIdIndex('exam_circulars');
+    await ensureUniqueIdIndex('exam_committees');
+    await ensureUniqueIdIndex('exam_applications', scoreExamApp);
+    await ensureUniqueIdIndex('exam_results', scoreExamResult);
+    await ensureUniqueIdIndex('raw_course_grades', (doc) =>
+      doc.status === 'finalized' ? 3 : doc.status === 'reviewed' ? 2 : 1
+    );
+    await ensureUniqueIdIndex('certificate_applications', scoreCertificateApp);
+    await ensureUniqueIdIndex('payment_gateways');
+    await ensureUniqueIdIndex('payment_receipts');
+    await ensureUniqueIdIndex('inquiries', (doc) => (doc.status === 'Reviewed' ? 2 : 1));
+    await ensureUniqueIdIndex('department_requests');
+    await ensureUniqueIdIndex('faculty_profile_requests');
+    await ensureUniqueIdIndex('gallery_items');
+    await ensureUniqueIdIndex('banner_slides');
+    await ensureUniqueIdIndex('about_sections');
+    await ensureUniqueIdIndex('vc_profiles');
+    await ensureUniqueIdIndex('audit_logs');
+    await ensureUniqueIdIndex('bookmarks');
 
     const seedIfEmpty = async <T extends { id: string }>(name: string, docs: T[]) => {
       const c = db.collection<T>(name);
@@ -286,7 +368,7 @@ class PustRepository {
     await seedIfEmpty('about_sections', SEED_ABOUT_SECTIONS);
     await seedIfEmpty('vc_profiles', SEED_VC_PROFILES);
 
-    const INSTITUTIONAL_SEED_VERSION = 20;
+    const INSTITUTIONAL_SEED_VERSION = 21;
     const seedMetaCol = db.collection<{ id: string; version: number; syncedAt: string }>('seed_meta');
     const seedMeta = await seedMetaCol.findOne({ id: 'institutional_content' });
     if (!seedMeta || seedMeta.version < INSTITUTIONAL_SEED_VERSION) {
@@ -309,9 +391,22 @@ class PustRepository {
         'payment_gateways',
         'exam_circulars',
         'hall_circulars',
+        'library_cards',
+        'payment_receipts',
+        'inquiries',
+        'department_requests',
+        'faculty_profile_requests',
+        'exam_committees',
+        'raw_course_grades',
+        'signup_tokens',
       ]) {
         await this.deduplicateCollectionByField(db, colName, (doc) => String(doc.id || '').trim());
       }
+      await this.deduplicateCollectionByField(db, 'hall_dues', (doc) => String(doc.id || '').trim(), scoreHallDue);
+      await this.deduplicateCollectionByField(db, 'hall_applications', (doc) => String(doc.id || '').trim(), scoreHallApp);
+      await this.deduplicateCollectionByField(db, 'exam_applications', (doc) => String(doc.id || '').trim(), scoreExamApp);
+      await this.deduplicateCollectionByField(db, 'library_applications', (doc) => String(doc.id || '').trim(), scoreLibraryApp);
+      await this.deduplicateCollectionByField(db, 'certificate_applications', (doc) => String(doc.id || '').trim(), scoreCertificateApp);
 
       await db.collection('departments').createIndex({ code: 1 }, { unique: true }).catch(() => undefined);
       await db.collection('departments').createIndex({ id: 1 }, { unique: true }).catch(() => undefined);
@@ -476,10 +571,11 @@ class PustRepository {
   }
 
   private async getAll<T extends { id: string }>(name: string, mem: T[]): Promise<T[]> {
-    if (this.storageBackend === 'mongodb') {
-      return this.col<T>(name).find({}, { projection: { _id: 0 } }).toArray() as Promise<T[]>;
-    }
-    return [...mem];
+    const raw =
+      this.storageBackend === 'mongodb'
+        ? ((await this.col<T>(name).find({}, { projection: { _id: 0 } }).toArray()) as T[])
+        : [...mem];
+    return deduplicateById(raw);
   }
 
   private async insertItem<T extends { id: string }>(name: string, mem: T[], item: T): Promise<T> {
@@ -487,7 +583,12 @@ class PustRepository {
       await this.col<T>(name).insertOne({ ...item } as never);
       return item;
     }
-    mem.unshift(item);
+    const existingIdx = mem.findIndex((x) => x.id === item.id);
+    if (existingIdx !== -1) {
+      mem[existingIdx] = item;
+    } else {
+      mem.unshift(item);
+    }
     return item;
   }
 

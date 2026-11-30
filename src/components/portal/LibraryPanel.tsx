@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { CheckCircle2, Clock, QrCode, ShieldCheck } from 'lucide-react';
 import { pustApi } from '../../lib/api';
+import { deduplicateById } from '../../lib/listKeys';
 import { usePust } from '../PustContext';
 import { PortalRecordsSkeleton } from '../PustSkeletons';
 import { DigitalDocumentModal, type DigitalDocumentData } from './DigitalDocumentModal';
@@ -41,9 +42,9 @@ export function LibraryPanel({ user }: LibraryPanelProps) {
     setLoading(true);
     try {
       const data = await pustApi.getLibraryOverview();
-      setApplications(data.applications);
-      setCards(data.cards);
-      setBorrows(data.borrows);
+      setApplications(deduplicateById(data.applications || []));
+      setCards(deduplicateById(data.cards || []));
+      setBorrows(deduplicateById(data.borrows || []));
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Unable to load library records.');
     } finally {

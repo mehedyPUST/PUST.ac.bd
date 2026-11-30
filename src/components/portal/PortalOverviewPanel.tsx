@@ -24,6 +24,7 @@ import {
   Users,
 } from 'lucide-react';
 import type { RoleContextOption } from '../../lib/roleContext';
+import { deduplicateById } from '../../lib/listKeys';
 import type {
   AuthUser,
   BookmarkRecord,
@@ -686,9 +687,9 @@ export function PortalOverviewPanel({
                 </div>
               ) : (
                 <div className="divide-y divide-[var(--color-border-default)]">
-                  {targetedNotifications.slice(0, 5).map((n) => (
+                  {deduplicateById(targetedNotifications).slice(0, 5).map((n, idx) => (
                     <button
-                      key={n.id}
+                      key={n.id || `notice-${idx}`}
                       type="button"
                       onClick={() => onOpenNotice(n)}
                       className={`w-full py-2.5 flex items-center justify-between gap-4 text-left -mx-2 px-2 rounded-lg cursor-pointer ${PORTAL_ROLE.row}`}
@@ -710,9 +711,9 @@ export function PortalOverviewPanel({
               )
             ) : receipts.length > 0 ? (
               <div className="divide-y divide-[var(--color-border-default)]">
-                {receipts.slice(0, 5).map((r) => (
+                {deduplicateById(receipts).slice(0, 5).map((r, idx) => (
                   <div
-                    key={r.id}
+                    key={r.id || `receipt-${idx}`}
                     className={`py-2.5 flex items-center justify-between gap-3 -mx-2 px-2 rounded-lg ${PORTAL_ROLE.row}`}
                   >
                     <div className="min-w-0 space-y-0.5">
@@ -741,9 +742,9 @@ export function PortalOverviewPanel({
               </div>
             ) : (
               <div className="divide-y divide-[var(--color-border-default)]">
-                {bookmarks.slice(0, 5).map((b) => (
+                {deduplicateById(bookmarks).slice(0, 5).map((b, idx) => (
                   <div
-                    key={b.id}
+                    key={b.id || `bookmark-${idx}`}
                     className={`py-2.5 flex items-center justify-between gap-3 -mx-2 px-2 rounded-lg ${PORTAL_ROLE.row}`}
                   >
                     <div className="min-w-0 space-y-0.5">

@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import { CreditCard, Printer } from 'lucide-react';
 import { pustApi } from '../../lib/api';
+import { deduplicateById } from '../../lib/listKeys';
 import { usePust } from '../PustContext';
 import { PortalRecordsSkeleton } from '../PustSkeletons';
 import { DigitalCheckoutModal, type CheckoutTarget } from './DigitalCheckoutModal';
@@ -73,13 +74,14 @@ export function HallPanel({ user }: HallPanelProps) {
     setLoading(true);
     try {
       const data = await pustApi.getHallsOverview();
-      setCirculars(data.circulars);
-      setApplications(data.applications);
-      setDues(data.dues);
-      setGateways(data.gateways || []);
-      if (data.circulars.length > 0 && !initializedHallCircularRef.current) {
+      const nextCirculars = deduplicateById(data.circulars || []);
+      setCirculars(nextCirculars);
+      setApplications(deduplicateById(data.applications || []));
+      setDues(deduplicateById(data.dues || []));
+      setGateways(deduplicateById(data.gateways || []));
+      if (nextCirculars.length > 0 && !initializedHallCircularRef.current) {
         initializedHallCircularRef.current = true;
-        setApplyCircularId(data.circulars[0].id);
+        setApplyCircularId(nextCirculars[0].id);
       }
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Unable to load hall records.');
@@ -341,8 +343,8 @@ export function HallPanel({ user }: HallPanelProps) {
           <p className={`text-sm ${PORTAL_ROLE.secondary}`}>No open hall seat circulars currently active.</p>
         ) : (
           <div className={`rounded-xl divide-y ${PORTAL_ROLE.dividerSubtle} ${PORTAL_ROLE.cardSubtle} overflow-hidden`}>
-            {circulars.map((c) => (
-              <div key={c.id} className={`p-4 space-y-1.5 ${PORTAL_ROLE.row}`}>
+            {circulars.map((c, idx) => (
+              <div key={c.id || `hall-circ-${idx}`} className={`p-4 space-y-1.5 ${PORTAL_ROLE.row}`}>
                 <div className="flex flex-wrap items-center gap-2 font-mono text-xs tabular-nums">
                   <span className={`px-2 py-0.5 rounded font-semibold ${PORTAL_ROLE.badgeMetric}`}>
                     {c.hallName}
@@ -369,8 +371,8 @@ export function HallPanel({ user }: HallPanelProps) {
                 onChange={(e) => setApplyCircularId(e.target.value)}
                 className={`px-3 py-2 text-sm rounded-lg ${PORTAL_ROLE.input}`}
               >
-                {circulars.map((c) => (
-                  <option key={c.id} value={c.id}>
+                {circulars.map((c, idx) => (
+                  <option key={c.id || `hall-circ-opt-${idx}`} value={c.id}>
                     {c.hallName} — {c.title}
                   </option>
                 ))}
@@ -405,7 +407,7 @@ export function HallPanel({ user }: HallPanelProps) {
           <p className={`text-sm ${PORTAL_ROLE.secondary}`}>No hall seat applications on record.</p>
         ) : (
           <div className={`rounded-xl divide-y ${PORTAL_ROLE.dividerSubtle} ${PORTAL_ROLE.card} overflow-hidden`}>
-            {applications.map((app) => {
+            {applications.map((app, idx) => {
               const input = seatInputs[app.id] || { seat: app.assignedSeat || 'Room 204 · Bed A', note: '' };
               const statusBadge =
                 app.status === 'accepted'
@@ -415,7 +417,7 @@ export function HallPanel({ user }: HallPanelProps) {
                     : PORTAL_ROLE.badgeWarning;
 
               return (
-                <div key={app.id} className={`p-4 space-y-3 ${PORTAL_ROLE.row}`}>
+                <div key={app.id || `hall-app-${idx}`} className={`p-4 space-y-3 ${PORTAL_ROLE.row}`}>
                   <div className="flex flex-wrap justify-between gap-2">
                     <div className="space-y-1">
                       <p className={`font-medium ${PORTAL_ROLE.heading}`}>
@@ -577,7 +579,7 @@ export function HallPanel({ user }: HallPanelProps) {
           <p className={`text-sm ${PORTAL_ROLE.secondary}`}>No residential Hall dues on record.</p>
         ) : (
           <div className={`rounded-xl divide-y ${PORTAL_ROLE.dividerSubtle} ${PORTAL_ROLE.card} overflow-hidden`}>
-            {dues.map((d) => {
+            {dues.map((d, idx) => {
               const dueBadge =
                 d.status === 'Cleared'
                   ? PORTAL_ROLE.badgeTint
@@ -586,7 +588,7 @@ export function HallPanel({ user }: HallPanelProps) {
                     : PORTAL_ROLE.badgeUrgent;
 
               return (
-                <div key={d.id} className={`p-4 space-y-2 ${PORTAL_ROLE.row}`}>
+                <div key={d.id || `hall-due-${idx}`} className={`p-4 space-y-2 ${PORTAL_ROLE.row}`}>
                   <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
                     <div className="space-y-1">
                       <p className={`font-medium ${PORTAL_ROLE.heading}`}>
