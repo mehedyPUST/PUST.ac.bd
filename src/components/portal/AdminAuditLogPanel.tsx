@@ -222,7 +222,7 @@ export function AdminAuditLogPanel() {
   return (
     <div className="space-y-6">
       {/* Header & Controls */}
-      <div className={`${PORTAL_ROLE.card} rounded-lg p-6 space-y-5 shadow-2xs`}>
+      <div className={`${PORTAL_ROLE.card} rounded-lg p-4 sm:p-6 space-y-5 shadow-2xs`}>
         <div className={`flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b ${PORTAL_ROLE.dividerSubtle} pb-4`}>
           <div className="space-y-1">
             <p className={`font-mono text-[11px] uppercase tracking-wider ${PORTAL_ROLE.secondary} font-semibold`}>
@@ -242,7 +242,7 @@ export function AdminAuditLogPanel() {
               type="button"
               onClick={() => loadLogs(true)}
               disabled={refreshing}
-              className={`${PORTAL_ROLE.btnOutline} inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold cursor-pointer whitespace-nowrap shrink-0 transition-colors`}
+              className={`${PORTAL_ROLE.btnOutline} inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 rounded-lg text-xs font-semibold cursor-pointer whitespace-nowrap shrink-0 transition-colors`}
             >
               <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? 'animate-spin' : ''}`} />
               <span>{refreshing ? 'Refreshing...' : 'Refresh Log'}</span>
@@ -251,7 +251,7 @@ export function AdminAuditLogPanel() {
               type="button"
               onClick={handleExportCsv}
               disabled={filteredLogs.length === 0}
-              className={`${PORTAL_ROLE.btnPrimary} inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold cursor-pointer whitespace-nowrap shrink-0`}
+              className={`${PORTAL_ROLE.btnPrimary} inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 rounded-lg text-xs font-semibold cursor-pointer whitespace-nowrap shrink-0`}
             >
               <Download className="w-3.5 h-3.5" />
               <span>Export CSV ({filteredLogs.length})</span>
@@ -260,28 +260,28 @@ export function AdminAuditLogPanel() {
         </div>
 
         {/* 4-Column KPI Summary Strip */}
-        <dl className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-          <div className={`${PORTAL_ROLE.cardSubtle} rounded-lg px-4 py-3`}>
+        <dl className="grid grid-cols-1 min-[360px]:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div className={`${PORTAL_ROLE.cardSubtle} rounded-lg px-3.5 py-3 sm:px-4`}>
             <dt className={`text-[11px] ${PORTAL_ROLE.secondary}`}>Total Recorded Events</dt>
-            <dd className={`font-mono text-2xl font-semibold ${PORTAL_ROLE.heading} tabular-nums mt-0.5`}>
+            <dd className={`font-mono text-xl sm:text-2xl font-semibold ${PORTAL_ROLE.heading} tabular-nums mt-0.5`}>
               {loading ? '...' : metrics.total}
             </dd>
           </div>
-          <div className={`${PORTAL_ROLE.calloutUrgent} rounded-lg px-4 py-3`}>
+          <div className={`${PORTAL_ROLE.calloutUrgent} rounded-lg px-3.5 py-3 sm:px-4`}>
             <dt className={`text-[11px] ${PORTAL_ROLE.secondary}`}>Privilege &amp; Security</dt>
-            <dd className={`font-mono text-2xl font-semibold ${PORTAL_ROLE.heading} tabular-nums mt-0.5`}>
+            <dd className={`font-mono text-xl sm:text-2xl font-semibold ${PORTAL_ROLE.heading} tabular-nums mt-0.5`}>
               {loading ? '...' : metrics.criticalPrivilege}
             </dd>
           </div>
-          <div className={`${PORTAL_ROLE.calloutWarning} rounded-lg px-4 py-3`}>
+          <div className={`${PORTAL_ROLE.calloutWarning} rounded-lg px-3.5 py-3 sm:px-4`}>
             <dt className={`text-[11px] ${PORTAL_ROLE.secondary}`}>Account &amp; Access</dt>
-            <dd className={`font-mono text-2xl font-semibold ${PORTAL_ROLE.heading} tabular-nums mt-0.5`}>
+            <dd className={`font-mono text-xl sm:text-2xl font-semibold ${PORTAL_ROLE.heading} tabular-nums mt-0.5`}>
               {loading ? '...' : metrics.accountEvents}
             </dd>
           </div>
-          <div className={`${PORTAL_ROLE.calloutHonor} rounded-lg px-4 py-3`}>
+          <div className={`${PORTAL_ROLE.calloutHonor} rounded-lg px-3.5 py-3 sm:px-4`}>
             <dt className={`text-[11px] ${PORTAL_ROLE.secondary}`}>Governance &amp; Finance</dt>
-            <dd className={`font-mono text-2xl font-semibold ${PORTAL_ROLE.heading} tabular-nums mt-0.5`}>
+            <dd className={`font-mono text-xl sm:text-2xl font-semibold ${PORTAL_ROLE.heading} tabular-nums mt-0.5`}>
               {loading ? '...' : metrics.configGovernance}
             </dd>
           </div>
@@ -414,99 +414,156 @@ export function AdminAuditLogPanel() {
             )}
           </div>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[820px] text-left border-collapse text-xs">
-              <thead>
-                <tr className={`${PORTAL_ROLE.tableHead} font-mono text-[11px] font-semibold uppercase tracking-wider`}>
-                  <th className="py-2.5 pl-5 pr-3 w-14">S.N</th>
-                  <th className="py-2.5 px-3 w-36">Timestamp</th>
-                  <th className="py-2.5 px-3 w-44">Severity &amp; Category</th>
-                  <th className="py-2.5 px-3 w-52">Actor</th>
-                  <th className="py-2.5 px-3">Action &amp; Target</th>
-                  <th className="py-2.5 pl-3 pr-5 text-right w-24">Inspect</th>
-                </tr>
-              </thead>
-              <tbody className={`divide-y ${PORTAL_ROLE.dividerSubtle}`}>
-                {filteredLogs.map((log, idx) => {
-                  const { date, time } = formatAuditTimestamp(log.timestamp);
-                  const severity = log.severity || 'standard';
-                  const category = log.category || 'Academic & Workflow';
-                  return (
-                    <tr
-                      key={log.id}
-                      onClick={() => setSelectedLog(log)}
-                      className={`${PORTAL_ROLE.row} cursor-pointer`}
-                    >
-                      <td className={`py-3 pl-5 pr-3 font-mono ${PORTAL_ROLE.secondary} tabular-nums align-top`}>
-                        {String(idx + 1).padStart(2, '0')}
-                      </td>
-                      <td className="py-3 px-3 font-mono tabular-nums align-top">
-                        <span className={`block font-medium ${PORTAL_ROLE.heading}`}>{date}</span>
-                        <span className={`block text-[11px] ${PORTAL_ROLE.secondary}`}>{time}</span>
-                      </td>
-                      <td className="py-3 px-3 align-top">
+          <>
+            <div className={`md:hidden divide-y ${PORTAL_ROLE.dividerSubtle}`}>
+              {filteredLogs.map((log, idx) => {
+                const { date, time } = formatAuditTimestamp(log.timestamp);
+                const severity = log.severity || 'standard';
+                const category = log.category || 'Academic & Workflow';
+                return (
+                  <div
+                    key={`m-${log.id}`}
+                    onClick={() => setSelectedLog(log)}
+                    className={`${PORTAL_ROLE.row} p-4 space-y-2.5 cursor-pointer text-xs`}
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="flex flex-wrap items-center gap-2 min-w-0">
+                        <span className={`font-mono text-[11px] ${PORTAL_ROLE.secondary} tabular-nums`}>
+                          #{String(idx + 1).padStart(2, '0')}
+                        </span>
                         <SeverityMarker severity={severity} />
-                        <span className={`block text-[11px] ${PORTAL_ROLE.secondary} mt-1`}>{category}</span>
-                      </td>
-                      <td className="py-3 px-3 align-top">
-                        <span className={`block font-semibold ${PORTAL_ROLE.heading} truncate max-w-[200px]`}>
-                          {log.actorName}
+                      </div>
+                      <span className={`font-mono text-[11px] ${PORTAL_ROLE.secondary} tabular-nums shrink-0`}>
+                        {date} · {time}
+                      </span>
+                    </div>
+                    <div className="min-w-0 space-y-0.5">
+                      <p className={`font-semibold ${PORTAL_ROLE.heading}`}>{log.action}</p>
+                      <p className={`${PORTAL_ROLE.body} break-words`}>{log.target}</p>
+                      {log.details && (
+                        <p className={`font-mono text-[11px] ${PORTAL_ROLE.secondary} line-clamp-2 break-words`}>
+                          {log.details}
+                        </p>
+                      )}
+                    </div>
+                    <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                      <div className="min-w-0 text-[11px]">
+                        <span className={`font-semibold ${PORTAL_ROLE.heading}`}>{log.actorName}</span>
+                        <span className={`ml-1.5 font-mono ${PORTAL_ROLE.secondary}`}>
+                          {log.actorRole} · {category}
                         </span>
-                        <span className={`block font-mono text-[11px] ${PORTAL_ROLE.secondary} truncate max-w-[200px]`}>
-                          {log.actorRole}
-                          {log.actorEmail ? ` · ${log.actorEmail}` : ''}
-                        </span>
-                      </td>
-                      <td className="py-3 px-3 align-top min-w-[240px]">
-                        <span className={`block font-semibold ${PORTAL_ROLE.heading}`}>{log.action}</span>
-                        <span className={`block ${PORTAL_ROLE.body} mt-0.5 break-words`}>{log.target}</span>
-                        {log.details && (
-                          <span className={`block font-mono text-[11px] ${PORTAL_ROLE.secondary} mt-1 line-clamp-1`}>
-                            {log.details}
+                      </div>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setSelectedLog(log);
+                        }}
+                        className={`${PORTAL_ROLE.btnOutline} inline-flex items-center gap-1 min-h-[36px] px-3 rounded-md text-[11px] font-semibold cursor-pointer whitespace-nowrap shrink-0 transition-colors`}
+                      >
+                        <Eye className="w-3 h-3" />
+                        <span>Details</span>
+                      </button>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            <div className="hidden md:block overflow-x-auto">
+              <table className="w-full min-w-[820px] text-left border-collapse text-xs">
+                <thead>
+                  <tr className={`${PORTAL_ROLE.tableHead} font-mono text-[11px] font-semibold uppercase tracking-wider`}>
+                    <th className="py-2.5 pl-5 pr-3 w-14">S.N</th>
+                    <th className="py-2.5 px-3 w-36">Timestamp</th>
+                    <th className="py-2.5 px-3 w-44">Severity &amp; Category</th>
+                    <th className="py-2.5 px-3 w-52">Actor</th>
+                    <th className="py-2.5 px-3">Action &amp; Target</th>
+                    <th className="py-2.5 pl-3 pr-5 text-right w-24">Inspect</th>
+                  </tr>
+                </thead>
+                <tbody className={`divide-y ${PORTAL_ROLE.dividerSubtle}`}>
+                  {filteredLogs.map((log, idx) => {
+                    const { date, time } = formatAuditTimestamp(log.timestamp);
+                    const severity = log.severity || 'standard';
+                    const category = log.category || 'Academic & Workflow';
+                    return (
+                      <tr
+                        key={log.id}
+                        onClick={() => setSelectedLog(log)}
+                        className={`${PORTAL_ROLE.row} cursor-pointer`}
+                      >
+                        <td className={`py-3 pl-5 pr-3 font-mono ${PORTAL_ROLE.secondary} tabular-nums align-top`}>
+                          {String(idx + 1).padStart(2, '0')}
+                        </td>
+                        <td className="py-3 px-3 font-mono tabular-nums align-top">
+                          <span className={`block font-medium ${PORTAL_ROLE.heading}`}>{date}</span>
+                          <span className={`block text-[11px] ${PORTAL_ROLE.secondary}`}>{time}</span>
+                        </td>
+                        <td className="py-3 px-3 align-top">
+                          <SeverityMarker severity={severity} />
+                          <span className={`block text-[11px] ${PORTAL_ROLE.secondary} mt-1`}>{category}</span>
+                        </td>
+                        <td className="py-3 px-3 align-top">
+                          <span className={`block font-semibold ${PORTAL_ROLE.heading} truncate max-w-[200px]`}>
+                            {log.actorName}
                           </span>
-                        )}
-                      </td>
-                      <td className="py-3 pl-3 pr-5 text-right align-top">
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            setSelectedLog(log);
-                          }}
-                          className={`${PORTAL_ROLE.btnOutline} inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-semibold cursor-pointer whitespace-nowrap transition-colors`}
-                        >
-                          <Eye className="w-3 h-3" />
-                          <span>Details</span>
-                        </button>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
+                          <span className={`block font-mono text-[11px] ${PORTAL_ROLE.secondary} truncate max-w-[200px]`}>
+                            {log.actorRole}
+                            {log.actorEmail ? ` · ${log.actorEmail}` : ''}
+                          </span>
+                        </td>
+                        <td className="py-3 px-3 align-top min-w-[240px]">
+                          <span className={`block font-semibold ${PORTAL_ROLE.heading}`}>{log.action}</span>
+                          <span className={`block ${PORTAL_ROLE.body} mt-0.5 break-words`}>{log.target}</span>
+                          {log.details && (
+                            <span className={`block font-mono text-[11px] ${PORTAL_ROLE.secondary} mt-1 line-clamp-1`}>
+                              {log.details}
+                            </span>
+                          )}
+                        </td>
+                        <td className="py-3 pl-3 pr-5 text-right align-top">
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setSelectedLog(log);
+                            }}
+                            className={`${PORTAL_ROLE.btnOutline} inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-semibold cursor-pointer whitespace-nowrap transition-colors`}
+                          >
+                            <Eye className="w-3 h-3" />
+                            <span>Details</span>
+                          </button>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </>
         )}
       </div>
 
       {/* Audit Event Inspector Modal */}
       {selectedLog && (
         <div
-          className={`fixed inset-0 z-50 flex items-center justify-center ${PORTAL_ROLE.modalBackdrop} p-4`}
+          className={`fixed inset-0 z-50 flex items-end sm:items-center justify-center ${PORTAL_ROLE.modalBackdrop} p-0 sm:p-4`}
           role="dialog"
           aria-modal="true"
           aria-labelledby="audit-detail-title"
           onClick={() => setSelectedLog(null)}
         >
           <div
-            className={`w-full max-w-xl ${PORTAL_ROLE.modal} rounded-lg overflow-hidden`}
+            className={`w-full max-w-xl ${PORTAL_ROLE.modal} rounded-t-2xl sm:rounded-lg overflow-hidden max-h-[92dvh] flex flex-col`}
             onClick={(e) => e.stopPropagation()}
           >
-            <div className={`px-6 py-4 border-b ${PORTAL_ROLE.dividerSubtle} ${PORTAL_ROLE.banner} flex items-center justify-between gap-3`}>
-              <div>
+            <div className={`px-4 sm:px-6 py-3.5 sm:py-4 border-b ${PORTAL_ROLE.dividerSubtle} ${PORTAL_ROLE.banner} flex items-center justify-between gap-3 shrink-0`}>
+              <div className="min-w-0">
                 <p className={`font-mono text-[11px] uppercase tracking-[0.14em] ${PORTAL_ROLE.secondary}`}>
                   Audit Event Inspector
                 </p>
-                <h3 id="audit-detail-title" className={`font-serif text-lg font-medium ${PORTAL_ROLE.heading}`}>
+                <h3 id="audit-detail-title" className={`font-serif text-lg font-medium ${PORTAL_ROLE.heading} truncate`}>
                   {selectedLog.action}
                 </h3>
               </div>
@@ -514,19 +571,19 @@ export function AdminAuditLogPanel() {
                 type="button"
                 onClick={() => setSelectedLog(null)}
                 aria-label="Close audit detail modal"
-                className={`${PORTAL_ROLE.chromeBtn} p-1.5 rounded-lg cursor-pointer`}
+                className={`${PORTAL_ROLE.chromeBtn} min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-lg cursor-pointer shrink-0`}
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="p-6 space-y-4 text-xs">
+            <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 text-xs">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className={`${PORTAL_ROLE.cardSubtle} rounded-lg p-3`}>
                   <p className={`font-mono text-[10px] uppercase tracking-wider ${PORTAL_ROLE.secondary}`}>
                     Severity &amp; Category
                   </p>
-                  <div className="mt-1.5 flex items-center gap-2">
+                  <div className="mt-1.5 flex flex-wrap items-center gap-2">
                     <SeverityMarker severity={selectedLog.severity || 'standard'} />
                     <span className={PORTAL_ROLE.secondary}>·</span>
                     <span className={`font-medium ${PORTAL_ROLE.body}`}>
@@ -538,7 +595,7 @@ export function AdminAuditLogPanel() {
                   <p className={`font-mono text-[10px] uppercase tracking-wider ${PORTAL_ROLE.secondary}`}>
                     Recorded Timestamp
                   </p>
-                  <p className={`font-mono font-semibold ${PORTAL_ROLE.heading} tabular-nums mt-1`}>
+                  <p className={`font-mono font-semibold ${PORTAL_ROLE.heading} tabular-nums mt-1 break-all`}>
                     {selectedLog.timestamp}
                   </p>
                 </div>
@@ -556,7 +613,7 @@ export function AdminAuditLogPanel() {
                     </span>
                   </p>
                   {selectedLog.actorEmail && (
-                    <p className={`font-mono text-xs ${PORTAL_ROLE.secondary} mt-0.5`}>
+                    <p className={`font-mono text-xs ${PORTAL_ROLE.secondary} mt-0.5 break-all`}>
                       {selectedLog.actorEmail}
                     </p>
                   )}
@@ -583,14 +640,14 @@ export function AdminAuditLogPanel() {
                 )}
               </div>
 
-              <div className="flex items-center justify-between gap-3 pt-1">
-                <span className={`font-mono text-[11px] ${PORTAL_ROLE.secondary} truncate`}>
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+                <span className={`font-mono text-[11px] ${PORTAL_ROLE.secondary} truncate min-w-0`}>
                   ID: {selectedLog.id}
                 </span>
                 <button
                   type="button"
                   onClick={() => setSelectedLog(null)}
-                  className={`${PORTAL_ROLE.btnPrimary} px-4 py-2 rounded-lg font-semibold cursor-pointer whitespace-nowrap`}
+                  className={`${PORTAL_ROLE.btnPrimary} min-h-[40px] px-4 py-2 rounded-lg font-semibold cursor-pointer whitespace-nowrap`}
                 >
                   Close
                 </button>

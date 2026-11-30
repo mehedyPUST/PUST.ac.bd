@@ -311,8 +311,8 @@ export function AcademicProgramsView({
               </h2>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3">
-              <div className="relative min-w-[240px] flex-1 sm:flex-initial">
+            <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto">
+              <div className="relative w-full sm:w-auto sm:min-w-[240px] flex-1 sm:flex-initial">
                 <label htmlFor="program-matrix-search" className="sr-only">
                   Filter departments or degrees
                 </label>
@@ -392,7 +392,66 @@ export function AcademicProgramsView({
             </div>
           ) : (
             <div className="rounded-2xl border border-[var(--app-border)] bg-[var(--app-surface)] overflow-hidden">
-              <div className="overflow-x-auto">
+              {/* Mobile Degree Matrix Cards (< md) */}
+              <div className="md:hidden divide-y divide-[var(--app-border)]">
+                {filteredMatrixDepartments.map((dept) => {
+                  const isOpening = openingDeptCode === dept.code;
+                  return (
+                    <div key={`mobile-${dept.id}`} className="p-4 space-y-2.5">
+                      <div className="flex items-center justify-between gap-2 font-mono text-xs tabular-nums">
+                        <span className="font-semibold text-[var(--app-accent-text)]">
+                          {dept.officialCode ? `${dept.officialCode} · ${dept.code}` : dept.code}
+                        </span>
+                        <span className="text-[var(--app-text-secondary)] font-medium">
+                          {dept.intakeSeats} seats
+                        </span>
+                      </div>
+                      <div>
+                        <Link
+                          href={getDepartmentHref(dept)}
+                          prefetch={true}
+                          onMouseEnter={() => prefetchDepartment(dept)}
+                          onFocus={() => prefetchDepartment(dept)}
+                          onClick={() => onOpenDepartmentLink(dept)}
+                          className="font-serif text-base font-medium text-[var(--app-text)] hover:text-[var(--app-accent-text)] hover:underline underline-offset-4 block"
+                        >
+                          {dept.name}
+                        </Link>
+                        <p className="text-xs text-[var(--app-text-muted)] mt-0.5">{dept.faculty}</p>
+                      </div>
+                      <p className="font-mono text-xs text-[var(--app-text-secondary)] leading-relaxed">
+                        {dept.degrees.join(' · ')}
+                      </p>
+                      <div className="pt-1">
+                        <Link
+                          href={getDepartmentHref(dept)}
+                          prefetch={true}
+                          aria-busy={isOpening}
+                          onMouseEnter={() => prefetchDepartment(dept)}
+                          onFocus={() => prefetchDepartment(dept)}
+                          onClick={() => onOpenDepartmentLink(dept)}
+                          className="inline-flex items-center gap-1.5 min-h-[38px] text-xs font-semibold text-[var(--app-accent-text)] hover:underline cursor-pointer"
+                        >
+                          {isOpening ? (
+                            <>
+                              <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                              Opening
+                            </>
+                          ) : (
+                            <>
+                              Curriculum &amp; Portal
+                              <ArrowUpRight className="w-3.5 h-3.5" />
+                            </>
+                          )}
+                        </Link>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* Desktop Degree Matrix Table (>= md) */}
+              <div className="hidden md:block overflow-x-auto">
                 <table className="w-full text-left border-collapse">
                   <thead>
                     <tr className="border-b border-[var(--app-border-strong)] bg-[var(--app-surface-2)] font-mono text-[10px] uppercase tracking-wider text-[var(--app-text-faint)]">

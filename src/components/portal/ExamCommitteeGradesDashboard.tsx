@@ -1625,14 +1625,14 @@ export function ExamCommitteeGradesDashboard({
                                           g.status === 'reviewed' ? 'submitted' : 'reviewed'
                                         )
                                       }
-                                      className={`px-3 py-1.5 rounded-md disabled:opacity-50 cursor-pointer whitespace-nowrap shrink-0 ${PORTAL_ROLE.btnOutline}`}
+                                      className={`min-h-[36px] px-3 py-1.5 rounded-md disabled:opacity-50 cursor-pointer whitespace-nowrap shrink-0 ${PORTAL_ROLE.btnOutline}`}
                                     >
                                       {g.status === 'reviewed' ? 'Unverify' : 'Verify'}
                                     </button>
                                     <button
                                       type="button"
                                       onClick={() => openModerationEditor(g)}
-                                      className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-md cursor-pointer whitespace-nowrap shrink-0 ${PORTAL_ROLE.btnNeutral}`}
+                                      className={`min-h-[36px] inline-flex items-center gap-1 px-3 py-1.5 rounded-md cursor-pointer whitespace-nowrap shrink-0 ${PORTAL_ROLE.btnNeutral}`}
                                     >
                                       <SlidersHorizontal className="w-3 h-3" />
                                       Adjust

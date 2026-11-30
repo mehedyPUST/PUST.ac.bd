@@ -1465,14 +1465,14 @@ export function PublicSubPages({
         {/* Interactive Printable Form Preview Modal */}
         {previewForm && (
           <div
-            className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 dark:bg-black/75 backdrop-blur-[2px] p-4 overflow-y-auto print:static print:bg-white print:p-0"
+            className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-950/60 dark:bg-black/75 backdrop-blur-[2px] p-0 sm:p-4 overflow-y-auto print:static print:bg-white print:p-0"
             onClick={() => setPreviewForm(null)}
           >
             <div
-              className="print-only-document w-full max-w-2xl bg-[var(--app-surface)] rounded-2xl border border-[var(--app-border)] shadow-2xl overflow-hidden my-auto print:rounded-none print:shadow-none print:border-2 print:border-emerald-900"
+              className="print-only-document w-full max-w-2xl bg-[var(--app-surface)] rounded-t-2xl sm:rounded-2xl border border-[var(--app-border)] shadow-2xl max-h-[92dvh] flex flex-col overflow-hidden my-0 sm:my-auto print:max-h-none print:rounded-none print:shadow-none print:border-2 print:border-emerald-900"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="print:hidden px-6 py-3.5 border-b border-[var(--app-border)] bg-[var(--app-surface-2)] flex flex-wrap items-center justify-between gap-2">
+              <div className="print:hidden px-4 sm:px-6 py-3.5 border-b border-[var(--app-border)] bg-[var(--app-surface-2)] flex flex-wrap items-center justify-between gap-2 shrink-0">
                 <span className="font-mono text-xs font-semibold text-[var(--app-accent-text)]">
                   Fillable Form Studio · {previewForm.code}
                 </span>
@@ -1481,7 +1481,7 @@ export function PublicSubPages({
                     <button
                       type="button"
                       onClick={() => setFormFieldValues({})}
-                      className="px-2.5 py-1.5 text-xs font-medium rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface)] text-[var(--app-text-secondary)] hover:text-[var(--app-text)] cursor-pointer"
+                      className="min-h-[36px] px-2.5 py-1.5 text-xs font-medium rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface)] text-[var(--app-text-secondary)] hover:text-[var(--app-text)] cursor-pointer"
                     >
                       Clear Fields
                     </button>
@@ -1489,7 +1489,7 @@ export function PublicSubPages({
                   <button
                     type="button"
                     onClick={() => window.print()}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface)] text-[var(--app-text-secondary)] hover:bg-[var(--app-surface-2)] cursor-pointer"
+                    className="min-h-[36px] inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface)] text-[var(--app-text-secondary)] hover:bg-[var(--app-surface-2)] cursor-pointer"
                   >
                     <Printer className="w-3.5 h-3.5" />
                     Print Filled Form
@@ -1497,7 +1497,7 @@ export function PublicSubPages({
                   <button
                     type="button"
                     onClick={() => downloadPrintableFormHtml(previewForm, formFieldValues)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-[var(--app-accent)] text-[var(--app-accent-ink)] hover:bg-[var(--app-accent-hover)] cursor-pointer"
+                    className="min-h-[36px] inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-[var(--app-accent)] text-[var(--app-accent-ink)] hover:bg-[var(--app-accent-hover)] cursor-pointer"
                   >
                     <FileDown className="w-3.5 h-3.5" />
                     Download Filled HTML
@@ -1513,7 +1513,7 @@ export function PublicSubPages({
                 </div>
               </div>
 
-              <div className="p-6 sm:p-8 space-y-5">
+              <div className="p-4 sm:p-8 space-y-5 overflow-y-auto flex-1 print:overflow-visible">
                 <div className="flex items-start justify-between gap-4 border-b border-[var(--app-border)] pb-4">
                   <div className="flex items-start gap-3">
                     <div className="bg-white rounded-lg p-1 shrink-0">
@@ -2426,17 +2426,17 @@ export function PublicSubPages({
             activeMedia.mediaType === 'video' ? parseYouTubeVideoId(activeMedia.mediaUrl) : null;
           return (
             <div
-              className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 dark:bg-black/75 backdrop-blur-[2px] p-4"
+              className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-950/60 dark:bg-black/75 backdrop-blur-[2px] p-0 sm:p-4"
               role="dialog"
               aria-modal="true"
               aria-label={activeMedia.title}
               onClick={() => setActiveMedia(null)}
             >
               <div
-                className="w-full max-w-2xl bg-[var(--app-surface)] rounded-2xl border border-[var(--app-border)] shadow-2xl max-h-[90vh] overflow-y-auto"
+                className="w-full max-w-2xl bg-[var(--app-surface)] rounded-t-2xl sm:rounded-2xl border border-[var(--app-border)] shadow-2xl max-h-[92dvh] flex flex-col overflow-hidden"
                 onClick={(e) => e.stopPropagation()}
               >
-                <div className="flex items-start justify-between gap-4 px-6 py-4 border-b border-[var(--app-border)] bg-[var(--app-surface-2)]">
+                <div className="flex items-start justify-between gap-3 px-4 sm:px-6 py-4 border-b border-[var(--app-border)] bg-[var(--app-surface-2)] shrink-0">
                   <div>
                     <p className="font-mono text-xs text-[var(--app-accent-text)]">
                       {activeMedia.category} ·{' '}
@@ -2444,7 +2444,7 @@ export function PublicSubPages({
                       {activeMedia.eventDate}
                       {activeMedia.visibility === 'registered' ? ' · REGISTERED MEMBERS ONLY' : ''}
                     </p>
-                    <h3 className="font-serif text-xl font-medium text-[var(--app-text)] text-left">
+                    <h3 className="font-serif text-lg sm:text-xl font-medium text-[var(--app-text)] text-left">
                       {activeMedia.title}
                     </h3>
                   </div>
@@ -2457,7 +2457,7 @@ export function PublicSubPages({
                     <X className="w-5 h-5" />
                   </button>
                 </div>
-                <div className="p-6 space-y-4">
+                <div className="p-4 sm:p-6 space-y-4 overflow-y-auto flex-1">
                   {activeYtId ? (
                     <iframe
                       src={getYouTubeEmbedUrl(activeYtId)}

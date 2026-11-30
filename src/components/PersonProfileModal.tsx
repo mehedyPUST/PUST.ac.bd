@@ -78,18 +78,18 @@ export function PersonProfileModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/65 backdrop-blur-[2px] p-4 overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-950/65 backdrop-blur-[2px] p-0 sm:p-4 overflow-y-auto"
       role="dialog"
       aria-modal="true"
       aria-labelledby="person-profile-modal-title"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-3xl modal-surface-gradient rounded-2xl border border-[var(--app-border-strong)] shadow-2xl overflow-hidden my-auto max-h-[90vh] flex flex-col"
+        className="w-full max-w-3xl modal-surface-gradient rounded-t-2xl sm:rounded-2xl border border-[var(--app-border-strong)] shadow-2xl overflow-hidden sm:my-auto max-h-[92dvh] flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="bg-[linear-gradient(135deg,var(--app-header-from),var(--app-header-via),var(--app-header-to))] text-white px-6 py-5 flex items-start justify-between gap-4 shrink-0">
+        <div className="bg-[linear-gradient(135deg,var(--app-header-from),var(--app-header-via),var(--app-header-to))] text-white px-4 sm:px-6 py-4 sm:py-5 flex items-start justify-between gap-3 sm:gap-4 shrink-0">
           <div className="flex items-center gap-4 min-w-0">
             <PersonThumbnail person={person} roleCategory={roleCategory} size="md" />
             <div className="min-w-0 space-y-1">
@@ -116,7 +116,7 @@ export function PersonProfileModal({
         </div>
 
         {/* Scrollable Body */}
-        <div className="flex-1 overflow-y-auto p-6 space-y-6 text-sm text-[var(--app-text-secondary)]">
+        <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5 sm:space-y-6 text-sm text-[var(--app-text-secondary)]">
           {person.onStudyLeave && (
             <div className="px-4 py-2.5 rounded-xl bg-[var(--app-warning-bg)] border border-[var(--app-warning-border)] text-xs font-medium text-[var(--app-warning-text)]">
               Academic Status: Currently on Study Leave
@@ -315,7 +315,7 @@ export function PersonProfileModal({
         </div>
 
         {/* Footer Actions */}
-        <div className="px-6 py-4 border-t border-[var(--app-border)] bg-[var(--app-surface-2)] flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <div className="px-4 sm:px-6 py-3.5 sm:py-4 border-t border-[var(--app-border)] bg-[var(--app-surface-2)] flex flex-wrap items-center justify-between gap-2.5 shrink-0">
           <Link
             href={profileHref}
             onClick={onClose}

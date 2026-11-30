@@ -232,18 +232,18 @@ export function DigitalDocumentModal({ doc, onClose, onOpenVerify }: DigitalDocu
 
   return (
     <div
-      className={`fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto overscroll-contain print:static print:bg-white print:p-0 ${PORTAL_ROLE.modalBackdrop}`}
+      className={`fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 overflow-y-auto overscroll-contain print:static print:bg-white print:p-0 ${PORTAL_ROLE.modalBackdrop}`}
       role="dialog"
       aria-modal="true"
       aria-labelledby="digital-doc-title"
       onClick={onClose}
     >
       <div
-        className={`print-only-document w-full max-w-2xl rounded-xl shadow-2xl overflow-hidden my-auto print:bg-white print:text-slate-900 print:shadow-none print:border-2 print:border-[var(--app-accent)] print:rounded-none ${PORTAL_ROLE.modal}`}
+        className={`print-only-document w-full max-w-2xl rounded-t-2xl sm:rounded-xl shadow-2xl overflow-y-auto max-h-[92dvh] sm:my-auto print:max-h-none print:bg-white print:text-slate-900 print:shadow-none print:border-2 print:border-[var(--app-accent)] print:rounded-none ${PORTAL_ROLE.modal}`}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Toolbar hidden when printing */}
-        <div className={`print:hidden px-6 py-3.5 border-b ${PORTAL_ROLE.dividerSubtle} flex flex-wrap items-center justify-between gap-2 ${PORTAL_ROLE.banner}`}>
+        <div className={`print:hidden px-4 sm:px-6 py-3 sm:py-3.5 border-b ${PORTAL_ROLE.dividerSubtle} flex flex-wrap items-center justify-between gap-2 ${PORTAL_ROLE.banner}`}>
           <div className={`flex items-center gap-2 text-xs font-medium ${PORTAL_ROLE.heading}`}>
             <ShieldCheck className={`w-4 h-4 ${PORTAL_ROLE.iconMetric}`} />
             <span>Official Verified Digital Record</span>
@@ -252,14 +252,14 @@ export function DigitalDocumentModal({ doc, onClose, onOpenVerify }: DigitalDocu
             <button
               type="button"
               onClick={() => window.print()}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg whitespace-nowrap cursor-pointer ${PORTAL_ROLE.chromeBtn}`}
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] text-xs font-medium rounded-lg whitespace-nowrap cursor-pointer ${PORTAL_ROLE.chromeBtn}`}
             >
               <Printer className="w-3.5 h-3.5" /> Print / Save PDF
             </button>
             <button
               type="button"
               onClick={handleDownloadHtml}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg whitespace-nowrap cursor-pointer ${PORTAL_ROLE.btnPrimary}`}
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] text-xs font-medium rounded-lg whitespace-nowrap cursor-pointer ${PORTAL_ROLE.btnPrimary}`}
             >
               <Download className="w-3.5 h-3.5" /> Download Copy
             </button>
@@ -275,7 +275,7 @@ export function DigitalDocumentModal({ doc, onClose, onOpenVerify }: DigitalDocu
         </div>
 
         {/* Official Document Body */}
-        <div className="p-6 sm:p-8 space-y-6">
+        <div className="p-4 sm:p-8 space-y-5 sm:space-y-6">
           <div className={`flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b pb-5 ${PORTAL_ROLE.dividerSubtle}`}>
             <div className="flex items-start gap-3.5">
               <PustCrest size={48} className="shrink-0 mt-0.5" />
@@ -350,32 +350,53 @@ export function DigitalDocumentModal({ doc, onClose, onOpenVerify }: DigitalDocu
           </div>
 
           {doc.tableHeaders && doc.tableRows && doc.tableRows.length > 0 && (
-            <div className={`rounded-xl overflow-x-auto ${PORTAL_ROLE.card}`}>
-              <table className="w-full min-w-[460px] text-left border-collapse text-xs">
-                <thead>
-                  <tr className={`text-[11px] uppercase tracking-wider ${PORTAL_ROLE.tableHead}`}>
-                    {doc.tableHeaders.map((h) => (
-                      <th key={h} className="px-3.5 py-2.5 font-semibold">
-                        {h}
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {doc.tableRows.map((row, idx) => (
-                    <tr key={idx} className={PORTAL_ROLE.row}>
-                      {row.map((cell, cIdx) => (
-                        <td
-                          key={cIdx}
-                          className={`px-3.5 py-2.5 tabular-nums print:text-slate-900 ${PORTAL_ROLE.body}`}
-                        >
+            <div className={`rounded-xl overflow-hidden ${PORTAL_ROLE.card}`}>
+              {/* Mobile Key-Value Breakdown (< md, hidden on print) */}
+              <div className="md:hidden print:hidden divide-y divide-[var(--color-border-default)] text-xs">
+                {doc.tableRows.map((row, idx) => (
+                  <div key={`m-row-${idx}`} className="p-3.5 space-y-1.5">
+                    {row.map((cell, cIdx) => (
+                      <div key={cIdx} className="flex items-start justify-between gap-3">
+                        <span className={`font-mono text-[10px] uppercase tracking-wider shrink-0 ${PORTAL_ROLE.secondary}`}>
+                          {doc.tableHeaders?.[cIdx] ?? `Col ${cIdx + 1}`}
+                        </span>
+                        <span className={`text-right tabular-nums break-words ${cIdx === 0 ? `font-semibold ${PORTAL_ROLE.heading}` : PORTAL_ROLE.body}`}>
                           {cell}
-                        </td>
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                ))}
+              </div>
+
+              {/* Desktop & Print Table (>= md or print) */}
+              <div className="hidden md:block print:block overflow-x-auto">
+                <table className="w-full min-w-[460px] text-left border-collapse text-xs">
+                  <thead>
+                    <tr className={`text-[11px] uppercase tracking-wider ${PORTAL_ROLE.tableHead}`}>
+                      {doc.tableHeaders.map((h) => (
+                        <th key={h} className="px-3.5 py-2.5 font-semibold">
+                          {h}
+                        </th>
                       ))}
                     </tr>
-                  ))}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody>
+                    {doc.tableRows.map((row, idx) => (
+                      <tr key={idx} className={PORTAL_ROLE.row}>
+                        {row.map((cell, cIdx) => (
+                          <td
+                            key={cIdx}
+                            className={`px-3.5 py-2.5 tabular-nums print:text-slate-900 ${PORTAL_ROLE.body}`}
+                          >
+                            {cell}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             </div>
           )}
 

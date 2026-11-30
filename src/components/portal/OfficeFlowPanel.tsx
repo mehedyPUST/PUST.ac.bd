@@ -186,7 +186,7 @@ export function OfficeFlowPanel({ user, onOpenTab }: OfficeFlowPanelProps) {
 
   if (loading && !overview) {
     return (
-      <div className={`${PORTAL_ROLE.card} rounded-lg p-6 shadow-2xs`}>
+      <div className={`${PORTAL_ROLE.card} rounded-lg p-4 sm:p-6 shadow-2xs`}>
         <PortalRecordsSkeleton rows={4} />
       </div>
     );
@@ -195,7 +195,7 @@ export function OfficeFlowPanel({ user, onOpenTab }: OfficeFlowPanelProps) {
   return (
     <div className="space-y-6">
       {/* Header Banner */}
-      <div className={`${PORTAL_ROLE.banner} rounded-xl p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-2xs`}>
+      <div className={`${PORTAL_ROLE.banner} rounded-xl p-4 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-2xs`}>
         <div className="space-y-1">
           <p className={`font-mono text-xs uppercase tracking-widest ${PORTAL_ROLE.secondary} flex items-center gap-1.5 text-left`}>
             <Workflow className="w-3.5 h-3.5 shrink-0" />
@@ -229,9 +229,9 @@ export function OfficeFlowPanel({ user, onOpenTab }: OfficeFlowPanelProps) {
               type="button"
               onClick={handleRunSweep}
               disabled={sweeping || (overview?.counts.ready ?? 0) === 0}
-              className={`${PORTAL_ROLE.btnPrimary} inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-lg cursor-pointer whitespace-nowrap`}
+              className={`${PORTAL_ROLE.btnPrimary} inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-lg cursor-pointer sm:whitespace-nowrap text-center min-h-[38px]`}
             >
-              <Play className="w-3.5 h-3.5" />
+              <Play className="w-3.5 h-3.5 shrink-0" />
               {sweeping
                 ? 'Running Office Sweep...'
                 : `Run Automated Office Sweep (${overview?.counts.ready ?? 0})`}
@@ -363,7 +363,7 @@ export function OfficeFlowPanel({ user, onOpenTab }: OfficeFlowPanelProps) {
       {user.role !== 'student' && overview && (
         <>
           {/* KPI Strip */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div className="grid grid-cols-1 min-[360px]:grid-cols-2 lg:grid-cols-4 gap-3.5">
             <div className={`${PORTAL_ROLE.calloutMetric} rounded-lg p-4`}>
               <p className={`font-mono text-[11px] uppercase tracking-wider ${PORTAL_ROLE.secondary} text-left`}>
                 Total Active Items
@@ -448,9 +448,9 @@ export function OfficeFlowPanel({ user, onOpenTab }: OfficeFlowPanelProps) {
           )}
 
           {/* Unified Cross-Office Queue */}
-          <div className={`${PORTAL_ROLE.card} rounded-lg p-6 space-y-4 shadow-2xs`}>
+          <div className={`${PORTAL_ROLE.card} rounded-lg p-4 sm:p-6 space-y-4 shadow-2xs`}>
             <div className={`flex flex-col md:flex-row md:items-center justify-between gap-3 border-b ${PORTAL_ROLE.dividerSubtle} pb-4`}>
-              <div className={`${PORTAL_ROLE.tabBar} inline-flex flex-wrap gap-1 p-1 rounded-lg`}>
+              <div className={`${PORTAL_ROLE.tabBar} inline-flex flex-wrap max-w-full gap-1 p-1 rounded-lg`}>
                 {(
                   [
                     { id: 'all', label: `All (${overview.counts.total})` },
@@ -561,7 +561,7 @@ export function OfficeFlowPanel({ user, onOpenTab }: OfficeFlowPanelProps) {
 
       {/* Automation Policy Rules Grid */}
       {overview && (
-        <div className={`${PORTAL_ROLE.card} rounded-lg p-6 space-y-4 shadow-2xs`}>
+        <div className={`${PORTAL_ROLE.card} rounded-lg p-4 sm:p-6 space-y-4 shadow-2xs`}>
           <div className={`flex flex-wrap items-center justify-between gap-2 border-b ${PORTAL_ROLE.dividerSubtle} pb-3`}>
             <div className="flex items-center gap-2">
               <Sliders className={`w-4 h-4 ${PORTAL_ROLE.iconBrand}`} />
@@ -622,7 +622,7 @@ export function OfficeFlowPanel({ user, onOpenTab }: OfficeFlowPanelProps) {
 
       {/* Recent Automated & Office Activity Feed */}
       {overview && overview.recentAuditLogs.length > 0 && (
-        <div className={`${PORTAL_ROLE.card} rounded-lg p-6 space-y-4 shadow-2xs`}>
+        <div className={`${PORTAL_ROLE.card} rounded-lg p-4 sm:p-6 space-y-4 shadow-2xs`}>
           <div className={`flex items-center gap-2 border-b ${PORTAL_ROLE.dividerSubtle} pb-3`}>
             <Activity className={`w-4 h-4 ${PORTAL_ROLE.iconHonor}`} />
             <h3 className={`font-serif text-lg font-medium ${PORTAL_ROLE.heading}`}>

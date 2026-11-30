@@ -845,10 +845,10 @@ export function PortalView({
         <div className="sticky top-0 z-30 min-w-0 border-b border-[var(--color-border-default)] bg-[var(--color-surface-raised)]/95 backdrop-blur-md lg:self-start lg:py-3 lg:border-0 lg:bg-[var(--app-bg)]/90 lg:backdrop-blur-md">
           <header
             data-portal-grid="university-name"
-            className={`px-4 sm:px-5 min-h-[60px] lg:h-[60px] flex items-center justify-between gap-2.5 ${PORTAL_ROLE.bentoMain}`}
+            className={`px-2.5 sm:px-5 min-h-[56px] lg:h-[60px] flex items-center justify-between gap-2 ${PORTAL_ROLE.bentoMain}`}
           >
             {/* Left: Mobile Trigger + Animated Breadcrumb */}
-            <div className="flex items-center gap-2.5 min-w-0">
+            <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(true)}
@@ -872,7 +872,7 @@ export function PortalView({
                     animate={{ opacity: 1, y: 0 }}
                     exit={shouldReduceMotion ? undefined : { opacity: 0, y: -3 }}
                     transition={{ duration: 0.14, ease: [0.22, 1, 0.36, 1] }}
-                    className={`font-semibold truncate ${PORTAL_ROLE.heading}`}
+                    className={`font-semibold truncate text-[13px] sm:text-sm ${PORTAL_ROLE.heading}`}
                   >
                     {activeTabMeta.label}
                   </motion.span>
@@ -881,14 +881,16 @@ export function PortalView({
             </div>
 
             {/* Right: Uniform h-9 Utility Action Controls */}
-            <div className="flex items-center gap-1.5 shrink-0">
+            <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
               <button
                 type="button"
                 onClick={onBackToSite}
-                className={`h-9 inline-flex items-center gap-1.5 px-3 rounded-xl text-xs font-medium whitespace-nowrap shrink-0 cursor-pointer ${PORTAL_ROLE.chromeBtn}`}
+                aria-label="Return to university homepage"
+                title="Home"
+                className={`h-9 w-9 sm:w-auto sm:px-3 inline-flex items-center justify-center gap-1.5 rounded-xl text-xs font-medium whitespace-nowrap shrink-0 cursor-pointer ${PORTAL_ROLE.chromeBtn}`}
               >
                 <Home className={`w-3.5 h-3.5 ${PORTAL_ROLE.secondary}`} />
-                <span>Home</span>
+                <span className="hidden sm:inline">Home</span>
               </button>
 
               {roleContexts.length > 1 && (
@@ -1181,7 +1183,7 @@ export function PortalView({
           data-portal-grid="main-contents"
           className={`flex-1 min-h-0 min-w-0 flex flex-col lg:min-h-[calc(100dvh-96px)] ${PORTAL_ROLE.bentoMain}`}
         >
-          <div className="w-full flex-1 flex flex-col p-4 sm:p-5 lg:p-6 space-y-3.5">
+          <div className="w-full flex-1 flex flex-col p-3 sm:p-5 lg:p-6 space-y-3.5">
             {(logoutError || roleSwitchError) && (
               <div
                 role="alert"

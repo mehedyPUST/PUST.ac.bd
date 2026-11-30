@@ -39,7 +39,7 @@ export function DepartmentModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/65 backdrop-blur-[2px] p-4 sm:p-6"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-950/65 backdrop-blur-[2px] p-0 sm:p-6"
       role="dialog"
       aria-modal="true"
       aria-labelledby="dept-modal-title"
@@ -49,7 +49,7 @@ export function DepartmentModal({
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.18 }}
-        className="w-full max-w-2xl rounded-2xl modal-surface-gradient border border-[var(--app-border-strong)] shadow-2xl max-h-[90vh] overflow-y-auto"
+        className="w-full max-w-2xl rounded-t-2xl sm:rounded-2xl modal-surface-gradient border border-[var(--app-border-strong)] shadow-2xl max-h-[92dvh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4 px-4 sm:px-6 py-4 sm:py-5 border-b border-[var(--app-border)] bg-[var(--app-surface-2)]">

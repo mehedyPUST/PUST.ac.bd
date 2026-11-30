@@ -173,7 +173,7 @@ export function AcademicsShowcase({
       {/* Search, View Mode Switcher & Faculty Filter Bar */}
       <div className="editable-region rounded-2xl border border-[var(--app-border)] bg-[var(--app-surface)] p-4 sm:p-5 space-y-4">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-          <div className="relative flex-1 min-w-[240px]">
+          <div className="relative w-full lg:flex-1 lg:min-w-[240px]">
             <label htmlFor="academics-dept-search" className="sr-only">
               Search department code, name, chairman, building, or degree
             </label>
@@ -517,9 +517,78 @@ export function AcademicsShowcase({
                   })}
                 </div>
               ) : (
-                /* Chairmen & Intake Roster Table View */
+                /* Chairmen & Intake Roster View */
                 <div className="rounded-2xl border border-[var(--app-border)] bg-[var(--app-surface)] overflow-hidden">
-                  <div className="overflow-x-auto">
+                  {/* Mobile Roster Cards (< md) */}
+                  <div className="md:hidden divide-y divide-[var(--app-border)]">
+                    {group.items.map((dept) => {
+                      const href = getDepartmentHref(dept);
+                      const isOpening = openingDeptCode === dept.code;
+                      return (
+                        <div key={`mobile-roster-${dept.id}`} className="p-4 space-y-2.5">
+                          <div className="flex items-center justify-between gap-2 font-mono text-xs tabular-nums">
+                            <span className="font-semibold text-[var(--app-accent-text)]">
+                              {dept.officialCode ? `${dept.officialCode} · ${dept.code}` : dept.code}
+                            </span>
+                            <span className="text-[var(--app-text)] font-medium">
+                              {dept.intakeSeats} seats
+                            </span>
+                          </div>
+                          <div>
+                            <Link
+                              href={href}
+                              prefetch={true}
+                              onMouseEnter={() => prefetchDepartment(dept)}
+                              onFocus={() => prefetchDepartment(dept)}
+                              onClick={() => onOpenDepartmentLink(dept)}
+                              className="font-serif text-base font-medium text-[var(--app-text)] hover:text-[var(--app-accent-text)] hover:underline underline-offset-4 block"
+                            >
+                              {dept.name}
+                            </Link>
+                            <p className="font-mono text-[11px] text-[var(--app-text-faint)] mt-0.5 tabular-nums">
+                              Est. {dept.established}
+                              {dept.facultyCount ? ` · ${dept.facultyCount} Faculty` : ''}
+                            </p>
+                          </div>
+                          <div className="text-xs text-[var(--app-text-secondary)] space-y-0.5">
+                            <p className="font-medium text-[var(--app-text)]">
+                              Chair: {dept.chairmanName}
+                            </p>
+                            <p className="text-[var(--app-text-muted)]">{dept.building}</p>
+                            <p className="font-mono text-[11px] text-[var(--app-text-faint)] pt-0.5">
+                              {dept.degrees.join(' · ')}
+                            </p>
+                          </div>
+                          <div className="pt-1">
+                            <Link
+                              href={href}
+                              prefetch={true}
+                              aria-busy={isOpening}
+                              onMouseEnter={() => prefetchDepartment(dept)}
+                              onFocus={() => prefetchDepartment(dept)}
+                              onClick={() => onOpenDepartmentLink(dept)}
+                              className="inline-flex items-center gap-1.5 min-h-[38px] text-xs font-semibold text-[var(--app-accent-text)] hover:underline cursor-pointer"
+                            >
+                              {isOpening ? (
+                                <>
+                                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                                  Opening
+                                </>
+                              ) : (
+                                <>
+                                  Open Department Portal
+                                  <ArrowUpRight className="w-3.5 h-3.5" />
+                                </>
+                              )}
+                            </Link>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+
+                  {/* Desktop Roster Table (>= md) */}
+                  <div className="hidden md:block overflow-x-auto">
                     <table className="w-full text-left border-collapse">
                       <thead>
                         <tr className="border-b border-[var(--app-border-strong)] bg-[var(--app-surface-2)] font-mono text-[10px] uppercase tracking-wider text-[var(--app-text-faint)]">

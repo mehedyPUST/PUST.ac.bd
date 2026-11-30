@@ -135,7 +135,7 @@ export function CgpaCalculator() {
       id="cgpa-calculator"
       className="rounded-2xl border border-[var(--app-border)] card-surface-gradient shadow-xs overflow-hidden scroll-mt-28"
     >
-      <div className="px-6 py-4 border-b border-[var(--app-border)] bg-[var(--app-surface-2)] flex flex-wrap items-center justify-between gap-3">
+      <div className="px-4 sm:px-6 py-4 border-b border-[var(--app-border)] bg-[var(--app-surface-2)] flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
           <Calculator className="w-5 h-5 text-[var(--app-accent-text)] shrink-0" />
           <div>
@@ -167,7 +167,7 @@ export function CgpaCalculator() {
         </div>
       </div>
 
-      <div className="p-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div className="p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
         <div className="lg:col-span-8 space-y-4">
           <div className="space-y-2.5">
             {courses.map((course, idx) => {
@@ -281,7 +281,7 @@ export function CgpaCalculator() {
                       onClick={() => removeCourse(course.id)}
                       disabled={courses.length <= 1}
                       aria-label={`Remove ${course.code}`}
-                      className="p-1.5 rounded-lg text-[var(--app-text-faint)] hover:text-[var(--app-danger-text)] hover:bg-[var(--app-danger-bg)] disabled:opacity-40 cursor-pointer"
+                      className="min-w-[36px] min-h-[36px] inline-flex items-center justify-center p-1.5 rounded-lg text-[var(--app-text-faint)] hover:text-[var(--app-danger-text)] hover:bg-[var(--app-danger-bg)] disabled:opacity-40 cursor-pointer"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>

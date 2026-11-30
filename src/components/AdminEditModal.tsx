@@ -908,14 +908,14 @@ export function AdminEditModal({
 
   return (
     <div
-      className="fixed inset-0 z-[60] flex items-center justify-center bg-slate-950/65 backdrop-blur-[2px] p-4 sm:p-6"
+      className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center bg-slate-950/65 backdrop-blur-[2px] p-0 sm:p-6"
       role="dialog"
       aria-modal="true"
       aria-labelledby="admin-edit-modal-title"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-3xl rounded-2xl modal-surface-gradient border border-[var(--app-border)] shadow-2xl max-h-[92vh] flex flex-col overflow-hidden"
+        className="w-full max-w-3xl rounded-t-2xl sm:rounded-2xl modal-surface-gradient border border-[var(--app-border)] shadow-2xl max-h-[92dvh] flex flex-col overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-3 sm:gap-4 px-4 sm:px-6 py-4 border-b grad-surface-amber">
@@ -2419,19 +2419,19 @@ export function AdminEditModal({
               )}
             </div>
 
-            <div className="flex items-center gap-2.5">
+            <div className="flex flex-wrap items-center gap-2.5">
               <button
                 type="button"
                 onClick={onClose}
                 disabled={saving}
-                className="px-4 py-2 rounded-lg text-sm font-medium border border-[var(--app-border-strong)] card-surface-gradient-alt text-[var(--app-text-secondary)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-text)] cursor-pointer"
+                className="min-h-[40px] px-4 py-2 rounded-lg text-sm font-medium border border-[var(--app-border-strong)] card-surface-gradient-alt text-[var(--app-text-secondary)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-text)] cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={saving || uploading}
-                className="inline-flex items-center gap-1.5 px-5 py-2 rounded-lg text-sm font-semibold btn-primary-sheen text-white disabled:opacity-60 cursor-pointer"
+                className="min-h-[40px] inline-flex items-center gap-1.5 px-5 py-2 rounded-lg text-sm font-semibold btn-primary-sheen text-white disabled:opacity-60 cursor-pointer"
               >
                 <Save className="w-4 h-4" />
                 {saving ? 'Saving...' : 'Save Changes'}

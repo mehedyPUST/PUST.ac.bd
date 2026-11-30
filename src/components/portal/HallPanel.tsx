@@ -239,7 +239,7 @@ export function HallPanel({ user }: HallPanelProps) {
   return (
     <div className="space-y-6">
       {/* Role-Specific Header Banner */}
-      <div className={`${PORTAL_ROLE.banner} rounded-xl shadow-2xs p-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4`}>
+      <div className={`${PORTAL_ROLE.banner} rounded-xl shadow-2xs p-4 sm:p-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4`}>
         <div>
           <p className={`font-mono text-xs uppercase tracking-widest ${PORTAL_ROLE.secondary}`}>
             {user.role === 'student'
@@ -273,7 +273,7 @@ export function HallPanel({ user }: HallPanelProps) {
       {(user.role === 'hall' || user.role === 'admin') && (
         <form
           onSubmit={handlePublishCircular}
-          className={`${PORTAL_ROLE.card} rounded-lg p-6 space-y-4 shadow-2xs`}
+          className={`${PORTAL_ROLE.card} rounded-lg p-4 sm:p-6 space-y-4 shadow-2xs`}
         >
           <h3 className={`font-serif text-lg font-medium ${PORTAL_ROLE.heading}`}>
             Publish Hall Seat Vacancy Circular
@@ -335,7 +335,7 @@ export function HallPanel({ user }: HallPanelProps) {
       )}
 
       {/* Active Vacancy Circulars */}
-      <div className={`${PORTAL_ROLE.card} rounded-lg p-6 space-y-4 shadow-2xs`}>
+      <div className={`${PORTAL_ROLE.card} rounded-lg p-4 sm:p-6 space-y-4 shadow-2xs`}>
         <h3 className={`font-serif text-lg font-medium ${PORTAL_ROLE.heading}`}>
           Open Hall Seat Vacancy Circulars
         </h3>
@@ -397,7 +397,7 @@ export function HallPanel({ user }: HallPanelProps) {
       </div>
 
       {/* Seat Applications & Full Seat Change History */}
-      <div className={`${PORTAL_ROLE.card} rounded-lg p-6 space-y-4 shadow-2xs`}>
+      <div className={`${PORTAL_ROLE.card} rounded-lg p-4 sm:p-6 space-y-4 shadow-2xs`}>
         <h3 className={`font-serif text-lg font-medium ${PORTAL_ROLE.heading}`}>
           Hall Seat Applications &amp; Retained Seat History
         </h3>
@@ -477,18 +477,18 @@ export function HallPanel({ user }: HallPanelProps) {
                         className={`px-3 py-1.5 text-xs rounded-lg ${PORTAL_ROLE.input}`}
                       />
                       {app.status === 'pending' ? (
-                        <div className="flex gap-2 md:col-span-2">
+                        <div className="flex flex-wrap gap-2 md:col-span-2">
                           <button
                             type="button"
                             onClick={() => handleReviewHallApp(app, 'accepted')}
-                            className={`${PORTAL_ROLE.btnPrimary} px-3 py-1.5 text-xs font-medium rounded-lg cursor-pointer whitespace-nowrap`}
+                            className={`${PORTAL_ROLE.btnPrimary} px-3 py-1.5 text-xs font-medium rounded-lg cursor-pointer sm:whitespace-nowrap text-center min-h-[38px]`}
                           >
                             Approve &amp; Allot Seat
                           </button>
                           <button
                             type="button"
                             onClick={() => handleReviewHallApp(app, 'rejected')}
-                            className={`${PORTAL_ROLE.btnDanger} px-3 py-1.5 text-xs font-medium rounded-lg cursor-pointer whitespace-nowrap`}
+                            className={`${PORTAL_ROLE.btnDanger} px-3 py-1.5 text-xs font-medium rounded-lg cursor-pointer whitespace-nowrap min-h-[38px]`}
                           >
                             Reject
                           </button>
@@ -497,7 +497,7 @@ export function HallPanel({ user }: HallPanelProps) {
                         <button
                           type="button"
                           onClick={() => handleReassignSeat(app)}
-                          className={`${PORTAL_ROLE.btnOutline} px-3 py-1.5 text-xs font-medium rounded-lg cursor-pointer whitespace-nowrap`}
+                          className={`${PORTAL_ROLE.btnOutline} px-3 py-1.5 text-xs font-medium rounded-lg cursor-pointer sm:whitespace-nowrap text-center min-h-[38px]`}
                         >
                           Update / Reassign Seat
                         </button>
@@ -512,7 +512,7 @@ export function HallPanel({ user }: HallPanelProps) {
       </div>
 
       {/* Hall Financial Dues & Digital Checkout + Clearances */}
-      <div className={`${PORTAL_ROLE.card} rounded-lg p-6 space-y-5 shadow-2xs`}>
+      <div className={`${PORTAL_ROLE.card} rounded-lg p-4 sm:p-6 space-y-5 shadow-2xs`}>
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
             <h3 className={`font-serif text-lg font-medium ${PORTAL_ROLE.heading}`}>
@@ -623,9 +623,9 @@ export function HallPanel({ user }: HallPanelProps) {
                               amountBdt: d.amountBdt,
                             })
                           }
-                          className={`${PORTAL_ROLE.btnPrimary} inline-flex items-center gap-1.5 px-4 py-1.5 text-xs font-semibold rounded-lg cursor-pointer whitespace-nowrap`}
+                          className={`${PORTAL_ROLE.btnPrimary} inline-flex items-center justify-center gap-1.5 px-4 py-1.5 text-xs font-semibold rounded-lg cursor-pointer sm:whitespace-nowrap text-center min-h-[38px]`}
                         >
-                          <CreditCard className="w-3.5 h-3.5" />
+                          <CreditCard className="w-3.5 h-3.5 shrink-0" />
                           Pay Online (৳{d.amountBdt.toLocaleString('en-US')})
                         </button>
                       )}
@@ -634,7 +634,7 @@ export function HallPanel({ user }: HallPanelProps) {
                         <button
                           type="button"
                           onClick={() => handleClearDue(d)}
-                          className={`${PORTAL_ROLE.btnPrimary} px-3.5 py-1.5 text-xs font-medium rounded-lg cursor-pointer whitespace-nowrap`}
+                          className={`${PORTAL_ROLE.btnPrimary} px-3.5 py-1.5 text-xs font-medium rounded-lg cursor-pointer sm:whitespace-nowrap text-center min-h-[38px]`}
                         >
                           Confirm &amp; Issue Clearance
                         </button>
@@ -644,9 +644,9 @@ export function HallPanel({ user }: HallPanelProps) {
                         <button
                           type="button"
                           onClick={() => openClearanceModal(d)}
-                          className={`${PORTAL_ROLE.btnOutline} inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium rounded-lg cursor-pointer whitespace-nowrap`}
+                          className={`${PORTAL_ROLE.btnOutline} inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 text-xs font-medium rounded-lg cursor-pointer sm:whitespace-nowrap text-center min-h-[38px]`}
                         >
-                          <Printer className="w-3.5 h-3.5" />
+                          <Printer className="w-3.5 h-3.5 shrink-0" />
                           Print Hall Clearance
                         </button>
                       )}

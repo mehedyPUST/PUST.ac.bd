@@ -109,7 +109,7 @@ export function GstEligibilityChecker({
       id="gst-eligibility-checker"
       className="rounded-2xl border border-[var(--app-border)] card-surface-gradient overflow-hidden scroll-mt-28"
     >
-      <div className="px-6 py-4 border-b border-[var(--app-border)] bg-[var(--app-surface-2)] flex flex-wrap items-center justify-between gap-3">
+      <div className="px-4 sm:px-6 py-4 border-b border-[var(--app-border)] bg-[var(--app-surface-2)] flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
           <Compass className="w-5 h-5 text-[var(--app-accent-text)] shrink-0" />
           <div>
@@ -154,7 +154,7 @@ export function GstEligibilityChecker({
 
       <div className="p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <div className="lg:col-span-4 space-y-4">
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-3">
             <div>
               <label
                 htmlFor="gst-ssc-gpa"
@@ -309,7 +309,7 @@ export function GstEligibilityChecker({
                   <Link
                     href={`/academics/departments/${encodeURIComponent(dept.code.toLowerCase())}`}
                     prefetch={true}
-                    className="font-medium text-[var(--app-text-secondary)] hover:text-[var(--app-accent-text)] hover:underline cursor-pointer"
+                    className="min-h-[34px] inline-flex items-center font-medium text-[var(--app-text-secondary)] hover:text-[var(--app-accent-text)] hover:underline cursor-pointer"
                   >
                     View Prospectus
                   </Link>
@@ -321,7 +321,7 @@ export function GstEligibilityChecker({
                         `Hello Admissions Desk, I am checking GST Unit ${unit} eligibility for Department of ${dept.name} (${dept.code}) with SSC GPA ${evaluation.ssc.toFixed(2)} and HSC GPA ${evaluation.hsc.toFixed(2)}.`
                       )
                     }
-                    className="inline-flex items-center gap-1 font-semibold text-[var(--app-accent-text)] hover:underline cursor-pointer"
+                    className="min-h-[34px] inline-flex items-center gap-1 font-semibold text-[var(--app-accent-text)] hover:underline cursor-pointer"
                   >
                     Ask Desk
                     <ArrowRight className="w-3 h-3" />

@@ -447,18 +447,18 @@ export function HomePage({
 
             <div
               data-gsap-hero
-              className="grid grid-cols-2 sm:flex sm:flex-wrap items-stretch sm:items-center justify-center gap-2.5 sm:gap-3 pt-1 max-w-md sm:max-w-none mx-auto"
+              className="flex flex-col min-[430px]:grid min-[430px]:grid-cols-2 sm:flex sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-center gap-2.5 sm:gap-3 pt-1 max-w-md sm:max-w-none mx-auto"
             >
               <Link
                 href="/dashboard"
-                className="group col-span-2 sm:col-span-1 inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-3 rounded-lg text-sm font-semibold btn-primary-sheen transition-all duration-200 whitespace-nowrap shrink-0"
+                className="group min-[430px]:col-span-2 sm:col-span-1 inline-flex items-center justify-center gap-2 min-h-[44px] px-5 sm:px-6 py-3 rounded-lg text-sm font-semibold btn-primary-sheen transition-all duration-200 sm:whitespace-nowrap shrink-0"
               >
                 <span>Open Digital Campus Dashboard</span>
-                <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+                <ArrowRight className="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5" />
               </Link>
               <Link
                 href="/academics/departments"
-                className="inline-flex items-center justify-center text-center min-h-[44px] px-3 sm:px-5 py-2.5 sm:py-3 rounded-lg text-xs sm:text-sm font-semibold border border-[var(--app-border-strong)] bg-[var(--app-surface)] text-[var(--app-text)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-accent-text)] transition-colors leading-tight whitespace-nowrap shrink-0"
+                className="inline-flex items-center justify-center text-center min-h-[44px] px-3 sm:px-5 py-2.5 sm:py-3 rounded-lg text-xs sm:text-sm font-semibold border border-[var(--app-border-strong)] bg-[var(--app-surface)] text-[var(--app-text)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-accent-text)] transition-colors leading-tight sm:whitespace-nowrap shrink-0"
               >
                 {profile?.departmentsCount
                   ? `Explore ${profile.departmentsCount} Departments`
@@ -466,7 +466,7 @@ export function HomePage({
               </Link>
               <Link
                 href="/verify"
-                className="group inline-flex items-center justify-center text-center min-h-[44px] gap-1.5 px-3 sm:px-4 py-2.5 sm:py-3 rounded-lg text-xs sm:text-sm font-semibold text-[var(--app-text-secondary)] hover:text-[var(--app-accent-text)] hover:bg-[var(--app-surface)] transition-colors leading-tight whitespace-nowrap shrink-0"
+                className="group inline-flex items-center justify-center text-center min-h-[44px] gap-1.5 px-3 sm:px-4 py-2.5 sm:py-3 rounded-lg text-xs sm:text-sm font-semibold text-[var(--app-text-secondary)] hover:text-[var(--app-accent-text)] hover:bg-[var(--app-surface)] transition-colors leading-tight sm:whitespace-nowrap shrink-0"
               >
                 <ShieldCheck className="w-4 h-4 text-[var(--app-accent-text)] shrink-0" />
                 <span>Verify Document</span>
@@ -785,7 +785,7 @@ export function HomePage({
                     variant="compact"
                   />
                 </div>
-                <div className="grid grid-cols-2 gap-x-4 gap-y-2 pt-3 border-t border-[var(--app-border)] text-xs font-semibold">
+                <div className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-x-4 gap-y-2.5 pt-3 border-t border-[var(--app-border)] text-xs font-semibold">
                   <Link
                     href="/about/our-university"
                     className="inline-flex items-center gap-1 text-[var(--app-accent-text)] hover:underline whitespace-nowrap"
@@ -1507,7 +1507,7 @@ export function HomePage({
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.16 }}
-              className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 backdrop-blur-[2px] p-4"
+              className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-950/60 backdrop-blur-[2px] p-0 sm:p-4"
               role="dialog"
               aria-modal="true"
               aria-label={activeMedia.title}
@@ -1518,7 +1518,7 @@ export function HomePage({
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: 6, scale: 0.99 }}
                 transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-                className="w-full max-w-2xl rounded-2xl bg-[var(--app-surface)] border border-[var(--app-border)] shadow-2xl max-h-[90vh] overflow-y-auto"
+                className="w-full max-w-2xl rounded-t-2xl sm:rounded-2xl bg-[var(--app-surface)] border border-[var(--app-border)] shadow-2xl max-h-[92dvh] overflow-y-auto"
                 onClick={(e) => e.stopPropagation()}
               >
                 <div className="flex items-start justify-between gap-4 px-5 py-4 border-b border-[var(--app-border)] bg-[var(--app-surface-2)]">
@@ -1587,7 +1587,7 @@ export function HomePage({
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.16 }}
-              className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/85 backdrop-blur-xs p-4 sm:p-8"
+              className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/85 backdrop-blur-xs p-2.5 sm:p-8"
               role="dialog"
               aria-modal="true"
               aria-label="Full banner image view"
@@ -1610,13 +1610,13 @@ export function HomePage({
                   <X className="w-5 h-5" />
                 </button>
 
-                <div className="relative flex items-center justify-center bg-black max-h-[80vh]">
+                <div className="relative flex items-center justify-center bg-black max-h-[75dvh] sm:max-h-[80vh]">
                   <ResilientImage
                     src={fullViewSlide.imageUrl}
                     alt={fullViewSlide.alt || fullViewSlide.caption}
                     containerClassName="w-full flex items-center justify-center bg-black"
                     frameClassName="bg-black"
-                    className="max-h-[80vh] w-auto max-w-full object-contain"
+                    className="max-h-[75dvh] sm:max-h-[80vh] w-auto max-w-full object-contain"
                   />
 
                   {slides.length > 1 && (

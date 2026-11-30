@@ -236,7 +236,7 @@ export function PortalAuthGateway({
       <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
         {/* Left Institutional Context Column (Brand Hero Card) */}
         <div
-          className={`lg:col-span-5 rounded-2xl p-7 sm:p-8 flex flex-col justify-between gap-6 ${PORTAL_ROLE.heroCard}`}
+          className={`lg:col-span-5 rounded-2xl p-5 sm:p-8 flex flex-col justify-between gap-6 ${PORTAL_ROLE.heroCard}`}
         >
           <div className="space-y-4">
             <div className="flex items-center gap-3.5">
@@ -278,8 +278,8 @@ export function PortalAuthGateway({
         </div>
 
         {/* Right Interactive Auth Forms (Raised Card) */}
-        <div className={`lg:col-span-7 rounded-2xl p-6 sm:p-8 space-y-5 ${PORTAL_ROLE.card}`}>
-          <div role="tablist" aria-label="Dashboard authentication mode" className={`flex flex-wrap gap-1.5 p-1 rounded-lg ${PORTAL_ROLE.tabBar}`}>
+        <div className={`lg:col-span-7 rounded-2xl p-4 sm:p-8 space-y-5 ${PORTAL_ROLE.card}`}>
+          <div role="tablist" aria-label="Dashboard authentication mode" className={`flex flex-wrap max-w-full gap-1.5 p-1 rounded-lg ${PORTAL_ROLE.tabBar}`}>
             <button
               type="button"
               role="tab"
@@ -288,7 +288,7 @@ export function PortalAuthGateway({
                 setMode('login');
                 setError(null);
               }}
-              className={`flex-1 min-w-[100px] inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-md text-xs font-semibold cursor-pointer ${
+              className={`flex-1 min-w-[105px] min-h-[38px] inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-md text-xs font-semibold cursor-pointer ${
                 mode === 'login' ? PORTAL_ROLE.tabActive : PORTAL_ROLE.tab
               }`}
             >
@@ -303,7 +303,7 @@ export function PortalAuthGateway({
                 setMode('register-student');
                 setError(null);
               }}
-              className={`flex-1 min-w-[120px] inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-md text-xs font-semibold cursor-pointer ${
+              className={`flex-1 min-w-[118px] min-h-[38px] inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-md text-xs font-semibold cursor-pointer ${
                 mode === 'register-student' ? PORTAL_ROLE.tabActive : PORTAL_ROLE.tab
               }`}
             >
@@ -318,7 +318,7 @@ export function PortalAuthGateway({
                 setMode('register-officer');
                 setError(null);
               }}
-              className={`flex-1 min-w-[120px] inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-md text-xs font-semibold cursor-pointer ${
+              className={`flex-1 min-w-[118px] min-h-[38px] inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-md text-xs font-semibold cursor-pointer ${
                 mode === 'register-officer' ? PORTAL_ROLE.tabActive : PORTAL_ROLE.tab
               }`}
             >
@@ -334,7 +334,7 @@ export function PortalAuthGateway({
                   setMode('admin-bootstrap');
                   setError(null);
                 }}
-                className={`flex-1 min-w-[120px] inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-md text-xs font-semibold cursor-pointer ${
+                className={`flex-1 min-w-[118px] min-h-[38px] inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-md text-xs font-semibold cursor-pointer ${
                   mode === 'admin-bootstrap' ? PORTAL_ROLE.tabActive : PORTAL_ROLE.tab
                 }`}
               >
@@ -403,13 +403,13 @@ export function PortalAuthGateway({
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Enter password or temporary token"
-                    className={`w-full pl-3.5 pr-10 py-2.5 rounded-lg ${PORTAL_ROLE.input}`}
+                    className={`w-full pl-3.5 pr-11 py-2.5 rounded-lg ${PORTAL_ROLE.input}`}
                   />
                   <button
                     type="button"
                     onClick={() => setShowLoginPassword((prev) => !prev)}
                     aria-label={showLoginPassword ? 'Hide password' : 'Show password'}
-                    className={`absolute right-1.5 top-1/2 -translate-y-1/2 p-1.5 rounded-md cursor-pointer ${PORTAL_ROLE.secondary} hover:text-[var(--app-text)]`}
+                    className={`absolute right-1 top-1/2 -translate-y-1/2 min-w-[36px] min-h-[36px] inline-flex items-center justify-center rounded-md cursor-pointer ${PORTAL_ROLE.secondary} hover:text-[var(--app-text)]`}
                   >
                     {showLoginPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
@@ -418,7 +418,7 @@ export function PortalAuthGateway({
               <button
                 type="submit"
                 disabled={submitting}
-                className={`w-full py-2.5 min-h-[40px] rounded-lg font-semibold cursor-pointer ${PORTAL_ROLE.btnPrimary}`}
+                className={`w-full py-2.5 min-h-[42px] rounded-lg font-semibold cursor-pointer ${PORTAL_ROLE.btnPrimary}`}
               >
                 {submitting ? 'Signing In...' : 'Sign In to Dashboard'}
               </button>
@@ -495,13 +495,13 @@ export function PortalAuthGateway({
                       value={stuPassword}
                       onChange={(e) => setStuPassword(e.target.value)}
                       placeholder="Minimum 8 characters"
-                      className={`w-full pl-3 pr-9 py-2 rounded-lg ${PORTAL_ROLE.input}`}
+                      className={`w-full pl-3 pr-11 py-2 rounded-lg ${PORTAL_ROLE.input}`}
                     />
                     <button
                       type="button"
                       onClick={() => setShowStuPassword((prev) => !prev)}
                       aria-label={showStuPassword ? 'Hide password' : 'Show password'}
-                      className={`absolute right-1 top-1/2 -translate-y-1/2 p-1.5 rounded-md cursor-pointer ${PORTAL_ROLE.secondary} hover:text-[var(--app-text)]`}
+                      className={`absolute right-1 top-1/2 -translate-y-1/2 min-w-[36px] min-h-[36px] inline-flex items-center justify-center rounded-md cursor-pointer ${PORTAL_ROLE.secondary} hover:text-[var(--app-text)]`}
                     >
                       {showStuPassword ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
                     </button>
@@ -525,7 +525,7 @@ export function PortalAuthGateway({
               <button
                 type="submit"
                 disabled={submitting}
-                className={`w-full py-2.5 min-h-[40px] rounded-lg font-semibold cursor-pointer ${PORTAL_ROLE.btnPrimary}`}
+                className={`w-full py-2.5 min-h-[42px] rounded-lg font-semibold cursor-pointer ${PORTAL_ROLE.btnPrimary}`}
               >
                 {submitting ? 'Submitting...' : 'Submit Student Activation'}
               </button>
@@ -683,13 +683,13 @@ export function PortalAuthGateway({
                       value={offPassword}
                       onChange={(e) => setOffPassword(e.target.value)}
                       placeholder="Minimum 8 characters"
-                      className={`w-full pl-3 pr-10 py-2 rounded-lg ${PORTAL_ROLE.input}`}
+                      className={`w-full pl-3 pr-11 py-2 rounded-lg ${PORTAL_ROLE.input}`}
                     />
                     <button
                       type="button"
                       onClick={() => setShowOffPassword((prev) => !prev)}
                       aria-label={showOffPassword ? 'Hide password' : 'Show password'}
-                      className={`absolute right-1.5 top-1/2 -translate-y-1/2 p-1.5 rounded-md cursor-pointer ${PORTAL_ROLE.secondary} hover:text-[var(--app-text)]`}
+                      className={`absolute right-1 top-1/2 -translate-y-1/2 min-w-[36px] min-h-[36px] inline-flex items-center justify-center rounded-md cursor-pointer ${PORTAL_ROLE.secondary} hover:text-[var(--app-text)]`}
                     >
                       {showOffPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                     </button>
@@ -699,7 +699,7 @@ export function PortalAuthGateway({
               <button
                 type="submit"
                 disabled={submitting}
-                className={`w-full py-2.5 min-h-[40px] rounded-lg font-semibold cursor-pointer ${PORTAL_ROLE.btnPrimary}`}
+                className={`w-full py-2.5 min-h-[42px] rounded-lg font-semibold cursor-pointer ${PORTAL_ROLE.btnPrimary}`}
               >
                 {submitting ? 'Submitting...' : 'Submit Account Request'}
               </button>
@@ -766,13 +766,13 @@ export function PortalAuthGateway({
                     placeholder={
                       bootstrapStatus.envAdminActive ? 'Server Admin Passcode' : 'Password (8+ chars)'
                     }
-                    className={`w-full pl-3 pr-10 py-2 rounded-lg ${PORTAL_ROLE.input}`}
+                    className={`w-full pl-3 pr-11 py-2 rounded-lg ${PORTAL_ROLE.input}`}
                   />
                   <button
                     type="button"
                     onClick={() => setShowAdmSecret((prev) => !prev)}
                     aria-label={showAdmSecret ? 'Hide passcode' : 'Show passcode'}
-                    className={`absolute right-1.5 top-1/2 -translate-y-1/2 p-1.5 rounded-md cursor-pointer ${PORTAL_ROLE.secondary} hover:text-[var(--app-text)]`}
+                    className={`absolute right-1 top-1/2 -translate-y-1/2 min-w-[36px] min-h-[36px] inline-flex items-center justify-center rounded-md cursor-pointer ${PORTAL_ROLE.secondary} hover:text-[var(--app-text)]`}
                   >
                     {showAdmSecret ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
@@ -781,7 +781,7 @@ export function PortalAuthGateway({
               <button
                 type="submit"
                 disabled={submitting}
-                className={`w-full py-2.5 min-h-[40px] rounded-lg font-semibold cursor-pointer ${PORTAL_ROLE.btnPrimary}`}
+                className={`w-full py-2.5 min-h-[42px] rounded-lg font-semibold cursor-pointer ${PORTAL_ROLE.btnPrimary}`}
               >
                 {submitting
                   ? 'Authenticating...'

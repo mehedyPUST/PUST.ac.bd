@@ -37,10 +37,10 @@ export default async function DepartmentPersonPage({
           <div>
             <Link
               href={deptHref}
-              className="inline-flex items-center gap-2 text-xs font-semibold text-pust-700 dark:text-emerald-400 hover:text-pust-800 dark:hover:text-emerald-300 hover:underline"
+              className="min-h-[40px] inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[var(--app-accent-text)] hover:underline underline-offset-4"
             >
-              <ArrowLeft className="w-3.5 h-3.5" />
-              Back to Department of {department.name} ({department.code})
+              <ArrowLeft className="w-4 h-4 shrink-0" />
+              <span>Back to Department of {department.name} ({department.code})</span>
             </Link>
           </div>
 

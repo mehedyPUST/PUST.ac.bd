@@ -143,7 +143,7 @@ export function DigitalCheckoutModal({
 
   return (
     <div
-      className={`fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto overscroll-contain ${PORTAL_ROLE.modalBackdrop}`}
+      className={`fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 overflow-y-auto overscroll-contain ${PORTAL_ROLE.modalBackdrop}`}
       role="dialog"
       aria-modal="true"
       aria-labelledby="checkout-modal-title"
@@ -152,7 +152,7 @@ export function DigitalCheckoutModal({
       }}
     >
       <div
-        className={`w-full max-w-lg rounded-xl shadow-2xl overflow-hidden my-auto ${PORTAL_ROLE.modal}`}
+        className={`w-full max-w-lg rounded-t-2xl sm:rounded-xl shadow-2xl overflow-y-auto max-h-[92dvh] sm:my-auto ${PORTAL_ROLE.modal}`}
         onClick={(e) => e.stopPropagation()}
       >
         <div className={`px-4 sm:px-6 py-3.5 sm:py-4 border-b flex items-center justify-between gap-3 ${PORTAL_ROLE.banner}`}>
@@ -376,18 +376,18 @@ export function DigitalCheckoutModal({
                 </p>
               )}
 
-              <div className="flex items-center justify-end gap-2 pt-2">
+              <div className="flex flex-wrap items-center justify-end gap-2 pt-2">
                 <button
                   type="button"
                   onClick={onClose}
-                  className={`px-4 py-2 text-xs font-medium rounded-lg cursor-pointer ${PORTAL_ROLE.btnNeutral}`}
+                  className={`min-h-[40px] px-4 py-2 text-xs font-medium rounded-lg cursor-pointer ${PORTAL_ROLE.btnNeutral}`}
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={processing || enabledGateways.length === 0}
-                  className={`inline-flex items-center gap-2 px-5 py-2 text-xs font-semibold rounded-lg cursor-pointer ${PORTAL_ROLE.btnPrimary}`}
+                  className={`min-h-[40px] inline-flex items-center gap-2 px-5 py-2 text-xs font-semibold rounded-lg cursor-pointer ${PORTAL_ROLE.btnPrimary}`}
                 >
                   {processing ? (
                     <Loader2 className="w-3.5 h-3.5 animate-spin" />

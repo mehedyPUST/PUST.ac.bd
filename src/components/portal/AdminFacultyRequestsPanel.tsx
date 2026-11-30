@@ -382,7 +382,7 @@ export function AdminFacultyRequestsPanel({
 
         {/* Filter Toolbar */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div className={`${PORTAL_ROLE.tabBar} inline-flex items-center gap-1 p-1 rounded-lg`}>
+          <div className={`${PORTAL_ROLE.tabBar} flex flex-wrap items-center gap-1 p-1 rounded-lg`}>
             {(
               [
                 { id: 'pending', label: `Pending (${counts.pending})` },
@@ -395,7 +395,7 @@ export function AdminFacultyRequestsPanel({
                 key={item.id}
                 type="button"
                 onClick={() => setStatusFilter(item.id)}
-                className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`min-h-[36px] px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   statusFilter === item.id ? PORTAL_ROLE.tabActive : PORTAL_ROLE.tab
                 }`}
               >
@@ -437,96 +437,166 @@ export function AdminFacultyRequestsPanel({
             </p>
           </div>
         ) : (
-          <div className={`overflow-x-auto rounded-lg border ${PORTAL_ROLE.divider}`}>
-            <table className="w-full text-left border-collapse text-xs">
-              <thead>
-                <tr className={`${PORTAL_ROLE.tableHead} font-semibold`}>
-                  <th className="py-2.5 px-3 w-12 font-mono">S.N</th>
-                  <th className="py-2.5 px-3">Teacher Account</th>
-                  <th className="py-2.5 px-3">Department &amp; Group</th>
-                  <th className="py-2.5 px-3">Request Type</th>
-                  <th className="py-2.5 px-3">Proposed Profile</th>
-                  <th className="py-2.5 px-3">Status</th>
-                  <th className="py-2.5 px-3 text-right">Action</th>
-                </tr>
-              </thead>
-              <tbody className={`divide-y ${PORTAL_ROLE.dividerSubtle}`}>
-                {filteredRequests.map((reqItem, idx) => (
-                  <tr
-                    key={reqItem.id}
-                    className={PORTAL_ROLE.row}
-                  >
-                    <td className={`py-2.5 px-3 font-mono ${PORTAL_ROLE.secondary} tabular-nums`}>
-                      {idx + 1}
-                    </td>
-                    <td className="py-2.5 px-3">
-                      <p className={`font-medium ${PORTAL_ROLE.heading}`}>{reqItem.teacherName}</p>
-                      <p className={`font-mono text-[11px] ${PORTAL_ROLE.secondary} tabular-nums`}>
-                        ID {reqItem.teacherAcademicId} · {reqItem.teacherEmail}
-                      </p>
-                    </td>
-                    <td className="py-2.5 px-3">
+          <>
+            <div className={`md:hidden rounded-lg border ${PORTAL_ROLE.divider} divide-y ${PORTAL_ROLE.dividerSubtle}`}>
+              {filteredRequests.map((reqItem, idx) => (
+                <div key={`m-${reqItem.id}`} className={`p-4 space-y-2.5 text-xs ${PORTAL_ROLE.row}`}>
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="flex flex-wrap items-center gap-1.5 min-w-0">
+                      <span className={`font-mono text-[11px] ${PORTAL_ROLE.secondary} tabular-nums`}>
+                        #{idx + 1}
+                      </span>
                       <span className={`${PORTAL_ROLE.badgeNeutral} inline-block px-2 py-0.5 rounded font-mono font-semibold`}>
                         {reqItem.departmentCode}
                       </span>
-                      <p className={`text-[11px] ${PORTAL_ROLE.secondary} mt-0.5`}>
-                        {reqItem.facultyGroup === 'contractual'
-                          ? 'Contractual Faculty'
-                          : 'Regular Faculty'}
-                      </p>
-                    </td>
-                    <td className={`py-2.5 px-3 font-medium ${PORTAL_ROLE.body}`}>
+                      <span className={`text-[11px] ${PORTAL_ROLE.secondary}`}>
+                        {reqItem.facultyGroup === 'contractual' ? 'Contractual' : 'Regular'}
+                      </span>
+                    </div>
+                    {reqItem.status === 'pending' ? (
+                      <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded font-semibold shrink-0 ${PORTAL_ROLE.badgeWarning}`}>
+                        <Clock className="w-3.5 h-3.5" />
+                        <span>Pending</span>
+                      </span>
+                    ) : reqItem.status === 'approved' ? (
+                      <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded font-semibold shrink-0 ${PORTAL_ROLE.badgeTint}`}>
+                        <CheckCircle2 className={`w-3.5 h-3.5 ${PORTAL_ROLE.iconBrand}`} />
+                        <span>Approved</span>
+                      </span>
+                    ) : (
+                      <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded font-semibold shrink-0 ${PORTAL_ROLE.badgeDanger}`}>
+                        <XCircle className="w-3.5 h-3.5" />
+                        <span>Declined</span>
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="min-w-0 space-y-0.5">
+                    <p className={`font-semibold text-sm ${PORTAL_ROLE.heading}`}>
+                      {reqItem.proposedProfile.name}
+                    </p>
+                    <p className={`${PORTAL_ROLE.secondary}`}>
+                      {reqItem.proposedProfile.designation} ·{' '}
                       {reqItem.requestType === 'create_new'
                         ? 'New Directory Profile'
                         : 'Edit Claimed Profile'}
-                    </td>
-                    <td className="py-2.5 px-3">
-                      <p className={`font-medium ${PORTAL_ROLE.heading}`}>
-                        {reqItem.proposedProfile.name}
-                      </p>
-                      <p className={`text-[11px] ${PORTAL_ROLE.secondary}`}>
-                        {reqItem.proposedProfile.designation}
-                      </p>
-                    </td>
-                    <td className="py-2.5 px-3 whitespace-nowrap">
-                      {reqItem.status === 'pending' ? (
-                        <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded font-semibold ${PORTAL_ROLE.badgeWarning}`}>
-                          <Clock className="w-3.5 h-3.5" />
-                          <span>Pending Review</span>
-                        </span>
-                      ) : reqItem.status === 'approved' ? (
-                        <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded font-semibold ${PORTAL_ROLE.badgeTint}`}>
-                          <CheckCircle2 className={`w-3.5 h-3.5 ${PORTAL_ROLE.iconBrand}`} />
-                          <span>Approved</span>
-                        </span>
-                      ) : (
-                        <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded font-semibold ${PORTAL_ROLE.badgeDanger}`}>
-                          <XCircle className="w-3.5 h-3.5" />
-                          <span>Declined</span>
-                        </span>
-                      )}
-                    </td>
-                    <td className="py-2.5 px-3 text-right whitespace-nowrap">
-                      <button
-                        type="button"
-                        onClick={() => openInspectModal(reqItem)}
-                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                          reqItem.status === 'pending'
-                            ? PORTAL_ROLE.btnPrimary
-                            : PORTAL_ROLE.btnOutline
-                        }`}
-                      >
-                        <Eye className="w-3.5 h-3.5" />
-                        <span>
-                          {reqItem.status === 'pending' ? 'Review & Compare' : 'Inspect Details'}
-                        </span>
-                      </button>
-                    </td>
+                    </p>
+                    <p className={`font-mono text-[11px] ${PORTAL_ROLE.secondary} break-all`}>
+                      By {reqItem.teacherName} · ID {reqItem.teacherAcademicId} · {reqItem.teacherEmail}
+                    </p>
+                  </div>
+
+                  <div className="pt-1">
+                    <button
+                      type="button"
+                      onClick={() => openInspectModal(reqItem)}
+                      className={`w-full min-h-[40px] inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                        reqItem.status === 'pending'
+                          ? PORTAL_ROLE.btnPrimary
+                          : PORTAL_ROLE.btnOutline
+                      }`}
+                    >
+                      <Eye className="w-3.5 h-3.5" />
+                      <span>
+                        {reqItem.status === 'pending' ? 'Review & Compare' : 'Inspect Details'}
+                      </span>
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className={`hidden md:block overflow-x-auto rounded-lg border ${PORTAL_ROLE.divider}`}>
+              <table className="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr className={`${PORTAL_ROLE.tableHead} font-semibold`}>
+                    <th className="py-2.5 px-3 w-12 font-mono">S.N</th>
+                    <th className="py-2.5 px-3">Teacher Account</th>
+                    <th className="py-2.5 px-3">Department &amp; Group</th>
+                    <th className="py-2.5 px-3">Request Type</th>
+                    <th className="py-2.5 px-3">Proposed Profile</th>
+                    <th className="py-2.5 px-3">Status</th>
+                    <th className="py-2.5 px-3 text-right">Action</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                </thead>
+                <tbody className={`divide-y ${PORTAL_ROLE.dividerSubtle}`}>
+                  {filteredRequests.map((reqItem, idx) => (
+                    <tr
+                      key={reqItem.id}
+                      className={PORTAL_ROLE.row}
+                    >
+                      <td className={`py-2.5 px-3 font-mono ${PORTAL_ROLE.secondary} tabular-nums`}>
+                        {idx + 1}
+                      </td>
+                      <td className="py-2.5 px-3">
+                        <p className={`font-medium ${PORTAL_ROLE.heading}`}>{reqItem.teacherName}</p>
+                        <p className={`font-mono text-[11px] ${PORTAL_ROLE.secondary} tabular-nums`}>
+                          ID {reqItem.teacherAcademicId} · {reqItem.teacherEmail}
+                        </p>
+                      </td>
+                      <td className="py-2.5 px-3">
+                        <span className={`${PORTAL_ROLE.badgeNeutral} inline-block px-2 py-0.5 rounded font-mono font-semibold`}>
+                          {reqItem.departmentCode}
+                        </span>
+                        <p className={`text-[11px] ${PORTAL_ROLE.secondary} mt-0.5`}>
+                          {reqItem.facultyGroup === 'contractual'
+                            ? 'Contractual Faculty'
+                            : 'Regular Faculty'}
+                        </p>
+                      </td>
+                      <td className={`py-2.5 px-3 font-medium ${PORTAL_ROLE.body}`}>
+                        {reqItem.requestType === 'create_new'
+                          ? 'New Directory Profile'
+                          : 'Edit Claimed Profile'}
+                      </td>
+                      <td className="py-2.5 px-3">
+                        <p className={`font-medium ${PORTAL_ROLE.heading}`}>
+                          {reqItem.proposedProfile.name}
+                        </p>
+                        <p className={`text-[11px] ${PORTAL_ROLE.secondary}`}>
+                          {reqItem.proposedProfile.designation}
+                        </p>
+                      </td>
+                      <td className="py-2.5 px-3 whitespace-nowrap">
+                        {reqItem.status === 'pending' ? (
+                          <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded font-semibold ${PORTAL_ROLE.badgeWarning}`}>
+                            <Clock className="w-3.5 h-3.5" />
+                            <span>Pending Review</span>
+                          </span>
+                        ) : reqItem.status === 'approved' ? (
+                          <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded font-semibold ${PORTAL_ROLE.badgeTint}`}>
+                            <CheckCircle2 className={`w-3.5 h-3.5 ${PORTAL_ROLE.iconBrand}`} />
+                            <span>Approved</span>
+                          </span>
+                        ) : (
+                          <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded font-semibold ${PORTAL_ROLE.badgeDanger}`}>
+                            <XCircle className="w-3.5 h-3.5" />
+                            <span>Declined</span>
+                          </span>
+                        )}
+                      </td>
+                      <td className="py-2.5 px-3 text-right whitespace-nowrap">
+                        <button
+                          type="button"
+                          onClick={() => openInspectModal(reqItem)}
+                          className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                            reqItem.status === 'pending'
+                              ? PORTAL_ROLE.btnPrimary
+                              : PORTAL_ROLE.btnOutline
+                          }`}
+                        >
+                          <Eye className="w-3.5 h-3.5" />
+                          <span>
+                            {reqItem.status === 'pending' ? 'Review & Compare' : 'Inspect Details'}
+                          </span>
+                        </button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </>
         )}
       </div>
 
@@ -542,14 +612,14 @@ export function AdminFacultyRequestsPanel({
               setError(null);
             }
           }}
-          className={`fixed inset-0 z-50 ${PORTAL_ROLE.modalBackdrop} flex items-center justify-center p-4`}
+          className={`fixed inset-0 z-50 ${PORTAL_ROLE.modalBackdrop} flex items-end sm:items-center justify-center p-0 sm:p-4`}
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className={`${PORTAL_ROLE.modal} rounded-lg w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden`}
+            className={`${PORTAL_ROLE.modal} rounded-t-2xl sm:rounded-lg w-full max-w-4xl max-h-[92dvh] flex flex-col overflow-hidden`}
           >
             {/* Modal Header */}
-            <div className={`px-6 py-4 border-b ${PORTAL_ROLE.dividerSubtle} ${PORTAL_ROLE.banner} flex items-start justify-between gap-4 shrink-0`}>
+            <div className={`px-4 sm:px-6 py-3.5 sm:py-4 border-b ${PORTAL_ROLE.dividerSubtle} ${PORTAL_ROLE.banner} flex items-start justify-between gap-3 sm:gap-4 shrink-0`}>
               <div className="space-y-0.5 min-w-0">
                 <p className={`font-mono text-[11px] font-semibold ${PORTAL_ROLE.secondary}`}>
                   {inspecting.departmentCode} ·{' '}
@@ -561,7 +631,7 @@ export function AdminFacultyRequestsPanel({
                 <h3 className={`font-serif text-lg sm:text-xl font-medium ${PORTAL_ROLE.heading} truncate`}>
                   {inspecting.proposedProfile.name} ({inspecting.proposedProfile.designation})
                 </h3>
-                <p className={`text-xs ${PORTAL_ROLE.secondary}`}>
+                <p className={`text-xs ${PORTAL_ROLE.secondary} break-all`}>
                   Requested by {inspecting.teacherName} ({inspecting.teacherEmail} · ID{' '}
                   {inspecting.teacherAcademicId})
                 </p>
@@ -574,14 +644,14 @@ export function AdminFacultyRequestsPanel({
                   setError(null);
                 }}
                 aria-label="Close review modal"
-                className={`p-2 rounded-lg ${PORTAL_ROLE.chromeBtn} cursor-pointer shrink-0 transition-colors`}
+                className={`min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-lg ${PORTAL_ROLE.chromeBtn} cursor-pointer shrink-0 transition-colors`}
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             {/* Modal Body */}
-            <div className="p-6 overflow-y-auto space-y-5 flex-1">
+            <div className="p-4 sm:p-6 overflow-y-auto space-y-5 flex-1">
               {error && (
                 <div
                   role="alert"
@@ -651,8 +721,42 @@ export function AdminFacultyRequestsPanel({
                 </div>
               )}
 
-              {/* Field-by-Field Diff Table */}
-              <div className={`overflow-x-auto rounded-lg border ${PORTAL_ROLE.divider}`}>
+              {/* Field-by-Field Diff */}
+              <div className={`md:hidden rounded-lg border ${PORTAL_ROLE.divider} divide-y ${PORTAL_ROLE.dividerSubtle}`}>
+                {comparisonRows.map((row) => (
+                  <div
+                    key={`m-${row.label}`}
+                    className={`p-3.5 space-y-2 text-xs ${row.changed ? PORTAL_ROLE.calloutWarning : PORTAL_ROLE.row}`}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className={`font-semibold ${PORTAL_ROLE.heading}`}>{row.label}</span>
+                      {row.changed && (
+                        <span className={`px-1.5 py-0.5 rounded text-[10px] font-mono ${PORTAL_ROLE.badgeWarning}`}>
+                          Modified
+                        </span>
+                      )}
+                    </div>
+                    <div className="space-y-1">
+                      <p className={`font-mono text-[10px] uppercase tracking-wider ${PORTAL_ROLE.secondary}`}>
+                        Current Live
+                      </p>
+                      <p className={`${PORTAL_ROLE.secondary} whitespace-pre-wrap break-words`}>
+                        {row.currentVal}
+                      </p>
+                    </div>
+                    <div className="space-y-1">
+                      <p className={`font-mono text-[10px] uppercase tracking-wider ${PORTAL_ROLE.secondary}`}>
+                        Proposed Submission
+                      </p>
+                      <p className={`${PORTAL_ROLE.heading} font-medium whitespace-pre-wrap break-words`}>
+                        {row.proposedVal}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div className={`hidden md:block overflow-x-auto rounded-lg border ${PORTAL_ROLE.divider}`}>
                 <table className="w-full text-left border-collapse text-xs">
                   <thead>
                     <tr className={`${PORTAL_ROLE.tableHead} font-semibold`}>
@@ -720,7 +824,7 @@ export function AdminFacultyRequestsPanel({
             </div>
 
             {/* Modal Footer */}
-            <div className={`px-6 py-4 border-t ${PORTAL_ROLE.dividerSubtle} ${PORTAL_ROLE.tableHead} flex flex-wrap items-center justify-between gap-3 shrink-0`}>
+            <div className={`px-4 sm:px-6 py-3.5 sm:py-4 border-t ${PORTAL_ROLE.dividerSubtle} ${PORTAL_ROLE.tableHead} flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 shrink-0`}>
               <button
                 type="button"
                 disabled={Boolean(submittingDecision)}
@@ -728,18 +832,18 @@ export function AdminFacultyRequestsPanel({
                   setInspecting(null);
                   setError(null);
                 }}
-                className={`${PORTAL_ROLE.btnOutline} px-4 py-2 rounded-lg text-xs font-medium cursor-pointer whitespace-nowrap transition-colors`}
+                className={`${PORTAL_ROLE.btnOutline} min-h-[40px] px-4 py-2 rounded-lg text-xs font-medium cursor-pointer whitespace-nowrap transition-colors`}
               >
                 Close
               </button>
 
               {inspecting.status === 'pending' && (
-                <div className="flex flex-wrap items-center gap-2.5">
+                <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
                   <button
                     type="button"
                     disabled={Boolean(submittingDecision)}
                     onClick={() => void handleDecision('reject')}
-                    className={`${PORTAL_ROLE.btnDanger} inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap`}
+                    className={`${PORTAL_ROLE.btnDanger} inline-flex items-center gap-1.5 min-h-[40px] px-4 py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap`}
                   >
                     <XCircle className="w-3.5 h-3.5" />
                     <span>
@@ -750,7 +854,7 @@ export function AdminFacultyRequestsPanel({
                     type="button"
                     disabled={Boolean(submittingDecision)}
                     onClick={() => void handleDecision('approve')}
-                    className={`${PORTAL_ROLE.btnPrimary} inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold cursor-pointer whitespace-nowrap`}
+                    className={`${PORTAL_ROLE.btnPrimary} inline-flex items-center gap-1.5 min-h-[40px] px-4 py-2 rounded-lg text-xs font-semibold cursor-pointer whitespace-nowrap`}
                   >
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     <span>

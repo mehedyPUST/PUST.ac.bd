@@ -319,14 +319,14 @@ export function AddPersonAsUserModal({
 
   return (
     <div
-      className="fixed inset-0 z-[60] flex items-center justify-center bg-slate-950/65 backdrop-blur-[2px] p-4 overflow-y-auto"
+      className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center bg-slate-950/65 backdrop-blur-[2px] p-0 sm:p-4 overflow-y-auto"
       role="dialog"
       aria-modal="true"
       aria-labelledby="add-person-as-user-title"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-lg modal-surface-gradient rounded-2xl border border-[var(--app-border)] shadow-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col"
+        className="w-full max-w-lg modal-surface-gradient rounded-t-2xl sm:rounded-2xl border border-[var(--app-border)] shadow-2xl overflow-hidden sm:my-auto max-h-[92dvh] flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
         <div
@@ -334,7 +334,7 @@ export function AddPersonAsUserModal({
             background:
               'linear-gradient(135deg, var(--app-header-from) 0%, var(--app-header-via) 55%, var(--app-header-to) 100%)',
           }}
-          className="text-white px-5 py-4 flex items-start justify-between gap-3 shrink-0 border-b border-white/15"
+          className="text-white px-4 sm:px-5 py-3.5 sm:py-4 flex items-start justify-between gap-3 shrink-0 border-b border-white/15"
         >
           <div className="min-w-0 space-y-1">
             <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-amber-200">
@@ -359,7 +359,7 @@ export function AddPersonAsUserModal({
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto p-5 space-y-4 text-xs">
+        <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4 text-xs">
           {loadingUsers ? (
             <p className="text-[var(--app-text-muted)] flex items-center gap-2">
               <RefreshCw className="w-3.5 h-3.5 animate-spin" />
@@ -507,19 +507,19 @@ export function AddPersonAsUserModal({
                     Temporary password / login token
                   </span>
                   <div className="flex gap-2">
-                    <div className="relative flex-1">
+                    <div className="relative flex-1 min-w-0">
                       <input
                         type={showPassword ? 'text' : 'password'}
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
                         required
                         minLength={8}
-                        className="w-full h-9 px-3 pr-10 rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] font-mono text-[var(--app-text)] focus:bg-[var(--app-surface)] focus:outline-none focus:border-[var(--app-accent)]"
+                        className="w-full h-10 px-3 pr-10 rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] font-mono text-[var(--app-text)] focus:bg-[var(--app-surface)] focus:outline-none focus:border-[var(--app-accent)]"
                       />
                       <button
                         type="button"
                         onClick={() => setShowPassword((v) => !v)}
-                        className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-[var(--app-text-muted)] hover:text-[var(--app-text)] cursor-pointer"
+                        className="absolute right-1.5 top-1/2 -translate-y-1/2 min-w-[32px] min-h-[32px] inline-flex items-center justify-center text-[var(--app-text-muted)] hover:text-[var(--app-text)] cursor-pointer"
                         aria-label={showPassword ? 'Hide password' : 'Show password'}
                       >
                         {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -531,7 +531,7 @@ export function AddPersonAsUserModal({
                         setPassword(generateTempLoginToken());
                         setShowPassword(true);
                       }}
-                      className="h-9 px-3 rounded-lg border border-[var(--app-border-strong)] portal-surface-gradient text-[var(--app-text-secondary)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-accent-text)] transition-colors cursor-pointer shrink-0"
+                      className="min-h-[40px] min-w-[40px] px-3 rounded-lg border border-[var(--app-border-strong)] portal-surface-gradient text-[var(--app-text-secondary)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-accent-text)] transition-colors cursor-pointer shrink-0 inline-flex items-center justify-center"
                       title="Generate temporary token"
                     >
                       <RefreshCw className="w-3.5 h-3.5" />
@@ -600,18 +600,18 @@ export function AddPersonAsUserModal({
                 .
               </p>
 
-              <div className="flex items-center justify-end gap-2 pt-1">
+              <div className="flex flex-wrap items-center justify-end gap-2 pt-1">
                 <button
                   type="button"
                   onClick={onClose}
-                  className="h-9 px-3.5 rounded-lg border border-[var(--app-border-strong)] card-surface-gradient-alt text-[var(--app-text-secondary)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-text)] transition-colors cursor-pointer"
+                  className="min-h-[40px] px-3.5 rounded-lg border border-[var(--app-border-strong)] card-surface-gradient-alt text-[var(--app-text-secondary)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-text)] transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={submitting || loadingUsers}
-                  className="h-9 px-4 rounded-lg btn-primary-sheen text-white font-semibold disabled:opacity-60 transition-all cursor-pointer inline-flex items-center gap-1.5"
+                  className="min-h-[40px] px-4 rounded-lg btn-primary-sheen text-white font-semibold disabled:opacity-60 transition-all cursor-pointer inline-flex items-center gap-1.5"
                 >
                   {submitting ? (
                     <>
@@ -638,7 +638,7 @@ export function AddPersonAsUserModal({
                     setCreatedUser(createdUser || claimedBy);
                     setAssignRolesOpen(true);
                   }}
-                  className="h-9 px-3.5 rounded-lg border grad-surface-violet text-[var(--app-chip-violet-fg)] font-semibold hover:brightness-95 dark:hover:brightness-110 transition-all cursor-pointer inline-flex items-center gap-1.5"
+                  className="min-h-[40px] px-3.5 rounded-lg border grad-surface-violet text-[var(--app-chip-violet-fg)] font-semibold hover:brightness-95 dark:hover:brightness-110 transition-all cursor-pointer inline-flex items-center gap-1.5"
                 >
                   <Shield className="w-3.5 h-3.5" />
                   Assign additional roles
@@ -647,7 +647,7 @@ export function AddPersonAsUserModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="h-9 px-4 rounded-lg btn-primary-sheen text-white font-semibold transition-all cursor-pointer"
+                className="min-h-[40px] px-4 rounded-lg btn-primary-sheen text-white font-semibold transition-all cursor-pointer"
               >
                 Done
               </button>

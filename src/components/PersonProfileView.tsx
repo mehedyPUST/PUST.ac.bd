@@ -153,7 +153,7 @@ export function PersonProfileView({
 
   return (
     <>
-      <div className="card-surface-gradient rounded-2xl border border-[var(--app-border)] p-6 sm:p-8 space-y-6 shadow-xs">
+      <div className="card-surface-gradient rounded-2xl border border-[var(--app-border)] p-4 sm:p-8 space-y-6 shadow-xs">
         <div className="flex flex-col sm:flex-row sm:items-center gap-5 pb-6 border-b border-[var(--app-border)]">
           <PersonThumbnail person={person} roleCategory={roleCategory} size="lg" />
           <div className="min-w-0 space-y-1.5 flex-1">
@@ -306,10 +306,10 @@ export function PersonProfileView({
                 <a
                   key={`${phone.value}-${idx}`}
                   href={`tel:${sanitizeTelHref(phone.value)}`}
-                  className="flex items-center gap-2 font-mono text-[var(--app-text)] hover:text-[var(--app-accent-text)] hover:underline tabular-nums"
+                  className="flex items-center gap-2 min-w-0 font-mono text-[var(--app-text)] hover:text-[var(--app-accent-text)] hover:underline tabular-nums"
                 >
                   <Phone className="w-4 h-4 text-[var(--app-accent-text)] shrink-0" />
-                  <span>
+                  <span className="break-all">
                     {phone.value} ({phone.type})
                   </span>
                 </a>
@@ -318,10 +318,10 @@ export function PersonProfileView({
                 <a
                   key={`${email.value}-${idx}`}
                   href={`mailto:${email.value}`}
-                  className="flex items-center gap-2 font-mono text-[var(--app-text)] hover:text-[var(--app-accent-text)] hover:underline"
+                  className="flex items-center gap-2 min-w-0 font-mono text-[var(--app-text)] hover:text-[var(--app-accent-text)] hover:underline"
                 >
                   <Mail className="w-4 h-4 text-[var(--app-info-text)] shrink-0" />
-                  <span>
+                  <span className="break-all">
                     {email.value} ({email.type})
                   </span>
                 </a>

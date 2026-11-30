@@ -1310,7 +1310,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
       {examTab === 'courses' && (user.role === 'teacher' || isCommitteeOperator) && (
         <div className="space-y-6">
           {myActiveCommittees.length > 0 && (
-            <div className={`${PORTAL_ROLE.card} rounded-lg p-6 space-y-4 shadow-2xs`}>
+            <div className={`${PORTAL_ROLE.card} rounded-lg p-4 sm:p-6 space-y-4 shadow-2xs`}>
               <div className={`flex flex-wrap items-center justify-between gap-3 border-b ${PORTAL_ROLE.divider} pb-3`}>
                 <div>
                   <p className={`font-mono text-[11px] font-semibold uppercase tracking-[0.14em] ${PORTAL_ROLE.secondary} flex items-center gap-1.5`}>
@@ -1393,7 +1393,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
           )}
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            <div className={`lg:col-span-6 ${PORTAL_ROLE.card} rounded-lg p-6 space-y-4 shadow-2xs`}>
+            <div className={`lg:col-span-6 ${PORTAL_ROLE.card} rounded-lg p-4 sm:p-6 space-y-4 shadow-2xs`}>
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className={`font-serif text-lg font-medium ${PORTAL_ROLE.heading}`}>
                   Department Course Catalog ({deptCourses.length})
@@ -1446,7 +1446,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
               )}
             </div>
 
-            <div className={`lg:col-span-6 ${PORTAL_ROLE.card} rounded-lg p-6 space-y-4 shadow-2xs`}>
+            <div className={`lg:col-span-6 ${PORTAL_ROLE.card} rounded-lg p-4 sm:p-6 space-y-4 shadow-2xs`}>
               <h3 className={`font-serif text-lg font-medium ${PORTAL_ROLE.heading}`}>
                 Active Examination Circulars &amp; Schedules
               </h3>
@@ -1467,7 +1467,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                           {c.examVenue || ''}
                         </p>
                       )}
-                      <p className={`font-mono text-xs ${PORTAL_ROLE.secondary}`}>
+                      <p className={`font-mono text-xs ${PORTAL_ROLE.secondary} break-words`}>
                         Courses: {c.eligibleCourseCodes.join(', ')}
                       </p>
                     </div>
@@ -1482,7 +1482,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
       {/* Student: Department Courses for Your Session & Semester + Exam Form Fill-up */}
       {examTab === 'form-fillup' && user.role === 'student' && (
         <div className="space-y-6">
-          <div className={`${PORTAL_ROLE.card} rounded-lg p-6 space-y-4 shadow-2xs`}>
+          <div className={`${PORTAL_ROLE.card} rounded-lg p-4 sm:p-6 space-y-4 shadow-2xs`}>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h3 className={`font-serif text-lg font-medium ${PORTAL_ROLE.heading} flex items-center gap-2`}>
@@ -1533,7 +1533,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
             )}
           </div>
 
-          <div className={`${PORTAL_ROLE.card} rounded-lg p-6 space-y-5 shadow-2xs`}>
+          <div className={`${PORTAL_ROLE.card} rounded-lg p-4 sm:p-6 space-y-5 shadow-2xs`}>
             <h3 className={`font-serif text-lg font-medium ${PORTAL_ROLE.heading}`}>
               Semester Examination Form Fill-up
             </h3>
@@ -1626,7 +1626,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                 <button
                   type="submit"
                   disabled={hallBlocked || selectedCourses.length === 0}
-                  className={`px-5 py-2.5 text-sm rounded-lg disabled:opacity-50 cursor-pointer whitespace-nowrap shrink-0 ${PORTAL_ROLE.btnPrimary}`}
+                  className={`px-5 py-2.5 text-sm rounded-lg disabled:opacity-50 cursor-pointer sm:whitespace-nowrap text-center min-h-[40px] ${PORTAL_ROLE.btnPrimary}`}
                 >
                   Submit Exam Registration Form
                 </button>
@@ -1642,7 +1642,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             <form
               onSubmit={handleCreateCourse}
-              className={`lg:col-span-5 ${PORTAL_ROLE.card} rounded-lg p-6 space-y-4 shadow-2xs`}
+              className={`lg:col-span-5 ${PORTAL_ROLE.card} rounded-lg p-4 sm:p-6 space-y-4 shadow-2xs`}
             >
               <div className={`border-b ${PORTAL_ROLE.divider} pb-3`}>
                 <h3 className={`font-serif text-lg font-medium ${PORTAL_ROLE.heading}`}>
@@ -1849,7 +1849,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
             {/* Assign Courses to Teacher / Faculty Member */}
             <form
               onSubmit={handleSaveTeacherAssignments}
-              className={`lg:col-span-7 ${PORTAL_ROLE.card} rounded-xl p-6 space-y-4`}
+              className={`lg:col-span-7 ${PORTAL_ROLE.card} rounded-xl p-4 sm:p-6 space-y-4`}
             >
               <div className={`border-b ${PORTAL_ROLE.divider} pb-3 flex flex-wrap items-start justify-between gap-2`}>
                 <div>
@@ -1970,7 +1970,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                     <button
                       type="submit"
                       disabled={savingTeacherAssign || !assignTeacherId}
-                      className={`${PORTAL_ROLE.btnPrimary} px-4 py-2 text-xs font-medium rounded-lg disabled:opacity-50 cursor-pointer whitespace-nowrap shrink-0`}
+                      className={`${PORTAL_ROLE.btnPrimary} px-4 py-2 text-xs font-medium rounded-lg disabled:opacity-50 cursor-pointer sm:whitespace-nowrap text-center min-h-[38px]`}
                     >
                       {savingTeacherAssign ? 'Saving Assignment...' : 'Assign Courses to Faculty'}
                     </button>
@@ -1981,7 +1981,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
           </div>
 
           {/* Department Course Catalog Management Table */}
-          <div className={`${PORTAL_ROLE.card} rounded-xl p-6 space-y-4`}>
+          <div className={`${PORTAL_ROLE.card} rounded-xl p-4 sm:p-6 space-y-4`}>
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h3 className={`font-serif text-lg font-medium ${PORTAL_ROLE.heading}`}>
@@ -2125,7 +2125,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             <form
               onSubmit={handleCreateExamCommittee}
-              className={`lg:col-span-5 ${PORTAL_ROLE.card} rounded-xl p-6 space-y-4`}
+              className={`lg:col-span-5 ${PORTAL_ROLE.card} rounded-xl p-4 sm:p-6 space-y-4`}
             >
               <div className={`border-b ${PORTAL_ROLE.divider} pb-3`}>
                 <h3 className={`font-serif text-lg font-medium ${PORTAL_ROLE.heading} flex items-center gap-2`}>
@@ -2284,14 +2284,14 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                 <button
                   type="submit"
                   disabled={savingCommittee || !ecChairId}
-                  className={`${PORTAL_ROLE.btnPrimary} px-4 py-2 text-xs font-medium rounded-lg disabled:opacity-50 cursor-pointer whitespace-nowrap shrink-0`}
+                  className={`${PORTAL_ROLE.btnPrimary} px-4 py-2 text-xs font-medium rounded-lg disabled:opacity-50 cursor-pointer sm:whitespace-nowrap text-center min-h-[38px]`}
                 >
                   {savingCommittee ? 'Creating Committee...' : 'Create Exam Committee'}
                 </button>
               </div>
             </form>
 
-            <div className={`lg:col-span-7 ${PORTAL_ROLE.card} rounded-xl p-6 space-y-4`}>
+            <div className={`lg:col-span-7 ${PORTAL_ROLE.card} rounded-xl p-4 sm:p-6 space-y-4`}>
               <div className={`border-b ${PORTAL_ROLE.divider} pb-3 flex items-center justify-between`}>
                 <div>
                   <h3 className={`font-serif text-lg font-medium ${PORTAL_ROLE.heading}`}>
@@ -2375,7 +2375,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
 
       {/* Chairman / Admin / Exam Committee: Arrange Examination & Publish Exam Circular */}
       {examTab === 'committees' && canArrangeExams && (
-        <div className={`${PORTAL_ROLE.card} rounded-xl p-6 space-y-4`}>
+        <div className={`${PORTAL_ROLE.card} rounded-xl p-4 sm:p-6 space-y-4`}>
           <form onSubmit={handleCreateExamCircular} className="space-y-4">
             <div className={`border-b ${PORTAL_ROLE.divider} pb-3 flex flex-wrap items-start justify-between gap-2`}>
               <div>
@@ -2716,7 +2716,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
               <button
                 type="submit"
                 disabled={publishingCircular || circCourseCodes.length === 0}
-                className={`${PORTAL_ROLE.btnPrimary} px-4 py-2 text-xs font-medium rounded-lg disabled:opacity-50 cursor-pointer whitespace-nowrap shrink-0`}
+                className={`${PORTAL_ROLE.btnPrimary} px-4 py-2 text-xs font-medium rounded-lg disabled:opacity-50 cursor-pointer sm:whitespace-nowrap text-center min-h-[38px]`}
               >
                 {publishingCircular
                   ? 'Arranging Exam...'
@@ -2731,7 +2731,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
 
       {/* Active Circulars Overview inside Committees Tab */}
       {examTab === 'committees' && canArrangeExams && circulars.length > 0 && (
-        <div className={`${PORTAL_ROLE.card} rounded-xl p-6 space-y-4`}>
+        <div className={`${PORTAL_ROLE.card} rounded-xl p-4 sm:p-6 space-y-4`}>
           <h3 className={`font-serif text-lg font-medium ${PORTAL_ROLE.heading}`}>
             Published Examination Circulars ({circulars.length})
           </h3>
@@ -2750,7 +2750,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                     {c.examVenue || ''}
                   </p>
                 )}
-                <p className={`font-mono text-xs ${PORTAL_ROLE.secondary}`}>
+                <p className={`font-mono text-xs ${PORTAL_ROLE.secondary} break-words`}>
                   Courses: {c.eligibleCourseCodes.join(', ')}
                 </p>
               </div>
@@ -2770,7 +2770,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
           user.role === 'vc' ||
           user.role === 'dean' ||
           myActiveCommittees.length > 0) && (
-        <div className={`${PORTAL_ROLE.card} rounded-xl p-6 space-y-4`}>
+        <div className={`${PORTAL_ROLE.card} rounded-xl p-4 sm:p-6 space-y-4`}>
           <h3 className={`font-serif text-lg font-medium ${PORTAL_ROLE.heading}`}>
             Examination Registrations, Digital Payments &amp; Admit Cards
           </h3>
@@ -2809,12 +2809,12 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                           {app.verificationStatus}
                         </span>
                       </div>
-                      <p className={`font-mono text-xs ${PORTAL_ROLE.secondary} mt-1`}>
+                      <p className={`font-mono text-xs ${PORTAL_ROLE.secondary} mt-1 break-words`}>
                         Courses: {app.selectedCourseCodes.join(', ')}
                       </p>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-2 shrink-0">
+                    <div className="flex flex-wrap items-center gap-2">
                       {user.role === 'student' && app.paymentStatus === 'Pending' && (
                         <button
                           type="button"
@@ -2827,9 +2827,9 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                               amountBdt: app.feeBdt,
                             })
                           }
-                          className={`${PORTAL_ROLE.btnPrimary} inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-lg cursor-pointer whitespace-nowrap shrink-0 tabular-nums`}
+                          className={`${PORTAL_ROLE.btnPrimary} inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-lg cursor-pointer sm:whitespace-nowrap text-center min-h-[38px] tabular-nums`}
                         >
-                          <CreditCard className="w-3.5 h-3.5" />
+                          <CreditCard className="w-3.5 h-3.5 shrink-0" />
                           Pay Online (৳{app.feeBdt.toLocaleString('en-US')})
                         </button>
                       )}
@@ -2838,9 +2838,9 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                         <button
                           type="button"
                           onClick={() => openAdmitCardDocument(app)}
-                          className={`${PORTAL_ROLE.btnPrimary} inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-lg cursor-pointer whitespace-nowrap shrink-0 tabular-nums`}
+                          className={`${PORTAL_ROLE.btnPrimary} inline-flex items-center justify-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-lg cursor-pointer sm:whitespace-nowrap text-center min-h-[38px] tabular-nums`}
                         >
-                          <Printer className="w-3.5 h-3.5" />
+                          <Printer className="w-3.5 h-3.5 shrink-0" />
                           View Digital Admit Card ({app.admitCardNo})
                         </button>
                       )}
@@ -2861,14 +2861,14 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                         <button
                           type="button"
                           onClick={() => handleVerifyExam(app, 'Approved', true)}
-                          className={`${PORTAL_ROLE.btnPrimary} px-3.5 py-1.5 text-xs font-medium rounded-lg cursor-pointer whitespace-nowrap shrink-0`}
+                          className={`${PORTAL_ROLE.btnPrimary} px-3.5 py-1.5 text-xs font-medium rounded-lg cursor-pointer sm:whitespace-nowrap text-center min-h-[38px]`}
                         >
                           Verify Payment &amp; Issue Digital Admit Card
                         </button>
                         <button
                           type="button"
                           onClick={() => handleVerifyExam(app, 'Rejected', false)}
-                          className={`${PORTAL_ROLE.btnDanger} px-3.5 py-1.5 text-xs font-medium rounded-lg cursor-pointer whitespace-nowrap shrink-0`}
+                          className={`${PORTAL_ROLE.btnDanger} px-3.5 py-1.5 text-xs font-medium rounded-lg cursor-pointer whitespace-nowrap shrink-0 min-h-[38px]`}
                         >
                           Reject
                         </button>
@@ -2899,7 +2899,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
         <form
           id="gradebook-builder-section"
           onSubmit={handlePublishResult}
-          className={`${PORTAL_ROLE.card} rounded-xl p-6 space-y-5`}
+          className={`${PORTAL_ROLE.card} rounded-xl p-4 sm:p-6 space-y-5`}
         >
           <div className={`border-b ${PORTAL_ROLE.divider} pb-4`}>
             <p className="mb-1">
@@ -3067,7 +3067,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                 <span aria-hidden="true">·</span>
                 <span>Disciplinary Standing: {retrievedStudent.disciplinaryStatus}</span>
                 <span aria-hidden="true">·</span>
-                <span>Email: {retrievedStudent.email}</span>
+                <span className="break-all">Email: {retrievedStudent.email}</span>
               </div>
 
               <div className={`pt-2 border-t ${PORTAL_ROLE.divider} flex flex-wrap items-center justify-between gap-2 text-xs`}>
@@ -3396,9 +3396,9 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                     type="button"
                     disabled={publishingResult}
                     onClick={(e) => handlePublishResult(e, 'chairman')}
-                    className={`${PORTAL_ROLE.btnPrimary} inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-semibold rounded-lg disabled:opacity-50 cursor-pointer whitespace-nowrap shrink-0`}
+                    className={`${PORTAL_ROLE.btnPrimary} inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-xs font-semibold rounded-lg disabled:opacity-50 cursor-pointer sm:whitespace-nowrap text-center min-h-[40px]`}
                   >
-                    <Send className="w-3.5 h-3.5" />
+                    <Send className="w-3.5 h-3.5 shrink-0" />
                     {publishingResult
                       ? 'Submitting...'
                       : 'Calculate & Forward to Chairman'}
@@ -3408,9 +3408,9 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                       type="button"
                       disabled={publishingResult}
                       onClick={(e) => handlePublishResult(e, 'admin')}
-                      className={`${PORTAL_ROLE.btnOutline} inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-semibold rounded-lg disabled:opacity-50 cursor-pointer whitespace-nowrap shrink-0`}
+                      className={`${PORTAL_ROLE.btnOutline} inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-xs font-semibold rounded-lg disabled:opacity-50 cursor-pointer sm:whitespace-nowrap text-center min-h-[40px]`}
                     >
-                      <Send className="w-3.5 h-3.5" />
+                      <Send className="w-3.5 h-3.5 shrink-0" />
                       Forward to Admin Office
                     </button>
                   )}
@@ -3423,16 +3423,16 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                       type="button"
                       disabled={publishingResult}
                       onClick={(e) => handlePublishResult(e, 'admin')}
-                      className={`${PORTAL_ROLE.btnOutline} inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-semibold rounded-lg disabled:opacity-50 cursor-pointer whitespace-nowrap shrink-0`}
+                      className={`${PORTAL_ROLE.btnOutline} inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-xs font-semibold rounded-lg disabled:opacity-50 cursor-pointer sm:whitespace-nowrap text-center min-h-[40px]`}
                     >
-                      <Send className="w-3.5 h-3.5" />
+                      <Send className="w-3.5 h-3.5 shrink-0" />
                       Forward to Admin Office
                     </button>
                   )}
                   <button
                     type="submit"
                     disabled={publishingResult}
-                    className={`${PORTAL_ROLE.btnPrimary} px-5 py-2.5 text-xs font-semibold rounded-lg disabled:opacity-50 cursor-pointer whitespace-nowrap shrink-0`}
+                    className={`${PORTAL_ROLE.btnPrimary} px-5 py-2.5 text-xs font-semibold rounded-lg disabled:opacity-50 cursor-pointer sm:whitespace-nowrap text-center min-h-[40px]`}
                   >
                     {publishingResult ? 'Saving Result...' : 'Calculate SGPA & Publish Result'}
                   </button>
@@ -3450,7 +3450,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
           user.role === 'chairman' ||
           user.role === 'admin' ||
           myActiveCommittees.length > 0) && (
-          <div className={`${PORTAL_ROLE.card} rounded-xl p-6 space-y-4`}>
+          <div className={`${PORTAL_ROLE.card} rounded-xl p-4 sm:p-6 space-y-4`}>
             <div className={`flex flex-wrap items-center justify-between gap-2 border-b ${PORTAL_ROLE.divider} pb-3`}>
               <div>
                 <p className="mb-1">
@@ -3531,9 +3531,9 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                             <button
                               type="button"
                               onClick={() => handleApprovePendingResult(r)}
-                              className={`${PORTAL_ROLE.btnPrimary} inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold rounded-lg cursor-pointer whitespace-nowrap shrink-0`}
+                              className={`${PORTAL_ROLE.btnPrimary} inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold rounded-lg cursor-pointer sm:whitespace-nowrap text-center min-h-[38px]`}
                             >
-                              <FileCheck2 className="w-3.5 h-3.5" />
+                              <FileCheck2 className="w-3.5 h-3.5 shrink-0" />
                               Verify &amp; Publish Result
                             </button>
                           </>
@@ -3543,9 +3543,9 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                           <button
                             type="button"
                             onClick={() => handleForwardResult(r, 'admin')}
-                            className={`${PORTAL_ROLE.btnOutline} inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg cursor-pointer whitespace-nowrap shrink-0`}
+                            className={`${PORTAL_ROLE.btnOutline} inline-flex items-center justify-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg cursor-pointer sm:whitespace-nowrap text-center min-h-[38px]`}
                           >
-                            <Send className="w-3.5 h-3.5" />
+                            <Send className="w-3.5 h-3.5 shrink-0" />
                             Forward to Admin Office
                           </button>
                         )}
@@ -3554,9 +3554,9 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                           <button
                             type="button"
                             onClick={() => handleForwardResult(r, 'chairman')}
-                            className={`${PORTAL_ROLE.btnOutline} inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg cursor-pointer whitespace-nowrap shrink-0`}
+                            className={`${PORTAL_ROLE.btnOutline} inline-flex items-center justify-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg cursor-pointer sm:whitespace-nowrap text-center min-h-[38px]`}
                           >
-                            <Send className="w-3.5 h-3.5" />
+                            <Send className="w-3.5 h-3.5 shrink-0" />
                             Forward to Chairman
                           </button>
                         )}
@@ -3581,7 +3581,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
 
       {/* Published Results Ledger */}
       {examTab === 'results' && (
-      <div className={`${PORTAL_ROLE.card} rounded-xl p-6 space-y-4`}>
+      <div className={`${PORTAL_ROLE.card} rounded-xl p-4 sm:p-6 space-y-4`}>
         <h3 className={`font-serif text-lg font-medium ${PORTAL_ROLE.heading}`}>
           Published Semester Results &amp; Promotion Standing
         </h3>
@@ -3606,16 +3606,16 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                       {r.reviewedBy ? ` · Verified by ${r.reviewedBy}` : ''}
                     </p>
                   </div>
-                  <div className="flex flex-wrap items-center gap-3 shrink-0">
+                  <div className="flex flex-wrap items-center gap-3">
                     <span className={`px-2 py-0.5 rounded font-mono text-xs font-semibold ${PORTAL_ROLE.badgeTint} tabular-nums`}>
                       SGPA {r.sgpa.toFixed(2)} · {r.promotionStatus}
                     </span>
                     <button
                       type="button"
                       onClick={() => openGradeSheetDocument(r)}
-                      className={`${PORTAL_ROLE.btnOutline} inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg cursor-pointer whitespace-nowrap shrink-0`}
+                      className={`${PORTAL_ROLE.btnOutline} inline-flex items-center justify-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg cursor-pointer sm:whitespace-nowrap text-center min-h-[38px]`}
                     >
-                      <Printer className="w-3.5 h-3.5" />
+                      <Printer className="w-3.5 h-3.5 shrink-0" />
                       View Official Grade Sheet
                     </button>
                   </div>

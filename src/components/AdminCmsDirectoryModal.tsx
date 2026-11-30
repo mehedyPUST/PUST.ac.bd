@@ -275,40 +275,40 @@ export function AdminCmsDirectoryModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/65 backdrop-blur-[2px] p-4 overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-950/65 backdrop-blur-[2px] p-0 sm:p-4 overflow-y-auto"
       role="dialog"
       aria-modal="true"
       aria-labelledby="cms-directory-title"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-5xl modal-surface-gradient rounded-2xl border border-[var(--app-border-strong)] shadow-2xl overflow-hidden my-auto max-h-[90vh] flex flex-col"
+        className="w-full max-w-5xl modal-surface-gradient rounded-t-2xl sm:rounded-2xl border border-[var(--app-border-strong)] shadow-2xl overflow-hidden sm:my-auto max-h-[92dvh] flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="px-6 py-4 bg-[linear-gradient(90deg,var(--app-header-from),var(--app-header-via),var(--app-header-to))] text-white flex flex-wrap items-center justify-between gap-3 shrink-0">
-          <div>
+        <div className="px-4 sm:px-6 py-3.5 sm:py-4 bg-[linear-gradient(90deg,var(--app-header-from),var(--app-header-via),var(--app-header-to))] text-white flex flex-wrap items-center justify-between gap-3 shrink-0">
+          <div className="min-w-0">
             <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-amber-200">
               Administrator Control Surface
             </p>
-            <h2 id="cms-directory-title" className="font-serif text-xl font-medium text-white">
+            <h2 id="cms-directory-title" className="font-serif text-lg sm:text-xl font-medium text-white">
               Site-Wide CMS &amp; Directory Editor
             </h2>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
             <AdminModeSwitch checked={editMode} onToggle={onToggleEditMode} variant="desktop" />
             <button
               type="button"
               onClick={onClose}
               aria-label="Close CMS directory"
-              className="p-2 rounded-lg text-white/80 hover:text-white hover:bg-white/15 cursor-pointer"
+              className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-lg text-white/80 hover:text-white hover:bg-white/15 cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
           </div>
         </div>
 
-        <div className="flex-1 overflow-y-auto p-6 space-y-6">
+        <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5 sm:space-y-6">
           {/* Quick Contextual Actions */}
           <div className="rounded-xl border border-[var(--app-chip-gold-border)] bg-[var(--app-chip-gold-bg)] p-4 flex flex-wrap items-center justify-between gap-3">
             <div>

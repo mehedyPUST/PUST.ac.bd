@@ -85,7 +85,7 @@ export function NoticeModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/65 backdrop-blur-[2px] p-4 sm:p-6"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-950/65 backdrop-blur-[2px] p-0 sm:p-6"
       role="dialog"
       aria-modal="true"
       aria-labelledby="notice-modal-title"
@@ -97,17 +97,17 @@ export function NoticeModal({
         initial={{ opacity: 0, y: 10, scale: 0.99 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-        className="w-full max-w-2xl rounded-2xl modal-surface-gradient border border-[var(--app-border-strong)] shadow-2xl max-h-[90vh] overflow-y-auto"
+        className="w-full max-w-2xl rounded-t-2xl sm:rounded-2xl modal-surface-gradient border border-[var(--app-border-strong)] shadow-2xl max-h-[92dvh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-start justify-between gap-6 px-6 py-5 border-b border-[var(--app-border)] bg-[var(--app-surface-2)]">
-          <div>
+        <div className="flex items-start justify-between gap-3 sm:gap-6 px-4 sm:px-6 py-4 sm:py-5 border-b border-[var(--app-border)] bg-[var(--app-surface-2)]">
+          <div className="min-w-0">
             <p className="font-mono text-xs tracking-wider uppercase text-[var(--app-accent-text)] tabular-nums font-semibold">
               {notice.referenceNo} · {notice.category} · {notice.publishedAt}
             </p>
             <h3
               id="notice-modal-title"
-              className="font-serif text-2xl font-medium text-[var(--app-text)] mt-1.5 leading-snug"
+              className="font-serif text-lg sm:text-2xl font-medium text-[var(--app-text)] mt-1.5 leading-snug"
             >
               {notice.title}
             </h3>
@@ -229,8 +229,8 @@ export function NoticeModal({
             </div>
           )}
 
-          <div className="flex flex-wrap items-center justify-between gap-4 pt-5 border-t border-[var(--app-border)]">
-            <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[var(--app-border)]">
+            <div className="flex flex-wrap items-center gap-2.5">
               {user ? (
                 <button
                   type="button"

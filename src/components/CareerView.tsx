@@ -229,7 +229,7 @@ export function CareerView() {
               <p className="font-mono text-[11px] uppercase tracking-wider text-[var(--app-text-faint)]">
                 Recruitment Inquiry Desk
               </p>
-              <p className="font-mono text-sm font-semibold text-[var(--app-accent-text)] mt-1">
+              <p className="font-mono text-sm font-semibold text-[var(--app-accent-text)] mt-1 break-all">
                 {registrarContact.email}
               </p>
               <p className="font-mono text-xs text-[var(--app-text-muted)] mt-0.5 tabular-nums">
@@ -254,11 +254,11 @@ export function CareerView() {
               </h2>
             </div>
 
-            <div className="flex flex-col sm:flex-row sm:items-center gap-3 shrink-0">
+            <div className="flex flex-col sm:flex-row sm:items-center gap-3 min-w-0">
               <div
                 role="group"
                 aria-label="Filter career circulars"
-                className="inline-flex items-center p-1 rounded-xl bg-[var(--app-surface)] border border-[var(--app-border)] shrink-0"
+                className="flex flex-wrap max-w-full items-center gap-1 p-1 rounded-xl bg-[var(--app-surface)] border border-[var(--app-border)]"
               >
                 {(
                   [
@@ -272,7 +272,7 @@ export function CareerView() {
                     type="button"
                     onClick={() => setFilter(item.id)}
                     aria-pressed={filter === item.id}
-                    className={`min-h-[34px] inline-flex items-center justify-center px-3 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                    className={`min-h-[36px] inline-flex items-center justify-center px-3 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                       filter === item.id
                         ? 'bg-[var(--app-accent)] text-[var(--app-accent-ink)]'
                         : 'text-[var(--app-text-secondary)] hover:text-[var(--app-text)] hover:bg-[var(--app-surface-2)]'
@@ -444,7 +444,7 @@ export function CareerView() {
                   key={track.title}
                   delay={idx * 0.05}
                   data-gsap-career-track
-                  className={`h-full rounded-2xl border border-[var(--app-border)] p-6 flex flex-col justify-between gap-4 ${
+                  className={`h-full rounded-2xl border border-[var(--app-border)] p-4 sm:p-6 flex flex-col justify-between gap-4 ${
                     isEven ? 'card-surface-gradient' : 'card-surface-gradient-alt'
                   }`}
                 >
@@ -474,7 +474,7 @@ export function CareerView() {
           aria-labelledby="application-forms-heading"
           className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start scroll-mt-28"
         >
-          <MotionReveal className="lg:col-span-6 rounded-2xl border border-[var(--app-border)] card-surface-gradient p-6 sm:p-7 space-y-5">
+          <MotionReveal className="lg:col-span-6 rounded-2xl border border-[var(--app-border)] card-surface-gradient p-4 sm:p-7 space-y-5">
             <div className="pb-3 border-b border-[var(--app-border)]">
               <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--app-accent-text)] text-left">
                 Statutory Procedure
@@ -509,9 +509,9 @@ export function CareerView() {
 
           <MotionReveal
             delay={0.08}
-            className="editable-region lg:col-span-6 rounded-2xl border border-[var(--app-border)] card-surface-gradient-alt p-6 sm:p-7 space-y-5"
+            className="editable-region lg:col-span-6 rounded-2xl border border-[var(--app-border)] card-surface-gradient-alt p-4 sm:p-7 space-y-5"
           >
-            <div className="flex items-start justify-between gap-4 pb-3 border-b border-[var(--app-border)]">
+            <div className="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-[var(--app-border)]">
               <div>
                 <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--app-info-text)]">
                   Prescribed Formats
@@ -598,7 +598,7 @@ export function CareerView() {
                 </span>
                 <a
                   href={`mailto:${registrarContact.email}`}
-                  className="inline-flex items-center gap-1.5 font-mono text-[var(--app-accent-text)] hover:underline"
+                  className="inline-flex items-center gap-1.5 font-mono text-[var(--app-accent-text)] hover:underline break-all"
                 >
                   <Mail className="w-3.5 h-3.5 shrink-0" />
                   {registrarContact.email}

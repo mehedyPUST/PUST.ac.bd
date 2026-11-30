@@ -108,7 +108,7 @@ export function ApprovalDashboardPanel({
       )}
 
       {overview && (
-        <div className={`${PORTAL_ROLE.card} rounded-lg p-6 space-y-4 shadow-2xs`}>
+        <div className={`${PORTAL_ROLE.card} rounded-lg p-4 sm:p-6 space-y-4 shadow-2xs`}>
           <div className={`flex flex-wrap items-center justify-between gap-3 border-b ${PORTAL_ROLE.dividerSubtle} pb-3`}>
             <div>
               <h2 className={`font-serif text-xl font-medium ${PORTAL_ROLE.heading}`}>
@@ -122,14 +122,14 @@ export function ApprovalDashboardPanel({
               type="button"
               onClick={() => void loadOverview()}
               disabled={loading}
-              className={`${PORTAL_ROLE.btnOutline} inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer`}
+              className={`${PORTAL_ROLE.btnOutline} inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer min-h-[36px]`}
             >
               <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
               <span>Refresh</span>
             </button>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 text-xs">
+          <div className="grid grid-cols-1 min-[360px]:grid-cols-2 sm:grid-cols-5 gap-3 text-xs">
             <button
               type="button"
               onClick={() =>
@@ -189,7 +189,7 @@ export function ApprovalDashboardPanel({
       {user.role === 'teacher' && (
         <form
           onSubmit={handleSubmitRequest}
-          className={`${PORTAL_ROLE.card} rounded-lg p-6 space-y-3 text-xs shadow-2xs`}
+          className={`${PORTAL_ROLE.card} rounded-lg p-4 sm:p-6 space-y-3 text-xs shadow-2xs`}
         >
           <h3 className={`font-serif text-lg font-medium ${PORTAL_ROLE.heading}`}>
             Submit Departmental Request to Chairman
@@ -253,7 +253,7 @@ export function ApprovalDashboardPanel({
         </form>
       )}
 
-      <div className={`${PORTAL_ROLE.card} rounded-lg p-6 space-y-3 text-xs shadow-2xs`}>
+      <div className={`${PORTAL_ROLE.card} rounded-lg p-4 sm:p-6 space-y-3 text-xs shadow-2xs`}>
         <h3 className={`font-serif text-lg font-medium ${PORTAL_ROLE.heading}`}>
           Departmental Requisitions ({overview?.requests.length ?? 0})
         </h3>

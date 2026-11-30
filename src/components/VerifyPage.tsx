@@ -139,7 +139,7 @@ export function VerifyPage({ onNavigate }: { onNavigate?: (route: string) => voi
       </header>
 
       {/* Search & Quick Examples */}
-      <MotionReveal className="card-surface-gradient rounded-2xl border border-[var(--app-border)] p-6 sm:p-8 space-y-5 print:hidden">
+      <MotionReveal className="card-surface-gradient rounded-2xl border border-[var(--app-border)] p-4 sm:p-8 space-y-5 print:hidden">
         <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3">
           <div className="relative flex-1">
             <label htmlFor="verify-serial-input" className="sr-only">
@@ -179,10 +179,10 @@ export function VerifyPage({ onNavigate }: { onNavigate?: (route: string) => voi
                     setQuery(item.code);
                     runVerification(item.code);
                   }}
-                  className="text-left px-3 py-2 min-h-[40px] rounded-lg border border-[var(--app-border)] bg-[var(--app-surface-2)] hover:border-[var(--app-accent-border)] hover:bg-[var(--app-surface)] transition-colors cursor-pointer"
+                  className="max-w-full text-left px-3 py-2 min-h-[40px] rounded-lg border border-[var(--app-border)] bg-[var(--app-surface-2)] hover:border-[var(--app-accent-border)] hover:bg-[var(--app-surface)] transition-colors cursor-pointer"
                 >
                   <span className="block text-[11px] font-medium text-[var(--app-text-muted)]">{item.label}</span>
-                  <span className="font-mono text-xs font-semibold text-[var(--app-accent-text)]">{item.code}</span>
+                  <span className="font-mono text-xs font-semibold text-[var(--app-accent-text)] break-all">{item.code}</span>
                 </button>
               ))}
             </div>
@@ -212,7 +212,7 @@ export function VerifyPage({ onNavigate }: { onNavigate?: (route: string) => voi
       {!loading && result && (
         <MotionReveal>
           <article className="print-only-document card-surface-gradient rounded-2xl border border-[var(--app-border)] overflow-hidden">
-          <div className="px-6 py-4 [background:linear-gradient(120deg,var(--app-header-from)_0%,var(--app-header-via)_60%,var(--app-header-to)_100%)] text-white flex flex-wrap items-center justify-between gap-3">
+          <div className="px-4 sm:px-6 py-4 [background:linear-gradient(120deg,var(--app-header-from)_0%,var(--app-header-via)_60%,var(--app-header-to)_100%)] text-white flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
               <CheckCircle2 className="w-5 h-5 text-amber-200 shrink-0" />
               <div>
@@ -234,7 +234,7 @@ export function VerifyPage({ onNavigate }: { onNavigate?: (route: string) => voi
                       : `/verify?code=${encodeURIComponent(result.serialCode)}`;
                   handleCopyText(shareUrl, 'link');
                 }}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-medium text-white whitespace-nowrap cursor-pointer"
+                className="min-h-[36px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-medium text-white whitespace-nowrap cursor-pointer"
               >
                 {copiedField === 'link' ? (
                   <>
@@ -249,14 +249,14 @@ export function VerifyPage({ onNavigate }: { onNavigate?: (route: string) => voi
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-medium text-white whitespace-nowrap cursor-pointer"
+                className="min-h-[36px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-medium text-white whitespace-nowrap cursor-pointer"
               >
                 <Printer className="w-3.5 h-3.5" /> Print Verification Slip
               </button>
             </div>
           </div>
 
-          <div className="p-6 sm:p-8 space-y-6">
+          <div className="p-4 sm:p-8 space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-6 border-b border-[var(--app-border)] pb-6">
               <div className="flex items-start gap-4">
                 <PustCrest size={52} className="shrink-0" />
@@ -280,7 +280,7 @@ export function VerifyPage({ onNavigate }: { onNavigate?: (route: string) => voi
                     size={84}
                   />
                 </div>
-                <span className="font-mono text-xs font-semibold text-[var(--app-accent-text)]">
+                <span className="font-mono text-xs font-semibold text-[var(--app-accent-text)] break-all">
                   {result.serialCode}
                 </span>
               </div>

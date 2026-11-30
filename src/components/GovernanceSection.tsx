@@ -455,7 +455,27 @@ export function GovernanceSection({ route }: GovernanceSectionProps) {
                     PUST Official Letter Grade &amp; Grade Point Table
                   </h3>
                 </div>
-                <div className="overflow-x-auto">
+                <div className="md:hidden divide-y divide-[var(--app-border)]">
+                  {governanceContent.gradingScale.map((row, idx) => (
+                    <div key={`m-${row.letter}-${idx}`} className="px-4 py-3 flex items-center justify-between gap-3">
+                      <div className="min-w-0">
+                        <p className="font-mono text-xs font-medium tabular-nums text-[var(--app-text-secondary)]">
+                          {row.range}
+                        </p>
+                        <p className="text-sm text-[var(--app-text)] truncate">{row.remarks}</p>
+                      </div>
+                      <div className="text-right shrink-0">
+                        <span className="font-mono text-base font-bold text-[var(--app-accent-text)]">
+                          {row.letter}
+                        </span>
+                        <span className="block font-mono text-xs tabular-nums text-[var(--app-text-muted)]">
+                          GP {row.gp}
+                        </span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <div className="hidden md:block overflow-x-auto">
                   <table className="w-full min-w-[480px] text-left text-xs sm:text-sm">
                     <thead className="border-b border-[var(--app-border)] bg-[var(--app-surface-2)] font-mono text-xs font-semibold text-[var(--app-text-secondary)]">
                       <tr>

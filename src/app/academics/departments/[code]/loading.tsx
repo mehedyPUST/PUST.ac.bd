@@ -28,24 +28,24 @@ export default function DepartmentDetailLoading() {
         </div>
 
         <div className="border-b border-[var(--app-border)] pb-8 space-y-4 animate-pulse">
-          <div className="h-3 w-40 rounded bg-slate-200 dark:bg-slate-800" />
-          <div className="h-9 w-2/3 max-w-lg rounded-lg bg-slate-200 dark:bg-slate-800" />
-          <div className="h-4 w-full max-w-2xl rounded bg-slate-200/70 dark:bg-slate-800/70" />
+          <div className="h-3 w-40 rounded bg-[var(--app-surface-3)]" />
+          <div className="h-9 w-2/3 max-w-lg rounded-lg bg-[var(--app-surface-3)]" />
+          <div className="h-4 w-full max-w-2xl rounded bg-[var(--app-border)]" />
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3">
             {Array.from({ length: 4 }).map((_, idx) => (
               <div
                 key={idx}
                 className="rounded-xl border border-[var(--app-border)] bg-[var(--app-surface-2)] p-4 space-y-2"
               >
-                <div className="h-3 w-20 rounded bg-slate-200 dark:bg-slate-800" />
-                <div className="h-5 w-24 rounded bg-slate-300/70 dark:bg-slate-700/70" />
+                <div className="h-3 w-20 rounded bg-[var(--app-surface-3)]" />
+                <div className="h-5 w-24 rounded bg-[var(--app-border-strong)]" />
               </div>
             ))}
           </div>
         </div>
 
         <div className="space-y-4 animate-pulse">
-          <div className="h-6 w-48 rounded bg-slate-200 dark:bg-slate-800" />
+          <div className="h-6 w-48 rounded bg-[var(--app-surface-3)]" />
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {Array.from({ length: 6 }).map((_, idx) => (
               <div
@@ -53,15 +53,15 @@ export default function DepartmentDetailLoading() {
                 className="rounded-2xl border border-[var(--app-border)] bg-[var(--app-surface-2)] p-5 space-y-4"
               >
                 <div className="flex items-center gap-3.5">
-                  <div className="w-16 h-16 rounded-xl bg-slate-200 dark:bg-slate-800 shrink-0" />
+                  <div className="w-16 h-16 rounded-xl bg-[var(--app-surface-3)] shrink-0" />
                   <div className="flex-1 space-y-2">
-                    <div className="h-4 w-3/4 rounded bg-slate-200 dark:bg-slate-800" />
-                    <div className="h-3 w-1/2 rounded bg-slate-200/70 dark:bg-slate-800/70" />
+                    <div className="h-4 w-3/4 rounded bg-[var(--app-surface-3)]" />
+                    <div className="h-3 w-1/2 rounded bg-[var(--app-border)]" />
                   </div>
                 </div>
                 <div className="space-y-2 pt-2 border-t border-[var(--app-border)]">
-                  <div className="h-3 w-5/6 rounded bg-slate-200/70 dark:bg-slate-800/70" />
-                  <div className="h-3 w-2/3 rounded bg-slate-200/70 dark:bg-slate-800/70" />
+                  <div className="h-3 w-5/6 rounded bg-[var(--app-border)]" />
+                  <div className="h-3 w-2/3 rounded bg-[var(--app-border)]" />
                 </div>
               </div>
             ))}

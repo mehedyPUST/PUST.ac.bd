@@ -913,9 +913,9 @@ export function DepartmentPeoplePanel({
       )}
 
       {/* Header + 4-Column KPI Strip + Segmented Section Switcher */}
-      <div className={`${PORTAL_ROLE.card} rounded-xl p-5 sm:p-6 space-y-5`}>
+      <div className={`${PORTAL_ROLE.card} rounded-xl p-4 sm:p-6 space-y-5`}>
         <div className={`flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b ${PORTAL_ROLE.divider} pb-4`}>
-          <div className="space-y-1">
+          <div className="space-y-1 min-w-0">
             <p className={`font-mono text-[11px] font-semibold ${PORTAL_ROLE.secondary} uppercase tracking-wider`}>
               Department Account Governance · {deptTitle}
             </p>
@@ -934,14 +934,14 @@ export function DepartmentPeoplePanel({
               if (activeSection === 'activity') void loadLogs();
             }}
             disabled={loading}
-            className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium ${PORTAL_ROLE.btnNeutral} whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50 self-start lg:self-auto`}
+            className={`min-h-[40px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium ${PORTAL_ROLE.btnNeutral} whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50 self-start lg:self-auto`}
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
             <span>Refresh {deptCode} Directory</span>
           </button>
         </div>
 
-        <dl className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <dl className="grid grid-cols-1 min-[360px]:grid-cols-2 lg:grid-cols-4 gap-3">
           <div className={`${PORTAL_ROLE.calloutWarning} px-4 py-3`}>
             <dt className={`text-[11px] font-medium ${PORTAL_ROLE.secondary}`}>Department Teachers</dt>
             <dd className={`font-mono text-2xl font-semibold ${PORTAL_ROLE.heading} tabular-nums mt-0.5`}>
@@ -979,7 +979,7 @@ export function DepartmentPeoplePanel({
 
         {/* Sub-view Switcher */}
         <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-          <div className={`inline-flex flex-wrap items-center gap-1 p-1 rounded-xl ${PORTAL_ROLE.tabBar}`}>
+          <div className={`flex flex-wrap items-center gap-1 p-1 rounded-xl max-w-full ${PORTAL_ROLE.tabBar}`}>
             <button
               type="button"
               onClick={() => setActiveSection('teachers')}
@@ -1039,21 +1039,21 @@ export function DepartmentPeoplePanel({
 
       {/* SECTION 1: TEACHERS */}
       {activeSection === 'teachers' && (
-        <div className={`${PORTAL_ROLE.card} rounded-xl p-5 sm:p-6 space-y-4`}>
+        <div className={`${PORTAL_ROLE.card} rounded-xl p-4 sm:p-6 space-y-4`}>
           <div className={`flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b ${PORTAL_ROLE.divider} pb-4`}>
-            <div className="flex flex-wrap items-center gap-2.5 flex-1">
-              <div className="relative w-full sm:w-80">
+            <div className="flex flex-wrap items-center gap-2.5 flex-1 min-w-0">
+              <div className="relative w-full sm:w-80 min-w-0">
                 <Search className={`w-3.5 h-3.5 ${PORTAL_ROLE.secondary} absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none`} />
                 <input
                   type="search"
                   value={teacherSearch}
                   onChange={(e) => setTeacherSearch(e.target.value)}
                   placeholder={`Search ${deptCode} teachers by name, email, ID, course...`}
-                  className={`w-full pl-9 pr-3 py-2 text-xs ${PORTAL_ROLE.input}`}
+                  className={`w-full min-h-[38px] pl-9 pr-3 py-2 text-xs ${PORTAL_ROLE.input}`}
                 />
               </div>
 
-              <div className={`inline-flex items-center gap-1 p-1 rounded-xl ${PORTAL_ROLE.tabBar}`}>
+              <div className={`flex flex-wrap items-center gap-1 p-1 rounded-xl max-w-full ${PORTAL_ROLE.tabBar}`}>
                 {(
                   [
                     { id: 'all', label: 'All' },
@@ -1066,7 +1066,7 @@ export function DepartmentPeoplePanel({
                     key={item.id}
                     type="button"
                     onClick={() => setTeacherStatusFilter(item.id)}
-                    className={`px-2.5 py-1 text-xs font-medium rounded-lg transition-all whitespace-nowrap shrink-0 cursor-pointer ${
+                    className={`px-2.5 py-1.5 text-xs font-medium rounded-lg transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                       teacherStatusFilter === item.id ? PORTAL_ROLE.tabActive : PORTAL_ROLE.tab
                     }`}
                   >
@@ -1079,7 +1079,7 @@ export function DepartmentPeoplePanel({
             <button
               type="button"
               onClick={openCreateTeacher}
-              className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold ${PORTAL_ROLE.btnPrimary} whitespace-nowrap shrink-0 cursor-pointer self-start lg:self-auto`}
+              className={`min-h-[40px] inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold ${PORTAL_ROLE.btnPrimary} whitespace-nowrap shrink-0 cursor-pointer self-start lg:self-auto`}
             >
               <UserPlus className="w-4 h-4" />
               <span>Add {deptCode} Teacher</span>
@@ -1131,62 +1131,27 @@ export function DepartmentPeoplePanel({
               </p>
             </div>
           ) : (
-            <div className={`overflow-x-auto rounded-xl border ${PORTAL_ROLE.divider} ${PORTAL_ROLE.card}`}>
-              <table className="w-full text-left border-collapse text-xs">
-                <thead>
-                  <tr className={`${PORTAL_ROLE.tableHead} font-semibold`}>
-                    <th className="py-2.5 px-3 w-12 font-mono">S.N</th>
-                    <th className="py-2.5 px-3">Teacher &amp; Contact</th>
-                    <th className="py-2.5 px-3">ID &amp; Directory Link</th>
-                    <th className="py-2.5 px-3">Courses &amp; Sessions</th>
-                    <th className="py-2.5 px-3">Status</th>
-                    <th className="py-2.5 px-3 text-right">Actions</th>
-                  </tr>
-                </thead>
-                <tbody className={`divide-y ${PORTAL_ROLE.divider}`}>
-                  {filteredTeachers.map((t, idx) => {
-                    const isBusy = busyUserId === t.id;
-                    return (
-                      <tr
-                        key={t.id}
-                        className={PORTAL_ROLE.row}
-                      >
-                        <td className={`py-3 px-3 font-mono ${PORTAL_ROLE.secondary} tabular-nums align-top`}>
-                          {idx + 1}
-                        </td>
-                        <td className="py-3 px-3 align-top">
-                          <p className={`font-semibold ${PORTAL_ROLE.heading}`}>{t.name}</p>
+            <div className={`rounded-xl border ${PORTAL_ROLE.divider} ${PORTAL_ROLE.card} overflow-hidden`}>
+              {/* Mobile card stack */}
+              <div className={`md:hidden divide-y ${PORTAL_ROLE.divider}`}>
+                {filteredTeachers.map((t, idx) => {
+                  const isBusy = busyUserId === t.id;
+                  return (
+                    <div key={t.id} className="p-4 space-y-3 text-xs">
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="min-w-0 space-y-0.5">
+                          <p className={`font-mono text-[10px] ${PORTAL_ROLE.secondary} tabular-nums`}>
+                            #{idx + 1} · ID: {t.academicId}
+                          </p>
+                          <p className={`text-sm font-semibold ${PORTAL_ROLE.heading}`}>{t.name}</p>
                           <p className={`text-[11px] ${PORTAL_ROLE.secondary}`}>
                             {t.designation || 'Faculty Member'} · {t.hallAffiliation}
                           </p>
                           <p className={`font-mono text-[11px] ${PORTAL_ROLE.secondary} break-all`}>
                             {t.email}
                           </p>
-                        </td>
-                        <td className="py-3 px-3 align-top">
-                          <p className={`font-mono ${PORTAL_ROLE.body} tabular-nums`}>
-                            ID: {t.academicId}
-                          </p>
-                          {t.claimedFacultyMemberId ? (
-                            <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-medium ${PORTAL_ROLE.badgeTint} mt-1`}>
-                              <UserCheck className={`w-3.5 h-3.5 ${PORTAL_ROLE.iconBrand} shrink-0`} />
-                              <span>Claimed · Public Directory</span>
-                            </span>
-                          ) : (
-                            <span className={`inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium ${PORTAL_ROLE.badgeWarning} mt-1`}>
-                              Unclaimed
-                            </span>
-                          )}
-                        </td>
-                        <td className="py-3 px-3 align-top">
-                          <p className={`font-mono text-[11px] ${PORTAL_ROLE.body}`}>
-                            Courses: {(t.assignedCourses || []).join(', ') || 'None assigned'}
-                          </p>
-                          <p className={`font-mono text-[11px] ${PORTAL_ROLE.secondary} mt-0.5`}>
-                            Sessions: {(t.assignedSessions || []).join(', ') || '—'}
-                          </p>
-                        </td>
-                        <td className="py-3 px-3 align-top whitespace-nowrap">
+                        </div>
+                        <div className="shrink-0">
                           {t.approvalStatus === 'approved' ? (
                             <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded font-semibold ${PORTAL_ROLE.badgeTint}`}>
                               <CheckCircle2 className={`w-3.5 h-3.5 ${PORTAL_ROLE.iconBrand}`} />
@@ -1203,67 +1168,224 @@ export function DepartmentPeoplePanel({
                               <span>Suspended</span>
                             </span>
                           )}
-                          {t.mustChangePassword && (
-                            <p className={`font-mono text-[11px] ${PORTAL_ROLE.secondary} mt-1`}>
-                              First-login reset pending
+                        </div>
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        {t.claimedFacultyMemberId ? (
+                          <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-medium ${PORTAL_ROLE.badgeTint}`}>
+                            <UserCheck className={`w-3.5 h-3.5 ${PORTAL_ROLE.iconBrand} shrink-0`} />
+                            <span>Claimed · Public Directory</span>
+                          </span>
+                        ) : (
+                          <span className={`inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium ${PORTAL_ROLE.badgeWarning}`}>
+                            Unclaimed
+                          </span>
+                        )}
+                        {t.mustChangePassword && (
+                          <span className={`font-mono text-[11px] ${PORTAL_ROLE.secondary}`}>
+                            First-login reset pending
+                          </span>
+                        )}
+                      </div>
+
+                      <div className={`rounded-lg ${PORTAL_ROLE.cardSubtle} px-3 py-2 space-y-0.5 font-mono text-[11px]`}>
+                        <p className={PORTAL_ROLE.body}>
+                          Courses: {(t.assignedCourses || []).join(', ') || 'None assigned'}
+                        </p>
+                        <p className={PORTAL_ROLE.secondary}>
+                          Sessions: {(t.assignedSessions || []).join(', ') || '—'}
+                        </p>
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-1.5 pt-1">
+                        {t.approvalStatus !== 'approved' && (
+                          <button
+                            type="button"
+                            disabled={isBusy}
+                            onClick={() => void handleQuickStatus(t, 'approved')}
+                            className={`min-h-[36px] inline-flex items-center gap-1 px-3 py-1.5 rounded-lg ${PORTAL_ROLE.btnPrimary} font-medium disabled:opacity-50 cursor-pointer whitespace-nowrap`}
+                          >
+                            <Check className="w-3.5 h-3.5" />
+                            <span>Approve</span>
+                          </button>
+                        )}
+                        {t.approvalStatus === 'approved' && (
+                          <button
+                            type="button"
+                            disabled={isBusy}
+                            onClick={() => void handleQuickStatus(t, 'rejected')}
+                            className={`min-h-[36px] inline-flex items-center gap-1 px-3 py-1.5 rounded-lg ${PORTAL_ROLE.btnDanger} font-medium disabled:opacity-50 cursor-pointer whitespace-nowrap`}
+                          >
+                            <XCircle className="w-3.5 h-3.5" />
+                            <span>Suspend</span>
+                          </button>
+                        )}
+                        <button
+                          type="button"
+                          disabled={isBusy}
+                          onClick={() => openEditModal(t)}
+                          className={`min-h-[36px] inline-flex items-center gap-1 px-3 py-1.5 rounded-lg ${PORTAL_ROLE.btnNeutral} disabled:opacity-50 cursor-pointer whitespace-nowrap`}
+                        >
+                          <Edit3 className="w-3.5 h-3.5" />
+                          <span>Edit / Assign</span>
+                        </button>
+                        <button
+                          type="button"
+                          disabled={isBusy}
+                          onClick={() => {
+                            setError(null);
+                            setPasswordTarget(t);
+                            setNewPassword('');
+                            setShowResetPassword(false);
+                            setResetMustChange(true);
+                          }}
+                          className={`min-h-[36px] inline-flex items-center gap-1 px-3 py-1.5 rounded-lg ${PORTAL_ROLE.btnNeutral} disabled:opacity-50 cursor-pointer whitespace-nowrap`}
+                        >
+                          <KeyRound className="w-3.5 h-3.5" />
+                          <span>Password</span>
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* Desktop table */}
+              <div className="hidden md:block overflow-x-auto">
+                <table className="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr className={`${PORTAL_ROLE.tableHead} font-semibold`}>
+                      <th className="py-2.5 px-3 w-12 font-mono">S.N</th>
+                      <th className="py-2.5 px-3">Teacher &amp; Contact</th>
+                      <th className="py-2.5 px-3">ID &amp; Directory Link</th>
+                      <th className="py-2.5 px-3">Courses &amp; Sessions</th>
+                      <th className="py-2.5 px-3">Status</th>
+                      <th className="py-2.5 px-3 text-right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody className={`divide-y ${PORTAL_ROLE.divider}`}>
+                    {filteredTeachers.map((t, idx) => {
+                      const isBusy = busyUserId === t.id;
+                      return (
+                        <tr
+                          key={t.id}
+                          className={PORTAL_ROLE.row}
+                        >
+                          <td className={`py-3 px-3 font-mono ${PORTAL_ROLE.secondary} tabular-nums align-top`}>
+                            {idx + 1}
+                          </td>
+                          <td className="py-3 px-3 align-top">
+                            <p className={`font-semibold ${PORTAL_ROLE.heading}`}>{t.name}</p>
+                            <p className={`text-[11px] ${PORTAL_ROLE.secondary}`}>
+                              {t.designation || 'Faculty Member'} · {t.hallAffiliation}
                             </p>
-                          )}
-                        </td>
-                        <td className="py-3 px-3 align-top text-right whitespace-nowrap">
-                          <div className="inline-flex flex-wrap items-center justify-end gap-1.5">
-                            {t.approvalStatus !== 'approved' && (
-                              <button
-                                type="button"
-                                disabled={isBusy}
-                                onClick={() => void handleQuickStatus(t, 'approved')}
-                                className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg ${PORTAL_ROLE.btnPrimary} font-medium disabled:opacity-50 cursor-pointer whitespace-nowrap`}
-                              >
-                                <Check className="w-3.5 h-3.5" />
-                                <span>Approve</span>
-                              </button>
+                            <p className={`font-mono text-[11px] ${PORTAL_ROLE.secondary} break-all`}>
+                              {t.email}
+                            </p>
+                          </td>
+                          <td className="py-3 px-3 align-top">
+                            <p className={`font-mono ${PORTAL_ROLE.body} tabular-nums`}>
+                              ID: {t.academicId}
+                            </p>
+                            {t.claimedFacultyMemberId ? (
+                              <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-medium ${PORTAL_ROLE.badgeTint} mt-1`}>
+                                <UserCheck className={`w-3.5 h-3.5 ${PORTAL_ROLE.iconBrand} shrink-0`} />
+                                <span>Claimed · Public Directory</span>
+                              </span>
+                            ) : (
+                              <span className={`inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium ${PORTAL_ROLE.badgeWarning} mt-1`}>
+                                Unclaimed
+                              </span>
                             )}
-                            {t.approvalStatus === 'approved' && (
-                              <button
-                                type="button"
-                                disabled={isBusy}
-                                onClick={() => void handleQuickStatus(t, 'rejected')}
-                                className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg ${PORTAL_ROLE.btnDanger} font-medium disabled:opacity-50 cursor-pointer whitespace-nowrap`}
-                              >
+                          </td>
+                          <td className="py-3 px-3 align-top">
+                            <p className={`font-mono text-[11px] ${PORTAL_ROLE.body}`}>
+                              Courses: {(t.assignedCourses || []).join(', ') || 'None assigned'}
+                            </p>
+                            <p className={`font-mono text-[11px] ${PORTAL_ROLE.secondary} mt-0.5`}>
+                              Sessions: {(t.assignedSessions || []).join(', ') || '—'}
+                            </p>
+                          </td>
+                          <td className="py-3 px-3 align-top whitespace-nowrap">
+                            {t.approvalStatus === 'approved' ? (
+                              <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded font-semibold ${PORTAL_ROLE.badgeTint}`}>
+                                <CheckCircle2 className={`w-3.5 h-3.5 ${PORTAL_ROLE.iconBrand}`} />
+                                <span>Approved</span>
+                              </span>
+                            ) : t.approvalStatus === 'pending' ? (
+                              <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded font-semibold ${PORTAL_ROLE.badgeWarning}`}>
+                                <Clock className="w-3.5 h-3.5" />
+                                <span>Pending</span>
+                              </span>
+                            ) : (
+                              <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded font-semibold ${PORTAL_ROLE.badgeDanger}`}>
                                 <XCircle className="w-3.5 h-3.5" />
-                                <span>Suspend</span>
-                              </button>
+                                <span>Suspended</span>
+                              </span>
                             )}
-                            <button
-                              type="button"
-                              disabled={isBusy}
-                              onClick={() => openEditModal(t)}
-                              className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg ${PORTAL_ROLE.btnNeutral} disabled:opacity-50 cursor-pointer whitespace-nowrap`}
-                            >
-                              <Edit3 className="w-3.5 h-3.5" />
-                              <span>Edit / Assign</span>
-                            </button>
-                            <button
-                              type="button"
-                              disabled={isBusy}
-                              onClick={() => {
-                                setError(null);
-                                setPasswordTarget(t);
-                                setNewPassword('');
-                                setShowResetPassword(false);
-                                setResetMustChange(true);
-                              }}
-                              className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg ${PORTAL_ROLE.btnNeutral} disabled:opacity-50 cursor-pointer whitespace-nowrap`}
-                            >
-                              <KeyRound className="w-3.5 h-3.5" />
-                              <span>Password</span>
-                            </button>
-                          </div>
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
+                            {t.mustChangePassword && (
+                              <p className={`font-mono text-[11px] ${PORTAL_ROLE.secondary} mt-1`}>
+                                First-login reset pending
+                              </p>
+                            )}
+                          </td>
+                          <td className="py-3 px-3 align-top text-right whitespace-nowrap">
+                            <div className="inline-flex flex-wrap items-center justify-end gap-1.5">
+                              {t.approvalStatus !== 'approved' && (
+                                <button
+                                  type="button"
+                                  disabled={isBusy}
+                                  onClick={() => void handleQuickStatus(t, 'approved')}
+                                  className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg ${PORTAL_ROLE.btnPrimary} font-medium disabled:opacity-50 cursor-pointer whitespace-nowrap`}
+                                >
+                                  <Check className="w-3.5 h-3.5" />
+                                  <span>Approve</span>
+                                </button>
+                              )}
+                              {t.approvalStatus === 'approved' && (
+                                <button
+                                  type="button"
+                                  disabled={isBusy}
+                                  onClick={() => void handleQuickStatus(t, 'rejected')}
+                                  className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg ${PORTAL_ROLE.btnDanger} font-medium disabled:opacity-50 cursor-pointer whitespace-nowrap`}
+                                >
+                                  <XCircle className="w-3.5 h-3.5" />
+                                  <span>Suspend</span>
+                                </button>
+                              )}
+                              <button
+                                type="button"
+                                disabled={isBusy}
+                                onClick={() => openEditModal(t)}
+                                className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg ${PORTAL_ROLE.btnNeutral} disabled:opacity-50 cursor-pointer whitespace-nowrap`}
+                              >
+                                <Edit3 className="w-3.5 h-3.5" />
+                                <span>Edit / Assign</span>
+                              </button>
+                              <button
+                                type="button"
+                                disabled={isBusy}
+                                onClick={() => {
+                                  setError(null);
+                                  setPasswordTarget(t);
+                                  setNewPassword('');
+                                  setShowResetPassword(false);
+                                  setResetMustChange(true);
+                                }}
+                                className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg ${PORTAL_ROLE.btnNeutral} disabled:opacity-50 cursor-pointer whitespace-nowrap`}
+                              >
+                                <KeyRound className="w-3.5 h-3.5" />
+                                <span>Password</span>
+                              </button>
+                            </div>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
             </div>
           )}
         </div>
@@ -1271,9 +1393,9 @@ export function DepartmentPeoplePanel({
 
       {/* SECTION 1B: EXISTING DEPARTMENT FACULTY PROFILES & CLAIM STATUS */}
       {activeSection === 'existing-profiles' && (
-        <div className={`${PORTAL_ROLE.card} rounded-xl p-5 sm:p-6 space-y-5`}>
+        <div className={`${PORTAL_ROLE.card} rounded-xl p-4 sm:p-6 space-y-5`}>
           <div className={`flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b ${PORTAL_ROLE.divider} pb-4`}>
-            <div className="space-y-1">
+            <div className="space-y-1 min-w-0">
               <h3 className={`font-serif text-lg sm:text-xl font-medium ${PORTAL_ROLE.heading}`}>
                 Existing {deptCode} Faculty &amp; Officer Profiles · Claim Status
               </h3>
@@ -1281,7 +1403,7 @@ export function DepartmentPeoplePanel({
                 Review every faculty and officer profile published under {deptTitle}. Profiles linked to a portal account are marked Claimed; click Add as People on any Unclaimed profile to create and link an account.
               </p>
             </div>
-            <div className="flex items-center gap-2 shrink-0">
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
               <span className={`font-mono text-xs px-2.5 py-1 rounded-md font-semibold ${PORTAL_ROLE.badgeTint} tabular-nums`}>
                 {existingProfilesSummary.claimed} Claimed
               </span>
@@ -1292,15 +1414,15 @@ export function DepartmentPeoplePanel({
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-wrap items-center gap-2.5 flex-1">
-              <div className="relative w-full sm:w-72">
+            <div className="flex flex-wrap items-center gap-2.5 flex-1 min-w-0">
+              <div className="relative w-full sm:w-72 min-w-0">
                 <Search className={`w-3.5 h-3.5 ${PORTAL_ROLE.secondary} absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none`} />
                 <input
                   type="search"
                   value={existingSearch}
                   onChange={(e) => setExistingSearch(e.target.value)}
                   placeholder={`Search ${deptCode} profiles by name, email, office...`}
-                  className={`w-full h-9 pl-9 pr-3 text-xs ${PORTAL_ROLE.input}`}
+                  className={`w-full min-h-[38px] pl-9 pr-3 text-xs ${PORTAL_ROLE.input}`}
                 />
               </div>
 
@@ -1312,7 +1434,7 @@ export function DepartmentPeoplePanel({
                   )
                 }
                 aria-label="Filter existing profiles by group"
-                className={`h-9 px-3 text-xs ${PORTAL_ROLE.input}`}
+                className={`w-full sm:w-auto min-h-[38px] px-3 text-xs ${PORTAL_ROLE.input}`}
               >
                 <option value="all">All Profiles (Faculty &amp; Officers)</option>
                 <option value="faculty">Regular Faculty</option>
@@ -1320,7 +1442,7 @@ export function DepartmentPeoplePanel({
                 <option value="officer">Department Officers</option>
               </select>
 
-              <div className={`inline-flex items-center gap-1 p-1 rounded-xl ${PORTAL_ROLE.tabBar}`}>
+              <div className={`flex flex-wrap items-center gap-1 p-1 rounded-xl max-w-full ${PORTAL_ROLE.tabBar}`}>
                 {(
                   [
                     { id: 'all', label: `All (${existingProfilesSummary.total})` },
@@ -1332,7 +1454,7 @@ export function DepartmentPeoplePanel({
                     key={item.id}
                     type="button"
                     onClick={() => setExistingClaimFilter(item.id)}
-                    className={`px-2.5 py-1 text-xs font-medium rounded-lg transition-all whitespace-nowrap shrink-0 cursor-pointer tabular-nums ${
+                    className={`px-2.5 py-1.5 text-xs font-medium rounded-lg transition-all whitespace-nowrap shrink-0 cursor-pointer tabular-nums ${
                       existingClaimFilter === item.id ? PORTAL_ROLE.tabActive : PORTAL_ROLE.tab
                     }`}
                   >
@@ -1367,121 +1489,218 @@ export function DepartmentPeoplePanel({
               </p>
             </div>
           ) : (
-            <div className={`overflow-x-auto rounded-xl border ${PORTAL_ROLE.divider} ${PORTAL_ROLE.card}`}>
-              <table className="w-full text-left border-collapse text-xs">
-                <thead>
-                  <tr className={`${PORTAL_ROLE.tableHead} font-semibold`}>
-                    <th className="py-2.5 px-3 w-12 font-mono">S.N</th>
-                    <th className="py-2.5 px-3">Person &amp; Contact</th>
-                    <th className="py-2.5 px-3">Group &amp; Office</th>
-                    <th className="py-2.5 px-3">Claim Status</th>
-                    <th className="py-2.5 px-4 text-right">Actions</th>
-                  </tr>
-                </thead>
-                <tbody className={`divide-y ${PORTAL_ROLE.divider}`}>
-                  {filteredExistingProfiles.map((entry, idx) => {
-                    const primaryEmail = entry.member.emails?.[0]?.value || '—';
-                    const primaryPhone = entry.member.phones?.[0]?.value;
-                    return (
-                      <tr
-                        key={entry.key}
-                        className={PORTAL_ROLE.row}
-                      >
-                        <td className={`py-3 px-3 font-mono ${PORTAL_ROLE.secondary} tabular-nums align-top`}>
-                          {idx + 1}
-                        </td>
-                        <td className="py-3 px-3 align-top">
-                          <div className="flex items-start gap-2.5 min-w-[200px]">
-                            <div className={`w-9 h-9 rounded-full ${PORTAL_ROLE.badgeTint} flex items-center justify-center font-serif text-xs font-semibold shrink-0 overflow-hidden`}>
-                              {entry.member.photoUrl && isSafeMediaUrl(entry.member.photoUrl) ? (
-                                <img
-                                  src={entry.member.photoUrl}
-                                  alt={entry.member.name}
-                                  referrerPolicy="no-referrer"
-                                  className="w-full h-full object-cover"
-                                />
-                              ) : (
-                                <span>{entry.member.name.slice(0, 2).toUpperCase()}</span>
-                              )}
-                            </div>
-                            <div className="min-w-0 space-y-0.5">
-                              <p className={`font-semibold ${PORTAL_ROLE.heading}`}>{entry.member.name}</p>
-                              <p className={`text-[11px] ${PORTAL_ROLE.secondary}`}>
-                                {entry.member.designation}
-                              </p>
-                              <p className={`font-mono text-[11px] ${PORTAL_ROLE.secondary} break-all`}>
-                                {primaryEmail}
-                                {primaryPhone ? ` · ${primaryPhone}` : ''}
-                              </p>
-                            </div>
-                          </div>
-                        </td>
-                        <td className="py-3 px-3 align-top">
-                          <p className={`font-medium ${PORTAL_ROLE.heading}`}>{entry.groupLabel}</p>
-                          <p className={`font-mono text-[11px] ${PORTAL_ROLE.secondary} mt-0.5`}>
-                            {entry.member.officeLocation || defaultBuilding}
-                          </p>
-                        </td>
-                        <td className="py-3 px-3 align-top">
-                          {entry.claimedBy ? (
-                            <div className="space-y-0.5 min-w-[170px]">
-                              <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded font-semibold ${PORTAL_ROLE.badgeTint}`}>
-                                <CheckCircle2 className={`w-3.5 h-3.5 ${PORTAL_ROLE.iconBrand} shrink-0`} />
+            <div className={`rounded-xl border ${PORTAL_ROLE.divider} ${PORTAL_ROLE.card} overflow-hidden`}>
+              {/* Mobile card stack */}
+              <div className={`md:hidden divide-y ${PORTAL_ROLE.divider}`}>
+                {filteredExistingProfiles.map((entry, idx) => {
+                  const primaryEmail = entry.member.emails?.[0]?.value || '—';
+                  const primaryPhone = entry.member.phones?.[0]?.value;
+                  return (
+                    <div key={entry.key} className="p-4 space-y-3 text-xs">
+                      <div className="flex items-start gap-3">
+                        <div className={`w-10 h-10 rounded-full ${PORTAL_ROLE.badgeTint} flex items-center justify-center font-serif text-xs font-semibold shrink-0 overflow-hidden`}>
+                          {entry.member.photoUrl && isSafeMediaUrl(entry.member.photoUrl) ? (
+                            <img
+                              src={entry.member.photoUrl}
+                              alt={entry.member.name}
+                              referrerPolicy="no-referrer"
+                              className="w-full h-full object-cover"
+                            />
+                          ) : (
+                            <span>{entry.member.name.slice(0, 2).toUpperCase()}</span>
+                          )}
+                        </div>
+                        <div className="min-w-0 flex-1 space-y-0.5">
+                          <div className="flex items-start justify-between gap-2">
+                            <p className={`font-mono text-[10px] ${PORTAL_ROLE.secondary} tabular-nums`}>
+                              #{idx + 1} · {entry.groupLabel}
+                            </p>
+                            {entry.claimedBy ? (
+                              <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded font-semibold ${PORTAL_ROLE.badgeTint} shrink-0`}>
+                                <CheckCircle2 className={`w-3 h-3 ${PORTAL_ROLE.iconBrand}`} />
                                 <span>Claimed</span>
                               </span>
-                              <p className={`font-medium ${PORTAL_ROLE.heading}`}>{entry.claimedBy.name}</p>
-                              <p className={`font-mono text-[11px] ${PORTAL_ROLE.secondary} break-all`}>
-                                {entry.claimedBy.email} · {entry.claimedBy.academicId}
-                              </p>
-                            </div>
-                          ) : (
-                            <div className="space-y-0.5 min-w-[140px]">
-                              <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded font-semibold ${PORTAL_ROLE.badgeWarning}`}>
-                                <XCircle className="w-3.5 h-3.5 shrink-0" />
+                            ) : (
+                              <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded font-semibold ${PORTAL_ROLE.badgeWarning} shrink-0`}>
+                                <XCircle className="w-3 h-3" />
                                 <span>Unclaimed</span>
                               </span>
-                              <p className={`text-[11px] ${PORTAL_ROLE.secondary}`}>
-                                No portal account linked
-                              </p>
-                            </div>
-                          )}
-                        </td>
-                        <td className="py-3 px-4 align-top text-right whitespace-nowrap">
-                          <div className="inline-flex items-center justify-end gap-1.5">
-                            <button
-                              type="button"
-                              onClick={() => setPreviewProfile(entry)}
-                              className={`h-8 inline-flex items-center gap-1 px-2.5 rounded-lg ${PORTAL_ROLE.btnNeutral} cursor-pointer`}
-                            >
-                              <Eye className="w-3.5 h-3.5" />
-                              <span>View</span>
-                            </button>
-                            {entry.claimedBy ? (
-                              <button
-                                type="button"
-                                onClick={() => openEditModal(entry.claimedBy!)}
-                                className={`h-8 inline-flex items-center gap-1 px-3 rounded-lg font-medium ${PORTAL_ROLE.btnOutline} cursor-pointer`}
-                              >
-                                <Edit3 className="w-3.5 h-3.5" />
-                                <span>Manage Account</span>
-                              </button>
-                            ) : (
-                              <button
-                                type="button"
-                                onClick={() => openAddPeopleFromProfile(entry)}
-                                className={`h-8 inline-flex items-center gap-1 px-3 rounded-lg font-semibold ${PORTAL_ROLE.btnPrimary} cursor-pointer`}
-                              >
-                                <UserPlus className="w-3.5 h-3.5" />
-                                <span>Add as People</span>
-                              </button>
                             )}
                           </div>
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
+                          <p className={`text-sm font-semibold ${PORTAL_ROLE.heading}`}>{entry.member.name}</p>
+                          <p className={`text-[11px] ${PORTAL_ROLE.secondary}`}>{entry.member.designation}</p>
+                          <p className={`font-mono text-[11px] ${PORTAL_ROLE.secondary} break-all`}>
+                            {primaryEmail}
+                            {primaryPhone ? ` · ${primaryPhone}` : ''}
+                          </p>
+                          <p className={`font-mono text-[11px] ${PORTAL_ROLE.secondary}`}>
+                            Office: {entry.member.officeLocation || defaultBuilding}
+                          </p>
+                        </div>
+                      </div>
+
+                      {entry.claimedBy && (
+                        <div className={`rounded-lg ${PORTAL_ROLE.cardSubtle} px-3 py-2 space-y-0.5`}>
+                          <p className={`font-medium ${PORTAL_ROLE.heading}`}>
+                            Linked: {entry.claimedBy.name}
+                          </p>
+                          <p className={`font-mono text-[11px] ${PORTAL_ROLE.secondary} break-all`}>
+                            {entry.claimedBy.email} · {entry.claimedBy.academicId}
+                          </p>
+                        </div>
+                      )}
+
+                      <div className="flex flex-wrap items-center gap-2 pt-0.5">
+                        <button
+                          type="button"
+                          onClick={() => setPreviewProfile(entry)}
+                          className={`min-h-[36px] inline-flex items-center gap-1 px-3 py-1.5 rounded-lg ${PORTAL_ROLE.btnNeutral} cursor-pointer`}
+                        >
+                          <Eye className="w-3.5 h-3.5" />
+                          <span>View</span>
+                        </button>
+                        {entry.claimedBy ? (
+                          <button
+                            type="button"
+                            onClick={() => openEditModal(entry.claimedBy!)}
+                            className={`min-h-[36px] inline-flex items-center gap-1 px-3 py-1.5 rounded-lg font-medium ${PORTAL_ROLE.btnOutline} cursor-pointer`}
+                          >
+                            <Edit3 className="w-3.5 h-3.5" />
+                            <span>Manage Account</span>
+                          </button>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() => openAddPeopleFromProfile(entry)}
+                            className={`min-h-[36px] inline-flex items-center gap-1 px-3 py-1.5 rounded-lg font-semibold ${PORTAL_ROLE.btnPrimary} cursor-pointer`}
+                          >
+                            <UserPlus className="w-3.5 h-3.5" />
+                            <span>Add as People</span>
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* Desktop table */}
+              <div className="hidden md:block overflow-x-auto">
+                <table className="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr className={`${PORTAL_ROLE.tableHead} font-semibold`}>
+                      <th className="py-2.5 px-3 w-12 font-mono">S.N</th>
+                      <th className="py-2.5 px-3">Person &amp; Contact</th>
+                      <th className="py-2.5 px-3">Group &amp; Office</th>
+                      <th className="py-2.5 px-3">Claim Status</th>
+                      <th className="py-2.5 px-4 text-right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody className={`divide-y ${PORTAL_ROLE.divider}`}>
+                    {filteredExistingProfiles.map((entry, idx) => {
+                      const primaryEmail = entry.member.emails?.[0]?.value || '—';
+                      const primaryPhone = entry.member.phones?.[0]?.value;
+                      return (
+                        <tr
+                          key={entry.key}
+                          className={PORTAL_ROLE.row}
+                        >
+                          <td className={`py-3 px-3 font-mono ${PORTAL_ROLE.secondary} tabular-nums align-top`}>
+                            {idx + 1}
+                          </td>
+                          <td className="py-3 px-3 align-top">
+                            <div className="flex items-start gap-2.5 min-w-[200px]">
+                              <div className={`w-9 h-9 rounded-full ${PORTAL_ROLE.badgeTint} flex items-center justify-center font-serif text-xs font-semibold shrink-0 overflow-hidden`}>
+                                {entry.member.photoUrl && isSafeMediaUrl(entry.member.photoUrl) ? (
+                                  <img
+                                    src={entry.member.photoUrl}
+                                    alt={entry.member.name}
+                                    referrerPolicy="no-referrer"
+                                    className="w-full h-full object-cover"
+                                  />
+                                ) : (
+                                  <span>{entry.member.name.slice(0, 2).toUpperCase()}</span>
+                                )}
+                              </div>
+                              <div className="min-w-0 space-y-0.5">
+                                <p className={`font-semibold ${PORTAL_ROLE.heading}`}>{entry.member.name}</p>
+                                <p className={`text-[11px] ${PORTAL_ROLE.secondary}`}>
+                                  {entry.member.designation}
+                                </p>
+                                <p className={`font-mono text-[11px] ${PORTAL_ROLE.secondary} break-all`}>
+                                  {primaryEmail}
+                                  {primaryPhone ? ` · ${primaryPhone}` : ''}
+                                </p>
+                              </div>
+                            </div>
+                          </td>
+                          <td className="py-3 px-3 align-top">
+                            <p className={`font-medium ${PORTAL_ROLE.heading}`}>{entry.groupLabel}</p>
+                            <p className={`font-mono text-[11px] ${PORTAL_ROLE.secondary} mt-0.5`}>
+                              {entry.member.officeLocation || defaultBuilding}
+                            </p>
+                          </td>
+                          <td className="py-3 px-3 align-top">
+                            {entry.claimedBy ? (
+                              <div className="space-y-0.5 min-w-[170px]">
+                                <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded font-semibold ${PORTAL_ROLE.badgeTint}`}>
+                                  <CheckCircle2 className={`w-3.5 h-3.5 ${PORTAL_ROLE.iconBrand} shrink-0`} />
+                                  <span>Claimed</span>
+                                </span>
+                                <p className={`font-medium ${PORTAL_ROLE.heading}`}>{entry.claimedBy.name}</p>
+                                <p className={`font-mono text-[11px] ${PORTAL_ROLE.secondary} break-all`}>
+                                  {entry.claimedBy.email} · {entry.claimedBy.academicId}
+                                </p>
+                              </div>
+                            ) : (
+                              <div className="space-y-0.5 min-w-[140px]">
+                                <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded font-semibold ${PORTAL_ROLE.badgeWarning}`}>
+                                  <XCircle className="w-3.5 h-3.5 shrink-0" />
+                                  <span>Unclaimed</span>
+                                </span>
+                                <p className={`text-[11px] ${PORTAL_ROLE.secondary}`}>
+                                  No portal account linked
+                                </p>
+                              </div>
+                            )}
+                          </td>
+                          <td className="py-3 px-4 align-top text-right whitespace-nowrap">
+                            <div className="inline-flex items-center justify-end gap-1.5">
+                              <button
+                                type="button"
+                                onClick={() => setPreviewProfile(entry)}
+                                className={`h-8 inline-flex items-center gap-1 px-2.5 rounded-lg ${PORTAL_ROLE.btnNeutral} cursor-pointer`}
+                              >
+                                <Eye className="w-3.5 h-3.5" />
+                                <span>View</span>
+                              </button>
+                              {entry.claimedBy ? (
+                                <button
+                                  type="button"
+                                  onClick={() => openEditModal(entry.claimedBy!)}
+                                  className={`h-8 inline-flex items-center gap-1 px-3 rounded-lg font-medium ${PORTAL_ROLE.btnOutline} cursor-pointer`}
+                                >
+                                  <Edit3 className="w-3.5 h-3.5" />
+                                  <span>Manage Account</span>
+                                </button>
+                              ) : (
+                                <button
+                                  type="button"
+                                  onClick={() => openAddPeopleFromProfile(entry)}
+                                  className={`h-8 inline-flex items-center gap-1 px-3 rounded-lg font-semibold ${PORTAL_ROLE.btnPrimary} cursor-pointer`}
+                                >
+                                  <UserPlus className="w-3.5 h-3.5" />
+                                  <span>Add as People</span>
+                                </button>
+                              )}
+                            </div>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
             </div>
           )}
         </div>
@@ -1503,17 +1722,17 @@ export function DepartmentPeoplePanel({
       {/* SECTION 3: STUDENTS & ONBOARDING TOKENS */}
       {activeSection === 'students' && (
         <div className="space-y-6">
-          <div className={`${PORTAL_ROLE.card} rounded-xl p-5 sm:p-6 space-y-4`}>
+          <div className={`${PORTAL_ROLE.card} rounded-xl p-4 sm:p-6 space-y-4`}>
             <div className={`flex flex-col xl:flex-row xl:items-center justify-between gap-3 border-b ${PORTAL_ROLE.divider} pb-4`}>
-              <div className="flex flex-wrap items-center gap-2.5 flex-1">
-                <div className="relative w-full sm:w-72">
+              <div className="flex flex-wrap items-center gap-2.5 flex-1 min-w-0">
+                <div className="relative w-full sm:w-72 min-w-0">
                   <Search className={`w-3.5 h-3.5 ${PORTAL_ROLE.secondary} absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none`} />
                   <input
                     type="search"
                     value={studentSearch}
                     onChange={(e) => setStudentSearch(e.target.value)}
                     placeholder={`Search ${deptCode} students, ID, or token...`}
-                    className={`w-full h-9 pl-9 pr-3 text-xs ${PORTAL_ROLE.input}`}
+                    className={`w-full min-h-[38px] pl-9 pr-3 text-xs ${PORTAL_ROLE.input}`}
                   />
                 </div>
 
@@ -1521,7 +1740,7 @@ export function DepartmentPeoplePanel({
                   value={studentSessionFilter}
                   onChange={(e) => setStudentSessionFilter(e.target.value)}
                   aria-label="Filter by session"
-                  className={`h-9 px-3 text-xs ${PORTAL_ROLE.input}`}
+                  className={`w-full sm:w-auto min-h-[38px] px-3 text-xs ${PORTAL_ROLE.input}`}
                 >
                   <option value="ALL">All Sessions</option>
                   {availableSessions.map((sess) => (
@@ -1531,7 +1750,7 @@ export function DepartmentPeoplePanel({
                   ))}
                 </select>
 
-                <div className={`inline-flex items-center gap-1 p-1 ${PORTAL_ROLE.cardSubtle}`}>
+                <div className={`flex flex-wrap items-center gap-1 p-1 max-w-full rounded-xl ${PORTAL_ROLE.cardSubtle}`}>
                   {(
                     [
                       { id: 'all', label: 'All' },
@@ -1544,7 +1763,7 @@ export function DepartmentPeoplePanel({
                       key={item.id}
                       type="button"
                       onClick={() => setStudentStatusFilter(item.id)}
-                      className={`px-2.5 py-1 text-xs font-medium rounded-md whitespace-nowrap shrink-0 cursor-pointer ${
+                      className={`px-2.5 py-1.5 text-xs font-medium rounded-md whitespace-nowrap shrink-0 cursor-pointer ${
                         studentStatusFilter === item.id
                           ? PORTAL_ROLE.btnPrimary
                           : `${PORTAL_ROLE.secondary} hover:bg-[var(--app-surface-2)]`
@@ -1560,7 +1779,7 @@ export function DepartmentPeoplePanel({
                 <button
                   type="button"
                   onClick={openIssueToken}
-                  className={`h-9 inline-flex items-center gap-1.5 px-3.5 rounded-lg text-xs font-semibold ${PORTAL_ROLE.btnOutline} whitespace-nowrap shrink-0 cursor-pointer`}
+                  className={`min-h-[40px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold ${PORTAL_ROLE.btnOutline} whitespace-nowrap shrink-0 cursor-pointer`}
                 >
                   <Ticket className="w-3.5 h-3.5" />
                   <span>Issue Signup Token</span>
@@ -1568,7 +1787,7 @@ export function DepartmentPeoplePanel({
                 <button
                   type="button"
                   onClick={openCreateStudent}
-                  className={`h-9 inline-flex items-center gap-1.5 px-4 rounded-lg text-xs font-semibold ${PORTAL_ROLE.btnPrimary} whitespace-nowrap shrink-0 cursor-pointer`}
+                  className={`min-h-[40px] inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold ${PORTAL_ROLE.btnPrimary} whitespace-nowrap shrink-0 cursor-pointer`}
                 >
                   <UserPlus className="w-4 h-4" />
                   <span>Create Student Account</span>
@@ -1596,47 +1815,24 @@ export function DepartmentPeoplePanel({
                 </p>
               </div>
             ) : (
-              <div className={`overflow-x-auto rounded-xl border ${PORTAL_ROLE.divider}`}>
-                <table className="w-full text-left border-collapse text-xs">
-                  <thead>
-                    <tr className={`${PORTAL_ROLE.tableHead} border-b ${PORTAL_ROLE.divider} font-semibold`}>
-                      <th className="py-2.5 px-3 w-12 font-mono">S.N</th>
-                      <th className="py-2.5 px-3">Student &amp; Email</th>
-                      <th className="py-2.5 px-3">Academic ID &amp; Session</th>
-                      <th className="py-2.5 px-3">Hall Affiliation</th>
-                      <th className="py-2.5 px-3">Status</th>
-                      <th className="py-2.5 px-3 text-right">Actions</th>
-                    </tr>
-                  </thead>
-                  <tbody className={`divide-y ${PORTAL_ROLE.divider}`}>
-                    {filteredStudents.map((s, idx) => {
-                      const isBusy = busyUserId === s.id;
-                      return (
-                        <tr
-                          key={s.id}
-                          className={PORTAL_ROLE.row}
-                        >
-                          <td className={`py-3 px-3 font-mono ${PORTAL_ROLE.secondary} tabular-nums align-top`}>
-                            {idx + 1}
-                          </td>
-                          <td className="py-3 px-3 align-top">
-                            <p className={`font-semibold ${PORTAL_ROLE.heading}`}>{s.name}</p>
+              <div className={`rounded-xl border ${PORTAL_ROLE.divider} overflow-hidden`}>
+                {/* Mobile card stack */}
+                <div className={`md:hidden divide-y ${PORTAL_ROLE.divider}`}>
+                  {filteredStudents.map((s, idx) => {
+                    const isBusy = busyUserId === s.id;
+                    return (
+                      <div key={s.id} className="p-4 space-y-2.5 text-xs">
+                        <div className="flex items-start justify-between gap-2">
+                          <div className="min-w-0 space-y-0.5">
+                            <p className={`font-mono text-[10px] ${PORTAL_ROLE.secondary} tabular-nums`}>
+                              #{idx + 1} · ID: {s.academicId} · Session {s.session || '—'}
+                            </p>
+                            <p className={`text-sm font-semibold ${PORTAL_ROLE.heading}`}>{s.name}</p>
                             <p className={`font-mono text-[11px] ${PORTAL_ROLE.secondary} break-all`}>
                               {s.email}
                             </p>
-                          </td>
-                          <td className="py-3 px-3 align-top whitespace-nowrap">
-                            <p className={`font-mono ${PORTAL_ROLE.heading} tabular-nums`}>
-                              ID: {s.academicId}
-                            </p>
-                            <p className={`font-mono text-[11px] ${PORTAL_ROLE.secondary} tabular-nums`}>
-                              Session: {s.session || '—'}
-                            </p>
-                          </td>
-                          <td className={`py-3 px-3 align-top ${PORTAL_ROLE.body}`}>
-                            {s.hallAffiliation}
-                          </td>
-                          <td className="py-3 px-3 align-top whitespace-nowrap">
+                          </div>
+                          <div className="shrink-0">
                             {s.approvalStatus === 'approved' ? (
                               <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded font-semibold ${PORTAL_ROLE.badgeTint}`}>
                                 <CheckCircle2 className={`w-3.5 h-3.5 ${PORTAL_ROLE.iconBrand}`} />
@@ -1653,67 +1849,185 @@ export function DepartmentPeoplePanel({
                                 <span>Suspended</span>
                               </span>
                             )}
-                          </td>
-                          <td className="py-3 px-3 align-top text-right whitespace-nowrap">
-                            <div className="inline-flex flex-wrap items-center justify-end gap-1.5">
-                              {s.approvalStatus !== 'approved' && (
-                                <button
-                                  type="button"
-                                  disabled={isBusy}
-                                  onClick={() => void handleQuickStatus(s, 'approved')}
-                                  className={`h-8 inline-flex items-center gap-1 px-2.5 rounded-lg ${PORTAL_ROLE.btnPrimary} font-medium disabled:opacity-50 cursor-pointer whitespace-nowrap`}
-                                >
-                                  <Check className="w-3.5 h-3.5" />
-                                  <span>Approve</span>
-                                </button>
-                              )}
-                              {s.approvalStatus === 'approved' && (
-                                <button
-                                  type="button"
-                                  disabled={isBusy}
-                                  onClick={() => void handleQuickStatus(s, 'rejected')}
-                                  className={`h-8 inline-flex items-center gap-1 px-2.5 rounded-lg ${PORTAL_ROLE.btnDanger} font-medium disabled:opacity-50 cursor-pointer whitespace-nowrap`}
-                                >
+                          </div>
+                        </div>
+
+                        <p className={`text-[11px] ${PORTAL_ROLE.body}`}>
+                          Hall: <span className={PORTAL_ROLE.heading}>{s.hallAffiliation}</span>
+                        </p>
+
+                        <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
+                          {s.approvalStatus !== 'approved' && (
+                            <button
+                              type="button"
+                              disabled={isBusy}
+                              onClick={() => void handleQuickStatus(s, 'approved')}
+                              className={`min-h-[36px] inline-flex items-center gap-1 px-3 py-1.5 rounded-lg ${PORTAL_ROLE.btnPrimary} font-medium disabled:opacity-50 cursor-pointer whitespace-nowrap`}
+                            >
+                              <Check className="w-3.5 h-3.5" />
+                              <span>Approve</span>
+                            </button>
+                          )}
+                          {s.approvalStatus === 'approved' && (
+                            <button
+                              type="button"
+                              disabled={isBusy}
+                              onClick={() => void handleQuickStatus(s, 'rejected')}
+                              className={`min-h-[36px] inline-flex items-center gap-1 px-3 py-1.5 rounded-lg ${PORTAL_ROLE.btnDanger} font-medium disabled:opacity-50 cursor-pointer whitespace-nowrap`}
+                            >
+                              <XCircle className="w-3.5 h-3.5" />
+                              <span>Suspend</span>
+                            </button>
+                          )}
+                          <button
+                            type="button"
+                            disabled={isBusy}
+                            onClick={() => openEditModal(s)}
+                            className={`min-h-[36px] inline-flex items-center gap-1 px-3 py-1.5 rounded-lg ${PORTAL_ROLE.btnNeutral} disabled:opacity-50 cursor-pointer whitespace-nowrap`}
+                          >
+                            <Edit3 className="w-3.5 h-3.5" />
+                            <span>Edit</span>
+                          </button>
+                          <button
+                            type="button"
+                            disabled={isBusy}
+                            onClick={() => {
+                              setError(null);
+                              setPasswordTarget(s);
+                              setNewPassword('');
+                              setShowResetPassword(false);
+                            }}
+                            className={`min-h-[36px] inline-flex items-center gap-1 px-3 py-1.5 rounded-lg ${PORTAL_ROLE.btnNeutral} disabled:opacity-50 cursor-pointer whitespace-nowrap`}
+                          >
+                            <KeyRound className="w-3.5 h-3.5" />
+                            <span>Password</span>
+                          </button>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                {/* Desktop table */}
+                <div className="hidden md:block overflow-x-auto">
+                  <table className="w-full text-left border-collapse text-xs">
+                    <thead>
+                      <tr className={`${PORTAL_ROLE.tableHead} border-b ${PORTAL_ROLE.divider} font-semibold`}>
+                        <th className="py-2.5 px-3 w-12 font-mono">S.N</th>
+                        <th className="py-2.5 px-3">Student &amp; Email</th>
+                        <th className="py-2.5 px-3">Academic ID &amp; Session</th>
+                        <th className="py-2.5 px-3">Hall Affiliation</th>
+                        <th className="py-2.5 px-3">Status</th>
+                        <th className="py-2.5 px-3 text-right">Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody className={`divide-y ${PORTAL_ROLE.divider}`}>
+                      {filteredStudents.map((s, idx) => {
+                        const isBusy = busyUserId === s.id;
+                        return (
+                          <tr
+                            key={s.id}
+                            className={PORTAL_ROLE.row}
+                          >
+                            <td className={`py-3 px-3 font-mono ${PORTAL_ROLE.secondary} tabular-nums align-top`}>
+                              {idx + 1}
+                            </td>
+                            <td className="py-3 px-3 align-top">
+                              <p className={`font-semibold ${PORTAL_ROLE.heading}`}>{s.name}</p>
+                              <p className={`font-mono text-[11px] ${PORTAL_ROLE.secondary} break-all`}>
+                                {s.email}
+                              </p>
+                            </td>
+                            <td className="py-3 px-3 align-top whitespace-nowrap">
+                              <p className={`font-mono ${PORTAL_ROLE.heading} tabular-nums`}>
+                                ID: {s.academicId}
+                              </p>
+                              <p className={`font-mono text-[11px] ${PORTAL_ROLE.secondary} tabular-nums`}>
+                                Session: {s.session || '—'}
+                              </p>
+                            </td>
+                            <td className={`py-3 px-3 align-top ${PORTAL_ROLE.body}`}>
+                              {s.hallAffiliation}
+                            </td>
+                            <td className="py-3 px-3 align-top whitespace-nowrap">
+                              {s.approvalStatus === 'approved' ? (
+                                <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded font-semibold ${PORTAL_ROLE.badgeTint}`}>
+                                  <CheckCircle2 className={`w-3.5 h-3.5 ${PORTAL_ROLE.iconBrand}`} />
+                                  <span>Approved</span>
+                                </span>
+                              ) : s.approvalStatus === 'pending' ? (
+                                <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded font-semibold ${PORTAL_ROLE.badgeWarning}`}>
+                                  <Clock className="w-3.5 h-3.5" />
+                                  <span>Pending</span>
+                                </span>
+                              ) : (
+                                <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded font-semibold ${PORTAL_ROLE.badgeDanger}`}>
                                   <XCircle className="w-3.5 h-3.5" />
-                                  <span>Suspend</span>
-                                </button>
+                                  <span>Suspended</span>
+                                </span>
                               )}
-                              <button
-                                type="button"
-                                disabled={isBusy}
-                                onClick={() => openEditModal(s)}
-                                className={`h-8 inline-flex items-center gap-1 px-2.5 rounded-lg ${PORTAL_ROLE.btnNeutral} disabled:opacity-50 cursor-pointer whitespace-nowrap`}
-                              >
-                                <Edit3 className="w-3.5 h-3.5" />
-                                <span>Edit</span>
-                              </button>
-                              <button
-                                type="button"
-                                disabled={isBusy}
-                                onClick={() => {
-                                  setError(null);
-                                  setPasswordTarget(s);
-                                  setNewPassword('');
-                                  setShowResetPassword(false);
-                                }}
-                                className={`h-8 inline-flex items-center gap-1 px-2.5 rounded-lg ${PORTAL_ROLE.btnNeutral} disabled:opacity-50 cursor-pointer whitespace-nowrap`}
-                              >
-                                <KeyRound className="w-3.5 h-3.5" />
-                                <span>Password</span>
-                              </button>
-                            </div>
-                          </td>
-                        </tr>
-                      );
-                    })}
-                  </tbody>
-                </table>
+                            </td>
+                            <td className="py-3 px-3 align-top text-right whitespace-nowrap">
+                              <div className="inline-flex flex-wrap items-center justify-end gap-1.5">
+                                {s.approvalStatus !== 'approved' && (
+                                  <button
+                                    type="button"
+                                    disabled={isBusy}
+                                    onClick={() => void handleQuickStatus(s, 'approved')}
+                                    className={`h-8 inline-flex items-center gap-1 px-2.5 rounded-lg ${PORTAL_ROLE.btnPrimary} font-medium disabled:opacity-50 cursor-pointer whitespace-nowrap`}
+                                  >
+                                    <Check className="w-3.5 h-3.5" />
+                                    <span>Approve</span>
+                                  </button>
+                                )}
+                                {s.approvalStatus === 'approved' && (
+                                  <button
+                                    type="button"
+                                    disabled={isBusy}
+                                    onClick={() => void handleQuickStatus(s, 'rejected')}
+                                    className={`h-8 inline-flex items-center gap-1 px-2.5 rounded-lg ${PORTAL_ROLE.btnDanger} font-medium disabled:opacity-50 cursor-pointer whitespace-nowrap`}
+                                  >
+                                    <XCircle className="w-3.5 h-3.5" />
+                                    <span>Suspend</span>
+                                  </button>
+                                )}
+                                <button
+                                  type="button"
+                                  disabled={isBusy}
+                                  onClick={() => openEditModal(s)}
+                                  className={`h-8 inline-flex items-center gap-1 px-2.5 rounded-lg ${PORTAL_ROLE.btnNeutral} disabled:opacity-50 cursor-pointer whitespace-nowrap`}
+                                >
+                                  <Edit3 className="w-3.5 h-3.5" />
+                                  <span>Edit</span>
+                                </button>
+                                <button
+                                  type="button"
+                                  disabled={isBusy}
+                                  onClick={() => {
+                                    setError(null);
+                                    setPasswordTarget(s);
+                                    setNewPassword('');
+                                    setShowResetPassword(false);
+                                  }}
+                                  className={`h-8 inline-flex items-center gap-1 px-2.5 rounded-lg ${PORTAL_ROLE.btnNeutral} disabled:opacity-50 cursor-pointer whitespace-nowrap`}
+                                >
+                                  <KeyRound className="w-3.5 h-3.5" />
+                                  <span>Password</span>
+                                </button>
+                              </div>
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
               </div>
             )}
           </div>
 
           {/* Single-Use Student Onboarding Tokens Ledger */}
-          <div className={`${PORTAL_ROLE.card} rounded-xl p-5 sm:p-6 space-y-4`}>
+          <div className={`${PORTAL_ROLE.card} rounded-xl p-4 sm:p-6 space-y-4`}>
             <div className={`flex flex-wrap items-center justify-between gap-3 border-b ${PORTAL_ROLE.divider} pb-3`}>
               <div>
                 <h3 className={`font-serif text-lg font-medium ${PORTAL_ROLE.heading}`}>
@@ -1738,69 +2052,116 @@ export function DepartmentPeoplePanel({
                 No {deptCode} signup tokens issued for the active filter.
               </p>
             ) : (
-              <div className={`overflow-x-auto rounded-xl border ${PORTAL_ROLE.divider}`}>
-                <table className="w-full text-left border-collapse text-xs">
-                  <thead>
-                    <tr className={`${PORTAL_ROLE.tableHead} border-b ${PORTAL_ROLE.divider} font-semibold`}>
-                      <th className="py-2.5 px-3 w-12 font-mono">S.N</th>
-                      <th className="py-2.5 px-3">Signup Token</th>
-                      <th className="py-2.5 px-3">Student &amp; Email</th>
-                      <th className="py-2.5 px-3">Academic ID</th>
-                      <th className="py-2.5 px-3">Session &amp; Hall</th>
-                      <th className="py-2.5 px-3">State</th>
-                    </tr>
-                  </thead>
-                  <tbody className={`divide-y ${PORTAL_ROLE.divider}`}>
-                    {filteredTokens.map((tok, idx) => (
-                      <tr
-                        key={tok.id}
-                        className={PORTAL_ROLE.row}
-                      >
-                        <td className={`py-2.5 px-3 font-mono ${PORTAL_ROLE.secondary} tabular-nums`}>
-                          {idx + 1}
-                        </td>
-                        <td className="py-2.5 px-3 whitespace-nowrap">
-                          <div className="inline-flex items-center gap-2">
-                            <span className={`px-2 py-0.5 rounded font-mono font-semibold ${PORTAL_ROLE.badgeHonor}`}>
-                              {tok.token}
-                            </span>
-                            <button
-                              type="button"
-                              onClick={() => void handleCopyToken(tok)}
-                              aria-label={`Copy token ${tok.token}`}
-                              className={`inline-flex items-center gap-1 px-2 py-1 rounded text-[11px] ${PORTAL_ROLE.btnNeutral} cursor-pointer`}
-                            >
-                              <Copy className="w-3 h-3" />
-                              <span>{copiedTokenId === tok.id ? 'Copied' : 'Copy'}</span>
-                            </button>
-                          </div>
-                        </td>
-                        <td className="py-2.5 px-3">
-                          <p className={`font-medium ${PORTAL_ROLE.heading}`}>{tok.studentName}</p>
-                          <p className={`font-mono text-[11px] ${PORTAL_ROLE.secondary}`}>
-                            {tok.studentEmail}
-                          </p>
-                        </td>
-                        <td className={`py-2.5 px-3 font-mono ${PORTAL_ROLE.body} tabular-nums`}>
-                          {tok.academicId}
-                        </td>
-                        <td className="py-2.5 px-3">
-                          <p className={`font-mono text-[11px] ${PORTAL_ROLE.body} tabular-nums`}>
-                            {tok.session}
-                          </p>
-                          <p className={`text-[11px] ${PORTAL_ROLE.secondary}`}>{tok.hallAffiliation}</p>
-                        </td>
-                        <td className="py-2.5 px-3 whitespace-nowrap">
-                          {tok.used ? (
-                            <span className={`px-2 py-0.5 rounded font-medium ${PORTAL_ROLE.badgeNeutral}`}>Redeemed</span>
-                          ) : (
-                            <span className={`px-2 py-0.5 rounded font-semibold ${PORTAL_ROLE.badgeTint}`}>Available</span>
-                          )}
-                        </td>
+              <div className={`rounded-xl border ${PORTAL_ROLE.divider} overflow-hidden`}>
+                {/* Mobile card stack */}
+                <div className={`md:hidden divide-y ${PORTAL_ROLE.divider}`}>
+                  {filteredTokens.map((tok, idx) => (
+                    <div key={tok.id} className="p-4 space-y-2.5 text-xs">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex flex-wrap items-center gap-2 min-w-0">
+                          <span className={`font-mono text-[10px] ${PORTAL_ROLE.secondary} tabular-nums`}>
+                            #{idx + 1}
+                          </span>
+                          <span className={`px-2 py-0.5 rounded font-mono font-semibold ${PORTAL_ROLE.badgeHonor} break-all`}>
+                            {tok.token}
+                          </span>
+                        </div>
+                        {tok.used ? (
+                          <span className={`px-2 py-0.5 rounded font-medium ${PORTAL_ROLE.badgeNeutral} shrink-0`}>Redeemed</span>
+                        ) : (
+                          <span className={`px-2 py-0.5 rounded font-semibold ${PORTAL_ROLE.badgeTint} shrink-0`}>Available</span>
+                        )}
+                      </div>
+                      <div className="space-y-0.5">
+                        <p className={`font-semibold ${PORTAL_ROLE.heading}`}>{tok.studentName}</p>
+                        <p className={`font-mono text-[11px] ${PORTAL_ROLE.secondary} break-all`}>
+                          {tok.studentEmail}
+                        </p>
+                        <p className={`font-mono text-[11px] ${PORTAL_ROLE.body} tabular-nums`}>
+                          ID: {tok.academicId} · Session {tok.session}
+                        </p>
+                        <p className={`text-[11px] ${PORTAL_ROLE.secondary}`}>{tok.hallAffiliation}</p>
+                      </div>
+                      <div>
+                        <button
+                          type="button"
+                          onClick={() => void handleCopyToken(tok)}
+                          aria-label={`Copy token ${tok.token}`}
+                          className={`min-h-[36px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] ${PORTAL_ROLE.btnNeutral} cursor-pointer`}
+                        >
+                          <Copy className="w-3.5 h-3.5" />
+                          <span>{copiedTokenId === tok.id ? 'Copied Token' : 'Copy Token'}</span>
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Desktop table */}
+                <div className="hidden md:block overflow-x-auto">
+                  <table className="w-full text-left border-collapse text-xs">
+                    <thead>
+                      <tr className={`${PORTAL_ROLE.tableHead} border-b ${PORTAL_ROLE.divider} font-semibold`}>
+                        <th className="py-2.5 px-3 w-12 font-mono">S.N</th>
+                        <th className="py-2.5 px-3">Signup Token</th>
+                        <th className="py-2.5 px-3">Student &amp; Email</th>
+                        <th className="py-2.5 px-3">Academic ID</th>
+                        <th className="py-2.5 px-3">Session &amp; Hall</th>
+                        <th className="py-2.5 px-3">State</th>
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
+                    </thead>
+                    <tbody className={`divide-y ${PORTAL_ROLE.divider}`}>
+                      {filteredTokens.map((tok, idx) => (
+                        <tr
+                          key={tok.id}
+                          className={PORTAL_ROLE.row}
+                        >
+                          <td className={`py-2.5 px-3 font-mono ${PORTAL_ROLE.secondary} tabular-nums`}>
+                            {idx + 1}
+                          </td>
+                          <td className="py-2.5 px-3 whitespace-nowrap">
+                            <div className="inline-flex items-center gap-2">
+                              <span className={`px-2 py-0.5 rounded font-mono font-semibold ${PORTAL_ROLE.badgeHonor}`}>
+                                {tok.token}
+                              </span>
+                              <button
+                                type="button"
+                                onClick={() => void handleCopyToken(tok)}
+                                aria-label={`Copy token ${tok.token}`}
+                                className={`inline-flex items-center gap-1 px-2 py-1 rounded text-[11px] ${PORTAL_ROLE.btnNeutral} cursor-pointer`}
+                              >
+                                <Copy className="w-3 h-3" />
+                                <span>{copiedTokenId === tok.id ? 'Copied' : 'Copy'}</span>
+                              </button>
+                            </div>
+                          </td>
+                          <td className="py-2.5 px-3">
+                            <p className={`font-medium ${PORTAL_ROLE.heading}`}>{tok.studentName}</p>
+                            <p className={`font-mono text-[11px] ${PORTAL_ROLE.secondary} break-all`}>
+                              {tok.studentEmail}
+                            </p>
+                          </td>
+                          <td className={`py-2.5 px-3 font-mono ${PORTAL_ROLE.body} tabular-nums`}>
+                            {tok.academicId}
+                          </td>
+                          <td className="py-2.5 px-3">
+                            <p className={`font-mono text-[11px] ${PORTAL_ROLE.body} tabular-nums`}>
+                              {tok.session}
+                            </p>
+                            <p className={`text-[11px] ${PORTAL_ROLE.secondary}`}>{tok.hallAffiliation}</p>
+                          </td>
+                          <td className="py-2.5 px-3 whitespace-nowrap">
+                            {tok.used ? (
+                              <span className={`px-2 py-0.5 rounded font-medium ${PORTAL_ROLE.badgeNeutral}`}>Redeemed</span>
+                            ) : (
+                              <span className={`px-2 py-0.5 rounded font-semibold ${PORTAL_ROLE.badgeTint}`}>Available</span>
+                            )}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
               </div>
             )}
           </div>
@@ -1809,9 +2170,9 @@ export function DepartmentPeoplePanel({
 
       {/* SECTION 4: DEPARTMENT ACTIVITY LOG */}
       {activeSection === 'activity' && (
-        <div className={`${PORTAL_ROLE.card} rounded-xl p-5 sm:p-6 space-y-4`}>
+        <div className={`${PORTAL_ROLE.card} rounded-xl p-4 sm:p-6 space-y-4`}>
           <div className={`flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b ${PORTAL_ROLE.divider} pb-4`}>
-            <div>
+            <div className="min-w-0">
               <h3 className={`font-serif text-lg font-medium ${PORTAL_ROLE.heading}`}>
                 {deptCode} Department Activity &amp; Audit Trail
               </h3>
@@ -1819,22 +2180,22 @@ export function DepartmentPeoplePanel({
                 Scoped ledger of account provisioning, approvals, password resets, and faculty profile reviews inside {deptCode}.
               </p>
             </div>
-            <div className="flex items-center gap-2">
-              <div className="relative w-full sm:w-72">
+            <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 w-full sm:w-auto">
+              <div className="relative flex-1 sm:w-72 min-w-0">
                 <Search className={`w-3.5 h-3.5 ${PORTAL_ROLE.secondary} absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none`} />
                 <input
                   type="search"
                   value={activitySearch}
                   onChange={(e) => setActivitySearch(e.target.value)}
                   placeholder="Filter activity log..."
-                  className={`w-full h-9 pl-9 pr-3 text-xs ${PORTAL_ROLE.input}`}
+                  className={`w-full min-h-[38px] pl-9 pr-3 text-xs ${PORTAL_ROLE.input}`}
                 />
               </div>
               <button
                 type="button"
                 onClick={() => void loadLogs()}
                 disabled={loadingLogs}
-                className={`h-9 inline-flex items-center gap-1.5 px-3 rounded-lg text-xs font-medium ${PORTAL_ROLE.btnNeutral} cursor-pointer whitespace-nowrap shrink-0`}
+                className={`min-h-[38px] inline-flex items-center gap-1.5 px-3 rounded-lg text-xs font-medium ${PORTAL_ROLE.btnNeutral} cursor-pointer whitespace-nowrap shrink-0`}
               >
                 <RefreshCw className={`w-3.5 h-3.5 ${loadingLogs ? 'animate-spin' : ''}`} />
                 <span>Reload</span>
@@ -1856,47 +2217,73 @@ export function DepartmentPeoplePanel({
               No {deptCode} activity records match your filter.
             </p>
           ) : (
-            <div className={`overflow-x-auto rounded-xl border ${PORTAL_ROLE.divider}`}>
-              <table className="w-full text-left border-collapse text-xs">
-                <thead>
-                  <tr className={`${PORTAL_ROLE.tableHead} border-b ${PORTAL_ROLE.divider} font-semibold`}>
-                    <th className="py-2.5 px-3 w-12 font-mono">S.N</th>
-                    <th className="py-2.5 px-3">Timestamp</th>
-                    <th className="py-2.5 px-3">Actor</th>
-                    <th className="py-2.5 px-3">Action</th>
-                    <th className="py-2.5 px-3">Target</th>
-                    <th className="py-2.5 px-3">Details</th>
-                  </tr>
-                </thead>
-                <tbody className={`divide-y ${PORTAL_ROLE.divider}`}>
-                  {filteredLogs.map((entry, idx) => (
-                    <tr
-                      key={entry.id}
-                      className={PORTAL_ROLE.row}
-                    >
-                      <td className={`py-2.5 px-3 font-mono ${PORTAL_ROLE.secondary} tabular-nums align-top`}>
-                        {idx + 1}
-                      </td>
-                      <td className={`py-2.5 px-3 font-mono text-[11px] ${PORTAL_ROLE.secondary} whitespace-nowrap align-top`}>
-                        {formatDateTime(entry.timestamp)}
-                      </td>
-                      <td className="py-2.5 px-3 align-top">
-                        <p className={`font-medium ${PORTAL_ROLE.heading}`}>{entry.actorName}</p>
-                        <p className={`font-mono text-[11px] ${PORTAL_ROLE.secondary} uppercase`}>
-                          {entry.actorRole}
-                        </p>
-                      </td>
-                      <td className={`py-2.5 px-3 font-medium ${PORTAL_ROLE.heading} align-top`}>
-                        {entry.action}
-                      </td>
-                      <td className={`py-2.5 px-3 ${PORTAL_ROLE.body} align-top`}>{entry.target}</td>
-                      <td className={`py-2.5 px-3 ${PORTAL_ROLE.secondary} align-top max-w-xs break-words`}>
-                        {entry.details || '—'}
-                      </td>
+            <div className={`rounded-xl border ${PORTAL_ROLE.divider} overflow-hidden`}>
+              {/* Mobile card stack */}
+              <div className={`md:hidden divide-y ${PORTAL_ROLE.divider}`}>
+                {filteredLogs.map((entry, idx) => (
+                  <div key={entry.id} className="p-4 space-y-1.5 text-xs">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className={`font-mono text-[10px] ${PORTAL_ROLE.secondary} tabular-nums`}>
+                        #{idx + 1} · {formatDateTime(entry.timestamp)}
+                      </span>
+                      <span className={`font-mono text-[10px] uppercase px-2 py-0.5 rounded ${PORTAL_ROLE.badgeNeutral}`}>
+                        {entry.actorRole}
+                      </span>
+                    </div>
+                    <p className={`font-semibold ${PORTAL_ROLE.heading}`}>{entry.action}</p>
+                    <p className={PORTAL_ROLE.body}>
+                      Actor: <span className="font-medium">{entry.actorName}</span> · Target: {entry.target}
+                    </p>
+                    {entry.details && (
+                      <p className={`${PORTAL_ROLE.secondary} break-words`}>{entry.details}</p>
+                    )}
+                  </div>
+                ))}
+              </div>
+
+              {/* Desktop table */}
+              <div className="hidden md:block overflow-x-auto">
+                <table className="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr className={`${PORTAL_ROLE.tableHead} border-b ${PORTAL_ROLE.divider} font-semibold`}>
+                      <th className="py-2.5 px-3 w-12 font-mono">S.N</th>
+                      <th className="py-2.5 px-3">Timestamp</th>
+                      <th className="py-2.5 px-3">Actor</th>
+                      <th className="py-2.5 px-3">Action</th>
+                      <th className="py-2.5 px-3">Target</th>
+                      <th className="py-2.5 px-3">Details</th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody className={`divide-y ${PORTAL_ROLE.divider}`}>
+                    {filteredLogs.map((entry, idx) => (
+                      <tr
+                        key={entry.id}
+                        className={PORTAL_ROLE.row}
+                      >
+                        <td className={`py-2.5 px-3 font-mono ${PORTAL_ROLE.secondary} tabular-nums align-top`}>
+                          {idx + 1}
+                        </td>
+                        <td className={`py-2.5 px-3 font-mono text-[11px] ${PORTAL_ROLE.secondary} whitespace-nowrap align-top`}>
+                          {formatDateTime(entry.timestamp)}
+                        </td>
+                        <td className="py-2.5 px-3 align-top">
+                          <p className={`font-medium ${PORTAL_ROLE.heading}`}>{entry.actorName}</p>
+                          <p className={`font-mono text-[11px] ${PORTAL_ROLE.secondary} uppercase`}>
+                            {entry.actorRole}
+                          </p>
+                        </td>
+                        <td className={`py-2.5 px-3 font-medium ${PORTAL_ROLE.heading} align-top`}>
+                          {entry.action}
+                        </td>
+                        <td className={`py-2.5 px-3 ${PORTAL_ROLE.body} align-top`}>{entry.target}</td>
+                        <td className={`py-2.5 px-3 ${PORTAL_ROLE.secondary} align-top max-w-xs break-words`}>
+                          {entry.details || '—'}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             </div>
           )}
         </div>
@@ -1913,14 +2300,14 @@ export function DepartmentPeoplePanel({
             setLinkingProfile(null);
             setError(null);
           }}
-          className={`fixed inset-0 z-50 ${PORTAL_ROLE.modalBackdrop} flex items-center justify-center p-4 overflow-y-auto`}
+          className={`fixed inset-0 z-50 ${PORTAL_ROLE.modalBackdrop} flex items-end sm:items-center justify-center p-0 sm:p-4`}
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className={`w-full max-w-xl ${PORTAL_ROLE.modal} overflow-hidden my-auto`}
+            className={`w-full max-w-xl ${PORTAL_ROLE.modal} rounded-t-2xl sm:rounded-2xl max-h-[92dvh] flex flex-col overflow-hidden`}
           >
-            <div className={`px-6 py-4 border-b ${PORTAL_ROLE.divider} ${PORTAL_ROLE.cardSubtle} rounded-none border-x-0 border-t-0 flex items-center justify-between gap-3`}>
-              <div>
+            <div className={`px-4 sm:px-6 py-3.5 sm:py-4 border-b ${PORTAL_ROLE.divider} ${PORTAL_ROLE.cardSubtle} rounded-none border-x-0 border-t-0 flex items-center justify-between gap-3 shrink-0`}>
+              <div className="min-w-0">
                 <p className="mb-1">
                   <span className={`inline-block px-2 py-0.5 rounded font-mono text-[11px] font-semibold ${PORTAL_ROLE.badgeTint}`}>
                     Scoped to {deptTitle}
@@ -1940,13 +2327,14 @@ export function DepartmentPeoplePanel({
                   setError(null);
                 }}
                 aria-label="Close modal"
-                className={`p-1.5 rounded-lg ${PORTAL_ROLE.btnNeutral} cursor-pointer`}
+                className={`min-h-[36px] min-w-[36px] inline-flex items-center justify-center p-1.5 rounded-lg ${PORTAL_ROLE.btnNeutral} cursor-pointer shrink-0`}
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <form onSubmit={handleCreateTeacher} className="p-6 space-y-4 text-xs">
+            <form onSubmit={handleCreateTeacher} className="flex flex-col flex-1 min-h-0 text-xs">
+              <div className="p-4 sm:p-6 space-y-4 overflow-y-auto flex-1">
               {error && (
                 <div
                   role="alert"
@@ -2165,7 +2553,8 @@ export function DepartmentPeoplePanel({
                 </div>
               </div>
 
-              <div className={`pt-3 border-t ${PORTAL_ROLE.divider} flex items-center justify-end gap-2.5`}>
+              </div>
+              <div className={`px-4 sm:px-6 py-3.5 border-t ${PORTAL_ROLE.divider} flex flex-wrap items-center justify-end gap-2.5 shrink-0`}>
                 <button
                   type="button"
                   onClick={() => {
@@ -2173,14 +2562,14 @@ export function DepartmentPeoplePanel({
                     setLinkingProfile(null);
                     setError(null);
                   }}
-                  className={`px-4 py-2 rounded-lg ${PORTAL_ROLE.btnNeutral} font-medium cursor-pointer`}
+                  className={`min-h-[40px] px-4 py-2 rounded-lg ${PORTAL_ROLE.btnNeutral} font-medium cursor-pointer`}
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={creatingTeacher}
-                  className={`px-5 py-2 rounded-lg ${PORTAL_ROLE.btnPrimary} font-semibold disabled:opacity-60 cursor-pointer`}
+                  className={`min-h-[40px] px-5 py-2 rounded-lg ${PORTAL_ROLE.btnPrimary} font-semibold disabled:opacity-60 cursor-pointer`}
                 >
                   {creatingTeacher
                     ? 'Saving Account...'
@@ -2204,14 +2593,14 @@ export function DepartmentPeoplePanel({
             setShowCreateStudentModal(false);
             setError(null);
           }}
-          className={`fixed inset-0 z-50 ${PORTAL_ROLE.modalBackdrop} flex items-center justify-center p-4 overflow-y-auto`}
+          className={`fixed inset-0 z-50 ${PORTAL_ROLE.modalBackdrop} flex items-end sm:items-center justify-center p-0 sm:p-4`}
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className={`w-full max-w-xl ${PORTAL_ROLE.modal} overflow-hidden my-auto`}
+            className={`w-full max-w-xl ${PORTAL_ROLE.modal} rounded-t-2xl sm:rounded-2xl max-h-[92dvh] flex flex-col overflow-hidden`}
           >
-            <div className={`px-6 py-4 border-b ${PORTAL_ROLE.divider} ${PORTAL_ROLE.cardSubtle} rounded-none border-x-0 border-t-0 flex items-center justify-between gap-3`}>
-              <div>
+            <div className={`px-4 sm:px-6 py-3.5 sm:py-4 border-b ${PORTAL_ROLE.divider} ${PORTAL_ROLE.cardSubtle} rounded-none border-x-0 border-t-0 flex items-center justify-between gap-3 shrink-0`}>
+              <div className="min-w-0">
                 <p className="mb-1">
                   <span className={`inline-block px-2 py-0.5 rounded font-mono text-[11px] font-semibold ${PORTAL_ROLE.badgeTint}`}>
                     Scoped to {deptTitle}
@@ -2228,13 +2617,14 @@ export function DepartmentPeoplePanel({
                   setError(null);
                 }}
                 aria-label="Close modal"
-                className={`p-1.5 rounded-lg ${PORTAL_ROLE.btnNeutral} cursor-pointer`}
+                className={`min-h-[36px] min-w-[36px] inline-flex items-center justify-center p-1.5 rounded-lg ${PORTAL_ROLE.btnNeutral} cursor-pointer shrink-0`}
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <form onSubmit={handleCreateStudent} className="p-6 space-y-4 text-xs">
+            <form onSubmit={handleCreateStudent} className="flex flex-col flex-1 min-h-0 text-xs">
+              <div className="p-4 sm:p-6 space-y-4 overflow-y-auto flex-1">
               {error && (
                 <div
                   role="alert"
@@ -2352,21 +2742,22 @@ export function DepartmentPeoplePanel({
                 </div>
               </div>
 
-              <div className={`pt-3 border-t ${PORTAL_ROLE.divider} flex items-center justify-end gap-2.5`}>
+              </div>
+              <div className={`px-4 sm:px-6 py-3.5 border-t ${PORTAL_ROLE.divider} flex flex-wrap items-center justify-end gap-2.5 shrink-0`}>
                 <button
                   type="button"
                   onClick={() => {
                     setShowCreateStudentModal(false);
                     setError(null);
                   }}
-                  className={`px-4 py-2 rounded-lg ${PORTAL_ROLE.btnNeutral} font-medium cursor-pointer`}
+                  className={`min-h-[40px] px-4 py-2 rounded-lg ${PORTAL_ROLE.btnNeutral} font-medium cursor-pointer`}
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={creatingStudent}
-                  className={`px-5 py-2 rounded-lg ${PORTAL_ROLE.btnPrimary} font-semibold disabled:opacity-60 cursor-pointer`}
+                  className={`min-h-[40px] px-5 py-2 rounded-lg ${PORTAL_ROLE.btnPrimary} font-semibold disabled:opacity-60 cursor-pointer`}
                 >
                   {creatingStudent ? 'Creating Student...' : `Create ${deptCode} Student`}
                 </button>
@@ -2386,14 +2777,14 @@ export function DepartmentPeoplePanel({
             setShowTokenModal(false);
             setError(null);
           }}
-          className={`fixed inset-0 z-50 ${PORTAL_ROLE.modalBackdrop} flex items-center justify-center p-4 overflow-y-auto`}
+          className={`fixed inset-0 z-50 ${PORTAL_ROLE.modalBackdrop} flex items-end sm:items-center justify-center p-0 sm:p-4`}
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className={`w-full max-w-xl ${PORTAL_ROLE.modal} overflow-hidden my-auto`}
+            className={`w-full max-w-xl ${PORTAL_ROLE.modal} rounded-t-2xl sm:rounded-2xl max-h-[92dvh] flex flex-col overflow-hidden`}
           >
-            <div className={`px-6 py-4 border-b ${PORTAL_ROLE.divider} ${PORTAL_ROLE.cardSubtle} rounded-none border-x-0 border-t-0 flex items-center justify-between gap-3`}>
-              <div>
+            <div className={`px-4 sm:px-6 py-3.5 sm:py-4 border-b ${PORTAL_ROLE.divider} ${PORTAL_ROLE.cardSubtle} rounded-none border-x-0 border-t-0 flex items-center justify-between gap-3 shrink-0`}>
+              <div className="min-w-0">
                 <p className="mb-1">
                   <span className={`inline-block px-2 py-0.5 rounded font-mono text-[11px] font-semibold ${PORTAL_ROLE.badgeHonor}`}>
                     Single-Use Onboarding · {deptCode}
@@ -2410,13 +2801,14 @@ export function DepartmentPeoplePanel({
                   setError(null);
                 }}
                 aria-label="Close modal"
-                className={`p-1.5 rounded-lg ${PORTAL_ROLE.btnNeutral} cursor-pointer`}
+                className={`min-h-[36px] min-w-[36px] inline-flex items-center justify-center p-1.5 rounded-lg ${PORTAL_ROLE.btnNeutral} cursor-pointer shrink-0`}
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <form onSubmit={handleIssueToken} className="p-6 space-y-4 text-xs">
+            <form onSubmit={handleIssueToken} className="flex flex-col flex-1 min-h-0 text-xs">
+              <div className="p-4 sm:p-6 space-y-4 overflow-y-auto flex-1">
               {error && (
                 <div
                   role="alert"
@@ -2501,21 +2893,22 @@ export function DepartmentPeoplePanel({
                 </div>
               </div>
 
-              <div className={`pt-3 border-t ${PORTAL_ROLE.divider} flex items-center justify-end gap-2.5`}>
+              </div>
+              <div className={`px-4 sm:px-6 py-3.5 border-t ${PORTAL_ROLE.divider} flex flex-wrap items-center justify-end gap-2.5 shrink-0`}>
                 <button
                   type="button"
                   onClick={() => {
                     setShowTokenModal(false);
                     setError(null);
                   }}
-                  className={`px-4 py-2 rounded-lg ${PORTAL_ROLE.btnNeutral} font-medium cursor-pointer`}
+                  className={`min-h-[40px] px-4 py-2 rounded-lg ${PORTAL_ROLE.btnNeutral} font-medium cursor-pointer`}
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={creatingToken}
-                  className={`px-5 py-2 rounded-lg ${PORTAL_ROLE.btnPrimary} font-semibold disabled:opacity-60 cursor-pointer`}
+                  className={`min-h-[40px] px-5 py-2 rounded-lg ${PORTAL_ROLE.btnPrimary} font-semibold disabled:opacity-60 cursor-pointer`}
                 >
                   {creatingToken ? 'Issuing Token...' : 'Issue Signup Token'}
                 </button>
@@ -2535,18 +2928,18 @@ export function DepartmentPeoplePanel({
             setEditingUser(null);
             setError(null);
           }}
-          className={`fixed inset-0 z-50 ${PORTAL_ROLE.modalBackdrop} flex items-center justify-center p-4 overflow-y-auto`}
+          className={`fixed inset-0 z-50 ${PORTAL_ROLE.modalBackdrop} flex items-end sm:items-center justify-center p-0 sm:p-4`}
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className={`w-full max-w-xl ${PORTAL_ROLE.modal} overflow-hidden my-auto`}
+            className={`w-full max-w-xl ${PORTAL_ROLE.modal} rounded-t-2xl sm:rounded-2xl max-h-[92dvh] flex flex-col overflow-hidden`}
           >
-            <div className={`px-6 py-4 border-b ${PORTAL_ROLE.divider} ${PORTAL_ROLE.cardSubtle} rounded-none border-x-0 border-t-0 flex items-center justify-between gap-3`}>
-              <div>
-                <p className={`font-mono text-[11px] font-semibold ${PORTAL_ROLE.secondary} uppercase`}>
+            <div className={`px-4 sm:px-6 py-3.5 sm:py-4 border-b ${PORTAL_ROLE.divider} ${PORTAL_ROLE.cardSubtle} rounded-none border-x-0 border-t-0 flex items-center justify-between gap-3 shrink-0`}>
+              <div className="min-w-0">
+                <p className={`font-mono text-[11px] font-semibold ${PORTAL_ROLE.secondary} uppercase truncate`}>
                   {deptCode} {editingUser.role} · ID {editingUser.academicId}
                 </p>
-                <h3 className={`font-serif text-lg font-medium ${PORTAL_ROLE.heading}`}>
+                <h3 className={`font-serif text-lg font-medium ${PORTAL_ROLE.heading} truncate`}>
                   Edit {editingUser.name}
                 </h3>
               </div>
@@ -2557,13 +2950,14 @@ export function DepartmentPeoplePanel({
                   setError(null);
                 }}
                 aria-label="Close modal"
-                className={`p-1.5 rounded-lg ${PORTAL_ROLE.btnNeutral} cursor-pointer`}
+                className={`min-h-[36px] min-w-[36px] inline-flex items-center justify-center p-1.5 rounded-lg ${PORTAL_ROLE.btnNeutral} cursor-pointer shrink-0`}
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <form onSubmit={handleSaveEdit} className="p-6 space-y-4 text-xs">
+            <form onSubmit={handleSaveEdit} className="flex flex-col flex-1 min-h-0 text-xs">
+              <div className="p-4 sm:p-6 space-y-4 overflow-y-auto flex-1">
               {error && (
                 <div
                   role="alert"
@@ -2736,21 +3130,22 @@ export function DepartmentPeoplePanel({
                 )}
               </div>
 
-              <div className={`pt-3 border-t ${PORTAL_ROLE.divider} flex items-center justify-end gap-2.5`}>
+              </div>
+              <div className={`px-4 sm:px-6 py-3.5 border-t ${PORTAL_ROLE.divider} flex flex-wrap items-center justify-end gap-2.5 shrink-0`}>
                 <button
                   type="button"
                   onClick={() => {
                     setEditingUser(null);
                     setError(null);
                   }}
-                  className={`px-4 py-2 rounded-lg ${PORTAL_ROLE.btnNeutral} font-medium cursor-pointer`}
+                  className={`min-h-[40px] px-4 py-2 rounded-lg ${PORTAL_ROLE.btnNeutral} font-medium cursor-pointer`}
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={savingEdit}
-                  className={`px-5 py-2 rounded-lg ${PORTAL_ROLE.btnPrimary} font-semibold disabled:opacity-60 cursor-pointer`}
+                  className={`min-h-[40px] px-5 py-2 rounded-lg ${PORTAL_ROLE.btnPrimary} font-semibold disabled:opacity-60 cursor-pointer`}
                 >
                   {savingEdit ? 'Saving...' : 'Save Changes'}
                 </button>
@@ -2770,13 +3165,13 @@ export function DepartmentPeoplePanel({
             setPasswordTarget(null);
             setError(null);
           }}
-          className={`fixed inset-0 z-50 ${PORTAL_ROLE.modalBackdrop} flex items-center justify-center p-4 overflow-y-auto`}
+          className={`fixed inset-0 z-50 ${PORTAL_ROLE.modalBackdrop} flex items-end sm:items-center justify-center p-0 sm:p-4`}
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className={`w-full max-w-md ${PORTAL_ROLE.modal} overflow-hidden my-auto`}
+            className={`w-full max-w-md ${PORTAL_ROLE.modal} rounded-t-2xl sm:rounded-2xl max-h-[92dvh] flex flex-col overflow-hidden`}
           >
-            <div className={`px-6 py-4 border-b ${PORTAL_ROLE.divider} ${PORTAL_ROLE.cardSubtle} rounded-none border-x-0 border-t-0 flex items-center justify-between gap-3`}>
+            <div className={`px-4 sm:px-6 py-3.5 sm:py-4 border-b ${PORTAL_ROLE.divider} ${PORTAL_ROLE.cardSubtle} rounded-none border-x-0 border-t-0 flex items-center justify-between gap-3 shrink-0`}>
               <div className="flex items-center gap-2">
                 <KeyRound className={`w-4 h-4 ${PORTAL_ROLE.iconBrand}`} />
                 <h3 className={`font-serif text-lg font-medium ${PORTAL_ROLE.heading}`}>Reset Password</h3>
@@ -2788,12 +3183,13 @@ export function DepartmentPeoplePanel({
                   setError(null);
                 }}
                 aria-label="Close modal"
-                className={`p-1.5 rounded-lg ${PORTAL_ROLE.btnNeutral} cursor-pointer`}
+                className={`min-h-[36px] min-w-[36px] inline-flex items-center justify-center p-1.5 rounded-lg ${PORTAL_ROLE.btnNeutral} cursor-pointer`}
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
-            <form onSubmit={handleResetPassword} className="p-6 space-y-4 text-xs">
+            <form onSubmit={handleResetPassword} className="flex flex-col flex-1 min-h-0 text-xs">
+              <div className="p-4 sm:p-6 space-y-4 overflow-y-auto flex-1">
               {error && (
                 <div
                   role="alert"
@@ -2869,21 +3265,22 @@ export function DepartmentPeoplePanel({
                   </span>
                 </label>
               </div>
-              <div className="pt-2 flex items-center justify-end gap-2.5">
+              </div>
+              <div className={`px-4 sm:px-6 py-3.5 border-t ${PORTAL_ROLE.divider} flex flex-wrap items-center justify-end gap-2.5 shrink-0`}>
                 <button
                   type="button"
                   onClick={() => {
                     setPasswordTarget(null);
                     setError(null);
                   }}
-                  className={`px-4 py-2 rounded-lg ${PORTAL_ROLE.btnNeutral} font-medium cursor-pointer`}
+                  className={`min-h-[40px] px-4 py-2 rounded-lg ${PORTAL_ROLE.btnNeutral} font-medium cursor-pointer`}
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={savingPassword}
-                  className={`px-5 py-2 rounded-lg ${PORTAL_ROLE.btnPrimary} font-semibold disabled:opacity-60 cursor-pointer`}
+                  className={`min-h-[40px] px-5 py-2 rounded-lg ${PORTAL_ROLE.btnPrimary} font-semibold disabled:opacity-60 cursor-pointer`}
                 >
                   {savingPassword ? 'Updating...' : 'Update Password'}
                 </button>
@@ -2900,13 +3297,13 @@ export function DepartmentPeoplePanel({
           aria-modal="true"
           aria-label="Existing Faculty Profile Details"
           onClick={() => setPreviewProfile(null)}
-          className={`fixed inset-0 z-50 ${PORTAL_ROLE.modalBackdrop} flex items-center justify-center p-4`}
+          className={`fixed inset-0 z-50 ${PORTAL_ROLE.modalBackdrop} flex items-end sm:items-center justify-center p-0 sm:p-4`}
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className={`${PORTAL_ROLE.modal} w-full max-w-2xl max-h-[85vh] flex flex-col overflow-hidden`}
+            className={`${PORTAL_ROLE.modal} w-full max-w-2xl rounded-t-2xl sm:rounded-2xl max-h-[92dvh] flex flex-col overflow-hidden`}
           >
-            <div className={`px-6 py-4 border-b ${PORTAL_ROLE.divider} ${PORTAL_ROLE.cardSubtle} rounded-none border-x-0 border-t-0 flex items-start justify-between gap-4 shrink-0`}>
+            <div className={`px-4 sm:px-6 py-3.5 sm:py-4 border-b ${PORTAL_ROLE.divider} ${PORTAL_ROLE.cardSubtle} rounded-none border-x-0 border-t-0 flex items-start justify-between gap-3 shrink-0`}>
               <div className="flex items-center gap-3 min-w-0">
                 <div className={`w-12 h-12 rounded-xl ${PORTAL_ROLE.cardTint} ${PORTAL_ROLE.heading} flex items-center justify-center font-serif text-base font-semibold shrink-0 overflow-hidden`}>
                   {previewProfile.member.photoUrl &&
@@ -2937,13 +3334,13 @@ export function DepartmentPeoplePanel({
                 type="button"
                 onClick={() => setPreviewProfile(null)}
                 aria-label="Close preview modal"
-                className={`p-2 rounded-lg ${PORTAL_ROLE.btnNeutral} cursor-pointer shrink-0`}
+                className={`min-h-[36px] min-w-[36px] inline-flex items-center justify-center p-2 rounded-lg ${PORTAL_ROLE.btnNeutral} cursor-pointer shrink-0`}
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="p-6 overflow-y-auto space-y-4 text-xs flex-1">
+            <div className="p-4 sm:p-6 overflow-y-auto space-y-4 text-xs flex-1">
               <div
                 className={`px-4 py-3 flex flex-wrap items-center justify-between gap-2 ${
                   previewProfile.claimedBy ? PORTAL_ROLE.calloutTint : PORTAL_ROLE.calloutWarning
@@ -3021,11 +3418,11 @@ export function DepartmentPeoplePanel({
               )}
             </div>
 
-            <div className={`px-6 py-4 border-t ${PORTAL_ROLE.divider} ${PORTAL_ROLE.cardSubtle} rounded-none border-x-0 border-b-0 flex items-center justify-between gap-3 shrink-0`}>
+            <div className={`px-4 sm:px-6 py-3.5 sm:py-4 border-t ${PORTAL_ROLE.divider} ${PORTAL_ROLE.cardSubtle} rounded-none border-x-0 border-b-0 flex flex-wrap items-center justify-between gap-3 shrink-0`}>
               <button
                 type="button"
                 onClick={() => setPreviewProfile(null)}
-                className={`px-4 py-2 rounded-lg text-xs font-medium ${PORTAL_ROLE.btnNeutral} cursor-pointer`}
+                className={`min-h-[40px] px-4 py-2 rounded-lg text-xs font-medium ${PORTAL_ROLE.btnNeutral} cursor-pointer`}
               >
                 Close
               </button>
@@ -3037,7 +3434,7 @@ export function DepartmentPeoplePanel({
                     setPreviewProfile(null);
                     openEditModal(target);
                   }}
-                  className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold ${PORTAL_ROLE.btnOutline} cursor-pointer`}
+                  className={`min-h-[40px] inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold ${PORTAL_ROLE.btnOutline} cursor-pointer`}
                 >
                   <Edit3 className="w-3.5 h-3.5" />
                   <span>Manage Linked Account</span>
@@ -3046,7 +3443,7 @@ export function DepartmentPeoplePanel({
                 <button
                   type="button"
                   onClick={() => openAddPeopleFromProfile(previewProfile)}
-                  className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold ${PORTAL_ROLE.btnPrimary} cursor-pointer`}
+                  className={`min-h-[40px] inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold ${PORTAL_ROLE.btnPrimary} cursor-pointer`}
                 >
                   <UserPlus className="w-3.5 h-3.5" />
                   <span>Add as People</span>

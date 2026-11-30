@@ -76,14 +76,14 @@ export function ShareProfileModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 backdrop-blur-[2px] p-4"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-950/60 backdrop-blur-[2px] p-0 sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="share-profile-title"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-md modal-surface-gradient rounded-2xl border border-[var(--app-border-strong)] shadow-2xl overflow-hidden"
+        className="w-full max-w-md modal-surface-gradient rounded-t-2xl sm:rounded-2xl border border-[var(--app-border-strong)] shadow-2xl overflow-y-auto max-h-[92dvh]"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="px-5 py-4 border-b border-[var(--app-border)] bg-[var(--app-surface-2)] flex items-center justify-between gap-3">
@@ -176,7 +176,7 @@ export function ShareProfileModal({
                 readOnly
                 value={fullUrl}
                 aria-label="Official profile URL"
-                className="flex-1 min-h-[38px] px-3 py-2 text-xs font-mono rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-bg)] text-[var(--app-text)]"
+                className="flex-1 min-w-0 min-h-[38px] px-3 py-2 text-xs font-mono rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-bg)] text-[var(--app-text)]"
               />
               <button
                 type="button"

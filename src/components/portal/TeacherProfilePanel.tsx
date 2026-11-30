@@ -753,7 +753,7 @@ export function TeacherProfilePanel({
             {/* Directory Search + List */}
             <div className="space-y-3">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <div className="relative flex-1 max-w-md">
+                <div className="relative flex-1 min-w-0 max-w-md">
                   <Search className={`w-3.5 h-3.5 ${PORTAL_ROLE.secondary} absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none`} />
                   <input
                     type="search"
@@ -788,108 +788,184 @@ export function TeacherProfilePanel({
                 <button
                   type="button"
                   onClick={() => enterEditMode('create_new')}
-                  className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold ${PORTAL_ROLE.btnPrimary} cursor-pointer`}
+                  className={`inline-flex items-center gap-1.5 min-h-[40px] px-4 py-2 rounded-lg text-xs font-semibold ${PORTAL_ROLE.btnPrimary} cursor-pointer`}
                 >
                   <UserPlus className="w-3.5 h-3.5" />
                   <span>Create New Profile for Admin Approval</span>
                 </button>
               </div>
             ) : (
-              <div className={`overflow-x-auto rounded-lg border ${PORTAL_ROLE.dividerSubtle}`}>
-                <table className="w-full text-left border-collapse text-xs">
-                  <thead>
-                    <tr className={`${PORTAL_ROLE.tableHead} font-semibold`}>
-                      <th className="py-2.5 px-3 w-12 font-mono">S.N</th>
-                      <th className="py-2.5 px-3">Faculty Member</th>
-                      <th className="py-2.5 px-3">Designation &amp; Group</th>
-                      <th className="py-2.5 px-3">Contact</th>
-                      <th className="py-2.5 px-3">Status</th>
-                      <th className="py-2.5 px-3 text-right">Actions</th>
-                    </tr>
-                  </thead>
-                  <tbody className={`divide-y ${PORTAL_ROLE.dividerSubtle}`}>
-                    {directoryEntries.map(({ member, group, groupLabel }, idx) => {
-                      const claimInfo = claimedMap[member.id];
-                      const claimedByMe = Boolean(claimInfo?.claimedByMe);
-                      const claimedByOther = Boolean(claimInfo && !claimedByMe);
-                      const primaryEmail = member.emails?.[0]?.value || '—';
+              <>
+                <div className={`md:hidden rounded-lg border ${PORTAL_ROLE.dividerSubtle} divide-y ${PORTAL_ROLE.dividerSubtle}`}>
+                  {directoryEntries.map(({ member, group, groupLabel }, idx) => {
+                    const claimInfo = claimedMap[member.id];
+                    const claimedByMe = Boolean(claimInfo?.claimedByMe);
+                    const claimedByOther = Boolean(claimInfo && !claimedByMe);
+                    const primaryEmail = member.emails?.[0]?.value || '—';
 
-                      return (
-                        <tr
-                          key={`${group}-${member.id}`}
-                          className={PORTAL_ROLE.row}
-                        >
-                          <td className={`py-2.5 px-3 font-mono ${PORTAL_ROLE.secondary} tabular-nums`}>
-                            {idx + 1}
-                          </td>
-                          <td className="py-2.5 px-3">
-                            <div className="flex items-center gap-2.5">
-                              <div className={`w-8 h-8 rounded-full ${PORTAL_ROLE.badgeTint} flex items-center justify-center font-serif text-xs font-semibold shrink-0 overflow-hidden`}>
-                                {member.photoUrl && isSafeMediaUrl(member.photoUrl) ? (
-                                  <img
-                                    src={member.photoUrl}
-                                    alt={member.name}
-                                    referrerPolicy="no-referrer"
-                                    className="w-full h-full object-cover"
-                                  />
-                                ) : (
-                                  <span>{member.name.slice(0, 2).toUpperCase()}</span>
-                                )}
-                              </div>
-                              <div className="min-w-0">
-                                <p className={`font-medium ${PORTAL_ROLE.heading} truncate`}>{member.name}</p>
-                                <p className={`font-mono text-[11px] ${PORTAL_ROLE.secondary} truncate`}>
-                                  {member.officeLocation || user.departmentCode}
-                                </p>
-                              </div>
-                            </div>
-                          </td>
-                          <td className={`py-2.5 px-3 ${PORTAL_ROLE.body}`}>
-                            <p className={`font-medium ${PORTAL_ROLE.heading}`}>{member.designation}</p>
-                            <p className={`text-[11px] ${PORTAL_ROLE.secondary}`}>{groupLabel}</p>
-                          </td>
-                          <td className={`py-2.5 px-3 font-mono text-[11px] ${PORTAL_ROLE.secondary}`}>
-                            {primaryEmail}
-                          </td>
-                          <td className="py-2.5 px-3">
-                            {claimedByOther ? (
-                              <span className={PORTAL_ROLE.secondary}>
-                                Claimed by {claimInfo.claimedByName || 'another teacher'}
-                              </span>
+                    return (
+                      <div key={`m-${group}-${member.id}`} className={`p-3.5 space-y-2.5 text-xs ${PORTAL_ROLE.row}`}>
+                        <div className="flex items-start gap-2.5">
+                          <div className={`w-9 h-9 rounded-full ${PORTAL_ROLE.badgeTint} flex items-center justify-center font-serif text-xs font-semibold shrink-0 overflow-hidden`}>
+                            {member.photoUrl && isSafeMediaUrl(member.photoUrl) ? (
+                              <img
+                                src={member.photoUrl}
+                                alt={member.name}
+                                referrerPolicy="no-referrer"
+                                className="w-full h-full object-cover"
+                              />
                             ) : (
-                              <span className={`inline-flex items-center px-2 py-0.5 rounded font-medium text-[11px] ${PORTAL_ROLE.badgeTint}`}>
-                                Available to Claim
-                              </span>
+                              <span>{member.name.slice(0, 2).toUpperCase()}</span>
                             )}
-                          </td>
-                          <td className="py-2.5 px-3 text-right whitespace-nowrap">
-                            <div className="inline-flex items-center gap-1.5">
-                              <button
-                                type="button"
-                                onClick={() =>
-                                  setPreviewCandidate({ member, group, groupLabel })
-                                }
-                                className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium ${PORTAL_ROLE.btnOutline} whitespace-nowrap shrink-0 cursor-pointer`}
-                              >
-                                <Eye className="w-3.5 h-3.5" />
-                                <span>View</span>
-                              </button>
-                              <button
-                                type="button"
-                                disabled={claimedByOther || claimingId === member.id}
-                                onClick={() => void handleClaimProfile(member, group)}
-                                className={`px-3 py-1.5 rounded-lg text-xs font-semibold ${PORTAL_ROLE.btnPrimary} whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed`}
-                              >
-                                {claimingId === member.id ? 'Claiming...' : 'Claim'}
-                              </button>
+                          </div>
+                          <div className="min-w-0 flex-1">
+                            <div className="flex items-start justify-between gap-2">
+                              <p className={`font-semibold ${PORTAL_ROLE.heading} leading-snug`}>{member.name}</p>
+                              <span className={`font-mono text-[11px] ${PORTAL_ROLE.secondary} tabular-nums shrink-0`}>
+                                #{idx + 1}
+                              </span>
                             </div>
-                          </td>
-                        </tr>
-                      );
-                    })}
-                  </tbody>
-                </table>
-              </div>
+                            <p className={`${PORTAL_ROLE.body} font-medium`}>{member.designation}</p>
+                            <p className={`text-[11px] ${PORTAL_ROLE.secondary}`}>
+                              {groupLabel} · {member.officeLocation || user.departmentCode}
+                            </p>
+                          </div>
+                        </div>
+
+                        <p className={`font-mono text-[11px] ${PORTAL_ROLE.secondary} break-all`}>
+                          {primaryEmail}
+                        </p>
+
+                        <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+                          {claimedByOther ? (
+                            <span className={`text-[11px] ${PORTAL_ROLE.secondary}`}>
+                              Claimed by {claimInfo.claimedByName || 'another teacher'}
+                            </span>
+                          ) : (
+                            <span className={`inline-flex items-center px-2 py-0.5 rounded font-medium text-[11px] ${PORTAL_ROLE.badgeTint}`}>
+                              Available to Claim
+                            </span>
+                          )}
+                          <div className="flex items-center gap-1.5 shrink-0">
+                            <button
+                              type="button"
+                              onClick={() => setPreviewCandidate({ member, group, groupLabel })}
+                              className={`inline-flex items-center gap-1 min-h-[36px] px-3 rounded-lg text-xs font-medium ${PORTAL_ROLE.btnOutline} whitespace-nowrap cursor-pointer`}
+                            >
+                              <Eye className="w-3.5 h-3.5" />
+                              <span>View</span>
+                            </button>
+                            <button
+                              type="button"
+                              disabled={claimedByOther || claimingId === member.id}
+                              onClick={() => void handleClaimProfile(member, group)}
+                              className={`min-h-[36px] px-3 rounded-lg text-xs font-semibold ${PORTAL_ROLE.btnPrimary} whitespace-nowrap cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed`}
+                            >
+                              {claimingId === member.id ? 'Claiming...' : 'Claim'}
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                <div className={`hidden md:block overflow-x-auto rounded-lg border ${PORTAL_ROLE.dividerSubtle}`}>
+                  <table className="w-full text-left border-collapse text-xs">
+                    <thead>
+                      <tr className={`${PORTAL_ROLE.tableHead} font-semibold`}>
+                        <th className="py-2.5 px-3 w-12 font-mono">S.N</th>
+                        <th className="py-2.5 px-3">Faculty Member</th>
+                        <th className="py-2.5 px-3">Designation &amp; Group</th>
+                        <th className="py-2.5 px-3">Contact</th>
+                        <th className="py-2.5 px-3">Status</th>
+                        <th className="py-2.5 px-3 text-right">Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody className={`divide-y ${PORTAL_ROLE.dividerSubtle}`}>
+                      {directoryEntries.map(({ member, group, groupLabel }, idx) => {
+                        const claimInfo = claimedMap[member.id];
+                        const claimedByMe = Boolean(claimInfo?.claimedByMe);
+                        const claimedByOther = Boolean(claimInfo && !claimedByMe);
+                        const primaryEmail = member.emails?.[0]?.value || '—';
+
+                        return (
+                          <tr
+                            key={`${group}-${member.id}`}
+                            className={PORTAL_ROLE.row}
+                          >
+                            <td className={`py-2.5 px-3 font-mono ${PORTAL_ROLE.secondary} tabular-nums`}>
+                              {idx + 1}
+                            </td>
+                            <td className="py-2.5 px-3">
+                              <div className="flex items-center gap-2.5">
+                                <div className={`w-8 h-8 rounded-full ${PORTAL_ROLE.badgeTint} flex items-center justify-center font-serif text-xs font-semibold shrink-0 overflow-hidden`}>
+                                  {member.photoUrl && isSafeMediaUrl(member.photoUrl) ? (
+                                    <img
+                                      src={member.photoUrl}
+                                      alt={member.name}
+                                      referrerPolicy="no-referrer"
+                                      className="w-full h-full object-cover"
+                                    />
+                                  ) : (
+                                    <span>{member.name.slice(0, 2).toUpperCase()}</span>
+                                  )}
+                                </div>
+                                <div className="min-w-0">
+                                  <p className={`font-medium ${PORTAL_ROLE.heading} truncate`}>{member.name}</p>
+                                  <p className={`font-mono text-[11px] ${PORTAL_ROLE.secondary} truncate`}>
+                                    {member.officeLocation || user.departmentCode}
+                                  </p>
+                                </div>
+                              </div>
+                            </td>
+                            <td className={`py-2.5 px-3 ${PORTAL_ROLE.body}`}>
+                              <p className={`font-medium ${PORTAL_ROLE.heading}`}>{member.designation}</p>
+                              <p className={`text-[11px] ${PORTAL_ROLE.secondary}`}>{groupLabel}</p>
+                            </td>
+                            <td className={`py-2.5 px-3 font-mono text-[11px] ${PORTAL_ROLE.secondary}`}>
+                              {primaryEmail}
+                            </td>
+                            <td className="py-2.5 px-3">
+                              {claimedByOther ? (
+                                <span className={PORTAL_ROLE.secondary}>
+                                  Claimed by {claimInfo.claimedByName || 'another teacher'}
+                                </span>
+                              ) : (
+                                <span className={`inline-flex items-center px-2 py-0.5 rounded font-medium text-[11px] ${PORTAL_ROLE.badgeTint}`}>
+                                  Available to Claim
+                                </span>
+                              )}
+                            </td>
+                            <td className="py-2.5 px-3 text-right whitespace-nowrap">
+                              <div className="inline-flex items-center gap-1.5">
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    setPreviewCandidate({ member, group, groupLabel })
+                                  }
+                                  className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium ${PORTAL_ROLE.btnOutline} whitespace-nowrap shrink-0 cursor-pointer`}
+                                >
+                                  <Eye className="w-3.5 h-3.5" />
+                                  <span>View</span>
+                                </button>
+                                <button
+                                  type="button"
+                                  disabled={claimedByOther || claimingId === member.id}
+                                  onClick={() => void handleClaimProfile(member, group)}
+                                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold ${PORTAL_ROLE.btnPrimary} whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed`}
+                                >
+                                  {claimingId === member.id ? 'Claiming...' : 'Claim'}
+                                </button>
+                              </div>
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              </>
             )}
             </div>
           </div>
@@ -1972,8 +2048,8 @@ export function TeacherProfilePanel({
 
       {/* Submission History Ledger */}
       {(claimedMember || requests.length > 0) && (
-        <div className={`${PORTAL_ROLE.card} rounded-lg shadow-2xs p-5 sm:p-6 space-y-4`}>
-          <div className={`flex items-center justify-between gap-2 border-b ${PORTAL_ROLE.divider} pb-3`}>
+        <div className={`${PORTAL_ROLE.card} rounded-lg shadow-2xs p-4 sm:p-6 space-y-4`}>
+          <div className={`flex flex-wrap items-center justify-between gap-2 border-b ${PORTAL_ROLE.divider} pb-3`}>
             <div>
               <h3 className={`font-serif text-lg font-medium ${PORTAL_ROLE.heading}`}>
                 Profile Approval Submission History
@@ -1992,68 +2068,111 @@ export function TeacherProfilePanel({
               No profile change requests submitted yet. Click &quot;Edit / Update Profile&quot; above whenever you wish to propose updates for Administrator approval.
             </p>
           ) : (
-            <div className={`overflow-x-auto rounded-xl border ${PORTAL_ROLE.divider}`}>
-              <table className="w-full text-left border-collapse text-xs">
-                <thead>
-                  <tr className={`${PORTAL_ROLE.tableHead} border-b ${PORTAL_ROLE.divider} font-semibold`}>
-                    <th className="py-2.5 px-3 w-12 font-mono">S.N</th>
-                    <th className="py-2.5 px-3">Submitted</th>
-                    <th className="py-2.5 px-3">Request Type</th>
-                    <th className="py-2.5 px-3">Proposed Name &amp; Group</th>
-                    <th className="py-2.5 px-3">Approval Status</th>
-                    <th className="py-2.5 px-3">Admin Note</th>
-                  </tr>
-                </thead>
-                <tbody className={`divide-y ${PORTAL_ROLE.divider}`}>
-                  {requests.map((reqItem, idx) => (
-                    <tr
-                      key={reqItem.id}
-                      className={PORTAL_ROLE.row}
-                    >
-                      <td className={`py-2.5 px-3 font-mono ${PORTAL_ROLE.secondary} tabular-nums`}>
-                        {idx + 1}
-                      </td>
-                      <td className={`py-2.5 px-3 font-mono text-[11px] ${PORTAL_ROLE.secondary} tabular-nums whitespace-nowrap`}>
-                        {formatDateTime(reqItem.updatedAt)}
-                      </td>
-                      <td className={`py-2.5 px-3 ${PORTAL_ROLE.body} font-medium`}>
-                        {reqItem.requestType === 'create_new'
-                          ? 'New Directory Profile'
-                          : 'Edit Claimed Profile'}
-                      </td>
-                      <td className="py-2.5 px-3">
-                        <p className={`font-medium ${PORTAL_ROLE.heading}`}>{reqItem.proposedProfile.name}</p>
-                        <p className={`text-[11px] ${PORTAL_ROLE.secondary}`}>
-                          {reqItem.proposedProfile.designation} ·{' '}
-                          {reqItem.facultyGroup === 'contractual' ? 'Contractual' : 'Regular'}
-                        </p>
-                      </td>
-                      <td className="py-2.5 px-3 whitespace-nowrap">
-                        {reqItem.status === 'pending' ? (
-                          <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded font-semibold ${PORTAL_ROLE.badgeWarning}`}>
-                            <Clock className="w-3.5 h-3.5" />
-                            <span>Pending Admin Approval</span>
-                          </span>
-                        ) : reqItem.status === 'approved' ? (
-                          <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded font-semibold ${PORTAL_ROLE.badgeTint}`}>
-                            <CheckCircle2 className="w-3.5 h-3.5" />
-                            <span>Approved &amp; Live</span>
-                          </span>
-                        ) : (
-                          <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded font-semibold ${PORTAL_ROLE.badgeDanger}`}>
-                            <XCircle className="w-3.5 h-3.5" />
-                            <span>Declined</span>
-                          </span>
-                        )}
-                      </td>
-                      <td className={`py-2.5 px-3 ${PORTAL_ROLE.secondary} max-w-xs`}>
-                        {reqItem.adminNote || '—'}
-                      </td>
+            <>
+              <div className={`md:hidden rounded-xl border ${PORTAL_ROLE.divider} divide-y ${PORTAL_ROLE.divider}`}>
+                {requests.map((reqItem, idx) => (
+                  <div key={`m-${reqItem.id}`} className={`p-3.5 space-y-2 text-xs ${PORTAL_ROLE.row}`}>
+                    <div className="flex items-start justify-between gap-2">
+                      <span className={`font-mono text-[11px] ${PORTAL_ROLE.secondary} tabular-nums`}>
+                        #{idx + 1} · {formatDateTime(reqItem.updatedAt)}
+                      </span>
+                      {reqItem.status === 'pending' ? (
+                        <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded font-semibold shrink-0 ${PORTAL_ROLE.badgeWarning}`}>
+                          <Clock className="w-3 h-3" />
+                          <span>Pending</span>
+                        </span>
+                      ) : reqItem.status === 'approved' ? (
+                        <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded font-semibold shrink-0 ${PORTAL_ROLE.badgeTint}`}>
+                          <CheckCircle2 className="w-3 h-3" />
+                          <span>Approved</span>
+                        </span>
+                      ) : (
+                        <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded font-semibold shrink-0 ${PORTAL_ROLE.badgeDanger}`}>
+                          <XCircle className="w-3 h-3" />
+                          <span>Declined</span>
+                        </span>
+                      )}
+                    </div>
+                    <div>
+                      <p className={`font-semibold ${PORTAL_ROLE.heading}`}>{reqItem.proposedProfile.name}</p>
+                      <p className={`${PORTAL_ROLE.secondary}`}>
+                        {reqItem.proposedProfile.designation} ·{' '}
+                        {reqItem.facultyGroup === 'contractual' ? 'Contractual' : 'Regular'} ·{' '}
+                        {reqItem.requestType === 'create_new' ? 'New Directory Profile' : 'Edit Claimed Profile'}
+                      </p>
+                    </div>
+                    {reqItem.adminNote && (
+                      <p className={`text-[11px] ${PORTAL_ROLE.secondary} break-words`}>
+                        Note: {reqItem.adminNote}
+                      </p>
+                    )}
+                  </div>
+                ))}
+              </div>
+
+              <div className={`hidden md:block overflow-x-auto rounded-xl border ${PORTAL_ROLE.divider}`}>
+                <table className="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr className={`${PORTAL_ROLE.tableHead} border-b ${PORTAL_ROLE.divider} font-semibold`}>
+                      <th className="py-2.5 px-3 w-12 font-mono">S.N</th>
+                      <th className="py-2.5 px-3">Submitted</th>
+                      <th className="py-2.5 px-3">Request Type</th>
+                      <th className="py-2.5 px-3">Proposed Name &amp; Group</th>
+                      <th className="py-2.5 px-3">Approval Status</th>
+                      <th className="py-2.5 px-3">Admin Note</th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+                  </thead>
+                  <tbody className={`divide-y ${PORTAL_ROLE.divider}`}>
+                    {requests.map((reqItem, idx) => (
+                      <tr
+                        key={reqItem.id}
+                        className={PORTAL_ROLE.row}
+                      >
+                        <td className={`py-2.5 px-3 font-mono ${PORTAL_ROLE.secondary} tabular-nums`}>
+                          {idx + 1}
+                        </td>
+                        <td className={`py-2.5 px-3 font-mono text-[11px] ${PORTAL_ROLE.secondary} tabular-nums whitespace-nowrap`}>
+                          {formatDateTime(reqItem.updatedAt)}
+                        </td>
+                        <td className={`py-2.5 px-3 ${PORTAL_ROLE.body} font-medium`}>
+                          {reqItem.requestType === 'create_new'
+                            ? 'New Directory Profile'
+                            : 'Edit Claimed Profile'}
+                        </td>
+                        <td className="py-2.5 px-3">
+                          <p className={`font-medium ${PORTAL_ROLE.heading}`}>{reqItem.proposedProfile.name}</p>
+                          <p className={`text-[11px] ${PORTAL_ROLE.secondary}`}>
+                            {reqItem.proposedProfile.designation} ·{' '}
+                            {reqItem.facultyGroup === 'contractual' ? 'Contractual' : 'Regular'}
+                          </p>
+                        </td>
+                        <td className="py-2.5 px-3 whitespace-nowrap">
+                          {reqItem.status === 'pending' ? (
+                            <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded font-semibold ${PORTAL_ROLE.badgeWarning}`}>
+                              <Clock className="w-3.5 h-3.5" />
+                              <span>Pending Admin Approval</span>
+                            </span>
+                          ) : reqItem.status === 'approved' ? (
+                            <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded font-semibold ${PORTAL_ROLE.badgeTint}`}>
+                              <CheckCircle2 className="w-3.5 h-3.5" />
+                              <span>Approved &amp; Live</span>
+                            </span>
+                          ) : (
+                            <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded font-semibold ${PORTAL_ROLE.badgeDanger}`}>
+                              <XCircle className="w-3.5 h-3.5" />
+                              <span>Declined</span>
+                            </span>
+                          )}
+                        </td>
+                        <td className={`py-2.5 px-3 ${PORTAL_ROLE.secondary} max-w-xs`}>
+                          {reqItem.adminNote || '—'}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </>
           )}
         </div>
       )}
@@ -2065,15 +2184,15 @@ export function TeacherProfilePanel({
           aria-modal="true"
           aria-label="Preview Directory Profile"
           onClick={() => setPreviewCandidate(null)}
-          className={`fixed inset-0 z-50 ${PORTAL_ROLE.modalBackdrop} flex items-center justify-center p-4`}
+          className={`fixed inset-0 z-50 ${PORTAL_ROLE.modalBackdrop} flex items-end sm:items-center justify-center p-0 sm:p-4`}
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className={`${PORTAL_ROLE.modal} rounded-lg shadow-2xl w-full max-w-2xl max-h-[85vh] flex flex-col overflow-hidden`}
+            className={`${PORTAL_ROLE.modal} rounded-t-2xl sm:rounded-lg shadow-2xl w-full max-w-2xl max-h-[92dvh] flex flex-col overflow-hidden`}
           >
-            <div className={`px-6 py-4 border-b ${PORTAL_ROLE.dividerSubtle} ${PORTAL_ROLE.banner} flex items-start justify-between gap-4 shrink-0`}>
+            <div className={`px-4 sm:px-6 py-3.5 sm:py-4 border-b ${PORTAL_ROLE.dividerSubtle} ${PORTAL_ROLE.banner} flex items-start justify-between gap-3 sm:gap-4 shrink-0`}>
               <div className="flex items-center gap-3 min-w-0">
-                <div className={`w-12 h-12 rounded-xl ${PORTAL_ROLE.badgeHonor} flex items-center justify-center font-serif text-base font-semibold shrink-0 overflow-hidden shadow-2xs`}>
+                <div className={`w-11 h-11 sm:w-12 sm:h-12 rounded-xl ${PORTAL_ROLE.badgeHonor} flex items-center justify-center font-serif text-base font-semibold shrink-0 overflow-hidden shadow-2xs`}>
                   {previewCandidate.member.photoUrl &&
                   isSafeMediaUrl(previewCandidate.member.photoUrl) ? (
                     <img
@@ -2102,13 +2221,13 @@ export function TeacherProfilePanel({
                 type="button"
                 onClick={() => setPreviewCandidate(null)}
                 aria-label="Close preview modal"
-                className={`p-2 rounded-lg cursor-pointer shrink-0 ${PORTAL_ROLE.chromeBtn}`}
+                className={`min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-lg cursor-pointer shrink-0 ${PORTAL_ROLE.chromeBtn}`}
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="p-6 overflow-y-auto space-y-4 text-xs flex-1">
+            <div className="p-4 sm:p-6 overflow-y-auto space-y-4 text-xs flex-1">
               {previewCandidate.member.bio && (
                 <div className="space-y-1">
                   <p className={`font-semibold ${PORTAL_ROLE.heading}`}>Biography</p>
@@ -2129,7 +2248,7 @@ export function TeacherProfilePanel({
                 </div>
                 <div>
                   <p className={`font-semibold ${PORTAL_ROLE.heading}`}>Contact Details</p>
-                  <div className={`space-y-1 mt-1 font-mono text-[11px] ${PORTAL_ROLE.body}`}>
+                  <div className={`space-y-1 mt-1 font-mono text-[11px] ${PORTAL_ROLE.body} break-all`}>
                     {previewCandidate.member.emails.map((em, i) => (
                       <p key={i}>
                         {em.value} ({em.type})
@@ -2162,11 +2281,11 @@ export function TeacherProfilePanel({
                 )}
             </div>
 
-            <div className={`px-6 py-4 border-0 border-t ${PORTAL_ROLE.divider} ${PORTAL_ROLE.cardSubtle} flex items-center justify-between gap-3 shrink-0`}>
+            <div className={`px-4 sm:px-6 py-3.5 sm:py-4 border-0 border-t ${PORTAL_ROLE.divider} ${PORTAL_ROLE.cardSubtle} flex flex-wrap items-center justify-between gap-3 shrink-0`}>
               <button
                 type="button"
                 onClick={() => setPreviewCandidate(null)}
-                className={`px-4 py-2 rounded-lg text-xs cursor-pointer ${PORTAL_ROLE.btnNeutral}`}
+                className={`min-h-[40px] px-4 py-2 rounded-lg text-xs cursor-pointer ${PORTAL_ROLE.btnNeutral}`}
               >
                 Close
               </button>
@@ -2177,7 +2296,7 @@ export function TeacherProfilePanel({
                   onClick={() =>
                     void handleClaimProfile(previewCandidate.member, previewCandidate.group)
                   }
-                  className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs cursor-pointer disabled:opacity-50 ${PORTAL_ROLE.btnPrimary}`}
+                  className={`inline-flex items-center gap-1.5 min-h-[40px] px-4 py-2 rounded-lg text-xs cursor-pointer disabled:opacity-50 ${PORTAL_ROLE.btnPrimary}`}
                 >
                   <UserCheck className="w-3.5 h-3.5" />
                   <span>

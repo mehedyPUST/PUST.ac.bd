@@ -194,7 +194,7 @@ export function LibraryPanel({ user }: LibraryPanelProps) {
   return (
     <div className="space-y-6">
       {/* Role-Specific Module Banner */}
-      <div className={`${PORTAL_ROLE.banner} rounded-xl shadow-2xs p-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4`}>
+      <div className={`${PORTAL_ROLE.banner} rounded-xl shadow-2xs p-4 sm:p-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4`}>
         <div>
           <p className={`font-mono text-xs uppercase tracking-widest ${PORTAL_ROLE.secondary}`}>
             {user.role === 'student'
@@ -234,7 +234,7 @@ export function LibraryPanel({ user }: LibraryPanelProps) {
       {/* Student Actions, Visual 3-Step Pipeline & Digital Library Card */}
       {user.role === 'student' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          <div className={`lg:col-span-6 ${PORTAL_ROLE.card} rounded-lg p-6 space-y-5 shadow-2xs flex flex-col justify-between`}>
+          <div className={`lg:col-span-6 ${PORTAL_ROLE.card} rounded-lg p-4 sm:p-6 space-y-5 shadow-2xs flex flex-col justify-between`}>
             <div className="space-y-4">
               <h3 className={`font-serif text-lg font-medium ${PORTAL_ROLE.heading}`}>
                 Library Membership Pipeline
@@ -277,7 +277,7 @@ export function LibraryPanel({ user }: LibraryPanelProps) {
                     <div className={`${PORTAL_ROLE.calloutWarning} text-xs rounded-lg p-3 font-mono space-y-0.5`}>
                       <p>Seal: {latestApp.chairmanSeal.officialSeal}</p>
                       <p>Signed By: {latestApp.chairmanSeal.digitalSignature}</p>
-                      <p>Hash: {latestApp.chairmanSeal.verificationHash}</p>
+                      <p className="break-all">Hash: {latestApp.chairmanSeal.verificationHash}</p>
                     </div>
                   )}
                 </div>
@@ -297,7 +297,7 @@ export function LibraryPanel({ user }: LibraryPanelProps) {
             )}
           </div>
 
-          <div className={`lg:col-span-6 ${PORTAL_ROLE.card} rounded-lg p-6 space-y-3 shadow-2xs`}>
+          <div className={`lg:col-span-6 ${PORTAL_ROLE.card} rounded-lg p-4 sm:p-6 space-y-3 shadow-2xs`}>
             <h3 className={`font-serif text-lg font-medium ${PORTAL_ROLE.heading}`}>
               My Digital Library Card
             </h3>
@@ -310,7 +310,7 @@ export function LibraryPanel({ user }: LibraryPanelProps) {
               cards.map((card) => (
                 <div
                   key={card.id}
-                  className={`${PORTAL_ROLE.heroCard} rounded-xl p-6 space-y-3.5 shadow-sm`}
+                  className={`${PORTAL_ROLE.heroCard} rounded-xl p-4 sm:p-6 space-y-3.5 shadow-sm`}
                 >
                   <div className="flex items-center justify-between gap-2 border-b border-white/15 pb-2.5">
                     <p className={`font-mono text-[11px] uppercase tracking-widest ${PORTAL_ROLE.onDarkMuted} flex items-center gap-1.5`}>
@@ -321,7 +321,7 @@ export function LibraryPanel({ user }: LibraryPanelProps) {
                       {card.status}
                     </span>
                   </div>
-                  <p className={`font-mono text-xl font-semibold ${PORTAL_ROLE.onDark} tabular-nums tracking-wide`}>
+                  <p className={`font-mono text-lg sm:text-xl font-semibold ${PORTAL_ROLE.onDark} tabular-nums tracking-wide break-all`}>
                     {card.digitalCardNo}
                   </p>
                   <p className={`text-sm ${PORTAL_ROLE.onDark}`}>
@@ -360,7 +360,7 @@ export function LibraryPanel({ user }: LibraryPanelProps) {
       {/* Chairman Queue */}
       {user.role === 'chairman' && (
         <div className="space-y-6">
-          <div className={`${PORTAL_ROLE.card} rounded-lg p-6 space-y-4 shadow-2xs`}>
+          <div className={`${PORTAL_ROLE.card} rounded-lg p-4 sm:p-6 space-y-4 shadow-2xs`}>
             <h3 className={`font-serif text-lg font-medium ${PORTAL_ROLE.heading}`}>
               Department Chairman Library Seal &amp; Forwarding Queue
             </h3>
@@ -399,7 +399,7 @@ export function LibraryPanel({ user }: LibraryPanelProps) {
                           </div>
                         </div>
                         {app.chairmanSeal && (
-                          <div className={`${PORTAL_ROLE.calloutWarning} font-mono text-[11px] rounded-lg px-3 py-1.5`}>
+                          <div className={`${PORTAL_ROLE.calloutWarning} font-mono text-[11px] rounded-lg px-3 py-1.5 break-all`}>
                             Seal Hash: {app.chairmanSeal.verificationHash}
                           </div>
                         )}
@@ -431,18 +431,18 @@ export function LibraryPanel({ user }: LibraryPanelProps) {
                             placeholder="Digital Signature"
                             className={`px-3 py-2 text-xs rounded-lg ${PORTAL_ROLE.input}`}
                           />
-                          <div className="flex gap-2">
+                          <div className="flex flex-wrap gap-2">
                             <button
                               type="button"
                               onClick={() => handleChairmanSeal(app, 'forward')}
-                              className={`${PORTAL_ROLE.btnPrimary} px-3.5 py-2 text-xs font-medium rounded-lg cursor-pointer whitespace-nowrap`}
+                              className={`${PORTAL_ROLE.btnPrimary} px-3.5 py-2 text-xs font-medium rounded-lg cursor-pointer sm:whitespace-nowrap text-center min-h-[38px]`}
                             >
                               Seal JSON &amp; Forward
                             </button>
                             <button
                               type="button"
                               onClick={() => handleChairmanSeal(app, 'reject')}
-                              className={`${PORTAL_ROLE.btnDanger} px-3.5 py-2 text-xs font-medium rounded-lg cursor-pointer whitespace-nowrap`}
+                              className={`${PORTAL_ROLE.btnDanger} px-3.5 py-2 text-xs font-medium rounded-lg cursor-pointer whitespace-nowrap min-h-[38px]`}
                             >
                               Reject
                             </button>
@@ -456,7 +456,7 @@ export function LibraryPanel({ user }: LibraryPanelProps) {
             )}
           </div>
 
-          <div className={`${PORTAL_ROLE.card} rounded-lg p-6 space-y-4 shadow-2xs`}>
+          <div className={`${PORTAL_ROLE.card} rounded-lg p-4 sm:p-6 space-y-4 shadow-2xs`}>
             <h3 className={`font-serif text-lg font-medium ${PORTAL_ROLE.heading}`}>
               Issued Library Cards — Dept. of {user.departmentCode} ({cards.length})
             </h3>
@@ -494,7 +494,7 @@ export function LibraryPanel({ user }: LibraryPanelProps) {
       {/* Library Office / Admin Queue & Borrowing Log */}
       {(user.role === 'library' || user.role === 'admin') && (
         <div className="space-y-6">
-          <div className={`${PORTAL_ROLE.card} rounded-lg p-6 space-y-4 shadow-2xs`}>
+          <div className={`${PORTAL_ROLE.card} rounded-lg p-4 sm:p-6 space-y-4 shadow-2xs`}>
             <h3 className={`font-serif text-lg font-medium ${PORTAL_ROLE.heading}`}>
               Library Verification &amp; Digital Card Issuance
             </h3>
@@ -525,7 +525,7 @@ export function LibraryPanel({ user }: LibraryPanelProps) {
                         </span>
                       </div>
                       {app.chairmanSeal && (
-                        <div className={`${PORTAL_ROLE.calloutWarning} font-mono text-[11px] rounded-lg px-3 py-1.5`}>
+                        <div className={`${PORTAL_ROLE.calloutWarning} font-mono text-[11px] rounded-lg px-3 py-1.5 break-all`}>
                           Seal JSON Verified: {app.chairmanSeal.officialSeal} ·{' '}
                           {app.chairmanSeal.verificationHash}
                         </div>
@@ -546,14 +546,14 @@ export function LibraryPanel({ user }: LibraryPanelProps) {
                         <button
                           type="button"
                           onClick={() => handleLibraryVerify(app, 'approve')}
-                          className={`${PORTAL_ROLE.btnPrimary} px-4 py-1.5 text-xs font-medium rounded-lg cursor-pointer whitespace-nowrap`}
+                          className={`${PORTAL_ROLE.btnPrimary} px-4 py-1.5 text-xs font-medium rounded-lg cursor-pointer sm:whitespace-nowrap text-center min-h-[38px]`}
                         >
                           Verify Seal &amp; Issue Card
                         </button>
                         <button
                           type="button"
                           onClick={() => handleLibraryVerify(app, 'reject')}
-                          className={`${PORTAL_ROLE.btnDanger} px-4 py-1.5 text-xs font-medium rounded-lg cursor-pointer whitespace-nowrap`}
+                          className={`${PORTAL_ROLE.btnDanger} px-4 py-1.5 text-xs font-medium rounded-lg cursor-pointer whitespace-nowrap min-h-[38px]`}
                         >
                           Decline
                         </button>
@@ -566,7 +566,7 @@ export function LibraryPanel({ user }: LibraryPanelProps) {
           </div>
 
           {cards.length > 0 && (
-            <div className={`${PORTAL_ROLE.card} rounded-lg p-6 space-y-3 shadow-2xs`}>
+            <div className={`${PORTAL_ROLE.card} rounded-lg p-4 sm:p-6 space-y-3 shadow-2xs`}>
               <h3 className={`font-serif text-lg font-medium ${PORTAL_ROLE.heading}`}>
                 Active Issued Library Cards ({cards.length})
               </h3>
@@ -597,7 +597,7 @@ export function LibraryPanel({ user }: LibraryPanelProps) {
 
           <form
             onSubmit={handleBorrowBook}
-            className={`${PORTAL_ROLE.card} rounded-lg p-6 space-y-4 shadow-2xs`}
+            className={`${PORTAL_ROLE.card} rounded-lg p-4 sm:p-6 space-y-4 shadow-2xs`}
           >
             <h3 className={`font-serif text-lg font-medium ${PORTAL_ROLE.heading}`}>
               Record Book Borrowing
@@ -647,7 +647,7 @@ export function LibraryPanel({ user }: LibraryPanelProps) {
 
       {/* Borrowing & Return History Table */}
       {(user.role === 'student' || user.role === 'library' || user.role === 'admin') && (
-        <div className={`${PORTAL_ROLE.card} rounded-lg p-6 space-y-4 shadow-2xs`}>
+        <div className={`${PORTAL_ROLE.card} rounded-lg p-4 sm:p-6 space-y-4 shadow-2xs`}>
           <h3 className={`font-serif text-lg font-medium ${PORTAL_ROLE.heading}`}>
             Book Borrowing &amp; Return Ledger
           </h3>

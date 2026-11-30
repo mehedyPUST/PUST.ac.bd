@@ -196,7 +196,7 @@ export function ResearchSection({
           <Link
             href={`/academics/departments/${encodeURIComponent(dept.code.toLowerCase())}`}
             prefetch={true}
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-[var(--app-border)] bg-[var(--app-surface-2)] text-[11px] font-medium text-[var(--app-text-secondary)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-accent-text)] transition-colors whitespace-nowrap"
+            className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[32px] rounded-md border border-[var(--app-border)] bg-[var(--app-surface-2)] text-[11px] font-medium text-[var(--app-text-secondary)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-accent-text)] transition-colors whitespace-nowrap"
           >
             Dept. {dept.code}
             <ArrowRight className="w-3 h-3" />
@@ -217,7 +217,7 @@ export function ResearchSection({
         focus === 'journals' ? 'lg:col-span-6 space-y-6' : 'lg:col-span-8 space-y-6'
       }
     >
-      <div className="editable-region rounded-2xl border border-[var(--app-border)] card-surface-gradient p-5 sm:p-6 space-y-4">
+      <div className="editable-region rounded-2xl border border-[var(--app-border)] card-surface-gradient p-4 sm:p-6 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[var(--app-border)] pb-4">
           <div className="space-y-1">
             <p className="font-mono text-[11px] font-semibold uppercase tracking-widest text-[var(--app-accent-text)] text-left">
@@ -466,8 +466,8 @@ export function ResearchSection({
         focus === 'journals' ? 'lg:col-span-6' : 'lg:col-span-4'
       } space-y-6`}
     >
-      <div className="editable-region card-surface-gradient-alt rounded-2xl border border-[var(--app-border)] p-6 space-y-5">
-        <div className="border-b border-[var(--app-border)] pb-4 flex items-end justify-between gap-3">
+      <div className="editable-region card-surface-gradient-alt rounded-2xl border border-[var(--app-border)] p-4 sm:p-6 space-y-5">
+        <div className="border-b border-[var(--app-border)] pb-4 flex flex-wrap items-end justify-between gap-3">
           <div>
             <p className="font-mono text-[11px] font-semibold uppercase tracking-widest text-[var(--app-warning-text)] text-left">
               University Periodicals
@@ -523,7 +523,7 @@ export function ResearchSection({
       </div>
 
       {/* RTTC & IIED Institutional Research Gateway */}
-      <div className="rounded-2xl border border-[var(--app-header-border)] [background:linear-gradient(135deg,var(--app-header-from)_0%,var(--app-header-via)_65%,var(--app-header-to)_100%)] text-white p-6 space-y-4">
+      <div className="rounded-2xl border border-[var(--app-header-border)] [background:linear-gradient(135deg,var(--app-header-from)_0%,var(--app-header-via)_65%,var(--app-header-to)_100%)] text-white p-4 sm:p-6 space-y-4">
         <div className="space-y-1.5">
           <p className="font-mono text-[11px] uppercase tracking-widest text-amber-200 text-left">
             Research Governance · RTTC &amp; IIED
@@ -628,7 +628,7 @@ export function ResearchSection({
       {/* 2. Departmental Research Output Index */}
       {deptResearchList.length > 0 && (
         <MotionReveal>
-          <section className="rounded-2xl border border-[var(--app-border)] card-surface-gradient p-5 sm:p-6 space-y-5">
+          <section className="rounded-2xl border border-[var(--app-border)] card-surface-gradient p-4 sm:p-6 space-y-5">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-[var(--app-border)] pb-4">
               <div className="space-y-1">
                 <p className="font-mono text-[11px] font-semibold uppercase tracking-widest text-[var(--app-accent-text)] flex items-center gap-1.5 text-left">
@@ -792,7 +792,7 @@ export function ResearchSection({
         <MotionReveal>
           <section className="rounded-2xl border border-[var(--app-border)] card-surface-gradient overflow-hidden">
             <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[var(--app-border)]">
-              <div className="p-6 space-y-2">
+              <div className="p-4 sm:p-6 space-y-2">
                 <div className="flex items-center justify-between text-[var(--app-accent-text)]">
                   <span className="font-mono text-[11px] font-semibold uppercase tracking-wider">
                     Digital Library Access
@@ -814,7 +814,7 @@ export function ResearchSection({
                 </Link>
               </div>
 
-              <div className="p-6 space-y-2 bg-[var(--app-surface-2)]">
+              <div className="p-4 sm:p-6 space-y-2 bg-[var(--app-surface-2)]">
                 <div className="flex items-center justify-between text-[var(--app-accent-text)]">
                   <span className="font-mono text-[11px] font-semibold uppercase tracking-wider">
                     Departmental Labs
@@ -836,7 +836,7 @@ export function ResearchSection({
                 </Link>
               </div>
 
-              <div className="p-6 space-y-2">
+              <div className="p-4 sm:p-6 space-y-2">
                 <div className="flex items-center justify-between text-[var(--app-accent-text)]">
                   <span className="font-mono text-[11px] font-semibold uppercase tracking-wider">
                     Symposia &amp; Colloquia

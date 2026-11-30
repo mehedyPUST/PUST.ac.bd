@@ -245,7 +245,7 @@ export function CertificatePanel({ user }: CertificatePanelProps) {
   return (
     <div className="space-y-6">
       {/* Role-Specific Banner Card */}
-      <div className={`${PORTAL_ROLE.banner} rounded-lg shadow-2xs p-6 flex flex-wrap items-center justify-between gap-4`}>
+      <div className={`${PORTAL_ROLE.banner} rounded-lg shadow-2xs p-4 sm:p-6 flex flex-wrap items-center justify-between gap-4`}>
         <div className="space-y-1">
           <p className={`font-mono text-[11px] font-semibold uppercase tracking-[0.14em] ${PORTAL_ROLE.secondary}`}>
             {user.role === 'student'
@@ -296,7 +296,7 @@ export function CertificatePanel({ user }: CertificatePanelProps) {
 
       {/* Student Eligibility & Digital Checkout */}
       {user.role === 'student' && (
-        <div className={`${PORTAL_ROLE.card} rounded-lg shadow-2xs p-6 space-y-4`}>
+        <div className={`${PORTAL_ROLE.card} rounded-lg shadow-2xs p-4 sm:p-6 space-y-4`}>
           <div className={`flex flex-wrap items-center justify-between gap-4 border-b ${PORTAL_ROLE.dividerSubtle} pb-3.5`}>
             <div>
               <h3 className={`font-serif text-lg font-medium ${PORTAL_ROLE.heading}`}>
@@ -359,9 +359,9 @@ export function CertificatePanel({ user }: CertificatePanelProps) {
                 <button
                   type="button"
                   onClick={handleOpenCertificateCheckout}
-                  className={`${PORTAL_ROLE.btnPrimary} w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-lg cursor-pointer whitespace-nowrap shrink-0 tabular-nums`}
+                  className={`${PORTAL_ROLE.btnPrimary} w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-lg cursor-pointer sm:whitespace-nowrap text-center min-h-[40px] tabular-nums`}
                 >
-                  <CreditCard className="w-4 h-4" />
+                  <CreditCard className="w-4 h-4 shrink-0" />
                   Pay Fee &amp; Submit Application (৳{feeConfig.certificateFeeBdt.toLocaleString('en-US')})
                 </button>
               </div>
@@ -371,7 +371,7 @@ export function CertificatePanel({ user }: CertificatePanelProps) {
       )}
 
       {/* Certificate Applications & 4-Office Independent Clearance Tracker */}
-      <div className={`${PORTAL_ROLE.card} rounded-lg shadow-2xs p-6 space-y-5`}>
+      <div className={`${PORTAL_ROLE.card} rounded-lg shadow-2xs p-4 sm:p-6 space-y-5`}>
         <div className={`flex flex-wrap items-center justify-between gap-3 border-b ${PORTAL_ROLE.dividerSubtle} pb-4`}>
           <div>
             <h3 className={`font-serif text-lg font-medium ${PORTAL_ROLE.heading}`}>
@@ -425,7 +425,7 @@ export function CertificatePanel({ user }: CertificatePanelProps) {
               return (
                 <div
                   key={app.id}
-                  className={`${PORTAL_ROLE.cardSubtle} rounded-xl p-5 space-y-4`}
+                  className={`${PORTAL_ROLE.cardSubtle} rounded-xl p-4 sm:p-5 space-y-4`}
                 >
                   <div className={`flex flex-wrap justify-between items-start gap-3 border-b ${PORTAL_ROLE.dividerSubtle} pb-3`}>
                     <div className="space-y-1">
@@ -455,9 +455,9 @@ export function CertificatePanel({ user }: CertificatePanelProps) {
                       <button
                         type="button"
                         onClick={() => openCertificateDocument(app)}
-                        className={`${PORTAL_ROLE.btnPrimary} inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-lg cursor-pointer whitespace-nowrap shrink-0 tabular-nums`}
+                        className={`${PORTAL_ROLE.btnPrimary} inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-lg cursor-pointer sm:whitespace-nowrap text-center min-h-[38px] tabular-nums`}
                       >
-                        <Award className="w-3.5 h-3.5" />
+                        <Award className="w-3.5 h-3.5 shrink-0" />
                         View Official Certificate ({app.certificateSerial})
                       </button>
                     )}
@@ -516,7 +516,7 @@ export function CertificatePanel({ user }: CertificatePanelProps) {
                           {state.history.length > 0 && (
                             <div className={`border-t ${PORTAL_ROLE.dividerSubtle} pt-1.5 space-y-0.5 text-[11px] ${PORTAL_ROLE.secondary} font-mono`}>
                               {state.history.map((h, idx) => (
-                                <p key={`${h.timestamp}-${idx}`}>
+                                <p key={`${h.timestamp}-${idx}`} className="break-words">
                                   [{h.action}] {h.actor}: {h.note}
                                 </p>
                               ))}
@@ -566,14 +566,14 @@ export function CertificatePanel({ user }: CertificatePanelProps) {
                       <button
                         type="button"
                         onClick={() => handleOfficeDecision(app.id, 'approved')}
-                        className={`${PORTAL_ROLE.btnPrimary} px-4 py-1.5 text-xs font-medium rounded-lg cursor-pointer whitespace-nowrap shrink-0`}
+                        className={`${PORTAL_ROLE.btnPrimary} px-4 py-1.5 text-xs font-medium rounded-lg cursor-pointer sm:whitespace-nowrap text-center min-h-[38px]`}
                       >
                         Approve ({myOfficeRole.toUpperCase()})
                       </button>
                       <button
                         type="button"
                         onClick={() => handleOfficeDecision(app.id, 'declined')}
-                        className={`${PORTAL_ROLE.btnDanger} px-4 py-1.5 text-xs font-medium rounded-lg cursor-pointer whitespace-nowrap shrink-0`}
+                        className={`${PORTAL_ROLE.btnDanger} px-4 py-1.5 text-xs font-medium rounded-lg cursor-pointer sm:whitespace-nowrap text-center min-h-[38px]`}
                       >
                         Decline with Note
                       </button>
@@ -592,7 +592,7 @@ export function CertificatePanel({ user }: CertificatePanelProps) {
                         type="button"
                         disabled={!allCleared}
                         onClick={() => handleAdminFinal(app.id, 'approved')}
-                        className={`${PORTAL_ROLE.btnPrimary} px-4 py-2 text-xs font-semibold rounded-lg cursor-pointer whitespace-nowrap shrink-0`}
+                        className={`${PORTAL_ROLE.btnPrimary} px-4 py-2 text-xs font-semibold rounded-lg cursor-pointer sm:whitespace-nowrap text-center min-h-[38px]`}
                       >
                         Final Approve &amp; Issue Digital Certificate
                       </button>

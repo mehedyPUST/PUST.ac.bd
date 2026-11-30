@@ -794,7 +794,7 @@ export function AdminCmsPanel({
   return (
     <div className="space-y-6">
       {/* Role-Specific Governance Header Card */}
-      <div className={`${PORTAL_ROLE.card} rounded-xl p-6 space-y-5`}>
+      <div className={`${PORTAL_ROLE.card} rounded-xl p-4 sm:p-6 space-y-5`}>
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="space-y-1">
             <p className={`font-mono text-[11px] font-semibold uppercase tracking-[0.14em] ${PORTAL_ROLE.secondary}`}>
@@ -927,7 +927,7 @@ export function AdminCmsPanel({
           <div className="space-y-6">
             <form
               onSubmit={handleCreateNotice}
-              className={`${PORTAL_ROLE.card} rounded-xl p-6 space-y-4`}
+              className={`${PORTAL_ROLE.card} rounded-xl p-4 sm:p-6 space-y-4`}
             >
               <div className={`border-b ${PORTAL_ROLE.divider} pb-3 flex flex-wrap items-center justify-between gap-2`}>
                 <div>
@@ -1112,11 +1112,11 @@ export function AdminCmsPanel({
                       Upload a circular image/PDF to ImageKit.io or add a direct image/PDF link.
                     </p>
                   </div>
-                  <div className={`inline-flex rounded-lg ${PORTAL_ROLE.card} p-0.5 text-[11px] font-medium shrink-0 gap-0.5`}>
+                  <div className={`inline-flex flex-wrap max-w-full rounded-lg ${PORTAL_ROLE.card} p-0.5 text-[11px] font-medium gap-0.5`}>
                     <button
                       type="button"
                       onClick={() => setNoticeAttachMode('upload')}
-                      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md transition-all cursor-pointer whitespace-nowrap ${
+                      className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md transition-all cursor-pointer sm:whitespace-nowrap ${
                         noticeAttachMode === 'upload' ? PORTAL_ROLE.btnPrimary : PORTAL_ROLE.btnNeutral
                       }`}
                     >
@@ -1126,7 +1126,7 @@ export function AdminCmsPanel({
                     <button
                       type="button"
                       onClick={() => setNoticeAttachMode('link')}
-                      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md transition-all cursor-pointer whitespace-nowrap ${
+                      className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md transition-all cursor-pointer sm:whitespace-nowrap ${
                         noticeAttachMode === 'link' ? PORTAL_ROLE.btnPrimary : PORTAL_ROLE.btnNeutral
                       }`}
                     >
@@ -1138,7 +1138,7 @@ export function AdminCmsPanel({
 
                 {noticeAttachMode === 'upload' ? (
                   <div className="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center">
-                    <label className={`sm:col-span-5 inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-lg text-xs font-medium ${PORTAL_ROLE.btnOutline} border-dashed cursor-pointer whitespace-nowrap`}>
+                    <label className={`sm:col-span-5 inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-lg text-xs font-medium ${PORTAL_ROLE.btnOutline} border-dashed cursor-pointer sm:whitespace-nowrap text-center min-h-[38px]`}>
                       <Upload className={`w-3.5 h-3.5 ${PORTAL_ROLE.iconBrand}`} />
                       {uploadingNoticeFile ? 'Uploading to ImageKit.io...' : 'Choose Image or PDF File'}
                       <input
@@ -1320,7 +1320,7 @@ export function AdminCmsPanel({
                 <button
                   type="submit"
                   disabled={publishingNotice}
-                  className={`px-5 py-2 text-xs font-semibold rounded-lg ${PORTAL_ROLE.btnPrimary} transition-all disabled:opacity-60 cursor-pointer whitespace-nowrap shrink-0`}
+                  className={`px-5 py-2 text-xs font-semibold rounded-lg ${PORTAL_ROLE.btnPrimary} transition-all disabled:opacity-60 cursor-pointer sm:whitespace-nowrap text-center min-h-[38px]`}
                 >
                   {publishingNotice ? 'Publishing Circular...' : 'Publish Official Circular'}
                 </button>
@@ -1328,7 +1328,7 @@ export function AdminCmsPanel({
             </form>
 
             {/* Published Circulars Registry & Management */}
-            <div className={`${PORTAL_ROLE.card} rounded-xl p-6 space-y-4`}>
+            <div className={`${PORTAL_ROLE.card} rounded-xl p-4 sm:p-6 space-y-4`}>
               <div className={`flex flex-wrap items-center justify-between gap-3 border-b ${PORTAL_ROLE.divider} pb-3`}>
                 <div>
                   <h3 className={`font-serif text-lg font-medium ${PORTAL_ROLE.heading} tabular-nums`}>
@@ -1455,7 +1455,7 @@ export function AdminCmsPanel({
       {/* 2. Student Portal Signup Tokens & User Approvals (Admin & Chairman) */}
       {activeSubTab === 'approvals' && (user.role === 'admin' || user.role === 'chairman') && (
         <div className="space-y-6">
-          <div className={`${PORTAL_ROLE.card} rounded-xl p-6 space-y-4`}>
+          <div className={`${PORTAL_ROLE.card} rounded-xl p-4 sm:p-6 space-y-4`}>
             <div className={`border-b ${PORTAL_ROLE.divider} pb-3`}>
               <h3 className={`font-serif text-lg font-medium ${PORTAL_ROLE.heading}`}>
                 Generate Unique Student Portal Signup Token
@@ -1530,7 +1530,7 @@ export function AdminCmsPanel({
               </select>
               <button
                 type="submit"
-                className={`px-4 py-2 text-xs font-semibold rounded-lg ${PORTAL_ROLE.btnPrimary} cursor-pointer whitespace-nowrap shrink-0`}
+                className={`px-4 py-2 text-xs font-semibold rounded-lg ${PORTAL_ROLE.btnPrimary} cursor-pointer sm:whitespace-nowrap text-center min-h-[38px]`}
               >
                 Generate Signup Token
               </button>
@@ -1585,7 +1585,7 @@ export function AdminCmsPanel({
           </div>
 
           {/* Account Approvals */}
-          <div className={`${PORTAL_ROLE.card} rounded-xl p-6 space-y-4`}>
+          <div className={`${PORTAL_ROLE.card} rounded-xl p-4 sm:p-6 space-y-4`}>
             <div className={`flex flex-wrap items-center justify-between gap-3 border-b ${PORTAL_ROLE.divider} pb-3`}>
               <h3 className={`font-serif text-lg font-medium ${PORTAL_ROLE.heading}`}>
                 Account Approvals (
@@ -1594,7 +1594,7 @@ export function AdminCmsPanel({
                   : `${user.departmentCode} Teachers & Students`}
                 )
               </h3>
-              <div className={`inline-flex items-center gap-1 p-1 rounded-xl ${PORTAL_ROLE.tabBar}`}>
+              <div className={`flex flex-wrap items-center gap-1 p-1 rounded-xl max-w-full ${PORTAL_ROLE.tabBar}`}>
                 {(
                   [
                     { id: 'all', label: `All (${users.length})` },
@@ -1709,7 +1709,7 @@ export function AdminCmsPanel({
                           <button
                             type="button"
                             onClick={() => handleSaveTeacherAssign(u.id)}
-                            className={`px-3 py-1.5 rounded-lg ${PORTAL_ROLE.btnOutline} font-medium cursor-pointer whitespace-nowrap shrink-0`}
+                            className={`px-3 py-1.5 rounded-lg ${PORTAL_ROLE.btnOutline} font-medium cursor-pointer sm:whitespace-nowrap text-center min-h-[38px]`}
                           >
                             Assign Courses/Sessions
                           </button>
@@ -1742,7 +1742,7 @@ export function AdminCmsPanel({
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <form
               onSubmit={handleSaveAbout}
-              className={`${PORTAL_ROLE.card} rounded-xl p-6 space-y-3`}
+              className={`${PORTAL_ROLE.card} rounded-xl p-4 sm:p-6 space-y-3`}
             >
               <h3 className={`font-serif text-lg font-medium ${PORTAL_ROLE.heading}`}>
                 Edit About PUST Content (CMS)
@@ -1779,7 +1779,7 @@ export function AdminCmsPanel({
               />
               <button
                 type="submit"
-                className={`px-4 py-2 text-xs font-semibold rounded-lg ${PORTAL_ROLE.btnPrimary} cursor-pointer whitespace-nowrap shrink-0`}
+                className={`px-4 py-2 text-xs font-semibold rounded-lg ${PORTAL_ROLE.btnPrimary} cursor-pointer sm:whitespace-nowrap text-center min-h-[38px]`}
               >
                 Save About Section
               </button>
@@ -1787,7 +1787,7 @@ export function AdminCmsPanel({
 
             <form
               onSubmit={handleSaveVc}
-              className={`${PORTAL_ROLE.card} rounded-xl p-6 space-y-3`}
+              className={`${PORTAL_ROLE.card} rounded-xl p-4 sm:p-6 space-y-3`}
             >
               <h3 className={`font-serif text-lg font-medium ${PORTAL_ROLE.heading}`}>
                 Vice-Chancellor CMS &amp; Archive Promotion
@@ -1850,7 +1850,7 @@ export function AdminCmsPanel({
           </div>
 
           {/* Homepage Hero Banner Carousel Manager */}
-          <div className={`${PORTAL_ROLE.card} rounded-xl p-6 space-y-4`}>
+          <div className={`${PORTAL_ROLE.card} rounded-xl p-4 sm:p-6 space-y-4`}>
             <div className={`flex flex-wrap items-start justify-between gap-3 border-b ${PORTAL_ROLE.divider} pb-3`}>
               <div>
                 <h3 className={`font-serif text-lg font-medium ${PORTAL_ROLE.heading}`}>
@@ -1860,11 +1860,11 @@ export function AdminCmsPanel({
                   Upload banner photos to ImageKit.io or add a direct image link. Multiple slides auto-slide on the homepage with captions.
                 </p>
               </div>
-              <div className={`inline-flex ${PORTAL_ROLE.cardSubtle} p-0.5 text-[11px] font-medium shrink-0`}>
+              <div className={`inline-flex flex-wrap max-w-full ${PORTAL_ROLE.cardSubtle} p-0.5 text-[11px] font-medium gap-0.5`}>
                 <button
                   type="button"
                   onClick={() => setBannerSourceMode('upload')}
-                  className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md cursor-pointer whitespace-nowrap ${
+                  className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md cursor-pointer sm:whitespace-nowrap ${
                     bannerSourceMode === 'upload'
                       ? PORTAL_ROLE.btnPrimary
                       : `${PORTAL_ROLE.body} hover:bg-[var(--app-surface-2)]`
@@ -1876,7 +1876,7 @@ export function AdminCmsPanel({
                 <button
                   type="button"
                   onClick={() => setBannerSourceMode('link')}
-                  className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md cursor-pointer whitespace-nowrap ${
+                  className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md cursor-pointer sm:whitespace-nowrap ${
                     bannerSourceMode === 'link'
                       ? PORTAL_ROLE.btnPrimary
                       : `${PORTAL_ROLE.body} hover:bg-[var(--app-surface-2)]`
@@ -1898,7 +1898,7 @@ export function AdminCmsPanel({
                   </label>
                   {bannerSourceMode === 'upload' ? (
                     <div className="flex items-center gap-2">
-                      <label className={`flex-1 inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-lg text-xs font-medium ${PORTAL_ROLE.btnOutline} cursor-pointer whitespace-nowrap`}>
+                      <label className={`flex-1 inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-lg text-xs font-medium ${PORTAL_ROLE.btnOutline} cursor-pointer sm:whitespace-nowrap text-center min-h-[38px]`}>
                         <Upload className="w-3.5 h-3.5" />
                         {uploadingBanner
                           ? 'Uploading to ImageKit...'
@@ -2081,7 +2081,7 @@ export function AdminCmsPanel({
           </div>
 
           {/* News & Events / Gallery CMS (Photos via ImageKit.io, YouTube Videos, Public/Registered Privacy) */}
-          <div className={`${PORTAL_ROLE.card} rounded-xl p-6 space-y-4`}>
+          <div className={`${PORTAL_ROLE.card} rounded-xl p-4 sm:p-6 space-y-4`}>
             <div className={`flex flex-wrap items-start justify-between gap-3 border-b ${PORTAL_ROLE.divider} pb-3`}>
               <div>
                 <h3 className={`font-serif text-lg font-medium ${PORTAL_ROLE.heading}`}>
@@ -2092,11 +2092,11 @@ export function AdminCmsPanel({
                 </p>
               </div>
               {galType === 'photo' && (
-                <div className={`inline-flex ${PORTAL_ROLE.cardSubtle} p-0.5 text-[11px] font-medium shrink-0`}>
+                <div className={`inline-flex flex-wrap max-w-full ${PORTAL_ROLE.cardSubtle} p-0.5 text-[11px] font-medium gap-0.5`}>
                   <button
                     type="button"
                     onClick={() => setGalPhotoSourceMode('upload')}
-                    className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md cursor-pointer whitespace-nowrap ${
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md cursor-pointer sm:whitespace-nowrap ${
                       galPhotoSourceMode === 'upload'
                         ? PORTAL_ROLE.btnPrimary
                         : `${PORTAL_ROLE.body} hover:bg-[var(--app-surface-2)]`
@@ -2108,7 +2108,7 @@ export function AdminCmsPanel({
                   <button
                     type="button"
                     onClick={() => setGalPhotoSourceMode('link')}
-                    className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md cursor-pointer whitespace-nowrap ${
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md cursor-pointer sm:whitespace-nowrap ${
                       galPhotoSourceMode === 'link'
                         ? PORTAL_ROLE.btnPrimary
                         : `${PORTAL_ROLE.body} hover:bg-[var(--app-surface-2)]`
@@ -2170,7 +2170,7 @@ export function AdminCmsPanel({
 
               <div className="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center">
                 {galType === 'photo' && galPhotoSourceMode === 'upload' ? (
-                  <label className={`sm:col-span-5 inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-lg text-xs font-medium ${PORTAL_ROLE.btnOutline} cursor-pointer whitespace-nowrap`}>
+                  <label className={`sm:col-span-5 inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-lg text-xs font-medium ${PORTAL_ROLE.btnOutline} cursor-pointer sm:whitespace-nowrap text-center min-h-[38px]`}>
                     <Upload className="w-3.5 h-3.5" />
                     {uploadingGalleryPhoto ? 'Uploading Photo...' : 'Upload Photo to ImageKit.io'}
                     <input
@@ -2361,7 +2361,7 @@ export function AdminCmsPanel({
 
       {/* 4. Payment Gateways & Fee Schedule */}
       {activeSubTab === 'finance' && user.role === 'admin' && (
-        <div className={`${PORTAL_ROLE.card} rounded-xl p-6 space-y-5`}>
+        <div className={`${PORTAL_ROLE.card} rounded-xl p-4 sm:p-6 space-y-5`}>
           <div>
             <h3 className={`font-serif text-lg font-medium ${PORTAL_ROLE.heading}`}>
               Digital Payment Gateways &amp; University Fee Schedule
@@ -2439,12 +2439,12 @@ export function AdminCmsPanel({
         (user.role === 'admin' || user.role === 'registrar' || user.role === 'vc') && (
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {(user.role === 'admin' || user.role === 'registrar') && (
-              <div className={`${PORTAL_ROLE.card} rounded-xl p-6 space-y-4`}>
+              <div className={`${PORTAL_ROLE.card} rounded-xl p-4 sm:p-6 space-y-4`}>
                 <div className={`flex flex-wrap items-center justify-between gap-2 border-b ${PORTAL_ROLE.divider} pb-3`}>
                   <h3 className={`font-serif text-lg font-medium ${PORTAL_ROLE.heading} tabular-nums`}>
                     Admission Inquiries ({inquiries.length})
                   </h3>
-                  <div className={`flex items-center gap-1 p-0.5 ${PORTAL_ROLE.cardSubtle}`}>
+                  <div className={`flex flex-wrap items-center gap-1 p-0.5 max-w-full ${PORTAL_ROLE.cardSubtle}`}>
                     {(
                       [
                         { id: 'all', label: 'All' },
@@ -2523,7 +2523,7 @@ export function AdminCmsPanel({
                             <button
                               type="button"
                               onClick={() => handleReviewInquiry(inq)}
-                              className={`px-3 py-1.5 rounded-lg ${PORTAL_ROLE.btnPrimary} cursor-pointer whitespace-nowrap shrink-0 font-medium`}
+                              className={`px-3 py-1.5 rounded-lg ${PORTAL_ROLE.btnPrimary} cursor-pointer sm:whitespace-nowrap text-center min-h-[38px] font-medium`}
                             >
                               Mark Reviewed &amp; Save Response
                             </button>
@@ -2537,7 +2537,7 @@ export function AdminCmsPanel({
             )}
 
             <div
-              className={`${PORTAL_ROLE.card} rounded-xl p-6 space-y-3 ${
+              className={`${PORTAL_ROLE.card} rounded-xl p-4 sm:p-6 space-y-3 ${
                 user.role === 'vc' ? 'lg:col-span-2' : ''
               }`}
             >

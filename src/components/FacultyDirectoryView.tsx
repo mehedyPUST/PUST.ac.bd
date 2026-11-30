@@ -227,7 +227,7 @@ export function FacultyDirectoryView({
       {/* Filter, Search & Quick-Jump Academic Index */}
       <div className="rounded-2xl border border-[var(--app-border)] bg-[var(--app-surface)] p-4 sm:p-5 space-y-4">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-          <div className="relative flex-1 min-w-[240px]">
+          <div className="relative w-full lg:flex-1 lg:min-w-[240px]">
             <label htmlFor="faculty-directory-search" className="sr-only">
               Search faculty, dean name, research area, or constituent department
             </label>
@@ -463,10 +463,10 @@ export function FacultyDirectoryView({
                       <button
                         type="button"
                         onClick={() => onExploreDepartments(fac.faculty)}
-                        className="inline-flex items-center gap-2 text-xs font-semibold text-[var(--app-accent-text)] hover:underline underline-offset-4 cursor-pointer whitespace-nowrap"
+                        className="inline-flex items-center gap-2 text-xs font-semibold text-[var(--app-accent-text)] hover:underline underline-offset-4 cursor-pointer text-left"
                       >
-                        Explore {shortName} in Department Directory
-                        <ArrowRight className="w-3.5 h-3.5" />
+                        <span>Explore {shortName} in Department Directory</span>
+                        <ArrowRight className="w-3.5 h-3.5 shrink-0" />
                       </button>
                     </div>
                   </div>
@@ -634,8 +634,8 @@ export function FacultyDirectoryView({
                                       : 'hover:bg-[var(--app-surface-2)]'
                                   }`}
                                 >
-                                  <div className="flex items-start sm:items-baseline gap-3 min-w-0">
-                                    <span className="font-mono text-xs font-semibold text-[var(--app-accent-text)] tabular-nums shrink-0 w-[5.5rem]">
+                                  <div className="flex flex-col sm:flex-row sm:items-baseline gap-1.5 sm:gap-3 min-w-0">
+                                    <span className="font-mono text-xs font-semibold text-[var(--app-accent-text)] tabular-nums shrink-0 sm:w-[5.5rem]">
                                       {dept.officialCode
                                         ? `${dept.officialCode} · ${dept.code}`
                                         : dept.code}
@@ -655,7 +655,7 @@ export function FacultyDirectoryView({
                                     </div>
                                   </div>
 
-                                  <div className="flex items-center justify-between sm:justify-end gap-3 pl-[6.25rem] sm:pl-0 shrink-0">
+                                  <div className="flex items-center justify-between sm:justify-end gap-3 shrink-0">
                                     <span className="font-mono text-[11px] text-[var(--app-text-faint)] tabular-nums">
                                       {dept.intakeSeats} seats · {dept.degrees.join(', ')}
                                     </span>

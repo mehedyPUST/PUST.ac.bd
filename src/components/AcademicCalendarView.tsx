@@ -744,7 +744,7 @@ export function AcademicCalendarView({ items }: AcademicCalendarViewProps) {
                 return (
                   <div
                     key={day}
-                    className={`py-2 text-center font-mono text-[11px] uppercase tracking-wider ${
+                    className={`py-2 text-center font-mono text-[10px] sm:text-[11px] uppercase tracking-wider ${
                       isWeekend ? 'text-[var(--app-text-faint)]' : 'text-[var(--app-text-secondary)] font-semibold'
                     }`}
                   >
@@ -761,7 +761,7 @@ export function AcademicCalendarView({ items }: AcademicCalendarViewProps) {
                   return (
                     <div
                       key={`empty-${idx}`}
-                      className="min-h-[54px] sm:min-h-[76px] bg-[var(--app-surface-2)]/60"
+                      className="min-h-[46px] sm:min-h-[76px] bg-[var(--app-surface-2)]/60"
                     />
                   );
                 }
@@ -778,7 +778,7 @@ export function AcademicCalendarView({ items }: AcademicCalendarViewProps) {
                     onClick={() => setSelectedDate(isSelected ? null : iso)}
                     aria-label={`${formatReadableDate(iso)}, ${dayEvents.length} events`}
                     aria-pressed={isSelected}
-                    className={`min-h-[54px] sm:min-h-[76px] p-1 sm:p-1.5 text-left flex flex-col justify-between transition-colors cursor-pointer ${
+                    className={`min-h-[46px] sm:min-h-[76px] p-1 sm:p-1.5 text-left flex flex-col justify-between transition-colors cursor-pointer ${
                       isSelected
                         ? 'bg-[var(--app-accent-dim)] ring-2 ring-inset ring-[var(--app-accent)]'
                         : isWeekend
@@ -788,7 +788,7 @@ export function AcademicCalendarView({ items }: AcademicCalendarViewProps) {
                   >
                     <div className="flex items-center justify-between gap-1 w-full">
                       <span
-                        className={`inline-flex items-center justify-center w-6 h-6 rounded-md font-mono text-xs tabular-nums ${
+                        className={`inline-flex items-center justify-center w-5 h-5 sm:w-6 sm:h-6 rounded-md font-mono text-[11px] sm:text-xs tabular-nums ${
                           isToday
                             ? 'bg-[var(--app-accent)] text-[var(--app-accent-ink)] font-semibold'
                             : isSelected

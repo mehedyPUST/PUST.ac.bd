@@ -220,7 +220,7 @@ export function PortalOverviewPanel({
       )}
 
       {/* Band 2: 4 Primary Color-Coded KPI Stat Cards */}
-      <dl className="grid grid-cols-2 xl:grid-cols-4 gap-3.5">
+      <dl className="grid grid-cols-1 min-[360px]:grid-cols-2 xl:grid-cols-4 gap-3.5">
         {user.role === 'student' && studentSelf ? (
           <>
             <div className={`${PORTAL_ROLE.kpiBrand} p-4 sm:p-5 flex flex-col justify-between gap-3`}>
@@ -382,7 +382,7 @@ export function PortalOverviewPanel({
       </dl>
 
       {/* Band 3: 4 Secondary Progress & Tracking Cards */}
-      <div className="grid grid-cols-2 xl:grid-cols-4 gap-3.5">
+      <div className="grid grid-cols-1 min-[360px]:grid-cols-2 xl:grid-cols-4 gap-3.5">
         {user.role === 'student' && studentSelf ? (
           <>
             <div className={`rounded-xl p-4 flex flex-col justify-between gap-2.5 ${PORTAL_ROLE.card}`}>
@@ -644,8 +644,8 @@ export function PortalOverviewPanel({
                 : 'Saved Bookmarks'}
             </h2>
 
-            <div className="flex items-center gap-2.5">
-              <div className={`inline-flex items-center p-0.5 rounded-lg ${PORTAL_ROLE.tabBar}`}>
+            <div className="flex flex-wrap items-center gap-2.5 max-w-full">
+              <div className={`inline-flex flex-wrap max-w-full items-center p-0.5 rounded-lg ${PORTAL_ROLE.tabBar}`}>
                 <button
                   type="button"
                   onClick={() => setRightPanelTab('notices')}

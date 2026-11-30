@@ -82,7 +82,7 @@ export function PortalStudentLedgerPanel({
 
   if (user.role === 'student' && studentSelf) {
     return (
-      <div className={`${PORTAL_ROLE.card} rounded-lg p-6 space-y-5 shadow-2xs`}>
+      <div className={`${PORTAL_ROLE.card} rounded-lg p-4 sm:p-6 space-y-5 shadow-2xs`}>
         <div className={`border-b ${PORTAL_ROLE.dividerSubtle} pb-3`}>
           <h2 className={`font-serif text-xl font-medium ${PORTAL_ROLE.heading}`}>
             Student Academic Dossier
@@ -148,7 +148,7 @@ export function PortalStudentLedgerPanel({
   }
 
   return (
-    <div className={`${PORTAL_ROLE.card} rounded-lg p-6 space-y-4 shadow-2xs`}>
+    <div className={`${PORTAL_ROLE.card} rounded-lg p-4 sm:p-6 space-y-4 shadow-2xs`}>
       <div className={`flex flex-wrap items-center justify-between gap-3 border-b ${PORTAL_ROLE.dividerSubtle} pb-3`}>
         <div>
           <h2 className={`font-serif text-xl font-medium ${PORTAL_ROLE.heading}`}>
@@ -254,7 +254,7 @@ export function PortalStudentLedgerPanel({
                         startEdit(stu);
                       }
                     }}
-                    className={`px-3 py-1.5 rounded-lg ${PORTAL_ROLE.btnOutline} font-medium cursor-pointer whitespace-nowrap`}
+                    className={`px-3 py-1.5 rounded-lg ${PORTAL_ROLE.btnOutline} font-medium cursor-pointer sm:whitespace-nowrap text-center min-h-[36px]`}
                   >
                     {editingId === stu.id ? 'Close' : 'Update Notes / Conduct'}
                   </button>

@@ -290,7 +290,7 @@ export function AdministrationSection({
       </ScrollableFilterBar>
 
       {/* Band 1: Institutional Masthead, Architectural Frame & Operational Ribbon */}
-      <section className="editable-region rounded-2xl border border-[var(--app-border)] card-surface-gradient p-6 sm:p-8 space-y-6 lg:space-y-8">
+      <section className="editable-region rounded-2xl border border-[var(--app-border)] card-surface-gradient p-4 sm:p-8 space-y-6 lg:space-y-8">
             <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 lg:gap-8 items-stretch">
               <div className="xl:col-span-7 flex flex-col justify-between gap-6">
                 <SubPagePanel subKey={route} className="space-y-5">
@@ -466,7 +466,7 @@ export function AdministrationSection({
                   <article className="editable-region rounded-2xl border border-[var(--app-border)] card-surface-gradient overflow-hidden">
                   <div className="grid grid-cols-1 xl:grid-cols-12 items-stretch">
                     {/* VC Portrait & Desk Accession Column */}
-                    <div className="xl:col-span-4 card-surface-gradient-alt border-b xl:border-b-0 xl:border-r border-[var(--app-border)] p-6 flex flex-col justify-between gap-6">
+                    <div className="xl:col-span-4 card-surface-gradient-alt border-b xl:border-b-0 xl:border-r border-[var(--app-border)] p-4 sm:p-6 flex flex-col justify-between gap-6">
                       <div className="max-w-[240px] mx-auto xl:max-w-none w-full">
                         <ResilientImage
                           src={currentVc.photoUrl || ''}
@@ -521,7 +521,7 @@ export function AdministrationSection({
                     </div>
 
                     {/* Long-Form Editorial Welcome Address */}
-                    <div className="xl:col-span-8 p-6 sm:p-8 space-y-6 flex flex-col justify-between">
+                    <div className="xl:col-span-8 p-4 sm:p-8 space-y-6 flex flex-col justify-between">
                       <div className="space-y-6">
                         <header className="space-y-2 border-b border-[var(--app-border)] pb-5">
                           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -595,7 +595,7 @@ export function AdministrationSection({
               {/* Vice-Chancellor Chronological Archive */}
               <MotionReveal>
                 <div className="editable-region rounded-2xl border border-[var(--app-border)] card-surface-gradient overflow-hidden">
-                <div className="px-6 py-4 border-b border-[var(--app-border)] flex flex-wrap items-center justify-between gap-3">
+                <div className="px-4 sm:px-6 py-4 border-b border-[var(--app-border)] flex flex-wrap items-center justify-between gap-3">
                   <div>
                     <p className="font-mono text-xs font-semibold text-[var(--app-info-text)] tabular-nums">
                       Institutional Leadership Archive · {profile.establishedYear} – Present
@@ -635,7 +635,7 @@ export function AdministrationSection({
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -6 }}
                       transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                      className="p-6 bg-[var(--app-surface-2)] grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 items-stretch"
+                      className="p-4 sm:p-6 bg-[var(--app-surface-2)] grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 items-stretch"
                     >
                       {previousVcs.map((vc, idx) => {
                         const isEven = idx % 2 === 0;
@@ -683,7 +683,7 @@ export function AdministrationSection({
 
           {/* Band 4: Executive Administration Ledger (Principal Officers & Desks) */}
           <MotionReveal>
-            <section className="rounded-2xl border border-[var(--app-border)] card-surface-gradient p-6 sm:p-8 space-y-6">
+            <section className="rounded-2xl border border-[var(--app-border)] card-surface-gradient p-4 sm:p-8 space-y-6">
             <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-4 border-b border-[var(--app-border)] pb-6">
               <div className="space-y-1">
                 <p className="text-xs font-semibold text-[var(--app-accent-text)] text-left">
@@ -790,7 +790,7 @@ export function AdministrationSection({
                           type="button"
                           onClick={() => handleCopyEmail(officer.email)}
                           aria-label={`Copy ${officer.email}`}
-                          className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[32px] rounded-md border border-[var(--app-border)] bg-[var(--app-surface-2)] text-[11px] font-sans font-medium text-[var(--app-text-secondary)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-accent-text)] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                          className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[36px] rounded-md border border-[var(--app-border)] bg-[var(--app-surface-2)] text-[11px] font-sans font-medium text-[var(--app-text-secondary)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-accent-text)] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                         >
                           {isCopied ? (
                             <>
@@ -841,7 +841,7 @@ export function AdministrationSection({
           <section className="space-y-8">
             {(route === '/administration/apa' || route === '/administration') && (
               <MotionReveal>
-                <div className="editable-region rounded-2xl border border-[var(--app-border)] card-surface-gradient-alt p-6 sm:p-8 space-y-8">
+                <div className="editable-region rounded-2xl border border-[var(--app-border)] card-surface-gradient-alt p-4 sm:p-8 space-y-8">
                 <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-[var(--app-border)] pb-5">
                   <div className="space-y-1">
                     <p className="text-xs font-semibold text-[var(--app-warning-text)] text-left">
@@ -888,7 +888,7 @@ export function AdministrationSection({
             )}
 
             <MotionReveal>
-              <div className="rounded-2xl border border-[var(--app-border)] card-surface-gradient p-6 sm:p-8 space-y-8">
+              <div className="rounded-2xl border border-[var(--app-border)] card-surface-gradient p-4 sm:p-8 space-y-8">
               <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-5 border-b border-[var(--app-border)] pb-6">
                 <div className="space-y-1 max-w-2xl">
                   <p className="text-xs font-semibold text-[var(--app-accent-text)] text-left">
@@ -987,14 +987,14 @@ export function AdministrationSection({
                 <p className="text-[var(--app-text-muted)]">
                   Looking for statutory acts, Regent Board membership, or official university orders?
                 </p>
-                <div className="flex flex-wrap items-center gap-5 font-medium">
-                  <Link href="/governance" className="text-[var(--app-accent-text)] hover:underline whitespace-nowrap">
+                <div className="flex flex-wrap items-center gap-x-5 gap-y-2 font-medium">
+                  <Link href="/governance" className="min-h-[36px] inline-flex items-center text-[var(--app-accent-text)] hover:underline whitespace-nowrap">
                     Statutory Governance →
                   </Link>
-                  <Link href="/notices" className="text-[var(--app-info-text)] hover:underline whitespace-nowrap">
+                  <Link href="/notices" className="min-h-[36px] inline-flex items-center text-[var(--app-info-text)] hover:underline whitespace-nowrap">
                     Official Circulars &amp; NOCs →
                   </Link>
-                  <Link href="/dashboard" className="text-[var(--app-accent-text)] hover:underline whitespace-nowrap">
+                  <Link href="/dashboard" className="min-h-[36px] inline-flex items-center text-[var(--app-accent-text)] hover:underline whitespace-nowrap">
                     Digital Campus Dashboard →
                   </Link>
                 </div>

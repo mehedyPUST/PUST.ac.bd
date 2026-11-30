@@ -159,17 +159,17 @@ export function PortalProfilePanel({
           </div>
         </div>
 
-        <div className="p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div className="p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           <div className="lg:col-span-7 space-y-4">
-            <div className="flex items-start gap-4">
+            <div className="flex items-start gap-3 sm:gap-4">
               <div
-                className={`w-16 h-16 rounded-lg ${PORTAL_ROLE.heroCard} font-serif text-xl font-semibold flex items-center justify-center shrink-0 shadow-xs`}
+                className={`w-14 h-14 sm:w-16 sm:h-16 rounded-lg ${PORTAL_ROLE.heroCard} font-serif text-lg sm:text-xl font-semibold flex items-center justify-center shrink-0 shadow-xs`}
               >
                 {initials || 'PU'}
               </div>
               <div className="min-w-0 space-y-1">
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                  <h2 className={`font-serif text-2xl font-medium ${PORTAL_ROLE.heading} leading-tight`}>
+                  <h2 className={`font-serif text-xl sm:text-2xl font-medium ${PORTAL_ROLE.heading} leading-tight`}>
                     {user.name}
                   </h2>
                   <span

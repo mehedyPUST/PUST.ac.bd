@@ -322,14 +322,14 @@ export function AssignAdditionalRolesModal({
 
   return (
     <div
-      className="fixed inset-0 z-[60] flex items-center justify-center bg-slate-950/65 backdrop-blur-[2px] p-4 overflow-y-auto"
+      className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center bg-slate-950/65 backdrop-blur-[2px] p-0 sm:p-4 overflow-y-auto"
       role="dialog"
       aria-modal="true"
       aria-labelledby="assign-roles-title"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-xl modal-surface-gradient rounded-2xl border border-[var(--app-border)] shadow-2xl overflow-hidden my-auto max-h-[94vh] flex flex-col"
+        className="w-full max-w-xl modal-surface-gradient rounded-t-2xl sm:rounded-2xl border border-[var(--app-border)] shadow-2xl overflow-hidden sm:my-auto max-h-[92dvh] flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
         <div
@@ -337,7 +337,7 @@ export function AssignAdditionalRolesModal({
             background:
               'linear-gradient(135deg, var(--app-header-from) 0%, var(--app-header-via) 55%, var(--app-header-to) 100%)',
           }}
-          className="text-white px-5 py-4 flex items-start justify-between gap-3 shrink-0 border-b border-white/15"
+          className="text-white px-4 sm:px-5 py-3.5 sm:py-4 flex items-start justify-between gap-3 shrink-0 border-b border-white/15"
         >
           <div className="min-w-0 space-y-1">
             <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-amber-200">
@@ -364,7 +364,7 @@ export function AssignAdditionalRolesModal({
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto p-5 space-y-4 text-xs">
+        <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4 text-xs">
           <div className="rounded-xl border grad-surface-amber px-3.5 py-3 text-[var(--app-text-secondary)] leading-relaxed space-y-1.5">
             <p>
               <strong>Professional model:</strong> one portal identity per teacher. Home
@@ -409,7 +409,7 @@ export function AssignAdditionalRolesModal({
                 {assignments.map((a) => (
                   <li
                     key={a.id}
-                    className="flex items-start justify-between gap-2 rounded-lg border border-[var(--app-chip-violet-border)] portal-surface-gradient px-3 py-2.5"
+                    className="flex flex-col sm:flex-row sm:items-start justify-between gap-2.5 rounded-lg border border-[var(--app-chip-violet-border)] portal-surface-gradient px-3 py-2.5"
                   >
                     <div className="min-w-0 space-y-0.5">
                       <p className="font-semibold text-[var(--app-text)]">{a.title}</p>
@@ -420,14 +420,16 @@ export function AssignAdditionalRolesModal({
                         </span>
                       </p>
                       <p className="font-mono text-[11px] text-[var(--app-text-muted)] flex items-center gap-1">
-                        <Calendar className="w-3 h-3" />
-                        {formatTerm(a)}
-                        {a.status && a.status !== 'active' ? ` · ${a.status}` : ''}
+                        <Calendar className="w-3 h-3 shrink-0" />
+                        <span>
+                          {formatTerm(a)}
+                          {a.status && a.status !== 'active' ? ` · ${a.status}` : ''}
+                        </span>
                       </p>
                       {a.orderReference && (
-                        <p className="text-[11px] text-[var(--app-text-muted)] flex items-center gap-1">
-                          <FileText className="w-3 h-3" />
-                          {a.orderReference}
+                        <p className="text-[11px] text-[var(--app-text-muted)] flex items-center gap-1 break-all">
+                          <FileText className="w-3 h-3 shrink-0" />
+                          <span>{a.orderReference}</span>
                         </p>
                       )}
                     </div>
@@ -435,7 +437,7 @@ export function AssignAdditionalRolesModal({
                       type="button"
                       onClick={() => handleRemove(a.id)}
                       disabled={removingId === a.id}
-                      className="h-8 px-2 rounded-lg border grad-surface-rose text-[var(--app-danger-text)] hover:brightness-95 dark:hover:brightness-110 transition-all cursor-pointer shrink-0 inline-flex items-center gap-1 disabled:opacity-60"
+                      className="min-h-[36px] sm:min-h-[32px] px-2.5 rounded-lg border grad-surface-rose text-[var(--app-danger-text)] hover:brightness-95 dark:hover:brightness-110 transition-all cursor-pointer shrink-0 self-start inline-flex items-center gap-1 disabled:opacity-60"
                     >
                       {removingId === a.id ? (
                         <RefreshCw className="w-3.5 h-3.5 animate-spin" />
@@ -621,18 +623,18 @@ export function AssignAdditionalRolesModal({
               />
             </label>
 
-            <div className="flex items-center justify-end gap-2 pt-1">
+            <div className="flex flex-wrap items-center justify-end gap-2 pt-1">
               <button
                 type="button"
                 onClick={onClose}
-                className="h-9 px-3.5 rounded-lg border border-[var(--app-border-strong)] card-surface-gradient-alt text-[var(--app-text-secondary)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-text)] transition-colors cursor-pointer"
+                className="min-h-[40px] px-3.5 rounded-lg border border-[var(--app-border-strong)] card-surface-gradient-alt text-[var(--app-text-secondary)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-text)] transition-colors cursor-pointer"
               >
                 Done
               </button>
               <button
                 type="submit"
                 disabled={submitting}
-                className="h-9 px-4 rounded-lg btn-primary-sheen text-white font-semibold disabled:opacity-60 transition-all cursor-pointer inline-flex items-center gap-1.5"
+                className="min-h-[40px] px-4 rounded-lg btn-primary-sheen text-white font-semibold disabled:opacity-60 transition-all cursor-pointer inline-flex items-center gap-1.5"
               >
                 {submitting ? (
                   <>
