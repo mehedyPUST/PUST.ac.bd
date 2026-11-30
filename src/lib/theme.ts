@@ -21,7 +21,7 @@ export const APP_THEMES: ReadonlyArray<{
   {
     id: 'dark',
     label: 'Dark',
-    description: 'Deep night, mist, vivid teal & muted',
+    description: 'MongoDB evergreen slate, spring green & forest accents',
   },
 ];
 
@@ -34,7 +34,7 @@ export function parseAppTheme(value: unknown): AppTheme {
 
 export function getThemeMetaColor(theme: AppTheme): string {
   if (theme === 'basic') return '#6E1118';
-  if (theme === 'dark') return '#070A0F';
+  if (theme === 'dark') return '#001E2B';
   return '#059669';
 }
 
