@@ -1742,7 +1742,7 @@ export function DepartmentDetailView({
                             <h3 className="font-serif text-base font-medium text-[var(--app-text)] leading-snug text-left [text-wrap:pretty]">
                               {pub.title}
                             </h3>
-                            <p className="text-xs text-[var(--app-text-muted)] leading-relaxed text-left">
+                            <p className="text-xs text-[var(--app-text-muted)] leading-relaxed">
                               <span className="text-[var(--app-text-faint)]">Authors:</span> {pub.authors}
                             </p>
                           </div>
@@ -1919,7 +1919,7 @@ export function DepartmentDetailView({
                           <h3 className="font-serif text-base sm:text-lg font-medium text-[var(--app-text)] group-hover:text-[var(--app-accent-text)] transition-colors leading-snug text-left [text-wrap:pretty]">
                             {notice.title}
                           </h3>
-                          <p className="text-xs sm:text-sm text-[var(--app-text-muted)] line-clamp-2 leading-relaxed text-left max-w-3xl">
+                          <p className="text-xs sm:text-sm text-[var(--app-text-muted)] line-clamp-2 leading-relaxed max-w-3xl">
                             {notice.summary}
                           </p>
                         </div>

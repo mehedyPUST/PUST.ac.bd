@@ -225,7 +225,7 @@ export function CampusMapSection() {
                 >
                   {campusMapMeta.title}
                 </h2>
-                <p className="text-fluid-body text-[var(--app-text-secondary)] mt-1.5 max-w-3xl text-left">
+                <p className="text-fluid-body text-[var(--app-text-secondary)] mt-1.5 max-w-3xl">
                   {campusMapMeta.subtitle}
                 </p>
               </div>
@@ -749,7 +749,7 @@ export function CampusMapSection() {
                       </h3>
                     </div>
 
-                    <p className="text-sm text-[var(--app-text-secondary)] leading-relaxed text-left">
+                    <p className="text-sm text-[var(--app-text-secondary)] leading-relaxed">
                       {activeBuilding.summary}
                     </p>
 
@@ -758,7 +758,7 @@ export function CampusMapSection() {
                         <dt className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--app-text-muted)]">
                           Offices &amp; Academic Units
                         </dt>
-                        <dd className="text-[var(--app-text)] font-medium leading-relaxed text-left">
+                        <dd className="text-[var(--app-text)] font-medium leading-relaxed">
                           {activeBuilding.offices}
                         </dd>
                       </div>
@@ -775,7 +775,7 @@ export function CampusMapSection() {
                         <dt className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--app-text-muted)]">
                           Key Facilities
                         </dt>
-                        <dd className="text-[var(--app-text-secondary)] leading-relaxed text-left">
+                        <dd className="text-[var(--app-text-secondary)] leading-relaxed">
                           {activeBuilding.facilities}
                         </dd>
                       </div>

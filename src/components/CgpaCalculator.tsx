@@ -384,7 +384,7 @@ export function CgpaCalculator() {
             )}
           </dl>
 
-          <p className="text-[11px] text-[var(--app-text-muted)] leading-relaxed border-t border-[var(--app-border)] pt-3 text-left">
+          <p className="text-[11px] text-[var(--app-text-muted)] leading-relaxed border-t border-[var(--app-border)] pt-3">
             Computes weighted averages using PUST’s statutory 4.00 scale (A+ = 4.00, D = 2.00
             minimum pass, F = 0.00). Official transcripts are issued by the Controller of
             Examinations.

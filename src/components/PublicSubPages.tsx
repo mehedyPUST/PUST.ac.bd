@@ -553,7 +553,7 @@ export function PublicSubPages({
                         <h2 className="font-serif text-2xl font-semibold text-[var(--app-text)]">
                           Our Vision
                         </h2>
-                        <blockquote className="rounded-2xl border border-[var(--app-border)] card-surface-gradient-alt p-6 font-serif text-lg sm:text-xl italic leading-relaxed text-[var(--app-text)] text-left">
+                        <blockquote className="rounded-2xl border border-[var(--app-border)] card-surface-gradient-alt p-6 font-serif text-lg sm:text-xl italic leading-relaxed text-[var(--app-text)]">
                           {visionPart}
                         </blockquote>
                       </MotionReveal>
@@ -743,7 +743,7 @@ export function PublicSubPages({
                         <h2 className="font-serif text-base font-medium text-[var(--app-text)] text-left">
                           {m.title}
                         </h2>
-                        <p className="text-xs text-[var(--app-text-muted)] leading-relaxed text-left">
+                        <p className="text-xs text-[var(--app-text-muted)] leading-relaxed">
                           {m.detail}
                         </p>
                       </MotionCard>
@@ -849,7 +849,7 @@ export function PublicSubPages({
                 <h1 className="font-serif text-fluid-h1 font-semibold text-white tracking-tight [text-wrap:balance] text-left">
                   {activeHeading}
                 </h1>
-                <p className="text-sm sm:text-base text-white/85 leading-relaxed max-w-2xl text-left">
+                <p className="text-sm sm:text-base text-white/85 leading-relaxed max-w-2xl">
                   {activeSubtitle}
                 </p>
               </div>
@@ -1304,7 +1304,7 @@ export function PublicSubPages({
                       }`}
                     >
                       <h2 className="font-serif text-xl font-medium text-[var(--app-text)] text-left">{s.title}</h2>
-                      <p className="text-sm text-[var(--app-text-muted)] leading-relaxed text-left">{s.detail}</p>
+                      <p className="text-sm text-[var(--app-text-muted)] leading-relaxed">{s.detail}</p>
                     </MotionCard>
                   ))}
                 </div>
@@ -1732,7 +1732,7 @@ export function PublicSubPages({
                         <h2 className="font-serif text-lg font-medium text-[var(--app-text)] group-hover:text-[var(--app-accent-text)] transition-colors leading-snug text-left [text-wrap:pretty]">
                           {n.title}
                         </h2>
-                        <p className="text-sm text-[var(--app-text-muted)] leading-relaxed text-left max-w-3xl">
+                        <p className="text-sm text-[var(--app-text-muted)] leading-relaxed max-w-3xl">
                           {n.summary}
                         </p>
                       </div>
@@ -1790,7 +1790,7 @@ export function PublicSubPages({
                     <p className="font-serif text-lg font-medium text-[var(--app-text)] text-left">
                       {unit.deptCountLabel}
                     </p>
-                    <p className="text-xs text-[var(--app-text-muted)] leading-relaxed text-left">
+                    <p className="text-xs text-[var(--app-text-muted)] leading-relaxed">
                       {unit.departmentsText}
                     </p>
                   </MotionCard>
@@ -1816,7 +1816,7 @@ export function PublicSubPages({
 
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                 <MotionReveal className="lg:col-span-5 space-y-6">
-                  <p className="text-[15px] text-[var(--app-text-secondary)] leading-relaxed text-left">
+                  <p className="text-[15px] text-[var(--app-text-secondary)] leading-relaxed">
                     {route === '/admissions/graduate'
                       ? resolved.admissionsConfig.gradText
                       : route === '/admissions/evening-programs'
@@ -2411,7 +2411,7 @@ export function PublicSubPages({
                         <h2 className="font-serif text-lg font-medium text-[var(--app-text)] group-hover:text-[var(--app-accent-text)] transition-colors">
                           {item.title}
                         </h2>
-                        <p className="text-xs text-[var(--app-text-muted)] text-left leading-relaxed">{item.description}</p>
+                        <p className="text-xs text-[var(--app-text-muted)] leading-relaxed">{item.description}</p>
                       </div>
                     </MotionCard>
                   );
@@ -2480,7 +2480,7 @@ export function PublicSubPages({
                       className="w-full aspect-video object-cover"
                     />
                   )}
-                  <p className="text-sm text-[var(--app-text-secondary)] leading-relaxed text-left">{activeMedia.description}</p>
+                  <p className="text-sm text-[var(--app-text-secondary)] leading-relaxed">{activeMedia.description}</p>
                 </div>
               </div>
             </div>

@@ -250,7 +250,7 @@ export function StudentDashboardSection({
                 {user.session ? ` · Session ${user.session}` : ''}
               </p>
             ) : (
-              <p className={`text-xs sm:text-sm ${PORTAL_ROLE.body} text-left`}>
+              <p className={`text-xs sm:text-sm ${PORTAL_ROLE.body}`}>
                 Explore Academic Progress, weekly Sun–Thu Schedules, and university Finance details. Sign in above to load your personal GPA history, course grades, and fee ledger.
               </p>
             )}

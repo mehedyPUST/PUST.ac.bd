@@ -179,7 +179,7 @@ export function GovernanceSection({ route }: GovernanceSectionProps) {
                   {governanceContent.actClauses.map((item, idx) => (
                     <div key={`${item.clause}-${idx}`} className="p-5 space-y-1.5 hover:bg-[var(--app-surface-2)] transition-colors">
                       <p className="font-mono text-xs font-semibold text-[var(--app-accent-text)] text-left">{item.clause}</p>
-                      <p className="text-sm text-[var(--app-text-secondary)] leading-relaxed text-left">{item.detail}</p>
+                      <p className="text-sm text-[var(--app-text-secondary)] leading-relaxed">{item.detail}</p>
                     </div>
                   ))}
                 </div>
@@ -354,7 +354,7 @@ export function GovernanceSection({ route }: GovernanceSectionProps) {
                     }`}
                   >
                     <h3 className="font-serif text-lg font-semibold text-[var(--app-text)] text-left">{card.title}</h3>
-                    <p className="text-xs text-[var(--app-text-secondary)] leading-relaxed text-left">{card.detail}</p>
+                    <p className="text-xs text-[var(--app-text-secondary)] leading-relaxed">{card.detail}</p>
                   </MotionCard>
                 ))}
               </div>
@@ -398,7 +398,7 @@ export function GovernanceSection({ route }: GovernanceSectionProps) {
                 {governanceContent.financeCommitteeScopes.map((item, idx) => (
                   <div key={`${item.scope}-${idx}`} className="p-5 space-y-1 hover:bg-[var(--app-surface-2)] transition-colors">
                     <p className="font-serif text-lg font-semibold text-[var(--app-text)] text-left">{item.scope}</p>
-                    <p className="text-sm text-[var(--app-text-secondary)] leading-relaxed text-left">{item.desc}</p>
+                    <p className="text-sm text-[var(--app-text-secondary)] leading-relaxed">{item.desc}</p>
                   </div>
                 ))}
               </div>

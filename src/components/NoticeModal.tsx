@@ -148,10 +148,10 @@ export function NoticeModal({
             </button>
           </div>
 
-          <p className="text-[15px] font-medium text-[var(--app-text)] leading-relaxed text-left">
+          <p className="text-[15px] font-medium text-[var(--app-text)] leading-relaxed">
             {notice.summary}
           </p>
-          <p className="text-[15px] text-[var(--app-text-secondary)] leading-relaxed whitespace-pre-line text-left">
+          <p className="text-[15px] text-[var(--app-text-secondary)] leading-relaxed whitespace-pre-line">
             {notice.body}
           </p>
 

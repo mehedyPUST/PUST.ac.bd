@@ -317,7 +317,7 @@ export function ResearchSection({
 
       {visiblePubs.length === 0 ? (
         <div className="p-8 rounded-2xl border border-[var(--app-border)] card-surface-gradient space-y-3">
-          <p className="text-sm text-[var(--app-text-secondary)] text-left">
+          <p className="text-sm text-[var(--app-text-secondary)]">
             No highlighted publication matched{' '}
             <span className="font-mono font-semibold">{selectedDeptFilter}</span>
             {pubQuery ? ` for "${pubQuery}"` : ''}. Browse the full departmental archive on the
@@ -371,13 +371,13 @@ export function ResearchSection({
                 <dt className="sm:col-span-2 font-mono text-[11px] uppercase tracking-wider text-[var(--app-text-faint)] pt-0.5">
                   Authors
                 </dt>
-                <dd className="sm:col-span-10 text-left">{featuredPub.authors}</dd>
+                <dd className="sm:col-span-10">{featuredPub.authors}</dd>
                 {featuredPub.venue && (
                   <>
                     <dt className="sm:col-span-2 font-mono text-[11px] uppercase tracking-wider text-[var(--app-text-faint)] pt-0.5">
                       Published In
                     </dt>
-                    <dd className="sm:col-span-10 font-medium text-[var(--app-text)] text-left">
+                    <dd className="sm:col-span-10 font-medium text-[var(--app-text)]">
                       {featuredPub.venue}
                     </dd>
                   </>
@@ -433,11 +433,11 @@ export function ResearchSection({
                         </h3>
 
                         <div className="space-y-1 text-xs text-[var(--app-text-secondary)] leading-relaxed">
-                          <p className="text-left">
+                          <p>
                             <span className="text-[var(--app-text-faint)]">Authors:</span> {pub.authors}
                           </p>
                           {pub.venue && (
-                            <p className="text-left">
+                            <p>
                               <span className="text-[var(--app-text-faint)]">Venue:</span>{' '}
                               <span className="font-medium text-[var(--app-text)]">{pub.venue}</span>
                             </p>
@@ -484,7 +484,7 @@ export function ResearchSection({
         </div>
 
         {journals.length === 0 ? (
-          <p className="text-sm text-[var(--app-text-secondary)] py-4 text-left">
+          <p className="text-sm text-[var(--app-text-secondary)] py-4">
             No official journals are currently listed in the periodicals directory.
           </p>
         ) : (
@@ -497,7 +497,7 @@ export function ResearchSection({
                 <h3 className="font-serif text-lg font-semibold text-[var(--app-text)] leading-snug text-left">
                   {journal.title}
                 </h3>
-                <p className="text-xs sm:text-sm text-[var(--app-text-secondary)] leading-relaxed text-left">
+                <p className="text-xs sm:text-sm text-[var(--app-text-secondary)] leading-relaxed">
                   {journal.scope}
                 </p>
                 <p className="font-mono text-[11px] font-semibold text-[var(--app-accent-text)] text-left">
@@ -531,7 +531,7 @@ export function ResearchSection({
           <h3 className="font-serif text-xl font-semibold text-white text-left">
             Research Grants, Patents &amp; Industry MoUs
           </h3>
-          <p className="text-xs sm:text-sm text-white/85 leading-relaxed text-left">
+          <p className="text-xs sm:text-sm text-white/85 leading-relaxed">
             Coordinated by the Research &amp; Technology Transfer Cell (RTTC) and the Institute of
             Innovation and Entrepreneurship Development (IIED) across all five faculties.
           </p>
@@ -581,7 +581,7 @@ export function ResearchSection({
                   ? `${totalResearchOutputs.toLocaleString('en-US')}+`
                   : '4,200+'}
               </p>
-              <p className="text-xs text-[var(--app-text-muted)] text-left">
+              <p className="text-xs text-[var(--app-text-muted)]">
                 Indexed articles &amp; conference works across {totalFaculty || 228} faculty members.
               </p>
             </div>
@@ -593,7 +593,7 @@ export function ResearchSection({
               <p className="font-serif text-2xl sm:text-3xl font-semibold text-[var(--app-text)] tabular-nums text-left">
                 {publications.length} Works
               </p>
-              <p className="text-xs text-[var(--app-text-muted)] text-left">
+              <p className="text-xs text-[var(--app-text-muted)]">
                 {doiIndexedCount} studies with verified DOI links in IEEE, Elsevier Q1 &amp; journals.
               </p>
             </div>
@@ -605,7 +605,7 @@ export function ResearchSection({
               <p className="font-serif text-2xl sm:text-3xl font-semibold text-[var(--app-text)] tabular-nums text-left">
                 {journals.length || 3} Journals
               </p>
-              <p className="text-xs text-[var(--app-text-muted)] text-left">
+              <p className="text-xs text-[var(--app-text-muted)]">
                 PUST Studies (ISSN 2308-6246), JHSS &amp; Journal of Business Studies.
               </p>
             </div>
@@ -617,7 +617,7 @@ export function ResearchSection({
               <p className="font-serif text-2xl sm:text-3xl font-semibold text-[var(--app-text)] text-left">
                 RTTC &amp; IIED
               </p>
-              <p className="text-xs text-[var(--app-text-muted)] text-left">
+              <p className="text-xs text-[var(--app-text-muted)]">
                 University research funding, technology transfer &amp; 30+ departmental labs.
               </p>
             </div>
@@ -802,7 +802,7 @@ export function ResearchSection({
                 <h3 className="font-serif text-lg font-semibold text-[var(--app-text)] text-left">
                   IEEE Xplore, SpringerLink &amp; ACM
                 </h3>
-                <p className="text-xs text-[var(--app-text-muted)] leading-relaxed text-left">
+                <p className="text-xs text-[var(--app-text-muted)] leading-relaxed">
                   Campus-IP e-journal subscriptions and print thesis archives at the Central Library &amp; Information Center.
                 </p>
                 <Link
@@ -824,7 +824,7 @@ export function ResearchSection({
                 <h3 className="font-serif text-lg font-semibold text-[var(--app-text)] text-left">
                   30+ Specialized Laboratories
                 </h3>
-                <p className="text-xs text-[var(--app-text-muted)] leading-relaxed text-left">
+                <p className="text-xs text-[var(--app-text-muted)] leading-relaxed">
                   Facilities spanning VLSI, THz wireless, explainable AI, pharmaceutical HPLC, and nanotechnology synthesis.
                 </p>
                 <Link
@@ -846,7 +846,7 @@ export function ResearchSection({
                 <h3 className="font-serif text-lg font-semibold text-[var(--app-text)] text-left">
                   Academic Seminars &amp; Workshops
                 </h3>
-                <p className="text-xs text-[var(--app-text-muted)] leading-relaxed text-left">
+                <p className="text-xs text-[var(--app-text-muted)] leading-relaxed">
                   Upcoming faculty colloquia, IQAC assessment symposia, and regional engineering workshops.
                 </p>
                 <Link
@@ -882,7 +882,7 @@ export function ResearchSection({
               </h2>
             </div>
             <div className="lg:col-span-5">
-              <p className="text-sm text-[var(--app-text-secondary)] leading-relaxed text-left">
+              <p className="text-sm text-[var(--app-text-secondary)] leading-relaxed">
                 {academicExtras.researchIntro}
               </p>
             </div>
@@ -916,7 +916,7 @@ export function ResearchSection({
                     <h3 className="font-serif text-xl font-semibold text-[var(--app-text)] mt-1 text-left">
                       {card.title}
                     </h3>
-                    <p className="text-sm text-[var(--app-text-secondary)] mt-2 leading-relaxed text-left">
+                    <p className="text-sm text-[var(--app-text-secondary)] mt-2 leading-relaxed">
                       {card.description}
                     </p>
                   </div>

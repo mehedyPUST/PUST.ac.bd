@@ -382,7 +382,7 @@ export function CareerView() {
                           <h3 className="font-serif text-lg font-semibold text-[var(--app-text)] group-hover:text-[var(--app-accent-text)] transition-colors leading-snug text-left [text-wrap:pretty]">
                             {notice.title}
                           </h3>
-                          <p className="text-sm text-[var(--app-text-secondary)] leading-relaxed text-left max-w-3xl">
+                          <p className="text-sm text-[var(--app-text-secondary)] leading-relaxed max-w-3xl">
                             {notice.summary}
                           </p>
                         </div>

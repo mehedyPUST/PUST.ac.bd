@@ -661,7 +661,7 @@ export function AdministrationSection({
                                 {vc.name}
                               </h4>
                               <p className="text-xs text-[var(--app-text-muted)] text-left">{vc.title}</p>
-                              <p className="text-xs text-[var(--app-text-muted)] leading-relaxed pt-1 text-left">
+                              <p className="text-xs text-[var(--app-text-muted)] leading-relaxed pt-1">
                                 {vc.message}
                               </p>
                             </div>
@@ -692,7 +692,7 @@ export function AdministrationSection({
                 <h2 className="font-serif text-2xl sm:text-3xl font-medium text-[var(--app-text)]">
                   Executive Administration Ledger
                 </h2>
-                <p className="text-sm text-[var(--app-text-muted)] text-left">
+                <p className="text-sm text-[var(--app-text-muted)]">
                   Direct office desks, email addresses, and telephone contacts across the
                   Administrative Complex.
                 </p>
@@ -877,7 +877,7 @@ export function AdministrationSection({
                       <h3 className="font-serif text-xl font-medium text-[var(--app-text)] text-left">
                         {item.title}
                       </h3>
-                      <p className="text-sm text-[var(--app-text-secondary)] leading-relaxed text-left">
+                      <p className="text-sm text-[var(--app-text-secondary)] leading-relaxed">
                         {item.detail}
                       </p>
                     </div>
@@ -897,7 +897,7 @@ export function AdministrationSection({
                   <h2 className="font-serif text-2xl sm:text-3xl font-medium text-[var(--app-text)]">
                     Statutory Bodies &amp; Governance Units
                   </h2>
-                  <p className="text-sm text-[var(--app-text-muted)] text-left">
+                  <p className="text-sm text-[var(--app-text-muted)]">
                     Statutory boards and governance councils operating under PUST Act No. 43 of 2001.
                   </p>
                 </div>
@@ -972,7 +972,7 @@ export function AdministrationSection({
                           <h3 className="font-serif text-lg font-medium text-[var(--app-text)] text-left">
                             {unit.name}
                           </h3>
-                          <p className="text-sm text-[var(--app-text-muted)] leading-relaxed text-left">
+                          <p className="text-sm text-[var(--app-text-muted)] leading-relaxed">
                             {unit.description}
                           </p>
                         </div>

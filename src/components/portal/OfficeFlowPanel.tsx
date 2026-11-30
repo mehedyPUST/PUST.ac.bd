@@ -206,7 +206,7 @@ export function OfficeFlowPanel({ user, onOpenTab }: OfficeFlowPanelProps) {
               ? 'Automated Campus Clearance & Service Readiness'
               : 'Automated Office Flow & Batch Queue Center'}
           </h2>
-          <p className={`text-sm ${PORTAL_ROLE.secondary} max-w-2xl text-left`}>
+          <p className={`text-sm ${PORTAL_ROLE.secondary} max-w-2xl`}>
             {user.role === 'student'
               ? 'Live prerequisite checks across Residential Hall, Central Library, Proctorial Standing, Examinations, and 4-Office Graduation Clearances.'
               : 'Evaluate live inter-office prerequisites, advance eligible approvals in one click, or run an automated sweep across your authorized queues.'}
@@ -342,7 +342,7 @@ export function OfficeFlowPanel({ user, onOpenTab }: OfficeFlowPanelProps) {
                       {card.passed ? 'CLEARED' : 'ACTION NEEDED'}
                     </span>
                   </div>
-                  <p className={`text-xs ${PORTAL_ROLE.secondary} leading-relaxed text-left`}>{card.detail}</p>
+                  <p className={`text-xs ${PORTAL_ROLE.secondary} leading-relaxed`}>{card.detail}</p>
                 </div>
 
                 <button
@@ -525,7 +525,7 @@ export function OfficeFlowPanel({ user, onOpenTab }: OfficeFlowPanelProps) {
                         </div>
                         <p className={`font-medium text-sm ${PORTAL_ROLE.heading} text-left`}>{item.title}</p>
                         <p className={`text-xs ${PORTAL_ROLE.secondary} text-left`}>{item.subtitle}</p>
-                        <p className={`text-xs ${PORTAL_ROLE.body} text-left`}>
+                        <p className={`text-xs ${PORTAL_ROLE.body}`}>
                           {item.eligibilityReason}
                         </p>
                       </div>
@@ -587,7 +587,7 @@ export function OfficeFlowPanel({ user, onOpenTab }: OfficeFlowPanelProps) {
                 >
                   <div className="space-y-1">
                     <p className={`text-sm font-medium ${PORTAL_ROLE.heading} text-left`}>{rule.label}</p>
-                    <p className={`text-xs ${PORTAL_ROLE.secondary} leading-relaxed text-left`}>
+                    <p className={`text-xs ${PORTAL_ROLE.secondary} leading-relaxed`}>
                       {rule.description}
                     </p>
                   </div>

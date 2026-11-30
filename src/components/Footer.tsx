@@ -144,7 +144,7 @@ export function Footer({ onNavigate }: FooterProps) {
             )}
 
             {profile && footerConfig.addressLines.length > 0 && (
-              <p className="text-[11px] text-slate-300 leading-relaxed text-left">
+              <p className="text-[11px] text-slate-300 leading-relaxed">
                 {footerConfig.addressLines.join(' · ')}
               </p>
             )}
@@ -221,7 +221,7 @@ export function Footer({ onNavigate }: FooterProps) {
               </div>
             </Link>
             {profile ? (
-              <p className="text-sm text-slate-200 leading-relaxed text-left">{resolvedDescription}</p>
+              <p className="text-sm text-slate-200 leading-relaxed">{resolvedDescription}</p>
             ) : loadingData ? (
               <div className="space-y-2 py-1">
                 <div className="h-3 w-5/6 rounded bg-white/10" />
@@ -327,7 +327,7 @@ export function Footer({ onNavigate }: FooterProps) {
             </p>
             {profile ? (
               <>
-                <p className="leading-relaxed text-slate-200 text-left">
+                <p className="leading-relaxed text-slate-200">
                   {footerConfig.addressLines.map((line, idx) => (
                     <span key={`${line}-${idx}`}>
                       {idx > 0 && <br />}

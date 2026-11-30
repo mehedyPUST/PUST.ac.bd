@@ -624,7 +624,7 @@ export function HomePage({
                     </header>
 
                     {vcBodyParagraphs.length > 0 ? (
-                      <div className="space-y-4 flow-root text-left text-fluid-body text-[var(--app-text-secondary)] leading-[1.8]">
+                      <div className="space-y-4 flow-root prose-justify text-fluid-body text-[var(--app-text-secondary)] leading-[1.8]">
                         {vcBodyParagraphs.map((paragraph, idx) => (
                           <p
                             key={idx}
@@ -639,7 +639,7 @@ export function HomePage({
                         ))}
                       </div>
                     ) : (
-                      <p className="text-sm text-[var(--app-text-muted)] text-left">
+                      <p className="text-sm text-[var(--app-text-muted)]">
                         No welcome message published for this profile yet.
                       </p>
                     )}
@@ -668,7 +668,7 @@ export function HomePage({
                 <p className="font-mono text-xs uppercase tracking-widest text-[var(--app-accent-text)]">
                   Office of the Vice-Chancellor
                 </p>
-                <p className="text-sm text-[var(--app-text-muted)] mt-1 text-left">
+                <p className="text-sm text-[var(--app-text-muted)] mt-1">
                   Vice-Chancellor profile is not currently published.
                 </p>
               </div>
@@ -727,7 +727,7 @@ export function HomePage({
                     className="divide-y divide-[var(--app-border)]"
                   >
                     {previousVcs.length === 0 ? (
-                      <p className="text-sm text-[var(--app-text-muted)] px-6 py-5 text-left">
+                      <p className="text-sm text-[var(--app-text-muted)] px-6 py-5">
                         No former Vice-Chancellor records archived yet.
                       </p>
                     ) : (
@@ -754,7 +754,7 @@ export function HomePage({
                           <h4 className="font-serif text-base font-semibold text-[var(--app-text)] leading-snug">
                             {vc.name}
                           </h4>
-                          <p className="text-xs sm:text-[13px] text-[var(--app-text-secondary)] leading-relaxed pt-0.5 text-left">
+                          <p className="text-xs sm:text-[13px] text-[var(--app-text-secondary)] leading-relaxed pt-0.5">
                             {vc.message}
                           </p>
                         </div>
@@ -815,18 +815,18 @@ export function HomePage({
               </div>
               <div className="lg:col-span-8 space-y-3.5 pt-4 border-t lg:pt-0 lg:border-t-0 lg:border-l border-[var(--app-border)] lg:pl-8">
                 {ourUniversity ? (
-                  <p className="text-fluid-body text-[var(--app-text-secondary)] leading-relaxed line-clamp-4 text-left">
+                  <p className="text-fluid-body text-[var(--app-text-secondary)] leading-relaxed line-clamp-4">
                     {ourUniversity.body}
                   </p>
                 ) : loadingData ? (
                   <HeroSummarySkeleton />
                 ) : (
-                  <p className="text-sm text-[var(--app-text-muted)] text-left">
+                  <p className="text-sm text-[var(--app-text-muted)]">
                     University overview content is not currently published.
                   </p>
                 )}
                 {missionVision && (
-                  <p className="text-xs sm:text-[13px] text-[var(--app-text-muted)] leading-relaxed line-clamp-2 pt-3 border-t border-[var(--app-border)] text-left">
+                  <p className="text-xs sm:text-[13px] text-[var(--app-text-muted)] leading-relaxed line-clamp-2 pt-3 border-t border-[var(--app-border)]">
                     {missionVision.body.replace(/^Our Mission\s*\n/i, '')}
                   </p>
                 )}
@@ -985,7 +985,7 @@ export function HomePage({
                               >
                                 {notice.title}
                               </h3>
-                              <p className="text-xs sm:text-sm text-[var(--app-text-muted)] leading-relaxed line-clamp-2 text-left">
+                              <p className="text-xs sm:text-sm text-[var(--app-text-muted)] leading-relaxed line-clamp-2">
                                 {notice.summary}
                               </p>
                             </div>
@@ -1056,7 +1056,7 @@ export function HomePage({
                           <h3 className="font-serif text-[15px] font-semibold text-[var(--app-text)] group-hover:text-[var(--app-accent-text)] transition-colors">
                             {item.title}
                           </h3>
-                          <p className="text-xs text-[var(--app-text-muted)] mt-0.5 leading-snug line-clamp-2 text-left">
+                          <p className="text-xs text-[var(--app-text-muted)] mt-0.5 leading-snug line-clamp-2">
                             {item.desc}
                           </p>
                         </div>
@@ -1146,7 +1146,7 @@ export function HomePage({
                 )}
                 <div className="divide-y divide-[var(--app-border)]">
                   {visiblePublications.length === 0 ? (
-                    <p className="px-6 py-6 text-sm text-[var(--app-text-muted)] text-left">
+                    <p className="px-6 py-6 text-sm text-[var(--app-text-muted)]">
                       No peer-reviewed publications found for the selected department.
                     </p>
                   ) : (
@@ -1173,11 +1173,11 @@ export function HomePage({
                             <h3 className="font-serif text-base font-semibold text-[var(--app-text)] leading-snug text-left [text-wrap:pretty]">
                               {pub.title}
                             </h3>
-                            <p className="text-xs sm:text-sm text-[var(--app-text-secondary)] leading-relaxed text-left">
+                            <p className="text-xs sm:text-sm text-[var(--app-text-secondary)] leading-relaxed">
                               <span className="text-[var(--app-text-faint)]">Authors:</span> {pub.authors}
                             </p>
                             {pub.venue && (
-                              <p className="text-xs text-[var(--app-text-muted)] leading-relaxed text-left">
+                              <p className="text-xs text-[var(--app-text-muted)] leading-relaxed">
                                 <span className="text-[var(--app-text-faint)]">Venue:</span> {pub.venue}
                               </p>
                             )}
@@ -1260,7 +1260,7 @@ export function HomePage({
                     <NoticeListSkeleton rows={3} />
                   </div>
                 ) : (profile?.journals ?? []).length === 0 ? (
-                  <p className="px-6 py-6 text-sm text-[var(--app-text-muted)] text-left">
+                  <p className="px-6 py-6 text-sm text-[var(--app-text-muted)]">
                     No university journals are currently listed.
                   </p>
                 ) : (
@@ -1275,7 +1275,7 @@ export function HomePage({
                       <h3 className="font-serif text-[15px] font-semibold text-[var(--app-text)] text-left leading-snug">
                         {journal.title}
                       </h3>
-                      <p className="text-xs text-[var(--app-text-muted)] leading-relaxed text-left">
+                      <p className="text-xs text-[var(--app-text-muted)] leading-relaxed">
                         {journal.scope}
                       </p>
                       <p className="text-xs font-semibold text-[var(--app-accent-text)] text-left">
@@ -1458,7 +1458,7 @@ export function HomePage({
                           {item.title}
                         </h3>
                         <p
-                          className={`text-xs sm:text-[13px] text-[var(--app-text-muted)] leading-relaxed line-clamp-2 text-left ${
+                          className={`text-xs sm:text-[13px] text-[var(--app-text-muted)] leading-relaxed line-clamp-2 ${
                             isMobileLead ? '' : 'hidden sm:block'
                           }`}
                         >
@@ -1592,7 +1592,7 @@ export function HomePage({
                       className="w-full aspect-video object-cover rounded-xl"
                     />
                   )}
-                  <p className="text-sm text-[var(--app-text-secondary)] leading-relaxed text-left">{activeMedia.description}</p>
+                  <p className="text-sm text-[var(--app-text-secondary)] leading-relaxed">{activeMedia.description}</p>
                 </div>
               </motion.div>
             </motion.div>

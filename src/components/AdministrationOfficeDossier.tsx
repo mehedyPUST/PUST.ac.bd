@@ -121,12 +121,12 @@ function PersonnelEntry({
         {person.qualification && (
           <div className="flex items-start gap-2 text-[13px] text-[var(--app-text-secondary)] leading-relaxed">
             <GraduationCap className={`w-4 h-4 shrink-0 mt-0.5 ${accentClass}`} aria-hidden="true" />
-            <p className="text-left">{person.qualification}</p>
+            <p>{person.qualification}</p>
           </div>
         )}
 
         {person.researchArea && (
-          <p className="text-[13px] text-[var(--app-text-muted)] leading-relaxed pt-1 text-left">
+          <p className="text-[13px] text-[var(--app-text-muted)] leading-relaxed pt-1">
             <span className="font-semibold text-[var(--app-text)]">Research Focus:</span>{' '}
             {person.researchArea}
           </p>
@@ -598,7 +598,7 @@ export function AllOfficesDirectory({
                       <h3 className="font-serif text-lg font-medium text-[var(--app-text)] group-hover:text-[var(--app-accent-text)] transition-colors leading-snug text-left">
                         {office.name}
                       </h3>
-                      <p className="text-xs text-[var(--app-text-muted)] leading-relaxed line-clamp-2 text-left">
+                      <p className="text-xs text-[var(--app-text-muted)] leading-relaxed line-clamp-2">
                         {office.summary}
                       </p>
                     </div>

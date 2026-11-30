@@ -133,7 +133,7 @@ export function VerifyPage({ onNavigate }: { onNavigate?: (route: string) => voi
         <h1 className="font-serif text-fluid-h1 font-semibold text-[var(--app-text)] mt-2 tracking-tight">
           {verifyPageConfig.title}
         </h1>
-        <p className="text-fluid-lead text-[var(--app-text-secondary)] max-w-2xl mt-3 leading-[1.72] text-left">
+        <p className="text-fluid-lead text-[var(--app-text-secondary)] max-w-2xl mt-3 leading-[1.72]">
           {verifyPageConfig.subtitle}
         </p>
       </header>
@@ -369,7 +369,7 @@ export function VerifyPage({ onNavigate }: { onNavigate?: (route: string) => voi
             <h3 className="font-serif text-lg font-medium text-[var(--app-text)] text-left">
               {verifyPageConfig.employerCardTitle}
             </h3>
-            <p className="text-xs text-[var(--app-text-muted)] leading-relaxed text-left">
+            <p className="text-xs text-[var(--app-text-muted)] leading-relaxed">
               {verifyPageConfig.employerCardBody}
             </p>
           </MotionCard>
@@ -381,7 +381,7 @@ export function VerifyPage({ onNavigate }: { onNavigate?: (route: string) => voi
               <h3 className="font-serif text-lg font-medium text-[var(--app-text)] text-left">
                 {verifyPageConfig.portalCardTitle}
               </h3>
-              <p className="text-xs text-[var(--app-text-muted)] leading-relaxed text-left">
+              <p className="text-xs text-[var(--app-text-muted)] leading-relaxed">
                 {verifyPageConfig.portalCardBody}
               </p>
             </div>
