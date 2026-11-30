@@ -77,9 +77,9 @@ export function DepartmentNavbar({
 
   return (
     <header className="sticky top-0 z-40 shadow-[0_2px_14px_-6px_rgba(15,23,42,0.18)] dark:shadow-[0_2px_16px_rgba(0,0,0,0.45)] print:hidden">
-      {/* Tier 1: Atmospheric Crest & Two-Line Departmental Identity Band */}
-      <div className="relative overflow-hidden bg-slate-950 text-white border-b border-white/15">
-        {/* Blurred architectural backdrop */}
+      {/* Tier 1: Theme-Native Architectural Crest & Two-Line Departmental Identity Band */}
+      <div className="relative overflow-hidden [background:linear-gradient(95deg,var(--app-header-from)_0%,var(--app-header-via)_55%,var(--app-header-to)_100%)] text-white border-b border-[var(--app-header-border)]">
+        {/* Softly blurred department architecture backdrop */}
         <img
           src={activeBackdropUrl}
           alt=""
@@ -90,20 +90,16 @@ export function DepartmentNavbar({
               setFailedBackdropUrl(primaryBackdropUrl);
             }
           }}
-          className="absolute inset-0 w-full h-full object-cover object-center opacity-50 blur-[1.5px] scale-105 select-none pointer-events-none"
+          className="absolute inset-0 w-full h-full object-cover object-center opacity-35 blur-[1px] scale-[1.03] select-none pointer-events-none"
         />
-        {/* High-contrast dark institutional scrim + subtle theme tint */}
+        {/* Balanced scrim for WCAG AAA legibility while preserving rich theme hue */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-[linear-gradient(95deg,rgba(15,23,42,0.88)_0%,rgba(24,24,27,0.74)_52%,rgba(15,23,42,0.9)_100%)]"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 opacity-25 [background:linear-gradient(90deg,var(--app-header-from),transparent_58%,var(--app-header-to))]"
+          className="absolute inset-0 bg-gradient-to-r from-black/55 via-black/30 to-black/55"
         />
 
         <div className="relative pust-container py-2 sm:py-2.5 lg:py-3 flex items-center justify-between gap-3 sm:gap-5">
-          {/* Brand Lockup: Official Crest + Two-Line Department & University Wordmark */}
+          {/* Brand Lockup: Official Crest + Fraunces/Jakarta Two-Line Identity */}
           <div className="flex items-center gap-2.5 sm:gap-3.5 lg:gap-4 min-w-0 flex-1">
             <Link
               href={deptHref}
@@ -125,13 +121,13 @@ export function DepartmentNavbar({
             <div className="min-w-0 flex-1">
               <Link
                 href={deptHref}
-                className="block font-sans font-bold tracking-[-0.015em] text-white hover:text-amber-200 transition-colors text-[14px] leading-[1.18] sm:text-[18px] lg:text-[21px] xl:text-[22px] sm:leading-[1.15] line-clamp-2 sm:line-clamp-none sm:truncate"
+                className="block font-serif font-semibold tracking-[-0.015em] text-white hover:text-amber-200 transition-colors text-[15px] leading-[1.16] sm:text-[19px] lg:text-[22px] xl:text-[24px] sm:leading-[1.14] line-clamp-2 sm:line-clamp-none sm:truncate"
               >
                 {departmentTitle}
               </Link>
               <Link
                 href="/"
-                className="block font-sans font-medium tracking-[-0.005em] text-white/90 hover:text-white transition-colors text-[11px] sm:text-[13.5px] lg:text-[15px] leading-snug truncate mt-0.5"
+                className="block font-sans font-medium tracking-[0.01em] text-amber-50/90 hover:text-white transition-colors text-[11px] sm:text-[13px] lg:text-[14px] leading-snug truncate mt-0.5"
               >
                 {universityTitle}
               </Link>
@@ -142,7 +138,7 @@ export function DepartmentNavbar({
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <Link
               href="/academics/departments"
-              className="hidden md:inline-flex min-h-[34px] items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-white/15 bg-black/25 text-white/90 hover:bg-white/15 hover:border-white/30 hover:text-white transition-colors whitespace-nowrap shrink-0"
+              className="hidden md:inline-flex min-h-[34px] items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-white/20 bg-black/20 text-white/95 hover:bg-white/15 hover:border-white/35 transition-colors whitespace-nowrap shrink-0"
             >
               <ArrowLeft className="w-3.5 h-3.5 shrink-0" />
               <span>All Departments</span>
@@ -164,7 +160,7 @@ export function DepartmentNavbar({
               <button
                 type="button"
                 onClick={() => onOpenEditModal({ kind: 'department', department: matchedDept })}
-                className="min-h-[34px] inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-amber-300/60 bg-amber-400/20 text-amber-100 hover:bg-amber-400/30 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                className="min-h-[34px] inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-amber-300/65 bg-amber-400/20 text-amber-100 hover:bg-amber-400/30 transition-colors cursor-pointer whitespace-nowrap shrink-0"
               >
                 <Pencil className="w-3.5 h-3.5 shrink-0" />
                 <span className="hidden sm:inline">Edit Dept</span>
@@ -175,7 +171,7 @@ export function DepartmentNavbar({
               <button
                 type="button"
                 onClick={onOpenCmsDirectory}
-                className="hidden sm:inline-flex min-h-[34px] items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-white/20 bg-black/25 text-white/90 hover:bg-white/15 hover:text-white transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                className="hidden sm:inline-flex min-h-[34px] items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-white/20 bg-black/20 text-white/95 hover:bg-white/15 hover:border-white/35 transition-colors cursor-pointer whitespace-nowrap shrink-0"
               >
                 <LayoutGrid className="w-3.5 h-3.5 shrink-0" />
                 <span>CMS</span>
@@ -185,7 +181,7 @@ export function DepartmentNavbar({
             <button
               type="button"
               onClick={() => onNavigate('/dashboard')}
-              className="min-h-[34px] sm:min-h-[36px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold btn-primary-sheen ring-1 ring-white/20 transition-all cursor-pointer whitespace-nowrap shrink-0"
+              className="min-h-[34px] sm:min-h-[36px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-[var(--app-header-from)] hover:bg-amber-50 shadow-xs transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
               <GraduationCap className="w-3.5 h-3.5 shrink-0" />
               <span>{user ? 'Dashboard' : 'Sign In'}</span>
