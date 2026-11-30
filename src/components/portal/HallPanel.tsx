@@ -239,20 +239,20 @@ export function HallPanel({ user }: HallPanelProps) {
   return (
     <div className="space-y-6">
       {/* Role-Specific Header Banner */}
-      <div className={`${PORTAL_ROLE.banner} rounded-xl shadow-2xs p-4 sm:p-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4`}>
-        <div>
-          <p className={`font-mono text-xs uppercase tracking-widest ${PORTAL_ROLE.secondary}`}>
+      <div className={`${PORTAL_ROLE.banner} rounded-2xl p-4 sm:p-6 flex flex-col lg:flex-row lg:items-end justify-between gap-3 sm:gap-4`}>
+        <div className="min-w-0 space-y-1">
+          <p className="text-xs font-semibold text-[var(--app-accent-text)]">
             {user.role === 'student'
               ? `Residential Affiliation · ${user.hallAffiliation}`
               : 'Residential Hall Administration & Financial Clearance'}
           </p>
-          <h2 className={`font-serif text-2xl font-medium ${PORTAL_ROLE.heading} mt-1`}>
+          <h2 className={`font-serif text-xl sm:text-2xl font-medium ${PORTAL_ROLE.heading} leading-snug text-balance`}>
             {user.role === 'student'
               ? 'My Hall Seat Allocation, Vacancies & Financial Dues'
               : 'July 06 Hall & Dormitories — Seats, History & Clearances'}
           </h2>
         </div>
-        <p className={`font-mono text-xs ${PORTAL_ROLE.secondary} tabular-nums`}>
+        <p className={`font-mono text-xs ${PORTAL_ROLE.secondary} tabular-nums lg:whitespace-nowrap shrink-0`}>
           {circulars.length} vacancy circular(s) · {pendingApps} pending app(s) · {unclearedDues}{' '}
           uncleared due(s)
         </p>

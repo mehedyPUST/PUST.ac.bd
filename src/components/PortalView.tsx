@@ -781,7 +781,7 @@ export function PortalView({
         }`}
       >
         {/* GRID 1 (Desktop Top-Left): Sticky Floating Brand Cell */}
-        <div className="hidden lg:block lg:sticky lg:top-0 lg:z-30 lg:self-start lg:py-3 lg:bg-[var(--app-bg)]/90 lg:backdrop-blur-md">
+        <div className="hidden lg:block lg:sticky lg:top-0 lg:z-30 lg:self-start lg:py-3 lg:bg-transparent">
           <div
             data-portal-grid="user-dashboard"
             className={`flex h-[60px] rounded-2xl items-center overflow-hidden ${PORTAL_ROLE.bentoCard} ${
@@ -813,7 +813,7 @@ export function PortalView({
         </div>
 
         {/* GRID 2 (Top-Right): Sticky Floating Header Cell */}
-        <div className="sticky top-0 z-30 min-w-0 border-b border-[var(--app-glass-border)] nav-frosted-glass lg:shadow-none lg:self-start lg:py-3 lg:border-0 lg:bg-[var(--app-bg)]/90 lg:backdrop-blur-md">
+        <div className="sticky top-0 z-30 min-w-0 border-b border-[var(--app-glass-border)] nav-frosted-glass lg:self-start lg:py-3 lg:border-0 lg:bg-transparent lg:shadow-none lg:[backdrop-filter:none] lg:[-webkit-backdrop-filter:none]">
           <header
             data-portal-grid="university-name"
             className={`px-2.5 sm:px-5 min-h-[56px] lg:h-[60px] flex items-center justify-between gap-2 bg-transparent lg:rounded-2xl ${PORTAL_ROLE.bentoMain} lg:bg-[var(--color-surface-raised)]`}

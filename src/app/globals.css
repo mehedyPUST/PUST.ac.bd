@@ -667,33 +667,35 @@ html[data-theme="dark"] {
   background: var(--app-card-grad);
 }
 
-.nav-frosted-glass {
-  background: var(--app-glass-bg);
-  -webkit-backdrop-filter: blur(20px) saturate(165%);
-  backdrop-filter: blur(20px) saturate(165%);
-  box-shadow: var(--app-glass-shadow);
-}
-
-.nav-frosted-glass-strong {
-  background: var(--app-glass-strong-bg);
-  -webkit-backdrop-filter: blur(22px) saturate(175%);
-  backdrop-filter: blur(22px) saturate(175%);
-  box-shadow: var(--app-glass-shadow);
-}
-
-.header-frosted-glass {
-  background: var(--app-header-glass-bg);
-  -webkit-backdrop-filter: blur(18px) saturate(160%);
-  backdrop-filter: blur(18px) saturate(160%);
-}
-
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .nav-frosted-glass,
-  .nav-frosted-glass-strong {
-    background: var(--app-surface);
+@layer components {
+  .nav-frosted-glass {
+    background-color: var(--app-glass-bg);
+    -webkit-backdrop-filter: blur(20px) saturate(165%);
+    backdrop-filter: blur(20px) saturate(165%);
+    box-shadow: var(--app-glass-shadow);
   }
+
+  .nav-frosted-glass-strong {
+    background-color: var(--app-glass-strong-bg);
+    -webkit-backdrop-filter: blur(22px) saturate(175%);
+    backdrop-filter: blur(22px) saturate(175%);
+    box-shadow: var(--app-glass-shadow);
+  }
+
   .header-frosted-glass {
-    background: linear-gradient(90deg, var(--app-header-from), var(--app-header-via), var(--app-header-to));
+    background: var(--app-header-glass-bg);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    backdrop-filter: blur(18px) saturate(160%);
+  }
+
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .nav-frosted-glass,
+    .nav-frosted-glass-strong {
+      background-color: var(--app-surface);
+    }
+    .header-frosted-glass {
+      background: linear-gradient(90deg, var(--app-header-from), var(--app-header-via), var(--app-header-to));
+    }
   }
 }
 
