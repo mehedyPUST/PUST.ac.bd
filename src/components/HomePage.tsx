@@ -450,10 +450,10 @@ export function HomePage({
               className="grid grid-cols-2 sm:flex sm:flex-wrap items-stretch sm:items-center justify-center gap-2.5 sm:gap-3 pt-1 max-w-md sm:max-w-none mx-auto"
             >
               <Link
-                href="/portal"
+                href="/dashboard"
                 className="group col-span-2 sm:col-span-1 inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-3 rounded-lg text-sm font-semibold btn-primary-sheen transition-all duration-200 whitespace-nowrap shrink-0"
               >
-                <span>Open Digital Campus Portal</span>
+                <span>Open Digital Campus Dashboard</span>
                 <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
               </Link>
               <Link

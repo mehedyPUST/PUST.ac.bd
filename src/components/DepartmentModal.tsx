@@ -154,7 +154,7 @@ export function DepartmentModal({
                 }`}
               >
                 {isBookmarked ? <Check className="w-4 h-4" /> : <Bookmark className="w-4 h-4" />}
-                {isBookmarked ? 'Saved in Portal' : 'Bookmark Department'}
+                {isBookmarked ? 'Saved in Dashboard' : 'Bookmark Department'}
               </button>
             ) : (
               <button

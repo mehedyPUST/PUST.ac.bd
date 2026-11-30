@@ -132,7 +132,7 @@ function downloadPrintableFormHtml(
     </div>
     <p style="margin-top:20px;font-size:11px;color:#64748b;border-top:1px solid #e2e8f0;padding-top:12px;text-align:justify;">Note: ${escapeHtml(
       form.note
-    )} Digital submission is recommended via the PUST Campus Portal.</p>
+    )} Digital submission is recommended via the PUST Campus Dashboard.</p>
   </div>
 </body>
 </html>`;
@@ -424,7 +424,7 @@ export function PublicSubPages({
     } catch (err) {
       setStatusResult(null);
       setStatusError(
-        err instanceof Error ? err.message : 'No inquiry or pending portal account found.'
+        err instanceof Error ? err.message : 'No inquiry or pending dashboard account found.'
       );
     } finally {
       setStatusLoading(false);
@@ -692,7 +692,7 @@ export function PublicSubPages({
                       <span className="font-mono text-xs font-semibold text-[var(--app-accent-text)]">Expanding</span>
                     </li>
                     <li className="px-5 py-3 flex items-center justify-between gap-4">
-                      <span className="font-medium text-[var(--app-text-secondary)]">Digital Campus Portal</span>
+                      <span className="font-medium text-[var(--app-text-secondary)]">Digital Campus Dashboard</span>
                       <span className="font-mono text-xs font-semibold text-[var(--app-accent-text)]">Unified</span>
                     </li>
                     <li className="px-5 py-3 flex items-center justify-between gap-4">
@@ -839,7 +839,7 @@ export function PublicSubPages({
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
               <div className="space-y-3 max-w-3xl">
                 <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-amber-200 font-medium text-left">
-                  Pabna University of Science and Technology · Academic Portal
+                  Pabna University of Science and Technology · Academic Directory
                 </p>
                 <h1 className="font-serif text-fluid-h1 font-semibold text-white tracking-tight [text-wrap:balance] text-left">
                   {activeHeading}
@@ -1260,7 +1260,7 @@ export function PublicSubPages({
                         100% Paperless &amp; Official Download Hub
                       </p>
                       <p className="text-sm text-[var(--app-text-secondary)] mt-1">
-                        Fill interactive digital portal forms online or download official PUST PDF and
+                        Fill interactive digital dashboard forms online or download official PUST PDF and
                         DOCX forms published by the Registrar &amp; Controller of Examinations.
                       </p>
                     </div>
@@ -1281,10 +1281,10 @@ export function PublicSubPages({
                     </div>
                   </MotionReveal>
 
-                  {/* Section 1: Interactive Fillable & Portal Workflows */}
+                  {/* Section 1: Interactive Fillable & Dashboard Workflows */}
                   <MotionReveal className="space-y-3">
                     <h2 className="font-serif text-xl font-medium text-[var(--app-text)]">
-                      Interactive Fillable &amp; Portal Workflows
+                      Interactive Fillable &amp; Dashboard Workflows
                     </h2>
                     {resolved.academicExtras.downloadForms.length === 0 ? (
                       <div className="p-6 rounded-2xl border border-[var(--app-border)] bg-[var(--app-surface-2)] text-sm text-[var(--app-text-muted)]">
@@ -2078,10 +2078,10 @@ export function PublicSubPages({
 
                   <button
                     type="button"
-                    onClick={() => onNavigate('/portal')}
+                    onClick={() => onNavigate('/dashboard')}
                     className="w-full sm:w-auto px-5 py-2.5 text-sm font-semibold rounded-lg border border-[var(--app-accent-border)] text-[var(--app-accent-text)] bg-[var(--app-surface)] hover:bg-[var(--app-accent)] hover:text-[var(--app-accent-ink)] transition-colors cursor-pointer"
                   >
-                    Have a Student Signup Token? Register in Portal
+                    Have a Student Signup Token? Register in Dashboard
                   </button>
 
                   {/* Pre-Login Public Inquiry & Account Application Status Tracker */}
@@ -2091,7 +2091,7 @@ export function PublicSubPages({
                         Live Status Tracker
                       </p>
                       <h2 className="font-serif text-lg font-medium text-[var(--app-text)] mt-0.5">
-                        Track Inquiry or Pending Portal Account
+                        Track Inquiry or Pending Dashboard Account
                       </h2>
                       <p className="text-xs text-[var(--app-text-muted)] mt-1 text-left">
                         Enter your inquiry reference (e.g. PUST-INQ-2026-101) or registered institutional email.
@@ -2449,7 +2449,7 @@ export function PublicSubPages({
                       onClick={() => onNavigate(currentFac.portalRoute)}
                       className="px-5 py-2.5 text-sm font-semibold rounded-lg bg-[var(--app-accent)] text-[var(--app-accent-ink)] hover:bg-[var(--app-accent-hover)] transition-colors cursor-pointer"
                     >
-                      Access Service in Campus Portal
+                      Access Service in Campus Dashboard
                     </button>
                     {emailMatch && (
                       <a

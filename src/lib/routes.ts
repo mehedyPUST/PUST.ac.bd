@@ -80,7 +80,7 @@ export type AppRoute =
   | '/gallery'
   | '/career'
   | '/verify'
-  | '/portal';
+  | '/dashboard';
 
 export interface NavSubItem {
   label: string;
@@ -229,7 +229,7 @@ const ALL_VALID_ROUTES = new Set<AppRoute>([
   '/gallery',
   '/career',
   '/verify',
-  '/portal',
+  '/dashboard',
   '/about/plans',
   '/governance/university-act',
   '/academics/deans',
@@ -240,6 +240,9 @@ const ALL_VALID_ROUTES = new Set<AppRoute>([
 
 export function parseRouteFromPath(pathname: string): AppRoute {
   const clean = (pathname.replace(/\/+$/, '') || '/') as AppRoute;
+  if (clean === ('/portal' as string)) {
+    return '/dashboard';
+  }
   if (clean.startsWith('/academics/departments/')) {
     return '/academics/departments';
   }
@@ -305,7 +308,7 @@ const STANDALONE_ROUTE_LABELS: Record<string, string> = {
   '/gallery': 'News & Events Gallery',
   '/career': 'Career',
   '/verify': 'Document Verification',
-  '/portal': 'Digital Campus Portal',
+  '/dashboard': 'Digital Campus Dashboard',
   '/offline': 'Offline Mode',
 };
 

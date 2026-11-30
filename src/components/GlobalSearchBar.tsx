@@ -63,7 +63,7 @@ const STATIC_RESOURCE_ENRICHMENTS: Partial<Record<string, string>> = {
   '/administration/student-advisor-office': 'student advisor dsw dr md rashedul haque welfare counseling',
   '/administration/apa': 'apa annual performance agreement ugc transparency',
   '/verify': 'verify certificate admit card clearance library card receipt qr hash authenticity',
-  '/portal': 'digital campus portal student login signup token fee payment clearance exam form',
+  '/dashboard': 'digital campus dashboard portal student login signup token fee payment clearance exam form',
   '/gallery': 'gallery photos videos convocation festival campus life archive',
 };
 
@@ -265,13 +265,13 @@ export function GlobalSearchBar({
         route: '/verify',
       },
       {
-        id: 'nav-portal',
+        id: 'nav-dashboard',
         group: 'Academic & Campus Resources',
-        title: 'Digital Campus Portal',
+        title: 'Digital Campus Dashboard',
         subtitle: 'Student & Officer Workflows · Fee Payment, Library, Halls & Exams',
-        keywords: STATIC_RESOURCE_ENRICHMENTS['/portal'] || 'portal login student',
+        keywords: STATIC_RESOURCE_ENRICHMENTS['/dashboard'] || 'dashboard portal login student',
         rankBoost: 10,
-        route: '/portal',
+        route: '/dashboard',
       },
       {
         id: 'nav-gallery',

@@ -114,11 +114,11 @@ export function DepartmentNavbar({
             )}
             <button
               type="button"
-              onClick={() => onNavigate('/portal')}
+              onClick={() => onNavigate('/dashboard')}
               className="min-h-[36px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold btn-primary-sheen transition-all cursor-pointer whitespace-nowrap"
             >
               <GraduationCap className="w-3.5 h-3.5" />
-              <span>{user ? 'Portal' : 'Sign In'}</span>
+              <span>{user ? 'Dashboard' : 'Sign In'}</span>
             </button>
           </div>
         </div>

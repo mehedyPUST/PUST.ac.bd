@@ -222,7 +222,7 @@ const DESKTOP_MENU_META: Record<
     overviewLabel: 'All Notices',
   },
   admission: {
-    eyebrow: 'Enrollment Portal',
+    eyebrow: 'Enrollment Desk',
     title: 'Admissions & Entry',
     subtitle: 'GST undergraduate intake, graduate study, and executive programs',
     overviewHref: '/admissions',
@@ -1664,7 +1664,7 @@ export function Navbar({
                 </Link>
               </nav>
 
-              {/* Desktop Admin Mode Toggle, Portal & Sign Out */}
+              {/* Desktop Admin Mode Toggle, Dashboard & Sign Out */}
               <div className="flex items-center gap-2 shrink-0">
                 {user?.role === 'admin' && onToggleEditMode && (
                   <AdminModeSwitch
@@ -1675,18 +1675,18 @@ export function Navbar({
                 )}
 
                 <Link
-                  href={route === '/portal' ? '/' : '/portal'}
+                  href={route === '/dashboard' ? '/' : '/dashboard'}
                   onClick={() => {
                     setHoveredGroup(null);
                     setMobileMenuOpen(false);
                   }}
                   className="px-4 py-1.5 rounded-lg text-xs font-semibold btn-primary-sheen transition-all whitespace-nowrap shrink-0"
                 >
-                  {route === '/portal'
+                  {route === '/dashboard'
                     ? 'Public Website'
                     : user
-                    ? `${user.name.split(' ')[0]} · Portal`
-                    : 'Portal'}
+                    ? `${user.name.split(' ')[0]} · Dashboard`
+                    : 'Dashboard'}
                 </Link>
 
               </div>
@@ -2256,15 +2256,15 @@ export function Navbar({
                 )}
 
                 <Link
-                  href={route === '/portal' ? '/' : '/portal'}
+                  href={route === '/dashboard' ? '/' : '/dashboard'}
                   onClick={() => setMobileMenuOpen(false)}
                   className="w-full min-h-[40px] inline-flex items-center justify-center px-3.5 py-2 rounded-lg text-[13px] font-semibold btn-primary-sheen transition-all"
                 >
-                  {route === '/portal'
+                  {route === '/dashboard'
                     ? 'Public Website'
                     : user
-                    ? `${user.name.split(' ')[0]} · Campus Portal`
-                    : 'Digital Campus Portal'}
+                    ? `${user.name.split(' ')[0]} · Dashboard`
+                    : 'Digital Campus Dashboard'}
                 </Link>
               </div>
             </motion.aside>

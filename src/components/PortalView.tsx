@@ -709,7 +709,7 @@ export function PortalView({
         >
           <aside
             data-portal-grid="sidebar-links"
-            aria-label="Portal workspace navigation"
+            aria-label="Dashboard workspace navigation"
             className={`w-full h-full flex flex-col rounded-xl border overflow-hidden shadow-2xs ${PORTAL_ROLE.chrome}`}
           >
             {/* Unified Sidebar Header + Integrated Collapse Control */}
@@ -726,7 +726,7 @@ export function PortalView({
                   </div>
                   <div className="min-w-0">
                     <p className={`text-[13.5px] font-semibold tracking-tight leading-tight truncate text-left ${PORTAL_ROLE.heading}`}>
-                      PUST Portal
+                      PUST Dashboard
                     </p>
                     <p className={`text-[11px] leading-tight truncate text-left ${PORTAL_ROLE.secondary}`}>
                       Digital Workspace
@@ -752,7 +752,7 @@ export function PortalView({
 
             <nav
               ref={navRailRef}
-              aria-label="Campus portal workspace modules"
+              aria-label="Campus dashboard workspace modules"
               className={`flex-1 min-h-0 overflow-y-auto no-scrollbar ${
                 sidebarCollapsed ? 'px-2 py-2.5 space-y-2.5' : 'px-2.5 py-3 space-y-3'
               }`}
@@ -781,7 +781,7 @@ export function PortalView({
                 animate={{ x: 0 }}
                 exit={{ x: -280 }}
                 transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                aria-label="Mobile portal navigation"
+                aria-label="Mobile dashboard navigation"
                 className={`relative z-10 w-[280px] max-w-[85vw] h-full border-r flex flex-col shadow-xl ${PORTAL_ROLE.chrome}`}
               >
                 <div className="min-h-[56px] px-3.5 border-b border-[var(--color-border-default)] flex items-center justify-between gap-2 shrink-0">
@@ -791,7 +791,7 @@ export function PortalView({
                     </div>
                     <div className="min-w-0">
                       <p className={`text-[13.5px] font-semibold tracking-tight truncate leading-tight ${PORTAL_ROLE.heading}`}>
-                        PUST Portal
+                        PUST Dashboard
                       </p>
                       <p className={`text-[11px] leading-tight ${PORTAL_ROLE.secondary}`}>
                         Digital Workspace
@@ -801,7 +801,7 @@ export function PortalView({
                   <button
                     type="button"
                     onClick={() => setMobileMenuOpen(false)}
-                    aria-label="Close portal menu"
+                    aria-label="Close dashboard menu"
                     className="w-9 h-9 inline-flex items-center justify-center rounded-lg text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-surface-subtle)] transition-colors cursor-pointer shrink-0"
                   >
                     <X className="w-4 h-4" />
@@ -832,15 +832,15 @@ export function PortalView({
                 <button
                   type="button"
                   onClick={() => setMobileMenuOpen(true)}
-                  aria-label="Open portal navigation menu"
+                  aria-label="Open dashboard navigation menu"
                   className={`lg:hidden h-8.5 w-8.5 inline-flex items-center justify-center rounded-lg cursor-pointer shrink-0 ${PORTAL_ROLE.chromeBtn}`}
                 >
                   <Menu className="w-4 h-4" />
                 </button>
 
-                <nav aria-label="Portal breadcrumb" className="flex items-center gap-2 text-sm min-w-0">
+                <nav aria-label="Dashboard breadcrumb" className="flex items-center gap-2 text-sm min-w-0">
                   <span className={`font-medium hidden sm:inline whitespace-nowrap ${PORTAL_ROLE.secondary}`}>
-                    PUST Portal
+                    PUST Dashboard
                   </span>
                   <span aria-hidden="true" className={`${PORTAL_ROLE.secondary} opacity-45 hidden sm:inline`}>
                     /
@@ -964,7 +964,7 @@ export function PortalView({
                   type="button"
                   onClick={() => void handleRefreshWorkspace()}
                   disabled={refreshingWorkspace}
-                  aria-label="Refresh portal data"
+                  aria-label="Refresh dashboard data"
                   className={`h-8.5 w-8.5 inline-flex items-center justify-center rounded-md cursor-pointer shrink-0 disabled:opacity-60 ${PORTAL_ROLE.chromeBtn}`}
                 >
                   <RefreshCw
@@ -979,7 +979,7 @@ export function PortalView({
               as="nav"
               scrollRef={mobileTabBarRef}
               variant="tray"
-              aria-label="Quick portal modules"
+              aria-label="Quick dashboard modules"
               className={`lg:hidden mt-2 w-full p-1 rounded-xl border ${PORTAL_ROLE.chrome}`}
               trackClassName="gap-1"
             >

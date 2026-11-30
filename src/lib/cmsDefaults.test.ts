@@ -102,11 +102,14 @@ test('resolveContextualEditTarget maps public routes to accurate contextual edit
     label: 'Edit Faculty Deans',
     targetKind: 'faculty-deans',
   });
+  assert.equal(resolveContextualEditTarget('/dashboard'), null);
   assert.equal(resolveContextualEditTarget('/portal'), null);
 });
 
 test('parseRouteFromPath, getRouteSectionKey, and getBreadcrumbsForPath support sub-pages, department pages, and career', async () => {
   const { parseRouteFromPath, getRouteSectionKey, getBreadcrumbsForPath } = await import('./routes');
+  assert.equal(parseRouteFromPath('/portal'), '/dashboard');
+  assert.equal(parseRouteFromPath('/dashboard'), '/dashboard');
   assert.equal(parseRouteFromPath('/academics/departments/phy'), '/academics/departments');
   assert.equal(getRouteSectionKey('/'), 'home');
   assert.equal(getRouteSectionKey('/academics/programs'), 'academics');

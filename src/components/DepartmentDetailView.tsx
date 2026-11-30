@@ -239,7 +239,7 @@ function PersonProfileCard({
               type="button"
               onClick={() => onAddAsUser(person, roleCategory)}
               aria-label={`Add ${person.name} as site user`}
-              title="Create portal account from this profile"
+              title="Create dashboard account from this profile"
               className="min-h-[38px] inline-flex items-center gap-1.5 px-2.5 py-2 rounded-lg text-xs font-medium bg-[var(--app-accent)] hover:bg-[var(--app-accent-hover)] text-[var(--app-accent-ink)] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <UserPlus className="w-3.5 h-3.5 shrink-0" />
@@ -513,7 +513,7 @@ export function DepartmentDetailView({
   async function handleToggleBookmark() {
     if (!department || bookmarkBusy) return;
     if (!user) {
-      navigateTo('/portal');
+      navigateTo('/dashboard');
       return;
     }
     setBookmarkBusy(true);
@@ -584,7 +584,7 @@ export function DepartmentDetailView({
                     )}
                     {user
                       ? isBookmarked
-                        ? 'Saved in Portal'
+                        ? 'Saved in Dashboard'
                         : 'Bookmark Department'
                       : 'Sign in to Bookmark'}
                   </button>
@@ -1894,7 +1894,7 @@ export function DepartmentDetailView({
                                 <>
                                   {notice.pinned && <span aria-hidden="true">·</span>}
                                   <span className="uppercase tracking-wider font-semibold text-[var(--app-warning-text)]">
-                                    Registered Portal
+                                    Registered Dashboard
                                   </span>
                                 </>
                               )}
@@ -2073,7 +2073,7 @@ export function DepartmentDetailView({
                 </h3>
                 <p className="text-xs sm:text-sm text-[var(--app-text-secondary)] leading-relaxed">
                   Submit an admission inquiry, download prescribed university forms, verify issued
-                  academic documents, or access the PUST Digital Campus Portal.
+                  academic documents, or access the PUST Digital Campus Dashboard.
                 </p>
 
                 <div className="space-y-2.5 pt-1">
@@ -2099,10 +2099,10 @@ export function DepartmentDetailView({
                     <ArrowRight className="w-3.5 h-3.5 text-[var(--app-accent-text)]" />
                   </Link>
                   <Link
-                    href="/portal"
+                    href="/dashboard"
                     className="w-full min-h-[42px] px-4 py-2.5 rounded-lg bg-[var(--app-accent)] hover:bg-[var(--app-accent-hover)] text-[var(--app-accent-ink)] text-xs font-semibold flex items-center justify-between transition-colors"
                   >
-                    <span>Open Digital Campus Portal</span>
+                    <span>Open Digital Campus Dashboard</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
                   </Link>
                 </div>

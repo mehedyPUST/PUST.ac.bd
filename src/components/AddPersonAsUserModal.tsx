@@ -164,7 +164,7 @@ export function AddPersonAsUserModal({
     setError(
       primaryEmail
         ? null
-        : 'This directory profile has no email on file. Enter a valid institutional email before creating the portal account.'
+        : 'This directory profile has no email on file. Enter a valid institutional email before creating the dashboard account.'
     );
     setFeedback(null);
     setIssuedSecret(null);
@@ -229,7 +229,7 @@ export function AddPersonAsUserModal({
     }
     const emailTrimmed = email.trim();
     if (!emailTrimmed || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailTrimmed)) {
-      setError('A valid institutional email is required to create the portal account.');
+      setError('A valid institutional email is required to create the dashboard account.');
       return;
     }
     const hallTrimmed = hallAffiliation.trim();
@@ -246,7 +246,7 @@ export function AddPersonAsUserModal({
     if (!canLink) {
       setError(
         isOfficer
-          ? 'Linked officer profiles require a non-student, non-admin portal role.'
+          ? 'Linked officer profiles require a non-student, non-admin dashboard role.'
           : 'Linked faculty profiles require Teacher or Department Chairman role.'
       );
       return;
@@ -297,7 +297,7 @@ export function AddPersonAsUserModal({
       );
       onCreated?.(res.user);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Unable to create portal account.');
+      setError(err instanceof Error ? err.message : 'Unable to create dashboard account.');
     } finally {
       setSubmitting(false);
     }
@@ -338,7 +338,7 @@ export function AddPersonAsUserModal({
         >
           <div className="min-w-0 space-y-1">
             <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-amber-200">
-              Create portal account · {department.code} · {roleCategory}
+              Create dashboard account · {department.code} · {roleCategory}
             </p>
             <h2
               id="add-person-as-user-title"
@@ -363,13 +363,13 @@ export function AddPersonAsUserModal({
           {loadingUsers ? (
             <p className="text-[var(--app-text-muted)] flex items-center gap-2">
               <RefreshCw className="w-3.5 h-3.5 animate-spin" />
-              Checking existing portal accounts…
+              Checking existing dashboard accounts…
             </p>
           ) : claimedBy ? (
             <div className="rounded-xl border grad-surface-emerald px-4 py-3 space-y-2">
               <p className="font-semibold text-[var(--app-accent-text)] flex items-center gap-1.5">
                 <CheckCircle2 className="w-4 h-4 shrink-0 text-[var(--app-accent-text)]" />
-                Already linked to a portal account
+                Already linked to a dashboard account
               </p>
               <p className="text-[var(--app-text)] font-medium">{claimedBy.name}</p>
               <p className="font-mono text-[11px] text-[var(--app-text-secondary)] break-all">

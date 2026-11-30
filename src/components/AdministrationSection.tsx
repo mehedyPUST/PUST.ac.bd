@@ -994,8 +994,8 @@ export function AdministrationSection({
                   <Link href="/notices" className="text-[var(--app-info-text)] hover:underline whitespace-nowrap">
                     Official Circulars &amp; NOCs →
                   </Link>
-                  <Link href="/portal" className="text-[var(--app-accent-text)] hover:underline whitespace-nowrap">
-                    Digital Campus Portal →
+                  <Link href="/dashboard" className="text-[var(--app-accent-text)] hover:underline whitespace-nowrap">
+                    Digital Campus Dashboard →
                   </Link>
                 </div>
               </div>

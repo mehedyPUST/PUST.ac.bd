@@ -344,7 +344,7 @@ export function AdminCmsDirectoryModal({
                 type="button"
                 onClick={() => {
                   onClose();
-                  onNavigate('/portal?tab=users');
+                  onNavigate('/dashboard?tab=users');
                 }}
                 className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold border border-[var(--app-border-strong)] bg-[var(--app-surface)] text-[var(--app-text)] hover:border-[var(--app-accent)] hover:text-[var(--app-accent-text)] transition-colors cursor-pointer whitespace-nowrap"
               >
@@ -355,7 +355,7 @@ export function AdminCmsDirectoryModal({
                 type="button"
                 onClick={() => {
                   onClose();
-                  onNavigate('/portal?tab=users&action=create-admin');
+                  onNavigate('/dashboard?tab=users&action=create-admin');
                 }}
                 className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold border border-[var(--app-info-border)] bg-[var(--app-info-bg)] text-[var(--app-info-text)] hover:brightness-95 transition-all cursor-pointer whitespace-nowrap"
               >
@@ -366,7 +366,7 @@ export function AdminCmsDirectoryModal({
                 type="button"
                 onClick={() => {
                   onClose();
-                  onNavigate('/portal?tab=audit');
+                  onNavigate('/dashboard?tab=audit');
                 }}
                 className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold border border-[var(--app-border-strong)] bg-[var(--app-surface)] text-[var(--app-text)] hover:border-[var(--app-accent)] hover:text-[var(--app-accent-text)] transition-colors cursor-pointer whitespace-nowrap"
               >

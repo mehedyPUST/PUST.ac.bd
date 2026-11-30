@@ -33,9 +33,9 @@ export function parseAppTheme(value: unknown): AppTheme {
 }
 
 export function getThemeMetaColor(theme: AppTheme): string {
-  if (theme === 'basic') return '#8B1A22';
-  if (theme === 'dark') return '#0A0E14';
-  return '#006046';
+  if (theme === 'basic') return '#6E1118';
+  if (theme === 'dark') return '#070A0F';
+  return '#004B36';
 }
 
 export function applyAppTheme(theme: AppTheme): void {

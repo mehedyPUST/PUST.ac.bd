@@ -19,7 +19,7 @@ const MOBILE_ESSENTIAL_LINKS = [
   { label: 'About', route: '/about' },
   { label: 'Admissions', route: '/admissions' },
   { label: 'Notices', route: '/notices' },
-  { label: 'Portal', route: '/portal' },
+  { label: 'Dashboard', route: '/dashboard' },
   { label: 'Verify', route: '/verify' },
 ] as const;
 
@@ -73,18 +73,23 @@ export function Footer({ onNavigate }: FooterProps) {
     >
       {/* Minimalistic Mobile App Footer (< md) */}
       <div className="md:hidden px-4 py-5 space-y-4">
-        <div className="flex items-start justify-between gap-3">
-          <div className="min-w-0 flex flex-col items-start gap-2">
-            <PustCrest size={44} variant="light" className="shrink-0" />
+        <div className="flex items-center justify-between gap-3">
+          <Link
+            href="/"
+            onClick={(e) => handleLinkClick(e, '/')}
+            aria-label="Pabna University of Science and Technology Home"
+            className="min-w-0 flex items-center gap-3 group"
+          >
+            <PustCrest size={40} variant="light" className="shrink-0" />
             <div className="min-w-0">
-              <p className="font-serif text-[13px] font-medium text-white leading-snug">
+              <p className="font-serif text-[13px] font-medium text-white group-hover:text-amber-200 transition-colors leading-snug">
                 Pabna University of Science and Technology
               </p>
-              <p className="mt-0.5 text-[11px] text-zinc-300 leading-tight">
+              <p className="mt-0.5 text-[11px] text-zinc-300 leading-tight truncate">
                 {profile ? footerConfig.tagline : 'Rajapur, Pabna · Bangladesh'}
               </p>
             </div>
-          </div>
+          </Link>
           <PwaInstallButton variant="compact" allowGuideFallback className="shrink-0" />
         </div>
 
@@ -189,20 +194,29 @@ export function Footer({ onNavigate }: FooterProps) {
           className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-2 lg:grid-cols-12 gap-8"
         >
           {/* About PUST */}
-          <div className="col-span-2 lg:col-span-4 space-y-3">
-            <div className="flex flex-col items-start gap-3">
-              <PustCrest size={64} variant="light" className="shrink-0" />
-              <div className="max-w-[22rem]">
+          <div className="col-span-2 lg:col-span-4 space-y-4">
+            <Link
+              href="/"
+              onClick={(e) => handleLinkClick(e, '/')}
+              aria-label="Pabna University of Science and Technology Home"
+              className="group flex items-center gap-3.5 pb-4 border-b border-white/10"
+            >
+              <PustCrest
+                size={54}
+                variant="light"
+                className="shrink-0 transition-transform duration-200 group-hover:scale-[1.03]"
+              />
+              <div className="min-w-0 space-y-0.5">
                 {profile && (
-                  <p className="text-xs font-semibold uppercase tracking-widest text-amber-300">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-amber-300">
                     {footerConfig.tagline}
                   </p>
                 )}
-                <h2 className="font-serif text-fluid-h3 font-medium text-white leading-snug">
+                <h2 className="font-serif text-lg font-medium text-white group-hover:text-amber-200 transition-colors leading-snug">
                   Pabna University of Science and Technology
                 </h2>
               </div>
-            </div>
+            </Link>
             {profile ? (
               <p className="text-sm text-zinc-200 leading-relaxed text-left">{resolvedDescription}</p>
             ) : loadingData ? (

@@ -991,7 +991,7 @@ export function PustShell({
                 />
               )}
             </AnimatePresence>
-            {!(pathname === '/portal' && Boolean(user)) &&
+            {!((pathname === '/dashboard' || pathname === '/portal') && Boolean(user)) &&
               (parsedDepartmentRoute ? (
                 <DepartmentNavbar
                   departmentCode={parsedDepartmentRoute.code}
@@ -1032,13 +1032,15 @@ export function PustShell({
                 />
               ))}
             <div className="flex-1 flex flex-col">
-              {!(pathname === '/portal' && Boolean(user)) &&
+              {!((pathname === '/dashboard' || pathname === '/portal') && Boolean(user)) &&
                 (!parsedDepartmentRoute || parsedDepartmentRoute.isPersonPage) && <Breadcrumb />}
               <PageReveal routeKey={getRouteSectionKey(pathname)}>
                 {children}
               </PageReveal>
             </div>
-            {pathname !== '/portal' &&
+            {pathname !== '/dashboard' &&
+              !pathname.startsWith('/dashboard/') &&
+              pathname !== '/portal' &&
               !pathname.startsWith('/portal/') &&
               pathname !== '/verify' &&
               !pathname.startsWith('/verify/') &&
@@ -1051,7 +1053,7 @@ export function PustShell({
             user={user}
             isBookmarked={activeDepartment ? bookmarkedIds.has(activeDepartment.id) : false}
             onToggleBookmark={handleToggleBookmarkDepartment}
-            onOpenPortal={() => navigateTo('/portal')}
+            onOpenPortal={() => navigateTo('/dashboard')}
             editMode={effectiveEditMode}
             onEditDepartment={(dept) => openEditModal({ kind: 'department', department: dept })}
           />
@@ -1063,7 +1065,7 @@ export function PustShell({
             isBookmarked={activeNotice ? bookmarkedIds.has(activeNotice.id) : false}
             onToggleBookmark={handleToggleBookmarkNotice}
             onDeleteNotice={handleDeleteNotice}
-            onOpenPortal={() => navigateTo('/portal')}
+            onOpenPortal={() => navigateTo('/dashboard')}
             editMode={effectiveEditMode}
             onEditNotice={(n) => openEditModal({ kind: 'notice', notice: n })}
           />

@@ -195,7 +195,7 @@ export function HomeAndFooterEditors({
                 ...prev,
                 {
                   id: `link-${Date.now()}`,
-                  route: '/portal',
+                  route: '/dashboard',
                   title: 'New Institutional Section',
                   desc: 'Direct pathway to university services and official records.',
                 },

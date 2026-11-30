@@ -1,56 +1,45 @@
 'use client';
 
-import { Suspense } from 'react';
-import { PortalView } from '../../components/PortalView';
-import { usePust } from '../../components/PustContext';
+import { Suspense, useEffect } from 'react';
+import Link from 'next/link';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { PortalRecordsSkeleton } from '../../components/PustSkeletons';
 
-export default function PortalPage() {
-  const {
-    user,
-    departments,
-    bookmarks,
-    bootstrapStatus,
-    aboutSections,
-    vcProfiles,
-    galleryItems,
-    bannerSlides,
-    notices,
-    setUser,
-    loadBookmarks,
-    loadNotices,
-    loadCmsProfile,
-    loadDepartments,
-    navigateTo,
-  } = usePust();
+function PortalRedirectContent() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const query = searchParams.toString();
+  const target = query ? `/dashboard?${query}` : '/dashboard';
 
+  useEffect(() => {
+    router.replace(target);
+  }, [router, target]);
+
+  return (
+    <div className="max-w-3xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-12 space-y-4">
+      <PortalRecordsSkeleton rows={3} />
+      <p className="text-center text-xs text-[var(--app-text-muted)]">
+        Redirecting to{' '}
+        <Link href={target} className="font-semibold text-[var(--app-accent-text)] hover:underline">
+          Digital Campus Dashboard
+        </Link>
+        …
+      </p>
+    </div>
+  );
+}
+
+export default function LegacyPortalRedirectPage() {
   return (
     <main className="flex-1 flex flex-col bg-[var(--color-surface-canvas)]">
       <Suspense
         fallback={
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-            <PortalRecordsSkeleton rows={4} />
+          <div className="max-w-3xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-12">
+            <PortalRecordsSkeleton rows={3} />
           </div>
         }
       >
-        <PortalView
-          user={user}
-          departments={departments}
-          bookmarks={bookmarks}
-          bootstrapStatus={bootstrapStatus}
-          aboutSections={aboutSections}
-          vcProfiles={vcProfiles}
-          galleryItems={galleryItems}
-          bannerSlides={bannerSlides}
-          notices={notices}
-          onUserChange={setUser}
-          onBookmarksChange={loadBookmarks}
-          onNoticesChange={loadNotices}
-          onCmsChange={async () => {
-            await Promise.all([loadCmsProfile(), loadDepartments()]);
-          }}
-          onBackToSite={() => navigateTo('/')}
-        />
+        <PortalRedirectContent />
       </Suspense>
     </main>
   );

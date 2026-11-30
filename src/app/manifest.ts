@@ -36,10 +36,10 @@ export default function manifest(): MetadataRoute.Manifest {
     ],
     shortcuts: [
       {
-        name: 'Campus Portal',
-        short_name: 'Portal',
-        description: 'Open PUST Digital Campus Portal',
-        url: '/portal',
+        name: 'Campus Dashboard',
+        short_name: 'Dashboard',
+        description: 'Open PUST Digital Campus Dashboard',
+        url: '/dashboard',
         icons: [{ src: '/pwa-192x192.png', sizes: '192x192', type: 'image/png' }],
       },
       {

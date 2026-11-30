@@ -13,7 +13,7 @@ export default function NotFound() {
           </h1>
           <p className="text-sm text-slate-600 dark:text-zinc-400 max-w-xl mx-auto leading-relaxed">
             Please return to the university homepage, explore our academic departments, or open the
-            Digital Campus Portal.
+            Digital Campus Dashboard.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3 pt-3">
             <Link
@@ -23,10 +23,10 @@ export default function NotFound() {
               Return to Homepage
             </Link>
             <Link
-              href="/portal"
+              href="/dashboard"
               className="min-h-[44px] inline-flex items-center justify-center px-5 py-2.5 text-sm font-medium rounded-lg border border-stone-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-800 dark:text-zinc-200 hover:border-pust-700 dark:hover:border-emerald-500 hover:text-pust-800 dark:hover:text-emerald-400 transition-colors"
             >
-              Open Campus Portal
+              Open Campus Dashboard
             </Link>
           </div>
         </div>

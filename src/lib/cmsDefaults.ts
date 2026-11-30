@@ -25,8 +25,8 @@ export const DEFAULT_INSTITUTIONAL_LINKS_HEADING = 'Institutional Sections';
 export const DEFAULT_INSTITUTIONAL_LINKS: InstitutionalLinkItem[] = [
   {
     id: 'link-portal',
-    route: '/portal',
-    title: 'Digital Campus Portal & Workflows',
+    route: '/dashboard',
+    title: 'Digital Campus Dashboard & Workflows',
     desc: 'Online fee checkout, Hall seat allotment & clearance, Library QR cards, Admit cards & 4-office Certificates.',
   },
   {
@@ -690,7 +690,7 @@ export const DEFAULT_ACADEMIC_EXTRAS: AcademicExtrasConfig = {
       date: '2026-09-20',
       endDate: '2026-09-24',
       category: 'deadline',
-      venue: 'Departmental Chairman Offices & Campus Portal',
+      venue: 'Departmental Chairman Offices & Campus Dashboard',
       details:
         'Final window to add or drop elective courses and lock credit hours with departmental advisor approval.',
     },
@@ -720,7 +720,7 @@ export const DEFAULT_ACADEMIC_EXTRAS: AcademicExtrasConfig = {
       date: '2026-11-16',
       endDate: '2026-11-30',
       category: 'deadline',
-      venue: 'Controller of Examinations & PUST Campus Portal',
+      venue: 'Controller of Examinations & PUST Campus Dashboard',
       details:
         'Mandatory deadline to clear Residential Hall dues, pay exam fees, and secure Chairman verification for digital Admit Cards.',
     },
@@ -785,7 +785,7 @@ export const DEFAULT_ACADEMIC_EXTRAS: AcademicExtrasConfig = {
       event: 'Semester-II Course Registration & Tuition Fee Deadline',
       date: '2027-01-18',
       category: 'deadline',
-      venue: 'Office of the Treasurer & Campus Portal',
+      venue: 'Office of the Treasurer & Campus Dashboard',
       details:
         'Last day for Semester-II course registration without late surcharge and settlement of semester tuition dues.',
     },
@@ -860,7 +860,7 @@ export const DEFAULT_ACADEMIC_EXTRAS: AcademicExtrasConfig = {
       date: '2027-04-25',
       endDate: '2027-05-03',
       category: 'deadline',
-      venue: 'Departmental Chairman Offices & Campus Portal',
+      venue: 'Departmental Chairman Offices & Campus Dashboard',
       details:
         'Deadline for final exam form fill-up, hall financial clearance, and digital Admit Card approval.',
     },
@@ -902,9 +902,9 @@ export const DEFAULT_ACADEMIC_EXTRAS: AcademicExtrasConfig = {
       code: 'PUST-REG-01',
       title: 'Admission Verification & Token Request Form',
       office: 'Office of the Registrar / Department Chairman',
-      note: 'Digital token issuance and document verification handled inside Campus Portal.',
-      portalTarget: '/portal',
-      portalLabel: 'Activate via Portal Token',
+      note: 'Digital token issuance and document verification handled inside Campus Dashboard.',
+      portalTarget: '/dashboard',
+      portalLabel: 'Activate via Dashboard Token',
       fields: [
         'Applicant Full Name (as per SSC/HSC)',
         'GST Unit & Admission Roll Number',
@@ -918,7 +918,7 @@ export const DEFAULT_ACADEMIC_EXTRAS: AcademicExtrasConfig = {
       title: 'Central Library Membership & Card Requisition Form',
       office: 'Department Chairman Seal + Central Library',
       note: 'Forwarded digitally with Chairman official seal and signature JSON.',
-      portalTarget: '/portal?tab=library',
+      portalTarget: '/dashboard?tab=library',
       portalLabel: 'Start Library Application',
       fields: [
         'Student Name & Academic ID',
@@ -932,8 +932,8 @@ export const DEFAULT_ACADEMIC_EXTRAS: AcademicExtrasConfig = {
       code: 'PUST-HALL-03',
       title: 'Residential Hall Seat Application & Clearance Form',
       office: 'Provost Office (July 06 Hall & Dormitories)',
-      note: 'Check vacancy circulars, hall dues, and clearance references in Campus Portal.',
-      portalTarget: '/portal?tab=halls',
+      note: 'Check vacancy circulars, hall dues, and clearance references in Campus Dashboard.',
+      portalTarget: '/dashboard?tab=halls',
       portalLabel: 'Apply / Clear Hall Dues',
       fields: [
         'Student Name, Academic ID & Department',
@@ -948,7 +948,7 @@ export const DEFAULT_ACADEMIC_EXTRAS: AcademicExtrasConfig = {
       title: 'Semester Examination Form Fill-up & Admit Card Application',
       office: 'Department Chairman & Controller of Examinations',
       note: 'Enforces automatic Hall clearance check and online payment receipt.',
-      portalTarget: '/portal?tab=exams',
+      portalTarget: '/dashboard?tab=exams',
       portalLabel: 'Open Exam Form Fill-up',
       fields: [
         'Student Name, Academic ID & Semester',
@@ -963,7 +963,7 @@ export const DEFAULT_ACADEMIC_EXTRAS: AcademicExtrasConfig = {
       title: 'Provisional / Temporary Certificate & 4-Office Clearance Form',
       office: 'Chairman, Hall, Library, Proctor & Admin Office',
       note: 'Track real-time 4-office clearances and download verified Temporary Certificate.',
-      portalTarget: '/portal?tab=certificates',
+      portalTarget: '/dashboard?tab=certificates',
       portalLabel: 'Start Certificate Clearance',
       fields: [
         'Graduating Student Name & Academic ID',
@@ -1037,7 +1037,7 @@ export const DEFAULT_ADMISSIONS_CONFIG: AdmissionsConfig = {
   eveningText:
     'Evening professional tracks including Executive MBA (EMBA) and Applied Engineering postgraduate cohorts offer weekend and evening schedules for working professionals.',
   totalIntakeLabel: '830+ – 920 Seats / Session',
-  signupMethodLabel: 'Via Dept. Portal Token',
+  signupMethodLabel: 'Via Dept. Dashboard Token',
   deskEmail: 'registrar@pust.ac.bd',
 };
 
@@ -1046,11 +1046,11 @@ export const DEFAULT_FACILITIES_CONFIG: FacilityItemConfig[] = [
     label: 'Library',
     route: '/facilities/library',
     title: 'Central Library & Information Center (CLIC)',
-    body: 'Managed by Additional Librarian Md. Hafizur Rahaman Mollah (clic@pust.ac.bd), the Central Library houses academic and reference books across all 5 faculties plus registered campus-IP access to IEEE Xplore, SpringerLink, and ACM Digital Library. Students apply in the Campus Portal with Department Chairman digital seal JSON for Digital and Physical Library Cards.',
+    body: 'Managed by Additional Librarian Md. Hafizur Rahaman Mollah (clic@pust.ac.bd), the Central Library houses academic and reference books across all 5 faculties plus registered campus-IP access to IEEE Xplore, SpringerLink, and ACM Digital Library. Students apply in the Campus Dashboard with Department Chairman digital seal JSON for Digital and Physical Library Cards.',
     img: 'https://i.ibb.co.com/zhdT1BCm/pust-central-library-1795431408614.jpg',
     hours: 'Sun–Thu · 08:30–21:00 BST',
     location: 'Central Library Complex · clic@pust.ac.bd',
-    portalRoute: '/portal?tab=library',
+    portalRoute: '/dashboard?tab=library',
     highlights: [
       'Chairman-sealed digital membership approval workflow',
       'Linked Digital & Physical Library Card ID issuance',
@@ -1065,7 +1065,7 @@ export const DEFAULT_FACILITIES_CONFIG: FacilityItemConfig[] = [
     img: 'https://i.ibb.co.com/qLZmQK8S/pust-campus-grounds-1795431408500.jpg',
     hours: 'Sun–Thu · 07:15–18:30 BST',
     location: 'Transport Pool · +8802588845650 · transport@pust.ac.bd',
-    portalRoute: '/portal',
+    portalRoute: '/dashboard',
     highlights: [
       'Dedicated student, teacher & officer shuttle schedules',
       'Pabna Town, Terminal, Edward College & Highway corridors',
@@ -1080,11 +1080,11 @@ export const DEFAULT_FACILITIES_CONFIG: FacilityItemConfig[] = [
     img: 'https://i.ibb.co.com/qLZmQK8S/pust-campus-grounds-1795431408500.jpg',
     hours: '24/7 Provost & House Tutor Duty',
     location: 'North Residential Precinct, Rajapur',
-    portalRoute: '/portal?tab=halls',
+    portalRoute: '/dashboard?tab=halls',
     highlights: [
       'July 06 Hall, Swadhinota Hall, Matribhasha Hall & Ganatantra Hall',
       'Full retained seat allotment & change history per student ID',
-      'Mandatory Hall dues clearance synced directly with Exam Portal',
+      'Mandatory Hall dues clearance synced directly with Exam Dashboard',
     ],
   },
   {
@@ -1095,7 +1095,7 @@ export const DEFAULT_FACILITIES_CONFIG: FacilityItemConfig[] = [
     img: 'https://i.ibb.co.com/x8FCcfhh/pust-medical-tsc-1795441926681.jpg',
     hours: 'Outpatient Sun–Thu · 24/7 Ambulance',
     location: 'Medical Center · +8802588844975 · medicalsection@pust.ac.bd',
-    portalRoute: '/portal',
+    portalRoute: '/dashboard',
     highlights: [
       'Deputy Chief Medical Officers & campus nursing unit',
       'Free primary consultation, first aid & dispensary services',
@@ -1105,12 +1105,12 @@ export const DEFAULT_FACILITIES_CONFIG: FacilityItemConfig[] = [
   {
     label: 'ICT Sheba',
     route: '/facilities/ict-sheba',
-    title: 'ICT Cell & ICT Sheba Portal',
-    body: 'Directed by Dr. Md. Abdur Rahim (ictdirector@pust.ac.bd), the ICT Cell maintains PUST’s campus fiber-optic backbone, high-speed Wi-Fi across academic & residential wings, institutional @pust.ac.bd accounts, and automated portal clearance infrastructure.',
+    title: 'ICT Cell & ICT Sheba Dashboard',
+    body: 'Directed by Dr. Md. Abdur Rahim (ictdirector@pust.ac.bd), the ICT Cell maintains PUST’s campus fiber-optic backbone, high-speed Wi-Fi across academic & residential wings, institutional @pust.ac.bd accounts, and automated dashboard clearance infrastructure.',
     img: 'https://i.ibb.co.com/FLNWQqzY/pust-engineering-lab-1795431408924.jpg',
     hours: 'Sun–Thu · 09:00–17:00 BST',
     location: 'ICT Cell Wing · ictdirector@pust.ac.bd',
-    portalRoute: '/portal',
+    portalRoute: '/dashboard',
     highlights: [
       'University-wide fiber backbone & campus Wi-Fi network',
       'Institutional @pust.ac.bd account & signup token provisioning',
@@ -1123,7 +1123,7 @@ export const DEFAULT_VERIFY_PAGE_CONFIG: VerifyPageConfig = {
   kicker: 'Public Authenticity Registry',
   title: 'Digital Document & Receipt Verification',
   subtitle:
-    'Verify Temporary Certificates, Examination Admit Cards, Residential Hall Clearances, Digital Library Cards, Chairman Seals, and official Payment Receipts issued through the PUST Digital Campus Portal.',
+    'Verify Temporary Certificates, Examination Admit Cards, Residential Hall Clearances, Digital Library Cards, Chairman Seals, and official Payment Receipts issued through the PUST Digital Campus Dashboard.',
   sampleSerials: [
     { label: 'Temporary Certificate', code: 'PUST-CERT-CSE-2026A1' },
     { label: 'Semester Admit Card', code: 'ADMIT-CSE-220101-4' },
@@ -1136,7 +1136,7 @@ export const DEFAULT_VERIFY_PAGE_CONFIG: VerifyPageConfig = {
     'Every Temporary Certificate and Provisional Transcript issued through PUST includes a unique serial and SHA-256 verification digest reflected immediately in this registry.',
   portalCardTitle: 'Need to Apply or Download Your Copy?',
   portalCardBody:
-    'Sign in to the Digital Campus Portal to settle fees, view admit cards, print hall clearances, or download certificates.',
+    'Sign in to the Digital Campus Dashboard to settle fees, view admit cards, print hall clearances, or download certificates.',
 };
 
 export const DEFAULT_FOOTER_CONFIG: FooterConfig = {
@@ -1172,7 +1172,7 @@ export const DEFAULT_FOOTER_CONFIG: FooterConfig = {
     { label: 'Digital Forms', route: '/academics/forms-download' },
     { label: 'Central Library', route: '/facilities/library' },
     { label: 'Residence & Halls', route: '/facilities/residence' },
-    { label: 'Campus Portal', route: '/portal' },
+    { label: 'Campus Dashboard', route: '/dashboard' },
   ],
   addressLines: [
     'Rajapur, Gayeshpur, Pabna-6600, Bangladesh',
@@ -1205,6 +1205,18 @@ export interface ResolvedUniversityContent {
   adminOffices: AdministrationOfficeRecord[];
 }
 
+function normalizeDashboardRoute(route: string): string {
+  if (!route) return route;
+  return route.replace(/^\/portal(?=$|[/?#])/i, '/dashboard');
+}
+
+function normalizeDashboardLabel(label: string): string {
+  if (label === 'Campus Portal' || label === 'Portal') return label === 'Portal' ? 'Dashboard' : 'Campus Dashboard';
+  if (label === 'Digital Campus Portal & Workflows') return 'Digital Campus Dashboard & Workflows';
+  if (label === 'Digital Campus Portal') return 'Digital Campus Dashboard';
+  return label;
+}
+
 export function resolveUniversityContent(
   profile: Partial<UniversityProfile> | null | undefined
 ): ResolvedUniversityContent {
@@ -1223,9 +1235,14 @@ export function resolveUniversityContent(
       profile?.institutionalLinksEyebrow?.trim() || DEFAULT_INSTITUTIONAL_LINKS_EYEBROW,
     institutionalLinksHeading:
       profile?.institutionalLinksHeading?.trim() || DEFAULT_INSTITUTIONAL_LINKS_HEADING,
-    institutionalLinks: Array.isArray(profile?.institutionalLinks)
+    institutionalLinks: (Array.isArray(profile?.institutionalLinks)
       ? profile.institutionalLinks
-      : DEFAULT_INSTITUTIONAL_LINKS,
+      : DEFAULT_INSTITUTIONAL_LINKS
+    ).map((item) => ({
+      ...item,
+      route: normalizeDashboardRoute(item.route),
+      title: normalizeDashboardLabel(item.title),
+    })),
     upcomingSeminars: Array.isArray(profile?.upcomingSeminars)
       ? profile.upcomingSeminars
       : DEFAULT_UPCOMING_SEMINARS,
@@ -1314,9 +1331,13 @@ export function resolveUniversityContent(
       scholarships: Array.isArray(acad?.scholarships)
         ? acad.scholarships
         : DEFAULT_ACADEMIC_EXTRAS.scholarships,
-      downloadForms: Array.isArray(acad?.downloadForms)
+      downloadForms: (Array.isArray(acad?.downloadForms)
         ? acad.downloadForms
-        : DEFAULT_ACADEMIC_EXTRAS.downloadForms,
+        : DEFAULT_ACADEMIC_EXTRAS.downloadForms
+      ).map((form) => ({
+        ...form,
+        portalTarget: normalizeDashboardRoute(form.portalTarget),
+      })),
       officialForms: Array.isArray(acad?.officialForms)
         ? acad.officialForms
         : DEFAULT_OFFICIAL_FORMS,
@@ -1339,9 +1360,13 @@ export function resolveUniversityContent(
         adm?.signupMethodLabel?.trim() || DEFAULT_ADMISSIONS_CONFIG.signupMethodLabel,
       deskEmail: adm?.deskEmail?.trim() || DEFAULT_ADMISSIONS_CONFIG.deskEmail,
     },
-    facilitiesConfig: Array.isArray(profile?.facilitiesConfig)
+    facilitiesConfig: (Array.isArray(profile?.facilitiesConfig)
       ? profile.facilitiesConfig
-      : DEFAULT_FACILITIES_CONFIG,
+      : DEFAULT_FACILITIES_CONFIG
+    ).map((fac) => ({
+      ...fac,
+      portalRoute: normalizeDashboardRoute(fac.portalRoute),
+    })),
     verifyPageConfig: {
       kicker: ver?.kicker?.trim() || DEFAULT_VERIFY_PAGE_CONFIG.kicker,
       title: ver?.title?.trim() || DEFAULT_VERIFY_PAGE_CONFIG.title,
@@ -1362,15 +1387,30 @@ export function resolveUniversityContent(
       socialLinks: Array.isArray(foot?.socialLinks)
         ? foot.socialLinks
         : DEFAULT_FOOTER_CONFIG.socialLinks,
-      quickLinks: Array.isArray(foot?.quickLinks)
+      quickLinks: (Array.isArray(foot?.quickLinks)
         ? foot.quickLinks
-        : DEFAULT_FOOTER_CONFIG.quickLinks,
-      governanceLinks: Array.isArray(foot?.governanceLinks)
+        : DEFAULT_FOOTER_CONFIG.quickLinks
+      ).map((item) => ({
+        ...item,
+        route: normalizeDashboardRoute(item.route),
+        label: normalizeDashboardLabel(item.label),
+      })),
+      governanceLinks: (Array.isArray(foot?.governanceLinks)
         ? foot.governanceLinks
-        : DEFAULT_FOOTER_CONFIG.governanceLinks,
-      serviceLinks: Array.isArray(foot?.serviceLinks)
+        : DEFAULT_FOOTER_CONFIG.governanceLinks
+      ).map((item) => ({
+        ...item,
+        route: normalizeDashboardRoute(item.route),
+        label: normalizeDashboardLabel(item.label),
+      })),
+      serviceLinks: (Array.isArray(foot?.serviceLinks)
         ? foot.serviceLinks
-        : DEFAULT_FOOTER_CONFIG.serviceLinks,
+        : DEFAULT_FOOTER_CONFIG.serviceLinks
+      ).map((item) => ({
+        ...item,
+        route: normalizeDashboardRoute(item.route),
+        label: normalizeDashboardLabel(item.label),
+      })),
       addressLines: Array.isArray(foot?.addressLines)
         ? foot.addressLines
         : DEFAULT_FOOTER_CONFIG.addressLines,

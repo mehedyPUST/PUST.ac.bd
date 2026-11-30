@@ -229,7 +229,7 @@ export function PortalAuthGateway({
               </div>
               <div>
                 <p className={`text-[11px] font-semibold tracking-wide ${PORTAL_ROLE.onDarkMuted}`}>
-                  Digital Campus Portal
+                  Digital Campus Dashboard
                 </p>
                 <h1 className="font-serif text-xl sm:text-2xl font-medium text-white leading-tight">
                   Pabna University of Science &amp; Technology
@@ -237,7 +237,7 @@ export function PortalAuthGateway({
               </div>
             </div>
             <p className="text-xs sm:text-sm text-white/90 leading-relaxed">
-              Unified role-based portal for Students, Faculty Members, Department Chairmen, Hall Provosts, Library Officers, Proctor Office, Registrar, Vice-Chancellor, and University Administration.
+              Unified role-based dashboard for Students, Faculty Members, Department Chairmen, Hall Provosts, Library Officers, Proctor Office, Registrar, Vice-Chancellor, and University Administration.
             </p>
           </div>
 
@@ -263,7 +263,7 @@ export function PortalAuthGateway({
 
         {/* Right Interactive Auth Forms (Raised Card) */}
         <div className={`lg:col-span-7 rounded-2xl p-6 sm:p-8 space-y-5 ${PORTAL_ROLE.card}`}>
-          <div role="tablist" aria-label="Portal authentication mode" className={`flex flex-wrap gap-1.5 p-1 rounded-lg ${PORTAL_ROLE.tabBar}`}>
+          <div role="tablist" aria-label="Dashboard authentication mode" className={`flex flex-wrap gap-1.5 p-1 rounded-lg ${PORTAL_ROLE.tabBar}`}>
             <button
               type="button"
               role="tab"
@@ -354,7 +354,7 @@ export function PortalAuthGateway({
           {mode === 'login' && (
             <form onSubmit={handleLogin} className="space-y-4 text-xs">
               <div>
-                <h2 className={`font-serif text-xl font-medium ${PORTAL_ROLE.heading}`}>Portal Sign In</h2>
+                <h2 className={`font-serif text-xl font-medium ${PORTAL_ROLE.heading}`}>Dashboard Sign In</h2>
                 <p className={`mt-0.5 text-left ${PORTAL_ROLE.secondary}`}>
                   Sign in with your approved university password or chairman-issued temporary first-login token.
                 </p>
@@ -404,7 +404,7 @@ export function PortalAuthGateway({
                 disabled={submitting}
                 className={`w-full py-2.5 min-h-[40px] rounded-lg font-semibold cursor-pointer ${PORTAL_ROLE.btnPrimary}`}
               >
-                {submitting ? 'Signing In...' : 'Sign In to Portal'}
+                {submitting ? 'Signing In...' : 'Sign In to Dashboard'}
               </button>
             </form>
           )}
@@ -701,7 +701,7 @@ export function PortalAuthGateway({
                 <p className={`mt-0.5 ${PORTAL_ROLE.secondary}`}>
                   {bootstrapStatus.envAdminActive
                     ? 'Enter your email and server administrator passcode.'
-                    : 'Create the first Administrator account to manage the portal and User Directory.'}
+                    : 'Create the first Administrator account to manage the dashboard and User Directory.'}
                 </p>
               </div>
               <div>

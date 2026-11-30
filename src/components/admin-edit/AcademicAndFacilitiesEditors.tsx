@@ -895,9 +895,9 @@ export function AcademicAndFacilitiesEditors({
                     code: `PUST-FORM-0${prev.length + 1}`,
                     title: 'New Institutional Application Form',
                     office: 'Office of the Registrar',
-                    note: 'Submit online via the PUST Digital Campus Portal.',
-                    portalTarget: '/portal',
-                    portalLabel: 'Open Campus Portal',
+                    note: 'Submit online via the PUST Digital Campus Dashboard.',
+                    portalTarget: '/dashboard',
+                    portalLabel: 'Open Campus Dashboard',
                     fields: ['Applicant Full Name', 'Academic ID', 'Department Code'],
                   },
                 ])
@@ -1009,7 +1009,7 @@ export function AcademicAndFacilitiesEditors({
                         prev.map((r, i) => (i === idx ? { ...r, portalTarget: e.target.value } : r))
                       )
                     }
-                    placeholder="Portal Route (e.g. /portal?tab=exams)"
+                    placeholder="Dashboard Route (e.g. /dashboard?tab=exams)"
                     className={`${INPUT_CLASS} font-mono`}
                   />
                   <input
@@ -1021,7 +1021,7 @@ export function AcademicAndFacilitiesEditors({
                         prev.map((r, i) => (i === idx ? { ...r, portalLabel: e.target.value } : r))
                       )
                     }
-                    placeholder="Portal CTA Label"
+                    placeholder="Dashboard CTA Label"
                     className={INPUT_CLASS}
                   />
                 </div>
@@ -1453,7 +1453,7 @@ export function AcademicAndFacilitiesEditors({
                 img: 'https://i.ibb.co.com/qLZmQK8S/pust-campus-grounds-1795431408500.jpg',
                 hours: 'Sun–Thu · 09:00–17:00 BST',
                 location: 'Rajapur Campus, Pabna',
-                portalRoute: '/portal',
+                portalRoute: '/dashboard',
                 highlights: ['Campus service capability'],
               },
             ]);

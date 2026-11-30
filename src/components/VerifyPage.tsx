@@ -388,10 +388,10 @@ export function VerifyPage({ onNavigate }: { onNavigate?: (route: string) => voi
             {onNavigate && (
               <button
                 type="button"
-                onClick={() => onNavigate('/portal')}
+                onClick={() => onNavigate('/dashboard')}
                 className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--app-accent-text)] hover:underline self-start cursor-pointer"
               >
-                Open Campus Portal <ArrowRight className="w-3.5 h-3.5" />
+                Open Campus Dashboard <ArrowRight className="w-3.5 h-3.5" />
               </button>
             )}
           </MotionCard>
