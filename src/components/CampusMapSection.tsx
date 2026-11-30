@@ -208,11 +208,11 @@ export function CampusMapSection() {
     <section
       id="campus-map"
       aria-labelledby="campus-map-heading"
-      className="editable-region bg-[var(--app-bg)] border-t border-[var(--app-border)] py-9 sm:py-12 lg:py-16 scroll-mt-36"
+      className="editable-region bg-[var(--app-bg)] border-t border-[var(--app-border)] py-8 sm:py-12 lg:py-16 scroll-mt-36"
     >
-      <div className="pust-container space-y-6">
+      <div className="pust-container space-y-5 sm:space-y-6">
         <MotionReveal>
-          <div className="space-y-6">
+          <div className="space-y-5 sm:space-y-6">
             {/* Section Header */}
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-[var(--app-border)]">
               <div>
@@ -268,12 +268,12 @@ export function CampusMapSection() {
                 })}
               </ScrollableFilterBar>
 
-              <div className="inline-flex items-center self-start md:self-auto gap-1.5 rounded-lg bg-[var(--app-surface)] border border-[var(--app-border)] p-1">
+              <div className="inline-flex items-center self-start md:self-auto gap-1 rounded-xl bg-[var(--app-surface)] border border-[var(--app-border)] p-1">
                 <button
                   type="button"
                   onClick={() => stepBuilding(-1)}
                   aria-label="Previous campus building"
-                  className="w-9 h-9 inline-flex items-center justify-center rounded-md text-[var(--app-text-secondary)] hover:bg-[var(--app-surface-2)] hover:text-[var(--app-accent-text)] transition-colors cursor-pointer"
+                  className="w-10 h-10 sm:w-9 sm:h-9 inline-flex items-center justify-center rounded-lg text-[var(--app-text-secondary)] hover:bg-[var(--app-surface-2)] hover:text-[var(--app-accent-text)] active:scale-95 transition-all cursor-pointer"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
@@ -285,7 +285,7 @@ export function CampusMapSection() {
                   type="button"
                   onClick={() => stepBuilding(1)}
                   aria-label="Next campus building"
-                  className="w-9 h-9 inline-flex items-center justify-center rounded-md text-[var(--app-text-secondary)] hover:bg-[var(--app-surface-2)] hover:text-[var(--app-accent-text)] transition-colors cursor-pointer"
+                  className="w-10 h-10 sm:w-9 sm:h-9 inline-flex items-center justify-center rounded-lg text-[var(--app-text-secondary)] hover:bg-[var(--app-surface-2)] hover:text-[var(--app-accent-text)] active:scale-95 transition-all cursor-pointer"
                 >
                   <ChevronRight className="w-4 h-4" />
                 </button>

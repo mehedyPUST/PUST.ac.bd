@@ -140,7 +140,7 @@ export function VerifyPage({ onNavigate }: { onNavigate?: (route: string) => voi
 
       {/* Search & Quick Examples */}
       <MotionReveal className="card-surface-gradient rounded-2xl border border-[var(--app-border)] p-4 sm:p-8 space-y-5 print:hidden">
-        <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3">
+        <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-2.5 sm:gap-3">
           <div className="relative flex-1">
             <label htmlFor="verify-serial-input" className="sr-only">
               Document serial number or SHA-256 verification digest
@@ -152,13 +152,13 @@ export function VerifyPage({ onNavigate }: { onNavigate?: (route: string) => voi
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Enter serial (e.g. PUST-CERT-CSE-2026A1 or PUST-RCPT-2026-091)"
-              className="w-full min-h-[44px] pl-10 pr-4 py-3 text-sm font-mono rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] focus:bg-[var(--app-surface)] text-[var(--app-text)] placeholder:font-sans placeholder:text-[var(--app-text-faint)] focus:outline-none focus:border-[var(--app-accent)]"
+              className="w-full min-h-[46px] sm:min-h-[44px] pl-10 pr-4 py-3 text-sm font-mono rounded-xl sm:rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] focus:bg-[var(--app-surface)] text-[var(--app-text)] placeholder:font-sans placeholder:text-[var(--app-text-faint)] focus:outline-none focus:border-[var(--app-accent)] focus:ring-2 focus:ring-[var(--app-accent-dim)]"
             />
           </div>
           <button
             type="submit"
             disabled={loading}
-            className="btn-primary-sheen min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg text-white text-sm font-semibold disabled:opacity-50 whitespace-nowrap shrink-0 cursor-pointer"
+            className="btn-primary-sheen min-h-[46px] sm:min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl sm:rounded-lg text-white text-sm font-semibold active:scale-[0.99] transition-all disabled:opacity-50 whitespace-nowrap shrink-0 cursor-pointer"
           >
             <ShieldCheck className="w-4 h-4" />
             {loading ? 'Verifying...' : 'Verify Serial'}
@@ -170,7 +170,7 @@ export function VerifyPage({ onNavigate }: { onNavigate?: (route: string) => voi
             <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--app-text-faint)] text-left">
               Verify Issued Registry Records
             </p>
-            <div className="flex flex-wrap gap-2">
+            <div className="grid grid-cols-1 sm:flex sm:flex-wrap gap-2">
               {verifyPageConfig.sampleSerials.map((item) => (
                 <button
                   key={`${item.label}-${item.code}`}
@@ -179,7 +179,7 @@ export function VerifyPage({ onNavigate }: { onNavigate?: (route: string) => voi
                     setQuery(item.code);
                     runVerification(item.code);
                   }}
-                  className="max-w-full text-left px-3 py-2 min-h-[40px] rounded-lg border border-[var(--app-border)] bg-[var(--app-surface-2)] hover:border-[var(--app-accent-border)] hover:bg-[var(--app-surface)] transition-colors cursor-pointer"
+                  className="max-w-full text-left px-3.5 py-2.5 min-h-[44px] rounded-xl sm:rounded-lg border border-[var(--app-border)] bg-[var(--app-surface-2)] hover:border-[var(--app-accent-border)] hover:bg-[var(--app-surface)] active:scale-[0.99] transition-all cursor-pointer"
                 >
                   <span className="block text-[11px] font-medium text-[var(--app-text-muted)]">{item.label}</span>
                   <span className="font-mono text-xs font-semibold text-[var(--app-accent-text)] break-all">{item.code}</span>

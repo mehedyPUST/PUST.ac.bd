@@ -46,13 +46,16 @@ export function DepartmentModal({
       onClick={onClose}
     >
       <motion.div
-        initial={{ opacity: 0, y: 10 }}
+        initial={{ opacity: 0, y: 14 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.18 }}
-        className="w-full max-w-2xl rounded-t-2xl sm:rounded-2xl modal-surface-gradient border border-[var(--app-border-strong)] shadow-2xl max-h-[92dvh] overflow-y-auto"
+        className="w-full max-w-2xl rounded-t-3xl sm:rounded-2xl modal-surface-gradient border border-[var(--app-border-strong)] shadow-2xl max-h-[92dvh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-start justify-between gap-4 px-4 sm:px-6 py-4 sm:py-5 border-b border-[var(--app-border)] bg-[var(--app-surface-2)]">
+        <div className="sm:hidden flex justify-center pt-2.5 pb-0.5 bg-[var(--app-surface-2)]">
+          <span aria-hidden="true" className="w-10 h-1 rounded-full bg-[var(--app-border-strong)]" />
+        </div>
+        <div className="flex items-start justify-between gap-4 px-4 sm:px-6 pt-2.5 pb-4 sm:py-5 border-b border-[var(--app-border)] bg-[var(--app-surface-2)]">
           <div>
             <p className="font-mono text-xs tracking-wider uppercase text-[var(--app-accent-text)] font-semibold">
               {department.code} · {department.faculty}
@@ -71,13 +74,13 @@ export function DepartmentModal({
             type="button"
             onClick={onClose}
             aria-label="Close department details"
-            className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-lg text-[var(--app-text-muted)] hover:text-[var(--app-text)] hover:bg-[var(--app-surface-3)] transition-colors cursor-pointer shrink-0"
+            className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-xl text-[var(--app-text-muted)] hover:text-[var(--app-text)] hover:bg-[var(--app-surface-3)] active:scale-95 transition-all cursor-pointer shrink-0"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        <div className="p-4 sm:p-6 space-y-6">
+        <div className="p-4 sm:p-6 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:pb-6 space-y-6">
           <p className="text-[15px] leading-relaxed text-[var(--app-text-secondary)]">{department.summary}</p>
 
           <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4 rounded-xl bg-[var(--app-surface-2)] border border-[var(--app-border)] p-4 text-sm">
@@ -188,7 +191,7 @@ export function DepartmentModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="min-h-[40px] px-5 py-2 rounded-lg text-sm font-semibold bg-[var(--app-accent)] hover:bg-[var(--app-accent-hover)] text-[var(--app-accent-ink)] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className="w-full sm:w-auto min-h-[44px] sm:min-h-[40px] px-5 py-2.5 sm:py-2 rounded-xl sm:rounded-lg text-sm font-semibold bg-[var(--app-accent)] hover:bg-[var(--app-accent-hover)] text-[var(--app-accent-ink)] active:scale-[0.99] transition-all whitespace-nowrap shrink-0 cursor-pointer"
               >
                 Close Prospectus
               </button>

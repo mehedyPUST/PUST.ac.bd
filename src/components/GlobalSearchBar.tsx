@@ -600,7 +600,9 @@ export function GlobalSearchBar({
           Search departments, notices, and academic resources
         </label>
         <Search
-          className="w-3.5 h-3.5 absolute left-2.5 pointer-events-none text-[var(--app-text-faint)]"
+          className={`absolute pointer-events-none text-[var(--app-text-faint)] ${
+            variant === 'mobile' ? 'w-4 h-4 left-3.5' : 'w-3.5 h-3.5 left-2.5'
+          }`}
           aria-hidden="true"
         />
         <input
@@ -624,10 +626,10 @@ export function GlobalSearchBar({
               ? 'Search depts, notices...'
               : 'Search depts, notices, resources...'
           }
-          className={`w-full pl-8 pr-8 text-xs rounded-lg border transition-colors focus:outline-none ${
+          className={`w-full transition-colors focus:outline-none ${
             variant === 'desktop'
-              ? 'h-8 bg-[var(--app-surface)] text-[var(--app-text)] placeholder:text-[var(--app-text-faint)] border-[var(--app-border)] shadow-xs focus:border-[var(--app-accent)] focus:ring-2 focus:ring-[var(--app-accent-dim)]'
-              : 'min-h-[40px] py-2 bg-[var(--app-surface)] text-[var(--app-text)] placeholder:text-[var(--app-text-faint)] border-[var(--app-border)] focus:border-[var(--app-accent)]'
+              ? 'pl-8 pr-8 text-xs rounded-lg border h-8 bg-[var(--app-surface)] text-[var(--app-text)] placeholder:text-[var(--app-text-faint)] border-[var(--app-border)] shadow-xs focus:border-[var(--app-accent)] focus:ring-2 focus:ring-[var(--app-accent-dim)]'
+              : 'pl-10 pr-11 text-[13px] rounded-xl border min-h-[44px] py-2.5 bg-[var(--app-surface-2)]/70 text-[var(--app-text)] placeholder:text-[var(--app-text-faint)] border-[var(--app-border)] focus:bg-[var(--app-surface)] focus:border-[var(--app-accent)] focus:ring-2 focus:ring-[var(--app-accent-dim)]'
           }`}
         />
 
@@ -639,9 +641,11 @@ export function GlobalSearchBar({
               inputRef.current?.focus();
             }}
             aria-label="Clear search query"
-            className="absolute right-1.5 w-7 h-7 inline-flex items-center justify-center rounded text-[var(--app-text-faint)] hover:text-[var(--app-text)] cursor-pointer"
+            className={`absolute right-1 inline-flex items-center justify-center rounded-lg text-[var(--app-text-faint)] hover:text-[var(--app-text)] cursor-pointer ${
+              variant === 'mobile' ? 'w-9 h-9' : 'w-7 h-7 right-1.5'
+            }`}
           >
-            <X className="w-3.5 h-3.5" />
+            <X className="w-4 h-4" />
           </button>
         ) : variant === 'desktop' ? (
           <kbd
@@ -758,7 +762,9 @@ export function GlobalSearchBar({
                           aria-selected={isActive}
                           onMouseEnter={() => setActiveIndex(itemIdx)}
                           onClick={() => selectEntry(entry)}
-                          className={`w-full text-left px-3.5 py-2.5 flex items-start gap-2.5 transition-colors cursor-pointer ${
+                          className={`w-full text-left px-3.5 flex items-start gap-2.5 transition-colors cursor-pointer ${
+                            variant === 'mobile' ? 'min-h-[48px] py-3' : 'py-2.5'
+                          } ${
                             isActive
                               ? 'bg-[var(--app-accent-dim)] text-[var(--app-text)]'
                               : 'hover:bg-[var(--app-surface-2)]'

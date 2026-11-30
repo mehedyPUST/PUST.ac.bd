@@ -126,10 +126,10 @@ export function BreakingNewsTicker({
           {/* Editorial Bulletin Marker */}
           <div
             title="Latest university bulletins"
-            className="shrink-0 h-full pr-3 sm:pr-4 border-r border-[var(--app-border)] inline-flex items-center gap-2"
+            className="shrink-0 h-full pr-2.5 sm:pr-4 border-r border-[var(--app-border)] inline-flex items-center gap-1.5 sm:gap-2"
           >
             <Radio className="w-3.5 h-3.5 text-[var(--app-accent-text)] shrink-0" />
-            <span className="sr-only sm:not-sr-only text-xs font-semibold tracking-wide text-[var(--app-text)] whitespace-nowrap">
+            <span className="sr-only min-[380px]:not-sr-only text-[11px] sm:text-xs font-semibold tracking-wide text-[var(--app-text)] whitespace-nowrap">
               Latest
             </span>
           </div>
@@ -138,16 +138,16 @@ export function BreakingNewsTicker({
           <div className="pust-ticker-wrap flex-1 min-w-0 h-full overflow-hidden relative flex items-center">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 left-0 w-6 bg-gradient-to-r from-[var(--app-surface)] to-transparent z-10"
+              className="pointer-events-none absolute inset-y-0 left-0 w-5 sm:w-6 bg-gradient-to-r from-[var(--app-surface)] to-transparent z-10"
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-[var(--app-surface)] to-transparent z-10"
+              className="pointer-events-none absolute inset-y-0 right-0 w-7 sm:w-8 bg-gradient-to-l from-[var(--app-surface)] to-transparent z-10"
             />
 
             <div
               data-paused={paused ? 'true' : 'false'}
-              className="pust-ticker-track flex items-center w-max px-4"
+              className="pust-ticker-track flex items-center w-max px-3 sm:px-4"
             >
               {[0, 1].map((copyIndex) => {
                 const isDuplicate = copyIndex === 1;
@@ -162,7 +162,7 @@ export function BreakingNewsTicker({
                         {renderTickerItem(item, isDuplicate)}
                         <span
                           aria-hidden="true"
-                          className="mx-5 text-xs text-[var(--app-border-strong)] select-none"
+                          className="mx-4 sm:mx-5 text-xs text-[var(--app-border-strong)] select-none"
                         >
                           ·
                         </span>
@@ -175,14 +175,14 @@ export function BreakingNewsTicker({
           </div>
 
           {/* Subtle Hairline Controls & Notices Link */}
-          <div className="shrink-0 h-full flex items-center border-l border-[var(--app-border)] pl-1.5 sm:pl-2 gap-1">
+          <div className="shrink-0 h-full flex items-center border-l border-[var(--app-border)] pl-1 sm:pl-2 gap-1">
             <button
               type="button"
               onClick={() => setPaused((prev) => !prev)}
               aria-label={paused ? 'Resume latest news ticker' : 'Pause latest news ticker'}
               aria-pressed={paused}
               title={paused ? 'Resume ticker' : 'Pause ticker'}
-              className={`w-8 h-8 rounded-md inline-flex items-center justify-center transition-colors cursor-pointer ${
+              className={`min-w-[40px] min-h-[40px] w-10 h-10 sm:w-8 sm:h-8 sm:min-w-0 sm:min-h-0 rounded-lg inline-flex items-center justify-center transition-all active:scale-95 cursor-pointer ${
                 paused
                   ? 'bg-[var(--app-accent-dim)] text-[var(--app-accent-text)]'
                   : 'text-[var(--app-text-muted)] hover:text-[var(--app-text)] hover:bg-[var(--app-surface-2)]'

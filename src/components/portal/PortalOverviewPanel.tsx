@@ -131,7 +131,7 @@ export function PortalOverviewPanel({
       {/* Band 1: Slim Outlined Workspace Banner Strip */}
       <section
         aria-label="Workspace summary banner"
-        className={`rounded-2xl border border-[var(--app-accent-border)]/85 px-5 py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3.5 ${PORTAL_ROLE.card}`}
+        className={`rounded-2xl border border-[var(--app-accent-border)]/85 px-4 py-3.5 sm:px-5 sm:py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3 sm:gap-3.5 ${PORTAL_ROLE.card}`}
       >
         <div className="min-w-0 space-y-1">
           <div className={`flex flex-wrap items-center gap-x-2 gap-y-1 text-xs ${PORTAL_ROLE.secondary}`}>
@@ -151,7 +151,7 @@ export function PortalOverviewPanel({
               </>
             )}
           </div>
-          <h1 className={`font-serif text-lg sm:text-xl font-bold tracking-tight leading-snug text-left ${PORTAL_ROLE.heading}`}>
+          <h1 className={`font-serif text-[17px] sm:text-xl font-bold tracking-tight leading-snug text-left ${PORTAL_ROLE.heading}`}>
             {user.officeName
               ? `${user.officeName} — Campus Workspace`
               : `PUST ${user.departmentCode} — Digital Campus Workspace`}
@@ -163,7 +163,7 @@ export function PortalOverviewPanel({
             <button
               type="button"
               onClick={onAddCoAdmin}
-              className={`h-9 inline-flex items-center gap-1.5 px-3.5 rounded-xl text-xs font-semibold cursor-pointer whitespace-nowrap shrink-0 ${PORTAL_ROLE.btnPrimary}`}
+              className={`min-h-[42px] sm:min-h-0 sm:h-9 flex-1 sm:flex-initial justify-center inline-flex items-center gap-1.5 px-3.5 rounded-xl text-xs font-semibold active:scale-95 transition-transform cursor-pointer whitespace-nowrap shrink-0 ${PORTAL_ROLE.btnPrimary}`}
             >
               <ShieldPlus className="w-3.5 h-3.5" />
               <span>Add Co-Admin</span>
@@ -172,7 +172,7 @@ export function PortalOverviewPanel({
           <button
             type="button"
             onClick={onNavigateVerify}
-            className={`h-9 inline-flex items-center gap-1.5 px-3.5 rounded-xl text-xs font-semibold cursor-pointer whitespace-nowrap shrink-0 ${PORTAL_ROLE.chromeBtn}`}
+            className={`min-h-[42px] sm:min-h-0 sm:h-9 flex-1 sm:flex-initial justify-center inline-flex items-center gap-1.5 px-3.5 rounded-xl text-xs font-semibold active:scale-95 transition-transform cursor-pointer whitespace-nowrap shrink-0 ${PORTAL_ROLE.chromeBtn}`}
           >
             <ShieldCheck className={`w-3.5 h-3.5 ${PORTAL_ROLE.iconMetric}`} />
             <span>Verify Documents</span>
@@ -220,10 +220,10 @@ export function PortalOverviewPanel({
       )}
 
       {/* Band 2: 4 Primary Color-Coded KPI Stat Cards */}
-      <dl className="grid grid-cols-1 min-[360px]:grid-cols-2 xl:grid-cols-4 gap-3.5">
+      <dl className="grid grid-cols-1 min-[360px]:grid-cols-2 xl:grid-cols-4 gap-2.5 sm:gap-3.5">
         {user.role === 'student' && studentSelf ? (
           <>
-            <div className={`${PORTAL_ROLE.kpiBrand} p-4 sm:p-5 flex flex-col justify-between gap-3`}>
+            <div className={`${PORTAL_ROLE.kpiBrand} p-3.5 sm:p-5 flex flex-col justify-between gap-2.5 sm:gap-3`}>
               <div className="flex items-start justify-between gap-2">
                 <dt className={`text-xs font-medium ${PORTAL_ROLE.secondary}`}>Cumulative CGPA</dt>
                 <span className="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 portal-kpi-brand-icon shadow-2xs">
@@ -382,7 +382,7 @@ export function PortalOverviewPanel({
       </dl>
 
       {/* Band 3: 4 Secondary Progress & Tracking Cards */}
-      <div className="grid grid-cols-1 min-[360px]:grid-cols-2 xl:grid-cols-4 gap-3.5">
+      <div className="grid grid-cols-1 min-[360px]:grid-cols-2 xl:grid-cols-4 gap-2.5 sm:gap-3.5">
         {user.role === 'student' && studentSelf ? (
           <>
             <div className={`rounded-xl p-4 flex flex-col justify-between gap-2.5 ${PORTAL_ROLE.card}`}>

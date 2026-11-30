@@ -716,7 +716,7 @@ export function Navbar({
               setMobileSearchOpen(false);
             }}
             title="Pabna University of Science and Technology"
-            className="relative z-10 my-1.5 lg:my-0 rounded-md lg:rounded-none bg-white p-1 lg:p-2.5 xl:p-3 flex items-center justify-center shrink-0 self-center lg:self-stretch"
+            className="relative z-10 my-1.5 lg:my-0 rounded-xl lg:rounded-none bg-white/95 lg:bg-white ring-1 ring-white/25 lg:ring-0 shadow-xs lg:shadow-none p-1.5 lg:p-2.5 xl:p-3 flex items-center justify-center shrink-0 self-center lg:self-stretch transition-transform active:scale-95 lg:active:scale-100"
           >
             <PustCrest size={24} className="lg:hidden" />
             <PustCrest size={74} className="hidden lg:block xl:hidden" />
@@ -726,7 +726,7 @@ export function Navbar({
           {/* Right Column: Tier 1 University Title & Search + Tier 2 Nav & Portal */}
           <div className="flex-1 min-w-0 flex flex-col">
             {/* Tier 1: University Title Band + Stacked Est. Tagline (md+) & Always-Expanded Search (Right) */}
-            <div className="min-h-[52px] sm:h-[58px] lg:h-[64px] xl:h-[68px] py-1 lg:py-0 pl-2.5 sm:pl-4 pr-0 lg:pl-5 lg:pr-0 xl:pl-6 xl:pr-0 flex items-center justify-between gap-2 sm:gap-4 text-white">
+            <div className="min-h-[54px] sm:h-[58px] lg:h-[64px] xl:h-[68px] py-1 lg:py-0 pl-2.5 sm:pl-4 pr-0 lg:pl-5 lg:pr-0 xl:pl-6 xl:pr-0 flex items-center justify-between gap-2 sm:gap-4 text-white">
               <div className="min-w-0 flex-1 flex flex-col justify-center">
                 <Link
                   href="/"
@@ -741,7 +741,7 @@ export function Navbar({
                 </Link>
               </div>
 
-              <div className="flex items-center gap-1 sm:gap-2.5 shrink-0">
+              <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
                 {user?.role === 'admin' && editMode && onOpenEditModal && (
                   <button
                     type="button"
@@ -801,8 +801,10 @@ export function Navbar({
                   aria-label={mobileSearchOpen ? 'Close search bar' : 'Search university portal'}
                   aria-expanded={mobileSearchOpen}
                   aria-controls="mobile-header-search-strip"
-                  className={`sm:hidden min-w-[44px] min-h-[44px] w-11 h-11 inline-flex items-center justify-center rounded-lg transition-colors cursor-pointer ${
-                    mobileSearchOpen ? 'bg-black/25 text-white' : 'text-white hover:bg-white/15'
+                  className={`sm:hidden min-w-[44px] min-h-[44px] w-11 h-11 inline-flex items-center justify-center rounded-xl border transition-all active:scale-95 cursor-pointer ${
+                    mobileSearchOpen
+                      ? 'bg-black/30 border-white/30 text-white'
+                      : 'bg-white/10 border-white/15 text-white hover:bg-white/20'
                   }`}
                 >
                   {mobileSearchOpen ? (
@@ -819,8 +821,10 @@ export function Navbar({
                   aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
                   aria-expanded={mobileMenuOpen}
                   aria-controls="mobile-off-canvas-drawer"
-                  className={`lg:hidden min-w-[44px] min-h-[44px] w-11 h-11 inline-flex items-center justify-center rounded-lg transition-colors cursor-pointer ${
-                    mobileMenuOpen ? 'bg-black/25 text-white' : 'text-white hover:bg-white/15'
+                  className={`lg:hidden min-w-[44px] min-h-[44px] w-11 h-11 inline-flex items-center justify-center rounded-xl border transition-all active:scale-95 cursor-pointer ${
+                    mobileMenuOpen
+                      ? 'bg-black/30 border-white/30 text-white'
+                      : 'bg-white/10 border-white/15 text-white hover:bg-white/20'
                   }`}
                 >
                   {mobileMenuOpen ? <X className="w-[18px] h-[18px]" /> : <Menu className="w-[18px] h-[18px]" />}
@@ -1940,11 +1944,11 @@ export function Navbar({
         {mobileSearchOpen && (
           <motion.div
             id="mobile-header-search-strip"
-            initial={{ opacity: 0, y: -4 }}
+            initial={{ opacity: 0, y: -6 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -4 }}
+            exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
-            className="sm:hidden relative z-30 border-b border-[var(--app-border)] drawer-surface-gradient px-4 py-2.5 overflow-visible"
+            className="sm:hidden relative z-30 border-b border-[var(--app-border)] bg-[var(--app-surface)]/95 backdrop-blur-md px-3.5 py-2.5 shadow-sm overflow-visible"
           >
             <GlobalSearchBar
               variant="mobile"
@@ -1980,23 +1984,23 @@ export function Navbar({
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ type: 'spring', stiffness: 360, damping: 36, mass: 0.9 }}
-              className="fixed inset-y-0 right-0 z-[56] w-[min(86vw,328px)] h-dvh bg-[var(--app-surface)] border-l border-[var(--app-border)] shadow-2xl flex flex-col"
+              className="fixed inset-y-0 right-0 z-[56] w-[min(88vw,340px)] h-dvh rounded-l-2xl bg-[var(--app-surface)] border-l border-[var(--app-border)] shadow-2xl flex flex-col overflow-hidden"
             >
               {/* Drawer Institutional Header */}
-              <div className="shrink-0 bg-[var(--app-surface)] px-4 py-2.5 border-b border-[var(--app-border)] flex items-center justify-between gap-2.5">
+              <div className="shrink-0 bg-[var(--app-surface)]/95 backdrop-blur-md px-4 py-3 border-b border-[var(--app-border)] flex items-center justify-between gap-2.5">
                 <Link
                   href="/"
                   onClick={() => setMobileMenuOpen(false)}
                   className="flex items-center gap-2.5 min-w-0 flex-1 text-left"
                 >
-                  <span className="w-9 h-9 shrink-0 rounded-lg bg-[var(--app-surface-2)]/70 border border-[var(--app-border)] flex items-center justify-center">
+                  <span className="w-9 h-9 shrink-0 rounded-xl bg-[var(--app-surface-2)] border border-[var(--app-border)] flex items-center justify-center shadow-2xs">
                     <PustCrest size={22} />
                   </span>
                   <div className="min-w-0">
-                    <p className="font-serif text-[12.5px] font-semibold leading-tight text-[var(--app-text)] truncate text-left">
+                    <p className="font-serif text-[13px] font-semibold leading-tight text-[var(--app-text)] truncate text-left">
                       Pabna University of Science and Technology
                     </p>
-                    <p className="text-[11px] text-[var(--app-text-faint)] leading-tight text-left">
+                    <p className="text-[11px] text-[var(--app-accent-text)] font-medium leading-tight text-left mt-0.5">
                       University Directory
                     </p>
                   </div>
@@ -2005,7 +2009,7 @@ export function Navbar({
                   type="button"
                   onClick={() => setMobileMenuOpen(false)}
                   aria-label="Close navigation drawer"
-                  className="w-11 h-11 min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-lg text-[var(--app-text-muted)] hover:text-[var(--app-text)] hover:bg-[var(--app-surface-2)] transition-colors shrink-0 cursor-pointer"
+                  className="w-11 h-11 min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-xl text-[var(--app-text-muted)] hover:text-[var(--app-text)] hover:bg-[var(--app-surface-2)] active:scale-95 transition-all shrink-0 cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -2312,7 +2316,7 @@ export function Navbar({
               </nav>
 
               {/* Drawer Pinned Footer Actions */}
-              <div className="shrink-0 px-3.5 py-2.5 bg-[var(--app-surface)] border-t border-[var(--app-border)] space-y-2">
+              <div className="shrink-0 px-3.5 pt-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] bg-[var(--app-surface)] border-t border-[var(--app-border)] space-y-2">
                 <ThemeSwitcher variant="drawer" />
                 {user?.role === 'admin' && (
                   <div className="flex items-center gap-2">
@@ -2322,7 +2326,7 @@ export function Navbar({
                         role="switch"
                         aria-checked={editMode}
                         onClick={onToggleEditMode}
-                        className={`flex-1 min-h-[40px] inline-flex items-center justify-between gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all cursor-pointer ${
+                        className={`flex-1 min-h-[44px] inline-flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${
                           editMode
                             ? 'bg-[var(--app-warning-bg)] border-[var(--app-warning-border)] text-[var(--app-warning-text)]'
                             : 'bg-[var(--app-surface)] border-[var(--app-border)] text-[var(--app-text)] hover:border-[var(--app-border-strong)]'
@@ -2350,7 +2354,7 @@ export function Navbar({
                           setMobileMenuOpen(false);
                           onOpenCmsDirectory();
                         }}
-                        className="min-h-[40px] inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--app-surface)] border border-[var(--app-border)] text-[var(--app-text)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-accent-text)] transition-all cursor-pointer shrink-0"
+                        className="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-[var(--app-surface)] border border-[var(--app-border)] text-[var(--app-text)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-accent-text)] transition-all cursor-pointer shrink-0"
                       >
                         <LayoutGrid className="w-3.5 h-3.5" />
                         CMS
@@ -2365,7 +2369,7 @@ export function Navbar({
                       setMobileMenuOpen(false);
                       onSignOut();
                     }}
-                    className="w-full min-h-[42px] inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold border border-[var(--app-border-strong)] bg-[var(--app-surface)] text-[var(--app-text-secondary)] hover:text-[var(--app-danger-text)] hover:border-[var(--app-danger-border)] hover:bg-[var(--app-danger-bg)] transition-colors cursor-pointer"
+                    className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold border border-[var(--app-border-strong)] bg-[var(--app-surface)] text-[var(--app-text-secondary)] hover:text-[var(--app-danger-text)] hover:border-[var(--app-danger-border)] hover:bg-[var(--app-danger-bg)] active:scale-[0.99] transition-all cursor-pointer"
                   >
                     <LogOut className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} />
                     <span>Sign out{user.name ? ` · ${user.name.split(' ')[0]}` : ''}</span>
@@ -2375,7 +2379,7 @@ export function Navbar({
                 <Link
                   href={route === '/dashboard' ? '/' : '/dashboard'}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="w-full min-h-[42px] inline-flex items-center justify-center px-3.5 py-2 rounded-lg text-[13px] font-semibold btn-primary-sheen transition-all"
+                  className="w-full min-h-[44px] inline-flex items-center justify-center px-3.5 py-2 rounded-xl text-[13px] font-semibold btn-primary-sheen active:scale-[0.99] transition-all"
                 >
                   {route === '/dashboard'
                     ? 'Public Website'

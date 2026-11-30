@@ -140,6 +140,39 @@ function getInitials(name: string): string {
   return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
 }
 
+function getMobileDockShortLabel(tab: PortalTabItem): string {
+  switch (tab.id) {
+    case 'overview':
+      return 'Overview';
+    case 'student-dashboard':
+      return 'Student';
+    case 'profile':
+      return 'Profile';
+    case 'users':
+      return 'Directory';
+    case 'audit':
+      return 'Audit';
+    case 'students':
+      return 'Students';
+    case 'approvals':
+      return 'Approvals';
+    case 'workflow':
+      return 'Flow';
+    case 'library':
+      return 'Library';
+    case 'halls':
+      return 'Halls';
+    case 'exams':
+      return 'Exams';
+    case 'certificates':
+      return 'Certs';
+    case 'governance':
+      return 'CMS';
+    default:
+      return tab.label.split(' ')[0];
+  }
+}
+
 export function PortalView({
   user,
   departments,
@@ -878,11 +911,11 @@ export function PortalView({
                   onClick={() => setNotificationsOpen((v) => !v)}
                   aria-label="Toggle targeted circulars"
                   aria-expanded={notificationsOpen}
-                  className={`relative h-10 w-10 sm:h-9 sm:w-9 inline-flex items-center justify-center rounded-xl cursor-pointer shrink-0 ${PORTAL_ROLE.chromeBtn}`}
+                  className={`relative min-w-[44px] min-h-[44px] w-11 h-11 sm:min-w-0 sm:min-h-0 sm:h-9 sm:w-9 inline-flex items-center justify-center rounded-xl active:scale-95 transition-transform cursor-pointer shrink-0 ${PORTAL_ROLE.chromeBtn}`}
                 >
                   <Bell className="w-4 h-4" />
                   {targetedNotifications.length > 0 && (
-                    <span className={`absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full font-mono text-[10px] font-bold flex items-center justify-center tabular-nums ${PORTAL_ROLE.badgeUrgent}`}>
+                    <span className={`absolute top-1 right-1 sm:-top-1 sm:-right-1 min-w-[16px] h-4 px-1 rounded-full font-mono text-[10px] font-bold flex items-center justify-center tabular-nums ${PORTAL_ROLE.badgeUrgent}`}>
                       {targetedNotifications.length}
                     </span>
                   )}
@@ -942,7 +975,7 @@ export function PortalView({
                     type="button"
                     onClick={openCmsDirectory}
                     aria-label="Open CMS Directory"
-                    className={`h-10 w-10 sm:h-9 sm:w-auto sm:px-3 inline-flex items-center justify-center gap-1.5 rounded-xl text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer ${PORTAL_ROLE.chromeBtn}`}
+                    className={`min-w-[44px] min-h-[44px] h-11 w-11 sm:min-w-0 sm:min-h-0 sm:h-9 sm:w-auto sm:px-3 inline-flex items-center justify-center gap-1.5 rounded-xl text-xs font-semibold whitespace-nowrap shrink-0 active:scale-95 transition-transform cursor-pointer ${PORTAL_ROLE.chromeBtn}`}
                   >
                     <LayoutGrid className={`w-4 h-4 sm:w-3.5 sm:h-3.5 ${PORTAL_ROLE.iconHonor}`} />
                     <span className="hidden sm:inline">CMS Directory</span>
@@ -953,7 +986,7 @@ export function PortalView({
                   type="button"
                   onClick={() => navigateTo('/verify')}
                   aria-label="Open Verify Registry"
-                  className={`h-10 w-10 sm:h-9 sm:w-auto sm:px-3 inline-flex items-center justify-center gap-1.5 rounded-xl text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer ${PORTAL_ROLE.chromeBtn}`}
+                  className={`min-w-[44px] min-h-[44px] h-11 w-11 sm:min-w-0 sm:min-h-0 sm:h-9 sm:w-auto sm:px-3 inline-flex items-center justify-center gap-1.5 rounded-xl text-xs font-semibold whitespace-nowrap shrink-0 active:scale-95 transition-transform cursor-pointer ${PORTAL_ROLE.chromeBtn}`}
                 >
                   <ShieldCheck className={`w-4 h-4 sm:w-3.5 sm:h-3.5 ${PORTAL_ROLE.iconMetric}`} />
                   <span className="hidden sm:inline">Verify Registry</span>
@@ -1098,7 +1131,7 @@ export function PortalView({
                       setMobileMenuOpen(false);
                       onBackToSite();
                     }}
-                    className={`min-h-[40px] inline-flex items-center justify-center gap-1.5 px-2.5 rounded-xl text-xs font-semibold cursor-pointer ${PORTAL_ROLE.chromeBtn}`}
+                    className={`min-h-[44px] inline-flex items-center justify-center gap-1.5 px-2.5 rounded-xl text-xs font-semibold active:scale-95 transition-transform cursor-pointer ${PORTAL_ROLE.chromeBtn}`}
                   >
                     <Home className="w-3.5 h-3.5 shrink-0" />
                     <span>Website</span>
@@ -1110,7 +1143,7 @@ export function PortalView({
                       setMobileMenuOpen(false);
                       void handleRefreshWorkspace();
                     }}
-                    className={`min-h-[40px] inline-flex items-center justify-center gap-1.5 px-2.5 rounded-xl text-xs font-semibold cursor-pointer disabled:opacity-60 ${PORTAL_ROLE.chromeBtn}`}
+                    className={`min-h-[44px] inline-flex items-center justify-center gap-1.5 px-2.5 rounded-xl text-xs font-semibold active:scale-95 transition-transform cursor-pointer disabled:opacity-60 ${PORTAL_ROLE.chromeBtn}`}
                   >
                     <RefreshCw
                       className={`w-3.5 h-3.5 shrink-0 ${refreshingWorkspace ? 'animate-spin' : ''}`}
@@ -1130,7 +1163,7 @@ export function PortalView({
           data-portal-grid="main-contents"
           className={`flex-1 min-h-0 min-w-0 flex flex-col lg:min-h-[calc(100dvh-96px)] ${PORTAL_ROLE.bentoMain}`}
         >
-          <div className="w-full flex-1 flex flex-col p-3 sm:p-5 lg:p-6 space-y-3.5">
+          <div className="w-full flex-1 flex flex-col p-3 pb-[calc(5.25rem+env(safe-area-inset-bottom))] sm:p-5 sm:pb-[calc(5.25rem+env(safe-area-inset-bottom))] lg:p-6 space-y-3.5">
             {(logoutError || roleSwitchError) && (
               <div
                 role="alert"
@@ -1337,6 +1370,82 @@ export function PortalView({
           </div>
         </div>
       </div>
+
+      {/* Mobile Thumb-Zone Bottom App Dock (< lg) */}
+      <nav
+        aria-label="Mobile dashboard quick navigation"
+        data-portal-mobile-dock="true"
+        className="lg:hidden fixed inset-x-0 bottom-0 z-30 border-t border-[var(--color-border-default)] bg-[var(--color-surface-raised)]/95 backdrop-blur-md pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_18px_-6px_rgba(15,23,42,0.12)] print:hidden"
+      >
+        <div className="grid grid-cols-5 h-[56px] max-w-lg mx-auto px-1">
+          {portalTabs.slice(0, 4).map((tab) => {
+            const Icon = tab.icon;
+            const isActive = resolvedTab === tab.id;
+            const isLocked = mustChangePassword && tab.id !== 'profile';
+            return (
+              <button
+                key={`mobile-dock-${tab.id}`}
+                type="button"
+                disabled={isLocked}
+                onClick={() => selectTab(tab.id)}
+                aria-current={isActive ? 'page' : undefined}
+                className={`min-h-[44px] flex flex-col items-center justify-center gap-0.5 rounded-xl transition-all active:scale-95 ${
+                  isActive
+                    ? 'text-[var(--app-accent-text)] font-semibold cursor-pointer'
+                    : isLocked
+                    ? 'text-[var(--app-text-faint)] opacity-45 cursor-not-allowed'
+                    : 'text-[var(--app-text-muted)] hover:text-[var(--app-text)] font-medium cursor-pointer'
+                }`}
+              >
+                <span
+                  className={`w-9 h-6 rounded-full flex items-center justify-center transition-colors ${
+                    isActive ? 'bg-[var(--app-accent-dim)] text-[var(--app-accent-text)]' : ''
+                  }`}
+                >
+                  <Icon className="w-4 h-4 shrink-0" />
+                </span>
+                <span className="text-[10.5px] leading-none truncate max-w-[64px]">
+                  {getMobileDockShortLabel(tab)}
+                </span>
+              </button>
+            );
+          })}
+
+          {(() => {
+            const isExtraTabActive = !portalTabs.slice(0, 4).some((t) => t.id === resolvedTab);
+            return (
+              <button
+                type="button"
+                onClick={() => setMobileMenuOpen(true)}
+                aria-label="Open all dashboard modules"
+                aria-expanded={mobileMenuOpen}
+                className={`relative min-h-[44px] flex flex-col items-center justify-center gap-0.5 rounded-xl transition-all active:scale-95 cursor-pointer ${
+                  mobileMenuOpen || isExtraTabActive
+                    ? 'text-[var(--app-accent-text)] font-semibold'
+                    : 'text-[var(--app-text-muted)] hover:text-[var(--app-text)] font-medium'
+                }`}
+              >
+                <span
+                  className={`relative w-9 h-6 rounded-full flex items-center justify-center transition-colors ${
+                    mobileMenuOpen || isExtraTabActive
+                      ? 'bg-[var(--app-accent-dim)] text-[var(--app-accent-text)]'
+                      : ''
+                  }`}
+                >
+                  <Menu className="w-4 h-4 shrink-0" />
+                  {isExtraTabActive && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute top-0.5 right-1 w-1.5 h-1.5 rounded-full bg-[var(--app-accent)]"
+                    />
+                  )}
+                </span>
+                <span className="text-[10.5px] leading-none">Modules</span>
+              </button>
+            );
+          })()}
+        </div>
+      </nav>
 
       <DigitalDocumentModal
         doc={activeDoc}

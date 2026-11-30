@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { ArrowUp } from 'lucide-react';
 import { computeScrollMetrics, type ScrollMetrics } from '../lib/scrollProgress';
+import { usePust } from './PustContext';
 
 const INITIAL_METRICS: ScrollMetrics = {
   progress: 0,
@@ -103,7 +104,10 @@ export function ScrollMarkerBar() {
 }
 
 export function GoToTopButton() {
+  const pathname = usePathname() || '/';
+  const { user } = usePust();
   const { progress, percent, showGoToTop } = useScrollMetrics(300);
+  const hasPortalBottomDock = Boolean(user) && (pathname === '/dashboard' || pathname === '/portal');
   const radius = 19;
   const circumference = 2 * Math.PI * radius;
   const dashOffset = circumference * (1 - progress);
@@ -126,7 +130,11 @@ export function GoToTopButton() {
       aria-hidden={!showGoToTop}
       tabIndex={showGoToTop ? 0 : -1}
       data-go-to-top="true"
-      className={`fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-30 print:hidden group w-11 h-11 rounded-full border border-[var(--app-border)] bg-[var(--app-surface)]/88 backdrop-blur-md text-[var(--app-text)] shadow-sm hover:shadow-md hover:border-[var(--app-accent-border)] transition-all duration-200 flex items-center justify-center cursor-pointer ${
+      className={`fixed right-4 sm:bottom-5 sm:right-5 z-30 print:hidden group w-11 h-11 rounded-full border border-[var(--app-border)] bg-[var(--app-surface)]/92 backdrop-blur-md text-[var(--app-text)] shadow-sm hover:shadow-md hover:border-[var(--app-accent-border)] active:scale-95 transition-all duration-200 flex items-center justify-center cursor-pointer ${
+        hasPortalBottomDock
+          ? 'bottom-[calc(4.75rem+env(safe-area-inset-bottom))] lg:bottom-5'
+          : 'bottom-[max(1rem,env(safe-area-inset-bottom))]'
+      } ${
         showGoToTop
           ? 'opacity-90 hover:opacity-100 translate-y-0 scale-100 pointer-events-auto'
           : 'opacity-0 translate-y-2 scale-95 pointer-events-none'

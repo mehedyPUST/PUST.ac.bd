@@ -258,13 +258,13 @@ export function HomePage({
       >
         {/* Page-Aligned Full-Width Campus Banner Carousel */}
         <div
-          className="pust-container pt-3.5 sm:pt-7"
+          className="pust-container pt-3 sm:pt-7"
           onMouseEnter={() => setBannerPaused(true)}
           onMouseLeave={() => setBannerPaused(false)}
           onFocusCapture={() => setBannerPaused(true)}
           onBlurCapture={() => setBannerPaused(false)}
         >
-          <div className="group relative w-full h-[205px] sm:h-[320px] md:h-[400px] lg:h-[480px] xl:h-[520px] 2xl:h-[540px] overflow-hidden rounded-2xl border border-[var(--app-border)] bg-slate-900 shadow-[var(--app-shadow-lg)]">
+          <div className="group relative w-full aspect-[16/10] min-h-[215px] sm:aspect-auto sm:h-[320px] md:h-[400px] lg:h-[480px] xl:h-[520px] 2xl:h-[540px] overflow-hidden rounded-2xl border border-[var(--app-border)] bg-slate-900 shadow-[var(--app-shadow-lg)]">
             {loadingData && !currentSlide ? (
               <div className="w-full h-full bg-[var(--app-surface-2)]" />
             ) : currentSlide ? (
@@ -295,7 +295,7 @@ export function HomePage({
                   </motion.div>
                 </AnimatePresence>
 
-                <div className="absolute inset-x-0 top-0 z-10 px-4 sm:px-6 pt-4 flex items-center justify-between gap-3 pointer-events-none">
+                <div className="absolute inset-x-0 top-0 z-10 px-3 sm:px-6 pt-3 sm:pt-4 flex items-center justify-between gap-3 pointer-events-none">
                   <div className="pointer-events-auto">
                     <EditTriggerButton
                       target={{ kind: 'banner', slideId: currentSlide.id }}
@@ -307,21 +307,21 @@ export function HomePage({
                     type="button"
                     onClick={() => setFullViewSlide(currentSlide)}
                     aria-label={`View full image: ${currentSlide.caption}`}
-                    className="pointer-events-auto ml-auto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-950/80 text-white text-xs font-medium border border-white/20 shadow-md opacity-95 sm:opacity-0 sm:group-hover:opacity-100 focus-visible:opacity-100 hover:bg-slate-950 transition-opacity duration-150 cursor-pointer whitespace-nowrap"
+                    className="pointer-events-auto ml-auto inline-flex items-center gap-1.5 min-h-[36px] px-2.5 sm:px-3 py-1.5 rounded-lg bg-slate-950/75 backdrop-blur-xs text-white text-[11px] sm:text-xs font-medium border border-white/20 shadow-md opacity-95 sm:opacity-0 sm:group-hover:opacity-100 focus-visible:opacity-100 hover:bg-slate-950 active:scale-95 transition-all duration-150 cursor-pointer whitespace-nowrap"
                   >
                     <Maximize2 className="w-3.5 h-3.5" />
-                    View Full
+                    <span className="hidden min-[360px]:inline">View Full</span>
                   </button>
                 </div>
 
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/90 via-slate-950/55 to-transparent pt-14 pb-4 px-4 sm:px-6 text-white">
-                  <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/92 via-slate-950/55 to-transparent pt-10 pb-3 px-3.5 sm:pt-14 sm:pb-4 sm:px-6 text-white">
+                  <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 sm:gap-3">
                     <p className="text-xs sm:text-sm md:text-base font-serif italic text-white leading-snug line-clamp-2 text-left drop-shadow-xs max-w-3xl pointer-events-none">
                       {currentSlide.caption}
                     </p>
                     {slides.length > 1 && (
                       <div
-                        className="flex items-center gap-3 shrink-0"
+                        className="flex items-center gap-2.5 sm:gap-3 shrink-0"
                         aria-label="Banner slide controls"
                       >
                         <div className="flex items-center gap-1">
@@ -361,7 +361,7 @@ export function HomePage({
                         setActiveSlideIdx((prev) => (prev - 1 + slides.length) % slides.length)
                       }
                       aria-label="Previous banner slide"
-                      className="absolute left-2.5 sm:left-4 top-[42%] sm:top-1/2 -translate-y-1/2 w-9 h-9 sm:w-10 sm:h-10 inline-flex items-center justify-center rounded-lg bg-slate-950/75 backdrop-blur-xs border border-white/15 text-white hover:bg-slate-950/95 opacity-90 lg:opacity-0 lg:group-hover:opacity-100 focus-visible:opacity-100 transition-opacity duration-200 cursor-pointer"
+                      className="absolute left-2.5 sm:left-4 top-[42%] sm:top-1/2 -translate-y-1/2 w-10 h-10 inline-flex items-center justify-center rounded-xl bg-slate-950/75 backdrop-blur-xs border border-white/15 text-white hover:bg-slate-950/95 active:scale-95 opacity-90 lg:opacity-0 lg:group-hover:opacity-100 focus-visible:opacity-100 transition-all duration-200 cursor-pointer"
                     >
                       <ChevronLeft className="w-4 h-4" />
                     </button>
@@ -369,7 +369,7 @@ export function HomePage({
                       type="button"
                       onClick={() => setActiveSlideIdx((prev) => (prev + 1) % slides.length)}
                       aria-label="Next banner slide"
-                      className="absolute right-2.5 sm:right-4 top-[42%] sm:top-1/2 -translate-y-1/2 w-9 h-9 sm:w-10 sm:h-10 inline-flex items-center justify-center rounded-lg bg-slate-950/75 backdrop-blur-xs border border-white/15 text-white hover:bg-slate-950/95 opacity-90 lg:opacity-0 lg:group-hover:opacity-100 focus-visible:opacity-100 transition-opacity duration-200 cursor-pointer"
+                      className="absolute right-2.5 sm:right-4 top-[42%] sm:top-1/2 -translate-y-1/2 w-10 h-10 inline-flex items-center justify-center rounded-xl bg-slate-950/75 backdrop-blur-xs border border-white/15 text-white hover:bg-slate-950/95 active:scale-95 opacity-90 lg:opacity-0 lg:group-hover:opacity-100 focus-visible:opacity-100 transition-all duration-200 cursor-pointer"
                     >
                       <ChevronRight className="w-4 h-4" />
                     </button>
@@ -451,14 +451,14 @@ export function HomePage({
             >
               <Link
                 href="/dashboard"
-                className="group min-[430px]:col-span-2 sm:col-span-1 inline-flex items-center justify-center gap-2 min-h-[44px] px-5 sm:px-6 py-3 rounded-lg text-sm font-semibold btn-primary-sheen transition-all duration-200 sm:whitespace-nowrap shrink-0"
+                className="group min-[430px]:col-span-2 sm:col-span-1 inline-flex items-center justify-center gap-2 min-h-[46px] sm:min-h-[44px] px-5 sm:px-6 py-3 rounded-xl sm:rounded-lg text-sm font-semibold btn-primary-sheen active:scale-[0.99] transition-all duration-200 sm:whitespace-nowrap shrink-0"
               >
                 <span>Open Digital Campus Dashboard</span>
                 <ArrowRight className="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5" />
               </Link>
               <Link
                 href="/academics/departments"
-                className="inline-flex items-center justify-center text-center min-h-[44px] px-3 sm:px-5 py-2.5 sm:py-3 rounded-lg text-xs sm:text-sm font-semibold border border-[var(--app-border-strong)] bg-[var(--app-surface)] text-[var(--app-text)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-accent-text)] transition-colors leading-tight sm:whitespace-nowrap shrink-0"
+                className="inline-flex items-center justify-center text-center min-h-[46px] sm:min-h-[44px] px-3 sm:px-5 py-2.5 sm:py-3 rounded-xl sm:rounded-lg text-xs sm:text-sm font-semibold border border-[var(--app-border-strong)] bg-[var(--app-surface)] text-[var(--app-text)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-accent-text)] active:scale-[0.99] transition-all leading-tight sm:whitespace-nowrap shrink-0"
               >
                 {profile?.departmentsCount
                   ? `Explore ${profile.departmentsCount} Departments`
@@ -466,7 +466,7 @@ export function HomePage({
               </Link>
               <Link
                 href="/verify"
-                className="group inline-flex items-center justify-center text-center min-h-[44px] gap-1.5 px-3 sm:px-4 py-2.5 sm:py-3 rounded-lg text-xs sm:text-sm font-semibold text-[var(--app-text-secondary)] hover:text-[var(--app-accent-text)] hover:bg-[var(--app-surface)] transition-colors leading-tight sm:whitespace-nowrap shrink-0"
+                className="group inline-flex items-center justify-center text-center min-h-[46px] sm:min-h-[44px] gap-1.5 px-3 sm:px-4 py-2.5 sm:py-3 rounded-xl sm:rounded-lg text-xs sm:text-sm font-semibold border border-[var(--app-border)] sm:border-transparent bg-[var(--app-surface)]/70 sm:bg-transparent text-[var(--app-text-secondary)] hover:text-[var(--app-accent-text)] hover:bg-[var(--app-surface)] active:scale-[0.99] transition-all leading-tight sm:whitespace-nowrap shrink-0"
               >
                 <ShieldCheck className="w-4 h-4 text-[var(--app-accent-text)] shrink-0" />
                 <span>Verify Document</span>
@@ -533,8 +533,8 @@ export function HomePage({
               <article className="editable-region rounded-2xl bg-[var(--app-surface)] border border-[var(--app-border)] shadow-[var(--app-shadow)] overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch">
                 {/* Left: Portrait & Chancellery Dossier */}
                 <div className="lg:col-span-4 bg-[var(--app-surface-2)]/55 border-b lg:border-b-0 lg:border-r border-[var(--app-border)] p-4 sm:p-6 lg:p-8 flex flex-col gap-4 sm:gap-5">
-                  <div className="space-y-4">
-                    <div className="max-w-[240px] mx-auto lg:max-w-none overflow-hidden rounded-xl border border-[var(--app-border)] bg-[var(--app-surface)]">
+                  <div className="flex flex-row lg:flex-col items-center lg:items-stretch gap-3.5 sm:gap-5">
+                    <div className="w-24 sm:w-32 lg:w-full shrink-0 overflow-hidden rounded-xl border border-[var(--app-border)] bg-[var(--app-surface)] shadow-2xs">
                       <ResilientImage
                         src={currentVc.photoUrl || ''}
                         alt={currentVc.name}
@@ -543,11 +543,11 @@ export function HomePage({
                       />
                     </div>
 
-                    <div className="space-y-1 text-center lg:text-left">
-                      <p className="text-xs font-semibold text-[var(--app-accent-text)]">
+                    <div className="min-w-0 flex-1 space-y-1 text-left">
+                      <p className="text-[11px] sm:text-xs font-semibold text-[var(--app-accent-text)]">
                         Office of the Vice-Chancellor
                       </p>
-                      <h3 className="font-serif text-xl font-semibold text-[var(--app-text)] leading-snug">
+                      <h3 className="font-serif text-lg sm:text-xl font-semibold text-[var(--app-text)] leading-snug">
                         {currentVc.name}
                       </h3>
                       <p className="text-xs font-medium text-[var(--app-text-muted)]">
@@ -557,7 +557,7 @@ export function HomePage({
                   </div>
 
                   <dl className="divide-y divide-[var(--app-border)] border-t border-[var(--app-border)] text-xs">
-                    <div className="py-2.5 flex items-baseline justify-between gap-3">
+                    <div className="py-2 sm:py-2.5 flex items-baseline justify-between gap-3">
                       <dt className="text-[var(--app-text-faint)] font-medium shrink-0">
                         Tenure
                       </dt>
@@ -566,7 +566,7 @@ export function HomePage({
                       </dd>
                     </div>
                     {currentVc.email && (
-                      <div className="py-2.5 flex flex-col gap-0.5">
+                      <div className="py-2 sm:py-2.5 flex flex-col gap-0.5">
                         <dt className="text-[var(--app-text-faint)] font-medium">
                           Official Email
                         </dt>
@@ -578,7 +578,7 @@ export function HomePage({
                       </div>
                     )}
                     {currentVc.phone && (
-                      <div className="py-2.5 flex items-baseline justify-between gap-3">
+                      <div className="py-2 sm:py-2.5 flex items-baseline justify-between gap-3">
                         <dt className="text-[var(--app-text-faint)] font-medium shrink-0">
                           Telephone
                         </dt>
@@ -592,10 +592,10 @@ export function HomePage({
                         </dd>
                       </div>
                     )}
-                    <div className="pt-3">
+                    <div className="pt-2.5 sm:pt-3">
                       <Link
                         href="/administration/vc-office"
-                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--app-accent-text)] hover:underline whitespace-nowrap"
+                        className="min-h-[38px] inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--app-accent-text)] hover:underline whitespace-nowrap"
                       >
                         <span>Visit Vice-Chancellor Office</span>
                         <ArrowRight className="w-3.5 h-3.5" />
@@ -1375,7 +1375,7 @@ export function HomePage({
           ) : (
             <div
               key={`events-grid-${eventCategory}`}
-              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5"
+              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5"
             >
               {(() => {
                 const categoryCounts: Record<string, number> = {};
@@ -1385,6 +1385,7 @@ export function HomePage({
                   const eventTheme = getAlternatingEventCardTheme(item.category, occIdx);
                   const ytId = item.mediaType === 'video' ? parseYouTubeVideoId(item.mediaUrl) : null;
                   const thumbUrl = ytId ? getYouTubeThumbnailUrl(ytId) : item.mediaUrl;
+                  const isMobileLead = idx === 0;
                   return (
                     <MotionCard
                       key={item.id}
@@ -1398,9 +1399,17 @@ export function HomePage({
                           setActiveMedia(item);
                         }
                       }}
-                      className={`text-left rounded-xl border ${eventTheme.cardClass} transition-colors group cursor-pointer flex flex-col overflow-hidden`}
+                      className={`text-left rounded-xl border ${eventTheme.cardClass} transition-all active:scale-[0.99] group cursor-pointer flex overflow-hidden ${
+                        isMobileLead ? 'flex-col' : 'flex-row sm:flex-col items-stretch'
+                      }`}
                     >
-                      <div className="relative w-full overflow-hidden bg-slate-900 aspect-[4/3]">
+                      <div
+                        className={`relative overflow-hidden bg-slate-900 ${
+                          isMobileLead
+                            ? 'w-full aspect-[16/9] sm:aspect-[4/3]'
+                            : 'w-[110px] min-[400px]:w-[128px] shrink-0 aspect-[4/3] sm:w-full sm:aspect-[4/3]'
+                        }`}
+                      >
                         <ResilientImage
                           src={thumbUrl}
                           alt={item.title}
@@ -1412,27 +1421,47 @@ export function HomePage({
                           target={{ kind: 'gallery', item }}
                           label="Edit"
                           variant="overlay"
-                          className="absolute top-2.5 right-2.5 z-10"
+                          className="absolute top-2 right-2 sm:top-2.5 sm:right-2.5 z-10"
                         />
                         {item.mediaType === 'video' && (
                           <span className="absolute inset-0 flex items-center justify-center bg-slate-950/35 text-white pointer-events-none">
-                            <PlayCircle className="w-10 h-10 transition-transform duration-200 group-hover:scale-110" />
+                            <PlayCircle
+                              className={`${
+                                isMobileLead ? 'w-10 h-10' : 'w-8 h-8 sm:w-10 sm:h-10'
+                              } transition-transform duration-200 group-hover:scale-110`}
+                            />
                           </span>
                         )}
                       </div>
-                      <div className="p-4 sm:p-5 space-y-1.5 flex-1 flex flex-col">
+                      <div
+                        className={`min-w-0 flex-1 flex flex-col ${
+                          isMobileLead
+                            ? 'p-4 sm:p-5 space-y-1.5'
+                            : 'p-3 sm:p-5 justify-center sm:justify-start space-y-1 sm:space-y-1.5'
+                        }`}
+                      >
                         <p
-                          className={`font-mono text-[11px] tabular-nums font-semibold ${eventTheme.accentClass}`}
+                          className={`font-mono text-[10.5px] sm:text-[11px] tabular-nums font-semibold ${eventTheme.accentClass}`}
                         >
                           {item.category} · {item.eventDate}
                           {item.visibility === 'registered' && (
                             <span className="text-[var(--app-warning-text)] font-semibold"> · Members Only</span>
                           )}
                         </p>
-                        <h3 className="font-serif text-base font-semibold text-[var(--app-text)] group-hover:text-[var(--app-accent-text)] transition-colors text-left">
+                        <h3
+                          className={`font-serif font-semibold text-[var(--app-text)] group-hover:text-[var(--app-accent-text)] transition-colors text-left leading-snug ${
+                            isMobileLead
+                              ? 'text-base'
+                              : 'text-[14px] sm:text-base line-clamp-2 sm:line-clamp-none'
+                          }`}
+                        >
                           {item.title}
                         </h3>
-                        <p className="text-xs sm:text-[13px] text-[var(--app-text-muted)] leading-relaxed line-clamp-2 text-left">
+                        <p
+                          className={`text-xs sm:text-[13px] text-[var(--app-text-muted)] leading-relaxed line-clamp-2 text-left ${
+                            isMobileLead ? '' : 'hidden sm:block'
+                          }`}
+                        >
                           {item.description}
                         </p>
                       </div>
@@ -1514,14 +1543,17 @@ export function HomePage({
               onClick={() => setActiveMedia(null)}
             >
               <motion.div
-                initial={{ opacity: 0, y: 10, scale: 0.99 }}
+                initial={{ opacity: 0, y: 14, scale: 0.99 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: 6, scale: 0.99 }}
+                exit={{ opacity: 0, y: 8, scale: 0.99 }}
                 transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-                className="w-full max-w-2xl rounded-t-2xl sm:rounded-2xl bg-[var(--app-surface)] border border-[var(--app-border)] shadow-2xl max-h-[92dvh] overflow-y-auto"
+                className="w-full max-w-2xl rounded-t-3xl sm:rounded-2xl bg-[var(--app-surface)] border border-[var(--app-border)] shadow-2xl max-h-[92dvh] overflow-y-auto"
                 onClick={(e) => e.stopPropagation()}
               >
-                <div className="flex items-start justify-between gap-4 px-5 py-4 border-b border-[var(--app-border)] bg-[var(--app-surface-2)]">
+                <div className="sm:hidden flex justify-center pt-2.5 pb-1 bg-[var(--app-surface-2)]">
+                  <span aria-hidden="true" className="w-10 h-1 rounded-full bg-[var(--app-border-strong)]" />
+                </div>
+                <div className="flex items-start justify-between gap-4 px-4 sm:px-5 pt-2.5 pb-3.5 sm:py-4 border-b border-[var(--app-border)] bg-[var(--app-surface-2)]">
                   <div>
                     <p className="font-mono text-xs text-[var(--app-accent-text)] tabular-nums">
                       {activeMedia.category} ·{' '}
@@ -1529,7 +1561,7 @@ export function HomePage({
                       {activeMedia.eventDate}
                       {activeMedia.visibility === 'registered' ? ' · REGISTERED MEMBERS ONLY' : ''}
                     </p>
-                    <h3 className="font-serif text-xl font-medium text-[var(--app-text)] mt-0.5 text-left">
+                    <h3 className="font-serif text-lg sm:text-xl font-medium text-[var(--app-text)] mt-0.5 text-left">
                       {activeMedia.title}
                     </h3>
                   </div>
@@ -1537,12 +1569,12 @@ export function HomePage({
                     type="button"
                     onClick={() => setActiveMedia(null)}
                     aria-label="Close media modal"
-                    className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-lg text-[var(--app-text-muted)] hover:text-[var(--app-text)] hover:bg-[var(--app-surface-3)] transition-colors cursor-pointer shrink-0"
+                    className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-xl text-[var(--app-text-muted)] hover:text-[var(--app-text)] hover:bg-[var(--app-surface-3)] active:scale-95 transition-all cursor-pointer shrink-0"
                   >
                     <X className="w-5 h-5" />
                   </button>
                 </div>
-                <div className="p-5 space-y-4">
+                <div className="p-4 sm:p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:pb-5 space-y-4">
                   {activeYtId ? (
                     <iframe
                       src={getYouTubeEmbedUrl(activeYtId)}
@@ -1557,7 +1589,7 @@ export function HomePage({
                     <ResilientImage
                       src={activeMedia.mediaUrl}
                       alt={activeMedia.title}
-                      className="w-full aspect-video object-cover"
+                      className="w-full aspect-video object-cover rounded-xl"
                     />
                   )}
                   <p className="text-sm text-[var(--app-text-secondary)] leading-relaxed text-left">{activeMedia.description}</p>

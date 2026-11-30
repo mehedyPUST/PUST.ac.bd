@@ -212,7 +212,7 @@ export function DepartmentNavbar({
             <button
               type="button"
               onClick={() => onNavigate('/dashboard')}
-              className="min-h-[38px] sm:min-h-[36px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-[var(--app-header-from)] hover:bg-amber-50 shadow-xs transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              className="min-h-[40px] sm:min-h-[36px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl sm:rounded-lg text-xs font-semibold bg-white text-[var(--app-header-from)] hover:bg-amber-50 active:scale-95 shadow-xs transition-all cursor-pointer whitespace-nowrap shrink-0"
             >
               <GraduationCap className="w-3.5 h-3.5 shrink-0" />
               <span>{user ? 'Dashboard' : 'Sign In'}</span>
@@ -307,9 +307,9 @@ export function DepartmentNavbar({
           <nav
             id="dept-mobile-section-menu"
             aria-label="Department sections menu"
-            className="md:hidden border-t border-[var(--app-border)] bg-[var(--app-surface)] px-4 py-3 space-y-2 shadow-lg max-h-[70dvh] overflow-y-auto"
+            className="md:hidden border-t border-[var(--app-border)] bg-[var(--app-surface)]/95 backdrop-blur-md px-3.5 py-3 space-y-2.5 shadow-lg max-h-[70dvh] overflow-y-auto"
           >
-            <div className="grid grid-cols-1 gap-1">
+            <div className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-1.5">
               {DEPARTMENT_NAV_ITEMS.map((item) => {
                 const active = !isPersonPage && activeTab === item.id;
                 return (
@@ -318,13 +318,13 @@ export function DepartmentNavbar({
                     type="button"
                     aria-current={active ? 'page' : undefined}
                     onClick={() => handleTabSelect(item.id)}
-                    className={`w-full min-h-[44px] px-3 py-2 rounded-lg text-left text-xs font-semibold flex items-center justify-between transition-colors cursor-pointer ${
+                    className={`w-full min-h-[44px] px-3 py-2 rounded-xl text-left text-xs font-semibold flex items-center justify-between active:scale-[0.98] transition-all cursor-pointer ${
                       active
                         ? 'bg-[var(--app-accent-dim)] border border-[var(--app-accent-border)] text-[var(--app-accent-text)]'
-                        : 'border border-transparent text-[var(--app-text-secondary)] hover:bg-[var(--app-surface-2)] hover:text-[var(--app-text)]'
+                        : 'border border-[var(--app-border)]/70 bg-[var(--app-surface-2)]/50 text-[var(--app-text-secondary)] hover:bg-[var(--app-surface-2)] hover:text-[var(--app-text)]'
                     }`}
                   >
-                    <span>{item.label}</span>
+                    <span className="truncate">{item.label}</span>
                   </button>
                 );
               })}

@@ -54,7 +54,7 @@ export function NoticeBoardTable({
             <article
               key={`mobile-${notice.id}`}
               data-gsap-notice-row
-              className={`p-4 space-y-2.5 ${
+              className={`p-3.5 space-y-2 transition-colors active:bg-[var(--app-surface-2)]/70 ${
                 idx % 2 === 0
                   ? 'bg-[var(--app-surface)]'
                   : 'bg-[var(--app-surface-2)]/55'
@@ -104,7 +104,7 @@ export function NoticeBoardTable({
               <button
                 type="button"
                 onClick={() => onSelectNotice(notice)}
-                className="font-serif text-base font-semibold text-[var(--app-text)] hover:text-[var(--app-accent-text)] hover:underline underline-offset-4 leading-snug text-left cursor-pointer block w-full"
+                className="font-serif text-[15px] font-semibold text-[var(--app-text)] hover:text-[var(--app-accent-text)] hover:underline underline-offset-4 leading-snug text-left cursor-pointer block w-full"
               >
                 {notice.title}
               </button>
@@ -157,7 +157,7 @@ export function NoticeBoardTable({
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`Open attachment for ${notice.title}`}
-                      className="inline-flex items-center justify-center gap-1 px-3 min-h-[40px] rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface)] text-xs font-medium text-[var(--app-text-secondary)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-accent-text)] transition-colors"
+                      className="inline-flex items-center justify-center gap-1 px-3 min-h-[44px] rounded-xl border border-[var(--app-border-strong)] bg-[var(--app-surface)] text-xs font-medium text-[var(--app-text-secondary)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-accent-text)] active:scale-95 transition-all"
                     >
                       <FileDown className="w-3.5 h-3.5" />
                       <span>File</span>
@@ -167,7 +167,7 @@ export function NoticeBoardTable({
                 <button
                   type="button"
                   onClick={() => onSelectNotice(notice)}
-                  className="ml-auto inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-lg border border-[var(--app-accent-border)] bg-[var(--app-accent-dim)]/50 text-xs font-semibold text-[var(--app-accent-text)] hover:bg-[var(--app-accent)] hover:text-[var(--app-accent-ink)] hover:border-[var(--app-accent)] transition-colors cursor-pointer whitespace-nowrap"
+                  className="ml-auto inline-flex items-center gap-1.5 px-4 py-2 min-h-[44px] rounded-xl border border-[var(--app-accent-border)] bg-[var(--app-accent-dim)]/50 text-xs font-semibold text-[var(--app-accent-text)] hover:bg-[var(--app-accent)] hover:text-[var(--app-accent-ink)] hover:border-[var(--app-accent)] active:scale-95 transition-all cursor-pointer whitespace-nowrap"
                 >
                   <span>Read Circular</span>
                   <ArrowRight className="w-3.5 h-3.5" />
