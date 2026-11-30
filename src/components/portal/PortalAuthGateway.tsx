@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { ArrowLeft, Eye, EyeOff, KeyRound, Lock, ShieldCheck, UserCheck, UserPlus } from 'lucide-react';
 import { pustApi } from '../../lib/api';
 import type {
@@ -28,6 +28,9 @@ interface PortalAuthGatewayProps {
 
 type AuthMode = 'login' | 'register-student' | 'register-officer' | 'admin-bootstrap';
 
+const DASHBOARD_EYEBROW = 'Digital Campus Dashboard';
+const UNIVERSITY_HEADING = 'Pabna University of Science & Technology';
+
 const HALL_OPTIONS = [
   'July 06 Hall',
   'Male Hall-1',
@@ -47,10 +50,21 @@ export function PortalAuthGateway({
   onNavigateVerify,
   onBackToSite,
 }: PortalAuthGatewayProps) {
+  const [hasMounted, setHasMounted] = useState(false);
   const [mode, setMode] = useState<AuthMode>('login');
-  const [error, setError] = useState<string | null>(initialAuthError);
+  const [error, setError] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+
+  useEffect(() => {
+    setHasMounted(true);
+  }, []);
+
+  useEffect(() => {
+    if (initialAuthError) {
+      setError(initialAuthError);
+    }
+  }, [initialAuthError]);
 
   // Sign In
   const [email, setEmail] = useState('');
@@ -206,14 +220,16 @@ export function PortalAuthGateway({
     }
   }
 
-  const showAdminTab = !bootstrapStatus.adminConfigured || bootstrapStatus.envAdminActive;
+  const showAdminTab =
+    hasMounted && (!bootstrapStatus.adminConfigured || bootstrapStatus.envAdminActive);
 
-  const requestedTabLabel =
-    requestedTab === 'profile'
-      ? 'Member Profile'
-      : requestedTab
-      ? requestedTab.charAt(0).toUpperCase() + requestedTab.slice(1)
-      : null;
+  const requestedTabLabel = !hasMounted
+    ? null
+    : requestedTab === 'profile'
+    ? 'Member Profile'
+    : requestedTab
+    ? requestedTab.charAt(0).toUpperCase() + requestedTab.slice(1)
+    : null;
 
   return (
     <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 lg:py-12">
@@ -229,10 +245,10 @@ export function PortalAuthGateway({
               </div>
               <div>
                 <p className={`text-[11px] font-semibold tracking-wide ${PORTAL_ROLE.onDarkMuted}`}>
-                  Digital Campus Dashboard
+                  {DASHBOARD_EYEBROW}
                 </p>
                 <h1 className="font-serif text-xl sm:text-2xl font-medium text-white leading-tight">
-                  Pabna University of Science &amp; Technology
+                  {UNIVERSITY_HEADING}
                 </h1>
               </div>
             </div>

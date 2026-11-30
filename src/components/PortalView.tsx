@@ -7,7 +7,6 @@ import {
   BadgeCheck,
   Bell,
   ChevronLeft,
-  ChevronRight,
   Home,
   Landmark,
   LayoutGrid,
@@ -584,9 +583,14 @@ export function PortalView({
         }`}
       >
         {!collapsed && (
-          <p className="px-2.5 pb-1.5 text-[10.5px] font-semibold uppercase tracking-[0.06em] text-left text-[var(--app-text-faint)]">
+          <motion.p
+            initial={{ opacity: 0, x: -6 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.18, ease: 'easeOut' }}
+            className="px-2.5 pb-1.5 text-[10.5px] font-semibold uppercase tracking-[0.06em] text-left text-[var(--app-text-faint)] whitespace-nowrap"
+          >
             {title}
-          </p>
+          </motion.p>
         )}
         {items.map((tab) => {
           const Icon = tab.icon;
@@ -603,8 +607,8 @@ export function PortalView({
               disabled={isLocked}
               title={collapsed ? tab.label : undefined}
               onClick={() => selectTab(tab.id)}
-              className={`relative w-full flex items-center gap-2.5 rounded-lg text-[13px] transition-colors text-left ${
-                collapsed ? 'justify-center h-9 px-0' : 'min-h-[38px] px-2.5 py-1.5'
+              className={`relative w-full flex items-center rounded-lg text-[13px] transition-colors text-left ${
+                collapsed ? 'justify-center h-9 px-0' : 'gap-2.5 min-h-[38px] px-2.5 py-1.5'
               } ${
                 isActive
                   ? `${PORTAL_ROLE.navItemActive} border border-[var(--app-accent-border)] font-semibold cursor-pointer`
@@ -619,7 +623,16 @@ export function PortalView({
                 }`}
               />
               {!collapsed && (
-                <span className="min-w-0 flex-1 flex items-center justify-between gap-1.5">
+                <motion.span
+                  initial={{ opacity: 0, x: -6 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={
+                    shouldReduceMotion
+                      ? { duration: 0 }
+                      : { duration: 0.18, ease: [0.22, 1, 0.36, 1] }
+                  }
+                  className="min-w-0 flex-1 flex items-center justify-between gap-1.5"
+                >
                   <span className="truncate">{tab.label}</span>
                   {countBadge !== null && !isLocked && (
                     <span className="font-mono text-[11px] font-semibold tabular-nums text-[var(--app-highlight)] shrink-0">
@@ -632,7 +645,7 @@ export function PortalView({
                     </span>
                   )}
                   {isLocked && <Lock className="w-3 h-3 shrink-0" />}
-                </span>
+                </motion.span>
               )}
               {collapsed && countBadge !== null && !isLocked && (
                 <span
@@ -676,7 +689,12 @@ export function PortalView({
             {getInitials(user.name)}
           </span>
           {!collapsed && (
-            <div className="min-w-0 flex-1">
+            <motion.div
+              initial={{ opacity: 0, x: -6 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.18, ease: 'easeOut' }}
+              className="min-w-0 flex-1"
+            >
               <div className="flex items-center gap-1 min-w-0">
                 <p className={`text-[12.5px] font-semibold truncate text-left ${PORTAL_ROLE.heading}`}>
                   {user.name}
@@ -686,19 +704,25 @@ export function PortalView({
               <p className={`text-[11px] font-mono truncate text-left tabular-nums ${PORTAL_ROLE.secondary}`}>
                 {ROLE_LABELS[user.role]} · {user.academicId}
               </p>
-            </div>
+            </motion.div>
           )}
         </div>
 
         {!collapsed && roleContexts.length > 1 && (
-          <RoleSwitcherControl
-            variant="sidebar"
-            contexts={roleContexts}
-            activeKey={activeRoleKey}
-            switching={switchingRole}
-            disabled={mustChangePassword}
-            onSwitch={handleSwitchRole}
-          />
+          <motion.div
+            initial={{ opacity: 0, y: 4 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.18, ease: 'easeOut' }}
+          >
+            <RoleSwitcherControl
+              variant="sidebar"
+              contexts={roleContexts}
+              activeKey={activeRoleKey}
+              switching={switchingRole}
+              disabled={mustChangePassword}
+              onSwitch={handleSwitchRole}
+            />
+          </motion.div>
         )}
 
         {/* Theme Switcher */}
@@ -713,7 +737,13 @@ export function PortalView({
             <ActiveThemeIcon className="w-4 h-4 shrink-0" />
           </button>
         ) : (
-          <ThemeSwitcher variant="drawer" />
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.2, ease: 'easeOut' }}
+          >
+            <ThemeSwitcher variant="drawer" />
+          </motion.div>
         )}
 
         {/* Outlined Sign Out Control */}
@@ -738,26 +768,41 @@ export function PortalView({
       className={`portal-shell flex-1 w-full transition-colors ${PORTAL_ROLE.canvas}`}
     >
       <div className="min-h-screen w-full flex flex-col lg:flex-row items-stretch">
-        {/* Desktop Edge-to-Edge Sidebar Rail with Hover-Revealed Expand/Collapse Arrow */}
-        <div
-          className={`hidden lg:flex shrink-0 relative group/sidebar transition-[width] duration-200 lg:sticky lg:top-0 lg:self-start lg:h-dvh ${
-            sidebarCollapsed ? 'w-[68px]' : 'w-[250px]'
-          }`}
+        {/* Desktop Edge-to-Edge Sidebar Rail with Smooth Width Animation & Hover-Revealed Rotating Arrow */}
+        <motion.div
+          initial={false}
+          animate={{ width: sidebarCollapsed ? 68 : 250 }}
+          transition={
+            shouldReduceMotion
+              ? { duration: 0 }
+              : { duration: 0.26, ease: [0.22, 1, 0.36, 1] }
+          }
+          className="hidden lg:flex shrink-0 relative group/sidebar lg:sticky lg:top-0 lg:self-start lg:h-dvh"
         >
-          {/* Floating Edge Arrow — appears on sidebar hover or keyboard focus */}
-          <button
+          {/* Floating Edge Arrow — appears on sidebar hover or keyboard focus, rotates 180° */}
+          <motion.button
             type="button"
             onClick={() => setSidebarCollapsed((v) => !v)}
             aria-label={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+            aria-expanded={!sidebarCollapsed}
             title={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-            className="hidden lg:inline-flex items-center justify-center w-6 h-6 rounded-full border border-[var(--color-border-strong)] bg-[var(--color-surface-raised)] text-[var(--color-text-secondary)] hover:text-[var(--app-accent-text)] hover:border-[var(--app-accent-border)] shadow-sm absolute -right-3 top-6 z-30 opacity-0 pointer-events-none group-hover/sidebar:opacity-100 group-hover/sidebar:pointer-events-auto focus-visible:opacity-100 focus-visible:pointer-events-auto transition-all cursor-pointer"
+            whileHover={shouldReduceMotion ? undefined : { scale: 1.08 }}
+            whileTap={shouldReduceMotion ? undefined : { scale: 0.94 }}
+            className="hidden lg:inline-flex items-center justify-center w-6 h-6 rounded-full border border-[var(--color-border-strong)] bg-[var(--color-surface-raised)] text-[var(--color-text-secondary)] hover:text-[var(--app-accent-text)] hover:border-[var(--app-accent-border)] shadow-sm absolute -right-3 top-6 z-30 opacity-0 pointer-events-none group-hover/sidebar:opacity-100 group-hover/sidebar:pointer-events-auto focus-visible:opacity-100 focus-visible:pointer-events-auto transition-opacity duration-150 cursor-pointer"
           >
-            {sidebarCollapsed ? (
-              <ChevronRight className="w-3.5 h-3.5" />
-            ) : (
+            <motion.span
+              initial={false}
+              animate={{ rotate: sidebarCollapsed ? 180 : 0 }}
+              transition={
+                shouldReduceMotion
+                  ? { duration: 0 }
+                  : { type: 'spring', stiffness: 360, damping: 28 }
+              }
+              className="inline-flex items-center justify-center"
+            >
               <ChevronLeft className="w-3.5 h-3.5" />
-            )}
-          </button>
+            </motion.span>
+          </motion.button>
 
           <aside
             data-portal-grid="sidebar-links"
@@ -775,14 +820,19 @@ export function PortalView({
                 <PustCrest size={21} />
               </div>
               {!sidebarCollapsed && (
-                <div className="min-w-0">
+                <motion.div
+                  initial={{ opacity: 0, x: -6 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.18, ease: 'easeOut' }}
+                  className="min-w-0"
+                >
                   <p className={`text-[14px] font-bold tracking-tight leading-tight truncate text-left ${PORTAL_ROLE.heading}`}>
                     PUST
                   </p>
                   <p className="text-[11px] font-medium leading-tight truncate text-left text-[var(--app-accent-text)]">
                     Dashboard
                   </p>
-                </div>
+                </motion.div>
               )}
             </div>
 
@@ -810,7 +860,7 @@ export function PortalView({
 
             {renderSidebarFooter(sidebarCollapsed)}
           </aside>
-        </div>
+        </motion.div>
 
         {/* Mobile Portal Drawer */}
         <AnimatePresence>
@@ -837,11 +887,11 @@ export function PortalView({
                       <PustCrest size={21} />
                     </div>
                     <div className="min-w-0">
-                      <p className={`text-[13.5px] font-semibold tracking-tight truncate leading-tight ${PORTAL_ROLE.heading}`}>
-                        PUST Dashboard
+                      <p className={`text-[14px] font-bold tracking-tight truncate leading-tight ${PORTAL_ROLE.heading}`}>
+                        PUST
                       </p>
-                      <p className={`text-[11px] leading-tight ${PORTAL_ROLE.secondary}`}>
-                        Digital Workspace
+                      <p className="text-[11px] font-medium leading-tight text-[var(--app-accent-text)]">
+                        Dashboard
                       </p>
                     </div>
                   </div>
