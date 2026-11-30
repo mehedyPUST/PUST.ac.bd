@@ -181,7 +181,6 @@ export function PortalView({
 
   const shouldReduceMotion = useReducedMotion();
   const workspaceTopRef = useRef<HTMLElement>(null);
-  const workspaceMainScrollRef = useRef<HTMLDivElement>(null);
   const navRailRef = useRef<HTMLElement>(null);
   const mobileTabBarRef = useRef<HTMLDivElement>(null);
   const mobileTabBtnRefs = useRef<Partial<Record<PortalTab, HTMLButtonElement | null>>>({});
@@ -375,20 +374,12 @@ export function PortalView({
       const shouldScroll = options?.scrollToTop ?? true;
       if (shouldScroll) {
         const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-        const isDesktop = window.matchMedia('(min-width: 1024px)').matches;
-        if (isDesktop && workspaceMainScrollRef.current) {
-          workspaceMainScrollRef.current.scrollTo({
-            top: 0,
-            behavior: reduced ? 'auto' : 'smooth',
-          });
-        } else {
-          const rawTop = workspaceTopRef.current
-            ? workspaceTopRef.current.getBoundingClientRect().top + window.scrollY - 24
-            : 0;
-          const targetY = rawTop <= 40 ? 0 : rawTop;
-          if (Math.abs(window.scrollY - targetY) > 12 && window.scrollY > targetY) {
-            window.scrollTo({ top: targetY, behavior: reduced ? 'auto' : 'smooth' });
-          }
+        const rawTop = workspaceTopRef.current
+          ? workspaceTopRef.current.getBoundingClientRect().top + window.scrollY - 24
+          : 0;
+        const targetY = rawTop <= 40 ? 0 : rawTop;
+        if (Math.abs(window.scrollY - targetY) > 12 && window.scrollY > targetY) {
+          window.scrollTo({ top: targetY, behavior: reduced ? 'auto' : 'smooth' });
         }
       }
     },
@@ -807,47 +798,49 @@ export function PortalView({
   return (
     <section
       ref={workspaceTopRef}
-      className={`portal-shell flex-1 w-full transition-colors lg:h-dvh lg:overflow-hidden ${PORTAL_ROLE.canvas}`}
+      className={`portal-shell flex-1 w-full transition-colors ${PORTAL_ROLE.canvas}`}
     >
       <div
-        className={`min-h-dvh lg:h-full w-full p-0 lg:p-3 flex flex-col lg:grid lg:grid-rows-[60px_minmax(0,1fr)] lg:gap-3 transition-[grid-template-columns] duration-200 ease-out ${
+        className={`min-h-dvh w-full p-0 lg:px-3 lg:pb-3 lg:pt-0 flex flex-col lg:grid lg:grid-rows-[84px_minmax(0,1fr)] lg:gap-x-3 lg:gap-y-0 transition-[grid-template-columns] duration-200 ease-out ${
           sidebarCollapsed
             ? 'lg:grid-cols-[76px_minmax(0,1fr)]'
             : 'lg:grid-cols-[252px_minmax(0,1fr)]'
         }`}
       >
-        {/* GRID 1 (Desktop Top-Left): Floating Brand Cell */}
-        <div
-          data-portal-grid="user-dashboard"
-          className={`hidden lg:flex h-[60px] rounded-2xl items-center overflow-hidden ${PORTAL_ROLE.bentoCard} ${
-            sidebarCollapsed ? 'justify-center px-2' : 'gap-2.5 px-4'
-          }`}
-        >
+        {/* GRID 1 (Desktop Top-Left): Sticky Floating Brand Cell */}
+        <div className="hidden lg:block lg:sticky lg:top-0 lg:z-30 lg:self-start lg:py-3">
           <div
-            title={sidebarCollapsed ? 'PUST Dashboard' : undefined}
-            className="w-8 h-8 rounded-xl bg-[var(--color-surface-subtle)] border border-[var(--color-border-default)]/80 flex items-center justify-center shrink-0"
+            data-portal-grid="user-dashboard"
+            className={`flex h-[60px] rounded-2xl items-center overflow-hidden ${PORTAL_ROLE.bentoCard} ${
+              sidebarCollapsed ? 'justify-center px-2' : 'gap-2.5 px-4'
+            }`}
           >
-            <PustCrest size={21} />
-          </div>
-          {!sidebarCollapsed && (
-            <motion.div
-              initial={{ opacity: 0, x: -6 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.18, ease: 'easeOut' }}
-              className="min-w-0"
+            <div
+              title={sidebarCollapsed ? 'PUST Dashboard' : undefined}
+              className="w-8 h-8 rounded-xl bg-[var(--color-surface-subtle)] border border-[var(--color-border-default)]/80 flex items-center justify-center shrink-0"
             >
-              <p className={`text-[14px] font-bold tracking-tight leading-tight truncate text-left ${PORTAL_ROLE.heading}`}>
-                PUST
-              </p>
-              <p className="text-[11px] font-medium leading-tight truncate text-left text-[var(--app-accent-text)]">
-                Dashboard
-              </p>
-            </motion.div>
-          )}
+              <PustCrest size={21} />
+            </div>
+            {!sidebarCollapsed && (
+              <motion.div
+                initial={{ opacity: 0, x: -6 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.18, ease: 'easeOut' }}
+                className="min-w-0"
+              >
+                <p className={`text-[14px] font-bold tracking-tight leading-tight truncate text-left ${PORTAL_ROLE.heading}`}>
+                  PUST
+                </p>
+                <p className="text-[11px] font-medium leading-tight truncate text-left text-[var(--app-accent-text)]">
+                  Dashboard
+                </p>
+              </motion.div>
+            )}
+          </div>
         </div>
 
-        {/* GRID 2 (Top-Right): Floating Header Cell (Sticky bar on < lg) */}
-        <div className="sticky top-0 z-30 border-b border-[var(--color-border-default)] bg-[var(--color-surface-raised)]/95 backdrop-blur-md lg:static lg:z-auto lg:border-0 lg:bg-transparent lg:backdrop-blur-none">
+        {/* GRID 2 (Top-Right): Sticky Floating Header Cell */}
+        <div className="sticky top-0 z-30 min-w-0 border-b border-[var(--color-border-default)] bg-[var(--color-surface-raised)]/95 backdrop-blur-md lg:self-start lg:py-3 lg:border-0 lg:bg-[var(--app-bg)]/90 lg:backdrop-blur-md">
           <header
             data-portal-grid="university-name"
             className={`px-4 sm:px-5 min-h-[60px] lg:h-[60px] flex items-center justify-between gap-2.5 ${PORTAL_ROLE.bentoMain}`}
@@ -1059,8 +1052,8 @@ export function PortalView({
           </ScrollableFilterBar>
         </div>
 
-        {/* GRID 3 (Desktop Bottom-Left): Floating Sidebar Cell + Centered Vertical Seam Collapse Handle */}
-        <div className="hidden lg:flex relative group/sidebar min-h-0">
+        {/* GRID 3 (Desktop Bottom-Left): Sticky Floating Sidebar Cell + Centered Vertical Seam Collapse Handle */}
+        <div className="hidden lg:flex relative group/sidebar min-h-0 lg:sticky lg:top-[84px] lg:h-[calc(100dvh-96px)] lg:self-start lg:z-20">
           <motion.button
             type="button"
             onClick={() => setSidebarCollapsed((v) => !v)}
@@ -1181,11 +1174,10 @@ export function PortalView({
           )}
         </AnimatePresence>
 
-        {/* GRID 4 (Bottom-Right): Main Scrollable Workspace Cell */}
+        {/* GRID 4 (Bottom-Right): Main Workspace Cell */}
         <div
-          ref={workspaceMainScrollRef}
           data-portal-grid="main-contents"
-          className={`flex-1 min-h-0 min-w-0 flex flex-col lg:overflow-y-auto scrollbar-subtle ${PORTAL_ROLE.bentoMain}`}
+          className={`flex-1 min-h-0 min-w-0 flex flex-col lg:min-h-[calc(100dvh-96px)] ${PORTAL_ROLE.bentoMain}`}
         >
           <div className="w-full flex-1 flex flex-col p-4 sm:p-5 lg:p-6 space-y-3.5">
             {(logoutError || roleSwitchError) && (
