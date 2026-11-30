@@ -969,9 +969,9 @@ export function PustShell({
   );
 
   const skeletonBaseColor =
-    theme === 'dark' ? '#1E2836' : theme === 'basic' ? '#EDE4D8' : '#E2E8F0';
+    theme === 'dark' ? '#1E2836' : theme === 'basic' ? '#E4D3BE' : '#D5E2EE';
   const skeletonHighlightColor =
-    theme === 'dark' ? '#283242' : theme === 'basic' ? '#FFFEFB' : '#F8FAFC';
+    theme === 'dark' ? '#283242' : theme === 'basic' ? '#FFFFFF' : '#FFFFFF';
 
   const isPortalAuthenticated =
     (pathname === '/dashboard' || pathname === '/portal') && Boolean(user);

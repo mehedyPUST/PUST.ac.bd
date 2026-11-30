@@ -11,12 +11,12 @@ export const APP_THEMES: ReadonlyArray<{
   {
     id: 'basic',
     label: 'Basic',
-    description: 'Heritage oxblood, warm ivory, brass gold & archival ink',
+    description: 'Vivid heritage crimson, warm sandstone, saffron gold & crisp ink',
   },
   {
     id: 'standard',
     label: 'Standard',
-    description: 'Institutional emerald, crisp white, slate & soft mint canvas',
+    description: 'Vibrant institutional emerald, crisp white cards & mist-slate canvas',
   },
   {
     id: 'dark',
@@ -33,7 +33,7 @@ export function parseAppTheme(value: unknown): AppTheme {
 }
 
 export function getThemeMetaColor(theme: AppTheme): string {
-  if (theme === 'basic') return '#4A0D12';
+  if (theme === 'basic') return '#9E1123';
   if (theme === 'dark') return '#001E2B';
   return '#059669';
 }
