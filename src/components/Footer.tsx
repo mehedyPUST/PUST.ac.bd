@@ -10,7 +10,6 @@ import { MotionReveal } from './MotionPrimitives';
 import { usePust } from './PustContext';
 import { PustCrest } from './PustCrest';
 import { PwaInstallButton } from './PwaManager';
-import { ThemeSwitcher } from './ThemeSwitcher';
 
 interface FooterProps {
   onNavigate?: (route: AppRoute | string) => void;
@@ -74,14 +73,14 @@ export function Footer({ onNavigate }: FooterProps) {
     >
       {/* Minimalistic Mobile App Footer (< md) */}
       <div className="md:hidden px-4 py-5 space-y-4">
-        <div className="flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <PustCrest size={26} variant="light" className="shrink-0" />
+        <div className="flex items-start justify-between gap-3">
+          <div className="min-w-0 flex flex-col items-start gap-2">
+            <PustCrest size={44} variant="light" className="shrink-0" />
             <div className="min-w-0">
-              <p className="font-serif text-[13px] font-medium text-white leading-tight truncate">
+              <p className="font-serif text-[13px] font-medium text-white leading-snug">
                 Pabna University of Science and Technology
               </p>
-              <p className="text-[11px] text-zinc-300 leading-tight truncate">
+              <p className="mt-0.5 text-[11px] text-zinc-300 leading-tight">
                 {profile ? footerConfig.tagline : 'Rajapur, Pabna · Bangladesh'}
               </p>
             </div>
@@ -191,17 +190,15 @@ export function Footer({ onNavigate }: FooterProps) {
         >
           {/* About PUST */}
           <div className="col-span-2 lg:col-span-4 space-y-3">
-            <div className="flex items-center gap-3">
-              <span className="shrink-0 rounded-lg border border-white/15 bg-white/[0.06] p-1.5 flex items-center justify-center">
-                <PustCrest size={38} variant="light" className="shrink-0" />
-              </span>
-              <div>
+            <div className="flex flex-col items-start gap-3">
+              <PustCrest size={64} variant="light" className="shrink-0" />
+              <div className="max-w-[22rem]">
                 {profile && (
                   <p className="text-xs font-semibold uppercase tracking-widest text-amber-300">
                     {footerConfig.tagline}
                   </p>
                 )}
-                <h2 className="font-serif text-fluid-h3 font-medium text-white">
+                <h2 className="font-serif text-fluid-h3 font-medium text-white leading-snug">
                   Pabna University of Science and Technology
                 </h2>
               </div>
@@ -362,7 +359,6 @@ export function Footer({ onNavigate }: FooterProps) {
                   First Convocation: {profile.convocationDate} · Rajapur Campus
                 </p>
               )}
-              <ThemeSwitcher variant="footer" />
             </div>
           </div>
         </div>

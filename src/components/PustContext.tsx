@@ -1017,6 +1017,17 @@ export function PustShell({
                   onToggleEditMode={toggleEditMode}
                   onOpenEditModal={openEditModal}
                   onOpenCmsDirectory={openCmsDirectory}
+                  onSignOut={async () => {
+                    try {
+                      await pustApi.logout();
+                    } catch {
+                      // Still clear local session if the request fails
+                    }
+                    setUser(null);
+                    if (typeof window !== 'undefined') {
+                      window.sessionStorage.removeItem(ADMIN_EDIT_MODE_STORAGE_KEY);
+                    }
+                  }}
                   onNavigate={navigateTo}
                 />
               ))}

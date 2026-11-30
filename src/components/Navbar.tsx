@@ -18,6 +18,7 @@ import {
   Landmark,
   LayoutGrid,
   Library,
+  LogOut,
   Megaphone,
   Menu,
   Microscope,
@@ -54,6 +55,7 @@ interface NavbarProps {
   onToggleEditMode?: () => void;
   onOpenEditModal?: (target: EditModalTarget) => void;
   onOpenCmsDirectory?: () => void;
+  onSignOut?: () => void;
   onNavigate: (route: AppRoute | string) => void;
 }
 
@@ -489,6 +491,7 @@ export function Navbar({
   onToggleEditMode,
   onOpenEditModal,
   onOpenCmsDirectory,
+  onSignOut,
   onNavigate,
 }: NavbarProps) {
   const pathname = usePathname() || '/';
@@ -667,9 +670,32 @@ export function Navbar({
                   </button>
                 )}
 
+                {/* Theme toggle — left of search */}
+                <div className="hidden sm:block">
+                  <ThemeSwitcher variant="header" />
+                </div>
+
                 <div className="hidden sm:block">
                   <GlobalSearchBar variant="desktop" />
                 </div>
+
+                {/* Sign out — right of search */}
+                {user && onSignOut && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setHoveredGroup(null);
+                      setMobileMenuOpen(false);
+                      onSignOut();
+                    }}
+                    title="Sign out"
+                    aria-label="Sign out"
+                    className="hidden sm:inline-flex min-h-[34px] items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-white/20 bg-black/20 text-white/95 hover:bg-white/15 hover:border-white/35 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  >
+                    <LogOut className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} />
+                    <span className="hidden md:inline">Sign out</span>
+                  </button>
+                )}
 
                 {/* Mobile Admin Mode Toggle Switch */}
                 {user?.role === 'admin' && onToggleEditMode && (
@@ -1638,7 +1664,7 @@ export function Navbar({
                 </Link>
               </nav>
 
-              {/* Desktop Admin Mode Toggle Switch & Portal Action */}
+              {/* Desktop Admin Mode Toggle, Portal & Sign Out */}
               <div className="flex items-center gap-2 shrink-0">
                 {user?.role === 'admin' && onToggleEditMode && (
                   <AdminModeSwitch
@@ -1662,6 +1688,7 @@ export function Navbar({
                     ? `${user.name.split(' ')[0]} · Portal`
                     : 'Portal'}
                 </Link>
+
               </div>
             </div>
           </div>
@@ -2214,6 +2241,20 @@ export function Navbar({
                     )}
                   </div>
                 )}
+                {user && onSignOut && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      onSignOut();
+                    }}
+                    className="w-full min-h-[40px] inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold border border-[var(--app-border-strong)] bg-[var(--app-surface)] text-[var(--app-text-secondary)] hover:text-[var(--app-danger-text)] hover:border-[var(--app-danger-border)] hover:bg-[var(--app-danger-bg)] transition-colors cursor-pointer"
+                  >
+                    <LogOut className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} />
+                    <span>Sign out{user.name ? ` · ${user.name.split(' ')[0]}` : ''}</span>
+                  </button>
+                )}
+
                 <Link
                   href={route === '/portal' ? '/' : '/portal'}
                   onClick={() => setMobileMenuOpen(false)}
