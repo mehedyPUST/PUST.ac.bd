@@ -550,12 +550,25 @@ export function PortalView({
   const primaryGroupTabs = portalTabs.filter((t) => PRIMARY_GROUP_TABS.has(t.id));
   const secondaryGroupTabs = portalTabs.filter((t) => !PRIMARY_GROUP_TABS.has(t.id));
 
-  function renderNavGroup(title: string, items: PortalTabItem[], collapsed: boolean) {
+  function renderNavGroup(
+    title: string,
+    items: PortalTabItem[],
+    collapsed: boolean,
+    isSecondary = false
+  ) {
     if (items.length === 0) return null;
     return (
-      <div className="space-y-1">
+      <div
+        className={`space-y-0.5 ${
+          isSecondary
+            ? collapsed
+              ? 'pt-2.5 border-t border-[var(--color-border-default)]/80'
+              : 'pt-3 border-t border-[var(--color-border-default)]/80'
+            : ''
+        }`}
+      >
         {!collapsed && (
-          <p className={`px-2.5 pt-1 pb-0.5 text-[11px] font-semibold text-left opacity-75 ${PORTAL_ROLE.secondary}`}>
+          <p className="px-2.5 pb-1 text-[11px] font-medium text-left text-[var(--app-text-faint)]">
             {title}
           </p>
         )}
@@ -592,7 +605,9 @@ export function PortalView({
                 <span className="min-w-0 flex-1 flex items-center justify-between gap-1.5">
                   <span className="truncate">{tab.label}</span>
                   {tab.sourceBadge && !isLocked && (
-                    <span className={`shrink-0 rounded px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide ${PORTAL_ROLE.badgeWarning}`}>
+                    <span
+                      className={`shrink-0 rounded-md px-1.5 py-0.5 text-[10px] font-medium ${PORTAL_ROLE.badgeWarning}`}
+                    >
                       {tab.sourceBadge}
                     </span>
                   )}
@@ -616,24 +631,22 @@ export function PortalView({
 
     return (
       <div
-        className={`shrink-0 border-t border-[var(--color-border-default)] bg-[var(--color-surface-subtle)]/55 space-y-2.5 ${
-          collapsed ? 'p-2' : 'p-3'
+        className={`shrink-0 border-t border-[var(--color-border-default)] bg-transparent ${
+          collapsed ? 'p-2 space-y-2' : 'p-3 space-y-3'
         }`}
       >
         {/* User Identity Row */}
         <div className={`flex items-center gap-2.5 ${collapsed ? 'justify-center' : 'px-0.5'}`}>
           <span
             title={`${user.name} (${ROLE_LABELS[user.role]})`}
-            className={`rounded-full font-bold flex items-center justify-center shrink-0 ${PORTAL_ROLE.badgeHonor} ${
-              collapsed ? 'w-8 h-8 text-[11px]' : 'w-8 h-8 text-xs'
-            }`}
+            className="w-8 h-8 rounded-lg bg-[var(--app-accent-dim)] text-[var(--app-accent-text)] font-semibold text-xs flex items-center justify-center shrink-0"
           >
             {getInitials(user.name)}
           </span>
           {!collapsed && (
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-1 min-w-0">
-                <p className={`text-xs font-bold truncate text-left ${PORTAL_ROLE.heading}`}>
+                <p className={`text-[12.5px] font-semibold truncate text-left ${PORTAL_ROLE.heading}`}>
                   {user.name}
                 </p>
                 <BadgeCheck className={`w-3.5 h-3.5 shrink-0 ${PORTAL_ROLE.iconBrand}`} />
@@ -663,7 +676,7 @@ export function PortalView({
             title={`Theme: ${currentThemeMeta.label} (click for ${nextTheme.label})`}
             aria-label={`Current theme ${currentThemeMeta.label}, switch to ${nextTheme.label}`}
             onClick={() => setTheme(nextTheme.id)}
-            className={`w-full h-9 rounded-lg flex items-center justify-center cursor-pointer ${PORTAL_ROLE.chromeBtn}`}
+            className="w-full h-9 rounded-lg flex items-center justify-center text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-surface-subtle)] border border-[var(--color-border-default)] transition-colors cursor-pointer"
           >
             <ActiveThemeIcon className="w-4 h-4 shrink-0" />
           </button>
@@ -672,17 +685,19 @@ export function PortalView({
         )}
 
         {/* Sign Out */}
-        <button
-          type="button"
-          title={collapsed ? 'Sign Out' : undefined}
-          onClick={handleLogout}
-          className={`w-full min-h-[36px] rounded-lg flex items-center justify-center gap-2 text-xs font-semibold cursor-pointer whitespace-nowrap border border-[var(--app-danger-border)]/80 bg-[var(--app-danger-bg)]/70 text-[var(--app-danger-text)] hover:bg-[var(--app-danger-bg)] hover:border-[var(--app-danger-border)] transition-colors ${
-            collapsed ? 'px-0 h-9' : 'px-3 py-1.5'
-          }`}
-        >
-          <LogOut className="w-3.5 h-3.5 shrink-0" />
-          {!collapsed && <span>Sign Out</span>}
-        </button>
+        <div className={collapsed ? '' : 'pt-1 border-t border-[var(--color-border-default)]/70'}>
+          <button
+            type="button"
+            title={collapsed ? 'Sign Out' : undefined}
+            onClick={handleLogout}
+            className={`w-full h-9 rounded-lg flex items-center gap-2 text-xs font-medium text-[var(--color-text-secondary)] hover:text-[var(--app-danger-text)] hover:bg-[var(--app-danger-bg)]/80 transition-colors cursor-pointer whitespace-nowrap ${
+              collapsed ? 'justify-center px-0' : 'px-2.5'
+            }`}
+          >
+            <LogOut className="w-4 h-4 shrink-0" />
+            {!collapsed && <span>Sign Out</span>}
+          </button>
+        </div>
       </div>
     );
   }
@@ -696,7 +711,7 @@ export function PortalView({
         {/* Unified Desktop Sidebar Rail */}
         <div
           className={`hidden lg:flex shrink-0 transition-[width] duration-200 lg:sticky lg:top-2.5 lg:self-start lg:h-[calc(100dvh-1.25rem)] ${
-            sidebarCollapsed ? 'w-[64px]' : 'w-[256px]'
+            sidebarCollapsed ? 'w-[64px]' : 'w-[252px]'
           }`}
         >
           <aside
@@ -707,21 +722,21 @@ export function PortalView({
             {/* Unified Sidebar Header + Integrated Collapse Control */}
             <div
               data-portal-grid="user-dashboard"
-              className={`min-h-[58px] shrink-0 border-b border-[var(--color-border-default)] bg-[var(--color-surface-subtle)]/45 flex items-center ${
+              className={`min-h-[56px] shrink-0 border-b border-[var(--color-border-default)] flex items-center ${
                 sidebarCollapsed ? 'justify-center px-2' : 'justify-between gap-2 px-3'
               }`}
             >
               {!sidebarCollapsed && (
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="w-8 h-8 rounded-lg bg-[var(--app-chip-primary-bg)] border border-[var(--app-chip-primary-border)] flex items-center justify-center shrink-0">
-                    <PustCrest size={22} />
+                  <div className="w-8 h-8 rounded-lg bg-[var(--color-surface-subtle)] border border-[var(--color-border-default)]/80 flex items-center justify-center shrink-0">
+                    <PustCrest size={21} />
                   </div>
                   <div className="min-w-0">
-                    <p className={`text-sm font-bold leading-tight truncate text-left ${PORTAL_ROLE.heading}`}>
+                    <p className={`text-[13.5px] font-semibold tracking-tight leading-tight truncate text-left ${PORTAL_ROLE.heading}`}>
                       PUST Portal
                     </p>
-                    <p className={`text-[11px] font-medium leading-tight truncate text-left ${PORTAL_ROLE.secondary}`}>
-                      University Workspace
+                    <p className={`text-[11px] leading-tight truncate text-left ${PORTAL_ROLE.secondary}`}>
+                      Digital Workspace
                     </p>
                   </div>
                 </div>
@@ -732,7 +747,7 @@ export function PortalView({
                 onClick={() => setSidebarCollapsed((v) => !v)}
                 aria-label={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
                 title={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-                className={`w-8 h-8 rounded-lg inline-flex items-center justify-center shrink-0 cursor-pointer ${PORTAL_ROLE.chromeBtn}`}
+                className="w-8 h-8 rounded-lg inline-flex items-center justify-center shrink-0 text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-surface-subtle)] transition-colors cursor-pointer"
               >
                 {sidebarCollapsed ? (
                   <PanelLeftOpen className="w-4 h-4" />
@@ -746,11 +761,11 @@ export function PortalView({
               ref={navRailRef}
               aria-label="Campus portal workspace modules"
               className={`flex-1 min-h-0 overflow-y-auto no-scrollbar ${
-                sidebarCollapsed ? 'px-2 py-2.5 space-y-2' : 'px-2.5 py-3 space-y-4'
+                sidebarCollapsed ? 'px-2 py-2.5 space-y-2.5' : 'px-2.5 py-3 space-y-3'
               }`}
             >
-              {renderNavGroup('Academics & Services', primaryGroupTabs, sidebarCollapsed)}
-              {renderNavGroup('Governance & Account', secondaryGroupTabs, sidebarCollapsed)}
+              {renderNavGroup('Academics & Services', primaryGroupTabs, sidebarCollapsed, false)}
+              {renderNavGroup('Governance & Account', secondaryGroupTabs, sidebarCollapsed, true)}
             </nav>
 
             {renderSidebarFooter(sidebarCollapsed)}
@@ -776,17 +791,17 @@ export function PortalView({
                 aria-label="Mobile portal navigation"
                 className={`relative z-10 w-[280px] max-w-[85vw] h-full border-r flex flex-col shadow-xl ${PORTAL_ROLE.chrome}`}
               >
-                <div className="min-h-[58px] px-3.5 border-b border-[var(--color-border-default)] bg-[var(--color-surface-subtle)]/55 flex items-center justify-between gap-2 shrink-0">
+                <div className="min-h-[56px] px-3.5 border-b border-[var(--color-border-default)] flex items-center justify-between gap-2 shrink-0">
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <div className="w-8 h-8 rounded-lg bg-[var(--app-chip-primary-bg)] border border-[var(--app-chip-primary-border)] flex items-center justify-center shrink-0">
-                      <PustCrest size={22} />
+                    <div className="w-8 h-8 rounded-lg bg-[var(--color-surface-subtle)] border border-[var(--color-border-default)]/80 flex items-center justify-center shrink-0">
+                      <PustCrest size={21} />
                     </div>
                     <div className="min-w-0">
-                      <p className={`text-sm font-bold truncate leading-tight ${PORTAL_ROLE.heading}`}>
+                      <p className={`text-[13.5px] font-semibold tracking-tight truncate leading-tight ${PORTAL_ROLE.heading}`}>
                         PUST Portal
                       </p>
-                      <p className={`text-[11px] font-medium leading-tight ${PORTAL_ROLE.secondary}`}>
-                        University Workspace
+                      <p className={`text-[11px] leading-tight ${PORTAL_ROLE.secondary}`}>
+                        Digital Workspace
                       </p>
                     </div>
                   </div>
@@ -794,15 +809,15 @@ export function PortalView({
                     type="button"
                     onClick={() => setMobileMenuOpen(false)}
                     aria-label="Close portal menu"
-                    className={`w-9 h-9 inline-flex items-center justify-center rounded-lg cursor-pointer shrink-0 ${PORTAL_ROLE.chromeBtn}`}
+                    className="w-9 h-9 inline-flex items-center justify-center rounded-lg text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-surface-subtle)] transition-colors cursor-pointer shrink-0"
                   >
                     <X className="w-4 h-4" />
                   </button>
                 </div>
 
-                <nav className="flex-1 min-h-0 overflow-y-auto px-2.5 py-3 space-y-4">
-                  {renderNavGroup('Academics & Services', primaryGroupTabs, false)}
-                  {renderNavGroup('Governance & Account', secondaryGroupTabs, false)}
+                <nav className="flex-1 min-h-0 overflow-y-auto px-2.5 py-3 space-y-3">
+                  {renderNavGroup('Academics & Services', primaryGroupTabs, false, false)}
+                  {renderNavGroup('Governance & Account', secondaryGroupTabs, false, true)}
                 </nav>
 
                 {renderSidebarFooter(false)}

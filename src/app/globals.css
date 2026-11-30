@@ -1140,13 +1140,12 @@ html[data-theme="dark"] .portal-shell {
   color: var(--color-link-hover);
 }
 
-/* Navigation — light sidebar, soft mint active (dashboard pattern) */
+/* Navigation — quiet architectural sidebar with tonal active state */
 .portal-nav-item {
   color: var(--color-text-secondary);
-  border: 1px solid transparent;
-  border-radius: 0.75rem;
+  border-radius: 0.5rem;
   position: relative;
-  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+  transition: background-color 140ms ease, color 140ms ease;
 }
 
 .portal-nav-item:hover:not(:disabled) {
@@ -1155,25 +1154,24 @@ html[data-theme="dark"] .portal-shell {
 }
 
 .portal-nav-item-active {
-  background-color: var(--app-chip-primary-bg);
-  color: var(--app-chip-primary-fg);
-  border: 1px solid var(--app-chip-primary-border);
+  background-color: var(--app-accent-dim);
+  color: var(--app-accent-text);
+  border-radius: 0.5rem;
   box-shadow: none;
   font-weight: 600;
 }
 
 .portal-chrome-btn {
-  background-color: var(--color-surface-subtle);
+  background-color: var(--color-surface-raised);
   color: var(--color-text-primary);
   border: 1px solid var(--color-border-default);
-  border-radius: 0.55rem;
-  transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+  border-radius: 0.5rem;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
 }
 
 .portal-chrome-btn:hover:not(:disabled) {
-  background-color: var(--color-surface-tint);
-  border-color: var(--app-accent-border);
-  box-shadow: var(--portal-shadow-sm);
+  background-color: var(--color-surface-subtle);
+  border-color: var(--app-border-strong);
 }
 
 /* Button Roles — soft elevation, campus accent */

@@ -24,13 +24,18 @@ export function ThemeSwitcher({
   if (variant === 'drawer') {
     return (
       <div className={`space-y-1.5 ${className}`}>
-        <p className="px-0.5 text-[11px] font-medium text-[var(--app-text-muted)] text-left">
-          Appearance
-        </p>
+        <div className="flex items-center justify-between px-0.5">
+          <span className="text-[11px] font-medium text-[var(--app-text-faint)]">
+            Theme
+          </span>
+          <span className="text-[11px] font-medium text-[var(--app-text-muted)]">
+            {APP_THEMES.find((t) => t.id === theme)?.label}
+          </span>
+        </div>
         <div
           role="group"
           aria-label="Select application theme"
-          className="grid grid-cols-3 gap-1 p-1 rounded-lg border border-[var(--app-border)] bg-[var(--app-surface-2)]"
+          className="grid grid-cols-3 gap-0.5 p-0.5 rounded-lg bg-[var(--app-surface-2)]/90 border border-[var(--app-border)]/70"
         >
           {APP_THEMES.map((option) => {
             const Icon = getThemeIcon(option.id);
@@ -42,13 +47,17 @@ export function ThemeSwitcher({
                 aria-pressed={active}
                 title={option.description}
                 onClick={() => setTheme(option.id)}
-                className={`min-h-[34px] inline-flex items-center justify-center gap-1 px-1.5 py-1 rounded-md text-[11px] font-semibold transition-all whitespace-nowrap cursor-pointer ${
+                className={`min-h-[30px] inline-flex items-center justify-center gap-1 px-1.5 py-1 rounded-md text-[11px] transition-all whitespace-nowrap cursor-pointer ${
                   active
-                    ? 'bg-[var(--app-surface)] text-[var(--app-accent-text)] border border-[var(--app-border-strong)] shadow-2xs'
-                    : 'border border-transparent text-[var(--app-text-secondary)] hover:bg-[var(--app-surface)]/70 hover:text-[var(--app-text)]'
+                    ? 'bg-[var(--app-surface)] text-[var(--app-text)] font-semibold shadow-2xs'
+                    : 'text-[var(--app-text-muted)] font-medium hover:text-[var(--app-text)]'
                 }`}
               >
-                <Icon className="w-3.5 h-3.5 shrink-0" />
+                <Icon
+                  className={`w-3.5 h-3.5 shrink-0 ${
+                    active ? 'text-[var(--app-accent-text)]' : ''
+                  }`}
+                />
                 <span className="truncate">{option.label}</span>
               </button>
             );

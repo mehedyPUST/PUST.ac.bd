@@ -55,7 +55,7 @@ export function RoleSwitcherControl({
 
   if (variant === 'sidebar') {
     return (
-      <div ref={containerRef} className={`pt-2 border-t ${PORTAL_ROLE.dividerSubtle} space-y-1.5`}>
+      <div ref={containerRef} className="space-y-1.5">
         <button
           type="button"
           disabled={disabled || switching}
@@ -70,8 +70,8 @@ export function RoleSwitcherControl({
               <ArrowLeftRight className={`w-3.5 h-3.5 shrink-0 ${PORTAL_ROLE.iconBrand}`} />
             )}
             <span className="min-w-0">
-              <span className={`block text-[10px] font-mono uppercase tracking-wider text-left ${PORTAL_ROLE.secondary}`}>
-                Switch Role ({contexts.length})
+              <span className={`block text-[10.5px] font-medium leading-tight text-left ${PORTAL_ROLE.secondary}`}>
+                Active Role ({contexts.length})
               </span>
               <span className={`block text-xs font-semibold truncate text-left ${PORTAL_ROLE.heading}`}>
                 {active.title}
@@ -79,7 +79,7 @@ export function RoleSwitcherControl({
             </span>
           </span>
           <ChevronDown
-            className={`w-3.5 h-3.5 shrink-0 transition-transform ${PORTAL_ROLE.secondary} ${
+            className={`w-3.5 h-3.5 shrink-0 transition-transform duration-150 ${PORTAL_ROLE.secondary} ${
               open ? 'rotate-180' : ''
             }`}
           />
@@ -89,7 +89,7 @@ export function RoleSwitcherControl({
           <div
             role="listbox"
             aria-label="Available portal roles"
-            className={`rounded-md p-1 space-y-1 shadow-lg ${PORTAL_ROLE.modal}`}
+            className={`rounded-lg p-1 space-y-0.5 shadow-lg ${PORTAL_ROLE.modal}`}
           >
             {contexts.map((ctx) => {
               const isSelected = ctx.key === active.key;

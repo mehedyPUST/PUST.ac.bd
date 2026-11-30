@@ -1850,24 +1850,24 @@ export function Navbar({
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ type: 'spring', stiffness: 360, damping: 36, mass: 0.9 }}
-              className="fixed inset-y-0 right-0 z-[56] w-[min(82vw,320px)] h-dvh bg-[var(--app-surface)] border-l border-[var(--app-border)] shadow-2xl flex flex-col"
+              className="fixed inset-y-0 right-0 z-[56] w-[min(84vw,320px)] h-dvh bg-[var(--app-surface)] border-l border-[var(--app-border)] shadow-2xl flex flex-col"
             >
               {/* Drawer Institutional Header */}
-              <div className="shrink-0 bg-[var(--app-surface-2)]/70 px-4 py-3 border-b border-[var(--app-border)] flex items-center justify-between gap-2.5">
+              <div className="shrink-0 bg-[var(--app-surface)] px-4 py-3 border-b border-[var(--app-border)] flex items-center justify-between gap-2.5">
                 <Link
                   href="/"
                   onClick={() => setMobileMenuOpen(false)}
                   className="flex items-center gap-2.5 min-w-0 flex-1 text-left"
                 >
-                  <span className="w-7 h-7 shrink-0 rounded-lg bg-[var(--app-chip-primary-bg)] border border-[var(--app-chip-primary-border)] flex items-center justify-center">
-                    <PustCrest size={18} />
+                  <span className="w-8 h-8 shrink-0 rounded-lg bg-[var(--app-surface-2)]/70 border border-[var(--app-border)] flex items-center justify-center">
+                    <PustCrest size={20} />
                   </span>
                   <div className="min-w-0">
                     <p className="font-serif text-[12.5px] font-semibold leading-tight text-[var(--app-text)] truncate text-left">
                       Pabna University of Science and Technology
                     </p>
-                    <p className="text-[11px] font-medium text-[var(--app-text-muted)] leading-tight text-left">
-                      Campus Navigation
+                    <p className="text-[11px] text-[var(--app-text-faint)] leading-tight text-left">
+                      University Directory
                     </p>
                   </div>
                 </Link>
@@ -1875,14 +1875,14 @@ export function Navbar({
                   type="button"
                   onClick={() => setMobileMenuOpen(false)}
                   aria-label="Close navigation drawer"
-                  className="w-9 h-9 inline-flex items-center justify-center rounded-lg border border-[var(--app-border)] bg-[var(--app-surface)] text-[var(--app-text-muted)] hover:text-[var(--app-text)] hover:border-[var(--app-border-strong)] transition-colors shrink-0 cursor-pointer"
+                  className="w-9 h-9 inline-flex items-center justify-center rounded-lg text-[var(--app-text-muted)] hover:text-[var(--app-text)] hover:bg-[var(--app-surface-2)] transition-colors shrink-0 cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
               </div>
 
               {/* Drawer Search Strip */}
-              <div className="shrink-0 relative z-30 px-4 py-2.5 bg-[var(--app-surface)] border-b border-[var(--app-border)]">
+              <div className="shrink-0 relative z-30 px-3.5 py-2.5 bg-[var(--app-surface)] border-b border-[var(--app-border)]">
                 <GlobalSearchBar
                   variant="mobile"
                   onActionComplete={() => setMobileMenuOpen(false)}
@@ -1892,22 +1892,26 @@ export function Navbar({
               {/* Scrollable Navigation Sections */}
               <nav
                 aria-label="Mobile navigation"
-                className="relative z-10 flex-1 min-h-0 overflow-y-auto overscroll-contain px-3 py-3 space-y-1 text-[13.5px]"
+                className="relative z-10 flex-1 min-h-0 overflow-y-auto overscroll-contain px-3 py-3 space-y-0.5 text-[13.5px]"
               >
+                <p className="px-2.5 pb-1 text-[11px] font-medium text-[var(--app-text-faint)] text-left">
+                  Explore
+                </p>
+
                 {/* Home */}
                 <div>
                   <div
                     className={`flex items-center justify-between gap-1 rounded-lg transition-colors ${
                       route === '/'
-                        ? 'bg-[var(--app-chip-primary-bg)] text-[var(--app-chip-primary-fg)]'
-                        : 'hover:bg-[var(--app-surface-2)]'
+                        ? 'bg-[var(--app-accent-dim)] text-[var(--app-accent-text)]'
+                        : 'hover:bg-[var(--app-surface-2)]/80'
                     }`}
                   >
                     <button
                       type="button"
                       onClick={() => go('/')}
-                      className={`flex-1 min-h-[42px] text-left py-2 px-2.5 font-medium cursor-pointer ${
-                        route === '/' ? 'text-[var(--app-chip-primary-fg)] font-semibold' : 'text-[var(--app-text)]'
+                      className={`flex-1 min-h-[40px] text-left py-2 px-2.5 cursor-pointer ${
+                        route === '/' ? 'text-[var(--app-accent-text)] font-semibold' : 'text-[var(--app-text)] font-medium'
                       }`}
                     >
                       Home
@@ -1920,7 +1924,7 @@ export function Navbar({
                       className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center text-[var(--app-text-muted)] hover:text-[var(--app-accent-text)] cursor-pointer shrink-0"
                     >
                       <ChevronDown
-                        className={`w-4 h-4 transition-transform ${
+                        className={`w-4 h-4 transition-transform duration-150 ${
                           mobileExpanded === 'home' ? 'rotate-180' : ''
                         }`}
                       />
@@ -1933,7 +1937,7 @@ export function Navbar({
                           key={item.href}
                           href={item.href}
                           onClick={() => setMobileMenuOpen(false)}
-                          className="flex items-center min-h-[38px] w-full text-left py-1.5 px-2.5 text-[13px] leading-snug rounded-md text-[var(--app-text-secondary)] hover:text-[var(--app-accent-text)] hover:bg-[var(--app-surface-2)] transition-colors"
+                          className="flex items-center min-h-[38px] w-full text-left py-1.5 px-2.5 text-[13px] leading-snug rounded-md text-[var(--app-text-secondary)] hover:text-[var(--app-accent-text)] hover:bg-[var(--app-surface-2)]/80 transition-colors"
                         >
                           {item.fullLabel}
                         </Link>
@@ -1960,22 +1964,22 @@ export function Navbar({
                   const groupFullLabel = MOBILE_GROUP_FULL_LABELS[group.id] || group.label;
 
                   return (
-                    <div key={group.id} className="space-y-1">
+                    <div key={group.id} className="space-y-0.5">
                       <div>
                         <div
                           className={`flex items-center justify-between gap-1 rounded-lg transition-colors ${
                             isGroupActive
-                              ? 'bg-[var(--app-chip-primary-bg)] text-[var(--app-chip-primary-fg)]'
-                              : 'hover:bg-[var(--app-surface-2)]'
+                              ? 'bg-[var(--app-accent-dim)] text-[var(--app-accent-text)]'
+                              : 'hover:bg-[var(--app-surface-2)]/80'
                           }`}
                         >
                           <button
                             type="button"
                             onClick={() => go(group.defaultRoute)}
-                            className={`flex-1 min-h-[42px] text-left py-2 px-2.5 font-medium leading-snug cursor-pointer ${
+                            className={`flex-1 min-h-[40px] text-left py-2 px-2.5 leading-snug cursor-pointer ${
                               isGroupActive
-                                ? 'text-[var(--app-chip-primary-fg)] font-semibold'
-                                : 'text-[var(--app-text)]'
+                                ? 'text-[var(--app-accent-text)] font-semibold'
+                                : 'text-[var(--app-text)] font-medium'
                             }`}
                           >
                             {groupFullLabel}
@@ -1988,7 +1992,7 @@ export function Navbar({
                             className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center text-[var(--app-text-muted)] hover:text-[var(--app-accent-text)] cursor-pointer shrink-0"
                           >
                             <ChevronDown
-                              className={`w-4 h-4 transition-transform ${expanded ? 'rotate-180' : ''}`}
+                              className={`w-4 h-4 transition-transform duration-150 ${expanded ? 'rotate-180' : ''}`}
                             />
                           </button>
                         </div>
@@ -2002,7 +2006,7 @@ export function Navbar({
                                 className={`flex items-center min-h-[38px] w-full text-left py-1.5 px-2.5 text-[13px] leading-snug rounded-md cursor-pointer transition-colors ${
                                   pathname === '/academics'
                                     ? 'text-[var(--app-accent-text)] font-semibold bg-[var(--app-accent-dim)]'
-                                    : 'text-[var(--app-text-secondary)] hover:text-[var(--app-accent-text)] hover:bg-[var(--app-surface-2)]'
+                                    : 'text-[var(--app-text-secondary)] hover:text-[var(--app-accent-text)] hover:bg-[var(--app-surface-2)]/80'
                                 }`}
                               >
                                 {MOBILE_ROUTE_FULL_LABELS['/academics']}
@@ -2023,7 +2027,7 @@ export function Navbar({
                                   className={`flex items-center min-h-[38px] w-full text-left py-1.5 px-2.5 text-[13px] leading-snug rounded-md cursor-pointer transition-colors ${
                                     isItemActive
                                       ? 'text-[var(--app-accent-text)] font-semibold bg-[var(--app-accent-dim)]'
-                                      : 'text-[var(--app-text-secondary)] hover:text-[var(--app-accent-text)] hover:bg-[var(--app-surface-2)]'
+                                      : 'text-[var(--app-text-secondary)] hover:text-[var(--app-accent-text)] hover:bg-[var(--app-surface-2)]/80'
                                   }`}
                                 >
                                   {fullLabel}
@@ -2035,7 +2039,7 @@ export function Navbar({
                               <button
                                 type="button"
                                 onClick={() => setMobileExpanded('departments')}
-                                className="mt-1 flex items-center justify-between gap-2 min-h-[38px] w-full text-left py-1.5 px-2.5 text-[13px] font-semibold rounded-md bg-[var(--app-surface-2)] text-[var(--app-accent-text)] hover:bg-[var(--app-chip-primary-bg)] transition-colors cursor-pointer"
+                                className="mt-1 flex items-center justify-between gap-2 min-h-[38px] w-full text-left py-1.5 px-2.5 text-[13px] font-medium rounded-md text-[var(--app-accent-text)] hover:bg-[var(--app-accent-dim)]/70 transition-colors cursor-pointer"
                               >
                                 <span className="inline-flex items-center gap-2 min-w-0">
                                   <GraduationCap className="w-4 h-4 shrink-0 text-[var(--app-accent-text)]" />
@@ -2054,17 +2058,17 @@ export function Navbar({
                           <div
                             className={`flex items-center justify-between gap-1 rounded-lg transition-colors ${
                               pathname.startsWith('/academics/departments')
-                                ? 'bg-[var(--app-chip-primary-bg)] text-[var(--app-chip-primary-fg)]'
-                                : 'hover:bg-[var(--app-surface-2)]'
+                                ? 'bg-[var(--app-accent-dim)] text-[var(--app-accent-text)]'
+                                : 'hover:bg-[var(--app-surface-2)]/80'
                             }`}
                           >
                             <button
                               type="button"
                               onClick={() => go('/academics/departments')}
-                              className={`flex-1 min-h-[42px] text-left py-2 px-2.5 font-medium leading-snug cursor-pointer flex items-center justify-between gap-2 ${
+                              className={`flex-1 min-h-[40px] text-left py-2 px-2.5 leading-snug cursor-pointer flex items-center justify-between gap-2 ${
                                 pathname.startsWith('/academics/departments')
-                                  ? 'text-[var(--app-chip-primary-fg)] font-semibold'
-                                  : 'text-[var(--app-text)]'
+                                  ? 'text-[var(--app-accent-text)] font-semibold'
+                                  : 'text-[var(--app-text)] font-medium'
                               }`}
                             >
                               <span>Departments</span>
@@ -2084,7 +2088,7 @@ export function Navbar({
                               className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center text-[var(--app-text-muted)] hover:text-[var(--app-accent-text)] cursor-pointer shrink-0"
                             >
                               <ChevronDown
-                                className={`w-4 h-4 transition-transform ${
+                                className={`w-4 h-4 transition-transform duration-150 ${
                                   mobileExpanded === 'departments' ? 'rotate-180' : ''
                                 }`}
                               />
@@ -2112,7 +2116,7 @@ export function Navbar({
                                         className={`flex items-start justify-between gap-2 min-h-[38px] w-full text-left py-1.5 px-2.5 text-[13px] leading-snug rounded-md cursor-pointer transition-colors ${
                                           isDeptActive
                                             ? 'text-[var(--app-accent-text)] font-semibold bg-[var(--app-accent-dim)]'
-                                            : 'text-[var(--app-text-secondary)] hover:text-[var(--app-accent-text)] hover:bg-[var(--app-surface-2)]'
+                                            : 'text-[var(--app-text-secondary)] hover:text-[var(--app-accent-text)] hover:bg-[var(--app-surface-2)]/80'
                                         }`}
                                       >
                                         <span className="min-w-0 text-left">
@@ -2134,15 +2138,17 @@ export function Navbar({
                   );
                 })}
 
-                <div className="pt-2 mt-2 border-t border-[var(--app-border)] space-y-1">
-                  {/* Standalone Links */}
+                <div className="pt-3 mt-2 border-t border-[var(--app-border)] space-y-0.5">
+                  <p className="px-2.5 pb-1 text-[11px] font-medium text-[var(--app-text-faint)] text-left">
+                    Quick Access
+                  </p>
                   <button
                     type="button"
                     onClick={() => go('/verify')}
-                    className={`w-full min-h-[42px] text-left py-2 px-2.5 rounded-lg font-medium leading-snug cursor-pointer transition-colors ${
+                    className={`w-full min-h-[40px] text-left py-2 px-2.5 rounded-lg leading-snug cursor-pointer transition-colors ${
                       route === '/verify'
-                        ? 'bg-[var(--app-chip-primary-bg)] text-[var(--app-chip-primary-fg)] font-semibold'
-                        : 'text-[var(--app-text)] hover:bg-[var(--app-surface-2)]'
+                        ? 'bg-[var(--app-accent-dim)] text-[var(--app-accent-text)] font-semibold'
+                        : 'text-[var(--app-text)] font-medium hover:bg-[var(--app-surface-2)]/80'
                     }`}
                   >
                     Document Verification
@@ -2150,10 +2156,10 @@ export function Navbar({
                   <button
                     type="button"
                     onClick={() => go('/gallery')}
-                    className={`w-full min-h-[42px] text-left py-2 px-2.5 rounded-lg font-medium leading-snug cursor-pointer transition-colors ${
+                    className={`w-full min-h-[40px] text-left py-2 px-2.5 rounded-lg leading-snug cursor-pointer transition-colors ${
                       route === '/gallery'
-                        ? 'bg-[var(--app-chip-primary-bg)] text-[var(--app-chip-primary-fg)] font-semibold'
-                        : 'text-[var(--app-text)] hover:bg-[var(--app-surface-2)]'
+                        ? 'bg-[var(--app-accent-dim)] text-[var(--app-accent-text)] font-semibold'
+                        : 'text-[var(--app-text)] font-medium hover:bg-[var(--app-surface-2)]/80'
                     }`}
                   >
                     News &amp; Events Gallery
@@ -2162,7 +2168,7 @@ export function Navbar({
               </nav>
 
               {/* Drawer Pinned Footer Actions */}
-              <div className="shrink-0 px-4 py-3 bg-[var(--app-surface-2)]/65 border-t border-[var(--app-border)] space-y-2.5">
+              <div className="shrink-0 px-3.5 py-3 bg-[var(--app-surface)] border-t border-[var(--app-border)] space-y-2.5">
                 <ThemeSwitcher variant="drawer" />
                 {user?.role === 'admin' && (
                   <div className="flex items-center gap-2">
