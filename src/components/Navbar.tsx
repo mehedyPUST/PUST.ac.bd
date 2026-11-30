@@ -1656,8 +1656,8 @@ export function Navbar({
                   onClick={() => setHoveredGroup(null)}
                   className={`h-10 inline-flex items-center border-y-2 border-t-transparent transition-colors whitespace-nowrap shrink-0 ${
                     route === '/verify'
-                      ? 'border-b-pust-800 dark:border-b-emerald-400 text-pust-800 dark:text-emerald-300 font-semibold'
-                      : 'border-b-transparent hover:text-pust-900 dark:hover:text-emerald-300 hover:border-b-pust-200 dark:hover:border-b-emerald-800'
+                      ? 'border-b-[var(--app-accent-text)] text-[var(--app-accent-text)] font-semibold'
+                      : 'border-b-transparent hover:text-[var(--app-accent-text)] hover:border-b-[var(--app-accent-border)]'
                   }`}
                 >
                   Verify
@@ -1836,7 +1836,7 @@ export function Navbar({
                   <button
                     type="button"
                     onClick={onToggleEditMode}
-                    className="px-2.5 py-1 rounded-md bg-zinc-900 dark:bg-zinc-800 text-white font-semibold hover:bg-zinc-800 dark:hover:bg-zinc-700 border border-zinc-700 whitespace-nowrap shrink-0 cursor-pointer"
+                    className="px-2.5 py-1 rounded-md bg-slate-900 dark:bg-slate-800 text-white font-semibold hover:bg-slate-800 dark:hover:bg-slate-700 border border-slate-700 whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     Done Editing
                   </button>
@@ -1864,7 +1864,7 @@ export function Navbar({
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2 }}
               onClick={() => setMobileMenuOpen(false)}
-              className="fixed inset-0 z-[55] bg-zinc-950/65 backdrop-blur-[2px]"
+              className="fixed inset-0 z-[55] bg-slate-950/65 backdrop-blur-[2px]"
             />
 
             <motion.aside
@@ -2215,7 +2215,7 @@ export function Navbar({
                         <span
                           aria-hidden="true"
                           className={`relative inline-flex h-4 w-7 shrink-0 items-center rounded-full p-0.5 transition-colors ${
-                            editMode ? 'bg-zinc-950' : 'bg-[var(--app-surface-2)] border border-[var(--app-border-strong)]'
+                            editMode ? 'bg-slate-950' : 'bg-[var(--app-surface-2)] border border-[var(--app-border-strong)]'
                           }`}
                         >
                           <span

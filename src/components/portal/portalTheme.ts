@@ -2,6 +2,8 @@ export const PORTAL_ROLE = {
   // Surfaces & Chrome
   canvas: 'portal-canvas',
   chrome: 'portal-chrome',
+  bentoCard: 'portal-bento-card',
+  bentoMain: 'portal-bento-main',
   banner: 'portal-banner',
   heroCard: 'portal-hero-card',
   card: 'portal-card',

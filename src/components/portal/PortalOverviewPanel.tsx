@@ -64,14 +64,18 @@ interface PortalOverviewPanelProps {
 }
 
 const MODULE_TONE_CLASSES = [
-  'border-[var(--app-chip-gold-border)] bg-[var(--app-chip-gold-bg)]/35 hover:bg-[var(--app-chip-gold-bg)]/55',
-  'border-[var(--app-chip-violet-border)] bg-[var(--app-chip-violet-bg)]/35 hover:bg-[var(--app-chip-violet-bg)]/55',
-  'border-[var(--app-chip-emerald-border)] bg-[var(--app-chip-emerald-bg)]/35 hover:bg-[var(--app-chip-emerald-bg)]/55',
+  'portal-tone-amber',
+  'portal-tone-violet',
+  'portal-tone-emerald',
+  'portal-tone-blue',
+  'portal-tone-teal',
 ];
 
 const MODULE_ICON_CLASSES = [
   'portal-kpi-amber-icon',
   'portal-kpi-violet-icon',
+  'portal-kpi-brand-icon',
+  'portal-kpi-info-icon',
   'portal-kpi-brand-icon',
 ];
 
@@ -126,7 +130,7 @@ export function PortalOverviewPanel({
       {/* Band 1: Slim Outlined Workspace Banner Strip */}
       <section
         aria-label="Workspace summary banner"
-        className="rounded-xl border border-[var(--app-accent-border)] bg-[var(--app-surface)] px-5 py-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3.5 shadow-2xs"
+        className={`rounded-2xl border border-[var(--app-accent-border)]/85 px-5 py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3.5 ${PORTAL_ROLE.card}`}
       >
         <div className="min-w-0 space-y-1">
           <div className={`flex flex-wrap items-center gap-x-2 gap-y-1 text-xs ${PORTAL_ROLE.secondary}`}>
@@ -158,7 +162,7 @@ export function PortalOverviewPanel({
             <button
               type="button"
               onClick={onAddCoAdmin}
-              className={`h-9 inline-flex items-center gap-1.5 px-3.5 rounded-lg text-xs font-semibold cursor-pointer whitespace-nowrap shrink-0 ${PORTAL_ROLE.btnPrimary}`}
+              className={`h-9 inline-flex items-center gap-1.5 px-3.5 rounded-xl text-xs font-semibold cursor-pointer whitespace-nowrap shrink-0 ${PORTAL_ROLE.btnPrimary}`}
             >
               <ShieldPlus className="w-3.5 h-3.5" />
               <span>Add Co-Admin</span>
@@ -167,7 +171,7 @@ export function PortalOverviewPanel({
           <button
             type="button"
             onClick={onNavigateVerify}
-            className={`h-9 inline-flex items-center gap-1.5 px-3.5 rounded-lg text-xs font-semibold cursor-pointer whitespace-nowrap shrink-0 ${PORTAL_ROLE.chromeBtn}`}
+            className={`h-9 inline-flex items-center gap-1.5 px-3.5 rounded-xl text-xs font-semibold cursor-pointer whitespace-nowrap shrink-0 ${PORTAL_ROLE.chromeBtn}`}
           >
             <ShieldCheck className={`w-3.5 h-3.5 ${PORTAL_ROLE.iconMetric}`} />
             <span>Verify Documents</span>
@@ -177,7 +181,7 @@ export function PortalOverviewPanel({
 
       {/* Multi-Role Switcher Strip (shown only when user holds multiple appointments) */}
       {roleContexts.length > 1 && onSwitchRole && (
-        <div className={`rounded-xl px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 ${PORTAL_ROLE.card}`}>
+        <div className={`rounded-2xl px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 ${PORTAL_ROLE.card}`}>
           <div className={`flex items-center gap-2 text-xs font-semibold shrink-0 ${PORTAL_ROLE.heading}`}>
             <ArrowLeftRight className={`w-3.5 h-3.5 ${PORTAL_ROLE.iconHonor}`} />
             <span>Active Appointments ({roleContexts.length})</span>
@@ -196,7 +200,7 @@ export function PortalOverviewPanel({
                   type="button"
                   disabled={switchingRole || isActive}
                   onClick={() => onSwitchRole(ctx.key)}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
                     isActive
                       ? `${PORTAL_ROLE.rowSelected} border border-[var(--color-border-brand)] cursor-default`
                       : `${PORTAL_ROLE.btnNeutral} cursor-pointer`
@@ -552,10 +556,8 @@ export function PortalOverviewPanel({
         {/* Left Operational Card: Queue & Approvals */}
         <section
           aria-label="Workspace queues and status"
-          className={`rounded-xl p-5 flex flex-col justify-between gap-4 border shadow-2xs bg-[var(--app-surface)] ${
-            hasPendingQueue
-              ? 'border-[var(--app-chip-gold-border)]'
-              : 'border-[var(--app-border)]'
+          className={`rounded-2xl p-5 flex flex-col justify-between gap-4 ${PORTAL_ROLE.card} ${
+            hasPendingQueue ? 'border-[var(--app-chip-gold-border)]' : ''
           }`}
         >
           <div className="flex items-center justify-between gap-3">
@@ -590,7 +592,7 @@ export function PortalOverviewPanel({
               <button
                 type="button"
                 onClick={onReviewFacultyRequests}
-                className={`h-8.5 inline-flex items-center gap-1.5 px-3 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer ${PORTAL_ROLE.btnPrimary}`}
+                className={`h-9 inline-flex items-center gap-1.5 px-3.5 rounded-xl text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer ${PORTAL_ROLE.btnPrimary}`}
               >
                 <UserCheck className="w-3.5 h-3.5" />
                 <span>Review Queue</span>
@@ -613,7 +615,7 @@ export function PortalOverviewPanel({
               <button
                 type="button"
                 onClick={() => onSelectTab('profile')}
-                className={`h-8.5 inline-flex items-center gap-1.5 px-3 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer ${PORTAL_ROLE.btnPrimary}`}
+                className={`h-9 inline-flex items-center gap-1.5 px-3.5 rounded-xl text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer ${PORTAL_ROLE.btnPrimary}`}
               >
                 <span>{user.claimedFacultyMemberId ? 'Manage Profile' : 'Claim Profile'}</span>
               </button>
@@ -630,7 +632,7 @@ export function PortalOverviewPanel({
         {/* Right Operational Card: Clean Hairline List with Unboxed Right Status */}
         <section
           aria-label="Recent notices and portal records"
-          className="rounded-xl p-5 flex flex-col gap-3 border border-[var(--app-accent-border)]/75 bg-[var(--app-surface)] shadow-2xs"
+          className={`rounded-2xl p-5 flex flex-col gap-3 border-[var(--app-accent-border)]/75 ${PORTAL_ROLE.card}`}
         >
           <div className="flex flex-wrap items-center justify-between gap-2.5">
             <h2 className={`text-sm sm:text-base font-bold ${PORTAL_ROLE.heading}`}>
@@ -773,7 +775,7 @@ export function PortalOverviewPanel({
         {/* Left Bottom Card: Account Standing & Oversight */}
         <section
           aria-label="Account standing and profile summary"
-          className="rounded-xl p-5 flex flex-col justify-between gap-4 border border-[var(--app-accent-border)]/65 bg-[var(--app-surface)] shadow-2xs"
+          className={`rounded-2xl p-5 flex flex-col justify-between gap-4 border-[var(--app-accent-border)]/65 ${PORTAL_ROLE.card}`}
         >
           <div className="space-y-1.5">
             <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--app-accent-text)]">
@@ -808,7 +810,7 @@ export function PortalOverviewPanel({
             <button
               type="button"
               onClick={() => onSelectTab('profile')}
-              className={`h-8.5 inline-flex items-center gap-1.5 px-3 rounded-lg text-xs font-semibold cursor-pointer ${PORTAL_ROLE.chromeBtn}`}
+              className={`h-9 inline-flex items-center gap-1.5 px-3.5 rounded-xl text-xs font-semibold cursor-pointer ${PORTAL_ROLE.chromeBtn}`}
             >
               <span>Open My Profile</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -819,7 +821,7 @@ export function PortalOverviewPanel({
         {/* Right Bottom Card: 3-Column Tinted Quick Workflow Launchers */}
         <section
           aria-label="Quick workflow launchers"
-          className="rounded-xl p-5 flex flex-col justify-between gap-3.5 border border-[var(--app-border)] bg-[var(--app-surface)] shadow-2xs"
+          className={`rounded-2xl p-5 flex flex-col justify-between gap-3.5 ${PORTAL_ROLE.card}`}
         >
           <div className="flex items-center justify-between gap-2">
             <h2 className={`text-sm sm:text-base font-bold ${PORTAL_ROLE.heading}`}>
@@ -840,14 +842,14 @@ export function PortalOverviewPanel({
                   key={mod.id}
                   type="button"
                   onClick={() => onSelectTab(mod.id)}
-                  className={`group rounded-xl border p-3 text-left transition-colors cursor-pointer flex flex-col justify-between gap-2.5 ${toneClass}`}
+                  className={`group rounded-xl border p-3 text-left transition-all cursor-pointer flex flex-col justify-between gap-2.5 ${toneClass}`}
                 >
                   <div className="flex items-start justify-between gap-2">
                     <p className={`text-xs font-bold leading-snug line-clamp-2 ${PORTAL_ROLE.heading}`}>
                       {mod.label}
                     </p>
                     <span
-                      className={`w-7 h-7 rounded-md flex items-center justify-center shrink-0 ${iconToneClass}`}
+                      className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${iconToneClass}`}
                     >
                       <Icon className="w-3.5 h-3.5" />
                     </span>

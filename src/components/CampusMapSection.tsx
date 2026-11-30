@@ -43,7 +43,7 @@ export function CampusMapSection() {
           gridLabelClass: 'fill-stone-400',
           lawnFill: '#DDF0E3',
           lawnStroke: '#6A9978',
-          lawnPath: '#F4F4F5',
+          lawnPath: '#FBF7F0',
           lawnLabelClass: 'fill-emerald-950',
           lakeFill: '#CFE3F0',
           lakeStroke: '#4B7B99',
@@ -88,12 +88,12 @@ export function CampusMapSection() {
           courtyardFill: '#121820',
         }
       : {
-          paperBg: '#FAFAFA',
-          gridLine: '#E4E4E7',
-          perimeterFill: '#F4F4F5',
-          perimeterStroke: '#A1A1AA',
-          perimeterDash: '#D4D4D8',
-          gridLabelClass: 'fill-zinc-400',
+          paperBg: '#F8FAFC',
+          gridLine: '#E2E8F0',
+          perimeterFill: '#F1F5F9',
+          perimeterStroke: '#94A3B8',
+          perimeterDash: '#CBD5E1',
+          gridLabelClass: 'fill-slate-400',
           lawnFill: '#D1FAE5',
           lawnStroke: '#059669',
           lawnPath: '#FFFFFF',
@@ -102,16 +102,16 @@ export function CampusMapSection() {
           lakeStroke: '#3B82F6',
           lakeLabelClass: 'fill-slate-800',
           canopyFill: '#A7F3D0',
-          activeFill: '#006046',
+          activeFill: '#059669',
           activeStroke: '#064E3B',
-          buildingFill: '#F4F4F5',
-          buildingShadow: '#E4E4E7',
-          buildingStroke: '#71717A',
-          highwayFill: '#27272A',
-          gateFill: '#006046',
-          roadOuter: '#E4E4E7',
+          buildingFill: '#F1F5F9',
+          buildingShadow: '#E2E8F0',
+          buildingStroke: '#64748B',
+          highwayFill: '#0F172A',
+          gateFill: '#059669',
+          roadOuter: '#E2E8F0',
           roadInner: '#FFFFFF',
-          courtyardFill: '#FAFAFA',
+          courtyardFill: '#F8FAFC',
         };
   const { campusMapMeta, campusBuildings } = resolveUniversityContent(profile);
   const [selectedZone, setSelectedZone] = useState<CampusZone>('All');
@@ -616,7 +616,7 @@ export function CampusMapSection() {
                 <text
                   x="48"
                   y="466"
-                  className="fill-zinc-300 font-mono text-[10px] tracking-wider"
+                  className="fill-slate-300 font-mono text-[10px] tracking-wider"
                 >
                   DHAKA–PABNA HIGHWAY (N6) · RAJAPUR
                 </text>

@@ -76,7 +76,7 @@ export function ShareProfileModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/60 backdrop-blur-[2px] p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 backdrop-blur-[2px] p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="share-profile-title"
@@ -117,7 +117,7 @@ export function ShareProfileModal({
               <>
                 <div
                   ref={qrContainerRef}
-                  className="p-3 rounded-xl bg-white border border-zinc-200 shadow-xs"
+                  className="p-3 rounded-xl bg-white border border-slate-200 shadow-xs"
                 >
                   <QRCodeSVG
                     value={fullUrl}

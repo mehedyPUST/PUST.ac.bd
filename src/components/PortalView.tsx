@@ -181,6 +181,7 @@ export function PortalView({
 
   const shouldReduceMotion = useReducedMotion();
   const workspaceTopRef = useRef<HTMLElement>(null);
+  const workspaceMainScrollRef = useRef<HTMLDivElement>(null);
   const navRailRef = useRef<HTMLElement>(null);
   const mobileTabBarRef = useRef<HTMLDivElement>(null);
   const mobileTabBtnRefs = useRef<Partial<Record<PortalTab, HTMLButtonElement | null>>>({});
@@ -374,12 +375,20 @@ export function PortalView({
       const shouldScroll = options?.scrollToTop ?? true;
       if (shouldScroll) {
         const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-        const rawTop = workspaceTopRef.current
-          ? workspaceTopRef.current.getBoundingClientRect().top + window.scrollY - 24
-          : 0;
-        const targetY = rawTop <= 40 ? 0 : rawTop;
-        if (Math.abs(window.scrollY - targetY) > 12 && window.scrollY > targetY) {
-          window.scrollTo({ top: targetY, behavior: reduced ? 'auto' : 'smooth' });
+        const isDesktop = window.matchMedia('(min-width: 1024px)').matches;
+        if (isDesktop && workspaceMainScrollRef.current) {
+          workspaceMainScrollRef.current.scrollTo({
+            top: 0,
+            behavior: reduced ? 'auto' : 'smooth',
+          });
+        } else {
+          const rawTop = workspaceTopRef.current
+            ? workspaceTopRef.current.getBoundingClientRect().top + window.scrollY - 24
+            : 0;
+          const targetY = rawTop <= 40 ? 0 : rawTop;
+          if (Math.abs(window.scrollY - targetY) > 12 && window.scrollY > targetY) {
+            window.scrollTo({ top: targetY, behavior: reduced ? 'auto' : 'smooth' });
+          }
         }
       }
     },
@@ -636,8 +645,8 @@ export function PortalView({
               disabled={isLocked}
               title={collapsed ? tab.label : undefined}
               onClick={() => selectTab(tab.id)}
-              className={`relative w-full flex items-center rounded-lg text-[13px] transition-colors text-left ${
-                collapsed ? 'justify-center h-9 px-0' : 'gap-2.5 min-h-[38px] px-2.5 py-1.5'
+              className={`relative w-full flex items-center rounded-xl text-[13px] transition-colors text-left ${
+                collapsed ? 'justify-center h-9.5 px-0' : 'gap-2.5 min-h-[38px] px-2.5 py-1.5'
               } ${
                 isActive
                   ? `${PORTAL_ROLE.navItemActive} border border-[var(--app-accent-border)] font-semibold cursor-pointer`
@@ -647,7 +656,7 @@ export function PortalView({
               }`}
             >
               <span
-                className={`w-6 h-6 rounded-md border flex items-center justify-center shrink-0 transition-colors ${
+                className={`w-6 h-6 rounded-lg border flex items-center justify-center shrink-0 transition-colors ${
                   isActive
                     ? 'bg-[var(--app-accent)] border-[var(--app-accent)] text-[var(--app-accent-ink)]'
                     : TAB_ICON_CHIP[tab.id]
@@ -765,7 +774,7 @@ export function PortalView({
             title={`Theme: ${currentThemeMeta.label} (click for ${nextTheme.label})`}
             aria-label={`Current theme ${currentThemeMeta.label}, switch to ${nextTheme.label}`}
             onClick={() => setTheme(nextTheme.id)}
-            className="w-full h-9 rounded-lg flex items-center justify-center text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-surface-subtle)] border border-[var(--color-border-default)] transition-colors cursor-pointer"
+            className="w-full h-9 rounded-xl flex items-center justify-center text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-surface-subtle)] border border-[var(--color-border-default)] transition-colors cursor-pointer"
           >
             <ActiveThemeIcon className="w-4 h-4 shrink-0" />
           </button>
@@ -798,21 +807,260 @@ export function PortalView({
   return (
     <section
       ref={workspaceTopRef}
-      className={`portal-shell flex-1 w-full transition-colors ${PORTAL_ROLE.canvas}`}
+      className={`portal-shell flex-1 w-full transition-colors lg:h-dvh lg:overflow-hidden ${PORTAL_ROLE.canvas}`}
     >
-      <div className="min-h-screen w-full flex flex-col lg:flex-row items-stretch">
-        {/* Desktop Edge-to-Edge Sidebar Rail with Smooth Width Animation & Hover-Revealed Rotating Arrow */}
-        <motion.div
-          initial={false}
-          animate={{ width: sidebarCollapsed ? 68 : 250 }}
-          transition={
-            shouldReduceMotion
-              ? { duration: 0 }
-              : { duration: 0.26, ease: [0.22, 1, 0.36, 1] }
-          }
-          className="hidden lg:flex shrink-0 relative group/sidebar lg:sticky lg:top-0 lg:self-start lg:h-dvh"
+      <div
+        className={`min-h-dvh lg:h-full w-full p-0 lg:p-3 flex flex-col lg:grid lg:grid-rows-[60px_minmax(0,1fr)] lg:gap-3 transition-[grid-template-columns] duration-200 ease-out ${
+          sidebarCollapsed
+            ? 'lg:grid-cols-[76px_minmax(0,1fr)]'
+            : 'lg:grid-cols-[252px_minmax(0,1fr)]'
+        }`}
+      >
+        {/* GRID 1 (Desktop Top-Left): Floating Brand Cell */}
+        <div
+          data-portal-grid="user-dashboard"
+          className={`hidden lg:flex h-[60px] rounded-2xl items-center overflow-hidden ${PORTAL_ROLE.bentoCard} ${
+            sidebarCollapsed ? 'justify-center px-2' : 'gap-2.5 px-4'
+          }`}
         >
-          {/* Floating Edge Arrow — appears on sidebar hover or keyboard focus, rotates 180° */}
+          <div
+            title={sidebarCollapsed ? 'PUST Dashboard' : undefined}
+            className="w-8 h-8 rounded-xl bg-[var(--color-surface-subtle)] border border-[var(--color-border-default)]/80 flex items-center justify-center shrink-0"
+          >
+            <PustCrest size={21} />
+          </div>
+          {!sidebarCollapsed && (
+            <motion.div
+              initial={{ opacity: 0, x: -6 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.18, ease: 'easeOut' }}
+              className="min-w-0"
+            >
+              <p className={`text-[14px] font-bold tracking-tight leading-tight truncate text-left ${PORTAL_ROLE.heading}`}>
+                PUST
+              </p>
+              <p className="text-[11px] font-medium leading-tight truncate text-left text-[var(--app-accent-text)]">
+                Dashboard
+              </p>
+            </motion.div>
+          )}
+        </div>
+
+        {/* GRID 2 (Top-Right): Floating Header Cell (Sticky bar on < lg) */}
+        <div className="sticky top-0 z-30 border-b border-[var(--color-border-default)] bg-[var(--color-surface-raised)]/95 backdrop-blur-md lg:static lg:z-auto lg:border-0 lg:bg-transparent lg:backdrop-blur-none">
+          <header
+            data-portal-grid="university-name"
+            className={`px-4 sm:px-5 min-h-[60px] lg:h-[60px] flex items-center justify-between gap-2.5 ${PORTAL_ROLE.bentoMain}`}
+          >
+            {/* Left: Mobile Trigger + Animated Breadcrumb */}
+            <div className="flex items-center gap-2.5 min-w-0">
+              <button
+                type="button"
+                onClick={() => setMobileMenuOpen(true)}
+                aria-label="Open dashboard navigation menu"
+                className={`lg:hidden h-9 w-9 inline-flex items-center justify-center rounded-xl cursor-pointer shrink-0 ${PORTAL_ROLE.chromeBtn}`}
+              >
+                <Menu className="w-4 h-4" />
+              </button>
+
+              <nav aria-label="Dashboard breadcrumb" className="flex items-center gap-2 text-sm min-w-0">
+                <span className={`font-medium hidden sm:inline whitespace-nowrap ${PORTAL_ROLE.secondary}`}>
+                  PUST
+                </span>
+                <span aria-hidden="true" className={`${PORTAL_ROLE.secondary} opacity-45 hidden sm:inline`}>
+                  /
+                </span>
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.span
+                    key={activeTabMeta.label}
+                    initial={shouldReduceMotion ? false : { opacity: 0, y: 3 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={shouldReduceMotion ? undefined : { opacity: 0, y: -3 }}
+                    transition={{ duration: 0.14, ease: [0.22, 1, 0.36, 1] }}
+                    className={`font-semibold truncate ${PORTAL_ROLE.heading}`}
+                  >
+                    {activeTabMeta.label}
+                  </motion.span>
+                </AnimatePresence>
+              </nav>
+            </div>
+
+            {/* Right: Uniform h-9 Utility Action Controls */}
+            <div className="flex items-center gap-1.5 shrink-0">
+              <button
+                type="button"
+                onClick={onBackToSite}
+                className={`h-9 inline-flex items-center gap-1.5 px-3 rounded-xl text-xs font-medium whitespace-nowrap shrink-0 cursor-pointer ${PORTAL_ROLE.chromeBtn}`}
+              >
+                <Home className={`w-3.5 h-3.5 ${PORTAL_ROLE.secondary}`} />
+                <span>Home</span>
+              </button>
+
+              {roleContexts.length > 1 && (
+                <RoleSwitcherControl
+                  variant="header"
+                  contexts={roleContexts}
+                  activeKey={activeRoleKey}
+                  switching={switchingRole}
+                  disabled={mustChangePassword}
+                  onSwitch={handleSwitchRole}
+                />
+              )}
+
+              {/* Notifications Popover */}
+              <div ref={notificationsRef} className="relative">
+                <button
+                  type="button"
+                  onClick={() => setNotificationsOpen((v) => !v)}
+                  aria-label="Toggle targeted circulars"
+                  aria-expanded={notificationsOpen}
+                  className={`relative h-9 w-9 inline-flex items-center justify-center rounded-xl cursor-pointer shrink-0 ${PORTAL_ROLE.chromeBtn}`}
+                >
+                  <Bell className="w-4 h-4" />
+                  {targetedNotifications.length > 0 && (
+                    <span className={`absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full font-mono text-[10px] font-bold flex items-center justify-center tabular-nums ${PORTAL_ROLE.badgeUrgent}`}>
+                      {targetedNotifications.length}
+                    </span>
+                  )}
+                </button>
+
+                {notificationsOpen && (
+                  <div className={`absolute right-0 mt-2 w-80 max-w-[calc(100vw-2rem)] rounded-2xl shadow-xl z-40 overflow-hidden ${PORTAL_ROLE.modal}`}>
+                    <div className={`px-4 py-3 border-b ${PORTAL_ROLE.dividerSubtle} flex items-center justify-between ${PORTAL_ROLE.banner}`}>
+                      <p className={`text-xs font-bold ${PORTAL_ROLE.heading}`}>
+                        Targeted Circulars
+                      </p>
+                      <span className={`font-mono text-[11px] font-bold px-2 py-0.5 rounded-md tabular-nums ${PORTAL_ROLE.badgeUrgent}`}>
+                        {targetedNotifications.length}
+                      </span>
+                    </div>
+                    {targetedNotifications.length === 0 ? (
+                      <p className={`p-4 text-xs ${PORTAL_ROLE.secondary}`}>
+                        No recent circulars targeted to your unit.
+                      </p>
+                    ) : (
+                      <div className="divide-y divide-[var(--color-border-default)] max-h-72 overflow-y-auto scrollbar-subtle">
+                        {targetedNotifications.map((n) => (
+                          <button
+                            key={n.id}
+                            type="button"
+                            onClick={() => {
+                              setNotificationsOpen(false);
+                              setActiveNotice(n);
+                            }}
+                            className={`w-full text-left px-4 py-2.5 cursor-pointer space-y-0.5 ${PORTAL_ROLE.row}`}
+                          >
+                            <p className={`text-xs font-semibold line-clamp-1 ${PORTAL_ROLE.heading}`}>
+                              {n.title}
+                            </p>
+                            <p className={`font-mono text-[10px] tabular-nums ${PORTAL_ROLE.secondary}`}>
+                              {n.publishedAt} · {n.departmentCode}
+                            </p>
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                )}
+              </div>
+
+              {user.role === 'admin' ? (
+                <>
+                  <div className="hidden xl:block">
+                    <AdminModeSwitch
+                      checked={editMode}
+                      onToggle={toggleEditMode}
+                      variant="desktop"
+                      tone="chrome"
+                    />
+                  </div>
+                  <button
+                    type="button"
+                    onClick={openCmsDirectory}
+                    className={`h-9 inline-flex items-center gap-1.5 px-3 rounded-xl text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer ${PORTAL_ROLE.chromeBtn}`}
+                  >
+                    <LayoutGrid className={`w-3.5 h-3.5 ${PORTAL_ROLE.iconHonor}`} />
+                    <span className="hidden sm:inline">CMS Directory</span>
+                  </button>
+                </>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => navigateTo('/verify')}
+                  className={`h-9 inline-flex items-center gap-1.5 px-3 rounded-xl text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer ${PORTAL_ROLE.chromeBtn}`}
+                >
+                  <ShieldCheck className={`w-3.5 h-3.5 ${PORTAL_ROLE.iconMetric}`} />
+                  <span className="hidden sm:inline">Verify Registry</span>
+                </button>
+              )}
+
+              <button
+                type="button"
+                onClick={() => void handleRefreshWorkspace()}
+                disabled={refreshingWorkspace}
+                aria-label="Refresh dashboard data"
+                className={`h-9 w-9 inline-flex items-center justify-center rounded-xl cursor-pointer shrink-0 disabled:opacity-60 ${PORTAL_ROLE.chromeBtn}`}
+              >
+                <RefreshCw
+                  className={`w-4 h-4 ${refreshingWorkspace ? 'animate-spin' : ''}`}
+                />
+              </button>
+            </div>
+          </header>
+
+          {/* Mobile Single-Line Quick Tab Strip (< lg) */}
+          <ScrollableFilterBar
+            as="nav"
+            scrollRef={mobileTabBarRef}
+            variant="tray"
+            aria-label="Quick dashboard modules"
+            className="lg:hidden px-3 py-1.5 border-t border-[var(--color-border-default)] bg-[var(--color-surface-subtle)]/55 w-full"
+            trackClassName="gap-1"
+          >
+            {portalTabs.map((tab) => {
+              const Icon = tab.icon;
+              const isActive = resolvedTab === tab.id;
+              const isLocked = mustChangePassword && tab.id !== 'profile';
+              return (
+                <button
+                  key={tab.id}
+                  ref={(el) => {
+                    mobileTabBtnRefs.current[tab.id] = el;
+                  }}
+                  type="button"
+                  disabled={isLocked}
+                  aria-current={isActive ? 'page' : undefined}
+                  onClick={() => selectTab(tab.id)}
+                  className={`relative inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap shrink-0 transition-colors ${
+                    isLocked
+                      ? `${PORTAL_ROLE.secondary} opacity-45 cursor-not-allowed`
+                      : isActive
+                      ? 'text-[var(--app-accent-text)] cursor-pointer'
+                      : `${PORTAL_ROLE.body} cursor-pointer`
+                  }`}
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="portal-mobile-tab-pill"
+                      transition={
+                        shouldReduceMotion
+                          ? { duration: 0 }
+                          : { type: 'spring', stiffness: 450, damping: 35 }
+                      }
+                      aria-hidden="true"
+                      className={`absolute inset-0 rounded-xl ${PORTAL_ROLE.navItemActive} border border-[var(--app-accent-border)] shadow-2xs`}
+                    />
+                  )}
+                  <Icon className="relative z-10 w-3.5 h-3.5 shrink-0" />
+                  <span className="relative z-10">{tab.label}</span>
+                </button>
+              );
+            })}
+          </ScrollableFilterBar>
+        </div>
+
+        {/* GRID 3 (Desktop Bottom-Left): Floating Sidebar Cell + Centered Vertical Seam Collapse Handle */}
+        <div className="hidden lg:flex relative group/sidebar min-h-0">
           <motion.button
             type="button"
             onClick={() => setSidebarCollapsed((v) => !v)}
@@ -821,7 +1069,7 @@ export function PortalView({
             title={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
             whileHover={shouldReduceMotion ? undefined : { scale: 1.08 }}
             whileTap={shouldReduceMotion ? undefined : { scale: 0.94 }}
-            className="hidden lg:inline-flex items-center justify-center w-6 h-6 rounded-full border border-[var(--color-border-strong)] bg-[var(--color-surface-raised)] text-[var(--color-text-secondary)] hover:text-[var(--app-accent-text)] hover:border-[var(--app-accent-border)] shadow-sm absolute -right-3 top-6 z-30 opacity-0 pointer-events-none group-hover/sidebar:opacity-100 group-hover/sidebar:pointer-events-auto focus-visible:opacity-100 focus-visible:pointer-events-auto transition-opacity duration-150 cursor-pointer"
+            className="hidden lg:inline-flex items-center justify-center w-7 h-7 rounded-full border border-[var(--color-border-strong)] bg-[var(--color-surface-raised)] text-[var(--color-text-secondary)] hover:text-[var(--app-accent-text)] hover:border-[var(--app-accent-border)] shadow-sm absolute -right-[20px] top-1/2 -translate-y-1/2 z-30 opacity-0 pointer-events-none group-hover/sidebar:opacity-100 group-hover/sidebar:pointer-events-auto focus-visible:opacity-100 focus-visible:pointer-events-auto transition-opacity duration-150 cursor-pointer"
           >
             <motion.span
               initial={false}
@@ -840,39 +1088,12 @@ export function PortalView({
           <aside
             data-portal-grid="sidebar-links"
             aria-label="Dashboard workspace navigation"
-            className={`w-full h-full flex flex-col border-r overflow-hidden ${PORTAL_ROLE.chrome}`}
+            className={`w-full h-full rounded-2xl flex flex-col overflow-hidden ${PORTAL_ROLE.bentoCard}`}
           >
-            {/* Brand Header */}
-            <div
-              data-portal-grid="user-dashboard"
-              className={`min-h-[60px] shrink-0 border-b border-[var(--color-border-default)] flex items-center ${
-                sidebarCollapsed ? 'justify-center px-2' : 'gap-2.5 px-4'
-              }`}
-            >
-              <div className="w-8 h-8 rounded-lg bg-[var(--color-surface-subtle)] border border-[var(--color-border-default)]/80 flex items-center justify-center shrink-0">
-                <PustCrest size={21} />
-              </div>
-              {!sidebarCollapsed && (
-                <motion.div
-                  initial={{ opacity: 0, x: -6 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.18, ease: 'easeOut' }}
-                  className="min-w-0"
-                >
-                  <p className={`text-[14px] font-bold tracking-tight leading-tight truncate text-left ${PORTAL_ROLE.heading}`}>
-                    PUST
-                  </p>
-                  <p className="text-[11px] font-medium leading-tight truncate text-left text-[var(--app-accent-text)]">
-                    Dashboard
-                  </p>
-                </motion.div>
-              )}
-            </div>
-
             <nav
               ref={navRailRef}
               aria-label="Campus dashboard workspace modules"
-              className={`flex-1 min-h-0 overflow-y-auto no-scrollbar ${
+              className={`flex-1 min-h-0 overflow-y-auto scrollbar-subtle ${
                 sidebarCollapsed ? 'px-2 py-3 space-y-2.5' : 'px-3 py-3.5 space-y-3.5'
               }`}
             >
@@ -893,9 +1114,9 @@ export function PortalView({
 
             {renderSidebarFooter(sidebarCollapsed)}
           </aside>
-        </motion.div>
+        </div>
 
-        {/* Mobile Portal Drawer */}
+        {/* Mobile Floating Bento Drawer */}
         <AnimatePresence>
           {mobileMenuOpen && (
             <div className="fixed inset-0 z-50 lg:hidden flex">
@@ -907,16 +1128,16 @@ export function PortalView({
                 className={`fixed inset-0 ${PORTAL_ROLE.modalBackdrop}`}
               />
               <motion.aside
-                initial={{ x: -280 }}
+                initial={{ x: -292 }}
                 animate={{ x: 0 }}
-                exit={{ x: -280 }}
+                exit={{ x: -292 }}
                 transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
                 aria-label="Mobile dashboard navigation"
-                className={`relative z-10 w-[280px] max-w-[85vw] h-full border-r flex flex-col shadow-xl ${PORTAL_ROLE.chrome}`}
+                className={`relative z-10 m-3 w-[280px] max-w-[calc(100vw-1.5rem)] rounded-2xl flex flex-col shadow-2xl overflow-hidden ${PORTAL_ROLE.bentoCard}`}
               >
                 <div className="min-h-[56px] px-3.5 border-b border-[var(--color-border-default)] flex items-center justify-between gap-2 shrink-0">
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <div className="w-8 h-8 rounded-lg bg-[var(--color-surface-subtle)] border border-[var(--color-border-default)]/80 flex items-center justify-center shrink-0">
+                    <div className="w-8 h-8 rounded-xl bg-[var(--color-surface-subtle)] border border-[var(--color-border-default)]/80 flex items-center justify-center shrink-0">
                       <PustCrest size={21} />
                     </div>
                     <div className="min-w-0">
@@ -932,13 +1153,13 @@ export function PortalView({
                     type="button"
                     onClick={() => setMobileMenuOpen(false)}
                     aria-label="Close dashboard menu"
-                    className="w-9 h-9 inline-flex items-center justify-center rounded-lg text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-surface-subtle)] transition-colors cursor-pointer shrink-0"
+                    className="w-9 h-9 inline-flex items-center justify-center rounded-xl text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-surface-subtle)] transition-colors cursor-pointer shrink-0"
                   >
                     <X className="w-4 h-4" />
                   </button>
                 </div>
 
-                <nav className="flex-1 min-h-0 overflow-y-auto px-3 py-3.5 space-y-3.5">
+                <nav className="flex-1 min-h-0 overflow-y-auto scrollbar-subtle px-3 py-3.5 space-y-3.5">
                   {renderNavGroup('Campus & Services', campusGroupTabs, false, false)}
                   {renderNavGroup(
                     'Records & Workflow',
@@ -960,221 +1181,17 @@ export function PortalView({
           )}
         </AnimatePresence>
 
-        {/* Right Workspace Column */}
-        <div className="flex-1 min-w-0 flex flex-col">
-          {/* Flush Edge-to-Edge Sticky Workspace Header */}
-          <div className="sticky top-0 z-30 border-b border-[var(--color-border-default)] bg-[var(--color-surface-raised)]/95 backdrop-blur-xs">
-            <header
-              data-portal-grid="university-name"
-              className="px-4 sm:px-6 min-h-[60px] flex items-center justify-between gap-2.5"
-            >
-              {/* Left: Mobile Trigger + Breadcrumb */}
-              <div className="flex items-center gap-2.5 min-w-0">
-                <button
-                  type="button"
-                  onClick={() => setMobileMenuOpen(true)}
-                  aria-label="Open dashboard navigation menu"
-                  className={`lg:hidden h-8.5 w-8.5 inline-flex items-center justify-center rounded-lg cursor-pointer shrink-0 ${PORTAL_ROLE.chromeBtn}`}
-                >
-                  <Menu className="w-4 h-4" />
-                </button>
-
-                <nav aria-label="Dashboard breadcrumb" className="flex items-center gap-2 text-sm min-w-0">
-                  <span className={`font-medium hidden sm:inline whitespace-nowrap ${PORTAL_ROLE.secondary}`}>
-                    PUST
-                  </span>
-                  <span aria-hidden="true" className={`${PORTAL_ROLE.secondary} opacity-45 hidden sm:inline`}>
-                    /
-                  </span>
-                  <span className={`font-semibold truncate ${PORTAL_ROLE.heading}`}>
-                    {activeTabMeta.label}
-                  </span>
-                </nav>
-              </div>
-
-              {/* Right: Utility Action Controls */}
-              <div className="flex items-center gap-1.5 shrink-0">
-                <button
-                  type="button"
-                  onClick={onBackToSite}
-                  className={`h-8.5 inline-flex items-center gap-1.5 px-2.5 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 cursor-pointer ${PORTAL_ROLE.chromeBtn}`}
-                >
-                  <Home className={`w-3.5 h-3.5 ${PORTAL_ROLE.secondary}`} />
-                  <span>Home</span>
-                </button>
-
-                {roleContexts.length > 1 && (
-                  <RoleSwitcherControl
-                    variant="header"
-                    contexts={roleContexts}
-                    activeKey={activeRoleKey}
-                    switching={switchingRole}
-                    disabled={mustChangePassword}
-                    onSwitch={handleSwitchRole}
-                  />
-                )}
-
-                {/* Notifications Popover */}
-                <div ref={notificationsRef} className="relative">
-                  <button
-                    type="button"
-                    onClick={() => setNotificationsOpen((v) => !v)}
-                    aria-label="Toggle targeted circulars"
-                    aria-expanded={notificationsOpen}
-                    className={`relative h-8.5 w-8.5 inline-flex items-center justify-center rounded-lg cursor-pointer shrink-0 ${PORTAL_ROLE.chromeBtn}`}
-                  >
-                    <Bell className="w-4 h-4" />
-                    {targetedNotifications.length > 0 && (
-                      <span className={`absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full font-mono text-[10px] font-bold flex items-center justify-center tabular-nums ${PORTAL_ROLE.badgeUrgent}`}>
-                        {targetedNotifications.length}
-                      </span>
-                    )}
-                  </button>
-
-                  {notificationsOpen && (
-                    <div className={`absolute right-0 mt-2 w-80 max-w-[calc(100vw-2rem)] rounded-xl shadow-xl z-40 overflow-hidden ${PORTAL_ROLE.modal}`}>
-                      <div className={`px-4 py-3 border-b ${PORTAL_ROLE.dividerSubtle} flex items-center justify-between ${PORTAL_ROLE.banner}`}>
-                        <p className={`text-xs font-bold ${PORTAL_ROLE.heading}`}>
-                          Targeted Circulars
-                        </p>
-                        <span className={`font-mono text-[11px] font-bold px-2 py-0.5 rounded tabular-nums ${PORTAL_ROLE.badgeUrgent}`}>
-                          {targetedNotifications.length}
-                        </span>
-                      </div>
-                      {targetedNotifications.length === 0 ? (
-                        <p className={`p-4 text-xs ${PORTAL_ROLE.secondary}`}>
-                          No recent circulars targeted to your unit.
-                        </p>
-                      ) : (
-                        <div className="divide-y divide-[var(--color-border-default)] max-h-72 overflow-y-auto">
-                          {targetedNotifications.map((n) => (
-                            <button
-                              key={n.id}
-                              type="button"
-                              onClick={() => {
-                                setNotificationsOpen(false);
-                                setActiveNotice(n);
-                              }}
-                              className={`w-full text-left px-4 py-2.5 cursor-pointer space-y-0.5 ${PORTAL_ROLE.row}`}
-                            >
-                              <p className={`text-xs font-semibold line-clamp-1 ${PORTAL_ROLE.heading}`}>
-                                {n.title}
-                              </p>
-                              <p className={`font-mono text-[10px] tabular-nums ${PORTAL_ROLE.secondary}`}>
-                                {n.publishedAt} · {n.departmentCode}
-                              </p>
-                            </button>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-                  )}
-                </div>
-
-                {user.role === 'admin' ? (
-                  <>
-                    <div className="hidden xl:block">
-                      <AdminModeSwitch
-                        checked={editMode}
-                        onToggle={toggleEditMode}
-                        variant="desktop"
-                        tone="chrome"
-                      />
-                    </div>
-                    <button
-                      type="button"
-                      onClick={openCmsDirectory}
-                      className={`h-8.5 inline-flex items-center gap-1.5 px-2.5 rounded-md text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer ${PORTAL_ROLE.chromeBtn}`}
-                    >
-                      <LayoutGrid className={`w-3.5 h-3.5 ${PORTAL_ROLE.iconHonor}`} />
-                      <span className="hidden sm:inline">CMS Directory</span>
-                    </button>
-                  </>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => navigateTo('/verify')}
-                    className={`h-8.5 inline-flex items-center gap-1.5 px-2.5 rounded-md text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer ${PORTAL_ROLE.chromeBtn}`}
-                  >
-                    <ShieldCheck className={`w-3.5 h-3.5 ${PORTAL_ROLE.iconMetric}`} />
-                    <span className="hidden sm:inline">Verify Registry</span>
-                  </button>
-                )}
-
-                <button
-                  type="button"
-                  onClick={() => void handleRefreshWorkspace()}
-                  disabled={refreshingWorkspace}
-                  aria-label="Refresh dashboard data"
-                  className={`h-8.5 w-8.5 inline-flex items-center justify-center rounded-md cursor-pointer shrink-0 disabled:opacity-60 ${PORTAL_ROLE.chromeBtn}`}
-                >
-                  <RefreshCw
-                    className={`w-4 h-4 ${refreshingWorkspace ? 'animate-spin' : ''}`}
-                  />
-                </button>
-              </div>
-            </header>
-
-            {/* Mobile Single-Line Quick Tab Strip (< lg) */}
-            <ScrollableFilterBar
-              as="nav"
-              scrollRef={mobileTabBarRef}
-              variant="tray"
-              aria-label="Quick dashboard modules"
-              className="lg:hidden px-3 py-1.5 border-t border-[var(--color-border-default)] bg-[var(--color-surface-subtle)]/55 w-full"
-              trackClassName="gap-1"
-            >
-              {portalTabs.map((tab) => {
-                const Icon = tab.icon;
-                const isActive = resolvedTab === tab.id;
-                const isLocked = mustChangePassword && tab.id !== 'profile';
-                return (
-                  <button
-                    key={tab.id}
-                    ref={(el) => {
-                      mobileTabBtnRefs.current[tab.id] = el;
-                    }}
-                    type="button"
-                    disabled={isLocked}
-                    aria-current={isActive ? 'page' : undefined}
-                    onClick={() => selectTab(tab.id)}
-                    className={`relative inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 transition-colors ${
-                      isLocked
-                        ? `${PORTAL_ROLE.secondary} opacity-45 cursor-not-allowed`
-                        : isActive
-                        ? 'text-[var(--app-accent-text)] cursor-pointer'
-                        : `${PORTAL_ROLE.body} cursor-pointer`
-                    }`}
-                  >
-                    {isActive && (
-                      <motion.span
-                        layoutId="portal-mobile-tab-pill"
-                        transition={
-                          shouldReduceMotion
-                            ? { duration: 0 }
-                            : { type: 'spring', stiffness: 450, damping: 35 }
-                        }
-                        aria-hidden="true"
-                        className={`absolute inset-0 rounded-lg ${PORTAL_ROLE.navItemActive} border border-[var(--app-accent-border)] shadow-2xs`}
-                      />
-                    )}
-                    <Icon className="relative z-10 w-3.5 h-3.5 shrink-0" />
-                    <span className="relative z-10">{tab.label}</span>
-                  </button>
-                );
-              })}
-            </ScrollableFilterBar>
-          </div>
-
-          {/* Main Workspace Canvas */}
-          <div
-            data-portal-grid="main-contents"
-            className="flex-1 min-w-0 w-full max-w-[1520px] mx-auto px-4 sm:px-6 py-4 sm:py-5 space-y-3"
-          >
+        {/* GRID 4 (Bottom-Right): Main Scrollable Workspace Cell */}
+        <div
+          ref={workspaceMainScrollRef}
+          data-portal-grid="main-contents"
+          className={`flex-1 min-h-0 min-w-0 lg:overflow-y-auto scrollbar-subtle ${PORTAL_ROLE.bentoMain}`}
+        >
+          <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 py-4 sm:py-5 space-y-3.5">
             {(logoutError || roleSwitchError) && (
               <div
                 role="alert"
-                className={`p-3 rounded-lg text-xs font-medium ${PORTAL_ROLE.calloutDanger}`}
+                className={`p-3 rounded-xl text-xs font-medium ${PORTAL_ROLE.calloutDanger}`}
               >
                 {roleSwitchError || logoutError}
               </div>

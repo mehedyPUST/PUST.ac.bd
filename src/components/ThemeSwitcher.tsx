@@ -113,7 +113,7 @@ export function ThemeSwitcher({
               className={`min-h-[34px] inline-flex items-center gap-1.5 px-2.5 rounded-md text-[11px] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 active
                   ? 'bg-white text-slate-900 shadow-2xs'
-                  : 'text-zinc-200 hover:text-white hover:bg-white/15'
+                  : 'text-slate-200 hover:text-white hover:bg-white/15'
               }`}
             >
               <Icon className="w-3.5 h-3.5 shrink-0" />

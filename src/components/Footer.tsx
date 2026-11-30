@@ -69,7 +69,7 @@ export function Footer({ onNavigate }: FooterProps) {
   return (
     <footer
       id="footer"
-      className="editable-region bg-[linear-gradient(180deg,var(--app-footer-from),var(--app-footer-via),var(--app-footer-to))] text-zinc-100 border-t border-[var(--app-footer-border)] print:hidden"
+      className="editable-region bg-[linear-gradient(180deg,var(--app-footer-from),var(--app-footer-via),var(--app-footer-to))] text-slate-100 border-t border-[var(--app-footer-border)] print:hidden"
     >
       {/* Minimalistic Mobile App Footer (< md) */}
       <div className="md:hidden px-4 py-5 space-y-4">
@@ -85,7 +85,7 @@ export function Footer({ onNavigate }: FooterProps) {
               <p className="font-serif text-[13px] font-medium text-white group-hover:text-amber-200 transition-colors leading-snug">
                 Pabna University of Science and Technology
               </p>
-              <p className="mt-0.5 text-[11px] text-zinc-300 leading-tight truncate">
+              <p className="mt-0.5 text-[11px] text-slate-300 leading-tight truncate">
                 {profile ? footerConfig.tagline : 'Rajapur, Pabna · Bangladesh'}
               </p>
             </div>
@@ -93,13 +93,13 @@ export function Footer({ onNavigate }: FooterProps) {
           <PwaInstallButton variant="compact" allowGuideFallback className="shrink-0" />
         </div>
 
-        <nav aria-label="Footer quick navigation" className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-zinc-200">
+        <nav aria-label="Footer quick navigation" className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-200">
           {MOBILE_ESSENTIAL_LINKS.map((item) => (
             <Link
               key={item.route}
               href={item.route}
               onClick={(e) => handleLinkClick(e, item.route)}
-              className="min-h-[40px] inline-flex items-center font-medium text-zinc-200 hover:text-white transition-colors whitespace-nowrap"
+              className="min-h-[40px] inline-flex items-center font-medium text-slate-200 hover:text-white transition-colors whitespace-nowrap"
             >
               {item.label}
             </Link>
@@ -120,19 +120,19 @@ export function Footer({ onNavigate }: FooterProps) {
         </nav>
 
         {mobileDetailsOpen && (
-          <div className="pt-3 border-t border-white/10 space-y-3 text-xs text-zinc-200">
+          <div className="pt-3 border-t border-white/10 space-y-3 text-xs text-slate-200">
             {primaryContact && (
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 font-mono text-[11px] tabular-nums">
                 <a
                   href={`tel:${primaryContact.phone.replace(/\s+/g, '')}`}
-                  className="inline-flex items-center gap-1.5 text-zinc-200 hover:text-amber-300 transition-colors"
+                  className="inline-flex items-center gap-1.5 text-slate-200 hover:text-amber-300 transition-colors"
                 >
                   <Phone className="w-3 h-3 text-amber-300 shrink-0" />
                   <span>{primaryContact.phone}</span>
                 </a>
                 <a
                   href={`mailto:${primaryContact.email}`}
-                  className="inline-flex items-center gap-1.5 text-zinc-200 hover:text-amber-300 transition-colors break-all"
+                  className="inline-flex items-center gap-1.5 text-slate-200 hover:text-amber-300 transition-colors break-all"
                 >
                   <Mail className="w-3 h-3 text-amber-300 shrink-0" />
                   <span>{primaryContact.email}</span>
@@ -141,13 +141,13 @@ export function Footer({ onNavigate }: FooterProps) {
             )}
 
             {profile && footerConfig.addressLines.length > 0 && (
-              <p className="text-[11px] text-zinc-300 leading-relaxed text-left">
+              <p className="text-[11px] text-slate-300 leading-relaxed text-left">
                 {footerConfig.addressLines.join(' · ')}
               </p>
             )}
 
             {profile && footerConfig.socialLinks.length > 0 && (
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] text-zinc-300">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] text-slate-300">
                 {footerConfig.socialLinks.map((social) => (
                   <a
                     key={`${social.label}-${social.url}`}
@@ -177,11 +177,11 @@ export function Footer({ onNavigate }: FooterProps) {
           </div>
         )}
 
-        <div className="pt-3 border-t border-white/10 flex items-center justify-between gap-2 text-[11px] text-zinc-300">
+        <div className="pt-3 border-t border-white/10 flex items-center justify-between gap-2 text-[11px] text-slate-300">
           <p className="truncate text-left">
             {profile ? footerConfig.copyrightText : 'Pabna University of Science and Technology'}
           </p>
-          <span className="shrink-0 font-mono text-[10px] text-zinc-400 tabular-nums">
+          <span className="shrink-0 font-mono text-[10px] text-slate-400 tabular-nums">
             PUST
           </span>
         </div>
@@ -218,7 +218,7 @@ export function Footer({ onNavigate }: FooterProps) {
               </div>
             </Link>
             {profile ? (
-              <p className="text-sm text-zinc-200 leading-relaxed text-left">{resolvedDescription}</p>
+              <p className="text-sm text-slate-200 leading-relaxed text-left">{resolvedDescription}</p>
             ) : loadingData ? (
               <div className="space-y-2 py-1">
                 <div className="h-3 w-5/6 rounded bg-white/10" />
@@ -238,7 +238,7 @@ export function Footer({ onNavigate }: FooterProps) {
               />
             </div>
             {profile && footerConfig.socialLinks.length > 0 && (
-              <div className="pt-2 flex flex-wrap gap-4 text-xs text-zinc-200">
+              <div className="pt-2 flex flex-wrap gap-4 text-xs text-slate-200">
                 {footerConfig.socialLinks.map((social) => (
                   <a
                     key={`${social.label}-${social.url}`}
@@ -268,7 +268,7 @@ export function Footer({ onNavigate }: FooterProps) {
                   <Link
                     href={item.route}
                     onClick={(e) => handleLinkClick(e, item.route)}
-                    className="text-zinc-200 hover:text-white hover:underline underline-offset-4 transition-colors"
+                    className="text-slate-200 hover:text-white hover:underline underline-offset-4 transition-colors"
                   >
                     {item.label}
                   </Link>
@@ -288,7 +288,7 @@ export function Footer({ onNavigate }: FooterProps) {
                   <Link
                     href={item.route}
                     onClick={(e) => handleLinkClick(e, item.route)}
-                    className="text-zinc-200 hover:text-white hover:underline underline-offset-4 transition-colors"
+                    className="text-slate-200 hover:text-white hover:underline underline-offset-4 transition-colors"
                   >
                     {item.label}
                   </Link>
@@ -308,7 +308,7 @@ export function Footer({ onNavigate }: FooterProps) {
                   <Link
                     href={item.route}
                     onClick={(e) => handleLinkClick(e, item.route)}
-                    className="text-zinc-200 hover:text-white hover:underline underline-offset-4 transition-colors"
+                    className="text-slate-200 hover:text-white hover:underline underline-offset-4 transition-colors"
                   >
                     {item.label}
                   </Link>
@@ -318,13 +318,13 @@ export function Footer({ onNavigate }: FooterProps) {
           </div>
 
           {/* Contact Information */}
-          <div className="lg:col-span-2 space-y-2 text-xs text-zinc-200">
+          <div className="lg:col-span-2 space-y-2 text-xs text-slate-200">
             <p className="text-xs font-semibold uppercase tracking-widest text-amber-300 mb-2">
               Contact
             </p>
             {profile ? (
               <>
-                <p className="leading-relaxed text-zinc-200 text-left">
+                <p className="leading-relaxed text-slate-200 text-left">
                   {footerConfig.addressLines.map((line, idx) => (
                     <span key={`${line}-${idx}`}>
                       {idx > 0 && <br />}
@@ -347,7 +347,7 @@ export function Footer({ onNavigate }: FooterProps) {
                     <br />
                     <a
                       href={`mailto:${c.email}`}
-                      className="hover:text-amber-300 underline decoration-zinc-400 hover:decoration-amber-300 transition-colors break-all"
+                      className="hover:text-amber-300 underline decoration-slate-400 hover:decoration-amber-300 transition-colors break-all"
                     >
                       {c.email}
                     </a>
@@ -355,7 +355,7 @@ export function Footer({ onNavigate }: FooterProps) {
                 ))}
               </>
             ) : (
-              <p className="text-zinc-300 text-left">
+              <p className="text-slate-300 text-left">
                 {loadingData ? 'Loading directory contacts...' : 'Contact directory unavailable.'}
               </p>
             )}
@@ -363,13 +363,13 @@ export function Footer({ onNavigate }: FooterProps) {
         </MotionReveal>
 
         <div className="border-t border-white/10 bg-[var(--app-footer-bottom)]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-zinc-200">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-slate-200">
             <p className="text-center md:text-left">
               {profile ? footerConfig.copyrightText : 'Pabna University of Science and Technology'}
             </p>
             <div className="flex flex-wrap items-center justify-center gap-3">
               {profile?.convocationDate && (
-                <p className="font-mono tabular-nums text-zinc-300">
+                <p className="font-mono tabular-nums text-slate-300">
                   First Convocation: {profile.convocationDate} · Rajapur Campus
                 </p>
               )}

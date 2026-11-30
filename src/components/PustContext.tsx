@@ -964,9 +964,9 @@ export function PustShell({
   );
 
   const skeletonBaseColor =
-    theme === 'dark' ? '#27272A' : theme === 'basic' ? '#ECEBE6' : '#F4F4F5';
+    theme === 'dark' ? '#1E2836' : theme === 'basic' ? '#EDE4D8' : '#E2E8F0';
   const skeletonHighlightColor =
-    theme === 'dark' ? '#3F3F46' : theme === 'basic' ? '#FAF9F6' : '#FFFFFF';
+    theme === 'dark' ? '#283242' : theme === 'basic' ? '#FFFEFB' : '#F8FAFC';
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -987,7 +987,7 @@ export function PustShell({
                   exit={{ scaleX: 1, opacity: 0 }}
                   transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
                   style={{ transformOrigin: 'left center' }}
-                  className="fixed top-0 left-0 right-0 z-[70] h-[2px] bg-gradient-to-r from-pust-700 via-gold-400 to-pust-800 pointer-events-none"
+                  className="fixed top-0 left-0 right-0 z-[70] h-[2px] bg-gradient-to-r from-[var(--app-accent)] via-[var(--app-highlight)] to-[var(--app-accent-hover)] pointer-events-none"
                 />
               )}
             </AnimatePresence>

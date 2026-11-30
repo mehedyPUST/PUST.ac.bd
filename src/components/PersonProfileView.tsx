@@ -222,7 +222,7 @@ export function PersonProfileView({
                   size={152}
                   level="M"
                   bgColor="#FFFFFF"
-                  fgColor="#27272A"
+                  fgColor="#0F172A"
                   title={`QR code for ${person.name} profile URL`}
                 />
               </div>
