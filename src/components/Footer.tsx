@@ -191,7 +191,7 @@ export function Footer({ onNavigate }: FooterProps) {
       <div className="hidden md:block">
         <MotionReveal
           distance={18}
-          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-2 lg:grid-cols-12 gap-8"
+          className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-14 grid grid-cols-2 lg:grid-cols-12 gap-8"
         >
           {/* About PUST */}
           <div className="col-span-2 lg:col-span-4 space-y-4">
@@ -363,7 +363,7 @@ export function Footer({ onNavigate }: FooterProps) {
         </MotionReveal>
 
         <div className="border-t border-white/10 bg-[var(--app-footer-bottom)]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-slate-200">
+          <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-4 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-slate-200">
             <p className="text-center md:text-left">
               {profile ? footerConfig.copyrightText : 'Pabna University of Science and Technology'}
             </p>

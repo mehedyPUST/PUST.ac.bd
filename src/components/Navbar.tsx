@@ -623,7 +623,7 @@ export function Navbar({
           className="absolute inset-x-0 top-0 bottom-0 lg:bottom-auto lg:h-[64px] xl:h-[68px] bg-[linear-gradient(90deg,var(--app-header-from),var(--app-header-via),var(--app-header-to))] lg:border-b lg:border-[var(--app-header-border)]"
         />
 
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-stretch">
+        <div className="relative w-full px-4 sm:px-6 lg:px-8 xl:px-10 flex items-stretch">
           {/* Left Column: Official University Crest */}
           <Link
             href="/"
@@ -1756,7 +1756,7 @@ export function Navbar({
 
         return (
           <div className="relative z-10 border-t border-amber-300/90 dark:border-amber-700/60 grad-surface-amber backdrop-blur-xs text-amber-950 dark:text-amber-100 shadow-[0_2px_10px_-4px_rgba(180,83,9,0.18)]">
-            <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-1.5 md:py-2 flex flex-col md:flex-row md:items-center md:justify-between gap-1.5 md:gap-2 text-xs">
+            <div className="w-full px-3 sm:px-6 lg:px-8 xl:px-10 py-1.5 md:py-2 flex flex-col md:flex-row md:items-center md:justify-between gap-1.5 md:gap-2 text-xs">
               <div className="hidden md:flex items-center gap-2 shrink-0">
                 <Pencil className="w-3.5 h-3.5 text-amber-800 dark:text-amber-300 shrink-0" />
                 <span className="font-semibold">Admin Edit Mode Active</span>

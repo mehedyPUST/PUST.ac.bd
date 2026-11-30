@@ -60,9 +60,13 @@ export function NoticeListSkeleton({ rows = 4 }: { rows?: number }) {
   );
 }
 
-export function PageHeaderAndSectionSkeleton() {
+export function PageHeaderAndSectionSkeleton({ fullWidth = false }: { fullWidth?: boolean } = {}) {
   return (
-    <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 space-y-8">
+    <section
+      className={`${
+        fullWidth ? 'w-full px-4 sm:px-6 lg:px-8 xl:px-10' : 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'
+      } py-12 lg:py-16 space-y-8`}
+    >
       <div className="border-b border-[var(--app-border)] pb-6 space-y-3">
         <Skeleton width={220} height={12} />
         <Skeleton width="55%" height={36} />

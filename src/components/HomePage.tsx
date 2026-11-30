@@ -223,7 +223,7 @@ export function HomePage({
     <main className="flex-1 bg-[var(--app-bg)]">
       {dataError && (
         <div className="bg-[var(--app-danger-bg)] border-b border-[var(--app-danger-border)] py-3">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-3 text-sm text-[var(--app-danger-text)]">
+          <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 flex flex-wrap items-center justify-between gap-3 text-sm text-[var(--app-danger-text)]">
             <div className="flex items-center gap-2">
               <AlertCircle className="w-4 h-4 text-[var(--app-danger)] shrink-0" />
               <span>{dataError}</span>
@@ -258,13 +258,13 @@ export function HomePage({
       >
         {/* Page-Aligned Full-Width Campus Banner Carousel */}
         <div
-          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 sm:pt-7"
+          className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 pt-5 sm:pt-7"
           onMouseEnter={() => setBannerPaused(true)}
           onMouseLeave={() => setBannerPaused(false)}
           onFocusCapture={() => setBannerPaused(true)}
           onBlurCapture={() => setBannerPaused(false)}
         >
-          <div className="group relative w-full h-[240px] sm:h-[340px] md:h-[420px] lg:h-[500px] overflow-hidden rounded-2xl border border-[var(--app-border)] bg-slate-900 shadow-[var(--app-shadow-lg)]">
+          <div className="group relative w-full h-[240px] sm:h-[340px] md:h-[420px] lg:h-[500px] xl:h-[540px] 2xl:h-[580px] overflow-hidden rounded-2xl border border-[var(--app-border)] bg-slate-900 shadow-[var(--app-shadow-lg)]">
             {loadingData && !currentSlide ? (
               <div className="w-full h-full bg-[var(--app-surface-2)]" />
             ) : currentSlide ? (
@@ -397,8 +397,8 @@ export function HomePage({
         </div>
 
         {/* University Headline, CTAs & Operational Utility Ribbon */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-12 sm:pt-11 sm:pb-14">
-          <div className="space-y-6 text-center max-w-4xl mx-auto">
+        <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 pt-8 pb-12 sm:pt-11 sm:pb-14">
+          <div className="space-y-6 text-center max-w-5xl mx-auto">
             {loadingData && !profile ? (
               <HeroSummarySkeleton />
             ) : profile ? (
@@ -421,14 +421,14 @@ export function HomePage({
                 </div>
                 <h1
                   data-gsap-hero
-                  className="font-serif text-fluid-hero font-semibold tracking-tight text-[var(--app-text)] max-w-4xl mx-auto"
+                  className="font-serif text-fluid-hero font-semibold tracking-tight text-[var(--app-text)] max-w-5xl mx-auto"
                 >
                   {profile.heroTitle}
                 </h1>
                 {profile.heroSubtitle && (
                   <p
                     data-gsap-hero
-                    className="text-fluid-lead text-[var(--app-text-secondary)] max-w-3xl mx-auto"
+                    className="text-fluid-lead text-[var(--app-text-secondary)] max-w-4xl mx-auto"
                   >
                     {profile.heroSubtitle}
                   </p>
@@ -524,7 +524,7 @@ export function HomePage({
         id="vc-message"
         className="bg-[var(--app-surface)] border-b border-[var(--app-border)] py-14 lg:py-16 scroll-mt-28"
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 space-y-6">
           {/* Unified Card: VC Portrait, Credentials & Welcome Message */}
           {loadingData && vcProfiles.length === 0 ? (
             <HeroSummarySkeleton />
@@ -532,7 +532,7 @@ export function HomePage({
             <MotionReveal>
               <article className="editable-region rounded-2xl bg-[var(--app-surface)] border border-[var(--app-border)] shadow-[var(--app-shadow)] overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch">
                 {/* Left: Portrait & Chancellery Dossier */}
-                <div className="lg:col-span-4 bg-[var(--app-surface-2)]/55 border-b lg:border-b-0 lg:border-r border-[var(--app-border)] p-6 sm:p-8 flex flex-col justify-between gap-6">
+                <div className="lg:col-span-4 xl:col-span-3 bg-[var(--app-surface-2)]/55 border-b lg:border-b-0 lg:border-r border-[var(--app-border)] p-6 sm:p-8 flex flex-col justify-between gap-6">
                   <div className="space-y-5">
                     <div className="max-w-[232px] mx-auto lg:max-w-none overflow-hidden rounded-xl border border-[var(--app-border)] bg-[var(--app-surface)]">
                       <ResilientImage
@@ -605,7 +605,7 @@ export function HomePage({
                 </div>
 
                 {/* Right: Editorial Welcome Address */}
-                <div className="lg:col-span-8 p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-8">
+                <div className="lg:col-span-8 xl:col-span-9 p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-8">
                   <div className="space-y-6">
                     <header className="pb-5 border-b border-[var(--app-border)] space-y-1.5">
                       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -839,7 +839,7 @@ export function HomePage({
       {/* 3. Notice Board & Institutional Directory (2-Column Editorial Split on Desktop) */}
       <section
         id="notice-board"
-        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-16 scroll-mt-28"
+        className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-14 lg:py-16 scroll-mt-28"
       >
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           <div className="lg:col-span-8 editable-region space-y-5 min-w-0">
@@ -1076,7 +1076,7 @@ export function HomePage({
         id="recent-publications"
         className="bg-[var(--app-surface)] border-t border-b border-[var(--app-border)] py-14 lg:py-16 scroll-mt-28"
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+        <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           <div className="lg:col-span-8 editable-region space-y-6 min-w-0">
             <MotionReveal>
               <div className="space-y-4">
@@ -1295,7 +1295,7 @@ export function HomePage({
         id="news-events"
         className="bg-transparent py-14 lg:py-16 scroll-mt-28"
       >
-        <div className="editable-region max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        <div className="editable-region w-full px-4 sm:px-6 lg:px-8 xl:px-10 space-y-6">
           <MotionReveal>
             <div className="space-y-6">
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-[var(--app-border)]">
