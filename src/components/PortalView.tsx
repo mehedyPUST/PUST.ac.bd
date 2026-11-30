@@ -1185,9 +1185,9 @@ export function PortalView({
         <div
           ref={workspaceMainScrollRef}
           data-portal-grid="main-contents"
-          className={`flex-1 min-h-0 min-w-0 lg:overflow-y-auto scrollbar-subtle ${PORTAL_ROLE.bentoMain}`}
+          className={`flex-1 min-h-0 min-w-0 flex flex-col lg:overflow-y-auto scrollbar-subtle ${PORTAL_ROLE.bentoMain}`}
         >
-          <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 py-4 sm:py-5 space-y-3.5">
+          <div className="w-full flex-1 flex flex-col p-4 sm:p-5 lg:p-6 space-y-3.5">
             {(logoutError || roleSwitchError) && (
               <div
                 role="alert"
@@ -1202,6 +1202,7 @@ export function PortalView({
               initial={{ opacity: 0.85, y: 4 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.14, ease: [0.22, 1, 0.36, 1] }}
+              className="w-full flex-1 min-w-0"
             >
               {resolvedTab === 'overview' && (
                 <div className="space-y-2.5">
