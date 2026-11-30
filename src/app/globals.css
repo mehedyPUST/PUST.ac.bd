@@ -1155,25 +1155,22 @@ html[data-theme="dark"] .portal-shell {
 html[data-theme="standard"] .portal-canvas {
   background-color: #f8fafc;
   background-image:
-    radial-gradient(1100px 640px at 10% -6%, rgba(16, 185, 129, 0.09), transparent 56%),
-    radial-gradient(880px 520px at 92% 4%, rgba(59, 130, 246, 0.05), transparent 54%),
-    linear-gradient(180deg, #ffffff 0%, #f8fafc 48%, #f2fbf7 100%);
+    radial-gradient(960px 520px at 8% -4%, rgba(5, 150, 105, 0.045), transparent 58%),
+    linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
 }
 
 html[data-theme="dark"] .portal-canvas {
-  background-color: #001E2B;
+  background-color: #001b27;
   background-image:
-    radial-gradient(1000px 560px at 12% -6%, rgba(0, 237, 100, 0.09), transparent 58%),
-    radial-gradient(820px 480px at 88% 2%, rgba(0, 104, 74, 0.14), transparent 55%),
-    linear-gradient(180deg, #001E2B 0%, #011B27 55%, #00151E 100%);
+    radial-gradient(920px 520px at 10% -4%, rgba(0, 237, 100, 0.055), transparent 58%),
+    linear-gradient(180deg, #001e2b 0%, #001620 100%);
 }
 
 html[data-theme="basic"] .portal-canvas {
-  background-color: #fbf7f0;
+  background-color: #faf6ef;
   background-image:
-    radial-gradient(1050px 580px at 10% -6%, rgba(139, 26, 34, 0.065), transparent 56%),
-    radial-gradient(840px 500px at 92% 4%, rgba(201, 162, 39, 0.07), transparent 54%),
-    linear-gradient(180deg, #fdfbf7 0%, #fbf7f0 52%, #f5ede2 100%);
+    radial-gradient(920px 500px at 8% -4%, rgba(139, 26, 34, 0.04), transparent 58%),
+    linear-gradient(180deg, #fcf9f4 0%, #f5efe5 100%);
 }
 
 .portal-chrome {
@@ -1198,74 +1195,50 @@ html[data-theme="basic"] .portal-canvas {
 }
 
 .portal-bento-card {
-  background-color: var(--app-panel-bg);
-  backdrop-filter: blur(18px) saturate(1.15);
-  -webkit-backdrop-filter: blur(18px) saturate(1.15);
+  background-color: var(--app-surface);
   border: 1px solid var(--app-border);
-  box-shadow:
-    var(--portal-shadow-sm),
-    inset 0 1px 0 rgba(255, 255, 255, 0.78);
+  box-shadow: var(--portal-shadow-sm);
 }
 
 html[data-theme="standard"] .portal-bento-card {
-  background-color: rgba(255, 255, 255, 0.95);
-  border-color: rgba(226, 232, 240, 0.9);
-  box-shadow:
-    0 1px 3px rgba(15, 23, 42, 0.04),
-    0 10px 26px -16px rgba(5, 150, 105, 0.14),
-    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  background-color: rgba(255, 255, 255, 0.96);
+  border-color: rgba(226, 232, 240, 0.95);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03), 0 8px 20px -14px rgba(15, 23, 42, 0.08);
 }
 
 html[data-theme="basic"] .portal-bento-card {
-  background-color: rgba(255, 254, 251, 0.95);
+  background-color: rgba(255, 254, 251, 0.96);
   border-color: rgba(230, 217, 202, 0.95);
-  box-shadow:
-    0 1px 3px rgba(41, 28, 22, 0.04),
-    0 10px 26px -16px rgba(139, 26, 34, 0.12),
-    inset 0 1px 0 rgba(255, 254, 251, 0.94);
+  box-shadow: 0 1px 2px rgba(41, 28, 22, 0.03), 0 8px 20px -14px rgba(41, 28, 22, 0.08);
 }
 
 html[data-theme="dark"] .portal-bento-card {
   background-color: rgba(9, 34, 47, 0.94);
   border-color: var(--app-border);
-  box-shadow:
-    var(--portal-shadow-md),
-    inset 0 1px 0 rgba(0, 237, 100, 0.08);
+  box-shadow: var(--portal-shadow-sm);
 }
 
 @media (min-width: 1024px) {
   .portal-bento-main {
-    background-color: var(--app-panel-bg);
-    backdrop-filter: blur(18px) saturate(1.15);
-    -webkit-backdrop-filter: blur(18px) saturate(1.15);
+    background-color: var(--app-surface);
     border: 1px solid var(--app-border);
     border-radius: 1rem;
-    box-shadow:
-      var(--portal-shadow-sm),
-      inset 0 1px 0 rgba(255, 255, 255, 0.78);
+    box-shadow: var(--portal-shadow-sm);
   }
   html[data-theme="standard"] .portal-bento-main {
-    background-color: rgba(255, 255, 255, 0.95);
-    border-color: rgba(226, 232, 240, 0.9);
-    box-shadow:
-      0 1px 3px rgba(15, 23, 42, 0.04),
-      0 10px 26px -16px rgba(5, 150, 105, 0.14),
-      inset 0 1px 0 rgba(255, 255, 255, 0.92);
+    background-color: rgba(255, 255, 255, 0.96);
+    border-color: rgba(226, 232, 240, 0.95);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03), 0 8px 20px -14px rgba(15, 23, 42, 0.08);
   }
   html[data-theme="basic"] .portal-bento-main {
-    background-color: rgba(255, 254, 251, 0.95);
+    background-color: rgba(255, 254, 251, 0.96);
     border-color: rgba(230, 217, 202, 0.95);
-    box-shadow:
-      0 1px 3px rgba(41, 28, 22, 0.04),
-      0 10px 26px -16px rgba(139, 26, 34, 0.12),
-      inset 0 1px 0 rgba(255, 254, 251, 0.94);
+    box-shadow: 0 1px 2px rgba(41, 28, 22, 0.03), 0 8px 20px -14px rgba(41, 28, 22, 0.08);
   }
   html[data-theme="dark"] .portal-bento-main {
     background-color: rgba(9, 34, 47, 0.94);
     border-color: var(--app-border);
-    box-shadow:
-      var(--portal-shadow-md),
-      inset 0 1px 0 rgba(0, 237, 100, 0.08);
+    box-shadow: var(--portal-shadow-sm);
   }
 }
 
@@ -1278,17 +1251,13 @@ html[data-theme="dark"] .portal-bento-card {
 }
 
 html[data-theme="standard"] .portal-card {
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.98) 0%, #FFFFFF 100%);
-  box-shadow:
-    var(--portal-shadow-sm),
-    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
 }
 
 html[data-theme="basic"] .portal-card {
-  background: linear-gradient(160deg, #FFFEFB 0%, #FAF5ED 100%);
-  box-shadow:
-    var(--portal-shadow-sm),
-    inset 0 1px 0 rgba(255, 254, 251, 0.92);
+  background: #fffefb;
+  box-shadow: 0 1px 2px rgba(41, 28, 22, 0.03);
 }
 
 .portal-card-strong {
@@ -1740,150 +1709,83 @@ html[data-theme="dark"] .portal-modal-backdrop {
   color: var(--app-danger);
 }
 
-/* Band-2 Color-Coded KPI Cards (Amanah monochromatic gradient surfaces + theme-aware tokens) */
+/* Band-2 Restrained Executive KPI Cards (neutral surface + subtle semantic icon tone) */
 .portal-kpi-card {
   background-color: var(--app-surface);
   border-radius: 1rem;
-  border-width: 1px;
-  border-style: solid;
-  box-shadow: var(--portal-shadow-sm);
-  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
-}
-
-html[data-theme="standard"] .portal-kpi-card {
-  box-shadow:
-    var(--portal-shadow-sm),
-    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--app-border);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+  transition: border-color 160ms ease, box-shadow 160ms ease;
 }
 
 .portal-kpi-brand {
-  border-color: var(--app-chip-emerald-border);
-  background: linear-gradient(145deg, color-mix(in srgb, var(--app-chip-emerald-bg) 82%, transparent) 0%, var(--app-surface) 100%);
+  border-color: var(--app-border);
+  background: var(--app-surface);
 }
 .portal-kpi-brand-value {
-  color: var(--app-accent-text);
+  color: var(--color-text-primary);
 }
 .portal-kpi-brand-icon {
-  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-  color: #ffffff;
-  box-shadow: 0 3px 10px -3px rgba(16, 185, 129, 0.35);
+  background-color: var(--app-accent-dim);
+  color: var(--app-accent-text);
+  border: 1px solid var(--app-accent-border);
 }
 
 .portal-kpi-info {
-  border-color: var(--app-chip-cerulean-border);
-  background: linear-gradient(145deg, color-mix(in srgb, var(--app-chip-cerulean-bg) 84%, transparent) 0%, var(--app-surface) 100%);
+  border-color: var(--app-border);
+  background: var(--app-surface);
 }
 .portal-kpi-info-value {
-  color: var(--app-info-text);
+  color: var(--color-text-primary);
 }
 .portal-kpi-info-icon {
-  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
-  color: #ffffff;
-  box-shadow: 0 3px 10px -3px rgba(59, 130, 246, 0.35);
+  background-color: var(--app-chip-cerulean-bg);
+  color: var(--app-chip-cerulean-fg);
+  border: 1px solid var(--app-chip-cerulean-border);
 }
 
 .portal-kpi-amber {
-  border-color: var(--app-chip-gold-border);
-  background: linear-gradient(145deg, color-mix(in srgb, var(--app-chip-gold-bg) 86%, transparent) 0%, var(--app-surface) 100%);
+  border-color: var(--app-border);
+  background: var(--app-surface);
 }
 .portal-kpi-amber-value {
-  color: var(--app-warning-text);
+  color: var(--color-text-primary);
 }
 .portal-kpi-amber-icon {
-  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
-  color: #ffffff;
-  box-shadow: 0 3px 10px -3px rgba(245, 158, 11, 0.35);
+  background-color: var(--app-chip-gold-bg);
+  color: var(--app-chip-gold-fg);
+  border: 1px solid var(--app-chip-gold-border);
 }
 
 .portal-kpi-violet {
-  border-color: var(--app-chip-violet-border);
-  background: linear-gradient(145deg, color-mix(in srgb, var(--app-chip-violet-bg) 84%, transparent) 0%, var(--app-surface) 100%);
+  border-color: var(--app-border);
+  background: var(--app-surface);
 }
 .portal-kpi-violet-value {
-  color: var(--app-chip-violet-fg);
+  color: var(--color-text-primary);
 }
 .portal-kpi-violet-icon {
-  background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
-  color: #ffffff;
-  box-shadow: 0 3px 10px -3px rgba(139, 92, 246, 0.35);
+  background-color: var(--app-chip-violet-bg);
+  color: var(--app-chip-violet-fg);
+  border: 1px solid var(--app-chip-violet-border);
 }
 
-/* Amanah Monochromatic Quick-Module Tone Surfaces */
-.portal-tone-emerald {
-  border-color: var(--app-chip-emerald-border);
-  background: linear-gradient(145deg, color-mix(in srgb, var(--app-chip-emerald-bg) 72%, transparent) 0%, var(--app-surface) 100%);
-}
-.portal-tone-emerald:hover {
-  border-color: var(--app-accent-border);
-  box-shadow: var(--portal-shadow-sm);
-}
-
-.portal-tone-blue {
-  border-color: var(--app-chip-cerulean-border);
-  background: linear-gradient(145deg, color-mix(in srgb, var(--app-chip-cerulean-bg) 74%, transparent) 0%, var(--app-surface) 100%);
-}
-.portal-tone-blue:hover {
-  border-color: var(--app-info-border);
-  box-shadow: var(--portal-shadow-sm);
-}
-
-.portal-tone-amber {
-  border-color: var(--app-chip-gold-border);
-  background: linear-gradient(145deg, color-mix(in srgb, var(--app-chip-gold-bg) 76%, transparent) 0%, var(--app-surface) 100%);
-}
-.portal-tone-amber:hover {
-  border-color: var(--app-warning-border);
-  box-shadow: var(--portal-shadow-sm);
-}
-
-.portal-tone-violet {
-  border-color: var(--app-chip-violet-border);
-  background: linear-gradient(145deg, color-mix(in srgb, var(--app-chip-violet-bg) 74%, transparent) 0%, var(--app-surface) 100%);
-}
-.portal-tone-violet:hover {
-  box-shadow: var(--portal-shadow-sm);
-}
-
+/* Quick-Module Surface Tokens (clean hairline surfaces) */
+.portal-tone-emerald,
+.portal-tone-blue,
+.portal-tone-amber,
+.portal-tone-violet,
 .portal-tone-teal {
-  border-color: var(--app-chip-teal-border);
-  background: linear-gradient(145deg, color-mix(in srgb, var(--app-chip-teal-bg) 74%, transparent) 0%, var(--app-surface) 100%);
+  border-color: var(--app-border);
+  background: var(--app-surface);
 }
+.portal-tone-emerald:hover,
+.portal-tone-blue:hover,
+.portal-tone-amber:hover,
+.portal-tone-violet:hover,
 .portal-tone-teal:hover {
-  box-shadow: var(--portal-shadow-sm);
-}
-
-html[data-theme="basic"] .portal-kpi-brand-icon {
-  background: linear-gradient(135deg, var(--app-accent-hover) 0%, var(--app-accent) 100%);
-  box-shadow: none;
-}
-html[data-theme="basic"] .portal-kpi-info-icon {
-  background: linear-gradient(135deg, #2A4A75 0%, #1E3A5F 100%);
-  box-shadow: none;
-}
-html[data-theme="basic"] .portal-kpi-amber-icon {
-  background: linear-gradient(135deg, #C9A227 0%, #A8871C 100%);
-  box-shadow: none;
-}
-html[data-theme="basic"] .portal-kpi-violet-icon {
-  background: linear-gradient(135deg, #6D28D9 0%, #5B21B6 100%);
-  box-shadow: none;
-}
-
-html[data-theme="dark"] .portal-kpi-brand-icon {
-  background: linear-gradient(135deg, #00875A 0%, #00684A 100%);
-  color: #ffffff;
-}
-html[data-theme="dark"] .portal-kpi-info-icon {
-  background: linear-gradient(135deg, #016BF8 0%, #0057CC 100%);
-  color: #ffffff;
-}
-html[data-theme="dark"] .portal-kpi-amber-icon {
-  background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
-  color: #ffffff;
-}
-html[data-theme="dark"] .portal-kpi-violet-icon {
-  background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
-  color: #ffffff;
+  border-color: var(--app-accent-border);
+  background: var(--app-surface-2);
 }
 
 /* Sign Out outline control matching clean sidebar footer */

@@ -230,13 +230,11 @@ export function StudentDashboardSection({
           className={`flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b ${PORTAL_ROLE.dividerSubtle} pb-4`}
         >
           <div className="space-y-1.5 min-w-0">
-            <span
-              className={`inline-block px-2 py-0.5 rounded font-mono text-[11px] uppercase tracking-wider font-semibold ${PORTAL_ROLE.badgeTint}`}
-            >
+            <p className="text-xs font-semibold text-[var(--app-accent-text)]">
               {isStudent
                 ? 'Student Academic & Fee Workspace'
                 : 'Student Portal Preview · Academic & Fee Overview'}
-            </span>
+            </p>
             <h2
               id="student-dashboard-heading"
               className={`font-serif text-xl sm:text-2xl font-medium ${PORTAL_ROLE.heading} leading-tight text-left`}
@@ -264,7 +262,7 @@ export function StudentDashboardSection({
                 type="button"
                 onClick={() => void loadStudentDashboard()}
                 disabled={loadingStudentDashboard}
-                className={`min-h-[40px] inline-flex items-center gap-1.5 px-3.5 rounded-lg ${PORTAL_ROLE.btnOutline} text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer`}
+                className={`min-h-[44px] sm:min-h-[40px] inline-flex items-center gap-1.5 px-3.5 rounded-lg ${PORTAL_ROLE.btnOutline} text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer`}
               >
                 <RefreshCw
                   className={`w-3.5 h-3.5 ${
@@ -278,7 +276,7 @@ export function StudentDashboardSection({
                 <button
                   type="button"
                   onClick={onFocusSignIn}
-                  className={`min-h-[40px] inline-flex items-center gap-1.5 px-4 rounded-lg ${PORTAL_ROLE.btnPrimary} text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer`}
+                  className={`min-h-[44px] sm:min-h-[40px] inline-flex items-center gap-1.5 px-4 rounded-lg ${PORTAL_ROLE.btnPrimary} text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer`}
                 >
                   <Lock className="w-3.5 h-3.5" />
                   <span>Sign In to Personal Records</span>
@@ -475,7 +473,7 @@ export function StudentDashboardSection({
                   <button
                     type="button"
                     onClick={() => setSelectedSemester('all')}
-                    className={`min-h-[32px] px-2.5 py-1 rounded-md text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer ${
+                    className={`min-h-[44px] sm:min-h-[32px] px-3 sm:px-2.5 py-1 rounded-md text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer ${
                       selectedSemester === 'all' ? PORTAL_ROLE.tabActive : PORTAL_ROLE.tab
                     }`}
                   >
@@ -486,7 +484,7 @@ export function StudentDashboardSection({
                       key={`${point.semester}-${idx}`}
                       type="button"
                       onClick={() => setSelectedSemester(point.semester)}
-                      className={`min-h-[32px] px-2.5 py-1 rounded-md font-mono text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer tabular-nums ${
+                      className={`min-h-[44px] sm:min-h-[32px] px-3 sm:px-2.5 py-1 rounded-md font-mono text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer tabular-nums ${
                         selectedSemester === point.semester ? PORTAL_ROLE.tabActive : PORTAL_ROLE.tab
                       }`}
                     >
@@ -500,7 +498,7 @@ export function StudentDashboardSection({
                 <button
                   type="button"
                   onClick={() => onSelectTab('exams')}
-                  className={`min-h-[36px] inline-flex items-center gap-1.5 px-3 rounded-lg ${PORTAL_ROLE.btnOutline} text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer`}
+                  className={`min-h-[44px] sm:min-h-[36px] inline-flex items-center gap-1.5 px-3 rounded-lg ${PORTAL_ROLE.btnOutline} text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer`}
                 >
                   <FileCheck2 className={`w-3.5 h-3.5 ${PORTAL_ROLE.iconHonor}`} />
                   <span>Transcript</span>
@@ -795,7 +793,7 @@ export function StudentDashboardSection({
                     key={tab.id}
                     type="button"
                     onClick={() => setFeeFilter(tab.id)}
-                    className={`min-h-[32px] px-2.5 py-1 rounded-md text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer tabular-nums ${
+                    className={`min-h-[44px] sm:min-h-[32px] px-3 sm:px-2.5 py-1 rounded-md text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer tabular-nums ${
                       feeFilter === tab.id ? PORTAL_ROLE.tabActive : PORTAL_ROLE.tab
                     }`}
                   >
@@ -904,7 +902,7 @@ export function StudentDashboardSection({
                                 <button
                                   type="button"
                                   onClick={() => onOpenReceipt(item.receipt!)}
-                                  className={`h-7 inline-flex items-center gap-1 px-2.5 rounded-lg ${PORTAL_ROLE.btnNeutral} text-[11px] font-semibold whitespace-nowrap shrink-0 cursor-pointer`}
+                                  className={`min-h-[44px] sm:min-h-0 sm:h-7 inline-flex items-center gap-1 px-3 sm:px-2.5 rounded-lg ${PORTAL_ROLE.btnNeutral} text-xs sm:text-[11px] font-semibold whitespace-nowrap shrink-0 cursor-pointer`}
                                 >
                                   <Receipt className={`w-3 h-3 ${PORTAL_ROLE.iconWarning}`} />
                                   <span>Receipt</span>
@@ -914,7 +912,7 @@ export function StudentDashboardSection({
                                 <button
                                   type="button"
                                   onClick={() => onSelectTab(item.actionTab)}
-                                  className={`h-7 inline-flex items-center gap-1 px-2.5 rounded-lg text-[11px] font-semibold whitespace-nowrap shrink-0 cursor-pointer ${
+                                  className={`min-h-[44px] sm:min-h-0 sm:h-7 inline-flex items-center gap-1 px-3 sm:px-2.5 rounded-lg text-xs sm:text-[11px] font-semibold whitespace-nowrap shrink-0 cursor-pointer ${
                                     isDue ? PORTAL_ROLE.btnPrimary : PORTAL_ROLE.btnOutline
                                   }`}
                                 >
@@ -1073,7 +1071,7 @@ export function StudentDashboardSection({
                     key={tab.id}
                     type="button"
                     onClick={() => setCourseHistoryFilter(tab.id)}
-                    className={`min-h-[32px] px-2.5 py-1 rounded-md text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer tabular-nums ${
+                    className={`min-h-[44px] sm:min-h-[32px] px-3 sm:px-2.5 py-1 rounded-md text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer tabular-nums ${
                       courseHistoryFilter === tab.id ? PORTAL_ROLE.tabActive : PORTAL_ROLE.tab
                     }`}
                   >
@@ -1434,7 +1432,7 @@ export function StudentDashboardSection({
                   aria-label="Select department timetable"
                   value={activePreviewDeptCode}
                   onChange={(e) => setPreviewDeptCode(e.target.value)}
-                  className={`min-h-[36px] max-w-full px-2.5 rounded-lg ${PORTAL_ROLE.input} text-xs font-medium`}
+                  className={`min-h-[44px] sm:min-h-[36px] max-w-full px-2.5 rounded-lg ${PORTAL_ROLE.input} text-xs font-medium`}
                 >
                   {departments.map((dept) => (
                     <option key={dept.id} value={dept.code}>
@@ -1454,7 +1452,7 @@ export function StudentDashboardSection({
                 <button
                   type="button"
                   onClick={() => setDayFilter('ALL')}
-                  className={`min-h-[32px] px-2.5 py-1 rounded-md text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`min-h-[44px] sm:min-h-[32px] px-3 sm:px-2.5 py-1 rounded-md text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer ${
                     dayFilter === 'ALL' ? PORTAL_ROLE.tabActive : PORTAL_ROLE.tab
                   }`}
                 >
@@ -1467,7 +1465,7 @@ export function StudentDashboardSection({
                       key={day.key}
                       type="button"
                       onClick={() => setDayFilter(day.key)}
-                      className={`min-h-[32px] px-2.5 py-1 rounded-md font-mono text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer tabular-nums ${
+                      className={`min-h-[44px] sm:min-h-[32px] px-3 sm:px-2.5 py-1 rounded-md font-mono text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer tabular-nums ${
                         dayFilter === day.key ? PORTAL_ROLE.tabActive : PORTAL_ROLE.tab
                       }`}
                     >

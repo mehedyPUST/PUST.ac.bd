@@ -100,35 +100,6 @@ const WORKFLOW_GROUP_TABS = new Set<PortalTab>([
   'workflow',
 ]);
 
-const TAB_ICON_CHIP: Record<PortalTab, string> = {
-  overview:
-    'bg-[var(--app-chip-emerald-bg)] border-[var(--app-chip-emerald-border)] text-[var(--app-chip-emerald-fg)]',
-  'student-dashboard':
-    'bg-[var(--app-chip-emerald-bg)] border-[var(--app-chip-emerald-border)] text-[var(--app-chip-emerald-fg)]',
-  exams:
-    'bg-[var(--app-chip-gold-bg)] border-[var(--app-chip-gold-border)] text-[var(--app-chip-gold-fg)]',
-  library:
-    'bg-[var(--app-chip-violet-bg)] border-[var(--app-chip-violet-border)] text-[var(--app-chip-violet-fg)]',
-  halls:
-    'bg-[var(--app-chip-teal-bg)] border-[var(--app-chip-teal-border)] text-[var(--app-chip-teal-fg)]',
-  certificates:
-    'bg-[var(--app-chip-emerald-bg)] border-[var(--app-chip-emerald-border)] text-[var(--app-chip-emerald-fg)]',
-  students:
-    'bg-[var(--app-chip-cerulean-bg)] border-[var(--app-chip-cerulean-border)] text-[var(--app-chip-cerulean-fg)]',
-  approvals:
-    'bg-[var(--app-chip-gold-bg)] border-[var(--app-chip-gold-border)] text-[var(--app-chip-gold-fg)]',
-  workflow:
-    'bg-[var(--app-chip-teal-bg)] border-[var(--app-chip-teal-border)] text-[var(--app-chip-teal-fg)]',
-  profile:
-    'bg-[var(--app-chip-violet-bg)] border-[var(--app-chip-violet-border)] text-[var(--app-chip-violet-fg)]',
-  users:
-    'bg-[var(--app-chip-cerulean-bg)] border-[var(--app-chip-cerulean-border)] text-[var(--app-chip-cerulean-fg)]',
-  governance:
-    'bg-[var(--app-chip-gold-bg)] border-[var(--app-chip-gold-border)] text-[var(--app-chip-gold-fg)]',
-  audit:
-    'bg-[var(--app-chip-red-bg)] border-[var(--app-chip-red-border)] text-[var(--app-chip-red-fg)]',
-};
-
 function getInitials(name: string): string {
   const parts = name
     .replace(/^(Prof\.|Dr\.|Md\.|Mr\.|Ms\.)\s+/i, '')
@@ -640,27 +611,26 @@ export function PortalView({
               disabled={isLocked}
               title={collapsed ? tab.label : undefined}
               onClick={() => selectTab(tab.id)}
-              className={`relative w-full flex items-center rounded-xl text-[13px] transition-colors text-left ${
+              className={`group relative w-full flex items-center rounded-xl text-[13px] transition-colors text-left ${
                 collapsed
-                  ? 'justify-center h-9.5 px-0'
+                  ? 'justify-center h-10 px-0'
                   : 'gap-2.5 min-h-[44px] lg:min-h-[38px] px-2.5 py-1.5'
               } ${
                 isActive
-                  ? `${PORTAL_ROLE.navItemActive} border border-[var(--app-accent-border)] font-semibold cursor-pointer`
+                  ? `${PORTAL_ROLE.navItemActive} border border-[var(--app-accent-border)]/70 font-semibold cursor-pointer`
                   : isLocked
                   ? `${PORTAL_ROLE.navItem} border border-transparent opacity-50 cursor-not-allowed`
                   : `${PORTAL_ROLE.navItem} border border-transparent font-medium cursor-pointer`
               }`}
             >
-              <span
-                className={`w-6 h-6 rounded-lg border flex items-center justify-center shrink-0 transition-colors ${
+              <Icon
+                className={`w-4 h-4 shrink-0 transition-colors ${
                   isActive
-                    ? 'bg-[var(--app-accent)] border-[var(--app-accent)] text-[var(--app-accent-ink)]'
-                    : TAB_ICON_CHIP[tab.id]
+                    ? 'text-[var(--app-accent-text)]'
+                    : 'text-[var(--app-text-muted)] group-hover:text-[var(--app-text)]'
                 }`}
-              >
-                <Icon className="w-3.5 h-3.5 shrink-0" />
-              </span>
+                strokeWidth={isActive ? 2.15 : 1.8}
+              />
               {!collapsed && (
                 <motion.span
                   initial={{ opacity: 0, x: -6 }}
@@ -879,6 +849,15 @@ export function PortalView({
                     {activeTabMeta.label}
                   </motion.span>
                 </AnimatePresence>
+                <span
+                  aria-hidden="true"
+                  className={`hidden xl:inline text-xs ${PORTAL_ROLE.secondary} opacity-50`}
+                >
+                  ·
+                </span>
+                <span className={`hidden xl:inline text-xs font-medium truncate ${PORTAL_ROLE.secondary}`}>
+                  {ROLE_LABELS[user.role]} · {user.officeCode || user.departmentCode}
+                </span>
               </nav>
             </div>
 
@@ -924,13 +903,13 @@ export function PortalView({
                 </button>
 
                 {notificationsOpen && (
-                  <div className={`absolute right-0 mt-2 w-80 max-w-[calc(100vw-2rem)] rounded-2xl shadow-xl z-40 overflow-hidden ${PORTAL_ROLE.modal}`}>
-                    <div className={`px-4 py-3 border-b ${PORTAL_ROLE.dividerSubtle} flex items-center justify-between ${PORTAL_ROLE.banner}`}>
+                  <div className="absolute right-0 mt-2 w-80 max-w-[calc(100vw-2rem)] rounded-2xl nav-frosted-glass-strong border border-[var(--app-glass-border)] shadow-xl z-40 overflow-hidden">
+                    <div className={`px-4 py-3 border-b ${PORTAL_ROLE.dividerSubtle} flex items-center justify-between`}>
                       <p className={`text-xs font-bold ${PORTAL_ROLE.heading}`}>
                         Targeted Circulars
                       </p>
-                      <span className={`font-mono text-[11px] font-bold px-2 py-0.5 rounded-md tabular-nums ${PORTAL_ROLE.badgeUrgent}`}>
-                        {targetedNotifications.length}
+                      <span className={`font-mono text-xs font-semibold tabular-nums ${PORTAL_ROLE.secondary}`}>
+                        {targetedNotifications.length} items
                       </span>
                     </div>
                     {targetedNotifications.length === 0 ? (
@@ -1391,7 +1370,7 @@ export function PortalView({
                 disabled={isLocked}
                 onClick={() => selectTab(tab.id)}
                 aria-current={isActive ? 'page' : undefined}
-                className={`min-h-[44px] flex flex-col items-center justify-center gap-0.5 rounded-xl transition-all active:scale-95 ${
+                className={`relative min-h-[44px] w-full flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl transition-colors active:scale-95 ${
                   isActive
                     ? 'text-[var(--app-accent-text)] font-semibold cursor-pointer'
                     : isLocked
@@ -1399,14 +1378,27 @@ export function PortalView({
                     : 'text-[var(--app-text-muted)] hover:text-[var(--app-text)] font-medium cursor-pointer'
                 }`}
               >
-                <span
-                  className={`w-9 h-6 rounded-full flex items-center justify-center transition-colors ${
-                    isActive ? 'bg-[var(--app-accent-dim)] text-[var(--app-accent-text)]' : ''
-                  }`}
-                >
-                  <Icon className="w-4 h-4 shrink-0" />
+                <span className="relative w-10 h-6 rounded-full flex items-center justify-center">
+                  {isActive && (
+                    <motion.span
+                      layoutId={
+                        shouldReduceMotion ? undefined : 'portal-bottom-dock-active-capsule'
+                      }
+                      transition={
+                        shouldReduceMotion
+                          ? { duration: 0 }
+                          : { type: 'spring', stiffness: 460, damping: 34, mass: 0.7 }
+                      }
+                      className="absolute inset-0 rounded-full bg-[var(--app-accent-dim)] ring-1 ring-[var(--app-accent-border)]/70"
+                      aria-hidden="true"
+                    />
+                  )}
+                  <Icon
+                    className="relative z-10 w-[18px] h-[18px] shrink-0"
+                    strokeWidth={isActive ? 2.15 : 1.85}
+                  />
                 </span>
-                <span className="text-[10.5px] leading-none truncate max-w-[64px]">
+                <span className="text-[10.5px] leading-none whitespace-nowrap tracking-tight truncate max-w-[64px]">
                   {getMobileDockShortLabel(tab)}
                 </span>
               </button>
@@ -1415,34 +1407,42 @@ export function PortalView({
 
           {(() => {
             const isExtraTabActive = !portalTabs.slice(0, 4).some((t) => t.id === resolvedTab);
+            const isModulesHighlighted = mobileMenuOpen || isExtraTabActive;
             return (
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(true)}
                 aria-label="Open all dashboard modules"
                 aria-expanded={mobileMenuOpen}
-                className={`relative min-h-[44px] flex flex-col items-center justify-center gap-0.5 rounded-xl transition-all active:scale-95 cursor-pointer ${
-                  mobileMenuOpen || isExtraTabActive
+                className={`relative min-h-[44px] w-full flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl transition-colors active:scale-95 cursor-pointer ${
+                  isModulesHighlighted
                     ? 'text-[var(--app-accent-text)] font-semibold'
                     : 'text-[var(--app-text-muted)] hover:text-[var(--app-text)] font-medium'
                 }`}
               >
-                <span
-                  className={`relative w-9 h-6 rounded-full flex items-center justify-center transition-colors ${
-                    mobileMenuOpen || isExtraTabActive
-                      ? 'bg-[var(--app-accent-dim)] text-[var(--app-accent-text)]'
-                      : ''
-                  }`}
-                >
-                  <Menu className="w-4 h-4 shrink-0" />
-                  {isExtraTabActive && (
-                    <span
+                <span className="relative w-10 h-6 rounded-full flex items-center justify-center">
+                  {isModulesHighlighted && (
+                    <motion.span
+                      layoutId={
+                        shouldReduceMotion ? undefined : 'portal-bottom-dock-active-capsule'
+                      }
+                      transition={
+                        shouldReduceMotion
+                          ? { duration: 0 }
+                          : { type: 'spring', stiffness: 460, damping: 34, mass: 0.7 }
+                      }
+                      className="absolute inset-0 rounded-full bg-[var(--app-accent-dim)] ring-1 ring-[var(--app-accent-border)]/70"
                       aria-hidden="true"
-                      className="absolute top-0.5 right-1 w-1.5 h-1.5 rounded-full bg-[var(--app-accent)]"
                     />
                   )}
+                  <Menu
+                    className="relative z-10 w-[18px] h-[18px] shrink-0"
+                    strokeWidth={isModulesHighlighted ? 2.15 : 1.85}
+                  />
                 </span>
-                <span className="text-[10.5px] leading-none">Modules</span>
+                <span className="text-[10.5px] leading-none whitespace-nowrap tracking-tight">
+                  Modules
+                </span>
               </button>
             );
           })()}
