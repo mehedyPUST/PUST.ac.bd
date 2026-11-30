@@ -975,7 +975,7 @@ export function PustShell({
 
   const isPortalAuthenticated =
     (pathname === '/dashboard' || pathname === '/portal') && Boolean(user);
-  const showPublicMobileBottomNav = !isPortalAuthenticated && pathname !== '/offline';
+  const showMobileBottomNav = pathname !== '/offline';
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -988,7 +988,9 @@ export function PustShell({
           <PustContext.Provider value={value}>
           <div
             className={`min-h-screen flex flex-col bg-transparent text-[var(--app-text)] ${
-              showPublicMobileBottomNav ? 'pb-[calc(3.5rem+env(safe-area-inset-bottom))] lg:pb-0' : ''
+              showMobileBottomNav && !isPortalAuthenticated
+                ? 'pb-[calc(3.5rem+env(safe-area-inset-bottom))] lg:pb-0'
+                : ''
             }`}
           >
             <AnimatePresence>
@@ -1115,7 +1117,7 @@ export function PustShell({
           />
           <PwaRegistrar />
           <OfflineIndicator />
-          {showPublicMobileBottomNav && <MobileBottomNav />}
+          {showMobileBottomNav && <MobileBottomNav />}
           <ScrollMarkerBar />
           <GoToTopButton />
         </PustContext.Provider>

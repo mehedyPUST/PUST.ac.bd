@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState, useSyncExternalStore, type FormEvent } from 'react';
-import { ArrowLeft, Eye, EyeOff, KeyRound, Lock, ShieldCheck, UserCheck, UserPlus } from 'lucide-react';
+import { ArrowLeft, Bell, Eye, EyeOff, GraduationCap, Home, KeyRound, Lock, ShieldCheck, UserCheck, UserPlus } from 'lucide-react';
 import { pustApi } from '../../lib/api';
 import type {
   AuthUser,
@@ -10,6 +10,7 @@ import type {
   UserRole,
 } from '../../types/pust';
 import { PustCrest } from '../PustCrest';
+import { usePust } from '../PustContext';
 import {
   OFFICE_SIGNUP_CATEGORIES,
   UNIVERSITY_OFFICE_OPTIONS,
@@ -54,6 +55,7 @@ export function PortalAuthGateway({
   onNavigateVerify,
   onBackToSite,
 }: PortalAuthGatewayProps) {
+  const { navigateTo } = usePust();
   const hasMounted = useSyncExternalStore(
     subscribeNoop,
     getHydratedSnapshot,
@@ -283,29 +285,110 @@ export function PortalAuthGateway({
 
         {/* Right Interactive Auth Forms (First above-the-fold on mobile) */}
         <div className={`order-1 lg:order-2 lg:col-span-7 rounded-2xl p-4 sm:p-8 space-y-4 sm:space-y-5 ${PORTAL_ROLE.card}`}>
-          {/* Compact Mobile Brand Bar (< lg) */}
-          <div className="lg:hidden flex items-center justify-between gap-3 pb-3 border-b border-[var(--color-border-default)]">
-            <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-9 h-9 rounded-lg bg-[var(--color-surface-subtle)] border border-[var(--color-border-default)] p-1 flex items-center justify-center shrink-0">
-                <PustCrest size={24} />
+          {/* Compact Mobile Brand Bar + Quick Campus Icons (< lg) */}
+          <div className="lg:hidden space-y-3 pb-3 border-b border-[var(--color-border-default)]">
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <div className="w-9 h-9 rounded-lg bg-[var(--color-surface-subtle)] border border-[var(--color-border-default)] p-1 flex items-center justify-center shrink-0">
+                  <PustCrest size={24} />
+                </div>
+                <div className="min-w-0">
+                  <p className={`text-[11px] font-semibold tracking-wide truncate text-left ${PORTAL_ROLE.secondary}`}>
+                    {DASHBOARD_EYEBROW}
+                  </p>
+                  <h1 className={`font-serif text-sm font-semibold truncate leading-tight text-left ${PORTAL_ROLE.heading}`}>
+                    PUST Digital Campus
+                  </h1>
+                </div>
               </div>
-              <div className="min-w-0">
-                <p className={`text-[11px] font-semibold tracking-wide truncate ${PORTAL_ROLE.secondary}`}>
-                  {DASHBOARD_EYEBROW}
-                </p>
-                <h1 className={`font-serif text-sm font-semibold truncate leading-tight ${PORTAL_ROLE.heading}`}>
-                  PUST Digital Campus
-                </h1>
-              </div>
+              <button
+                type="button"
+                onClick={onBackToSite}
+                className={`min-h-[44px] sm:min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 shrink-0 cursor-pointer ${PORTAL_ROLE.chromeBtn}`}
+              >
+                <ArrowLeft className="w-3.5 h-3.5 shrink-0" />
+                <span>Website</span>
+              </button>
             </div>
-            <button
-              type="button"
-              onClick={onBackToSite}
-              className={`min-h-[44px] sm:min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 shrink-0 cursor-pointer ${PORTAL_ROLE.chromeBtn}`}
-            >
-              <ArrowLeft className="w-3.5 h-3.5 shrink-0" />
-              <span>Website</span>
-            </button>
+
+            <div className="grid grid-cols-4 gap-2">
+              <button
+                type="button"
+                onClick={onBackToSite}
+                className="min-h-[68px] px-1.5 py-2 rounded-xl bg-[var(--app-surface-2)] border border-[var(--app-border)] flex flex-col items-center justify-center gap-1.5 cursor-pointer active:scale-95 transition-transform"
+              >
+                <span
+                  style={{
+                    backgroundColor: 'var(--app-chip-primary-bg)',
+                    color: 'var(--app-chip-primary-fg)',
+                    borderColor: 'var(--app-chip-primary-border)',
+                  }}
+                  className="w-8 h-8 rounded-lg border flex items-center justify-center"
+                >
+                  <Home className="w-4 h-4" />
+                </span>
+                <span className="text-[10.5px] font-semibold leading-none text-center text-[var(--app-text)]">
+                  Home
+                </span>
+              </button>
+              <button
+                type="button"
+                onClick={() => navigateTo('/academics/departments')}
+                className="min-h-[68px] px-1.5 py-2 rounded-xl bg-[var(--app-surface-2)] border border-[var(--app-border)] flex flex-col items-center justify-center gap-1.5 cursor-pointer active:scale-95 transition-transform"
+              >
+                <span
+                  style={{
+                    backgroundColor: 'var(--app-chip-cerulean-bg)',
+                    color: 'var(--app-chip-cerulean-fg)',
+                    borderColor: 'var(--app-chip-cerulean-border)',
+                  }}
+                  className="w-8 h-8 rounded-lg border flex items-center justify-center"
+                >
+                  <GraduationCap className="w-4 h-4" />
+                </span>
+                <span className="text-[10.5px] font-semibold leading-none text-center text-[var(--app-text)]">
+                  Depts
+                </span>
+              </button>
+              <button
+                type="button"
+                onClick={() => navigateTo('/notices')}
+                className="min-h-[68px] px-1.5 py-2 rounded-xl bg-[var(--app-surface-2)] border border-[var(--app-border)] flex flex-col items-center justify-center gap-1.5 cursor-pointer active:scale-95 transition-transform"
+              >
+                <span
+                  style={{
+                    backgroundColor: 'var(--app-chip-gold-bg)',
+                    color: 'var(--app-chip-gold-fg)',
+                    borderColor: 'var(--app-chip-gold-border)',
+                  }}
+                  className="w-8 h-8 rounded-lg border flex items-center justify-center"
+                >
+                  <Bell className="w-4 h-4" />
+                </span>
+                <span className="text-[10.5px] font-semibold leading-none text-center text-[var(--app-text)]">
+                  Notices
+                </span>
+              </button>
+              <button
+                type="button"
+                onClick={onNavigateVerify}
+                className="min-h-[68px] px-1.5 py-2 rounded-xl bg-[var(--app-surface-2)] border border-[var(--app-border)] flex flex-col items-center justify-center gap-1.5 cursor-pointer active:scale-95 transition-transform"
+              >
+                <span
+                  style={{
+                    backgroundColor: 'var(--app-chip-emerald-bg)',
+                    color: 'var(--app-chip-emerald-fg)',
+                    borderColor: 'var(--app-chip-emerald-border)',
+                  }}
+                  className="w-8 h-8 rounded-lg border flex items-center justify-center"
+                >
+                  <ShieldCheck className="w-4 h-4" />
+                </span>
+                <span className="text-[10.5px] font-semibold leading-none text-center text-[var(--app-text)]">
+                  Verify
+                </span>
+              </button>
+            </div>
           </div>
 
           <div
