@@ -94,9 +94,9 @@ export function PortalOverviewPanel({
         aria-label="Workspace summary banner"
         className={`rounded-xl px-5 py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4 ${PORTAL_ROLE.banner}`}
       >
-        <div className="min-w-0 space-y-1.5">
+        <div className="min-w-0 space-y-1">
           <div className={`flex flex-wrap items-center gap-x-2 gap-y-1 text-xs ${PORTAL_ROLE.secondary}`}>
-            <span className={`font-semibold ${PORTAL_ROLE.heading}`}>
+            <span className="font-semibold text-[var(--app-accent-text)]">
               {ROLE_LABELS[user.role]}
             </span>
             <span aria-hidden="true">·</span>
@@ -110,10 +110,10 @@ export function PortalOverviewPanel({
               </>
             )}
           </div>
-          <h2 className={`text-lg sm:text-xl font-bold tracking-tight leading-snug text-left ${PORTAL_ROLE.heading}`}>
+          <h2 className={`font-serif text-lg sm:text-xl font-semibold tracking-tight leading-snug text-left ${PORTAL_ROLE.heading}`}>
             {user.officeName
-              ? `${user.officeName} — Digital Campus Workspace`
-              : `PUST ${user.departmentCode} — Digital Campus Workspace`}
+              ? `${user.officeName} Workspace`
+              : `PUST ${user.departmentCode} Workspace`}
           </h2>
         </div>
 
@@ -173,14 +173,14 @@ export function PortalOverviewPanel({
         </div>
       )}
 
-      {/* Band 2: 4 Consolidated KPI Stat Cards (Zero Duplication) */}
+      {/* Band 2: 4 Consolidated KPI Stat Cards (Restrained Surface & Typography) */}
       <dl className="grid grid-cols-2 xl:grid-cols-4 gap-3">
         {user.role === 'student' && studentSelf ? (
           <>
             <div className={`rounded-xl p-4 sm:p-5 flex flex-col justify-between gap-3 ${PORTAL_ROLE.card}`}>
               <div className="flex items-start justify-between gap-2">
                 <dt className={`text-xs font-medium ${PORTAL_ROLE.secondary}`}>Cumulative CGPA</dt>
-                <span className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${PORTAL_ROLE.badgeTint}`}>
+                <span className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 bg-[var(--app-accent-dim)] text-[var(--app-accent-text)] border border-[var(--app-accent-border)]">
                   <GraduationCap className="w-4 h-4" />
                 </span>
               </div>
@@ -197,12 +197,12 @@ export function PortalOverviewPanel({
             <div className={`rounded-xl p-4 sm:p-5 flex flex-col justify-between gap-3 ${PORTAL_ROLE.card}`}>
               <div className="flex items-start justify-between gap-2">
                 <dt className={`text-xs font-medium ${PORTAL_ROLE.secondary}`}>Degree Progress</dt>
-                <span className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${PORTAL_ROLE.badgeHonor}`}>
+                <span className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 bg-[var(--app-surface-2)] text-[var(--app-text-muted)] border border-[var(--app-border)]">
                   <ShieldCheck className="w-4 h-4" />
                 </span>
               </div>
               <div className="space-y-2">
-                <dd className="font-mono text-2xl sm:text-[26px] font-bold text-[var(--app-info-text)] tabular-nums leading-none">
+                <dd className={`font-mono text-2xl sm:text-[26px] font-bold tabular-nums leading-none ${PORTAL_ROLE.heading}`}>
                   Sem {semesterNum}
                   <span className={`text-xs font-normal ${PORTAL_ROLE.secondary}`}> / 8</span>
                 </dd>
@@ -218,12 +218,12 @@ export function PortalOverviewPanel({
             <div className={`rounded-xl p-4 sm:p-5 flex flex-col justify-between gap-3 ${PORTAL_ROLE.card}`}>
               <div className="flex items-start justify-between gap-2">
                 <dt className={`text-xs font-medium ${PORTAL_ROLE.secondary}`}>Settled Payments</dt>
-                <span className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${PORTAL_ROLE.badgeWarning}`}>
+                <span className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 bg-[var(--app-surface-2)] text-[var(--app-text-muted)] border border-[var(--app-border)]">
                   <Receipt className="w-4 h-4" />
                 </span>
               </div>
               <div>
-                <dd className="font-mono text-2xl sm:text-[26px] font-bold text-[var(--app-chip-gold-fg)] tabular-nums leading-none">
+                <dd className={`font-mono text-2xl sm:text-[26px] font-bold tabular-nums leading-none ${PORTAL_ROLE.heading}`}>
                   ৳{totalSettledBdt.toLocaleString('en-US')}
                 </dd>
                 <p className={`text-xs mt-2 tabular-nums text-left ${PORTAL_ROLE.secondary}`}>
@@ -235,7 +235,7 @@ export function PortalOverviewPanel({
             <div className={`rounded-xl p-4 sm:p-5 flex flex-col justify-between gap-3 ${PORTAL_ROLE.card}`}>
               <div className="flex items-start justify-between gap-2">
                 <dt className={`text-xs font-medium ${PORTAL_ROLE.secondary}`}>Hall &amp; Conduct</dt>
-                <span className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${PORTAL_ROLE.badgeMetric}`}>
+                <span className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 bg-[var(--app-surface-2)] text-[var(--app-text-muted)] border border-[var(--app-border)]">
                   <CheckCircle2 className="w-4 h-4" />
                 </span>
               </div>
@@ -254,7 +254,7 @@ export function PortalOverviewPanel({
             <div className={`rounded-xl p-4 sm:p-5 flex flex-col justify-between gap-3 ${PORTAL_ROLE.card}`}>
               <div className="flex items-start justify-between gap-2">
                 <dt className={`text-xs font-medium ${PORTAL_ROLE.secondary}`}>Student Records</dt>
-                <span className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${PORTAL_ROLE.badgeTint}`}>
+                <span className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 bg-[var(--app-accent-dim)] text-[var(--app-accent-text)] border border-[var(--app-accent-border)]">
                   <Users className="w-4 h-4" />
                 </span>
               </div>
@@ -271,12 +271,12 @@ export function PortalOverviewPanel({
             <div className={`rounded-xl p-4 sm:p-5 flex flex-col justify-between gap-3 ${PORTAL_ROLE.card}`}>
               <div className="flex items-start justify-between gap-2">
                 <dt className={`text-xs font-medium ${PORTAL_ROLE.secondary}`}>Targeted Circulars</dt>
-                <span className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${PORTAL_ROLE.badgeHonor}`}>
+                <span className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 bg-[var(--app-surface-2)] text-[var(--app-text-muted)] border border-[var(--app-border)]">
                   <Bell className="w-4 h-4" />
                 </span>
               </div>
               <div>
-                <dd className="font-mono text-2xl sm:text-[26px] font-bold text-[var(--app-info-text)] tabular-nums leading-none">
+                <dd className={`font-mono text-2xl sm:text-[26px] font-bold tabular-nums leading-none ${PORTAL_ROLE.heading}`}>
                   {targetedNotifications.length}
                 </dd>
                 <p className={`text-xs mt-2 truncate text-left ${PORTAL_ROLE.secondary}`}>
@@ -290,12 +290,12 @@ export function PortalOverviewPanel({
             <div className={`rounded-xl p-4 sm:p-5 flex flex-col justify-between gap-3 ${PORTAL_ROLE.card}`}>
               <div className="flex items-start justify-between gap-2">
                 <dt className={`text-xs font-medium ${PORTAL_ROLE.secondary}`}>Assigned Unit</dt>
-                <span className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${PORTAL_ROLE.badgeWarning}`}>
+                <span className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 bg-[var(--app-surface-2)] text-[var(--app-text-muted)] border border-[var(--app-border)]">
                   <Building2 className="w-4 h-4" />
                 </span>
               </div>
               <div>
-                <dd className="font-mono text-2xl sm:text-[26px] font-bold leading-none truncate text-[var(--app-chip-gold-fg)]">
+                <dd className={`font-mono text-2xl sm:text-[26px] font-bold leading-none truncate ${PORTAL_ROLE.heading}`}>
                   {user.officeCode || user.departmentCode}
                 </dd>
                 <p className={`text-xs mt-2 truncate text-left ${PORTAL_ROLE.secondary}`}>
@@ -313,7 +313,7 @@ export function PortalOverviewPanel({
                     ? 'Directory Claim'
                     : 'Modules · Pinned'}
                 </dt>
-                <span className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${PORTAL_ROLE.badgeMetric}`}>
+                <span className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 bg-[var(--app-surface-2)] text-[var(--app-text-muted)] border border-[var(--app-border)]">
                   <LayoutGrid className="w-4 h-4" />
                 </span>
               </div>
@@ -411,24 +411,18 @@ export function PortalOverviewPanel({
             )}
 
             {/* Quick Launch List */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              {quickModules.slice(0, 6).map((mod, idx) => {
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              {quickModules.slice(0, 6).map((mod) => {
                 const Icon = mod.icon;
-                const badgeTone =
-                  idx % 3 === 0
-                    ? PORTAL_ROLE.badgeWarning
-                    : idx % 3 === 1
-                    ? PORTAL_ROLE.badgeHonor
-                    : PORTAL_ROLE.badgeMetric;
                 return (
                   <button
                     key={mod.id}
                     type="button"
                     onClick={() => onSelectTab(mod.id)}
-                    className={`group text-left rounded-md border px-3.5 py-2.5 transition-colors cursor-pointer flex items-center justify-between gap-2.5 ${PORTAL_ROLE.cardSubtle} ${PORTAL_ROLE.row}`}
+                    className="group text-left rounded-lg border border-[var(--app-border)] bg-[var(--app-surface-2)]/45 hover:bg-[var(--app-surface-2)] hover:border-[var(--app-accent-border)] px-3.5 py-2.5 transition-colors cursor-pointer flex items-center justify-between gap-2.5"
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
-                      <span className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${badgeTone}`}>
+                      <span className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 bg-[var(--app-surface)] border border-[var(--app-border)] text-[var(--app-accent-text)] group-hover:bg-[var(--app-accent-dim)] group-hover:border-[var(--app-accent-border)] transition-colors">
                         <Icon className="w-3.5 h-3.5" />
                       </span>
                       <div className="min-w-0">
@@ -440,7 +434,7 @@ export function PortalOverviewPanel({
                         </p>
                       </div>
                     </div>
-                    <ArrowRight className={`w-3.5 h-3.5 shrink-0 transition-transform group-hover:translate-x-0.5 ${PORTAL_ROLE.secondary}`} />
+                    <ArrowRight className={`w-3.5 h-3.5 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:text-[var(--app-accent-text)] ${PORTAL_ROLE.secondary}`} />
                   </button>
                 );
               })}
@@ -570,7 +564,7 @@ export function PortalOverviewPanel({
                       type="button"
                       onClick={() => void onRemoveBookmark(b.itemId)}
                       aria-label="Remove bookmark"
-                      className={`p-1.5 rounded-lg cursor-pointer shrink-0 ${PORTAL_ROLE.btnDanger}`}
+                      className="p-1.5 rounded-lg cursor-pointer shrink-0 text-[var(--app-text-faint)] hover:text-[var(--app-danger-text)] hover:bg-[var(--app-danger-bg)] transition-colors"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>

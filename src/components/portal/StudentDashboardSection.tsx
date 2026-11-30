@@ -221,10 +221,10 @@ export function StudentDashboardSection({
     <section
       id="student-dashboard-section"
       aria-labelledby="student-dashboard-heading"
-      className="space-y-2.5"
+      className="space-y-3"
     >
       {/* Top Overview Bar */}
-      <div className={`${PORTAL_ROLE.card} rounded-lg shadow-2xs p-5 sm:p-6 space-y-5`}>
+      <div className={`${PORTAL_ROLE.card} rounded-xl p-5 sm:p-6 space-y-5`}>
         <div
           className={`flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b ${PORTAL_ROLE.dividerSubtle} pb-4`}
         >
@@ -434,17 +434,17 @@ export function StudentDashboardSection({
       </div>
 
       {/* Responsive Grid Layout: Academic Progress + Finance (Row 1), Schedule (Row 2) */}
-      <div className="grid grid-cols-1 xl:grid-cols-12 gap-2.5 items-start">
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-3 items-start">
         {/* Card 1: Academic Progress */}
         <article
           aria-labelledby="card-academic-progress"
-          className={`xl:col-span-7 ${PORTAL_ROLE.card} rounded-lg shadow-2xs overflow-hidden`}
+          className={`xl:col-span-7 ${PORTAL_ROLE.card} rounded-xl overflow-hidden`}
         >
           <div
             className={`px-5 sm:px-6 py-4 ${PORTAL_ROLE.cardSubtle} border-x-0 border-t-0 flex flex-col sm:flex-row sm:items-center justify-between gap-3`}
           >
             <div className="flex items-start sm:items-center gap-3 min-w-0">
-              <div className={`w-9 h-9 rounded-lg ${PORTAL_ROLE.badgeHonor} flex items-center justify-center shrink-0`}>
+              <div className="w-9 h-9 rounded-lg bg-[var(--app-surface)] border border-[var(--app-border)] text-[var(--app-accent-text)] flex items-center justify-center shrink-0">
                 <GraduationCap className="w-4.5 h-4.5" />
               </div>
               <div className="min-w-0">
@@ -707,13 +707,13 @@ export function StudentDashboardSection({
         {/* Card 2: Finance */}
         <article
           aria-labelledby="card-student-finance"
-          className={`xl:col-span-5 ${PORTAL_ROLE.card} rounded-lg shadow-2xs overflow-hidden`}
+          className={`xl:col-span-5 ${PORTAL_ROLE.card} rounded-xl overflow-hidden`}
         >
           <div
             className={`px-5 sm:px-6 py-4 ${PORTAL_ROLE.cardSubtle} border-x-0 border-t-0 flex flex-col sm:flex-row sm:items-center justify-between gap-3`}
           >
             <div className="flex items-start sm:items-center gap-3 min-w-0">
-              <div className={`w-9 h-9 rounded-lg ${PORTAL_ROLE.badgeWarning} flex items-center justify-center shrink-0`}>
+              <div className="w-9 h-9 rounded-lg bg-[var(--app-surface)] border border-[var(--app-border)] text-[var(--app-accent-text)] flex items-center justify-center shrink-0">
                 <Wallet className="w-4.5 h-4.5" />
               </div>
               <div className="min-w-0">
@@ -976,13 +976,13 @@ export function StudentDashboardSection({
         {/* Card 3: Course History */}
         <article
           aria-labelledby="card-course-history"
-          className={`xl:col-span-12 ${PORTAL_ROLE.card} rounded-lg shadow-2xs overflow-hidden`}
+          className={`xl:col-span-12 ${PORTAL_ROLE.card} rounded-xl overflow-hidden`}
         >
           <div
             className={`px-5 sm:px-6 py-4 ${PORTAL_ROLE.cardSubtle} border-x-0 border-t-0 flex flex-col lg:flex-row lg:items-center justify-between gap-3`}
           >
             <div className="flex items-start sm:items-center gap-3">
-              <div className={`w-9 h-9 rounded-lg ${PORTAL_ROLE.badgeUrgent} flex items-center justify-center shrink-0`}>
+              <div className="w-9 h-9 rounded-lg bg-[var(--app-surface)] border border-[var(--app-border)] text-[var(--app-accent-text)] flex items-center justify-center shrink-0">
                 <BookOpen className="w-4.5 h-4.5" />
               </div>
               <div>
@@ -1278,13 +1278,13 @@ export function StudentDashboardSection({
         {/* Card 4: Schedule */}
         <article
           aria-labelledby="card-student-schedule"
-          className={`xl:col-span-12 ${PORTAL_ROLE.card} rounded-lg shadow-2xs overflow-hidden`}
+          className={`xl:col-span-12 ${PORTAL_ROLE.card} rounded-xl overflow-hidden`}
         >
           <div
             className={`px-5 sm:px-6 py-4 ${PORTAL_ROLE.cardSubtle} border-x-0 border-t-0 flex flex-col lg:flex-row lg:items-center justify-between gap-3`}
           >
             <div className="flex items-start sm:items-center gap-3">
-              <div className={`w-9 h-9 rounded-lg ${PORTAL_ROLE.badgeMetric} flex items-center justify-center shrink-0`}>
+              <div className="w-9 h-9 rounded-lg bg-[var(--app-surface)] border border-[var(--app-border)] text-[var(--app-accent-text)] flex items-center justify-center shrink-0">
                 <Calendar className="w-4.5 h-4.5" />
               </div>
               <div>
@@ -1413,9 +1413,9 @@ export function StudentDashboardSection({
                   {upcomingAcademicEvents.map((ev) => (
                     <div
                       key={`${ev.term}-${ev.event}`}
-                      className={`rounded-lg ${PORTAL_ROLE.calloutWarning} p-3.5 space-y-1`}
+                      className="rounded-lg border border-[var(--app-border)] bg-[var(--app-surface-2)]/55 p-3.5 space-y-1"
                     >
-                      <p className={`font-mono text-[11px] ${PORTAL_ROLE.secondary} font-semibold tabular-nums`}>
+                      <p className="font-mono text-[11px] text-[var(--app-accent-text)] font-semibold tabular-nums">
                         {ev.date}
                         {ev.endDate ? ` → ${ev.endDate}` : ''}
                       </p>

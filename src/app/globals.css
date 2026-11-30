@@ -41,9 +41,9 @@ html[data-theme="standard"] {
   --app-danger-text: #B91C1C;
   --app-danger-bg: #FEF2F2;
   --app-danger-border: #FECACA;
-  --app-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 6px 16px -4px rgba(15, 23, 42, 0.08);
-  --app-shadow-lg: 0 4px 10px -2px rgba(15, 23, 42, 0.07), 0 16px 36px -8px rgba(15, 23, 42, 0.12);
-  --app-hover-shadow: 0 10px 28px -6px rgba(0, 96, 70, 0.22), 0 6px 14px -4px rgba(15, 23, 42, 0.10);
+  --app-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px -4px rgba(15, 23, 42, 0.05);
+  --app-shadow-lg: 0 4px 10px -2px rgba(15, 23, 42, 0.06), 0 16px 32px -10px rgba(15, 23, 42, 0.10);
+  --app-hover-shadow: 0 8px 24px -6px rgba(0, 96, 70, 0.16), 0 4px 12px -4px rgba(15, 23, 42, 0.07);
   --app-radial: rgba(0, 96, 70, 0.055);
   --app-card-grad: linear-gradient(180deg, #FFFFFF 0%, #FAFCFB 100%);
   --app-card-grad-alt: linear-gradient(180deg, #F6FAF8 0%, #EFF6F2 100%);
@@ -300,9 +300,9 @@ html[data-theme="basic"] {
   --app-danger-text: #9F1239;
   --app-danger-bg: #FFF1F2;
   --app-danger-border: #FECDD3;
-  --app-shadow: 0 1px 2px rgba(28, 25, 23, 0.06), 0 8px 20px -6px rgba(28, 25, 23, 0.10);
-  --app-shadow-lg: 0 6px 14px -3px rgba(28, 25, 23, 0.10), 0 18px 40px -10px rgba(28, 25, 23, 0.14);
-  --app-hover-shadow: 0 12px 28px -6px rgba(139, 26, 34, 0.20), 0 6px 14px -4px rgba(28, 25, 23, 0.10);
+  --app-shadow: 0 1px 2px rgba(28, 25, 23, 0.04), 0 4px 14px -5px rgba(28, 25, 23, 0.06);
+  --app-shadow-lg: 0 6px 14px -3px rgba(28, 25, 23, 0.08), 0 18px 36px -12px rgba(28, 25, 23, 0.12);
+  --app-hover-shadow: 0 10px 24px -6px rgba(139, 26, 34, 0.16), 0 4px 12px -4px rgba(28, 25, 23, 0.07);
   --app-radial: rgba(139, 26, 34, 0.045);
   --app-card-grad: linear-gradient(180deg, #FFFEFB 0%, #FCF9F4 100%);
   --app-card-grad-alt: linear-gradient(180deg, #FAF5EE 0%, #F4ECE1 100%);
@@ -986,9 +986,9 @@ html[data-theme] .portal-shell {
   --color-input-disabled-text: var(--app-text-faint);
 
   /* Portal elevation system (dashboard-style cards) */
-  --portal-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 2px 6px -2px rgba(15, 23, 42, 0.06);
-  --portal-shadow-md: 0 2px 4px rgba(15, 23, 42, 0.04), 0 8px 20px -6px rgba(15, 23, 42, 0.10);
-  --portal-shadow-lg: 0 8px 16px -4px rgba(15, 23, 42, 0.08), 0 20px 40px -12px rgba(15, 23, 42, 0.14);
+  --portal-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.03), 0 2px 6px -2px rgba(15, 23, 42, 0.04);
+  --portal-shadow-md: 0 2px 4px rgba(15, 23, 42, 0.04), 0 8px 18px -6px rgba(15, 23, 42, 0.07);
+  --portal-shadow-lg: 0 8px 16px -4px rgba(15, 23, 42, 0.06), 0 20px 40px -12px rgba(15, 23, 42, 0.11);
 
   background-color: var(--color-surface-canvas);
   color: var(--color-text-body);

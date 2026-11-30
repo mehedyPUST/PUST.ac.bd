@@ -9,17 +9,12 @@ export interface CardThemeVariant {
   accentClass: string;
 }
 
-/** Cohesive archival surface alternation — avoids multi-hue patchwork */
-const SURFACE_CYCLE = [
-  'card-surface-gradient',
-  'card-surface-gradient-alt',
-] as const;
+/** Cohesive institutional card surface */
+const UNIFIED_SURFACE =
+  'card-surface-gradient border-[var(--app-border)] hover:border-[var(--app-accent-border)]';
 
-const BORDER =
-  'border-[var(--app-border)] hover:border-[var(--app-accent-border)]';
-
-function surfaceAt(idx: number): string {
-  return `${SURFACE_CYCLE[Math.abs(idx) % SURFACE_CYCLE.length]} ${BORDER}`;
+function surfaceAt(_idx: number): string {
+  return UNIFIED_SURFACE;
 }
 
 export function getAlternatingEventCardTheme(

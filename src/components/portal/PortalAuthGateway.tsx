@@ -216,20 +216,22 @@ export function PortalAuthGateway({
       : null;
 
   return (
-    <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-        {/* Left Institutional Context Column (Brand-950 Hero Card) */}
+    <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 lg:py-12">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        {/* Left Institutional Context Column (Brand Hero Card) */}
         <div
-          className={`lg:col-span-5 rounded-xl p-7 sm:p-8 flex flex-col justify-between gap-6 ${PORTAL_ROLE.heroCard}`}
+          className={`lg:col-span-5 rounded-2xl p-7 sm:p-8 flex flex-col justify-between gap-6 ${PORTAL_ROLE.heroCard}`}
         >
           <div className="space-y-4">
-            <div className="flex items-center gap-3">
-              <PustCrest variant="light" size={38} />
+            <div className="flex items-center gap-3.5">
+              <div className="w-11 h-11 rounded-xl bg-white/95 p-1 flex items-center justify-center shrink-0 shadow-xs">
+                <PustCrest size={34} />
+              </div>
               <div>
-                <p className={`text-[11px] font-mono uppercase tracking-widest ${PORTAL_ROLE.onDarkMuted}`}>
+                <p className={`text-[11px] font-semibold tracking-wide ${PORTAL_ROLE.onDarkMuted}`}>
                   Digital Campus Portal
                 </p>
-                <h1 className="font-serif text-2xl font-medium text-white leading-tight">
+                <h1 className="font-serif text-xl sm:text-2xl font-medium text-white leading-tight">
                   Pabna University of Science &amp; Technology
                 </h1>
               </div>
@@ -239,28 +241,28 @@ export function PortalAuthGateway({
             </p>
           </div>
 
-          <div className="space-y-3 pt-4 border-t border-white/15 text-xs">
+          <div className="space-y-2.5 pt-4 border-t border-white/15 text-xs">
             <button
               type="button"
               onClick={onNavigateVerify}
-              className={`w-full px-4 py-2.5 rounded-lg font-medium text-left flex items-center justify-between cursor-pointer ${PORTAL_ROLE.chromeBtn}`}
+              className="w-full min-h-[42px] px-4 py-2.5 rounded-lg font-medium text-left flex items-center justify-between cursor-pointer bg-white/10 hover:bg-white/18 text-white border border-white/15 transition-colors"
             >
               <span>Public Document &amp; Receipt Verification</span>
-              <ShieldCheck className={`w-4 h-4 ${PORTAL_ROLE.iconWarning}`} />
+              <ShieldCheck className="w-4 h-4 text-amber-300 shrink-0" />
             </button>
             <button
               type="button"
               onClick={onBackToSite}
-              className={`w-full px-4 py-2.5 rounded-lg font-medium flex items-center gap-2 cursor-pointer ${PORTAL_ROLE.chromeBtn}`}
+              className="w-full min-h-[42px] px-4 py-2.5 rounded-lg font-medium flex items-center gap-2 cursor-pointer bg-black/20 hover:bg-black/30 text-white/95 border border-white/15 transition-colors"
             >
-              <ArrowLeft className="w-4 h-4" />
+              <ArrowLeft className="w-4 h-4 shrink-0" />
               <span>Return to University Website</span>
             </button>
           </div>
         </div>
 
         {/* Right Interactive Auth Forms (Raised Card) */}
-        <div className={`lg:col-span-7 rounded-xl p-6 sm:p-8 space-y-5 shadow-2xs ${PORTAL_ROLE.card}`}>
+        <div className={`lg:col-span-7 rounded-2xl p-6 sm:p-8 space-y-5 ${PORTAL_ROLE.card}`}>
           <div role="tablist" aria-label="Portal authentication mode" className={`flex flex-wrap gap-1.5 p-1 rounded-lg ${PORTAL_ROLE.tabBar}`}>
             <button
               type="button"
