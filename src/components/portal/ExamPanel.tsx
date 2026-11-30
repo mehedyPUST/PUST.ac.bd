@@ -21,6 +21,7 @@ import {
 import { pustApi } from '../../lib/api';
 import { usePust } from '../PustContext';
 import { PortalRecordsSkeleton } from '../PustSkeletons';
+import { ScrollableFilterBar } from '../ScrollableFilterBar';
 import { DigitalCheckoutModal, type CheckoutTarget } from './DigitalCheckoutModal';
 import { DigitalDocumentModal, type DigitalDocumentData } from './DigitalDocumentModal';
 import { ExamCommitteeGradesDashboard } from './ExamCommitteeGradesDashboard';
@@ -1239,11 +1240,13 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
           )}
         </div>
 
-        <div
-          ref={examTabBarRef}
+        <ScrollableFilterBar
+          scrollRef={examTabBarRef}
+          variant="tray"
           role="tablist"
           aria-label="Examination workspace sections"
-          className={`flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap items-center gap-1.5 p-1.5 rounded-xl border ${PORTAL_ROLE.divider} bg-[var(--app-surface-2)]`}
+          className={`p-1.5 rounded-xl border ${PORTAL_ROLE.divider} bg-[var(--app-surface-2)]`}
+          trackClassName="gap-1.5"
         >
           {examTabs.map((tab) => {
             const active = examTab === tab.id;
@@ -1288,7 +1291,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
               </button>
             );
           })}
-        </div>
+        </ScrollableFilterBar>
       </div>
 
       {error && (

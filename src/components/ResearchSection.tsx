@@ -24,6 +24,7 @@ import { EditTriggerButton } from './EditTriggerButton';
 import { MotionCard, MotionReveal } from './MotionPrimitives';
 import { usePust } from './PustContext';
 import { ResilientImage } from './ResilientImage';
+import { ScrollableFilterBar } from './ScrollableFilterBar';
 
 interface ResearchSectionProps {
   publications: PublicationRecord[];
@@ -237,7 +238,12 @@ export function ResearchSection({
         </div>
 
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
-          <div className="flex overflow-x-auto no-scrollbar sm:flex-wrap items-center gap-1.5 -mx-1 px-1 pb-1 sm:pb-0">
+          <ScrollableFilterBar
+            variant="plain"
+            role="group"
+            aria-label="Filter publications by department"
+            trackClassName="gap-1.5 py-0.5"
+          >
             {publicationDeptCodes.map((code) => {
               const active = selectedDeptFilter === code;
               return (
@@ -267,7 +273,7 @@ export function ResearchSection({
             >
               DOI Indexed Only
             </button>
-          </div>
+          </ScrollableFilterBar>
 
           <div className="relative w-full md:w-64 shrink-0">
             <Search className="w-3.5 h-3.5 text-[var(--app-text-faint)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -644,7 +650,12 @@ export function ResearchSection({
               </a>
             </div>
 
-            <div className="flex overflow-x-auto no-scrollbar sm:flex-wrap gap-1.5 -mx-1 px-1 pb-1 sm:pb-0">
+            <ScrollableFilterBar
+              variant="plain"
+              role="group"
+              aria-label="Filter research output by faculty"
+              trackClassName="gap-1.5 py-0.5"
+            >
               {RESEARCH_FACULTY_FILTERS.map((fac) => {
                 const active = selectedFaculty === fac.value;
                 return (
@@ -670,7 +681,7 @@ export function ResearchSection({
                   </button>
                 );
               })}
-            </div>
+            </ScrollableFilterBar>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
               {visibleResearchDepts.map((dept, idx) => {

@@ -25,6 +25,7 @@ import { getAvailableRoleContexts } from '../lib/roleContext';
 import { pustApi } from '../lib/api';
 import { AdminModeSwitch } from './AdminModeSwitch';
 import { PustCrest } from './PustCrest';
+import { ScrollableFilterBar } from './ScrollableFilterBar';
 import { usePust } from './PustContext';
 import { ThemeSwitcher } from './ThemeSwitcher';
 import { AdminAuditLogPanel } from './portal/AdminAuditLogPanel';
@@ -148,7 +149,7 @@ export function PortalView({
   const shouldReduceMotion = useReducedMotion();
   const workspaceTopRef = useRef<HTMLElement>(null);
   const navRailRef = useRef<HTMLElement>(null);
-  const mobileTabBarRef = useRef<HTMLElement>(null);
+  const mobileTabBarRef = useRef<HTMLDivElement>(null);
   const mobileTabBtnRefs = useRef<Partial<Record<PortalTab, HTMLButtonElement | null>>>({});
   const notificationsRef = useRef<HTMLDivElement>(null);
   const tabButtonRefs = useRef<Partial<Record<PortalTab, HTMLButtonElement | null>>>({});
@@ -982,10 +983,13 @@ export function PortalView({
             </header>
 
             {/* Mobile Single-Line Quick Tab Strip (< lg) */}
-            <nav
-              ref={mobileTabBarRef}
+            <ScrollableFilterBar
+              as="nav"
+              scrollRef={mobileTabBarRef}
+              variant="tray"
               aria-label="Quick portal modules"
-              className={`lg:hidden mt-2 flex flex-nowrap items-center gap-1 overflow-x-auto no-scrollbar p-1 rounded-xl border ${PORTAL_ROLE.chrome}`}
+              className={`lg:hidden mt-2 w-full p-1 rounded-xl border ${PORTAL_ROLE.chrome}`}
+              trackClassName="gap-1"
             >
               {portalTabs.map((tab) => {
                 const Icon = tab.icon;
@@ -1026,7 +1030,7 @@ export function PortalView({
                   </button>
                 );
               })}
-            </nav>
+            </ScrollableFilterBar>
           </div>
 
           {/* Grid 4: Main Workspace Canvas */}

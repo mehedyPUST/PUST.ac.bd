@@ -32,6 +32,7 @@ import {
   type PortalTabItem,
 } from './portalMeta';
 import { PORTAL_ROLE } from './portalTheme';
+import { ScrollableFilterBar } from '../ScrollableFilterBar';
 
 interface PortalOverviewPanelProps {
   user: AuthUser;
@@ -146,7 +147,12 @@ export function PortalOverviewPanel({
             <ArrowLeftRight className={`w-3.5 h-3.5 ${PORTAL_ROLE.iconHonor}`} />
             <span>Active Appointments ({roleContexts.length})</span>
           </div>
-          <div className="flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap gap-2 pb-0.5 sm:pb-0">
+          <ScrollableFilterBar
+            variant="plain"
+            role="group"
+            aria-label="Switch active role context"
+            trackClassName="gap-2 py-0.5"
+          >
             {roleContexts.map((ctx) => {
               const isActive = ctx.key === activeRoleKey;
               return (
@@ -169,7 +175,7 @@ export function PortalOverviewPanel({
                 </button>
               );
             })}
-          </div>
+          </ScrollableFilterBar>
         </div>
       )}
 

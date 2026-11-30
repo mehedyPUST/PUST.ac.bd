@@ -18,6 +18,7 @@ import { MotionReveal } from './MotionPrimitives';
 import { usePust } from './PustContext';
 import { PageHeaderAndSectionSkeleton } from './PustSkeletons';
 import { ResilientImage } from './ResilientImage';
+import { ScrollableFilterBar } from './ScrollableFilterBar';
 
 type CampusZone = 'All' | CampusZoneType;
 
@@ -240,10 +241,12 @@ export function CampusMapSection() {
 
             {/* Precinct Filter Bar + Active Building Stepper */}
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
-              <div
+              <ScrollableFilterBar
+                variant="tray"
                 role="group"
                 aria-label="Filter campus buildings by precinct"
-                className="inline-flex overflow-x-auto no-scrollbar sm:flex-wrap gap-1 p-1 rounded-lg bg-[var(--app-surface-2)] border border-[var(--app-border)] max-w-full"
+                className="p-1 rounded-lg bg-[var(--app-surface-2)] border border-[var(--app-border)]"
+                trackClassName="gap-1"
               >
                 {ZONES.map((zone) => {
                   const active = selectedZone === zone;
@@ -263,7 +266,7 @@ export function CampusMapSection() {
                     </button>
                   );
                 })}
-              </div>
+              </ScrollableFilterBar>
 
               <div className="inline-flex items-center self-start md:self-auto gap-1.5 rounded-lg bg-[var(--app-surface)] border border-[var(--app-border)] p-1">
                 <button

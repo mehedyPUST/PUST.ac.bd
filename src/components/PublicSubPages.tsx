@@ -39,6 +39,7 @@ import { AcademicCalendarView } from './AcademicCalendarView';
 import { EditTriggerButton } from './EditTriggerButton';
 import { GstEligibilityChecker } from './GstEligibilityChecker';
 import { MotionCard, MotionReveal, SubPagePanel } from './MotionPrimitives';
+import { ScrollableFilterBar } from './ScrollableFilterBar';
 import {
   CardsGridSkeleton,
   HeroSummarySkeleton,
@@ -222,7 +223,7 @@ export function PublicSubPages({
   const deptGroupsRef = useRef<HTMLDivElement>(null);
   const noticesBoardRef = useRef<HTMLDivElement>(null);
   const pendingNoticeCatRef = useRef<'All' | NoticeCategory | null>(null);
-  const noticeFilterNavRef = useRef<HTMLElement>(null);
+  const noticeFilterNavRef = useRef<HTMLDivElement>(null);
   const noticeFilterBtnRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const noticeScopeGroupRef = useRef<HTMLDivElement>(null);
   const noticeScopeBtnRefs = useRef<Record<string, HTMLButtonElement | null>>({});
@@ -523,7 +524,11 @@ export function PublicSubPages({
                 label="Edit Section"
               />
             </div>
-            <div className="flex overflow-x-auto no-scrollbar sm:flex-wrap gap-2 -mx-4 px-4 sm:mx-0 sm:px-0 pb-1">
+            <ScrollableFilterBar
+              variant="plain"
+              aria-label="About PUST sections"
+              trackClassName="gap-2 py-0.5"
+            >
               {aboutTabs.map((tab) => (
                 <Link
                   key={tab.route}
@@ -537,7 +542,7 @@ export function PublicSubPages({
                   {tab.label}
                 </Link>
               ))}
-            </div>
+            </ScrollableFilterBar>
           </div>
 
           <SubPagePanel subKey={activeSlug} className="space-y-10">
@@ -954,12 +959,15 @@ export function PublicSubPages({
           </div>
         </header>
 
-        <nav
-          aria-label="Academics sections"
-          className="bg-[var(--app-surface)] border-b border-[var(--app-border)]"
-        >
+        <div className="bg-[var(--app-surface)] border-b border-[var(--app-border)]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex overflow-x-auto no-scrollbar gap-1 -mx-2 px-2 py-2.5">
+            <ScrollableFilterBar
+              as="nav"
+              variant="plain"
+              aria-label="Academics sections"
+              className="w-full py-2.5"
+              trackClassName="gap-1"
+            >
               {academicSubTabs.map((tab) => {
                 const isActive = tab.matchRoutes
                   ? tab.matchRoutes.includes(route)
@@ -983,9 +991,9 @@ export function PublicSubPages({
                   </Link>
                 );
               })}
-            </div>
+            </ScrollableFilterBar>
           </div>
-        </nav>
+        </div>
 
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-12 space-y-10">
 
@@ -1411,7 +1419,12 @@ export function PublicSubPages({
                       </div>
 
                       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-                        <div className="flex overflow-x-auto no-scrollbar sm:flex-wrap gap-1.5 -mx-4 px-4 sm:mx-0 sm:px-0 pb-1 sm:pb-0">
+                        <ScrollableFilterBar
+                          variant="plain"
+                          role="group"
+                          aria-label="Filter official forms by category"
+                          trackClassName="gap-1.5"
+                        >
                           {officialCategories.map((cat) => (
                             <button
                               key={cat}
@@ -1426,7 +1439,7 @@ export function PublicSubPages({
                               {cat}
                             </button>
                           ))}
-                        </div>
+                        </ScrollableFilterBar>
 
                         <div className="relative w-full lg:w-64 shrink-0">
                           <label htmlFor="official-forms-filter" className="sr-only">
@@ -1879,7 +1892,11 @@ export function PublicSubPages({
             <h1 className="font-serif text-fluid-h1 font-semibold text-[var(--app-text)] tracking-tight">
               {admissionTabs.find((t) => t.route === route)?.label || 'Admissions'}
             </h1>
-            <div className="flex overflow-x-auto no-scrollbar sm:flex-wrap gap-2 -mx-4 px-4 sm:mx-0 sm:px-0 pb-1">
+            <ScrollableFilterBar
+              variant="plain"
+              aria-label="Admissions program sections"
+              trackClassName="gap-2 py-0.5"
+            >
               {admissionTabs.map((t) => (
                 <Link
                   key={t.route}
@@ -1894,7 +1911,7 @@ export function PublicSubPages({
                   {t.label}
                 </Link>
               ))}
-            </div>
+            </ScrollableFilterBar>
           </div>
 
           <SubPagePanel subKey={route === '/admissions' ? '/admissions/undergraduate' : route}>
@@ -2426,7 +2443,11 @@ export function PublicSubPages({
             <h1 className="font-serif text-fluid-h1 font-semibold text-[var(--app-text)] tracking-tight">
               {currentFac.title}
             </h1>
-            <div className="flex overflow-x-auto no-scrollbar sm:flex-wrap gap-2 -mx-4 px-4 sm:mx-0 sm:px-0 pb-1">
+            <ScrollableFilterBar
+              variant="plain"
+              aria-label="Campus facilities sections"
+              trackClassName="gap-2 py-0.5"
+            >
               {facTabs.map((f) => (
                 <Link
                   key={f.route}
@@ -2440,7 +2461,7 @@ export function PublicSubPages({
                   {f.label}
                 </Link>
               ))}
-            </div>
+            </ScrollableFilterBar>
           </div>
 
           <SubPagePanel subKey={currentFac.route} className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
@@ -2830,11 +2851,13 @@ export function PublicSubPages({
               />
             </div>
 
-            <div
-              ref={noticeScopeGroupRef}
+            <ScrollableFilterBar
+              scrollRef={noticeScopeGroupRef}
+              variant="tray"
               role="group"
               aria-label="Filter notices by board scope"
-              className="inline-flex flex-nowrap items-center self-start md:self-auto p-1 rounded-xl bg-[var(--app-surface)] border border-[var(--app-border)] overflow-x-auto no-scrollbar max-w-full shrink-0"
+              className="self-start md:self-auto p-1 rounded-xl bg-[var(--app-surface)] border border-[var(--app-border)] shrink-0"
+              trackClassName="gap-0.5"
             >
               {(
                 [
@@ -2859,13 +2882,16 @@ export function PublicSubPages({
                   {scope.label}
                 </button>
               ))}
-            </div>
+            </ScrollableFilterBar>
           </div>
 
-          <nav
-            ref={noticeFilterNavRef}
+          <ScrollableFilterBar
+            as="nav"
+            scrollRef={noticeFilterNavRef}
+            variant="plain"
             aria-label="Notice categories"
-            className="flex flex-nowrap items-center overflow-x-auto no-scrollbar gap-1.5 -mx-4 px-4 sm:mx-0 sm:px-0 pb-1 min-w-0"
+            className="w-full"
+            trackClassName="gap-1.5 py-0.5"
           >
             {NOTICE_FILTERS.map((cat) => (
               <button
@@ -2885,7 +2911,7 @@ export function PublicSubPages({
                 {cat}
               </button>
             ))}
-          </nav>
+          </ScrollableFilterBar>
         </div>
 
         <SubPagePanel subKey={route}>

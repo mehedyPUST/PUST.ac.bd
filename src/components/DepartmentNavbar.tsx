@@ -12,6 +12,7 @@ import type {
 } from '../types/pust';
 import { AdminModeSwitch } from './AdminModeSwitch';
 import { PustCrest } from './PustCrest';
+import { ScrollableFilterBar } from './ScrollableFilterBar';
 
 interface DepartmentNavbarProps {
   departmentCode: string;
@@ -47,7 +48,7 @@ export function DepartmentNavbar({
   );
   const deptHref = `/academics/departments/${encodeURIComponent(normalizedCode.toLowerCase())}`;
   const isAdmin = user?.role === 'admin';
-  const navRef = useRef<HTMLElement>(null);
+  const navRef = useRef<HTMLDivElement>(null);
   const activeBtnRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
@@ -147,10 +148,13 @@ export function DepartmentNavbar({
         </div>
 
         {/* Sub-navigation tabs */}
-        <nav
-          ref={navRef}
+        <ScrollableFilterBar
+          as="nav"
+          scrollRef={navRef}
+          variant="plain"
           aria-label="Department section navigation"
-          className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-2 scroll-smooth"
+          className="w-full py-2"
+          trackClassName="gap-1.5"
         >
           {DEPARTMENT_NAV_ITEMS.map((item) => {
             const active = !isPersonPage && activeTab === item.id;
@@ -176,7 +180,7 @@ export function DepartmentNavbar({
               </button>
             );
           })}
-        </nav>
+        </ScrollableFilterBar>
       </div>
     </header>
   );

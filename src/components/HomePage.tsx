@@ -35,6 +35,7 @@ import {
   NoticeListSkeleton,
 } from './PustSkeletons';
 import { ResilientImage } from './ResilientImage';
+import { ScrollableFilterBar } from './ScrollableFilterBar';
 import type {
   AboutContentRecord,
   BannerSlideRecord,
@@ -870,10 +871,12 @@ export function HomePage({
                   </div>
                 </div>
 
-                <div
-                  className="flex flex-nowrap overflow-x-auto no-scrollbar sm:inline-flex sm:flex-wrap gap-1 p-1 rounded-lg bg-[var(--app-surface-2)] border border-[var(--app-border)] max-w-full"
+                <ScrollableFilterBar
+                  variant="tray"
                   role="group"
                   aria-label="Filter circulars by category"
+                  className="p-1 rounded-lg bg-[var(--app-surface-2)] border border-[var(--app-border)]"
+                  trackClassName="gap-1"
                 >
                   {NOTICE_CATS.map((cat) => {
                     const active = noticeCategory === cat;
@@ -893,7 +896,7 @@ export function HomePage({
                       </button>
                     );
                   })}
-                </div>
+                </ScrollableFilterBar>
               </div>
             </MotionReveal>
 
@@ -1103,10 +1106,12 @@ export function HomePage({
                   </div>
                 </div>
 
-                <div
-                  className="flex flex-nowrap overflow-x-auto no-scrollbar sm:inline-flex sm:flex-wrap gap-1 p-1 rounded-lg bg-[var(--app-surface-2)] border border-[var(--app-border)] max-w-full"
+                <ScrollableFilterBar
+                  variant="tray"
                   role="group"
                   aria-label="Filter publications by department"
+                  className="p-1 rounded-lg bg-[var(--app-surface-2)] border border-[var(--app-border)]"
+                  trackClassName="gap-1"
                 >
                   {pubDeptFilters.map((code) => {
                     const active = pubDeptFilter === code;
@@ -1126,7 +1131,7 @@ export function HomePage({
                       </button>
                     );
                   })}
-                </div>
+                </ScrollableFilterBar>
               </div>
             </MotionReveal>
 
@@ -1320,10 +1325,12 @@ export function HomePage({
                 </div>
               </div>
 
-              <div
-                className="flex flex-nowrap overflow-x-auto no-scrollbar sm:inline-flex sm:flex-wrap gap-1 p-1 rounded-lg bg-[var(--app-surface-2)] border border-[var(--app-border)] max-w-full"
+              <ScrollableFilterBar
+                variant="tray"
                 role="group"
                 aria-label="Filter news and events by category"
+                className="p-1 rounded-lg bg-[var(--app-surface-2)] border border-[var(--app-border)]"
+                trackClassName="gap-1"
               >
                 {NEWS_EVENT_CATS.map((cat) => {
                   const active = eventCategory === cat;
@@ -1343,7 +1350,7 @@ export function HomePage({
                     </button>
                   );
                 })}
-              </div>
+              </ScrollableFilterBar>
             </div>
           </MotionReveal>
 

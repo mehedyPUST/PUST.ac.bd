@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, CheckCircle2, Compass, Info } from 'lucide-react';
 import type { DepartmentRecord } from '../types/pust';
+import { ScrollableFilterBar } from './ScrollableFilterBar';
 
 type GstUnitKey = 'A' | 'B' | 'C';
 
@@ -121,10 +122,12 @@ export function GstEligibilityChecker({
           </div>
         </div>
 
-        <div
-          className="flex overflow-x-auto no-scrollbar sm:flex-wrap gap-1.5 w-full sm:w-auto pb-1 sm:pb-0"
+        <ScrollableFilterBar
+          variant="plain"
           role="group"
           aria-label="Select GST Unit"
+          className="w-full sm:w-auto"
+          trackClassName="gap-1.5 py-0.5"
         >
           {(
             [
@@ -146,7 +149,7 @@ export function GstEligibilityChecker({
               {u.label}
             </button>
           ))}
-        </div>
+        </ScrollableFilterBar>
       </div>
 
       <div className="p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">

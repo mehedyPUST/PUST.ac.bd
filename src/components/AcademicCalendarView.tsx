@@ -20,6 +20,7 @@ import { downloadIcsCalendar } from '../lib/calendarExport';
 import type { AcademicCalendarCategory, AcademicCalendarItem } from '../types/pust';
 import { EditTriggerButton } from './EditTriggerButton';
 import { MotionCard, MotionReveal } from './MotionPrimitives';
+import { ScrollableFilterBar } from './ScrollableFilterBar';
 
 export type CalendarFilterCategory = 'all' | AcademicCalendarCategory;
 
@@ -504,10 +505,11 @@ export function AcademicCalendarView({ items }: AcademicCalendarViewProps) {
       {/* Category Filters & Timeframe / View Switcher */}
       <div className="space-y-3 border-b border-[var(--app-border)] pb-5">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-          <div
+          <ScrollableFilterBar
+            variant="plain"
             role="group"
             aria-label="Filter calendar by event category"
-            className="flex items-center gap-1.5 overflow-x-auto no-scrollbar sm:flex-wrap pb-1 sm:pb-0 -mx-4 px-4 sm:mx-0 sm:px-0"
+            trackClassName="gap-1.5 py-0.5"
           >
             {(
               [
@@ -545,7 +547,7 @@ export function AcademicCalendarView({ items }: AcademicCalendarViewProps) {
                 </button>
               );
             })}
-          </div>
+          </ScrollableFilterBar>
 
           <div className="flex flex-wrap items-center gap-2 shrink-0">
             {/* Upcoming vs All Dates */}
@@ -1153,7 +1155,12 @@ export function AcademicCalendarHighlights({ items }: { items: AcademicCalendarI
         </Link>
       </div>
 
-      <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar sm:flex-wrap pb-1 sm:pb-0">
+      <ScrollableFilterBar
+        variant="plain"
+        role="group"
+        aria-label="Filter upcoming calendar highlights"
+        trackClassName="gap-1.5 py-0.5"
+      >
         {(
           [
             { id: 'all', label: 'All Upcoming' },
@@ -1175,7 +1182,7 @@ export function AcademicCalendarHighlights({ items }: { items: AcademicCalendarI
             {tab.label}
           </button>
         ))}
-      </div>
+      </ScrollableFilterBar>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch">
         {filtered.map((item, idx) => {

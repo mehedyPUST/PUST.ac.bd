@@ -11,6 +11,7 @@ import { EditTriggerButton } from './EditTriggerButton';
 import { MotionCard, MotionReveal, SubPagePanel } from './MotionPrimitives';
 import { usePust } from './PustContext';
 import { PageHeaderAndSectionSkeleton } from './PustSkeletons';
+import { ScrollableFilterBar } from './ScrollableFilterBar';
 
 interface GovernanceSectionProps {
   route: AppRoute;
@@ -137,9 +138,11 @@ export function GovernanceSection({ route }: GovernanceSectionProps) {
           </p>
         </div>
 
-        <nav
+        <ScrollableFilterBar
+          as="nav"
+          variant="plain"
           aria-label="Governance sub-navigation"
-          className="flex overflow-x-auto no-scrollbar sm:flex-wrap gap-2 -mx-4 px-4 sm:mx-0 sm:px-0 pb-1"
+          trackClassName="gap-2 py-0.5"
         >
           {GOVERNANCE_TABS.map((tab) => {
             const isActive = activeRoute === tab.route;
@@ -157,7 +160,7 @@ export function GovernanceSection({ route }: GovernanceSectionProps) {
               </Link>
             );
           })}
-        </nav>
+        </ScrollableFilterBar>
       </div>
 
       {/* Content by Governance Sub-Page */}

@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { pustApi } from '../../lib/api';
 import { PortalRecordsSkeleton } from '../PustSkeletons';
+import { ScrollableFilterBar } from '../ScrollableFilterBar';
 import { PORTAL_ROLE } from './portalTheme';
 import type {
   AuthUser,
@@ -918,11 +919,13 @@ export function ExamCommitteeGradesDashboard({
       <div className={`px-4 sm:px-6 py-4 border-b ${PORTAL_ROLE.dividerSubtle} space-y-3`}>
         {/* Row 1: Animated Category Tabs + Mean/Pass Metrics */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
-          <div
-            ref={statusTabBarRef}
+          <ScrollableFilterBar
+            scrollRef={statusTabBarRef}
+            variant="tray"
             role="tablist"
             aria-label="Filter raw grades by review category"
-            className={`${PORTAL_ROLE.tabBar} flex flex-nowrap items-center overflow-x-auto no-scrollbar sm:flex-wrap gap-1 p-1 rounded-xl max-w-full`}
+            className={`${PORTAL_ROLE.tabBar} p-1 rounded-xl`}
+            trackClassName="gap-1"
           >
             {statusTabs.map((tab) => {
               const active = statusFilter === tab.id;
@@ -966,7 +969,7 @@ export function ExamCommitteeGradesDashboard({
                 </button>
               );
             })}
-          </div>
+          </ScrollableFilterBar>
 
           <div
             className={`flex flex-wrap items-center justify-between md:justify-end gap-x-3 gap-y-1 text-xs ${PORTAL_ROLE.secondary} font-mono tabular-nums shrink-0`}

@@ -58,6 +58,7 @@ import { PersonProfileModal } from './PersonProfileModal';
 import { PersonThumbnail } from './PersonProfileView';
 import { usePust } from './PustContext';
 import { ResilientImage } from './ResilientImage';
+import { ScrollableFilterBar } from './ScrollableFilterBar';
 import { ShareProfileModal } from './ShareProfileModal';
 
 function buildDepartmentVision(dept: DepartmentRecord): string {
@@ -1351,7 +1352,12 @@ export function DepartmentDetailView({
                   {facultyMembers.length > 0 && (
                     <div className="flex flex-col sm:flex-row sm:items-center gap-3">
                       {designationOptions.length > 2 && (
-                        <div className="flex flex-wrap gap-1.5">
+                        <ScrollableFilterBar
+                          variant="plain"
+                          role="group"
+                          aria-label="Filter faculty by designation"
+                          trackClassName="gap-1.5 py-0.5"
+                        >
                           {designationOptions.map((roleOpt) => (
                             <button
                               key={roleOpt}
@@ -1367,7 +1373,7 @@ export function DepartmentDetailView({
                               {roleOpt}
                             </button>
                           ))}
-                        </div>
+                        </ScrollableFilterBar>
                       )}
 
                       <div className="relative w-full sm:w-64">

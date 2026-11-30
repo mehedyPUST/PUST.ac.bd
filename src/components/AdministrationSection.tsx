@@ -22,6 +22,7 @@ import { MotionCard, MotionReveal, SubPagePanel } from './MotionPrimitives';
 import { usePust } from './PustContext';
 import { PageHeaderAndSectionSkeleton } from './PustSkeletons';
 import { ResilientImage } from './ResilientImage';
+import { ScrollableFilterBar } from './ScrollableFilterBar';
 import type {
   AdministrativeUnit,
   UniversityProfile,
@@ -253,9 +254,12 @@ export function AdministrationSection({
   return (
     <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 space-y-8 lg:space-y-10">
       {/* Horizontal Quick Navigation Strip for Principal Administration Offices */}
-      <nav
+      <ScrollableFilterBar
+        as="nav"
+        variant="plain"
         aria-label="Administration offices navigation"
-        className="flex overflow-x-auto no-scrollbar sm:flex-wrap gap-2 -mx-4 px-4 sm:mx-0 sm:px-0 pb-1"
+        className="w-full"
+        trackClassName="sm:flex-wrap gap-2 py-0.5"
       >
         <Link
           href="/administration"
@@ -283,7 +287,7 @@ export function AdministrationSection({
             </Link>
           );
         })}
-      </nav>
+      </ScrollableFilterBar>
 
       {/* Band 1: Institutional Masthead, Architectural Frame & Operational Ribbon */}
       <section className="editable-region rounded-2xl border border-[var(--app-border)] card-surface-gradient p-6 sm:p-8 space-y-6 lg:space-y-8">
@@ -900,10 +904,12 @@ export function AdministrationSection({
 
                 <div className="flex flex-wrap items-center gap-3">
                   <EditTriggerButton target={{ kind: 'unit' }} label="Edit Units" variant="compact" />
-                  <div
-                    className="flex overflow-x-auto no-scrollbar sm:flex-wrap gap-1 p-1 bg-[var(--app-surface-2)] border border-[var(--app-border)] rounded-lg max-w-full"
+                  <ScrollableFilterBar
+                    variant="tray"
                     role="group"
                     aria-label="Filter administrative units by category"
+                    className="p-1 bg-[var(--app-surface-2)] border border-[var(--app-border)] rounded-lg"
+                    trackClassName="gap-1"
                   >
                     {UNIT_TABS.map((tab) => {
                       const active = unitFilter === tab;
@@ -922,7 +928,7 @@ export function AdministrationSection({
                         </button>
                       );
                     })}
-                  </div>
+                  </ScrollableFilterBar>
                 </div>
               </div>
 

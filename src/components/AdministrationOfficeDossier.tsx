@@ -16,6 +16,7 @@ import {
 import { getAlternatingOfficeCardClass } from '../lib/cardTheme';
 import { EditTriggerButton } from './EditTriggerButton';
 import { MotionCard, MotionReveal } from './MotionPrimitives';
+import { ScrollableFilterBar } from './ScrollableFilterBar';
 import type {
   AdministrationOfficeRecord,
   AdminOfficeCategory,
@@ -518,10 +519,12 @@ export function AllOfficesDirectory({
       </div>
 
       {/* Wing Segmented Filter Bar */}
-      <div
-        className="flex overflow-x-auto no-scrollbar sm:flex-wrap gap-1 p-1 bg-[var(--app-surface-2)] border border-[var(--app-border)] rounded-lg -mx-2 px-2 sm:mx-0 sm:px-1"
+      <ScrollableFilterBar
+        variant="tray"
         role="group"
         aria-label="Filter administration offices by wing"
+        className="p-1 bg-[var(--app-surface-2)] border border-[var(--app-border)] rounded-lg"
+        trackClassName="gap-1"
       >
         {OFFICE_CATEGORIES.map((cat) => {
           const active = category === cat;
@@ -544,7 +547,7 @@ export function AllOfficesDirectory({
             </button>
           );
         })}
-      </div>
+      </ScrollableFilterBar>
 
       {filtered.length === 0 ? (
         <div className="rounded-xl border border-[var(--app-border)] bg-[var(--app-surface-2)] p-10 text-center space-y-3">

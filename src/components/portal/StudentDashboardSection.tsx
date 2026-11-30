@@ -32,6 +32,7 @@ import type {
 } from '../../types/pust';
 import { usePust } from '../PustContext';
 import { PortalRecordsSkeleton } from '../PustSkeletons';
+import { ScrollableFilterBar } from '../ScrollableFilterBar';
 import { StudentGpaChart } from './StudentGpaChart';
 import type { PortalTab } from './portalMeta';
 import { PORTAL_ROLE } from './portalTheme';
@@ -464,7 +465,13 @@ export function StudentDashboardSection({
 
             <div className="flex flex-wrap items-center gap-2 shrink-0">
               {isStudent && resultsSummary.sortedResults.length > 1 && (
-                <div className={`inline-flex items-center gap-1 p-1 rounded-lg ${PORTAL_ROLE.tabBar} overflow-x-auto`}>
+                <ScrollableFilterBar
+                  variant="tray"
+                  role="group"
+                  aria-label="Filter GPA chart by semester"
+                  className={`p-1 rounded-lg ${PORTAL_ROLE.tabBar}`}
+                  trackClassName="gap-1"
+                >
                   <button
                     type="button"
                     onClick={() => setSelectedSemester('all')}
@@ -486,7 +493,7 @@ export function StudentDashboardSection({
                       {point.label}
                     </button>
                   ))}
-                </div>
+                </ScrollableFilterBar>
               )}
 
               {isStudent && onSelectTab && (
@@ -1319,7 +1326,13 @@ export function StudentDashboardSection({
                 </select>
               )}
 
-              <div className={`inline-flex items-center gap-1 p-1 rounded-lg ${PORTAL_ROLE.tabBar} overflow-x-auto`}>
+              <ScrollableFilterBar
+                variant="tray"
+                role="group"
+                aria-label="Filter class routine by day of week"
+                className={`p-1 rounded-lg ${PORTAL_ROLE.tabBar}`}
+                trackClassName="gap-1"
+              >
                 <button
                   type="button"
                   onClick={() => setDayFilter('ALL')}
@@ -1344,7 +1357,7 @@ export function StudentDashboardSection({
                     </button>
                   );
                 })}
-              </div>
+              </ScrollableFilterBar>
             </div>
           </div>
 
