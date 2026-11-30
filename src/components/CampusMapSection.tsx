@@ -256,7 +256,7 @@ export function CampusMapSection() {
                       type="button"
                       onClick={() => handleZoneChange(zone)}
                       aria-pressed={active}
-                      className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer min-h-[38px] ${
+                      className={`px-3.5 sm:px-3 py-1.5 rounded-lg sm:rounded-md text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer min-h-[44px] sm:min-h-[38px] ${
                         active
                           ? 'bg-[var(--app-accent)] text-[var(--app-accent-ink)] shadow-2xs'
                           : 'text-[var(--app-text-muted)] hover:text-[var(--app-text)] hover:bg-[var(--app-surface)]'
@@ -273,7 +273,7 @@ export function CampusMapSection() {
                   type="button"
                   onClick={() => stepBuilding(-1)}
                   aria-label="Previous campus building"
-                  className="w-10 h-10 sm:w-9 sm:h-9 inline-flex items-center justify-center rounded-lg text-[var(--app-text-secondary)] hover:bg-[var(--app-surface-2)] hover:text-[var(--app-accent-text)] active:scale-95 transition-all cursor-pointer"
+                  className="w-11 h-11 min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-0 sm:w-9 sm:h-9 inline-flex items-center justify-center rounded-lg text-[var(--app-text-secondary)] hover:bg-[var(--app-surface-2)] hover:text-[var(--app-accent-text)] active:scale-95 transition-all cursor-pointer"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
@@ -285,7 +285,7 @@ export function CampusMapSection() {
                   type="button"
                   onClick={() => stepBuilding(1)}
                   aria-label="Next campus building"
-                  className="w-10 h-10 sm:w-9 sm:h-9 inline-flex items-center justify-center rounded-lg text-[var(--app-text-secondary)] hover:bg-[var(--app-surface-2)] hover:text-[var(--app-accent-text)] active:scale-95 transition-all cursor-pointer"
+                  className="w-11 h-11 min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-0 sm:w-9 sm:h-9 inline-flex items-center justify-center rounded-lg text-[var(--app-text-secondary)] hover:bg-[var(--app-surface-2)] hover:text-[var(--app-accent-text)] active:scale-95 transition-all cursor-pointer"
                 >
                   <ChevronRight className="w-4 h-4" />
                 </button>

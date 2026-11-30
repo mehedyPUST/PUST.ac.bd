@@ -629,7 +629,7 @@ export function GlobalSearchBar({
           className={`w-full transition-colors focus:outline-none ${
             variant === 'desktop'
               ? 'pl-8 pr-8 text-xs rounded-lg border h-8 bg-[var(--app-surface)] text-[var(--app-text)] placeholder:text-[var(--app-text-faint)] border-[var(--app-border)] shadow-xs focus:border-[var(--app-accent)] focus:ring-2 focus:ring-[var(--app-accent-dim)]'
-              : 'pl-10 pr-11 text-[13px] rounded-xl border min-h-[44px] py-2.5 bg-[var(--app-surface-2)]/70 text-[var(--app-text)] placeholder:text-[var(--app-text-faint)] border-[var(--app-border)] focus:bg-[var(--app-surface)] focus:border-[var(--app-accent)] focus:ring-2 focus:ring-[var(--app-accent-dim)]'
+              : 'pl-10 pr-12 text-[13px] rounded-xl border min-h-[44px] py-2.5 bg-[var(--app-surface-2)]/70 text-[var(--app-text)] placeholder:text-[var(--app-text-faint)] border-[var(--app-border)] focus:bg-[var(--app-surface)] focus:border-[var(--app-accent)] focus:ring-2 focus:ring-[var(--app-accent-dim)]'
           }`}
         />
 
@@ -641,8 +641,8 @@ export function GlobalSearchBar({
               inputRef.current?.focus();
             }}
             aria-label="Clear search query"
-            className={`absolute right-1 inline-flex items-center justify-center rounded-lg text-[var(--app-text-faint)] hover:text-[var(--app-text)] cursor-pointer ${
-              variant === 'mobile' ? 'w-9 h-9' : 'w-7 h-7 right-1.5'
+            className={`absolute inline-flex items-center justify-center rounded-lg text-[var(--app-text-faint)] hover:text-[var(--app-text)] cursor-pointer ${
+              variant === 'mobile' ? 'right-0.5 w-11 h-11 min-w-[44px] min-h-[44px]' : 'right-1.5 w-7 h-7'
             }`}
           >
             <X className="w-4 h-4" />
@@ -667,7 +667,7 @@ export function GlobalSearchBar({
             id={listboxId}
             role="listbox"
             aria-label="Site-wide search results"
-            className={`absolute z-50 mt-2 rounded-xl border border-[var(--app-border-strong)] bg-[var(--app-surface)] shadow-[var(--app-shadow-lg)] overflow-hidden ${
+            className={`absolute z-50 mt-2 rounded-xl border border-[var(--app-glass-border)] nav-frosted-glass-strong overflow-hidden ${
               variant === 'desktop'
                 ? 'right-0 w-[min(92vw,480px)]'
                 : 'left-0 right-0 w-full'
@@ -697,7 +697,7 @@ export function GlobalSearchBar({
                         navigateTo('/academics/departments');
                         onActionComplete?.();
                       }}
-                      className="min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--app-surface-2)] border border-[var(--app-border)] text-[var(--app-accent-text)] hover:border-[var(--app-accent-border)] cursor-pointer"
+                      className="min-h-[44px] sm:min-h-[36px] px-3.5 py-2 sm:py-1.5 rounded-lg text-xs font-medium bg-[var(--app-surface-2)] border border-[var(--app-border)] text-[var(--app-accent-text)] hover:border-[var(--app-accent-border)] cursor-pointer"
                     >
                       Browse 21 Departments
                     </button>
@@ -708,7 +708,7 @@ export function GlobalSearchBar({
                         navigateTo('/notices');
                         onActionComplete?.();
                       }}
-                      className="min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--app-surface-2)] border border-[var(--app-border)] text-[var(--app-accent-text)] hover:border-[var(--app-accent-border)] cursor-pointer"
+                      className="min-h-[44px] sm:min-h-[36px] px-3.5 py-2 sm:py-1.5 rounded-lg text-xs font-medium bg-[var(--app-surface-2)] border border-[var(--app-border)] text-[var(--app-accent-text)] hover:border-[var(--app-accent-border)] cursor-pointer"
                     >
                       All Official Notices
                     </button>
@@ -729,7 +729,7 @@ export function GlobalSearchBar({
                             navigateTo('/academics/departments');
                             onActionComplete?.();
                           }}
-                          className="font-mono text-[10px] text-[var(--app-accent-text)] hover:underline cursor-pointer"
+                          className="min-h-[44px] sm:min-h-0 px-2 -mr-2 inline-flex items-center font-mono text-[10px] text-[var(--app-accent-text)] hover:underline cursor-pointer"
                         >
                           All 21 →
                         </button>
@@ -742,7 +742,7 @@ export function GlobalSearchBar({
                             navigateTo('/notices');
                             onActionComplete?.();
                           }}
-                          className="font-mono text-[10px] text-[var(--app-accent-text)] hover:underline cursor-pointer"
+                          className="min-h-[44px] sm:min-h-0 px-2 -mr-2 inline-flex items-center font-mono text-[10px] text-[var(--app-accent-text)] hover:underline cursor-pointer"
                         >
                           Notice Board →
                         </button>

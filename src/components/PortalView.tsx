@@ -641,7 +641,9 @@ export function PortalView({
               title={collapsed ? tab.label : undefined}
               onClick={() => selectTab(tab.id)}
               className={`relative w-full flex items-center rounded-xl text-[13px] transition-colors text-left ${
-                collapsed ? 'justify-center h-9.5 px-0' : 'gap-2.5 min-h-[42px] sm:min-h-[38px] px-2.5 py-1.5'
+                collapsed
+                  ? 'justify-center h-9.5 px-0'
+                  : 'gap-2.5 min-h-[44px] lg:min-h-[38px] px-2.5 py-1.5'
               } ${
                 isActive
                   ? `${PORTAL_ROLE.navItemActive} border border-[var(--app-accent-border)] font-semibold cursor-pointer`
@@ -785,7 +787,7 @@ export function PortalView({
           type="button"
           title={collapsed ? 'Sign Out' : undefined}
           onClick={handleLogout}
-          className={`w-full h-9 flex items-center gap-2 text-xs font-semibold cursor-pointer whitespace-nowrap ${PORTAL_ROLE.btnSignout} ${
+          className={`w-full min-h-[44px] lg:min-h-0 h-11 lg:h-9 flex items-center gap-2 text-xs font-semibold cursor-pointer whitespace-nowrap ${PORTAL_ROLE.btnSignout} ${
             collapsed ? 'justify-center px-0' : 'px-3'
           }`}
         >
@@ -841,10 +843,10 @@ export function PortalView({
         </div>
 
         {/* GRID 2 (Top-Right): Sticky Floating Header Cell */}
-        <div className="sticky top-0 z-30 min-w-0 border-b border-[var(--color-border-default)] bg-[var(--color-surface-raised)]/95 backdrop-blur-md lg:self-start lg:py-3 lg:border-0 lg:bg-[var(--app-bg)]/90 lg:backdrop-blur-md">
+        <div className="sticky top-0 z-30 min-w-0 border-b border-[var(--app-glass-border)] nav-frosted-glass lg:shadow-none lg:self-start lg:py-3 lg:border-0 lg:bg-[var(--app-bg)]/90 lg:backdrop-blur-md">
           <header
             data-portal-grid="university-name"
-            className={`px-2.5 sm:px-5 min-h-[56px] lg:h-[60px] flex items-center justify-between gap-2 ${PORTAL_ROLE.bentoMain}`}
+            className={`px-2.5 sm:px-5 min-h-[56px] lg:h-[60px] flex items-center justify-between gap-2 bg-transparent lg:rounded-2xl ${PORTAL_ROLE.bentoMain} lg:bg-[var(--color-surface-raised)]`}
           >
             {/* Left: Mobile Trigger + Animated Breadcrumb */}
             <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
@@ -853,7 +855,7 @@ export function PortalView({
                 onClick={() => setMobileMenuOpen(true)}
                 aria-label="Open dashboard navigation menu"
                 aria-expanded={mobileMenuOpen}
-                className={`lg:hidden h-11 w-11 inline-flex items-center justify-center rounded-xl cursor-pointer shrink-0 ${PORTAL_ROLE.chromeBtn}`}
+                className={`lg:hidden min-w-[44px] min-h-[44px] h-11 w-11 inline-flex items-center justify-center rounded-xl cursor-pointer shrink-0 ${PORTAL_ROLE.chromeBtn}`}
               >
                 <Menu className="w-4 h-4" />
               </button>
@@ -1082,7 +1084,7 @@ export function PortalView({
                 exit={{ x: -292 }}
                 transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
                 aria-label="Mobile dashboard navigation"
-                className={`relative z-10 m-3 w-[280px] max-w-[calc(100vw-1.5rem)] rounded-2xl flex flex-col shadow-2xl overflow-hidden ${PORTAL_ROLE.bentoCard}`}
+                className="relative z-10 m-3 w-[280px] max-w-[calc(100vw-1.5rem)] rounded-2xl flex flex-col nav-frosted-glass-strong border border-[var(--app-glass-border)] shadow-2xl overflow-hidden"
               >
                 <div className="min-h-[56px] px-3.5 border-b border-[var(--color-border-default)] flex items-center justify-between gap-2 shrink-0">
                   <div className="flex items-center gap-2.5 min-w-0">
@@ -1375,7 +1377,7 @@ export function PortalView({
       <nav
         aria-label="Mobile dashboard quick navigation"
         data-portal-mobile-dock="true"
-        className="lg:hidden fixed inset-x-0 bottom-0 z-30 border-t border-[var(--color-border-default)] bg-[var(--color-surface-raised)]/95 backdrop-blur-md pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_18px_-6px_rgba(15,23,42,0.12)] print:hidden"
+        className="lg:hidden fixed inset-x-0 bottom-0 z-30 border-t border-[var(--app-glass-border)] nav-frosted-glass pb-[env(safe-area-inset-bottom)] print:hidden"
       >
         <div className="grid grid-cols-5 h-[56px] max-w-lg mx-auto px-1">
           {portalTabs.slice(0, 4).map((tab) => {

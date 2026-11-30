@@ -210,7 +210,11 @@ export function AdministrationSidebar({
     return (
       <div className="flex flex-col min-h-0 flex-1">
         {/* Search Input */}
-        <div className="px-3.5 py-3 border-b border-[var(--app-border)] bg-[var(--app-surface-2)] shrink-0">
+        <div
+          className={`px-3.5 py-3 border-b border-[var(--app-border)] shrink-0 ${
+            isMobile ? 'bg-transparent' : 'bg-[var(--app-surface-2)]'
+          }`}
+        >
           <div className="relative">
             <label htmlFor={isMobile ? 'admin-sidebar-search-mobile' : 'admin-sidebar-search'} className="sr-only">
               Filter administration sidebar
@@ -226,14 +230,18 @@ export function AdministrationSidebar({
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Find office, head, or officer..."
-              className="w-full pl-8 pr-8 py-2 min-h-[38px] text-xs bg-[var(--app-surface)] border border-[var(--app-border-strong)] rounded-lg text-[var(--app-text)] placeholder:text-[var(--app-text-faint)] focus:outline-none focus:border-[var(--app-accent)] transition-colors"
+              className={`w-full pl-8 text-xs bg-[var(--app-surface)] border border-[var(--app-border-strong)] rounded-lg text-[var(--app-text)] placeholder:text-[var(--app-text-faint)] focus:outline-none focus:border-[var(--app-accent)] transition-colors ${
+                isMobile ? 'pr-11 py-2.5 min-h-[44px]' : 'pr-8 py-2 min-h-[38px]'
+              }`}
             />
             {query && (
               <button
                 type="button"
                 onClick={() => setQuery('')}
                 aria-label="Clear sidebar filter"
-                className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-[var(--app-text-faint)] hover:text-[var(--app-text)] cursor-pointer"
+                className={`absolute right-0.5 top-1/2 -translate-y-1/2 inline-flex items-center justify-center rounded-lg text-[var(--app-text-faint)] hover:text-[var(--app-text)] cursor-pointer ${
+                  isMobile ? 'w-11 h-11 min-w-[44px] min-h-[44px]' : 'right-2 p-1'
+                }`}
               >
                 <X className="w-3.5 h-3.5" aria-hidden="true" />
               </button>
@@ -251,7 +259,7 @@ export function AdministrationSidebar({
         >
           {/* Core Administration Views */}
           {!normalizedQuery && (
-            <div className="p-2.5 space-y-0.5 bg-[var(--app-surface)]">
+            <div className={`p-2.5 space-y-0.5 ${isMobile ? 'bg-transparent' : 'bg-[var(--app-surface)]'}`}>
               {QUICK_ROUTES.map((item) => {
                 const Icon = item.icon;
                 const isActive = activeRoute === item.href;
@@ -260,7 +268,9 @@ export function AdministrationSidebar({
                     key={item.href}
                     href={item.href}
                     onClick={() => setMobileOpen(false)}
-                    className={`group flex items-center justify-between gap-2.5 px-3 py-2 min-h-[38px] rounded-lg text-[13px] transition-colors ${
+                    className={`group flex items-center justify-between gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors ${
+                      isMobile ? 'min-h-[44px]' : 'min-h-[38px]'
+                    } ${
                       isActive
                         ? 'bg-[var(--app-accent)] text-[var(--app-accent-ink)] font-semibold'
                         : 'text-[var(--app-text-secondary)] font-medium hover:bg-[var(--app-surface-2)] hover:text-[var(--app-accent-text)]'
@@ -312,12 +322,17 @@ export function AdministrationSidebar({
               const hasActiveChild = group.offices.some((o) => o.route === activeRoute);
 
               return (
-                <div key={group.category} className="py-2 px-2.5 bg-[var(--app-surface)]">
+                <div
+                  key={group.category}
+                  className={`py-2 px-2.5 ${isMobile ? 'bg-transparent' : 'bg-[var(--app-surface)]'}`}
+                >
                   <button
                     type="button"
                     onClick={() => toggleWing(group.category)}
                     aria-expanded={expanded}
                     className={`w-full flex items-center justify-between gap-2 px-2.5 py-2 text-left rounded-lg transition-colors cursor-pointer ${
+                      isMobile ? 'min-h-[44px]' : ''
+                    } ${
                       hasActiveChild && !expanded
                         ? group.activeBgClass
                         : 'hover:bg-[var(--app-surface-2)] text-[var(--app-text)]'
@@ -358,6 +373,8 @@ export function AdministrationSidebar({
                               onClick={() => setMobileOpen(false)}
                               aria-current={isActive ? 'page' : undefined}
                               className={`flex items-start justify-between gap-2 px-2.5 py-2 rounded-lg transition-colors ${
+                                isMobile ? 'min-h-[44px] items-center' : ''
+                              } ${
                                 isActive
                                   ? `${group.activeBgClass} font-semibold`
                                   : 'text-[var(--app-text-secondary)] hover:bg-[var(--app-surface-2)] hover:text-[var(--app-text)]'
@@ -392,7 +409,11 @@ export function AdministrationSidebar({
         </nav>
 
         {/* Sidebar Footer: Wing Toggle & Central Registrar Helpdesk */}
-        <div className="border-t border-[var(--app-border)] bg-[var(--app-surface-2)] px-3.5 py-3 space-y-2.5 shrink-0">
+        <div
+          className={`border-t border-[var(--app-border)] px-3.5 py-3 space-y-2.5 shrink-0 ${
+            isMobile ? 'bg-transparent' : 'bg-[var(--app-surface-2)]'
+          }`}
+        >
           {!normalizedQuery && (
             <div className="flex items-center justify-between gap-2">
               <span className="font-mono text-[11px] text-[var(--app-text-muted)] tabular-nums">
@@ -401,7 +422,7 @@ export function AdministrationSidebar({
               <button
                 type="button"
                 onClick={handleToggleAllWings}
-                className="text-xs font-semibold text-[var(--app-accent-text)] hover:underline cursor-pointer"
+                className="min-h-[44px] lg:min-h-0 inline-flex items-center px-1 text-xs font-semibold text-[var(--app-accent-text)] hover:underline cursor-pointer"
               >
                 {allExpanded ? 'Collapse all' : 'Expand all'}
               </button>
@@ -413,14 +434,14 @@ export function AdministrationSidebar({
             <div className="flex flex-wrap items-center justify-between gap-2 font-mono tabular-nums">
               <a
                 href="mailto:registrar@pust.ac.bd"
-                className="inline-flex items-center gap-1 text-[var(--app-accent-text)] hover:underline truncate"
+                className="min-h-[44px] lg:min-h-0 inline-flex items-center gap-1 text-[var(--app-accent-text)] hover:underline truncate"
               >
                 <Mail className="w-3 h-3 shrink-0" aria-hidden="true" />
                 registrar@pust.ac.bd
               </a>
               <a
                 href="tel:+8802588845193"
-                className="inline-flex items-center gap-1 text-[var(--app-text-secondary)] hover:text-[var(--app-text)] shrink-0"
+                className="min-h-[44px] lg:min-h-0 inline-flex items-center gap-1 text-[var(--app-text-secondary)] hover:text-[var(--app-text)] shrink-0"
               >
                 <Phone className="w-3 h-3 shrink-0" aria-hidden="true" />
                 +8802588845193
@@ -435,12 +456,12 @@ export function AdministrationSidebar({
   return (
     <>
       {/* Mobile / Tablet Collapsible Office Switcher */}
-      <div className="lg:hidden rounded-2xl border border-[var(--app-border)] bg-[var(--app-surface)] overflow-hidden shadow-xs">
+      <div className="lg:hidden rounded-2xl border border-[var(--app-glass-border)] nav-frosted-glass overflow-hidden">
         <button
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-expanded={mobileOpen}
-          className="w-full px-4 py-3.5 min-h-[48px] flex items-center justify-between gap-3 text-left hover:bg-[var(--app-surface-2)] transition-colors cursor-pointer"
+          className="w-full px-4 py-3.5 min-h-[48px] flex items-center justify-between gap-3 text-left hover:bg-[var(--app-surface-2)]/60 transition-colors cursor-pointer"
         >
           <div className="flex items-center gap-2.5 min-w-0">
             <Menu className="w-4 h-4 text-[var(--app-accent-text)] shrink-0" aria-hidden="true" />

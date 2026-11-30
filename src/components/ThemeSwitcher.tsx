@@ -77,7 +77,7 @@ export function ThemeSwitcher({
                 aria-pressed={active}
                 title={option.description}
                 onClick={() => setTheme(option.id)}
-                className={`min-h-[28px] inline-flex items-center justify-center gap-1 px-1.5 py-1 rounded-md text-[11px] transition-all whitespace-nowrap cursor-pointer ${
+                className={`min-h-[44px] lg:min-h-[34px] inline-flex items-center justify-center gap-1 px-1.5 py-1 rounded-md text-[11px] transition-all whitespace-nowrap cursor-pointer ${
                   active
                     ? 'bg-[var(--app-accent-dim)] text-[var(--app-accent-text)] font-semibold border border-[var(--app-accent-border)]'
                     : 'text-[var(--app-text-muted)] font-medium hover:text-[var(--app-text)] border border-transparent'

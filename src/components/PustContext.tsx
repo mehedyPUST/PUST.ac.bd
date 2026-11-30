@@ -30,6 +30,7 @@ import {
   parseAppTheme,
   type AppTheme,
 } from '../lib/theme';
+import { MobileBottomNav } from './MobileBottomNav';
 import { PageReveal } from './MotionPrimitives';
 import { OfflineIndicator, PwaRegistrar } from './PwaManager';
 import { GoToTopButton, ScrollMarkerBar } from './ScrollControls';
@@ -972,6 +973,10 @@ export function PustShell({
   const skeletonHighlightColor =
     theme === 'dark' ? '#283242' : theme === 'basic' ? '#FFFEFB' : '#F8FAFC';
 
+  const isPortalAuthenticated =
+    (pathname === '/dashboard' || pathname === '/portal') && Boolean(user);
+  const showPublicMobileBottomNav = !isPortalAuthenticated && pathname !== '/offline';
+
   return (
     <QueryClientProvider client={queryClient}>
       <SkeletonTheme
@@ -981,7 +986,11 @@ export function PustShell({
       >
         <MotionConfig reducedMotion="user">
           <PustContext.Provider value={value}>
-          <div className="min-h-screen flex flex-col bg-transparent text-[var(--app-text)]">
+          <div
+            className={`min-h-screen flex flex-col bg-transparent text-[var(--app-text)] ${
+              showPublicMobileBottomNav ? 'pb-[calc(3.5rem+env(safe-area-inset-bottom))] lg:pb-0' : ''
+            }`}
+          >
             <AnimatePresence>
               {isNavigating && (
                 <motion.div
@@ -995,7 +1004,7 @@ export function PustShell({
                 />
               )}
             </AnimatePresence>
-            {!((pathname === '/dashboard' || pathname === '/portal') && Boolean(user)) &&
+            {!isPortalAuthenticated &&
               (parsedDepartmentRoute ? (
                 <DepartmentNavbar
                   departmentCode={parsedDepartmentRoute.code}
@@ -1106,6 +1115,7 @@ export function PustShell({
           />
           <PwaRegistrar />
           <OfflineIndicator />
+          {showPublicMobileBottomNav && <MobileBottomNav />}
           <ScrollMarkerBar />
           <GoToTopButton />
         </PustContext.Provider>

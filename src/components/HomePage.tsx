@@ -307,7 +307,7 @@ export function HomePage({
                     type="button"
                     onClick={() => setFullViewSlide(currentSlide)}
                     aria-label={`View full image: ${currentSlide.caption}`}
-                    className="pointer-events-auto ml-auto inline-flex items-center gap-1.5 min-h-[36px] px-2.5 sm:px-3 py-1.5 rounded-lg bg-slate-950/75 backdrop-blur-xs text-white text-[11px] sm:text-xs font-medium border border-white/20 shadow-md opacity-95 sm:opacity-0 sm:group-hover:opacity-100 focus-visible:opacity-100 hover:bg-slate-950 active:scale-95 transition-all duration-150 cursor-pointer whitespace-nowrap"
+                    className="pointer-events-auto ml-auto inline-flex items-center justify-center gap-1.5 min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-[36px] px-2.5 sm:px-3 py-1.5 rounded-xl sm:rounded-lg bg-slate-950/75 backdrop-blur-md text-white text-[11px] sm:text-xs font-medium border border-white/20 shadow-md opacity-95 sm:opacity-0 sm:group-hover:opacity-100 focus-visible:opacity-100 hover:bg-slate-950 active:scale-95 transition-all duration-150 cursor-pointer whitespace-nowrap"
                   >
                     <Maximize2 className="w-3.5 h-3.5" />
                     <span className="hidden min-[360px]:inline">View Full</span>
@@ -361,7 +361,7 @@ export function HomePage({
                         setActiveSlideIdx((prev) => (prev - 1 + slides.length) % slides.length)
                       }
                       aria-label="Previous banner slide"
-                      className="absolute left-2.5 sm:left-4 top-[42%] sm:top-1/2 -translate-y-1/2 w-10 h-10 inline-flex items-center justify-center rounded-xl bg-slate-950/75 backdrop-blur-xs border border-white/15 text-white hover:bg-slate-950/95 active:scale-95 opacity-90 lg:opacity-0 lg:group-hover:opacity-100 focus-visible:opacity-100 transition-all duration-200 cursor-pointer"
+                      className="absolute left-2.5 sm:left-4 top-[42%] sm:top-1/2 -translate-y-1/2 w-11 h-11 sm:w-10 sm:h-10 inline-flex items-center justify-center rounded-xl bg-slate-950/75 backdrop-blur-md border border-white/15 text-white hover:bg-slate-950/95 active:scale-95 opacity-90 lg:opacity-0 lg:group-hover:opacity-100 focus-visible:opacity-100 transition-all duration-200 cursor-pointer"
                     >
                       <ChevronLeft className="w-4 h-4" />
                     </button>
@@ -369,7 +369,7 @@ export function HomePage({
                       type="button"
                       onClick={() => setActiveSlideIdx((prev) => (prev + 1) % slides.length)}
                       aria-label="Next banner slide"
-                      className="absolute right-2.5 sm:right-4 top-[42%] sm:top-1/2 -translate-y-1/2 w-10 h-10 inline-flex items-center justify-center rounded-xl bg-slate-950/75 backdrop-blur-xs border border-white/15 text-white hover:bg-slate-950/95 active:scale-95 opacity-90 lg:opacity-0 lg:group-hover:opacity-100 focus-visible:opacity-100 transition-all duration-200 cursor-pointer"
+                      className="absolute right-2.5 sm:right-4 top-[42%] sm:top-1/2 -translate-y-1/2 w-11 h-11 sm:w-10 sm:h-10 inline-flex items-center justify-center rounded-xl bg-slate-950/75 backdrop-blur-md border border-white/15 text-white hover:bg-slate-950/95 active:scale-95 opacity-90 lg:opacity-0 lg:group-hover:opacity-100 focus-visible:opacity-100 transition-all duration-200 cursor-pointer"
                     >
                       <ChevronRight className="w-4 h-4" />
                     </button>
@@ -595,7 +595,7 @@ export function HomePage({
                     <div className="pt-2.5 sm:pt-3">
                       <Link
                         href="/administration/vc-office"
-                        className="min-h-[38px] inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--app-accent-text)] hover:underline whitespace-nowrap"
+                        className="min-h-[44px] sm:min-h-[38px] inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--app-accent-text)] hover:underline whitespace-nowrap"
                       >
                         <span>Visit Vice-Chancellor Office</span>
                         <ArrowRight className="w-3.5 h-3.5" />
@@ -705,7 +705,7 @@ export function HomePage({
                     type="button"
                     onClick={() => setShowPreviousVcs((prev) => !prev)}
                     aria-expanded={showPreviousVcs}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[38px] rounded-lg text-xs font-semibold border border-[var(--app-border-strong)] bg-[var(--app-surface)] text-[var(--app-accent-text)] hover:bg-[var(--app-accent)] hover:text-[var(--app-accent-ink)] hover:border-[var(--app-accent)] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] sm:min-h-[38px] rounded-xl sm:rounded-lg text-xs font-semibold border border-[var(--app-border-strong)] bg-[var(--app-surface)] text-[var(--app-accent-text)] hover:bg-[var(--app-accent)] hover:text-[var(--app-accent-ink)] hover:border-[var(--app-accent)] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     {showPreviousVcs ? 'Hide History' : 'Show History'}
                     <ChevronDown
@@ -785,29 +785,29 @@ export function HomePage({
                     variant="compact"
                   />
                 </div>
-                <div className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-x-4 gap-y-2.5 pt-3 border-t border-[var(--app-border)] text-xs font-semibold">
+                <div className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-x-4 gap-y-1 sm:gap-y-2.5 pt-3 border-t border-[var(--app-border)] text-xs font-semibold">
                   <Link
                     href="/about/our-university"
-                    className="inline-flex items-center gap-1 text-[var(--app-accent-text)] hover:underline whitespace-nowrap"
+                    className="min-h-[44px] sm:min-h-0 inline-flex items-center gap-1 text-[var(--app-accent-text)] hover:underline whitespace-nowrap"
                   >
                     <span>Our University</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
                   <Link
                     href="/about/mission-vision"
-                    className="text-[var(--app-text-secondary)] hover:text-[var(--app-accent-text)] transition-colors whitespace-nowrap"
+                    className="min-h-[44px] sm:min-h-0 inline-flex items-center text-[var(--app-text-secondary)] hover:text-[var(--app-accent-text)] transition-colors whitespace-nowrap"
                   >
                     Mission &amp; Vision
                   </Link>
                   <Link
                     href="/about/history"
-                    className="text-[var(--app-text-secondary)] hover:text-[var(--app-accent-text)] transition-colors whitespace-nowrap"
+                    className="min-h-[44px] sm:min-h-0 inline-flex items-center text-[var(--app-text-secondary)] hover:text-[var(--app-accent-text)] transition-colors whitespace-nowrap"
                   >
                     History
                   </Link>
                   <Link
                     href="/about/plans"
-                    className="text-[var(--app-text-secondary)] hover:text-[var(--app-accent-text)] transition-colors whitespace-nowrap"
+                    className="min-h-[44px] sm:min-h-0 inline-flex items-center text-[var(--app-text-secondary)] hover:text-[var(--app-accent-text)] transition-colors whitespace-nowrap"
                   >
                     Strategic Plans
                   </Link>
@@ -886,7 +886,7 @@ export function HomePage({
                         type="button"
                         onClick={() => setNoticeCategory(cat)}
                         aria-pressed={active}
-                        className={`min-h-[36px] px-3 py-1.5 rounded-md text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                        className={`min-h-[44px] sm:min-h-[36px] px-3.5 sm:px-3 py-1.5 rounded-lg sm:rounded-md text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                           active
                             ? 'bg-[var(--app-surface)] text-[var(--app-text)] border border-[var(--app-border)] shadow-2xs'
                             : 'border border-transparent text-[var(--app-text-muted)] hover:text-[var(--app-text)]'
@@ -1121,7 +1121,7 @@ export function HomePage({
                         type="button"
                         onClick={() => setPubDeptFilter(code)}
                         aria-pressed={active}
-                        className={`min-h-[36px] px-3 py-1.5 text-xs font-mono font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                        className={`min-h-[44px] sm:min-h-[36px] px-3.5 sm:px-3 py-1.5 text-xs font-mono font-semibold rounded-lg sm:rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                           active
                             ? 'bg-[var(--app-surface)] text-[var(--app-text)] border border-[var(--app-border)] shadow-2xs'
                             : 'border border-transparent text-[var(--app-text-muted)] hover:text-[var(--app-text)]'
@@ -1340,7 +1340,7 @@ export function HomePage({
                       type="button"
                       onClick={() => setEventCategory(cat)}
                       aria-pressed={active}
-                      className={`min-h-[36px] px-3 py-1.5 rounded-md text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      className={`min-h-[44px] sm:min-h-[36px] px-3.5 sm:px-3 py-1.5 rounded-lg sm:rounded-md text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                         active
                           ? 'bg-[var(--app-surface)] text-[var(--app-text)] border border-[var(--app-border)] shadow-2xs'
                           : 'border border-transparent text-[var(--app-text-muted)] hover:text-[var(--app-text)]'
@@ -1637,7 +1637,7 @@ export function HomePage({
                   type="button"
                   onClick={() => setFullViewSlide(null)}
                   aria-label="Close full image view"
-                  className="absolute top-3 right-3 z-20 min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-lg bg-slate-950/80 text-white border border-white/20 hover:bg-white hover:text-slate-900 transition-colors cursor-pointer"
+                  className="absolute top-3 right-3 z-20 min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-xl bg-slate-950/80 text-white border border-white/20 hover:bg-white hover:text-slate-900 transition-colors cursor-pointer"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -1657,7 +1657,7 @@ export function HomePage({
                         type="button"
                         onClick={() => stepLightbox(-1)}
                         aria-label="Previous campus photo"
-                        className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 inline-flex items-center justify-center rounded-full bg-slate-950/75 text-white border border-white/20 hover:bg-white hover:text-slate-950 transition-colors cursor-pointer"
+                        className="absolute left-3 top-1/2 -translate-y-1/2 w-11 h-11 min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-full bg-slate-950/75 text-white border border-white/20 hover:bg-white hover:text-slate-950 transition-colors cursor-pointer"
                       >
                         <ChevronLeft className="w-5 h-5" />
                       </button>
@@ -1665,7 +1665,7 @@ export function HomePage({
                         type="button"
                         onClick={() => stepLightbox(1)}
                         aria-label="Next campus photo"
-                        className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 inline-flex items-center justify-center rounded-full bg-slate-950/75 text-white border border-white/20 hover:bg-white hover:text-slate-950 transition-colors cursor-pointer"
+                        className="absolute right-3 top-1/2 -translate-y-1/2 w-11 h-11 min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-full bg-slate-950/75 text-white border border-white/20 hover:bg-white hover:text-slate-950 transition-colors cursor-pointer"
                       >
                         <ChevronRight className="w-5 h-5" />
                       </button>

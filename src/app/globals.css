@@ -54,6 +54,11 @@ html[data-theme="standard"] {
   --app-scroll-thumb: linear-gradient(180deg, #CBD5E1, #94A3B8);
   --app-scroll-hover: linear-gradient(180deg, #10B981, #059669);
   --app-panel-bg: rgba(255, 255, 255, 0.94);
+  --app-glass-bg: rgba(255, 255, 255, 0.78);
+  --app-glass-strong-bg: rgba(255, 255, 255, 0.88);
+  --app-glass-border: rgba(203, 213, 225, 0.7);
+  --app-glass-shadow: 0 8px 30px -10px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --app-header-glass-bg: linear-gradient(90deg, rgba(4, 59, 45, 0.86), rgba(6, 95, 70, 0.84), rgba(5, 150, 105, 0.86));
   --app-header-from: #043B2D;
   --app-header-via: #065F46;
   --app-header-to: #059669;
@@ -313,6 +318,11 @@ html[data-theme="basic"] {
   --app-scroll-thumb: linear-gradient(180deg, #D4C4B0, #A8A29E);
   --app-scroll-hover: linear-gradient(180deg, #A8222C, #8B1A22);
   --app-panel-bg: rgba(255, 254, 251, 0.95);
+  --app-glass-bg: rgba(255, 254, 251, 0.8);
+  --app-glass-strong-bg: rgba(255, 254, 251, 0.9);
+  --app-glass-border: rgba(210, 192, 170, 0.72);
+  --app-glass-shadow: 0 8px 30px -10px rgba(41, 28, 22, 0.16), inset 0 1px 0 rgba(255, 254, 251, 0.88);
+  --app-header-glass-bg: linear-gradient(90deg, rgba(74, 13, 18, 0.88), rgba(120, 21, 29, 0.85), rgba(154, 30, 40, 0.88));
   --app-header-from: #4A0D12;
   --app-header-via: #78151D;
   --app-header-to: #9A1E28;
@@ -428,6 +438,11 @@ html[data-theme="dark"] {
   --app-scroll-thumb: linear-gradient(180deg, #244759, #355F75);
   --app-scroll-hover: linear-gradient(180deg, #00ED64, #00684A);
   --app-panel-bg: rgba(9, 34, 47, 0.94);
+  --app-glass-bg: rgba(9, 34, 47, 0.76);
+  --app-glass-strong-bg: rgba(9, 34, 47, 0.88);
+  --app-glass-border: rgba(44, 85, 104, 0.72);
+  --app-glass-shadow: 0 10px 32px -8px rgba(0, 10, 16, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --app-header-glass-bg: linear-gradient(90deg, rgba(0, 30, 43, 0.86), rgba(2, 52, 48, 0.84), rgba(0, 104, 74, 0.86));
   --app-header-from: #001E2B;
   --app-header-via: #023430;
   --app-header-to: #00684A;
@@ -650,6 +665,36 @@ html[data-theme="dark"] {
 
 .portal-surface-gradient {
   background: var(--app-card-grad);
+}
+
+.nav-frosted-glass {
+  background: var(--app-glass-bg);
+  -webkit-backdrop-filter: blur(20px) saturate(165%);
+  backdrop-filter: blur(20px) saturate(165%);
+  box-shadow: var(--app-glass-shadow);
+}
+
+.nav-frosted-glass-strong {
+  background: var(--app-glass-strong-bg);
+  -webkit-backdrop-filter: blur(22px) saturate(175%);
+  backdrop-filter: blur(22px) saturate(175%);
+  box-shadow: var(--app-glass-shadow);
+}
+
+.header-frosted-glass {
+  background: var(--app-header-glass-bg);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .nav-frosted-glass,
+  .nav-frosted-glass-strong {
+    background: var(--app-surface);
+  }
+  .header-frosted-glass {
+    background: linear-gradient(90deg, var(--app-header-from), var(--app-header-via), var(--app-header-to));
+  }
 }
 
 /* ── Unified institutional surfaces (restrained ≤4% tint, no rainbow patchwork) ── */

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useCallback } from 'react';
+import React, { useCallback, useRef } from 'react';
 
 const FILTER_ITEM_SELECTOR = 'button:not([disabled]), a[href], [role="tab"]';
 
@@ -93,8 +93,11 @@ export function ScrollableFilterBar({
   trackClassName = 'gap-1.5',
   scrollRef,
 }: ScrollableFilterBarProps) {
+  const trackNodeRef = useRef<HTMLDivElement | null>(null);
+
   const setForwardedRef = useCallback(
     (node: HTMLDivElement | null) => {
+      trackNodeRef.current = node;
       if (!scrollRef) return;
       if (typeof scrollRef === 'function') {
         scrollRef(node);
@@ -104,6 +107,17 @@ export function ScrollableFilterBar({
     },
     [scrollRef]
   );
+
+  const handleTrackClick = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
+    const container = trackNodeRef.current;
+    const target = e.target as HTMLElement | null;
+    if (!container || !target) return;
+    const item = target.closest<HTMLElement>(FILTER_ITEM_SELECTOR);
+    if (!item || !container.contains(item)) return;
+    window.requestAnimationFrame(() => {
+      scrollFilterItemWithNeighbors(container, item);
+    });
+  }, []);
 
   const WrapperTag = as;
 
@@ -115,6 +129,7 @@ export function ScrollableFilterBar({
     >
       <div
         ref={setForwardedRef}
+        onClick={handleTrackClick}
         className={`flex-1 min-w-0 flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap sm:overflow-visible items-center ${trackClassName}`}
       >
         {children}

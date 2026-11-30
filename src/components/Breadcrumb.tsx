@@ -25,13 +25,13 @@ export function Breadcrumb() {
   const currentCrumb = crumbs[crumbs.length - 1];
 
   return (
-    <div className="bg-[var(--app-surface-2)]/90 border-b border-[var(--app-border)] print:hidden">
+    <div className="nav-frosted-glass border-b border-[var(--app-glass-border)] print:hidden">
       {/* Mobile Single-Row App Sub-Bar (< md) */}
-      <div className="md:hidden pust-container min-h-[42px] py-1 flex items-center justify-between gap-2.5 text-xs">
+      <div className="md:hidden pust-container min-h-[44px] py-0.5 flex items-center justify-between gap-2.5 text-xs">
         {parentCrumb?.href ? (
           <Link
             href={parentCrumb.href}
-            className="min-h-[36px] inline-flex items-center gap-1.5 pr-1 font-semibold text-[var(--app-accent-text)] hover:underline underline-offset-4 active:opacity-80 transition-opacity shrink-0 whitespace-nowrap"
+            className="min-h-[44px] inline-flex items-center gap-1.5 pr-1 font-semibold text-[var(--app-accent-text)] hover:underline underline-offset-4 active:opacity-80 transition-opacity shrink-0 whitespace-nowrap"
           >
             <ArrowLeft className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
             <span>{parentCrumb.label}</span>
@@ -39,7 +39,7 @@ export function Breadcrumb() {
         ) : (
           <Link
             href="/"
-            className="min-h-[36px] inline-flex items-center gap-1.5 font-semibold text-[var(--app-accent-text)] shrink-0"
+            className="min-h-[44px] inline-flex items-center gap-1.5 font-semibold text-[var(--app-accent-text)] shrink-0"
           >
             <Home className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
             <span>Home</span>

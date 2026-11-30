@@ -163,7 +163,7 @@ export function PortalOverviewPanel({
             <button
               type="button"
               onClick={onAddCoAdmin}
-              className={`min-h-[42px] sm:min-h-0 sm:h-9 flex-1 sm:flex-initial justify-center inline-flex items-center gap-1.5 px-3.5 rounded-xl text-xs font-semibold active:scale-95 transition-transform cursor-pointer whitespace-nowrap shrink-0 ${PORTAL_ROLE.btnPrimary}`}
+              className={`min-h-[44px] sm:min-h-0 sm:h-9 flex-1 sm:flex-initial justify-center inline-flex items-center gap-1.5 px-3.5 rounded-xl text-xs font-semibold active:scale-95 transition-transform cursor-pointer whitespace-nowrap shrink-0 ${PORTAL_ROLE.btnPrimary}`}
             >
               <ShieldPlus className="w-3.5 h-3.5" />
               <span>Add Co-Admin</span>
@@ -172,7 +172,7 @@ export function PortalOverviewPanel({
           <button
             type="button"
             onClick={onNavigateVerify}
-            className={`min-h-[42px] sm:min-h-0 sm:h-9 flex-1 sm:flex-initial justify-center inline-flex items-center gap-1.5 px-3.5 rounded-xl text-xs font-semibold active:scale-95 transition-transform cursor-pointer whitespace-nowrap shrink-0 ${PORTAL_ROLE.chromeBtn}`}
+            className={`min-h-[44px] sm:min-h-0 sm:h-9 flex-1 sm:flex-initial justify-center inline-flex items-center gap-1.5 px-3.5 rounded-xl text-xs font-semibold active:scale-95 transition-transform cursor-pointer whitespace-nowrap shrink-0 ${PORTAL_ROLE.chromeBtn}`}
           >
             <ShieldCheck className={`w-3.5 h-3.5 ${PORTAL_ROLE.iconMetric}`} />
             <span>Verify Documents</span>
@@ -201,7 +201,7 @@ export function PortalOverviewPanel({
                   type="button"
                   disabled={switchingRole || isActive}
                   onClick={() => onSwitchRole(ctx.key)}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+                  className={`min-h-[44px] sm:min-h-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
                     isActive
                       ? `${PORTAL_ROLE.rowSelected} border border-[var(--color-border-brand)] cursor-default`
                       : `${PORTAL_ROLE.btnNeutral} cursor-pointer`
@@ -593,7 +593,7 @@ export function PortalOverviewPanel({
               <button
                 type="button"
                 onClick={onReviewFacultyRequests}
-                className={`h-9 inline-flex items-center gap-1.5 px-3.5 rounded-xl text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer ${PORTAL_ROLE.btnPrimary}`}
+                className={`min-h-[44px] sm:min-h-0 sm:h-9 inline-flex items-center justify-center gap-1.5 px-3.5 rounded-xl text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer ${PORTAL_ROLE.btnPrimary}`}
               >
                 <UserCheck className="w-3.5 h-3.5" />
                 <span>Review Queue</span>
@@ -616,7 +616,7 @@ export function PortalOverviewPanel({
               <button
                 type="button"
                 onClick={() => onSelectTab('profile')}
-                className={`h-9 inline-flex items-center gap-1.5 px-3.5 rounded-xl text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer ${PORTAL_ROLE.btnPrimary}`}
+                className={`min-h-[44px] sm:min-h-0 sm:h-9 inline-flex items-center justify-center gap-1.5 px-3.5 rounded-xl text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer ${PORTAL_ROLE.btnPrimary}`}
               >
                 <span>{user.claimedFacultyMemberId ? 'Manage Profile' : 'Claim Profile'}</span>
               </button>
@@ -649,7 +649,7 @@ export function PortalOverviewPanel({
                 <button
                   type="button"
                   onClick={() => setRightPanelTab('notices')}
-                  className={`px-2.5 py-1 rounded-md text-[11px] font-semibold cursor-pointer whitespace-nowrap ${
+                  className={`min-h-[40px] sm:min-h-0 px-3 sm:px-2.5 py-1 rounded-md text-[11px] font-semibold cursor-pointer whitespace-nowrap ${
                     rightPanelTab === 'notices' ? PORTAL_ROLE.tabActive : PORTAL_ROLE.tab
                   }`}
                 >
@@ -658,7 +658,7 @@ export function PortalOverviewPanel({
                 <button
                   type="button"
                   onClick={() => setRightPanelTab('records')}
-                  className={`px-2.5 py-1 rounded-md text-[11px] font-semibold cursor-pointer whitespace-nowrap ${
+                  className={`min-h-[40px] sm:min-h-0 px-3 sm:px-2.5 py-1 rounded-md text-[11px] font-semibold cursor-pointer whitespace-nowrap ${
                     rightPanelTab === 'records' ? PORTAL_ROLE.tabActive : PORTAL_ROLE.tab
                   }`}
                 >
@@ -811,7 +811,7 @@ export function PortalOverviewPanel({
             <button
               type="button"
               onClick={() => onSelectTab('profile')}
-              className={`h-9 inline-flex items-center gap-1.5 px-3.5 rounded-xl text-xs font-semibold cursor-pointer ${PORTAL_ROLE.chromeBtn}`}
+              className={`min-h-[44px] sm:min-h-0 sm:h-9 inline-flex items-center gap-1.5 px-3.5 rounded-xl text-xs font-semibold cursor-pointer ${PORTAL_ROLE.chromeBtn}`}
             >
               <span>Open My Profile</span>
               <ArrowRight className="w-3.5 h-3.5" />

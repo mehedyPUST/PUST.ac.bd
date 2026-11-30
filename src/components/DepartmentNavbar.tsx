@@ -109,7 +109,7 @@ export function DepartmentNavbar({
       className="sticky top-0 z-40 shadow-[0_2px_14px_-6px_rgba(15,23,42,0.18)] dark:shadow-[0_2px_16px_rgba(0,0,0,0.45)] print:hidden"
     >
       {/* Tier 1: Theme-Native Architectural Crest & Two-Line Departmental Identity Band */}
-      <div className="relative overflow-hidden [background:linear-gradient(95deg,var(--app-header-from)_0%,var(--app-header-via)_55%,var(--app-header-to)_100%)] text-white border-b border-[var(--app-header-border)]">
+      <div className="relative overflow-hidden header-frosted-glass text-white border-b border-[var(--app-header-border)]">
         {/* Softly blurred department architecture backdrop */}
         <img
           src={activeBackdropUrl}
@@ -135,7 +135,7 @@ export function DepartmentNavbar({
             <Link
               href={deptHref}
               aria-label={departmentTitle}
-              className="shrink-0 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 rounded-xl"
+              className="shrink-0 min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-0 flex items-center justify-center group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 rounded-xl"
             >
               <PustCrest
                 variant="light"
@@ -191,7 +191,7 @@ export function DepartmentNavbar({
               <button
                 type="button"
                 onClick={() => onOpenEditModal({ kind: 'department', department: matchedDept })}
-                className="min-h-[34px] inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-amber-300/65 bg-amber-400/20 text-amber-100 hover:bg-amber-400/30 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                className="min-h-[44px] sm:min-h-[34px] inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-amber-300/65 bg-amber-400/20 text-amber-100 hover:bg-amber-400/30 transition-colors cursor-pointer whitespace-nowrap shrink-0"
               >
                 <Pencil className="w-3.5 h-3.5 shrink-0" />
                 <span className="hidden sm:inline">Edit Dept</span>
@@ -212,7 +212,7 @@ export function DepartmentNavbar({
             <button
               type="button"
               onClick={() => onNavigate('/dashboard')}
-              className="min-h-[40px] sm:min-h-[36px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl sm:rounded-lg text-xs font-semibold bg-white text-[var(--app-header-from)] hover:bg-amber-50 active:scale-95 shadow-xs transition-all cursor-pointer whitespace-nowrap shrink-0"
+              className="min-h-[44px] sm:min-h-[36px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl sm:rounded-lg text-xs font-semibold bg-white text-[var(--app-header-from)] hover:bg-amber-50 active:scale-95 shadow-xs transition-all cursor-pointer whitespace-nowrap shrink-0"
             >
               <GraduationCap className="w-3.5 h-3.5 shrink-0" />
               <span>{user ? 'Dashboard' : 'Sign In'}</span>
@@ -222,7 +222,7 @@ export function DepartmentNavbar({
       </div>
 
       {/* Tier 2: Desktop Inline Section Tabs (md+) & Clean Mobile Section Selector (< md) */}
-      <div className="bg-[var(--app-surface)]/95 backdrop-blur-md border-b border-[var(--app-border)]">
+      <div className="nav-frosted-glass border-b border-[var(--app-glass-border)]">
         <div className="pust-container flex items-center justify-between gap-3 min-w-0">
           {/* Desktop & Tablet Section Links */}
           <nav
@@ -307,7 +307,7 @@ export function DepartmentNavbar({
           <nav
             id="dept-mobile-section-menu"
             aria-label="Department sections menu"
-            className="md:hidden border-t border-[var(--app-border)] bg-[var(--app-surface)]/95 backdrop-blur-md px-3.5 py-3 space-y-2.5 shadow-lg max-h-[70dvh] overflow-y-auto"
+            className="md:hidden border-t border-[var(--app-glass-border)] nav-frosted-glass-strong px-3.5 py-3 space-y-2.5 max-h-[70dvh] overflow-y-auto"
           >
             <div className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-1.5">
               {DEPARTMENT_NAV_ITEMS.map((item) => {
@@ -331,11 +331,11 @@ export function DepartmentNavbar({
             </div>
 
             <div className="pt-2 border-t border-[var(--app-border)] flex flex-wrap items-center justify-between gap-2 text-xs">
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-2">
                 <Link
                   href="/"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="font-medium text-[var(--app-text-secondary)] hover:text-[var(--app-accent-text)] py-1"
+                  className="min-h-[44px] inline-flex items-center px-1.5 font-medium text-[var(--app-text-secondary)] hover:text-[var(--app-accent-text)]"
                 >
                   PUST Home
                 </Link>
@@ -345,7 +345,7 @@ export function DepartmentNavbar({
                 <Link
                   href="/academics/departments"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="font-medium text-[var(--app-text-secondary)] hover:text-[var(--app-accent-text)] py-1"
+                  className="min-h-[44px] inline-flex items-center px-1.5 font-medium text-[var(--app-text-secondary)] hover:text-[var(--app-accent-text)]"
                 >
                   All Departments
                 </Link>

@@ -122,7 +122,7 @@ export function BreakingNewsTicker({
       className="border-b border-[var(--app-border)] bg-[var(--app-surface)] print:hidden"
     >
       <div className="pust-container">
-        <div className="flex items-center h-10">
+        <div className="flex items-center h-11 sm:h-10">
           {/* Editorial Bulletin Marker */}
           <div
             title="Latest university bulletins"
@@ -182,7 +182,7 @@ export function BreakingNewsTicker({
               aria-label={paused ? 'Resume latest news ticker' : 'Pause latest news ticker'}
               aria-pressed={paused}
               title={paused ? 'Resume ticker' : 'Pause ticker'}
-              className={`min-w-[40px] min-h-[40px] w-10 h-10 sm:w-8 sm:h-8 sm:min-w-0 sm:min-h-0 rounded-lg inline-flex items-center justify-center transition-all active:scale-95 cursor-pointer ${
+              className={`min-w-[44px] min-h-[44px] w-11 h-11 sm:w-8 sm:h-8 sm:min-w-0 sm:min-h-0 rounded-lg inline-flex items-center justify-center transition-all active:scale-95 cursor-pointer ${
                 paused
                   ? 'bg-[var(--app-accent-dim)] text-[var(--app-accent-text)]'
                   : 'text-[var(--app-text-muted)] hover:text-[var(--app-text)] hover:bg-[var(--app-surface-2)]'

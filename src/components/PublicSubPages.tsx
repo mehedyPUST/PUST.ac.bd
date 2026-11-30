@@ -2578,7 +2578,7 @@ export function PublicSubPages({
                 value={noticeQuery}
                 onChange={(e) => setNoticeQuery(e.target.value)}
                 placeholder="Search circulars or memo no."
-                className="w-full h-10 pl-10 pr-4 text-sm rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface)] text-[var(--app-text)] placeholder:text-[var(--app-text-faint)] focus:outline-none focus:border-[var(--app-accent)]"
+                className="w-full h-11 sm:h-10 pl-10 pr-4 text-sm rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface)] text-[var(--app-text)] placeholder:text-[var(--app-text-faint)] focus:outline-none focus:border-[var(--app-accent)]"
               />
             </div>
 
@@ -2604,7 +2604,7 @@ export function PublicSubPages({
                   }}
                   type="button"
                   onClick={() => setNoticeBoardScope(scope.id)}
-                  className={`h-8 inline-flex items-center justify-center px-3 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`min-h-[44px] sm:min-h-0 h-11 sm:h-8 inline-flex items-center justify-center px-3 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     noticeBoardScope === scope.id
                       ? 'bg-[var(--app-accent)] text-[var(--app-accent-ink)]'
                       : 'text-[var(--app-text-secondary)] hover:text-[var(--app-text)] hover:bg-[var(--app-surface-2)]'
@@ -2633,7 +2633,7 @@ export function PublicSubPages({
                 type="button"
                 aria-pressed={selectedNoticeCat === cat}
                 onClick={() => handleSelectNoticeCategory(cat)}
-                className={`h-9 inline-flex items-center justify-center px-3 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`min-h-[44px] sm:min-h-0 h-11 sm:h-9 inline-flex items-center justify-center px-3 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   selectedNoticeCat === cat
                     ? 'bg-[var(--app-accent)] text-[var(--app-accent-ink)] border-[var(--app-accent)]'
                     : 'bg-[var(--app-surface)] border-[var(--app-border)] text-[var(--app-text-secondary)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-accent-text)]'
@@ -2677,7 +2677,7 @@ export function PublicSubPages({
                   onNavigate('/notices');
                 }
               }}
-              className="h-9 inline-flex items-center justify-center px-4 text-xs font-semibold rounded-lg bg-[var(--app-accent)] text-[var(--app-accent-ink)] hover:bg-[var(--app-accent-hover)] transition-colors cursor-pointer"
+              className="min-h-[44px] sm:min-h-0 h-11 sm:h-9 inline-flex items-center justify-center px-4 text-xs font-semibold rounded-lg bg-[var(--app-accent)] text-[var(--app-accent-ink)] hover:bg-[var(--app-accent-hover)] transition-colors cursor-pointer"
             >
               Reset Notice Filters
             </button>

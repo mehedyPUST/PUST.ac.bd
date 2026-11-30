@@ -697,13 +697,13 @@ export function Navbar({
     <>
       <header
         ref={navRef}
-        className="sticky top-0 z-40 drawer-surface-gradient shadow-[0_1px_4px_-1px_rgba(24,24,27,0.1)] dark:shadow-[0_1px_6px_rgba(0,0,0,0.45)] print:hidden"
+        className="sticky top-0 z-40 bg-transparent shadow-[0_1px_4px_-1px_rgba(24,24,27,0.1)] dark:shadow-[0_1px_6px_rgba(0,0,0,0.45)] print:hidden"
       >
       <div className="relative z-20">
         {/* Full-bleed upper institutional title band backdrop */}
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 top-0 bottom-0 lg:bottom-auto lg:h-[64px] xl:h-[68px] bg-[linear-gradient(90deg,var(--app-header-from),var(--app-header-via),var(--app-header-to))] lg:border-b lg:border-[var(--app-header-border)]"
+          className="absolute inset-x-0 top-0 bottom-0 lg:bottom-auto lg:h-[64px] xl:h-[68px] header-frosted-glass border-b border-[var(--app-header-border)]"
         />
 
         <div className="relative pust-container flex items-stretch">
@@ -716,7 +716,7 @@ export function Navbar({
               setMobileSearchOpen(false);
             }}
             title="Pabna University of Science and Technology"
-            className="relative z-10 my-1.5 lg:my-0 rounded-xl lg:rounded-none bg-white/95 lg:bg-white ring-1 ring-white/25 lg:ring-0 shadow-xs lg:shadow-none p-1.5 lg:p-2.5 xl:p-3 flex items-center justify-center shrink-0 self-center lg:self-stretch transition-transform active:scale-95 lg:active:scale-100"
+            className="relative z-10 my-1 lg:my-0 min-w-[44px] min-h-[44px] lg:min-w-0 lg:min-h-0 rounded-xl lg:rounded-none bg-white/95 lg:bg-white ring-1 ring-white/25 lg:ring-0 shadow-xs lg:shadow-none p-2 lg:p-2.5 xl:p-3 flex items-center justify-center shrink-0 self-center lg:self-stretch transition-transform active:scale-95 lg:active:scale-100"
           >
             <PustCrest size={24} className="lg:hidden" />
             <PustCrest size={74} className="hidden lg:block xl:hidden" />
@@ -833,7 +833,7 @@ export function Navbar({
             </div>
 
             {/* Tier 2: Desktop Navigation Links Strip + Portal */}
-            <div className="hidden lg:flex h-10 pl-3 pr-0 lg:pl-4 lg:pr-0 xl:pl-6 xl:pr-0 drawer-surface-gradient items-center justify-between gap-2 xl:gap-4 min-w-0">
+            <div className="hidden lg:flex h-10 pl-3 pr-0 lg:pl-4 lg:pr-0 xl:pl-6 xl:pr-0 nav-frosted-glass items-center justify-between gap-2 xl:gap-4 min-w-0">
               <nav
                 aria-label="Primary navigation"
                 className="flex items-center gap-2 lg:gap-2.5 xl:gap-4 2xl:gap-5 text-[13px] xl:text-[13.5px] 2xl:text-sm font-medium text-[var(--app-text)] min-w-0"
@@ -1948,7 +1948,7 @@ export function Navbar({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
-            className="sm:hidden relative z-30 border-b border-[var(--app-border)] bg-[var(--app-surface)]/95 backdrop-blur-md px-3.5 py-2.5 shadow-sm overflow-visible"
+            className="sm:hidden relative z-30 border-b border-[var(--app-glass-border)] nav-frosted-glass-strong px-3.5 py-2.5 overflow-visible"
           >
             <GlobalSearchBar
               variant="mobile"
@@ -1971,7 +1971,7 @@ export function Navbar({
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2 }}
               onClick={() => setMobileMenuOpen(false)}
-              className="fixed inset-0 z-[55] bg-slate-950/65 backdrop-blur-[2px]"
+              className="fixed inset-0 z-[55] bg-slate-950/60 backdrop-blur-sm"
             />
 
             <motion.aside
@@ -1984,14 +1984,14 @@ export function Navbar({
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ type: 'spring', stiffness: 360, damping: 36, mass: 0.9 }}
-              className="fixed inset-y-0 right-0 z-[56] w-[min(88vw,340px)] h-dvh rounded-l-2xl bg-[var(--app-surface)] border-l border-[var(--app-border)] shadow-2xl flex flex-col overflow-hidden"
+              className="fixed inset-y-0 right-0 z-[56] w-[min(88vw,340px)] h-dvh rounded-l-2xl nav-frosted-glass-strong border-l border-[var(--app-glass-border)] shadow-2xl flex flex-col overflow-hidden"
             >
               {/* Drawer Institutional Header */}
-              <div className="shrink-0 bg-[var(--app-surface)]/95 backdrop-blur-md px-4 py-3 border-b border-[var(--app-border)] flex items-center justify-between gap-2.5">
+              <div className="shrink-0 bg-transparent px-4 py-3 border-b border-[var(--app-glass-border)] flex items-center justify-between gap-2.5">
                 <Link
                   href="/"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="flex items-center gap-2.5 min-w-0 flex-1 text-left"
+                  className="flex items-center gap-2.5 min-w-0 min-h-[44px] flex-1 text-left"
                 >
                   <span className="w-9 h-9 shrink-0 rounded-xl bg-[var(--app-surface-2)] border border-[var(--app-border)] flex items-center justify-center shadow-2xs">
                     <PustCrest size={22} />
@@ -2016,7 +2016,7 @@ export function Navbar({
               </div>
 
               {/* Drawer Search Strip */}
-              <div className="shrink-0 relative z-30 px-3.5 py-2.5 bg-[var(--app-surface)] border-b border-[var(--app-border)]">
+              <div className="shrink-0 relative z-30 px-3.5 py-2.5 bg-transparent border-b border-[var(--app-glass-border)]">
                 <GlobalSearchBar
                   variant="mobile"
                   onActionComplete={() => setMobileMenuOpen(false)}
@@ -2085,7 +2085,7 @@ export function Navbar({
                               setMobileMenuOpen(false);
                             }
                           }}
-                          className="flex items-center min-h-[42px] w-full text-left py-1.5 px-2.5 text-[13px] leading-snug rounded-md text-[var(--app-text-secondary)] hover:text-[var(--app-accent-text)] hover:bg-[var(--app-surface-2)]/80 transition-colors"
+                          className="flex items-center min-h-[44px] w-full text-left py-2 px-2.5 text-[13px] leading-snug rounded-md text-[var(--app-text-secondary)] hover:text-[var(--app-accent-text)] hover:bg-[var(--app-surface-2)]/80 transition-colors"
                         >
                           {item.fullLabel}
                         </Link>
@@ -2151,7 +2151,7 @@ export function Navbar({
                               <button
                                 type="button"
                                 onClick={() => go('/academics')}
-                                className={`flex items-center min-h-[42px] w-full text-left py-1.5 px-2.5 text-[13px] leading-snug rounded-md cursor-pointer transition-colors ${
+                                className={`flex items-center min-h-[44px] w-full text-left py-2 px-2.5 text-[13px] leading-snug rounded-md cursor-pointer transition-colors ${
                                   pathname === '/academics'
                                     ? 'text-[var(--app-accent-text)] font-semibold bg-[var(--app-accent-dim)]'
                                     : 'text-[var(--app-text-secondary)] hover:text-[var(--app-accent-text)] hover:bg-[var(--app-surface-2)]/80'
@@ -2172,7 +2172,7 @@ export function Navbar({
                                   key={item.route}
                                   type="button"
                                   onClick={() => go(item.route)}
-                                  className={`flex items-center min-h-[42px] w-full text-left py-1.5 px-2.5 text-[13px] leading-snug rounded-md cursor-pointer transition-colors ${
+                                  className={`flex items-center min-h-[44px] w-full text-left py-2 px-2.5 text-[13px] leading-snug rounded-md cursor-pointer transition-colors ${
                                     isItemActive
                                       ? 'text-[var(--app-accent-text)] font-semibold bg-[var(--app-accent-dim)]'
                                       : 'text-[var(--app-text-secondary)] hover:text-[var(--app-accent-text)] hover:bg-[var(--app-surface-2)]/80'
@@ -2187,7 +2187,7 @@ export function Navbar({
                               <button
                                 type="button"
                                 onClick={() => setMobileExpanded('departments')}
-                                className="mt-1 flex items-center justify-between gap-2 min-h-[42px] w-full text-left py-1.5 px-2.5 text-[13px] font-medium rounded-md text-[var(--app-accent-text)] hover:bg-[var(--app-accent-dim)]/70 transition-colors cursor-pointer"
+                                className="mt-1 flex items-center justify-between gap-2 min-h-[44px] w-full text-left py-2 px-2.5 text-[13px] font-medium rounded-md text-[var(--app-accent-text)] hover:bg-[var(--app-accent-dim)]/70 transition-colors cursor-pointer"
                               >
                                 <span className="inline-flex items-center gap-2 min-w-0">
                                   <GraduationCap className="w-4 h-4 shrink-0 text-[var(--app-accent-text)]" />
@@ -2261,7 +2261,7 @@ export function Navbar({
                                         key={dept.id}
                                         type="button"
                                         onClick={() => go(deptHref)}
-                                        className={`flex items-start justify-between gap-2 min-h-[42px] w-full text-left py-2 px-2.5 text-[13px] leading-snug rounded-md cursor-pointer transition-colors ${
+                                        className={`flex items-start justify-between gap-2 min-h-[44px] w-full text-left py-2 px-2.5 text-[13px] leading-snug rounded-md cursor-pointer transition-colors ${
                                           isDeptActive
                                             ? 'text-[var(--app-accent-text)] font-semibold bg-[var(--app-accent-dim)]'
                                             : 'text-[var(--app-text-secondary)] hover:text-[var(--app-accent-text)] hover:bg-[var(--app-surface-2)]/80'
@@ -2316,7 +2316,7 @@ export function Navbar({
               </nav>
 
               {/* Drawer Pinned Footer Actions */}
-              <div className="shrink-0 px-3.5 pt-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] bg-[var(--app-surface)] border-t border-[var(--app-border)] space-y-2">
+              <div className="shrink-0 px-3.5 pt-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] bg-transparent border-t border-[var(--app-glass-border)] space-y-2">
                 <ThemeSwitcher variant="drawer" />
                 {user?.role === 'admin' && (
                   <div className="flex items-center gap-2">
