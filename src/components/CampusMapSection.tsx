@@ -298,10 +298,7 @@ export function CampusMapSection() {
         <MotionReveal distance={32} delay={0.06}>
           <div className="rounded-2xl border border-[var(--app-border)] card-surface-gradient overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch">
           {/* Left Column: Architectural Drafting Sheet & Building Directory */}
-          <div
-            style={{ backgroundColor: mapColors.paperBg }}
-            className="lg:col-span-7 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-[var(--app-border)]"
-          >
+          <div className="lg:col-span-7 flex flex-col bg-[var(--app-surface)] border-b lg:border-b-0 lg:border-r border-[var(--app-border)]">
             {/* Plan Header Strip */}
             <div className="px-5 sm:px-6 py-3 border-b border-[var(--app-border)] bg-[var(--app-surface-2)] flex flex-wrap items-center justify-between gap-2">
               <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--app-text-secondary)]">
@@ -355,14 +352,14 @@ export function CampusMapSection() {
 
                 {/* Top & Left Architectural Survey Grid Labels (A-D / 1-4) */}
                 <g className={`${mapColors.gridLabelClass} font-mono text-[9px] font-semibold`}>
-                  <text x="145" y="16" textAnchor="middle">GRID A</text>
-                  <text x="305" y="16" textAnchor="middle">GRID B</text>
-                  <text x="485" y="16" textAnchor="middle">GRID C</text>
-                  <text x="665" y="16" textAnchor="middle">GRID D</text>
-                  <text x="15" y="88" textAnchor="middle">1</text>
-                  <text x="15" y="190" textAnchor="middle">2</text>
-                  <text x="15" y="290" textAnchor="middle">3</text>
-                  <text x="15" y="385" textAnchor="middle">4</text>
+                  <text x="121" y="16" textAnchor="middle">GRID A</text>
+                  <text x="307" y="16" textAnchor="middle">GRID B</text>
+                  <text x="493" y="16" textAnchor="middle">GRID C</text>
+                  <text x="679" y="16" textAnchor="middle">GRID D</text>
+                  <text x="15" y="76" textAnchor="middle">1</text>
+                  <text x="15" y="178" textAnchor="middle">2</text>
+                  <text x="15" y="280" textAnchor="middle">3</text>
+                  <text x="15" y="382" textAnchor="middle">4</text>
                 </g>
 
                 {/* Campus Boundary Perimeter */}
@@ -669,42 +666,48 @@ export function CampusMapSection() {
             </div>
 
             {/* Compact Building Selector Directory Strip */}
-            <div className="border-t border-[var(--app-border)] bg-[var(--app-surface)] p-4 sm:p-5 space-y-3">
-              <div className="flex items-center justify-between gap-2">
-                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--app-text-muted)]">
-                  Buildings Index ({filteredBuildings.length})
-                </p>
-                <span className="font-mono text-[11px] text-[var(--app-text-muted)] tabular-nums">
-                  {selectedZone === 'All' ? 'All Precincts' : selectedZone}
-                </span>
-              </div>
+            <div className="flex-1 border-t border-[var(--app-border)] bg-[var(--app-surface)] p-4 sm:p-5 flex flex-col justify-between gap-3">
+              <div className="space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--app-text-muted)]">
+                    Buildings Index ({filteredBuildings.length})
+                  </p>
+                  <span className="font-mono text-[11px] text-[var(--app-text-muted)] tabular-nums">
+                    {selectedZone === 'All' ? 'All Precincts' : selectedZone}
+                  </span>
+                </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                {filteredBuildings.map((b) => {
-                  const isSelected = activeBuilding.id === b.id;
-                  return (
-                    <button
-                      key={b.id}
-                      type="button"
-                      onClick={() => setSelectedBuildingId(b.id)}
-                      aria-pressed={isSelected}
-                      className={`min-h-[42px] px-3.5 py-2 rounded-lg border text-left transition-colors duration-150 flex items-center justify-between gap-2.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-accent)] ${
-                        isSelected
-                          ? 'bg-[var(--app-accent)] text-[var(--app-accent-ink)] border-[var(--app-accent)]'
-                          : 'bg-[var(--app-surface-2)] text-[var(--app-text)] border-[var(--app-border)] hover:border-[var(--app-accent-border)] hover:bg-[var(--app-surface)]'
-                      }`}
-                    >
-                      <span className="text-xs font-semibold truncate">{b.shortName}</span>
-                      <span
-                        className={`font-mono text-[10px] shrink-0 tabular-nums ${
-                          isSelected ? 'text-[var(--app-accent-ink)] opacity-85 font-semibold' : 'text-[var(--app-text-muted)]'
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  {filteredBuildings.map((b, idx) => {
+                    const isSelected = activeBuilding.id === b.id;
+                    const isLastOdd =
+                      filteredBuildings.length % 2 === 1 && idx === filteredBuildings.length - 1;
+                    return (
+                      <button
+                        key={b.id}
+                        type="button"
+                        onClick={() => setSelectedBuildingId(b.id)}
+                        aria-pressed={isSelected}
+                        className={`min-h-[42px] px-3.5 py-2 rounded-lg border text-left transition-colors duration-150 flex items-center justify-between gap-2.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--app-accent)] ${
+                          isLastOdd ? 'sm:col-span-2' : ''
+                        } ${
+                          isSelected
+                            ? 'bg-[var(--app-accent)] text-[var(--app-accent-ink)] border-[var(--app-accent)]'
+                            : 'bg-[var(--app-surface-2)] text-[var(--app-text)] border-[var(--app-border)] hover:border-[var(--app-accent-border)] hover:bg-[var(--app-surface)]'
                         }`}
                       >
-                        {b.code}
-                      </span>
-                    </button>
-                  );
-                })}
+                        <span className="text-xs font-semibold truncate">{b.shortName}</span>
+                        <span
+                          className={`font-mono text-[10px] shrink-0 tabular-nums ${
+                            isSelected ? 'text-[var(--app-accent-ink)] opacity-85 font-semibold' : 'text-[var(--app-text-muted)]'
+                          }`}
+                        >
+                          {b.code}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
             </div>
           </div>

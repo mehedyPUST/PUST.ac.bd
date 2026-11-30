@@ -532,9 +532,9 @@ export function HomePage({
             <MotionReveal>
               <article className="editable-region rounded-2xl bg-[var(--app-surface)] border border-[var(--app-border)] shadow-[var(--app-shadow)] overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch">
                 {/* Left: Portrait & Chancellery Dossier */}
-                <div className="lg:col-span-4 xl:col-span-3 bg-[var(--app-surface-2)]/55 border-b lg:border-b-0 lg:border-r border-[var(--app-border)] p-6 sm:p-8 flex flex-col justify-between gap-6">
-                  <div className="space-y-5">
-                    <div className="max-w-[232px] mx-auto lg:max-w-none overflow-hidden rounded-xl border border-[var(--app-border)] bg-[var(--app-surface)]">
+                <div className="lg:col-span-4 bg-[var(--app-surface-2)]/55 border-b lg:border-b-0 lg:border-r border-[var(--app-border)] p-6 sm:p-8 flex flex-col gap-5">
+                  <div className="space-y-4">
+                    <div className="max-w-[240px] mx-auto lg:max-w-none overflow-hidden rounded-xl border border-[var(--app-border)] bg-[var(--app-surface)]">
                       <ResilientImage
                         src={currentVc.photoUrl || ''}
                         alt={currentVc.name}
@@ -557,11 +557,11 @@ export function HomePage({
                   </div>
 
                   <dl className="divide-y divide-[var(--app-border)] border-t border-[var(--app-border)] text-xs">
-                    <div className="py-2.5 flex items-center justify-between gap-3">
-                      <dt className="text-[var(--app-text-faint)] font-medium">
+                    <div className="py-2.5 flex items-baseline justify-between gap-3">
+                      <dt className="text-[var(--app-text-faint)] font-medium shrink-0">
                         Tenure
                       </dt>
-                      <dd className="font-mono font-semibold text-[var(--app-text)] tabular-nums">
+                      <dd className="font-mono font-semibold text-[var(--app-text)] text-right tabular-nums">
                         {currentVc.tenure}
                       </dd>
                     </div>
@@ -570,7 +570,7 @@ export function HomePage({
                         <dt className="text-[var(--app-text-faint)] font-medium">
                           Official Email
                         </dt>
-                        <dd className="font-mono font-semibold text-[var(--app-accent-text)] break-all">
+                        <dd className="font-mono font-semibold text-[var(--app-accent-text)] break-words">
                           <a href={`mailto:${currentVc.email}`} className="hover:underline">
                             {currentVc.email}
                           </a>
@@ -578,11 +578,11 @@ export function HomePage({
                       </div>
                     )}
                     {currentVc.phone && (
-                      <div className="py-2.5 flex items-center justify-between gap-3">
-                        <dt className="text-[var(--app-text-faint)] font-medium">
+                      <div className="py-2.5 flex items-baseline justify-between gap-3">
+                        <dt className="text-[var(--app-text-faint)] font-medium shrink-0">
                           Telephone
                         </dt>
-                        <dd className="font-mono text-[var(--app-text-secondary)] tabular-nums">
+                        <dd className="font-mono text-[var(--app-text-secondary)] text-right tabular-nums">
                           <a
                             href={`tel:${currentVc.phone.replace(/\s+/g, '')}`}
                             className="hover:text-[var(--app-text)]"
@@ -605,7 +605,7 @@ export function HomePage({
                 </div>
 
                 {/* Right: Editorial Welcome Address */}
-                <div className="lg:col-span-8 xl:col-span-9 p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-8">
+                <div className="lg:col-span-8 p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-8">
                   <div className="space-y-6">
                     <header className="pb-5 border-b border-[var(--app-border)] space-y-1.5">
                       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -624,13 +624,13 @@ export function HomePage({
                     </header>
 
                     {vcBodyParagraphs.length > 0 ? (
-                      <div className="space-y-4 flow-root prose-justify pust-prose-measure text-fluid-body text-[var(--app-text-secondary)] leading-[1.82]">
+                      <div className="space-y-4 flow-root text-left text-fluid-body text-[var(--app-text-secondary)] leading-[1.8]">
                         {vcBodyParagraphs.map((paragraph, idx) => (
                           <p
                             key={idx}
                             className={
                               idx === 0
-                                ? 'first-letter:font-serif first-letter:text-5xl first-letter:font-semibold first-letter:float-left first-letter:mr-3.5 first-letter:mt-1 first-letter:leading-[0.84] first-letter:text-[var(--app-accent-text)]'
+                                ? 'first-letter:font-serif first-letter:text-[3.1rem] first-letter:font-semibold first-letter:float-left first-letter:mr-3 first-letter:mt-1 first-letter:leading-[0.82] first-letter:text-[var(--app-accent-text)]'
                                 : ''
                             }
                           >
@@ -766,16 +766,16 @@ export function HomePage({
             </div>
           </MotionReveal>
 
-          {/* About PUST Brief & Sub-Topic Links (1-Column Stack) */}
+          {/* About PUST Brief & Sub-Topic Links (Aligned 4/8 Two-Column Split) */}
           <MotionReveal>
-            <div className="editable-region rounded-2xl border border-[var(--app-border)] bg-[var(--app-surface)] shadow-[var(--app-shadow)] p-6 sm:p-8 grid grid-cols-1 gap-5">
-              <div className="space-y-3">
-                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+            <div className="editable-region rounded-2xl border border-[var(--app-border)] bg-[var(--app-surface)] shadow-[var(--app-shadow)] p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+              <div className="lg:col-span-4 space-y-4">
+                <div className="flex items-start justify-between gap-3">
                   <div>
                     <p className="text-xs font-semibold text-[var(--app-accent-text)]">
                       About PUST
                     </p>
-                    <h3 className="font-serif text-fluid-h3 font-semibold text-[var(--app-text)] mt-1">
+                    <h3 className="font-serif text-fluid-h3 font-semibold text-[var(--app-text)] mt-1 leading-snug">
                       {ourUniversity?.title || 'About the University'}
                     </h3>
                   </div>
@@ -785,7 +785,7 @@ export function HomePage({
                     variant="compact"
                   />
                 </div>
-                <div className="flex flex-wrap gap-x-5 gap-y-2 pt-1 text-xs font-semibold">
+                <div className="grid grid-cols-2 gap-x-4 gap-y-2 pt-3 border-t border-[var(--app-border)] text-xs font-semibold">
                   <Link
                     href="/about/our-university"
                     className="inline-flex items-center gap-1 text-[var(--app-accent-text)] hover:underline whitespace-nowrap"
@@ -813,9 +813,9 @@ export function HomePage({
                   </Link>
                 </div>
               </div>
-              <div className="space-y-3 pt-4 border-t border-[var(--app-border)]">
+              <div className="lg:col-span-8 space-y-3.5 pt-4 border-t lg:pt-0 lg:border-t-0 lg:border-l border-[var(--app-border)] lg:pl-8">
                 {ourUniversity ? (
-                  <p className="text-fluid-body text-[var(--app-text-secondary)] line-clamp-3 prose-justify pust-prose-measure">
+                  <p className="text-fluid-body text-[var(--app-text-secondary)] leading-relaxed line-clamp-4 text-left">
                     {ourUniversity.body}
                   </p>
                 ) : loadingData ? (
@@ -826,7 +826,7 @@ export function HomePage({
                   </p>
                 )}
                 {missionVision && (
-                  <p className="text-xs sm:text-[13px] text-[var(--app-text-muted)] leading-relaxed line-clamp-2 pt-3 border-t border-[var(--app-border)] text-left pust-prose-measure">
+                  <p className="text-xs sm:text-[13px] text-[var(--app-text-muted)] leading-relaxed line-clamp-2 pt-3 border-t border-[var(--app-border)] text-left">
                     {missionVision.body.replace(/^Our Mission\s*\n/i, '')}
                   </p>
                 )}
