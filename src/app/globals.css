@@ -510,7 +510,6 @@ html[data-theme="dark"] {
     font-size: 16px;
     overflow-x: clip;
     scrollbar-gutter: stable;
-    scroll-behavior: smooth;
   }
 
   body {

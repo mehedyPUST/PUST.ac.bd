@@ -25,7 +25,7 @@ export default function DashboardPage() {
   } = usePust();
 
   return (
-    <main className="flex-1 flex flex-col bg-[var(--color-surface-canvas)]">
+    <main className="portal-shell portal-canvas flex-1 flex flex-col bg-[var(--app-bg)]">
       <Suspense
         fallback={
           <div className="pust-container py-12">

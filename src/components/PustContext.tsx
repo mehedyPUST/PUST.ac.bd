@@ -556,11 +556,15 @@ export function PustShell({
 
     if (prevPathnameRef.current !== pathname) {
       prevPathnameRef.current = pathname;
+      setActiveDepartment(null);
+      setActiveNotice(null);
+      setEditTarget(null);
+      setCmsDirectoryOpen(false);
       if (typeof window !== 'undefined') {
         if (window.location.hash) {
           scrollToHashId(window.location.hash);
         } else {
-          window.scrollTo({ top: 0, behavior: 'auto' });
+          window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
         }
       }
     }
@@ -610,7 +614,7 @@ export function PustShell({
           if (targetHash) {
             scrollToHashId(targetHash);
           } else if (targetSearch === currentSearch) {
-            window.scrollTo({ top: 0, behavior: 'auto' });
+            window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
           }
         }
         return;

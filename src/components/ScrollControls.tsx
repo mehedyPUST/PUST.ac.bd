@@ -56,6 +56,7 @@ export function useScrollMetrics(showThreshold = 260): ScrollMetrics {
     };
 
     update();
+    scheduleUpdate();
     window.addEventListener('scroll', scheduleUpdate, { passive: true });
     window.addEventListener('resize', scheduleUpdate, { passive: true });
 

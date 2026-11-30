@@ -861,7 +861,21 @@ export function Navbar({
                               <Link
                                 key={item.href}
                                 href={item.href}
-                                onClick={() => setHoveredGroup(null)}
+                                onClick={(e) => {
+                                  if (
+                                    !e.defaultPrevented &&
+                                    e.button === 0 &&
+                                    !e.metaKey &&
+                                    !e.ctrlKey &&
+                                    !e.shiftKey &&
+                                    !e.altKey
+                                  ) {
+                                    e.preventDefault();
+                                    go(item.href);
+                                  } else {
+                                    setHoveredGroup(null);
+                                  }
+                                }}
                                 className="group flex items-start gap-2.5 rounded-lg px-2.5 py-2 text-[var(--app-text-secondary)] hover:bg-[var(--app-surface-2)] transition-colors"
                               >
                                 <span className="w-7 h-7 rounded-md border border-[var(--app-border)] bg-[var(--app-surface-2)] group-hover:border-[var(--app-accent-border)] group-hover:bg-[var(--app-accent-dim)] flex items-center justify-center shrink-0 text-[var(--app-accent-text)] transition-colors">
@@ -2007,7 +2021,21 @@ export function Navbar({
                         <Link
                           key={item.href}
                           href={item.href}
-                          onClick={() => setMobileMenuOpen(false)}
+                          onClick={(e) => {
+                            if (
+                              !e.defaultPrevented &&
+                              e.button === 0 &&
+                              !e.metaKey &&
+                              !e.ctrlKey &&
+                              !e.shiftKey &&
+                              !e.altKey
+                            ) {
+                              e.preventDefault();
+                              go(item.href);
+                            } else {
+                              setMobileMenuOpen(false);
+                            }
+                          }}
                           className="flex items-center min-h-[38px] w-full text-left py-1.5 px-2.5 text-[13px] leading-snug rounded-md text-[var(--app-text-secondary)] hover:text-[var(--app-accent-text)] hover:bg-[var(--app-surface-2)]/80 transition-colors"
                         >
                           {item.fullLabel}

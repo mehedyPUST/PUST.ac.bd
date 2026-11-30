@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useState, useSyncExternalStore, type FormEvent } from 'react';
 import { ArrowLeft, Eye, EyeOff, KeyRound, Lock, ShieldCheck, UserCheck, UserPlus } from 'lucide-react';
 import { pustApi } from '../../lib/api';
 import type {
@@ -41,6 +41,10 @@ const HALL_OPTIONS = [
   'Academic Block',
 ];
 
+const subscribeNoop = () => () => {};
+const getHydratedSnapshot = () => true;
+const getServerHydratedSnapshot = () => false;
+
 export function PortalAuthGateway({
   departments,
   bootstrapStatus,
@@ -50,15 +54,15 @@ export function PortalAuthGateway({
   onNavigateVerify,
   onBackToSite,
 }: PortalAuthGatewayProps) {
-  const [hasMounted, setHasMounted] = useState(false);
+  const hasMounted = useSyncExternalStore(
+    subscribeNoop,
+    getHydratedSnapshot,
+    getServerHydratedSnapshot
+  );
   const [mode, setMode] = useState<AuthMode>('login');
   const [error, setError] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
-
-  useEffect(() => {
-    setHasMounted(true);
-  }, []);
 
   useEffect(() => {
     if (initialAuthError) {

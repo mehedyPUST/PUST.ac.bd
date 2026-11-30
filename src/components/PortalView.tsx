@@ -422,7 +422,7 @@ export function PortalView({
     onUserChange(authedUser);
     await Promise.all([onBookmarksChange(), onNoticesChange(), onCmsChange()]);
     if (typeof window !== 'undefined') {
-      window.scrollTo({ top: 0, behavior: 'auto' });
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
     }
   }
 
@@ -434,7 +434,7 @@ export function PortalView({
       onUserChange(null);
       await Promise.all([onNoticesChange(), onCmsChange()]);
       if (typeof window !== 'undefined') {
-        window.scrollTo({ top: 0, behavior: 'auto' });
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
       }
     } catch (err) {
       setLogoutError(err instanceof Error ? err.message : 'Unable to sign out cleanly.');
@@ -800,7 +800,7 @@ export function PortalView({
         }`}
       >
         {/* GRID 1 (Desktop Top-Left): Sticky Floating Brand Cell */}
-        <div className="hidden lg:block lg:sticky lg:top-0 lg:z-30 lg:self-start lg:py-3">
+        <div className="hidden lg:block lg:sticky lg:top-0 lg:z-30 lg:self-start lg:py-3 lg:bg-[var(--app-bg)]/90 lg:backdrop-blur-md">
           <div
             data-portal-grid="user-dashboard"
             className={`flex h-[60px] rounded-2xl items-center overflow-hidden ${PORTAL_ROLE.bentoCard} ${

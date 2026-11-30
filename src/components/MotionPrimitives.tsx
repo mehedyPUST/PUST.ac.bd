@@ -18,6 +18,14 @@ export function PageReveal({
     hasHydratedRef.current = true;
   }, []);
 
+  if (routeKey === 'dashboard') {
+    return (
+      <div className="flex-1 w-full flex flex-col min-h-dvh">
+        {children}
+      </div>
+    );
+  }
+
   return (
     <motion.div
       key={routeKey}
