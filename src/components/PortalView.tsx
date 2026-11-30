@@ -781,10 +781,10 @@ export function PortalView({
         }`}
       >
         {/* GRID 1 (Desktop Top-Left): Sticky Floating Brand Cell */}
-        <div className="hidden lg:block lg:sticky lg:top-0 lg:z-30 lg:self-start lg:py-3 lg:bg-transparent">
+        <div className="hidden lg:block lg:sticky lg:top-0 lg:z-30 lg:self-start lg:py-3 lg:bg-transparent lg:before:content-[''] lg:before:absolute lg:before:inset-x-0 lg:before:top-0 lg:before:h-10 lg:before:bg-[var(--app-bg)] lg:before:pointer-events-none">
           <div
             data-portal-grid="user-dashboard"
-            className={`flex h-[60px] rounded-2xl items-center overflow-hidden ${PORTAL_ROLE.bentoCard} ${
+            className={`relative z-10 flex h-[60px] rounded-2xl items-center overflow-hidden ${PORTAL_ROLE.bentoCard} ${
               sidebarCollapsed ? 'justify-center px-2' : 'gap-2.5 px-4'
             }`}
           >
@@ -813,10 +813,10 @@ export function PortalView({
         </div>
 
         {/* GRID 2 (Top-Right): Sticky Floating Header Cell */}
-        <div className="sticky top-0 z-30 min-w-0 border-b border-[var(--app-glass-border)] nav-frosted-glass lg:self-start lg:py-3 lg:border-0 lg:bg-transparent lg:shadow-none lg:[backdrop-filter:none] lg:[-webkit-backdrop-filter:none]">
+        <div className="sticky top-0 z-30 min-w-0 border-b border-[var(--app-glass-border)] nav-frosted-glass lg:self-start lg:py-3 lg:border-0 lg:bg-transparent lg:shadow-none lg:[backdrop-filter:none] lg:[-webkit-backdrop-filter:none] lg:before:content-[''] lg:before:absolute lg:before:inset-x-0 lg:before:top-0 lg:before:h-10 lg:before:bg-[var(--app-bg)] lg:before:pointer-events-none">
           <header
             data-portal-grid="university-name"
-            className={`px-2.5 sm:px-5 min-h-[56px] lg:h-[60px] flex items-center justify-between gap-2 bg-transparent lg:rounded-2xl ${PORTAL_ROLE.bentoMain} lg:bg-[var(--color-surface-raised)]`}
+            className={`relative z-10 px-2.5 sm:px-5 min-h-[56px] lg:h-[60px] flex items-center justify-between gap-2 bg-transparent lg:rounded-2xl ${PORTAL_ROLE.bentoMain} lg:bg-[var(--color-surface-raised)]`}
           >
             {/* Left: Mobile Trigger + Animated Breadcrumb */}
             <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
