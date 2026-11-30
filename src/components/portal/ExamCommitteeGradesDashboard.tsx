@@ -16,7 +16,7 @@ import {
 } from 'lucide-react';
 import { pustApi } from '../../lib/api';
 import { PortalRecordsSkeleton } from '../PustSkeletons';
-import { ScrollableFilterBar } from '../ScrollableFilterBar';
+import { ScrollableFilterBar, scrollFilterItemWithNeighbors } from '../ScrollableFilterBar';
 import { PORTAL_ROLE } from './portalTheme';
 import type {
   AuthUser,
@@ -150,39 +150,9 @@ export function ExamCommitteeGradesDashboard({
   useEffect(() => {
     const raf = window.requestAnimationFrame(() => {
       const container = statusTabBarRef.current;
-      const idx = STATUS_FILTER_ORDER.indexOf(statusFilter);
       const activeBtn = statusTabBtnRefs.current[statusFilter] ?? null;
-      if (!container || !activeBtn || idx < 0) return;
-      if (container.scrollWidth <= container.clientWidth) return;
-
-      const prevBtn =
-        idx > 0 ? statusTabBtnRefs.current[STATUS_FILTER_ORDER[idx - 1]] ?? null : null;
-      const nextBtn =
-        idx < STATUS_FILTER_ORDER.length - 1
-          ? statusTabBtnRefs.current[STATUS_FILTER_ORDER[idx + 1]] ?? null
-          : null;
-
-      const cRect = container.getBoundingClientRect();
-      const aRect = activeBtn.getBoundingClientRect();
-      const pRect = prevBtn ? prevBtn.getBoundingClientRect() : aRect;
-      const nRect = nextBtn ? nextBtn.getBoundingClientRect() : aRect;
-
-      const viewWidth = container.clientWidth;
-      const maxScroll = container.scrollWidth - viewWidth;
-      const activeCenter = aRect.left - cRect.left + container.scrollLeft + aRect.width / 2;
-      let target = activeCenter - viewWidth / 2;
-
-      const leftEdge = pRect.left - cRect.left + container.scrollLeft - 12;
-      const rightEdge = nRect.right - cRect.left + container.scrollLeft + 12;
-
-      if (rightEdge - leftEdge <= viewWidth) {
-        if (target > leftEdge) target = leftEdge;
-        if (target + viewWidth < rightEdge) target = rightEdge - viewWidth;
-      }
-
-      const clamped = Math.max(0, Math.min(maxScroll, target));
-      container.scrollTo({
-        left: clamped,
+      if (!container || !activeBtn) return;
+      scrollFilterItemWithNeighbors(container, activeBtn, {
         behavior: shouldReduceMotion ? 'auto' : 'smooth',
       });
     });

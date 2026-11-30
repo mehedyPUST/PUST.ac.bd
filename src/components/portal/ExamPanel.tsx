@@ -21,7 +21,7 @@ import {
 import { pustApi } from '../../lib/api';
 import { usePust } from '../PustContext';
 import { PortalRecordsSkeleton } from '../PustSkeletons';
-import { ScrollableFilterBar } from '../ScrollableFilterBar';
+import { ScrollableFilterBar, scrollFilterItemWithNeighbors } from '../ScrollableFilterBar';
 import { DigitalCheckoutModal, type CheckoutTarget } from './DigitalCheckoutModal';
 import { DigitalDocumentModal, type DigitalDocumentData } from './DigitalDocumentModal';
 import { ExamCommitteeGradesDashboard } from './ExamCommitteeGradesDashboard';
@@ -1205,9 +1205,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
     const container = examTabBarRef.current;
     const btn = examTabBtnRefs.current[examTab];
     if (!container || !btn) return;
-    const targetLeft = btn.offsetLeft - (container.clientWidth - btn.offsetWidth) / 2;
-    container.scrollTo({
-      left: Math.max(0, targetLeft),
+    scrollFilterItemWithNeighbors(container, btn, {
       behavior: prefersReducedMotion ? 'auto' : 'smooth',
     });
   }, [examTab, prefersReducedMotion]);

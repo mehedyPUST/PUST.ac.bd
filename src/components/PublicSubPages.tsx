@@ -39,7 +39,7 @@ import { AcademicCalendarView } from './AcademicCalendarView';
 import { EditTriggerButton } from './EditTriggerButton';
 import { GstEligibilityChecker } from './GstEligibilityChecker';
 import { MotionCard, MotionReveal, SubPagePanel } from './MotionPrimitives';
-import { ScrollableFilterBar } from './ScrollableFilterBar';
+import { ScrollableFilterBar, scrollFilterItemWithNeighbors } from './ScrollableFilterBar';
 import {
   CardsGridSkeleton,
   HeroSummarySkeleton,
@@ -282,37 +282,9 @@ export function PublicSubPages({
     if (route !== '/notices' && !route.startsWith('/notices/')) return;
     const raf = window.requestAnimationFrame(() => {
       const container = noticeFilterNavRef.current;
-      const idx = NOTICE_FILTERS.indexOf(selectedNoticeCat);
       const activeBtn = noticeFilterBtnRefs.current[selectedNoticeCat] ?? null;
-      if (!container || !activeBtn || idx < 0) return;
-      if (container.scrollWidth <= container.clientWidth) return;
-
-      const prevBtn = idx > 0 ? noticeFilterBtnRefs.current[NOTICE_FILTERS[idx - 1]] ?? null : null;
-      const nextBtn =
-        idx < NOTICE_FILTERS.length - 1
-          ? noticeFilterBtnRefs.current[NOTICE_FILTERS[idx + 1]] ?? null
-          : null;
-
-      const cRect = container.getBoundingClientRect();
-      const aRect = activeBtn.getBoundingClientRect();
-      const pRect = prevBtn ? prevBtn.getBoundingClientRect() : aRect;
-      const nRect = nextBtn ? nextBtn.getBoundingClientRect() : aRect;
-
-      const viewWidth = container.clientWidth;
-      const maxScroll = container.scrollWidth - viewWidth;
-      const activeCenter = aRect.left - cRect.left + container.scrollLeft + aRect.width / 2;
-      let target = activeCenter - viewWidth / 2;
-
-      const leftEdge = pRect.left - cRect.left + container.scrollLeft - 16;
-      const rightEdge = nRect.right - cRect.left + container.scrollLeft + 16;
-
-      if (rightEdge - leftEdge <= viewWidth) {
-        if (target > leftEdge) target = leftEdge;
-        if (target + viewWidth < rightEdge) target = rightEdge - viewWidth;
-      }
-
-      const clamped = Math.max(0, Math.min(maxScroll, target));
-      container.scrollTo({ left: clamped, behavior: 'smooth' });
+      if (!container || !activeBtn) return;
+      scrollFilterItemWithNeighbors(container, activeBtn);
     });
     return () => window.cancelAnimationFrame(raf);
   }, [selectedNoticeCat, route]);
@@ -321,36 +293,9 @@ export function PublicSubPages({
     if (route !== '/notices' && !route.startsWith('/notices/')) return;
     const raf = window.requestAnimationFrame(() => {
       const container = noticeScopeGroupRef.current;
-      const order: Array<'all' | 'central' | 'department'> = ['all', 'central', 'department'];
-      const idx = order.indexOf(noticeBoardScope);
       const activeBtn = noticeScopeBtnRefs.current[noticeBoardScope] ?? null;
-      if (!container || !activeBtn || idx < 0) return;
-      if (container.scrollWidth <= container.clientWidth) return;
-
-      const prevBtn = idx > 0 ? noticeScopeBtnRefs.current[order[idx - 1]] ?? null : null;
-      const nextBtn =
-        idx < order.length - 1 ? noticeScopeBtnRefs.current[order[idx + 1]] ?? null : null;
-
-      const cRect = container.getBoundingClientRect();
-      const aRect = activeBtn.getBoundingClientRect();
-      const pRect = prevBtn ? prevBtn.getBoundingClientRect() : aRect;
-      const nRect = nextBtn ? nextBtn.getBoundingClientRect() : aRect;
-
-      const viewWidth = container.clientWidth;
-      const maxScroll = container.scrollWidth - viewWidth;
-      const activeCenter = aRect.left - cRect.left + container.scrollLeft + aRect.width / 2;
-      let target = activeCenter - viewWidth / 2;
-
-      const leftEdge = pRect.left - cRect.left + container.scrollLeft - 8;
-      const rightEdge = nRect.right - cRect.left + container.scrollLeft + 8;
-
-      if (rightEdge - leftEdge <= viewWidth) {
-        if (target > leftEdge) target = leftEdge;
-        if (target + viewWidth < rightEdge) target = rightEdge - viewWidth;
-      }
-
-      const clamped = Math.max(0, Math.min(maxScroll, target));
-      container.scrollTo({ left: clamped, behavior: 'smooth' });
+      if (!container || !activeBtn) return;
+      scrollFilterItemWithNeighbors(container, activeBtn);
     });
     return () => window.cancelAnimationFrame(raf);
   }, [noticeBoardScope, route]);

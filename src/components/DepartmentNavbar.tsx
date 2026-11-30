@@ -12,7 +12,7 @@ import type {
 } from '../types/pust';
 import { AdminModeSwitch } from './AdminModeSwitch';
 import { PustCrest } from './PustCrest';
-import { ScrollableFilterBar } from './ScrollableFilterBar';
+import { ScrollableFilterBar, scrollFilterItemWithNeighbors } from './ScrollableFilterBar';
 
 interface DepartmentNavbarProps {
   departmentCode: string;
@@ -55,31 +55,7 @@ export function DepartmentNavbar({
     const navEl = navRef.current;
     const btnEl = activeBtnRef.current;
     if (!navEl || !btnEl || typeof window === 'undefined') return;
-    if (navEl.scrollWidth <= navEl.clientWidth + 2) return;
-
-    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    const neighborPad = Math.max(btnEl.offsetWidth * 0.75, 36);
-    const btnLeft = btnEl.offsetLeft;
-    const btnRight = btnLeft + btnEl.offsetWidth;
-    const viewLeft = navEl.scrollLeft;
-    const viewRight = viewLeft + navEl.clientWidth;
-    let nextLeft = viewLeft;
-
-    if (btnLeft - neighborPad < viewLeft) {
-      nextLeft = Math.max(0, btnLeft - neighborPad);
-    } else if (btnRight + neighborPad > viewRight) {
-      nextLeft = Math.min(
-        navEl.scrollWidth - navEl.clientWidth,
-        btnRight + neighborPad - navEl.clientWidth
-      );
-    } else {
-      return;
-    }
-
-    navEl.scrollTo({
-      left: nextLeft,
-      behavior: reduced ? 'auto' : 'smooth',
-    });
+    scrollFilterItemWithNeighbors(navEl, btnEl);
   }, [activeTab, isPersonPage]);
 
   return (

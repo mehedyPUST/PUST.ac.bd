@@ -25,7 +25,7 @@ import { getAvailableRoleContexts } from '../lib/roleContext';
 import { pustApi } from '../lib/api';
 import { AdminModeSwitch } from './AdminModeSwitch';
 import { PustCrest } from './PustCrest';
-import { ScrollableFilterBar } from './ScrollableFilterBar';
+import { ScrollableFilterBar, scrollFilterItemWithNeighbors } from './ScrollableFilterBar';
 import { usePust } from './PustContext';
 import { ThemeSwitcher } from './ThemeSwitcher';
 import { AdminAuditLogPanel } from './portal/AdminAuditLogPanel';
@@ -381,16 +381,8 @@ export function PortalView({
       ensureActiveSidebarLinkVisible();
       const strip = mobileTabBarRef.current;
       const activeBtn = mobileTabBtnRefs.current[activeTab];
-      if (strip && activeBtn && strip.scrollWidth > strip.clientWidth) {
-        const stripRect = strip.getBoundingClientRect();
-        const btnRect = activeBtn.getBoundingClientRect();
-        const centerOffset = btnRect.left - stripRect.left + btnRect.width / 2 - stripRect.width / 2;
-        const nextLeft = Math.max(
-          0,
-          Math.min(strip.scrollWidth - strip.clientWidth, strip.scrollLeft + centerOffset)
-        );
-        strip.scrollTo({
-          left: nextLeft,
+      if (strip && activeBtn) {
+        scrollFilterItemWithNeighbors(strip, activeBtn, {
           behavior: shouldReduceMotion ? 'auto' : 'smooth',
         });
       }
