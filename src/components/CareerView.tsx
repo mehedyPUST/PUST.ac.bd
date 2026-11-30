@@ -148,7 +148,7 @@ export function CareerView() {
     <main className="flex-1 bg-[var(--app-bg)]">
       <section
         ref={pageScopeRef}
-        className="pust-container py-12 lg:py-16 space-y-12"
+        className="pust-container py-8 sm:py-12 lg:py-16 space-y-8 sm:space-y-12"
       >
         {/* Page Header */}
         <div className="space-y-6 pb-8 border-b border-[var(--app-border)]">

@@ -212,7 +212,7 @@ export function DepartmentNavbar({
             <button
               type="button"
               onClick={() => onNavigate('/dashboard')}
-              className="min-h-[34px] sm:min-h-[36px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-[var(--app-header-from)] hover:bg-amber-50 shadow-xs transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              className="min-h-[38px] sm:min-h-[36px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-[var(--app-header-from)] hover:bg-amber-50 shadow-xs transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
               <GraduationCap className="w-3.5 h-3.5 shrink-0" />
               <span>{user ? 'Dashboard' : 'Sign In'}</span>
@@ -250,13 +250,13 @@ export function DepartmentNavbar({
           </nav>
 
           {/* Mobile Section Selector Bar (< md) — Zero Horizontal Scrolling */}
-          <div className="md:hidden w-full h-10 flex items-center justify-between gap-2">
+          <div className="md:hidden w-full min-h-[44px] flex items-center justify-between gap-2">
             <button
               type="button"
               onClick={() => setMobileMenuOpen((v) => !v)}
               aria-expanded={mobileMenuOpen}
               aria-controls="dept-mobile-section-menu"
-              className="min-h-[36px] inline-flex items-center gap-2 pr-2 py-1 text-xs font-semibold text-[var(--app-text)] hover:text-[var(--app-accent-text)] transition-colors cursor-pointer min-w-0"
+              className="min-h-[44px] flex-1 inline-flex items-center gap-2 pr-2 py-1 text-xs font-semibold text-[var(--app-text)] hover:text-[var(--app-accent-text)] transition-colors cursor-pointer min-w-0"
             >
               {mobileMenuOpen ? (
                 <X className="w-4 h-4 shrink-0 text-[var(--app-accent-text)]" />
@@ -275,7 +275,7 @@ export function DepartmentNavbar({
 
             <Link
               href="/academics/departments"
-              className="shrink-0 min-h-[36px] pl-2.5 border-l border-[var(--app-border)] inline-flex items-center gap-1 text-xs font-medium text-[var(--app-text-muted)] hover:text-[var(--app-accent-text)] whitespace-nowrap"
+              className="shrink-0 min-h-[44px] pl-3 border-l border-[var(--app-border)] inline-flex items-center gap-1 text-xs font-medium text-[var(--app-text-muted)] hover:text-[var(--app-accent-text)] whitespace-nowrap"
             >
               <ArrowLeft className="w-3 h-3 shrink-0" />
               <span>All Depts</span>
@@ -318,7 +318,7 @@ export function DepartmentNavbar({
                     type="button"
                     aria-current={active ? 'page' : undefined}
                     onClick={() => handleTabSelect(item.id)}
-                    className={`w-full min-h-[42px] px-3 py-2 rounded-lg text-left text-xs font-semibold flex items-center justify-between transition-colors cursor-pointer ${
+                    className={`w-full min-h-[44px] px-3 py-2 rounded-lg text-left text-xs font-semibold flex items-center justify-between transition-colors cursor-pointer ${
                       active
                         ? 'bg-[var(--app-accent-dim)] border border-[var(--app-accent-border)] text-[var(--app-accent-text)]'
                         : 'border border-transparent text-[var(--app-text-secondary)] hover:bg-[var(--app-surface-2)] hover:text-[var(--app-text)]'

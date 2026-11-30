@@ -84,7 +84,7 @@ export function GovernanceSection({ route }: GovernanceSectionProps) {
 
   if (!profile) {
     return (
-      <section className="pust-container py-12 lg:py-16">
+      <section className="pust-container py-8 sm:py-12 lg:py-16">
         <div className="rounded-2xl border border-[var(--app-danger-border)] bg-[var(--app-danger-bg)] p-6 space-y-3">
           <h1 className="font-serif text-xl font-medium text-[var(--app-danger-text)]">
             Statutory Governance Data Unavailable
@@ -114,7 +114,7 @@ export function GovernanceSection({ route }: GovernanceSectionProps) {
     GOVERNANCE_TABS.find((t) => t.route === activeRoute) || GOVERNANCE_TABS[0];
 
   return (
-    <section className="editable-region pust-container py-12 lg:py-16 space-y-10">
+    <section className="editable-region pust-container py-8 sm:py-12 lg:py-16 space-y-7 sm:space-y-10">
       {/* Header + Sub-Navigation Bar */}
       <div className="border-b border-[var(--app-border)] pb-6 space-y-4">
         <div className="space-y-2.5">

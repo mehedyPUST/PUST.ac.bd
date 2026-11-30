@@ -94,7 +94,7 @@ export function VerifyPage({ onNavigate }: { onNavigate?: (route: string) => voi
 
   if (!profile) {
     return (
-      <section className="pust-container py-12 lg:py-16">
+      <section className="pust-container py-8 sm:py-12 lg:py-16">
         <div className="rounded-2xl border border-[var(--app-danger-border)] bg-[var(--app-danger-bg)] p-6 space-y-3">
           <h1 className="font-serif text-xl font-medium text-[var(--app-danger-text)]">
             Document Verification Portal Unavailable
@@ -117,9 +117,9 @@ export function VerifyPage({ onNavigate }: { onNavigate?: (route: string) => voi
   const { verifyPageConfig } = resolveUniversityContent(profile);
 
   return (
-    <section className="pust-container py-12 lg:py-16 space-y-10">
+    <section className="pust-container py-8 sm:py-12 lg:py-16 space-y-7 sm:space-y-10">
       {/* Header */}
-      <header className="editable-region border-b border-[var(--app-border)] pb-8 print:hidden">
+      <header className="editable-region border-b border-[var(--app-border)] pb-6 sm:pb-8 print:hidden">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[var(--app-accent-text)] text-left">
             {verifyPageConfig.kicker}

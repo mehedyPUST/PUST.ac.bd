@@ -129,7 +129,7 @@ export function CampusMapSection() {
 
   if (loadingData && !profile) {
     return (
-      <section id="campus-map" className="bg-[var(--app-bg)] border-t border-[var(--app-border)] py-14 lg:py-16">
+      <section id="campus-map" className="bg-[var(--app-bg)] border-t border-[var(--app-border)] py-9 sm:py-12 lg:py-16">
         <PageHeaderAndSectionSkeleton />
       </section>
     );
@@ -137,7 +137,7 @@ export function CampusMapSection() {
 
   if (!profile) {
     return (
-      <section id="campus-map" className="bg-[var(--app-bg)] border-t border-[var(--app-border)] py-14 lg:py-16">
+      <section id="campus-map" className="bg-[var(--app-bg)] border-t border-[var(--app-border)] py-9 sm:py-12 lg:py-16">
         <div className="pust-container">
           <div className="rounded-2xl border border-[var(--app-danger-border)] bg-[var(--app-danger-bg)] p-6 flex flex-wrap items-center justify-between gap-4">
             <p className="text-sm text-[var(--app-danger-text)]">
@@ -158,7 +158,7 @@ export function CampusMapSection() {
 
   if (!activeBuilding) {
     return (
-      <section id="campus-map" className="bg-[var(--app-bg)] border-t border-[var(--app-border)] py-14 lg:py-16">
+      <section id="campus-map" className="bg-[var(--app-bg)] border-t border-[var(--app-border)] py-9 sm:py-12 lg:py-16">
         <div className="pust-container">
           <div className="rounded-2xl border border-[var(--app-border)] card-surface-gradient p-8 flex flex-wrap items-center justify-between gap-4">
             <div className="space-y-1">
@@ -208,7 +208,7 @@ export function CampusMapSection() {
     <section
       id="campus-map"
       aria-labelledby="campus-map-heading"
-      className="editable-region bg-[var(--app-bg)] border-t border-[var(--app-border)] py-14 lg:py-16 scroll-mt-36"
+      className="editable-region bg-[var(--app-bg)] border-t border-[var(--app-border)] py-9 sm:py-12 lg:py-16 scroll-mt-36"
     >
       <div className="pust-container space-y-6">
         <MotionReveal>
@@ -728,11 +728,11 @@ export function CampusMapSection() {
                     src={activeBuilding.photo}
                     alt={activeBuilding.name}
                     caption={activeBuilding.caption}
-                    containerClassName="p-5 sm:p-6 pb-0"
+                    containerClassName="p-4 sm:p-6 pb-0"
                     className="w-full aspect-[16/10] object-cover"
                   />
 
-                  <div className="p-5 sm:p-6 space-y-4">
+                  <div className="p-4 sm:p-6 space-y-4">
                     <div>
                       <div className="flex items-center justify-between gap-3">
                         <p className="font-mono text-xs font-semibold text-[var(--app-accent-text)] tabular-nums">

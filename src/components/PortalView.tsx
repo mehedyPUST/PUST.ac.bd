@@ -608,7 +608,7 @@ export function PortalView({
               title={collapsed ? tab.label : undefined}
               onClick={() => selectTab(tab.id)}
               className={`relative w-full flex items-center rounded-xl text-[13px] transition-colors text-left ${
-                collapsed ? 'justify-center h-9.5 px-0' : 'gap-2.5 min-h-[38px] px-2.5 py-1.5'
+                collapsed ? 'justify-center h-9.5 px-0' : 'gap-2.5 min-h-[42px] sm:min-h-[38px] px-2.5 py-1.5'
               } ${
                 isActive
                   ? `${PORTAL_ROLE.navItemActive} border border-[var(--app-accent-border)] font-semibold cursor-pointer`
@@ -820,7 +820,7 @@ export function PortalView({
                 onClick={() => setMobileMenuOpen(true)}
                 aria-label="Open dashboard navigation menu"
                 aria-expanded={mobileMenuOpen}
-                className={`lg:hidden h-10 w-10 inline-flex items-center justify-center rounded-xl cursor-pointer shrink-0 ${PORTAL_ROLE.chromeBtn}`}
+                className={`lg:hidden h-11 w-11 inline-flex items-center justify-center rounded-xl cursor-pointer shrink-0 ${PORTAL_ROLE.chromeBtn}`}
               >
                 <Menu className="w-4 h-4" />
               </button>
@@ -847,17 +847,17 @@ export function PortalView({
               </nav>
             </div>
 
-            {/* Right: Uniform h-9 Utility Action Controls */}
-            <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
+            {/* Right: Utility Action Controls */}
+            <div className="flex items-center gap-1.5 shrink-0">
               <button
                 type="button"
                 onClick={onBackToSite}
                 aria-label="Return to university homepage"
                 title="Home"
-                className={`h-9 w-9 sm:w-auto sm:px-3 inline-flex items-center justify-center gap-1.5 rounded-xl text-xs font-medium whitespace-nowrap shrink-0 cursor-pointer ${PORTAL_ROLE.chromeBtn}`}
+                className={`hidden sm:inline-flex h-9 w-auto px-3 items-center justify-center gap-1.5 rounded-xl text-xs font-medium whitespace-nowrap shrink-0 cursor-pointer ${PORTAL_ROLE.chromeBtn}`}
               >
                 <Home className={`w-3.5 h-3.5 ${PORTAL_ROLE.secondary}`} />
-                <span className="hidden sm:inline">Home</span>
+                <span>Home</span>
               </button>
 
               {roleContexts.length > 1 && (
@@ -878,7 +878,7 @@ export function PortalView({
                   onClick={() => setNotificationsOpen((v) => !v)}
                   aria-label="Toggle targeted circulars"
                   aria-expanded={notificationsOpen}
-                  className={`relative h-9 w-9 inline-flex items-center justify-center rounded-xl cursor-pointer shrink-0 ${PORTAL_ROLE.chromeBtn}`}
+                  className={`relative h-10 w-10 sm:h-9 sm:w-9 inline-flex items-center justify-center rounded-xl cursor-pointer shrink-0 ${PORTAL_ROLE.chromeBtn}`}
                 >
                   <Bell className="w-4 h-4" />
                   {targetedNotifications.length > 0 && (
@@ -941,9 +941,10 @@ export function PortalView({
                   <button
                     type="button"
                     onClick={openCmsDirectory}
-                    className={`h-9 inline-flex items-center gap-1.5 px-3 rounded-xl text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer ${PORTAL_ROLE.chromeBtn}`}
+                    aria-label="Open CMS Directory"
+                    className={`h-10 w-10 sm:h-9 sm:w-auto sm:px-3 inline-flex items-center justify-center gap-1.5 rounded-xl text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer ${PORTAL_ROLE.chromeBtn}`}
                   >
-                    <LayoutGrid className={`w-3.5 h-3.5 ${PORTAL_ROLE.iconHonor}`} />
+                    <LayoutGrid className={`w-4 h-4 sm:w-3.5 sm:h-3.5 ${PORTAL_ROLE.iconHonor}`} />
                     <span className="hidden sm:inline">CMS Directory</span>
                   </button>
                 </>
@@ -951,9 +952,10 @@ export function PortalView({
                 <button
                   type="button"
                   onClick={() => navigateTo('/verify')}
-                  className={`h-9 inline-flex items-center gap-1.5 px-3 rounded-xl text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer ${PORTAL_ROLE.chromeBtn}`}
+                  aria-label="Open Verify Registry"
+                  className={`h-10 w-10 sm:h-9 sm:w-auto sm:px-3 inline-flex items-center justify-center gap-1.5 rounded-xl text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer ${PORTAL_ROLE.chromeBtn}`}
                 >
-                  <ShieldCheck className={`w-3.5 h-3.5 ${PORTAL_ROLE.iconMetric}`} />
+                  <ShieldCheck className={`w-4 h-4 sm:w-3.5 sm:h-3.5 ${PORTAL_ROLE.iconMetric}`} />
                   <span className="hidden sm:inline">Verify Registry</span>
                 </button>
               )}
@@ -963,7 +965,7 @@ export function PortalView({
                 onClick={() => void handleRefreshWorkspace()}
                 disabled={refreshingWorkspace}
                 aria-label="Refresh dashboard data"
-                className={`h-9 w-9 inline-flex items-center justify-center rounded-xl cursor-pointer shrink-0 disabled:opacity-60 ${PORTAL_ROLE.chromeBtn}`}
+                className={`hidden sm:inline-flex h-9 w-9 items-center justify-center rounded-xl cursor-pointer shrink-0 disabled:opacity-60 ${PORTAL_ROLE.chromeBtn}`}
               >
                 <RefreshCw
                   className={`w-4 h-4 ${refreshingWorkspace ? 'animate-spin' : ''}`}
@@ -1067,13 +1069,13 @@ export function PortalView({
                     type="button"
                     onClick={() => setMobileMenuOpen(false)}
                     aria-label="Close dashboard menu"
-                    className="w-9 h-9 inline-flex items-center justify-center rounded-xl text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-surface-subtle)] transition-colors cursor-pointer shrink-0"
+                    className="w-11 h-11 inline-flex items-center justify-center rounded-xl text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-surface-subtle)] transition-colors cursor-pointer shrink-0"
                   >
                     <X className="w-4 h-4" />
                   </button>
                 </div>
 
-                <nav className="flex-1 min-h-0 overflow-y-auto scrollbar-subtle px-3 py-3.5 space-y-3.5">
+                <nav className="flex-1 min-h-0 overflow-y-auto scrollbar-subtle px-3 py-3 space-y-3">
                   {renderNavGroup('Campus & Services', campusGroupTabs, false, false)}
                   {renderNavGroup(
                     'Records & Workflow',
@@ -1088,6 +1090,34 @@ export function PortalView({
                     campusGroupTabs.length > 0 || workflowGroupTabs.length > 0
                   )}
                 </nav>
+
+                <div className="px-3 pb-2.5 grid grid-cols-2 gap-2 shrink-0 sm:hidden">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      onBackToSite();
+                    }}
+                    className={`min-h-[40px] inline-flex items-center justify-center gap-1.5 px-2.5 rounded-xl text-xs font-semibold cursor-pointer ${PORTAL_ROLE.chromeBtn}`}
+                  >
+                    <Home className="w-3.5 h-3.5 shrink-0" />
+                    <span>Website</span>
+                  </button>
+                  <button
+                    type="button"
+                    disabled={refreshingWorkspace}
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      void handleRefreshWorkspace();
+                    }}
+                    className={`min-h-[40px] inline-flex items-center justify-center gap-1.5 px-2.5 rounded-xl text-xs font-semibold cursor-pointer disabled:opacity-60 ${PORTAL_ROLE.chromeBtn}`}
+                  >
+                    <RefreshCw
+                      className={`w-3.5 h-3.5 shrink-0 ${refreshingWorkspace ? 'animate-spin' : ''}`}
+                    />
+                    <span>Refresh</span>
+                  </button>
+                </div>
 
                 {renderSidebarFooter(false)}
               </motion.aside>

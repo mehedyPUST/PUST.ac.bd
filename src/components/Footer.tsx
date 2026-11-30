@@ -72,7 +72,7 @@ export function Footer({ onNavigate }: FooterProps) {
       className="editable-region bg-[linear-gradient(180deg,var(--app-footer-from),var(--app-footer-via),var(--app-footer-to))] text-slate-100 border-t border-[var(--app-footer-border)] print:hidden"
     >
       {/* Minimalistic Mobile App Footer (< md) */}
-      <div className="md:hidden pust-container py-5 space-y-4">
+      <div className="md:hidden pust-container py-4 space-y-3">
         <div className="flex items-center justify-between gap-3">
           <Link
             href="/"
@@ -80,7 +80,7 @@ export function Footer({ onNavigate }: FooterProps) {
             aria-label="Pabna University of Science and Technology Home"
             className="min-w-0 flex items-center gap-3 group"
           >
-            <PustCrest size={40} variant="light" className="shrink-0" />
+            <PustCrest size={38} variant="light" className="shrink-0" />
             <div className="min-w-0">
               <p className="font-serif text-[13px] font-medium text-white group-hover:text-amber-200 transition-colors leading-snug">
                 Pabna University of Science and Technology
@@ -93,13 +93,16 @@ export function Footer({ onNavigate }: FooterProps) {
           <PwaInstallButton variant="compact" allowGuideFallback className="shrink-0" />
         </div>
 
-        <nav aria-label="Footer quick navigation" className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-200">
+        <nav
+          aria-label="Footer quick navigation"
+          className="grid grid-cols-3 gap-x-2 border-t border-white/10 pt-1 text-xs text-slate-200"
+        >
           {MOBILE_ESSENTIAL_LINKS.map((item) => (
             <Link
               key={item.route}
               href={item.route}
               onClick={(e) => handleLinkClick(e, item.route)}
-              className="min-h-[40px] inline-flex items-center font-medium text-slate-200 hover:text-white transition-colors whitespace-nowrap"
+              className="min-h-[44px] inline-flex items-center font-medium text-slate-200 hover:text-white transition-colors whitespace-nowrap"
             >
               {item.label}
             </Link>
@@ -108,9 +111,9 @@ export function Footer({ onNavigate }: FooterProps) {
             type="button"
             aria-expanded={mobileDetailsOpen}
             onClick={() => setMobileDetailsOpen((v) => !v)}
-            className="ml-auto min-h-[40px] inline-flex items-center gap-1 text-xs font-medium text-amber-300 hover:text-amber-200 transition-colors cursor-pointer whitespace-nowrap"
+            className="min-h-[44px] inline-flex items-center justify-end gap-1 text-xs font-medium text-amber-300 hover:text-amber-200 transition-colors cursor-pointer whitespace-nowrap"
           >
-            <span>{mobileDetailsOpen ? 'Less' : 'Contact & More'}</span>
+            <span>{mobileDetailsOpen ? 'Less' : 'Contact'}</span>
             <ChevronDown
               className={`w-3.5 h-3.5 transition-transform duration-150 ${
                 mobileDetailsOpen ? 'rotate-180' : ''

@@ -236,13 +236,13 @@ export function PortalAuthGateway({
     : null;
 
   return (
-    <section className="pust-container py-8 sm:py-10 lg:py-12">
-      <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-        {/* Left Institutional Context Column (Brand Hero Card) */}
+    <section className="pust-container py-4 sm:py-10 lg:py-12">
+      <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-stretch">
+        {/* Left Institutional Context Column (Brand Hero Card — below auth form on mobile) */}
         <div
-          className={`lg:col-span-5 rounded-2xl p-5 sm:p-8 flex flex-col justify-between gap-6 ${PORTAL_ROLE.heroCard}`}
+          className={`order-2 lg:order-1 lg:col-span-5 rounded-2xl p-5 sm:p-8 flex flex-col justify-between gap-5 sm:gap-6 ${PORTAL_ROLE.heroCard}`}
         >
-          <div className="space-y-4">
+          <div className="space-y-3 sm:space-y-4">
             <div className="flex items-center gap-3.5">
               <div className="w-11 h-11 rounded-xl bg-white/95 p-1 flex items-center justify-center shrink-0 shadow-xs">
                 <PustCrest size={34} />
@@ -251,9 +251,9 @@ export function PortalAuthGateway({
                 <p className={`text-[11px] font-semibold tracking-wide ${PORTAL_ROLE.onDarkMuted}`}>
                   {DASHBOARD_EYEBROW}
                 </p>
-                <h1 className="font-serif text-xl sm:text-2xl font-medium text-white leading-tight">
+                <h2 className="font-serif text-lg sm:text-2xl font-medium text-white leading-tight">
                   {UNIVERSITY_HEADING}
-                </h1>
+                </h2>
               </div>
             </div>
             <p className="text-xs sm:text-sm text-white/90 leading-relaxed">
@@ -265,7 +265,7 @@ export function PortalAuthGateway({
             <button
               type="button"
               onClick={onNavigateVerify}
-              className="w-full min-h-[42px] px-4 py-2.5 rounded-lg font-medium text-left flex items-center justify-between cursor-pointer bg-white/10 hover:bg-white/18 text-white border border-white/15 transition-colors"
+              className="w-full min-h-[44px] px-4 py-2.5 rounded-lg font-medium text-left flex items-center justify-between cursor-pointer bg-white/10 hover:bg-white/18 text-white border border-white/15 transition-colors"
             >
               <span>Public Document &amp; Receipt Verification</span>
               <ShieldCheck className="w-4 h-4 text-amber-300 shrink-0" />
@@ -273,7 +273,7 @@ export function PortalAuthGateway({
             <button
               type="button"
               onClick={onBackToSite}
-              className="w-full min-h-[42px] px-4 py-2.5 rounded-lg font-medium flex items-center gap-2 cursor-pointer bg-black/20 hover:bg-black/30 text-white/95 border border-white/15 transition-colors"
+              className="w-full min-h-[44px] px-4 py-2.5 rounded-lg font-medium flex items-center gap-2 cursor-pointer bg-black/20 hover:bg-black/30 text-white/95 border border-white/15 transition-colors"
             >
               <ArrowLeft className="w-4 h-4 shrink-0" />
               <span>Return to University Website</span>
@@ -281,9 +281,38 @@ export function PortalAuthGateway({
           </div>
         </div>
 
-        {/* Right Interactive Auth Forms (Raised Card) */}
-        <div className={`lg:col-span-7 rounded-2xl p-4 sm:p-8 space-y-5 ${PORTAL_ROLE.card}`}>
-          <div role="tablist" aria-label="Dashboard authentication mode" className={`flex flex-wrap max-w-full gap-1.5 p-1 rounded-lg ${PORTAL_ROLE.tabBar}`}>
+        {/* Right Interactive Auth Forms (First above-the-fold on mobile) */}
+        <div className={`order-1 lg:order-2 lg:col-span-7 rounded-2xl p-4 sm:p-8 space-y-4 sm:space-y-5 ${PORTAL_ROLE.card}`}>
+          {/* Compact Mobile Brand Bar (< lg) */}
+          <div className="lg:hidden flex items-center justify-between gap-3 pb-3 border-b border-[var(--color-border-default)]">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div className="w-9 h-9 rounded-lg bg-[var(--color-surface-subtle)] border border-[var(--color-border-default)] p-1 flex items-center justify-center shrink-0">
+                <PustCrest size={24} />
+              </div>
+              <div className="min-w-0">
+                <p className={`text-[11px] font-semibold tracking-wide truncate ${PORTAL_ROLE.secondary}`}>
+                  {DASHBOARD_EYEBROW}
+                </p>
+                <h1 className={`font-serif text-sm font-semibold truncate leading-tight ${PORTAL_ROLE.heading}`}>
+                  PUST Digital Campus
+                </h1>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={onBackToSite}
+              className={`min-h-[38px] px-2.5 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1 shrink-0 cursor-pointer ${PORTAL_ROLE.chromeBtn}`}
+            >
+              <ArrowLeft className="w-3.5 h-3.5 shrink-0" />
+              <span>Website</span>
+            </button>
+          </div>
+
+          <div
+            role="tablist"
+            aria-label="Dashboard authentication mode"
+            className={`flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap max-w-full gap-1 sm:gap-1.5 p-1 rounded-lg ${PORTAL_ROLE.tabBar}`}
+          >
             <button
               type="button"
               role="tab"
@@ -292,7 +321,7 @@ export function PortalAuthGateway({
                 setMode('login');
                 setError(null);
               }}
-              className={`flex-1 min-w-[105px] min-h-[38px] inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-md text-xs font-semibold cursor-pointer ${
+              className={`shrink-0 sm:flex-1 sm:min-w-[105px] min-h-[40px] inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-md text-xs font-semibold whitespace-nowrap cursor-pointer ${
                 mode === 'login' ? PORTAL_ROLE.tabActive : PORTAL_ROLE.tab
               }`}
             >
@@ -307,7 +336,7 @@ export function PortalAuthGateway({
                 setMode('register-student');
                 setError(null);
               }}
-              className={`flex-1 min-w-[118px] min-h-[38px] inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-md text-xs font-semibold cursor-pointer ${
+              className={`shrink-0 sm:flex-1 sm:min-w-[118px] min-h-[40px] inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-md text-xs font-semibold whitespace-nowrap cursor-pointer ${
                 mode === 'register-student' ? PORTAL_ROLE.tabActive : PORTAL_ROLE.tab
               }`}
             >
@@ -322,7 +351,7 @@ export function PortalAuthGateway({
                 setMode('register-officer');
                 setError(null);
               }}
-              className={`flex-1 min-w-[118px] min-h-[38px] inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-md text-xs font-semibold cursor-pointer ${
+              className={`shrink-0 sm:flex-1 sm:min-w-[118px] min-h-[40px] inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-md text-xs font-semibold whitespace-nowrap cursor-pointer ${
                 mode === 'register-officer' ? PORTAL_ROLE.tabActive : PORTAL_ROLE.tab
               }`}
             >
@@ -338,7 +367,7 @@ export function PortalAuthGateway({
                   setMode('admin-bootstrap');
                   setError(null);
                 }}
-                className={`flex-1 min-w-[118px] min-h-[38px] inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-md text-xs font-semibold cursor-pointer ${
+                className={`shrink-0 sm:flex-1 sm:min-w-[118px] min-h-[40px] inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-md text-xs font-semibold whitespace-nowrap cursor-pointer ${
                   mode === 'admin-bootstrap' ? PORTAL_ROLE.tabActive : PORTAL_ROLE.tab
                 }`}
               >

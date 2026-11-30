@@ -115,7 +115,7 @@ export function ScrollableFilterBar({
     >
       <div
         ref={setForwardedRef}
-        className={`flex-1 min-w-0 flex flex-wrap items-center ${trackClassName}`}
+        className={`flex-1 min-w-0 flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap sm:overflow-visible items-center ${trackClassName}`}
       >
         {children}
       </div>

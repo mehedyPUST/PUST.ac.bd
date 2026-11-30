@@ -258,13 +258,13 @@ export function HomePage({
       >
         {/* Page-Aligned Full-Width Campus Banner Carousel */}
         <div
-          className="pust-container pt-5 sm:pt-7"
+          className="pust-container pt-3.5 sm:pt-7"
           onMouseEnter={() => setBannerPaused(true)}
           onMouseLeave={() => setBannerPaused(false)}
           onFocusCapture={() => setBannerPaused(true)}
           onBlurCapture={() => setBannerPaused(false)}
         >
-          <div className="group relative w-full h-[220px] sm:h-[320px] md:h-[400px] lg:h-[480px] xl:h-[520px] 2xl:h-[540px] overflow-hidden rounded-2xl border border-[var(--app-border)] bg-slate-900 shadow-[var(--app-shadow-lg)]">
+          <div className="group relative w-full h-[205px] sm:h-[320px] md:h-[400px] lg:h-[480px] xl:h-[520px] 2xl:h-[540px] overflow-hidden rounded-2xl border border-[var(--app-border)] bg-slate-900 shadow-[var(--app-shadow-lg)]">
             {loadingData && !currentSlide ? (
               <div className="w-full h-full bg-[var(--app-surface-2)]" />
             ) : currentSlide ? (
@@ -361,7 +361,7 @@ export function HomePage({
                         setActiveSlideIdx((prev) => (prev - 1 + slides.length) % slides.length)
                       }
                       aria-label="Previous banner slide"
-                      className="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 w-10 h-10 inline-flex items-center justify-center rounded-lg bg-slate-950/75 backdrop-blur-xs border border-white/15 text-white hover:bg-slate-950/95 opacity-90 lg:opacity-0 lg:group-hover:opacity-100 focus-visible:opacity-100 transition-opacity duration-200 cursor-pointer"
+                      className="absolute left-2.5 sm:left-4 top-[42%] sm:top-1/2 -translate-y-1/2 w-9 h-9 sm:w-10 sm:h-10 inline-flex items-center justify-center rounded-lg bg-slate-950/75 backdrop-blur-xs border border-white/15 text-white hover:bg-slate-950/95 opacity-90 lg:opacity-0 lg:group-hover:opacity-100 focus-visible:opacity-100 transition-opacity duration-200 cursor-pointer"
                     >
                       <ChevronLeft className="w-4 h-4" />
                     </button>
@@ -369,7 +369,7 @@ export function HomePage({
                       type="button"
                       onClick={() => setActiveSlideIdx((prev) => (prev + 1) % slides.length)}
                       aria-label="Next banner slide"
-                      className="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 w-10 h-10 inline-flex items-center justify-center rounded-lg bg-slate-950/75 backdrop-blur-xs border border-white/15 text-white hover:bg-slate-950/95 opacity-90 lg:opacity-0 lg:group-hover:opacity-100 focus-visible:opacity-100 transition-opacity duration-200 cursor-pointer"
+                      className="absolute right-2.5 sm:right-4 top-[42%] sm:top-1/2 -translate-y-1/2 w-9 h-9 sm:w-10 sm:h-10 inline-flex items-center justify-center rounded-lg bg-slate-950/75 backdrop-blur-xs border border-white/15 text-white hover:bg-slate-950/95 opacity-90 lg:opacity-0 lg:group-hover:opacity-100 focus-visible:opacity-100 transition-opacity duration-200 cursor-pointer"
                     >
                       <ChevronRight className="w-4 h-4" />
                     </button>
@@ -397,8 +397,8 @@ export function HomePage({
         </div>
 
         {/* University Headline, CTAs & Operational Utility Ribbon */}
-        <div className="pust-container pt-8 pb-12 sm:pt-11 sm:pb-14">
-          <div className="space-y-6 text-center max-w-5xl mx-auto">
+        <div className="pust-container pt-6 pb-8 sm:pt-11 sm:pb-14">
+          <div className="space-y-5 sm:space-y-6 text-center max-w-5xl mx-auto">
             {loadingData && !profile ? (
               <HeroSummarySkeleton />
             ) : profile ? (
@@ -475,39 +475,39 @@ export function HomePage({
             </div>
           </div>
 
-          {/* Operational Utility Ribbon (4-Column Horizontal Fact Bar on Desktop) */}
+          {/* Operational Utility Ribbon (2x2 Grid on Mobile, 4-Column Horizontal Fact Bar on Desktop) */}
           {profile && (
             <MotionReveal distance={22} delay={0.04}>
-              <dl className="mt-9 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[var(--app-border)] rounded-xl border border-[var(--app-border)] bg-[var(--app-surface)] shadow-[var(--app-shadow)] overflow-hidden">
-                <div className="px-5 py-4 flex flex-col gap-1 sm:border-b lg:border-b-0 border-[var(--app-border)]">
-                  <dt className="text-xs font-medium text-[var(--app-text-faint)]">
+              <dl className="mt-6 sm:mt-9 grid grid-cols-2 lg:grid-cols-4 gap-px bg-[var(--app-border)] rounded-xl border border-[var(--app-border)] shadow-[var(--app-shadow)] overflow-hidden">
+                <div className="bg-[var(--app-surface)] px-3.5 py-3 sm:px-5 sm:py-4 flex flex-col gap-0.5 sm:gap-1">
+                  <dt className="text-[11px] sm:text-xs font-medium text-[var(--app-text-faint)]">
                     Established
                   </dt>
-                  <dd className="font-mono tabular-nums text-sm font-semibold text-[var(--app-text)]">
+                  <dd className="font-mono tabular-nums text-xs sm:text-sm font-semibold text-[var(--app-text)]">
                     {profile.establishedYear} · Act No. 43 of 2001
                   </dd>
                 </div>
-                <div className="px-5 py-4 flex flex-col gap-1 sm:border-b lg:border-b-0 border-[var(--app-border)]">
-                  <dt className="text-xs font-medium text-[var(--app-text-faint)]">
+                <div className="bg-[var(--app-surface)] px-3.5 py-3 sm:px-5 sm:py-4 flex flex-col gap-0.5 sm:gap-1">
+                  <dt className="text-[11px] sm:text-xs font-medium text-[var(--app-text-faint)]">
                     Academic Scope
                   </dt>
-                  <dd className="font-mono tabular-nums text-sm font-semibold text-[var(--app-text)]">
+                  <dd className="font-mono tabular-nums text-xs sm:text-sm font-semibold text-[var(--app-text)]">
                     {profile.facultiesCount} Faculties · {profile.departmentsCount} Departments
                   </dd>
                 </div>
-                <div className="px-5 py-4 flex flex-col gap-1">
-                  <dt className="text-xs font-medium text-[var(--app-text-faint)]">
+                <div className="bg-[var(--app-surface)] px-3.5 py-3 sm:px-5 sm:py-4 flex flex-col gap-0.5 sm:gap-1">
+                  <dt className="text-[11px] sm:text-xs font-medium text-[var(--app-text-faint)]">
                     Campus Community
                   </dt>
-                  <dd className="font-mono tabular-nums text-sm font-semibold text-[var(--app-text)]">
+                  <dd className="font-mono tabular-nums text-xs sm:text-sm font-semibold text-[var(--app-text)]">
                     {profile.facultyMembersCount} Faculty · ~{profile.studentsCount.toLocaleString('en-US')} Students
                   </dd>
                 </div>
-                <div className="px-5 py-4 flex flex-col gap-1">
-                  <dt className="text-xs font-medium text-[var(--app-text-faint)]">
+                <div className="bg-[var(--app-surface)] px-3.5 py-3 sm:px-5 sm:py-4 flex flex-col gap-0.5 sm:gap-1">
+                  <dt className="text-[11px] sm:text-xs font-medium text-[var(--app-text-faint)]">
                     {profile.convocationDate ? 'First Convocation' : 'University Campus'}
                   </dt>
-                  <dd className="font-mono tabular-nums text-sm font-semibold text-[var(--app-accent-text)]">
+                  <dd className="font-mono tabular-nums text-xs sm:text-sm font-semibold text-[var(--app-accent-text)]">
                     {profile.convocationDate
                       ? `${profile.convocationDate} · Rajapur`
                       : 'Rajapur, Pabna-6600'}
@@ -522,7 +522,7 @@ export function HomePage({
       {/* 2. Vice-Chancellor's Welcome Message & History */}
       <section
         id="vc-message"
-        className="bg-[var(--app-surface)] border-b border-[var(--app-border)] py-14 lg:py-16 scroll-mt-28"
+        className="bg-[var(--app-surface)] border-b border-[var(--app-border)] py-9 sm:py-12 lg:py-16 scroll-mt-28"
       >
         <div className="pust-container space-y-6">
           {/* Unified Card: VC Portrait, Credentials & Welcome Message */}
@@ -532,7 +532,7 @@ export function HomePage({
             <MotionReveal>
               <article className="editable-region rounded-2xl bg-[var(--app-surface)] border border-[var(--app-border)] shadow-[var(--app-shadow)] overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch">
                 {/* Left: Portrait & Chancellery Dossier */}
-                <div className="lg:col-span-4 bg-[var(--app-surface-2)]/55 border-b lg:border-b-0 lg:border-r border-[var(--app-border)] p-6 sm:p-8 flex flex-col gap-5">
+                <div className="lg:col-span-4 bg-[var(--app-surface-2)]/55 border-b lg:border-b-0 lg:border-r border-[var(--app-border)] p-4 sm:p-6 lg:p-8 flex flex-col gap-4 sm:gap-5">
                   <div className="space-y-4">
                     <div className="max-w-[240px] mx-auto lg:max-w-none overflow-hidden rounded-xl border border-[var(--app-border)] bg-[var(--app-surface)]">
                       <ResilientImage
@@ -605,8 +605,8 @@ export function HomePage({
                 </div>
 
                 {/* Right: Editorial Welcome Address */}
-                <div className="lg:col-span-8 p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-8">
-                  <div className="space-y-6">
+                <div className="lg:col-span-8 p-4 sm:p-8 lg:p-10 flex flex-col justify-between gap-6 sm:gap-8">
+                  <div className="space-y-5 sm:space-y-6">
                     <header className="pb-5 border-b border-[var(--app-border)] space-y-1.5">
                       <div className="flex flex-wrap items-center justify-between gap-3">
                         <p className="text-xs font-semibold text-[var(--app-accent-text)]">
@@ -768,7 +768,7 @@ export function HomePage({
 
           {/* About PUST Brief & Sub-Topic Links (Aligned 4/8 Two-Column Split) */}
           <MotionReveal>
-            <div className="editable-region rounded-2xl border border-[var(--app-border)] bg-[var(--app-surface)] shadow-[var(--app-shadow)] p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+            <div className="editable-region rounded-2xl border border-[var(--app-border)] bg-[var(--app-surface)] shadow-[var(--app-shadow)] p-4 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 lg:gap-8 items-start">
               <div className="lg:col-span-4 space-y-4">
                 <div className="flex items-start justify-between gap-3">
                   <div>
@@ -839,9 +839,9 @@ export function HomePage({
       {/* 3. Notice Board & Institutional Directory (2-Column Editorial Split on Desktop) */}
       <section
         id="notice-board"
-        className="pust-container py-14 lg:py-16 scroll-mt-28"
+        className="pust-container py-9 sm:py-12 lg:py-16 scroll-mt-28"
       >
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
           <div className="lg:col-span-8 editable-region space-y-5 min-w-0">
             <MotionReveal>
               <div className="space-y-4">
@@ -942,7 +942,7 @@ export function HomePage({
                                 onSelectNotice(notice);
                               }
                             }}
-                            className="w-full text-left px-5 py-4.5 bg-[var(--app-surface)] hover:bg-[var(--app-surface-2)]/70 transition-colors grid grid-cols-1 lg:grid-cols-12 gap-y-2.5 lg:gap-x-4 items-start group cursor-pointer"
+                            className="w-full text-left px-4 py-3.5 sm:px-5 sm:py-4.5 bg-[var(--app-surface)] hover:bg-[var(--app-surface-2)]/70 transition-colors grid grid-cols-1 lg:grid-cols-12 gap-y-2 lg:gap-x-4 items-start group cursor-pointer"
                           >
                             {/* Left: Date & Category */}
                             <div className="lg:col-span-3 flex flex-row lg:flex-col items-center lg:items-start justify-between lg:justify-start gap-2 lg:gap-1 pt-0.5 font-mono text-xs tabular-nums">
@@ -1050,7 +1050,7 @@ export function HomePage({
                       <Link
                         key={item.id}
                         href={item.route}
-                        className="w-full text-left px-5 py-3.5 bg-[var(--app-surface)] hover:bg-[var(--app-surface-2)]/70 transition-colors flex items-center justify-between gap-3 group cursor-pointer"
+                        className="w-full text-left px-4 py-3 sm:px-5 sm:py-3.5 bg-[var(--app-surface)] hover:bg-[var(--app-surface-2)]/70 transition-colors flex items-center justify-between gap-3 group cursor-pointer"
                       >
                         <div className="min-w-0">
                           <h3 className="font-serif text-[15px] font-semibold text-[var(--app-text)] group-hover:text-[var(--app-accent-text)] transition-colors">
@@ -1074,9 +1074,9 @@ export function HomePage({
       {/* 4. Recent Publications & Official Journals (2-Column Desktop Split) */}
       <section
         id="recent-publications"
-        className="bg-[var(--app-surface)] border-t border-b border-[var(--app-border)] py-14 lg:py-16 scroll-mt-28"
+        className="bg-[var(--app-surface)] border-t border-b border-[var(--app-border)] py-9 sm:py-12 lg:py-16 scroll-mt-28"
       >
-        <div className="pust-container grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+        <div className="pust-container grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
           <div className="lg:col-span-8 editable-region space-y-6 min-w-0">
             <MotionReveal>
               <div className="space-y-4">
@@ -1156,7 +1156,7 @@ export function HomePage({
                       return (
                         <article
                           key={pub.id}
-                          className="px-5 py-4.5 bg-[var(--app-surface)] hover:bg-[var(--app-surface-2)]/70 transition-colors grid grid-cols-1 lg:grid-cols-12 gap-y-2.5 lg:gap-x-4 items-start"
+                          className="px-4 py-3.5 sm:px-5 sm:py-4.5 bg-[var(--app-surface)] hover:bg-[var(--app-surface-2)]/70 transition-colors grid grid-cols-1 lg:grid-cols-12 gap-y-2 lg:gap-x-4 items-start"
                         >
                           {/* Left: Year & Department */}
                           <div className="lg:col-span-3 flex flex-row lg:flex-col items-center lg:items-start justify-between lg:justify-start gap-2 lg:gap-1 pt-0.5 font-mono text-xs tabular-nums">
@@ -1267,7 +1267,7 @@ export function HomePage({
                   (profile?.journals ?? []).map((journal) => (
                     <div
                       key={journal.id}
-                      className="px-5 py-4 space-y-1.5 bg-[var(--app-surface)] hover:bg-[var(--app-surface-2)]/50 transition-colors"
+                      className="px-4 py-3.5 sm:px-5 sm:py-4 space-y-1.5 bg-[var(--app-surface)] hover:bg-[var(--app-surface-2)]/50 transition-colors"
                     >
                       <p className="font-mono text-[11px] font-medium text-[var(--app-text-faint)] tabular-nums">
                         {journal.issn}
@@ -1293,9 +1293,9 @@ export function HomePage({
       {/* 5. News and Events */}
       <section
         id="news-events"
-        className="bg-transparent py-14 lg:py-16 scroll-mt-28"
+        className="bg-transparent py-9 sm:py-12 lg:py-16 scroll-mt-28"
       >
-        <div className="editable-region pust-container space-y-6">
+        <div className="editable-region pust-container space-y-5 sm:space-y-6">
           <MotionReveal>
             <div className="space-y-6">
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-[var(--app-border)]">
@@ -1375,7 +1375,7 @@ export function HomePage({
           ) : (
             <div
               key={`events-grid-${eventCategory}`}
-              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"
+              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5"
             >
               {(() => {
                 const categoryCounts: Record<string, number> = {};

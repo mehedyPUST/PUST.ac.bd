@@ -131,7 +131,7 @@ export function RoleSwitcherControl({
         aria-haspopup="listbox"
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
-        className={`h-8.5 inline-flex items-center gap-1.5 px-2.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed ${PORTAL_ROLE.chromeBtn}`}
+        className={`min-h-[40px] sm:min-h-0 sm:h-8.5 inline-flex items-center gap-1.5 px-2.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed ${PORTAL_ROLE.chromeBtn}`}
       >
         {switching ? (
           <RefreshCw className={`w-3.5 h-3.5 animate-spin ${PORTAL_ROLE.iconBrand}`} />
