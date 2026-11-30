@@ -128,7 +128,11 @@ function NavDropdownWrapper({
   children: ReactNode;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const [shiftX, setShiftX] = useState(0);
+  const [coords, setCoords] = useState<{ left: number; caretX: number; ready: boolean }>({
+    left: 0,
+    caretX: 0,
+    ready: false,
+  });
 
   useLayoutEffect(() => {
     const updatePosition = () => {
@@ -138,15 +142,26 @@ function NavDropdownWrapper({
       const parentRect = parent.getBoundingClientRect();
       const panelWidth = el.offsetWidth;
       const margin = 16;
-      const maxRight = window.innerWidth - margin;
-      let nextShift = 0;
-      if (parentRect.left + panelWidth > maxRight) {
-        nextShift = maxRight - (parentRect.left + panelWidth);
-        if (parentRect.left + nextShift < margin) {
-          nextShift = margin - parentRect.left;
-        }
-      }
-      setShiftX((prev) => (Math.abs(prev - nextShift) < 0.5 ? prev : nextShift));
+      const viewportWidth = window.innerWidth;
+
+      // Center the submenu panel directly beneath the hovered nav link
+      const idealLeft = parentRect.width / 2 - panelWidth / 2;
+      const minLeft = margin - parentRect.left;
+      const maxLeft = viewportWidth - margin - panelWidth - parentRect.left;
+      const clampedLeft =
+        minLeft > maxLeft ? minLeft : Math.min(Math.max(idealLeft, minLeft), maxLeft);
+
+      // Anchor the top caret pointer directly beneath the center of the hovered link
+      const rawCaretX = parentRect.width / 2 - clampedLeft;
+      const caretX = Math.min(Math.max(rawCaretX, 20), Math.max(20, panelWidth - 20));
+
+      setCoords((prev) =>
+        prev.ready &&
+        Math.abs(prev.left - clampedLeft) < 0.5 &&
+        Math.abs(prev.caretX - caretX) < 0.5
+          ? prev
+          : { left: clampedLeft, caretX, ready: true }
+      );
     };
 
     updatePosition();
@@ -155,15 +170,27 @@ function NavDropdownWrapper({
   }, [menuKey]);
 
   return (
-    <motion.div
+    <div
       ref={ref}
-      key={menuKey}
-      {...DROPDOWN_MOTION}
-      style={{ left: shiftX }}
-      className={`absolute top-full pt-1.5 max-w-[calc(100vw-2rem)] z-50 ${widthClass}`}
+      style={{
+        left: `${coords.left}px`,
+        visibility: coords.ready ? 'visible' : 'hidden',
+      }}
+      className={`absolute top-full pt-2 max-w-[calc(100vw-2rem)] z-50 ${widthClass}`}
     >
-      {children}
-    </motion.div>
+      <motion.div
+        {...DROPDOWN_MOTION}
+        style={{ transformOrigin: `${coords.caretX}px top` }}
+        className="relative"
+      >
+        <span
+          aria-hidden="true"
+          style={{ left: `${coords.caretX}px` }}
+          className="pointer-events-none absolute -top-[5px] -translate-x-1/2 z-10 w-2.5 h-2.5 rotate-45 border-l border-t border-[var(--app-border-strong)] bg-[var(--app-surface-2)]"
+        />
+        {children}
+      </motion.div>
+    </div>
   );
 }
 
@@ -665,7 +692,7 @@ export function Navbar({
         ref={navRef}
         className="sticky top-0 z-40 drawer-surface-gradient shadow-[0_1px_4px_-1px_rgba(24,24,27,0.1)] dark:shadow-[0_1px_6px_rgba(0,0,0,0.45)] print:hidden"
       >
-      <div className="relative z-10">
+      <div className="relative z-20">
         {/* Full-bleed upper institutional title band backdrop */}
         <div
           aria-hidden="true"
@@ -809,7 +836,7 @@ export function Navbar({
                   </Link>
                   <AnimatePresence>
                     {hoveredGroup === 'home' && (
-                      <NavDropdownWrapper menuKey="desktop-menu-home" widthClass="w-[320px]">
+                      <NavDropdownWrapper key="desktop-menu-home" menuKey="desktop-menu-home" widthClass="w-[320px]">
                         <div className="rounded-xl border border-[var(--app-border-strong)] bg-[var(--app-surface)] shadow-[0_12px_32px_-8px_rgba(15,23,42,0.14),0_2px_8px_-2px_rgba(15,23,42,0.06)] dark:shadow-[0_16px_40px_-10px_rgba(0,0,0,0.65),0_4px_12px_-4px_rgba(0,0,0,0.4)] overflow-hidden">
                           <div className="border-b border-[var(--app-border)] px-4 py-3 flex items-center justify-between gap-3 bg-[var(--app-surface-2)]">
                             <div className="min-w-0">
@@ -892,7 +919,7 @@ export function Navbar({
                   </Link>
                   <AnimatePresence>
                     {hoveredGroup === 'governance' && (
-                      <NavDropdownWrapper menuKey="desktop-menu-governance" widthClass="w-[340px]">
+                      <NavDropdownWrapper key="desktop-menu-governance" menuKey="desktop-menu-governance" widthClass="w-[340px]">
                         <div className="rounded-xl border border-[var(--app-border-strong)] bg-[var(--app-surface)] shadow-[0_12px_32px_-8px_rgba(15,23,42,0.14),0_2px_8px_-2px_rgba(15,23,42,0.06)] dark:shadow-[0_16px_40px_-10px_rgba(0,0,0,0.65),0_4px_12px_-4px_rgba(0,0,0,0.4)] overflow-hidden">
                           <div className="border-b border-[var(--app-border)] px-4 py-3 flex items-center justify-between gap-3 bg-[var(--app-surface-2)]">
                             <div className="min-w-0">
@@ -998,7 +1025,7 @@ export function Navbar({
                   </Link>
                   <AnimatePresence>
                     {hoveredGroup === 'about' && (
-                      <NavDropdownWrapper menuKey="desktop-menu-about" widthClass="w-[320px]">
+                      <NavDropdownWrapper key="desktop-menu-about" menuKey="desktop-menu-about" widthClass="w-[320px]">
                         <div className="rounded-xl border border-[var(--app-border-strong)] bg-[var(--app-surface)] shadow-[0_12px_32px_-8px_rgba(15,23,42,0.14),0_2px_8px_-2px_rgba(15,23,42,0.06)] dark:shadow-[0_16px_40px_-10px_rgba(0,0,0,0.65),0_4px_12px_-4px_rgba(0,0,0,0.4)] overflow-hidden">
                           <div className="border-b border-[var(--app-border)] px-4 py-3 flex items-center justify-between gap-3 bg-[var(--app-surface-2)]">
                             <div className="min-w-0">
@@ -1103,7 +1130,7 @@ export function Navbar({
                   </Link>
                   <AnimatePresence>
                     {hoveredGroup === 'administration' && (
-                      <NavDropdownWrapper menuKey="desktop-menu-administration" widthClass="w-[780px] xl:w-[860px]">
+                      <NavDropdownWrapper key="desktop-menu-administration" menuKey="desktop-menu-administration" widthClass="w-[min(720px,calc(100vw-2rem))] xl:w-[760px]">
                         <div className="rounded-xl border border-[var(--app-border-strong)] bg-[var(--app-surface)] shadow-[0_12px_32px_-8px_rgba(15,23,42,0.14),0_2px_8px_-2px_rgba(15,23,42,0.06)] dark:shadow-[0_16px_40px_-10px_rgba(0,0,0,0.65),0_4px_12px_-4px_rgba(0,0,0,0.4)] overflow-hidden">
                           <div className="border-b border-[var(--app-border)] px-5 py-3 flex items-center justify-between gap-4 bg-[var(--app-surface-2)]">
                             <div className="min-w-0">
@@ -1252,7 +1279,7 @@ export function Navbar({
                   </Link>
                   <AnimatePresence>
                     {hoveredGroup === 'academic' && (
-                      <NavDropdownWrapper menuKey="desktop-menu-academic" widthClass="w-[540px]">
+                      <NavDropdownWrapper key="desktop-menu-academic" menuKey="desktop-menu-academic" widthClass="w-[min(520px,calc(100vw-2rem))]">
                         <div className="rounded-xl border border-[var(--app-border-strong)] bg-[var(--app-surface)] shadow-[0_12px_32px_-8px_rgba(15,23,42,0.14),0_2px_8px_-2px_rgba(15,23,42,0.06)] dark:shadow-[0_16px_40px_-10px_rgba(0,0,0,0.65),0_4px_12px_-4px_rgba(0,0,0,0.4)] overflow-hidden">
                           <div className="border-b border-[var(--app-border)] px-4 py-3 flex items-center justify-between gap-3 bg-[var(--app-surface-2)]">
                             <div className="min-w-0">
@@ -1380,7 +1407,7 @@ export function Navbar({
                   </Link>
                   <AnimatePresence>
                     {hoveredGroup === 'facilities' && (
-                      <NavDropdownWrapper menuKey="desktop-menu-facilities" widthClass="w-[330px]">
+                      <NavDropdownWrapper key="desktop-menu-facilities" menuKey="desktop-menu-facilities" widthClass="w-[330px]">
                         <div className="rounded-xl border border-[var(--app-border-strong)] bg-[var(--app-surface)] shadow-[0_12px_32px_-8px_rgba(15,23,42,0.14),0_2px_8px_-2px_rgba(15,23,42,0.06)] dark:shadow-[0_16px_40px_-10px_rgba(0,0,0,0.65),0_4px_12px_-4px_rgba(0,0,0,0.4)] overflow-hidden">
                           <div className="border-b border-[var(--app-border)] px-4 py-3 flex items-center justify-between gap-3 bg-[var(--app-surface-2)]">
                             <div className="min-w-0">
@@ -1485,7 +1512,7 @@ export function Navbar({
                   </Link>
                   <AnimatePresence>
                     {hoveredGroup === 'notices' && (
-                      <NavDropdownWrapper menuKey="desktop-menu-notices" widthClass="w-[330px]">
+                      <NavDropdownWrapper key="desktop-menu-notices" menuKey="desktop-menu-notices" widthClass="w-[330px]">
                         <div className="rounded-xl border border-[var(--app-border-strong)] bg-[var(--app-surface)] shadow-[0_12px_32px_-8px_rgba(15,23,42,0.14),0_2px_8px_-2px_rgba(15,23,42,0.06)] dark:shadow-[0_16px_40px_-10px_rgba(0,0,0,0.65),0_4px_12px_-4px_rgba(0,0,0,0.4)] overflow-hidden">
                           <div className="border-b border-[var(--app-border)] px-4 py-3 flex items-center justify-between gap-3 bg-[var(--app-surface-2)]">
                             <div className="min-w-0">
@@ -1593,7 +1620,7 @@ export function Navbar({
                   </Link>
                   <AnimatePresence>
                     {hoveredGroup === 'admission' && (
-                      <NavDropdownWrapper menuKey="desktop-menu-admission" widthClass="w-[340px]">
+                      <NavDropdownWrapper key="desktop-menu-admission" menuKey="desktop-menu-admission" widthClass="w-[340px]">
                         <div className="rounded-xl border border-[var(--app-border-strong)] bg-[var(--app-surface)] shadow-[0_12px_32px_-8px_rgba(15,23,42,0.14),0_2px_8px_-2px_rgba(15,23,42,0.06)] dark:shadow-[0_16px_40px_-10px_rgba(0,0,0,0.65),0_4px_12px_-4px_rgba(0,0,0,0.4)] overflow-hidden">
                           <div className="border-b border-[var(--app-border)] px-4 py-3 flex items-center justify-between gap-3 bg-[var(--app-surface-2)]">
                             <div className="min-w-0">
