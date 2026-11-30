@@ -121,13 +121,13 @@ export function DepartmentNavbar({
             <div className="min-w-0 flex-1">
               <Link
                 href={deptHref}
-                className="block font-serif font-semibold tracking-[-0.015em] text-white hover:text-amber-200 transition-colors text-[15px] leading-[1.16] sm:text-[19px] lg:text-[22px] xl:text-[24px] sm:leading-[1.14] line-clamp-2 sm:line-clamp-none sm:truncate"
+                className="block font-serif font-semibold tracking-[-0.015em] text-white hover:text-amber-200 transition-colors text-[13.5px] leading-[1.2] sm:text-[15.5px] md:text-[17px] lg:text-[18px] xl:text-[19px] sm:leading-[1.2] text-balance"
               >
                 {departmentTitle}
               </Link>
               <Link
                 href="/"
-                className="block font-sans font-medium tracking-[0.01em] text-amber-50/90 hover:text-white transition-colors text-[11px] sm:text-[13px] lg:text-[14px] leading-snug truncate mt-0.5"
+                className="block font-sans font-medium tracking-[0.01em] text-amber-50/90 hover:text-white transition-colors text-[11px] sm:text-[12px] lg:text-[13px] leading-snug truncate mt-0.5"
               >
                 {universityTitle}
               </Link>
