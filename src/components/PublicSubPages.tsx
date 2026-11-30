@@ -33,6 +33,7 @@ import {
 } from '../lib/media';
 import { getAlternatingEventCardTheme } from '../lib/cardTheme';
 import type { AppRoute } from '../lib/routes';
+import { AcademicsOverviewView } from './AcademicsOverviewView';
 import { AcademicsShowcase } from './AcademicsShowcase';
 import { AcademicCalendarView } from './AcademicCalendarView';
 import { AcademicProgramsView } from './AcademicProgramsView';
@@ -359,7 +360,9 @@ export function PublicSubPages({
         (d.officialCode || '').toLowerCase().includes(q) ||
         d.faculty.toLowerCase().includes(q) ||
         d.chairmanName.toLowerCase().includes(q) ||
+        d.building.toLowerCase().includes(q) ||
         d.summary.toLowerCase().includes(q) ||
+        d.degrees.some((deg) => deg.toLowerCase().includes(q)) ||
         d.researchFocus.some((focus) => focus.toLowerCase().includes(q));
       return matchesFaculty && matchesQuery;
     });
@@ -1417,9 +1420,26 @@ export function PublicSubPages({
               focus={route === '/academics/journals' ? 'journals' : 'publications'}
               showInfrastructure={false}
             />
+          ) : isAcademicsLanding ? (
+            <AcademicsOverviewView
+              departments={departments}
+              publications={publications}
+              profile={profile}
+              resolved={resolved}
+              openingDeptCode={openingDeptCode}
+              getDepartmentHref={getDepartmentHref}
+              prefetchDepartment={prefetchDepartment}
+              onOpenDepartmentLink={handleOpenDepartmentLink}
+              onSelectFacultyAndNavigate={(faculty, target) => {
+                setSelectedFaculty(faculty);
+                onNavigate(target);
+              }}
+              onNavigate={onNavigate}
+            />
           ) : (
             <AcademicsShowcase
-              isLanding={isAcademicsLanding}
+              isLanding={false}
+              defaultViewMode={route === '/academics/chairmen' ? 'roster' : 'catalog'}
               departments={departments}
               filteredDepartments={filteredDepartments}
               profile={profile}
