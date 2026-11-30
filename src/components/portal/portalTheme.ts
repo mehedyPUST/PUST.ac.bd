@@ -31,6 +31,13 @@ export const PORTAL_ROLE = {
   btnOutline: 'portal-btn-outline',
   btnDanger: 'portal-btn-danger',
   btnNeutral: 'portal-btn-neutral',
+  btnSignout: 'portal-btn-signout',
+
+  // KPI Cards
+  kpiBrand: 'portal-kpi-card portal-kpi-brand',
+  kpiInfo: 'portal-kpi-card portal-kpi-info',
+  kpiAmber: 'portal-kpi-card portal-kpi-amber',
+  kpiViolet: 'portal-kpi-card portal-kpi-violet',
 
   // Tabs
   tabBar: 'portal-tab-bar',

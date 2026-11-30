@@ -49,20 +49,23 @@ export function ThemeSwitcher({
   }, [headerOpen]);
 
   if (variant === 'drawer') {
+    const activeTheme = APP_THEMES.find((t) => t.id === theme) ?? APP_THEMES[1];
     return (
-      <div className={`space-y-1.5 ${className}`}>
-        <div className="flex items-center justify-between px-0.5">
-          <span className="text-[11px] font-medium text-[var(--app-text-faint)]">
-            Theme
-          </span>
+      <div
+        className={`rounded-xl border border-[var(--app-border)] bg-[var(--app-surface-2)]/55 p-2 space-y-1.5 ${className}`}
+      >
+        <div className="flex items-center justify-between px-1">
           <span className="text-[11px] font-medium text-[var(--app-text-muted)]">
-            {APP_THEMES.find((t) => t.id === theme)?.label}
+            Appearance
+          </span>
+          <span className="text-[11px] font-semibold text-[var(--app-accent-text)]">
+            {activeTheme.label}
           </span>
         </div>
         <div
           role="group"
           aria-label="Select application theme"
-          className="grid grid-cols-3 gap-0.5 p-0.5 rounded-lg bg-[var(--app-surface-2)]/90 border border-[var(--app-border)]/70"
+          className="grid grid-cols-3 gap-0.5 p-0.5 rounded-lg bg-[var(--app-surface)] border border-[var(--app-border)]/80"
         >
           {APP_THEMES.map((option) => {
             const Icon = getThemeIcon(option.id);
@@ -74,17 +77,13 @@ export function ThemeSwitcher({
                 aria-pressed={active}
                 title={option.description}
                 onClick={() => setTheme(option.id)}
-                className={`min-h-[30px] inline-flex items-center justify-center gap-1 px-1.5 py-1 rounded-md text-[11px] transition-all whitespace-nowrap cursor-pointer ${
+                className={`min-h-[28px] inline-flex items-center justify-center gap-1 px-1.5 py-1 rounded-md text-[11px] transition-all whitespace-nowrap cursor-pointer ${
                   active
-                    ? 'bg-[var(--app-surface)] text-[var(--app-text)] font-semibold shadow-2xs'
-                    : 'text-[var(--app-text-muted)] font-medium hover:text-[var(--app-text)]'
+                    ? 'bg-[var(--app-accent-dim)] text-[var(--app-accent-text)] font-semibold border border-[var(--app-accent-border)]'
+                    : 'text-[var(--app-text-muted)] font-medium hover:text-[var(--app-text)] border border-transparent'
                 }`}
               >
-                <Icon
-                  className={`w-3.5 h-3.5 shrink-0 ${
-                    active ? 'text-[var(--app-accent-text)]' : ''
-                  }`}
-                />
+                <Icon className="w-3 h-3 shrink-0" />
                 <span className="truncate">{option.label}</span>
               </button>
             );

@@ -4,13 +4,18 @@ import { useState } from 'react';
 import {
   ArrowLeftRight,
   ArrowRight,
+  Award,
   Bell,
+  Bookmark,
+  BookOpen,
   Building2,
   Check,
   CheckCircle2,
+  ClipboardCheck,
   Clock,
+  FileCheck2,
   GraduationCap,
-  LayoutGrid,
+  Layers,
   Receipt,
   ShieldCheck,
   ShieldPlus,
@@ -42,6 +47,7 @@ interface PortalOverviewPanelProps {
   loadingStudents: boolean;
   receipts: PaymentReceiptRecord[];
   targetedNotifications: NoticeRecord[];
+  totalNoticesCount?: number;
   bookmarks: BookmarkRecord[];
   roleContexts?: RoleContextOption[];
   activeRoleKey?: string;
@@ -57,6 +63,18 @@ interface PortalOverviewPanelProps {
   onReviewFacultyRequests?: () => void;
 }
 
+const MODULE_TONE_CLASSES = [
+  'border-[var(--app-chip-gold-border)] bg-[var(--app-chip-gold-bg)]/35 hover:bg-[var(--app-chip-gold-bg)]/55',
+  'border-[var(--app-chip-violet-border)] bg-[var(--app-chip-violet-bg)]/35 hover:bg-[var(--app-chip-violet-bg)]/55',
+  'border-[var(--app-chip-emerald-border)] bg-[var(--app-chip-emerald-bg)]/35 hover:bg-[var(--app-chip-emerald-bg)]/55',
+];
+
+const MODULE_ICON_CLASSES = [
+  'portal-kpi-amber-icon',
+  'portal-kpi-violet-icon',
+  'portal-kpi-brand-icon',
+];
+
 export function PortalOverviewPanel({
   user,
   portalTabs,
@@ -65,6 +83,7 @@ export function PortalOverviewPanel({
   loadingStudents,
   receipts,
   targetedNotifications,
+  totalNoticesCount,
   bookmarks,
   roleContexts = [],
   activeRoleKey = 'primary',
@@ -87,13 +106,27 @@ export function PortalOverviewPanel({
   const totalSettledBdt = receipts.reduce((sum, r) => sum + (r.amountBdt || 0), 0);
   const semesterNum = studentSelf?.currentSemester ?? 1;
   const degreeProgressPct = Math.min(100, Math.max(12, Math.round((semesterNum / 8) * 100)));
+  const cgpaPct = studentSelf
+    ? Math.min(100, Math.max(5, Math.round((studentSelf.cgpa / 4) * 100)))
+    : 0;
+  const noticeScopeTotal = Math.max(totalNoticesCount ?? targetedNotifications.length, targetedNotifications.length, 1);
+  const noticeCoveragePct = Math.min(
+    100,
+    Math.round((targetedNotifications.length / noticeScopeTotal) * 100)
+  );
+  const roleContextCount = Math.max(roleContexts.length, 1);
+  const bookmarkFillPct = Math.min(100, Math.max(bookmarks.length > 0 ? 18 : 0, bookmarks.length * 20));
+  const approvalBacklogPct = Math.min(100, pendingFacultyRequestsCount * 20);
+
+  const isReviewRole = user.role === 'admin' || user.role === 'chairman';
+  const hasPendingQueue = isReviewRole && pendingFacultyRequestsCount > 0;
 
   return (
-    <div className="space-y-3">
-      {/* Band 1: Theme-Harmonized Institutional Workspace Banner */}
+    <div className="space-y-3.5">
+      {/* Band 1: Slim Outlined Workspace Banner Strip */}
       <section
         aria-label="Workspace summary banner"
-        className={`rounded-xl px-5 py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4 ${PORTAL_ROLE.banner}`}
+        className="rounded-xl border border-[var(--app-accent-border)] bg-[var(--app-surface)] px-5 py-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3.5 shadow-2xs"
       >
         <div className="min-w-0 space-y-1">
           <div className={`flex flex-wrap items-center gap-x-2 gap-y-1 text-xs ${PORTAL_ROLE.secondary}`}>
@@ -107,15 +140,17 @@ export function PortalOverviewPanel({
             {user.session && (
               <>
                 <span aria-hidden="true">·</span>
-                <span className="font-mono tabular-nums">Session: {user.session}</span>
+                <span className="font-mono tabular-nums text-[var(--app-warning-text)] font-medium">
+                  Session {user.session}
+                </span>
               </>
             )}
           </div>
-          <h2 className={`font-serif text-lg sm:text-xl font-semibold tracking-tight leading-snug text-left ${PORTAL_ROLE.heading}`}>
+          <h1 className={`font-serif text-lg sm:text-xl font-bold tracking-tight leading-snug text-left ${PORTAL_ROLE.heading}`}>
             {user.officeName
-              ? `${user.officeName} Workspace`
-              : `PUST ${user.departmentCode} Workspace`}
-          </h2>
+              ? `${user.officeName} — Campus Workspace`
+              : `PUST ${user.departmentCode} — Digital Campus Workspace`}
+          </h1>
         </div>
 
         <div className="flex flex-wrap items-center gap-2 shrink-0">
@@ -140,9 +175,9 @@ export function PortalOverviewPanel({
         </div>
       </section>
 
-      {/* Multi-Role Switcher Strip */}
+      {/* Multi-Role Switcher Strip (shown only when user holds multiple appointments) */}
       {roleContexts.length > 1 && onSwitchRole && (
-        <div className={`rounded-xl px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 ${PORTAL_ROLE.card}`}>
+        <div className={`rounded-xl px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 ${PORTAL_ROLE.card}`}>
           <div className={`flex items-center gap-2 text-xs font-semibold shrink-0 ${PORTAL_ROLE.heading}`}>
             <ArrowLeftRight className={`w-3.5 h-3.5 ${PORTAL_ROLE.iconHonor}`} />
             <span>Active Appointments ({roleContexts.length})</span>
@@ -179,74 +214,71 @@ export function PortalOverviewPanel({
         </div>
       )}
 
-      {/* Band 2: 4 Consolidated KPI Stat Cards (Restrained Surface & Typography) */}
-      <dl className="grid grid-cols-2 xl:grid-cols-4 gap-3">
+      {/* Band 2: 4 Primary Color-Coded KPI Stat Cards */}
+      <dl className="grid grid-cols-2 xl:grid-cols-4 gap-3.5">
         {user.role === 'student' && studentSelf ? (
           <>
-            <div className={`rounded-xl p-4 sm:p-5 flex flex-col justify-between gap-3 ${PORTAL_ROLE.card}`}>
+            <div className={`${PORTAL_ROLE.kpiBrand} p-4 sm:p-5 flex flex-col justify-between gap-3`}>
               <div className="flex items-start justify-between gap-2">
                 <dt className={`text-xs font-medium ${PORTAL_ROLE.secondary}`}>Cumulative CGPA</dt>
-                <span className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 bg-[var(--app-accent-dim)] text-[var(--app-accent-text)] border border-[var(--app-accent-border)]">
+                <span className="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 portal-kpi-brand-icon shadow-2xs">
                   <GraduationCap className="w-4 h-4" />
                 </span>
               </div>
               <div>
-                <dd className="font-mono text-2xl sm:text-[26px] font-bold text-[var(--app-accent-text)] tabular-nums leading-none">
+                <dd className="font-mono text-2xl sm:text-[26px] font-bold portal-kpi-brand-value tabular-nums leading-none">
                   {studentSelf.cgpa.toFixed(2)}
                 </dd>
                 <p className={`text-xs mt-2 text-left ${PORTAL_ROLE.secondary}`}>
-                  {studentSelf.departmentCode} · 4.00 scale
+                  {studentSelf.departmentCode} · 4.00 academic scale
                 </p>
               </div>
             </div>
 
-            <div className={`rounded-xl p-4 sm:p-5 flex flex-col justify-between gap-3 ${PORTAL_ROLE.card}`}>
+            <div className={`${PORTAL_ROLE.kpiInfo} p-4 sm:p-5 flex flex-col justify-between gap-3`}>
               <div className="flex items-start justify-between gap-2">
-                <dt className={`text-xs font-medium ${PORTAL_ROLE.secondary}`}>Degree Progress</dt>
-                <span className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 bg-[var(--app-surface-2)] text-[var(--app-text-muted)] border border-[var(--app-border)]">
-                  <ShieldCheck className="w-4 h-4" />
+                <dt className={`text-xs font-medium ${PORTAL_ROLE.secondary}`}>Current Semester</dt>
+                <span className="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 portal-kpi-info-icon shadow-2xs">
+                  <BookOpen className="w-4 h-4" />
                 </span>
               </div>
-              <div className="space-y-2">
-                <dd className={`font-mono text-2xl sm:text-[26px] font-bold tabular-nums leading-none ${PORTAL_ROLE.heading}`}>
+              <div>
+                <dd className="font-mono text-2xl sm:text-[26px] font-bold portal-kpi-info-value tabular-nums leading-none">
                   Sem {semesterNum}
                   <span className={`text-xs font-normal ${PORTAL_ROLE.secondary}`}> / 8</span>
                 </dd>
-                <div className={`h-1.5 w-full rounded-full overflow-hidden ${PORTAL_ROLE.progressTrack}`}>
-                  <div
-                    className={`h-full rounded-full transition-all duration-300 ${PORTAL_ROLE.progressBar}`}
-                    style={{ width: `${degreeProgressPct}%` }}
-                  />
-                </div>
+                <p className={`text-xs mt-2 text-left ${PORTAL_ROLE.secondary}`}>
+                  {degreeProgressPct}% degree milestones
+                </p>
               </div>
             </div>
 
-            <div className={`rounded-xl p-4 sm:p-5 flex flex-col justify-between gap-3 ${PORTAL_ROLE.card}`}>
+            <div className={`${PORTAL_ROLE.kpiAmber} p-4 sm:p-5 flex flex-col justify-between gap-3`}>
               <div className="flex items-start justify-between gap-2">
                 <dt className={`text-xs font-medium ${PORTAL_ROLE.secondary}`}>Settled Payments</dt>
-                <span className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 bg-[var(--app-surface-2)] text-[var(--app-text-muted)] border border-[var(--app-border)]">
+                <span className="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 portal-kpi-amber-icon shadow-2xs">
                   <Receipt className="w-4 h-4" />
                 </span>
               </div>
               <div>
-                <dd className={`font-mono text-2xl sm:text-[26px] font-bold tabular-nums leading-none ${PORTAL_ROLE.heading}`}>
+                <dd className="font-mono text-2xl sm:text-[26px] font-bold portal-kpi-amber-value tabular-nums leading-none">
                   ৳{totalSettledBdt.toLocaleString('en-US')}
                 </dd>
                 <p className={`text-xs mt-2 tabular-nums text-left ${PORTAL_ROLE.secondary}`}>
-                  {receipts.length} verified receipt(s)
+                  {receipts.length} verified fee receipt(s)
                 </p>
               </div>
             </div>
 
-            <div className={`rounded-xl p-4 sm:p-5 flex flex-col justify-between gap-3 ${PORTAL_ROLE.card}`}>
+            <div className={`${PORTAL_ROLE.kpiViolet} p-4 sm:p-5 flex flex-col justify-between gap-3`}>
               <div className="flex items-start justify-between gap-2">
                 <dt className={`text-xs font-medium ${PORTAL_ROLE.secondary}`}>Hall &amp; Conduct</dt>
-                <span className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 bg-[var(--app-surface-2)] text-[var(--app-text-muted)] border border-[var(--app-border)]">
+                <span className="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 portal-kpi-violet-icon shadow-2xs">
                   <CheckCircle2 className="w-4 h-4" />
                 </span>
               </div>
               <div>
-                <dd className={`text-lg sm:text-xl font-bold leading-none truncate ${PORTAL_ROLE.heading}`}>
+                <dd className="text-lg sm:text-xl font-bold portal-kpi-violet-value leading-none truncate">
                   {studentSelf.disciplinaryStatus}
                 </dd>
                 <p className={`text-xs mt-2 truncate text-left ${PORTAL_ROLE.secondary}`}>
@@ -257,32 +289,32 @@ export function PortalOverviewPanel({
           </>
         ) : (
           <>
-            <div className={`rounded-xl p-4 sm:p-5 flex flex-col justify-between gap-3 ${PORTAL_ROLE.card}`}>
+            <div className={`${PORTAL_ROLE.kpiBrand} p-4 sm:p-5 flex flex-col justify-between gap-3`}>
               <div className="flex items-start justify-between gap-2">
                 <dt className={`text-xs font-medium ${PORTAL_ROLE.secondary}`}>Student Records</dt>
-                <span className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 bg-[var(--app-accent-dim)] text-[var(--app-accent-text)] border border-[var(--app-accent-border)]">
+                <span className="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 portal-kpi-brand-icon shadow-2xs">
                   <Users className="w-4 h-4" />
                 </span>
               </div>
               <div>
-                <dd className="font-mono text-2xl sm:text-[26px] font-bold text-[var(--app-accent-text)] tabular-nums leading-none">
+                <dd className="font-mono text-2xl sm:text-[26px] font-bold portal-kpi-brand-value tabular-nums leading-none">
                   {loadingStudents ? '...' : studentsCount.toLocaleString('en-US')}
                 </dd>
                 <p className={`text-xs mt-2 text-left ${PORTAL_ROLE.secondary}`}>
-                  Scoped to {user.departmentCode}
+                  Scoped to {user.departmentCode} ledger
                 </p>
               </div>
             </div>
 
-            <div className={`rounded-xl p-4 sm:p-5 flex flex-col justify-between gap-3 ${PORTAL_ROLE.card}`}>
+            <div className={`${PORTAL_ROLE.kpiInfo} p-4 sm:p-5 flex flex-col justify-between gap-3`}>
               <div className="flex items-start justify-between gap-2">
                 <dt className={`text-xs font-medium ${PORTAL_ROLE.secondary}`}>Targeted Circulars</dt>
-                <span className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 bg-[var(--app-surface-2)] text-[var(--app-text-muted)] border border-[var(--app-border)]">
+                <span className="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 portal-kpi-info-icon shadow-2xs">
                   <Bell className="w-4 h-4" />
                 </span>
               </div>
               <div>
-                <dd className={`font-mono text-2xl sm:text-[26px] font-bold tabular-nums leading-none ${PORTAL_ROLE.heading}`}>
+                <dd className="font-mono text-2xl sm:text-[26px] font-bold portal-kpi-info-value tabular-nums leading-none">
                   {targetedNotifications.length}
                 </dd>
                 <p className={`text-xs mt-2 truncate text-left ${PORTAL_ROLE.secondary}`}>
@@ -293,15 +325,15 @@ export function PortalOverviewPanel({
               </div>
             </div>
 
-            <div className={`rounded-xl p-4 sm:p-5 flex flex-col justify-between gap-3 ${PORTAL_ROLE.card}`}>
+            <div className={`${PORTAL_ROLE.kpiAmber} p-4 sm:p-5 flex flex-col justify-between gap-3`}>
               <div className="flex items-start justify-between gap-2">
                 <dt className={`text-xs font-medium ${PORTAL_ROLE.secondary}`}>Assigned Unit</dt>
-                <span className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 bg-[var(--app-surface-2)] text-[var(--app-text-muted)] border border-[var(--app-border)]">
+                <span className="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 portal-kpi-amber-icon shadow-2xs">
                   <Building2 className="w-4 h-4" />
                 </span>
               </div>
               <div>
-                <dd className={`font-mono text-2xl sm:text-[26px] font-bold leading-none truncate ${PORTAL_ROLE.heading}`}>
+                <dd className="font-mono text-2xl sm:text-[26px] font-bold portal-kpi-amber-value leading-none truncate">
                   {user.officeCode || user.departmentCode}
                 </dd>
                 <p className={`text-xs mt-2 truncate text-left ${PORTAL_ROLE.secondary}`}>
@@ -310,22 +342,22 @@ export function PortalOverviewPanel({
               </div>
             </div>
 
-            <div className={`rounded-xl p-4 sm:p-5 flex flex-col justify-between gap-3 ${PORTAL_ROLE.card}`}>
+            <div className={`${PORTAL_ROLE.kpiViolet} p-4 sm:p-5 flex flex-col justify-between gap-3`}>
               <div className="flex items-start justify-between gap-2">
                 <dt className={`text-xs font-medium ${PORTAL_ROLE.secondary}`}>
-                  {user.role === 'admin' || user.role === 'chairman'
+                  {isReviewRole
                     ? 'Profile Approvals'
                     : user.role === 'teacher'
                     ? 'Directory Claim'
-                    : 'Modules · Pinned'}
+                    : 'Active Modules'}
                 </dt>
-                <span className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 bg-[var(--app-surface-2)] text-[var(--app-text-muted)] border border-[var(--app-border)]">
-                  <LayoutGrid className="w-4 h-4" />
+                <span className="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 portal-kpi-violet-icon shadow-2xs">
+                  <ClipboardCheck className="w-4 h-4" />
                 </span>
               </div>
               <div>
-                <dd className={`font-mono text-2xl sm:text-[26px] font-bold tabular-nums leading-none ${PORTAL_ROLE.heading}`}>
-                  {user.role === 'admin' || user.role === 'chairman'
+                <dd className="font-mono text-2xl sm:text-[26px] font-bold portal-kpi-violet-value tabular-nums leading-none">
+                  {isReviewRole
                     ? pendingFacultyRequestsCount
                     : user.role === 'teacher'
                     ? user.claimedFacultyMemberId
@@ -334,8 +366,8 @@ export function PortalOverviewPanel({
                     : quickModules.length}
                 </dd>
                 <p className={`text-xs mt-2 tabular-nums text-left ${PORTAL_ROLE.secondary}`}>
-                  {user.role === 'admin' || user.role === 'chairman'
-                    ? 'Pending faculty requests'
+                  {isReviewRole
+                    ? 'Pending faculty review requests'
                     : `${bookmarks.length} saved bookmark(s)`}
                 </p>
               </div>
@@ -344,166 +376,320 @@ export function PortalOverviewPanel({
         )}
       </dl>
 
-      {/* Band 3: Dual Operational Cards */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 items-stretch">
-        {/* Left Operational Card */}
+      {/* Band 3: 4 Secondary Progress & Tracking Cards */}
+      <div className="grid grid-cols-2 xl:grid-cols-4 gap-3.5">
+        {user.role === 'student' && studentSelf ? (
+          <>
+            <div className={`rounded-xl p-4 flex flex-col justify-between gap-2.5 ${PORTAL_ROLE.card}`}>
+              <div className="flex items-center justify-between gap-2">
+                <p className={`text-xs font-medium truncate ${PORTAL_ROLE.secondary}`}>
+                  Degree Milestone Progress
+                </p>
+                <GraduationCap className={`w-3.5 h-3.5 shrink-0 ${PORTAL_ROLE.iconBrand}`} />
+              </div>
+              <div className="space-y-2">
+                <p className={`font-mono text-base sm:text-lg font-bold tabular-nums ${PORTAL_ROLE.heading}`}>
+                  {semesterNum}
+                  <span className={`text-xs font-normal ${PORTAL_ROLE.secondary}`}> / 8 semesters</span>
+                </p>
+                <div className={`h-1.5 w-full rounded-full overflow-hidden ${PORTAL_ROLE.progressTrack}`}>
+                  <div
+                    className={`h-full rounded-full transition-all duration-300 ${PORTAL_ROLE.progressBar}`}
+                    style={{ width: `${degreeProgressPct}%` }}
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div className={`rounded-xl p-4 flex flex-col justify-between gap-2.5 ${PORTAL_ROLE.card}`}>
+              <div className="flex items-center justify-between gap-2">
+                <p className={`text-xs font-medium truncate ${PORTAL_ROLE.secondary}`}>
+                  Standing vs 4.00 Scale
+                </p>
+                <Award className={`w-3.5 h-3.5 shrink-0 ${PORTAL_ROLE.iconHonor}`} />
+              </div>
+              <div className="space-y-2">
+                <p className={`font-mono text-base sm:text-lg font-bold tabular-nums ${PORTAL_ROLE.heading}`}>
+                  {studentSelf.cgpa.toFixed(2)}
+                  <span className={`text-xs font-normal ${PORTAL_ROLE.secondary}`}> / 4.00</span>
+                </p>
+                <div className={`h-1.5 w-full rounded-full overflow-hidden ${PORTAL_ROLE.progressTrack}`}>
+                  <div
+                    className="h-full rounded-full transition-all duration-300 bg-[var(--app-info)]"
+                    style={{ width: `${cgpaPct}%` }}
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div className={`rounded-xl p-4 flex flex-col justify-between gap-2.5 ${PORTAL_ROLE.card}`}>
+              <div className="flex items-center justify-between gap-2">
+                <p className={`text-xs font-medium truncate ${PORTAL_ROLE.secondary}`}>
+                  Targeted Notice Feed
+                </p>
+                <Bell className={`w-3.5 h-3.5 shrink-0 ${PORTAL_ROLE.iconWarning}`} />
+              </div>
+              <div>
+                <p className={`font-mono text-base sm:text-lg font-bold tabular-nums ${PORTAL_ROLE.heading}`}>
+                  {targetedNotifications.length}
+                  <span className={`text-xs font-normal ${PORTAL_ROLE.secondary}`}> active circulars</span>
+                </p>
+                <p className={`text-[11px] mt-1 truncate text-left ${PORTAL_ROLE.secondary}`}>
+                  Scoped to {studentSelf.departmentCode} &amp; central board
+                </p>
+              </div>
+            </div>
+
+            <div className={`rounded-xl p-4 flex flex-col justify-between gap-2.5 ${PORTAL_ROLE.card}`}>
+              <div className="flex items-center justify-between gap-2">
+                <p className={`text-xs font-medium truncate ${PORTAL_ROLE.secondary}`}>
+                  Saved Bookmarks
+                </p>
+                <Bookmark className={`w-3.5 h-3.5 shrink-0 ${PORTAL_ROLE.iconBrand}`} />
+              </div>
+              <div className="space-y-2">
+                <p className={`font-mono text-base sm:text-lg font-bold tabular-nums ${PORTAL_ROLE.heading}`}>
+                  {bookmarks.length}
+                  <span className={`text-xs font-normal ${PORTAL_ROLE.secondary}`}> saved items</span>
+                </p>
+                <div className={`h-1.5 w-full rounded-full overflow-hidden ${PORTAL_ROLE.progressTrack}`}>
+                  <div
+                    className={`h-full rounded-full transition-all duration-300 ${PORTAL_ROLE.progressBar}`}
+                    style={{ width: `${bookmarkFillPct}%` }}
+                  />
+                </div>
+              </div>
+            </div>
+          </>
+        ) : (
+          <>
+            <div className={`rounded-xl p-4 flex flex-col justify-between gap-2.5 ${PORTAL_ROLE.card}`}>
+              <div className="flex items-center justify-between gap-2">
+                <p className={`text-xs font-medium truncate ${PORTAL_ROLE.secondary}`}>
+                  Circular Scope Coverage
+                </p>
+                <Bell className={`w-3.5 h-3.5 shrink-0 ${PORTAL_ROLE.iconBrand}`} />
+              </div>
+              <div className="space-y-2">
+                <p className={`font-mono text-base sm:text-lg font-bold tabular-nums ${PORTAL_ROLE.heading}`}>
+                  {targetedNotifications.length}
+                  <span className={`text-xs font-normal ${PORTAL_ROLE.secondary}`}> / {noticeScopeTotal} notices</span>
+                </p>
+                <div className={`h-1.5 w-full rounded-full overflow-hidden ${PORTAL_ROLE.progressTrack}`}>
+                  <div
+                    className={`h-full rounded-full transition-all duration-300 ${PORTAL_ROLE.progressBar}`}
+                    style={{ width: `${noticeCoveragePct}%` }}
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div className={`rounded-xl p-4 flex flex-col justify-between gap-2.5 ${PORTAL_ROLE.card}`}>
+              <div className="flex items-center justify-between gap-2">
+                <p className={`text-xs font-medium truncate ${PORTAL_ROLE.secondary}`}>
+                  Approval Queue Load
+                </p>
+                <Clock className={`w-3.5 h-3.5 shrink-0 ${PORTAL_ROLE.iconWarning}`} />
+              </div>
+              <div className="space-y-2">
+                <p className={`font-mono text-base sm:text-lg font-bold tabular-nums ${PORTAL_ROLE.heading}`}>
+                  {pendingFacultyRequestsCount}
+                  <span className={`text-xs font-normal ${PORTAL_ROLE.secondary}`}> pending review</span>
+                </p>
+                <div className={`h-1.5 w-full rounded-full overflow-hidden ${PORTAL_ROLE.progressTrack}`}>
+                  <div
+                    className="h-full rounded-full transition-all duration-300 bg-[var(--app-highlight)]"
+                    style={{ width: `${approvalBacklogPct}%` }}
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div className={`rounded-xl p-4 flex flex-col justify-between gap-2.5 ${PORTAL_ROLE.card}`}>
+              <div className="flex items-center justify-between gap-2">
+                <p className={`text-xs font-medium truncate ${PORTAL_ROLE.secondary}`}>
+                  Active Appointments
+                </p>
+                <Layers className={`w-3.5 h-3.5 shrink-0 ${PORTAL_ROLE.iconHonor}`} />
+              </div>
+              <div>
+                <p className={`font-mono text-base sm:text-lg font-bold tabular-nums ${PORTAL_ROLE.heading}`}>
+                  {roleContextCount}
+                  <span className={`text-xs font-normal ${PORTAL_ROLE.secondary}`}> active role context(s)</span>
+                </p>
+                <p className={`text-[11px] mt-1 truncate text-left ${PORTAL_ROLE.secondary}`}>
+                  Primary: {ROLE_LABELS[user.role]}
+                </p>
+              </div>
+            </div>
+
+            <div className={`rounded-xl p-4 flex flex-col justify-between gap-2.5 ${PORTAL_ROLE.card}`}>
+              <div className="flex items-center justify-between gap-2">
+                <p className={`text-xs font-medium truncate ${PORTAL_ROLE.secondary}`}>
+                  Workspace Tools &amp; Pins
+                </p>
+                <FileCheck2 className={`w-3.5 h-3.5 shrink-0 ${PORTAL_ROLE.iconBrand}`} />
+              </div>
+              <div className="space-y-2">
+                <p className={`font-mono text-base sm:text-lg font-bold tabular-nums ${PORTAL_ROLE.heading}`}>
+                  {quickModules.length}
+                  <span className={`text-xs font-normal ${PORTAL_ROLE.secondary}`}> modules · {bookmarks.length} pinned</span>
+                </p>
+                <div className={`h-1.5 w-full rounded-full overflow-hidden ${PORTAL_ROLE.progressTrack}`}>
+                  <div
+                    className={`h-full rounded-full transition-all duration-300 ${PORTAL_ROLE.progressBar}`}
+                    style={{ width: `${Math.min(100, quickModules.length * 10)}%` }}
+                  />
+                </div>
+              </div>
+            </div>
+          </>
+        )}
+      </div>
+
+      {/* Band 4: Dual Equal Operational Cards */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-3.5 items-stretch">
+        {/* Left Operational Card: Queue & Approvals */}
         <section
-          aria-label="Workspace actions and modules"
-          className={`rounded-xl overflow-hidden shadow-2xs ${PORTAL_ROLE.card}`}
+          aria-label="Workspace queues and status"
+          className={`rounded-xl p-5 flex flex-col justify-between gap-4 border shadow-2xs bg-[var(--app-surface)] ${
+            hasPendingQueue
+              ? 'border-[var(--app-chip-gold-border)]'
+              : 'border-[var(--app-border)]'
+          }`}
         >
-          <div className={`px-5 py-4 border-b flex items-center justify-between gap-2 ${PORTAL_ROLE.cardSubtle} ${PORTAL_ROLE.dividerSubtle}`}>
-            <h3 className={`text-sm sm:text-base font-bold ${PORTAL_ROLE.heading}`}>
-              Workspace Queue &amp; Modules
-            </h3>
+          <div className="flex items-center justify-between gap-3">
+            <h2 className={`text-sm sm:text-base font-bold ${PORTAL_ROLE.heading}`}>
+              Workspace Queue &amp; Approvals
+            </h2>
             <span className={`font-mono text-xs tabular-nums ${PORTAL_ROLE.secondary}`}>
-              {quickModules.length} available
+              {isReviewRole
+                ? `${pendingFacultyRequestsCount} active`
+                : user.role === 'teacher'
+                ? user.claimedFacultyMemberId
+                  ? '1 claimed'
+                  : '1 action'
+                : '0 blocking'}
             </span>
           </div>
 
-          <div className="p-4 space-y-4">
-            {(user.role === 'admin' || user.role === 'chairman') &&
-            pendingFacultyRequestsCount > 0 &&
-            onReviewFacultyRequests ? (
-              <div className={`rounded-md p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${PORTAL_ROLE.calloutWarning}`}>
-                <div className="flex items-start gap-2.5 min-w-0">
-                  <Clock className={`w-4 h-4 shrink-0 mt-0.5 ${PORTAL_ROLE.iconWarning}`} />
-                  <div className="min-w-0 space-y-0.5">
-                    <p className={`text-xs font-semibold ${PORTAL_ROLE.heading}`}>
-                      {pendingFacultyRequestsCount} Faculty Profile Request
-                      {pendingFacultyRequestsCount > 1 ? 's' : ''} Pending
-                    </p>
-                    <p className={`text-[11px] text-left ${PORTAL_ROLE.secondary}`}>
-                      Review submitted profile updates or new faculty entries.
-                    </p>
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  onClick={onReviewFacultyRequests}
-                  className={`h-8 inline-flex items-center gap-1.5 px-3 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer ${PORTAL_ROLE.btnPrimary}`}
-                >
-                  <UserCheck className="w-3.5 h-3.5" />
-                  <span>Review</span>
-                </button>
-              </div>
-            ) : user.role === 'teacher' ? (
-              <div className={`rounded-md px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 ${PORTAL_ROLE.calloutHonor}`}>
-                <div className="space-y-0.5">
-                  <p className={`text-xs font-semibold ${PORTAL_ROLE.heading}`}>
-                    {user.claimedFacultyMemberId
-                      ? `Directory Profile Claimed (${user.claimedDepartmentCode || user.departmentCode})`
-                      : `Claim Your ${user.departmentCode} Faculty Profile`}
+          {hasPendingQueue && onReviewFacultyRequests ? (
+            <div className={`rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${PORTAL_ROLE.calloutWarning}`}>
+              <div className="flex items-start gap-2.5 min-w-0">
+                <Clock className={`w-4 h-4 shrink-0 mt-0.5 ${PORTAL_ROLE.iconWarning}`} />
+                <div className="min-w-0 space-y-0.5">
+                  <p className={`text-xs sm:text-sm font-semibold ${PORTAL_ROLE.heading}`}>
+                    {pendingFacultyRequestsCount} Faculty Profile Request
+                    {pendingFacultyRequestsCount > 1 ? 's' : ''} Pending
                   </p>
-                  <p className={`text-[11px] text-left ${PORTAL_ROLE.secondary}`}>
-                    {user.claimedFacultyMemberId
-                      ? 'Submit public biography or research edits anytime.'
-                      : 'Link your account to your department directory profile.'}
+                  <p className={`text-xs text-left ${PORTAL_ROLE.secondary}`}>
+                    Submitted faculty profile updates or directory claims are awaiting review.
                   </p>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => onSelectTab('profile')}
-                  className={`h-8 inline-flex items-center gap-1.5 px-3 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer ${PORTAL_ROLE.btnPrimary}`}
-                >
-                  <span>{user.claimedFacultyMemberId ? 'Manage' : 'Claim'}</span>
-                </button>
               </div>
-            ) : (
-              <div className={`rounded-md border-dashed px-4 py-3 text-center ${PORTAL_ROLE.cardSubtle}`}>
-                <p className={`text-xs ${PORTAL_ROLE.secondary}`}>
-                  No urgent approval queues are currently blocking your workspace.
+              <button
+                type="button"
+                onClick={onReviewFacultyRequests}
+                className={`h-8.5 inline-flex items-center gap-1.5 px-3 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer ${PORTAL_ROLE.btnPrimary}`}
+              >
+                <UserCheck className="w-3.5 h-3.5" />
+                <span>Review Queue</span>
+              </button>
+            </div>
+          ) : user.role === 'teacher' ? (
+            <div className={`rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${PORTAL_ROLE.calloutHonor}`}>
+              <div className="space-y-0.5">
+                <p className={`text-xs sm:text-sm font-semibold ${PORTAL_ROLE.heading}`}>
+                  {user.claimedFacultyMemberId
+                    ? `Directory Profile Claimed (${user.claimedDepartmentCode || user.departmentCode})`
+                    : `Claim Your ${user.departmentCode} Faculty Profile`}
+                </p>
+                <p className={`text-xs text-left ${PORTAL_ROLE.secondary}`}>
+                  {user.claimedFacultyMemberId
+                    ? 'Submit biography, publication, or contact edits anytime.'
+                    : 'Link your account to your department directory entry.'}
                 </p>
               </div>
-            )}
-
-            {/* Quick Launch List */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              {quickModules.slice(0, 6).map((mod) => {
-                const Icon = mod.icon;
-                return (
-                  <button
-                    key={mod.id}
-                    type="button"
-                    onClick={() => onSelectTab(mod.id)}
-                    className="group text-left rounded-lg border border-[var(--app-border)] bg-[var(--app-surface-2)]/45 hover:bg-[var(--app-surface-2)] hover:border-[var(--app-accent-border)] px-3.5 py-2.5 transition-colors cursor-pointer flex items-center justify-between gap-2.5"
-                  >
-                    <div className="flex items-center gap-2.5 min-w-0">
-                      <span className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 bg-[var(--app-surface)] border border-[var(--app-border)] text-[var(--app-accent-text)] group-hover:bg-[var(--app-accent-dim)] group-hover:border-[var(--app-accent-border)] transition-colors">
-                        <Icon className="w-3.5 h-3.5" />
-                      </span>
-                      <div className="min-w-0">
-                        <p className={`text-xs font-semibold truncate ${PORTAL_ROLE.heading}`}>
-                          {mod.label}
-                        </p>
-                        <p className={`text-[11px] truncate text-left ${PORTAL_ROLE.secondary}`}>
-                          {mod.desc}
-                        </p>
-                      </div>
-                    </div>
-                    <ArrowRight className={`w-3.5 h-3.5 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:text-[var(--app-accent-text)] ${PORTAL_ROLE.secondary}`} />
-                  </button>
-                );
-              })}
+              <button
+                type="button"
+                onClick={() => onSelectTab('profile')}
+                className={`h-8.5 inline-flex items-center gap-1.5 px-3 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer ${PORTAL_ROLE.btnPrimary}`}
+              >
+                <span>{user.claimedFacultyMemberId ? 'Manage Profile' : 'Claim Profile'}</span>
+              </button>
             </div>
-          </div>
+          ) : (
+            <div className="flex-1 flex items-center justify-center rounded-xl border border-dashed border-[var(--color-border-strong)] bg-[var(--color-surface-subtle)]/35 px-4 py-10 text-center">
+              <p className={`text-xs sm:text-sm ${PORTAL_ROLE.secondary}`}>
+                No urgent approval queues are currently pending in your workspace.
+              </p>
+            </div>
+          )}
         </section>
 
-        {/* Right Operational Card */}
+        {/* Right Operational Card: Clean Hairline List with Unboxed Right Status */}
         <section
           aria-label="Recent notices and portal records"
-          className={`rounded-xl overflow-hidden shadow-2xs ${PORTAL_ROLE.card}`}
+          className="rounded-xl p-5 flex flex-col gap-3 border border-[var(--app-accent-border)]/75 bg-[var(--app-surface)] shadow-2xs"
         >
-          <div className={`px-5 py-3.5 border-b flex flex-wrap items-center justify-between gap-3 ${PORTAL_ROLE.cardSubtle} ${PORTAL_ROLE.dividerSubtle}`}>
-            <div className="flex items-center gap-2">
-              <h3 className={`text-sm sm:text-base font-bold ${PORTAL_ROLE.heading}`}>
-                {rightPanelTab === 'notices'
-                  ? 'Recent Circulars & Notices'
-                  : receipts.length > 0
-                  ? 'Payment Receipts'
-                  : 'Saved Bookmarks'}
-              </h3>
-            </div>
+          <div className="flex flex-wrap items-center justify-between gap-2.5">
+            <h2 className={`text-sm sm:text-base font-bold ${PORTAL_ROLE.heading}`}>
+              {rightPanelTab === 'notices'
+                ? 'Recent Circulars & Notices'
+                : receipts.length > 0
+                ? 'Payment Receipts'
+                : 'Saved Bookmarks'}
+            </h2>
 
-            <div className={`inline-flex items-center p-0.5 rounded-lg ${PORTAL_ROLE.tabBar}`}>
-              <button
-                type="button"
-                onClick={() => setRightPanelTab('notices')}
-                className={`px-2.5 py-1 rounded-md text-[11px] font-semibold cursor-pointer whitespace-nowrap ${
-                  rightPanelTab === 'notices' ? PORTAL_ROLE.tabActive : PORTAL_ROLE.tab
-                }`}
-              >
-                Notices ({targetedNotifications.length})
-              </button>
-              <button
-                type="button"
-                onClick={() => setRightPanelTab('records')}
-                className={`px-2.5 py-1 rounded-md text-[11px] font-semibold cursor-pointer whitespace-nowrap ${
-                  rightPanelTab === 'records' ? PORTAL_ROLE.tabActive : PORTAL_ROLE.tab
-                }`}
-              >
-                {receipts.length > 0
-                  ? `Receipts (${receipts.length})`
-                  : `Bookmarks (${bookmarks.length})`}
-              </button>
+            <div className="flex items-center gap-2.5">
+              <div className={`inline-flex items-center p-0.5 rounded-lg ${PORTAL_ROLE.tabBar}`}>
+                <button
+                  type="button"
+                  onClick={() => setRightPanelTab('notices')}
+                  className={`px-2.5 py-1 rounded-md text-[11px] font-semibold cursor-pointer whitespace-nowrap ${
+                    rightPanelTab === 'notices' ? PORTAL_ROLE.tabActive : PORTAL_ROLE.tab
+                  }`}
+                >
+                  Notices ({targetedNotifications.length})
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setRightPanelTab('records')}
+                  className={`px-2.5 py-1 rounded-md text-[11px] font-semibold cursor-pointer whitespace-nowrap ${
+                    rightPanelTab === 'records' ? PORTAL_ROLE.tabActive : PORTAL_ROLE.tab
+                  }`}
+                >
+                  {receipts.length > 0
+                    ? `Receipts (${receipts.length})`
+                    : `Bookmarks (${bookmarks.length})`}
+                </button>
+              </div>
+              <span className="font-mono text-xs font-semibold text-[var(--app-accent-text)] tabular-nums">
+                {rightPanelTab === 'notices'
+                  ? `${targetedNotifications.length}/${noticeScopeTotal}`
+                  : receipts.length > 0
+                  ? receipts.length
+                  : bookmarks.length}
+              </span>
             </div>
           </div>
 
-          <div className="px-5 py-2">
+          <div className="flex-1">
             {rightPanelTab === 'notices' ? (
               targetedNotifications.length === 0 ? (
-                <div className="py-8 text-center">
+                <div className="py-10 text-center">
                   <p className={`text-xs ${PORTAL_ROLE.secondary}`}>
                     No recent circulars targeted to your unit.
                   </p>
                 </div>
               ) : (
                 <div className="divide-y divide-[var(--color-border-default)]">
-                  {targetedNotifications.map((n) => (
+                  {targetedNotifications.slice(0, 5).map((n) => (
                     <button
                       key={n.id}
                       type="button"
                       onClick={() => onOpenNotice(n)}
-                      className={`w-full py-3 flex items-center justify-between gap-4 text-left -mx-2 px-2 rounded-lg cursor-pointer ${PORTAL_ROLE.row}`}
+                      className={`w-full py-2.5 flex items-center justify-between gap-4 text-left -mx-2 px-2 rounded-lg cursor-pointer ${PORTAL_ROLE.row}`}
                     >
                       <div className="min-w-0 space-y-0.5">
                         <p className={`text-[13px] font-semibold truncate ${PORTAL_ROLE.heading}`}>
@@ -514,7 +700,7 @@ export function PortalOverviewPanel({
                         </p>
                       </div>
                       <span className={`text-xs font-semibold whitespace-nowrap shrink-0 ${PORTAL_ROLE.link}`}>
-                        View
+                        Open
                       </span>
                     </button>
                   ))}
@@ -525,7 +711,7 @@ export function PortalOverviewPanel({
                 {receipts.slice(0, 5).map((r) => (
                   <div
                     key={r.id}
-                    className={`py-3 flex items-center justify-between gap-3 -mx-2 px-2 rounded-lg ${PORTAL_ROLE.row}`}
+                    className={`py-2.5 flex items-center justify-between gap-3 -mx-2 px-2 rounded-lg ${PORTAL_ROLE.row}`}
                   >
                     <div className="min-w-0 space-y-0.5">
                       <p className={`text-[13px] font-semibold truncate ${PORTAL_ROLE.heading}`}>
@@ -540,23 +726,23 @@ export function PortalOverviewPanel({
                       onClick={() => onOpenReceipt(r)}
                       className={`text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer ${PORTAL_ROLE.link}`}
                     >
-                      Receipt
+                      Paid · View
                     </button>
                   </div>
                 ))}
               </div>
             ) : bookmarks.length === 0 ? (
-              <div className="py-8 text-center">
+              <div className="py-10 text-center">
                 <p className={`text-xs ${PORTAL_ROLE.secondary}`}>
                   No saved bookmarks yet. Bookmark notices or departments across the site for quick access.
                 </p>
               </div>
             ) : (
               <div className="divide-y divide-[var(--color-border-default)]">
-                {bookmarks.map((b) => (
+                {bookmarks.slice(0, 5).map((b) => (
                   <div
                     key={b.id}
-                    className={`py-3 flex items-center justify-between gap-3 -mx-2 px-2 rounded-lg ${PORTAL_ROLE.row}`}
+                    className={`py-2.5 flex items-center justify-between gap-3 -mx-2 px-2 rounded-lg ${PORTAL_ROLE.row}`}
                   >
                     <div className="min-w-0 space-y-0.5">
                       <p className={`text-[13px] font-semibold truncate ${PORTAL_ROLE.heading}`}>
@@ -578,6 +764,100 @@ export function PortalOverviewPanel({
                 ))}
               </div>
             )}
+          </div>
+        </section>
+      </div>
+
+      {/* Band 5: Bottom Oversight Identity Card & 3-Column Quick Module Cards */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-3.5 items-stretch">
+        {/* Left Bottom Card: Account Standing & Oversight */}
+        <section
+          aria-label="Account standing and profile summary"
+          className="rounded-xl p-5 flex flex-col justify-between gap-4 border border-[var(--app-accent-border)]/65 bg-[var(--app-surface)] shadow-2xs"
+        >
+          <div className="space-y-1.5">
+            <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--app-accent-text)]">
+              <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
+              <span>
+                {ROLE_LABELS[user.role]} · {user.officeCode || user.departmentCode}
+              </span>
+            </p>
+            <h2 className={`font-serif text-base sm:text-lg font-bold ${PORTAL_ROLE.heading}`}>
+              Account Oversight &amp; Identity
+            </h2>
+          </div>
+
+          <div className="divide-y divide-[var(--color-border-default)] text-xs">
+            <div className="py-2 flex items-center justify-between gap-3">
+              <span className={PORTAL_ROLE.secondary}>Official Email</span>
+              <span className={`font-medium truncate ${PORTAL_ROLE.heading}`}>{user.email}</span>
+            </div>
+            <div className="py-2 flex items-center justify-between gap-3">
+              <span className={PORTAL_ROLE.secondary}>Affiliation / Hall</span>
+              <span className={`font-medium truncate ${PORTAL_ROLE.heading}`}>
+                {user.hallAffiliation || user.officeName || user.departmentCode}
+              </span>
+            </div>
+            <div className="py-2 flex items-center justify-between gap-3">
+              <span className={PORTAL_ROLE.secondary}>Security Standing</span>
+              <span className="font-semibold text-[var(--app-accent-text)]">Verified Account</span>
+            </div>
+          </div>
+
+          <div className="flex items-center justify-between pt-1">
+            <button
+              type="button"
+              onClick={() => onSelectTab('profile')}
+              className={`h-8.5 inline-flex items-center gap-1.5 px-3 rounded-lg text-xs font-semibold cursor-pointer ${PORTAL_ROLE.chromeBtn}`}
+            >
+              <span>Open My Profile</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        </section>
+
+        {/* Right Bottom Card: 3-Column Tinted Quick Workflow Launchers */}
+        <section
+          aria-label="Quick workflow launchers"
+          className="rounded-xl p-5 flex flex-col justify-between gap-3.5 border border-[var(--app-border)] bg-[var(--app-surface)] shadow-2xs"
+        >
+          <div className="flex items-center justify-between gap-2">
+            <h2 className={`text-sm sm:text-base font-bold ${PORTAL_ROLE.heading}`}>
+              Active Campus Modules
+            </h2>
+            <span className={`font-mono text-xs tabular-nums ${PORTAL_ROLE.secondary}`}>
+              {quickModules.length} available
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            {quickModules.slice(0, 6).map((mod, idx) => {
+              const Icon = mod.icon;
+              const toneClass = MODULE_TONE_CLASSES[idx % MODULE_TONE_CLASSES.length];
+              const iconToneClass = MODULE_ICON_CLASSES[idx % MODULE_ICON_CLASSES.length];
+              return (
+                <button
+                  key={mod.id}
+                  type="button"
+                  onClick={() => onSelectTab(mod.id)}
+                  className={`group rounded-xl border p-3 text-left transition-colors cursor-pointer flex flex-col justify-between gap-2.5 ${toneClass}`}
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <p className={`text-xs font-bold leading-snug line-clamp-2 ${PORTAL_ROLE.heading}`}>
+                      {mod.label}
+                    </p>
+                    <span
+                      className={`w-7 h-7 rounded-md flex items-center justify-center shrink-0 ${iconToneClass}`}
+                    >
+                      <Icon className="w-3.5 h-3.5" />
+                    </span>
+                  </div>
+                  <p className={`text-[11px] line-clamp-1 ${PORTAL_ROLE.secondary}`}>
+                    {mod.desc}
+                  </p>
+                </button>
+              );
+            })}
           </div>
         </section>
       </div>

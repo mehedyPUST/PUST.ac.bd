@@ -1504,4 +1504,91 @@ html[data-theme="dark"] .portal-shell {
   color: var(--app-danger);
 }
 
+/* Band-2 Color-Coded KPI Cards (theme-aware across Standard, Basic & Dark) */
+.portal-kpi-card {
+  background-color: var(--app-surface);
+  border-radius: 0.75rem;
+  border-width: 1px;
+  border-style: solid;
+  box-shadow: var(--portal-shadow-sm);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
 
+.portal-kpi-brand {
+  border-color: var(--app-chip-emerald-border);
+  background: linear-gradient(180deg, var(--app-surface) 0%, color-mix(in srgb, var(--app-chip-emerald-bg) 28%, var(--app-surface)) 100%);
+}
+.portal-kpi-brand-value {
+  color: var(--app-accent-text);
+}
+.portal-kpi-brand-icon {
+  background-color: var(--app-accent);
+  color: var(--app-accent-ink);
+}
+
+.portal-kpi-info {
+  border-color: var(--app-chip-cerulean-border);
+  background: linear-gradient(180deg, var(--app-surface) 0%, color-mix(in srgb, var(--app-chip-cerulean-bg) 34%, var(--app-surface)) 100%);
+}
+.portal-kpi-info-value {
+  color: var(--app-info-text);
+}
+.portal-kpi-info-icon {
+  background-color: var(--app-info);
+  color: #ffffff;
+}
+
+.portal-kpi-amber {
+  border-color: var(--app-chip-gold-border);
+  background: linear-gradient(180deg, var(--app-surface) 0%, color-mix(in srgb, var(--app-chip-gold-bg) 36%, var(--app-surface)) 100%);
+}
+.portal-kpi-amber-value {
+  color: var(--app-warning-text);
+}
+.portal-kpi-amber-icon {
+  background-color: var(--app-highlight);
+  color: #ffffff;
+}
+
+.portal-kpi-violet {
+  border-color: var(--app-chip-violet-border);
+  background: linear-gradient(180deg, var(--app-surface) 0%, color-mix(in srgb, var(--app-chip-violet-bg) 34%, var(--app-surface)) 100%);
+}
+.portal-kpi-violet-value {
+  color: var(--app-chip-violet-fg);
+}
+.portal-kpi-violet-icon {
+  background-color: #7c3aed;
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .portal-kpi-brand-icon {
+  background-color: #0d9488;
+  color: #ffffff;
+}
+html[data-theme="dark"] .portal-kpi-info-icon {
+  background-color: #2563eb;
+  color: #ffffff;
+}
+html[data-theme="dark"] .portal-kpi-amber-icon {
+  background-color: #d97706;
+  color: #ffffff;
+}
+html[data-theme="dark"] .portal-kpi-violet-icon {
+  background-color: #7c3aed;
+  color: #ffffff;
+}
+
+/* Sign Out outline control matching clean sidebar footer */
+.portal-btn-signout {
+  background-color: color-mix(in srgb, var(--app-danger-bg) 52%, transparent);
+  color: var(--app-danger-text);
+  border: 1px solid var(--app-danger-border);
+  border-radius: 0.625rem;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.portal-btn-signout:hover:not(:disabled) {
+  background-color: var(--app-danger-bg);
+  border-color: var(--app-danger);
+}
