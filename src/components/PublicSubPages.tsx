@@ -7,7 +7,6 @@ import { useQueryClient } from '@tanstack/react-query';
 import {
   AlertCircle,
   ArrowRight,
-  Calculator,
   CalendarPlus,
   Check,
   CheckCircle2,
@@ -36,6 +35,7 @@ import { getAlternatingEventCardTheme } from '../lib/cardTheme';
 import type { AppRoute } from '../lib/routes';
 import { AcademicsShowcase } from './AcademicsShowcase';
 import { AcademicCalendarView } from './AcademicCalendarView';
+import { AcademicProgramsView } from './AcademicProgramsView';
 import { EditTriggerButton } from './EditTriggerButton';
 import { FacultyDirectoryView } from './FacultyDirectoryView';
 import { GstEligibilityChecker } from './GstEligibilityChecker';
@@ -971,111 +971,17 @@ export function PublicSubPages({
                 )}
               </div>
             ) : route === '/academics/programs' ? (
-              <div className="editable-region space-y-8">
-                <div className="flex justify-end empty:hidden">
-                  <EditTriggerButton
-                    target={{ kind: 'degree-programs' }}
-                    label="Edit Programs"
-                    variant="compact"
-                  />
-                </div>
-                {resolved.academicExtras.degreePrograms.length === 0 ? (
-                  <div className="p-8 rounded-2xl border border-[var(--app-border)] bg-[var(--app-surface-2)] text-sm text-[var(--app-text-muted)]">
-                    No academic degree programs have been published yet.
-                  </div>
-              ) : (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
-                  {resolved.academicExtras.degreePrograms.map((prog, idx) => (
-                    <MotionCard
-                      key={`${prog.level}-${idx}`}
-                      delay={idx * 0.04}
-                      className={`h-full flex flex-col justify-between p-6 rounded-2xl border border-[var(--app-border)] hover:border-[var(--app-accent-border)] space-y-4 transition-colors ${
-                        idx % 2 === 0 ? 'card-surface-gradient' : 'card-surface-gradient-alt'
-                      }`}
-                    >
-                      <div className="space-y-2.5">
-                        <p className="font-mono text-xs uppercase tracking-wider font-semibold text-[var(--app-accent-text)] text-left">
-                          {prog.duration}
-                        </p>
-                        <h2 className="font-serif text-2xl font-medium text-[var(--app-text)]">{prog.level}</h2>
-                        <p className="text-sm font-medium text-[var(--app-text-secondary)] leading-relaxed text-left">
-                          {prog.degrees}
-                        </p>
-                      </div>
-                      <dl className="pt-3 border-t border-[var(--app-border)] space-y-1.5 text-xs">
-                        <div className="flex justify-between gap-4">
-                          <dt className="text-[var(--app-text-faint)]">Credit Structure</dt>
-                          <dd className="font-mono text-[var(--app-text)] text-right tabular-nums">{prog.credits}</dd>
-                        </div>
-                        <div className="flex justify-between gap-4">
-                          <dt className="text-[var(--app-text-faint)]">Admission Pathway</dt>
-                          <dd className="text-right text-[var(--app-text-secondary)]">{prog.entry}</dd>
-                        </div>
-                      </dl>
-                    </MotionCard>
-                  ))}
-                </div>
-              )}
-
-              {/* Official PUST Specialized Institute (IIED) */}
-              <MotionReveal className="card-surface-gradient-alt rounded-2xl border border-[var(--app-border)] p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-                <div className="space-y-1.5 max-w-3xl">
-                  <p className="font-mono text-xs uppercase tracking-widest text-[var(--app-accent-text)] text-left">
-                    University Institute · pust.ac.bd/academic/Institute
-                  </p>
-                  <h2 className="font-serif text-xl sm:text-2xl font-medium text-[var(--app-text)]">
-                    Institute of Innovation and Entrepreneurship Development (IIED)
-                  </h2>
-                  <p className="text-sm text-[var(--app-text-secondary)] leading-relaxed">
-                    Dedicated PUST institute advancing applied technology transfer, startup incubation,
-                    interdisciplinary policy research, and industry-academia collaboration across
-                    engineering, science, and business faculties.
-                  </p>
-                </div>
-                <a
-                  href="https://pust.ac.bd/academic/Institute"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-semibold rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface)] text-[var(--app-accent-text)] hover:border-[var(--app-accent)] whitespace-nowrap shrink-0 self-start lg:self-center"
-                >
-                  Official IIED Portal
-                  <ExternalLink className="w-3.5 h-3.5" />
-                </a>
-              </MotionReveal>
-
-              <MotionReveal delay={0.05} className="flex flex-wrap items-center justify-between gap-4 p-5 rounded-xl border border-[var(--app-border)] card-surface-gradient">
-                <p className="text-sm text-[var(--app-text-secondary)]">
-                  All degree programs operate under the Outcome-Based Education (OBE) framework and
-                  4.00 grading ordinance.
-                </p>
-                <div className="flex flex-wrap gap-3">
-                  <Link
-                    href="/governance/academic-ordinance#cgpa-calculator"
-                    className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium rounded-lg border border-[var(--app-accent-border)] text-[var(--app-accent-text)] hover:bg-[var(--app-accent-dim)] transition-colors cursor-pointer"
-                  >
-                    <Calculator className="w-3.5 h-3.5" />
-                    SGPA / CGPA Calculator
-                  </Link>
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('/governance/academic-ordinance')}
-                    className="px-4 py-2 text-xs font-medium rounded-lg border border-[var(--app-border-strong)] text-[var(--app-text-secondary)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-accent-text)] cursor-pointer"
-                  >
-                    Academic Ordinance
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('/academics/departments')}
-                    className="px-4 py-2 text-xs font-semibold rounded-lg bg-[var(--app-accent)] text-[var(--app-accent-ink)] hover:bg-[var(--app-accent-hover)] cursor-pointer"
-                  >
-                    {departments.length > 0
-                      ? `Browse ${departments.length} Departments`
-                      : 'Browse Departments'}
-                  </button>
-                </div>
-              </MotionReveal>
-            </div>
-          ) : isFacultiesView ? (
+              <AcademicProgramsView
+                degreePrograms={resolved.academicExtras.degreePrograms}
+                departments={departments}
+                governanceContent={resolved.governanceContent}
+                openingDeptCode={openingDeptCode}
+                getDepartmentHref={getDepartmentHref}
+                prefetchDepartment={prefetchDepartment}
+                onOpenDepartmentLink={handleOpenDepartmentLink}
+                onNavigate={onNavigate}
+              />
+            ) : isFacultiesView ? (
             <FacultyDirectoryView
               facultyDeans={resolved.academicExtras.facultyDeans}
               departments={departments}
