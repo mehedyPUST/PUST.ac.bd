@@ -37,6 +37,7 @@ import type { AppRoute } from '../lib/routes';
 import { AcademicsShowcase } from './AcademicsShowcase';
 import { AcademicCalendarView } from './AcademicCalendarView';
 import { EditTriggerButton } from './EditTriggerButton';
+import { FacultyDirectoryView } from './FacultyDirectoryView';
 import { GstEligibilityChecker } from './GstEligibilityChecker';
 import { MotionCard, MotionReveal, SubPagePanel } from './MotionPrimitives';
 import { ScrollableFilterBar, scrollFilterItemWithNeighbors } from './ScrollableFilterBar';
@@ -1075,162 +1076,20 @@ export function PublicSubPages({
               </MotionReveal>
             </div>
           ) : isFacultiesView ? (
-            <div className="editable-region space-y-8">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <p className="text-sm text-[var(--app-text-muted)]">
-                  Unified directory of {resolved.academicExtras.facultyDeans.length} Academic
-                  Faculties, Dean profiles (verified via{' '}
-                  <span className="font-mono text-xs">pust.ac.bd</span>), and{' '}
-                  {departments.length > 0
-                    ? `${departments.length} constituent departments.`
-                    : 'constituent departments.'}
-                </p>
-                <EditTriggerButton
-                  target={{ kind: 'faculty-deans' }}
-                  label="Edit Faculty Deans"
-                  variant="compact"
-                />
-              </div>
-
-              {resolved.academicExtras.facultyDeans.length === 0 && (
-                <div className="p-8 rounded-2xl border border-[var(--app-border)] bg-[var(--app-surface-2)] text-sm text-[var(--app-text-muted)]">
-                  No faculty dean records have been published yet.
-                </div>
-              )}
-
-              {resolved.academicExtras.facultyDeans.map((fac, idx) => {
-                const facDepts = departments.filter((d) => d.faculty === fac.faculty);
-                const facTeachers = facDepts.reduce((s, d) => s + (d.facultyCount ?? 0), 0);
-                const facWorks = facDepts.reduce((s, d) => s + (d.researchTotal ?? 0), 0);
-                const isCopied = copiedContact === fac.email;
-                const facSurface =
-                  idx % 2 === 0
-                    ? 'card-surface-gradient border-[var(--app-border)]'
-                    : 'card-surface-gradient-alt border-[var(--app-border)]';
-
-                return (
-                  <MotionCard
-                    key={fac.faculty}
-                    delay={idx * 0.04}
-                    className={`rounded-2xl border ${facSurface} overflow-hidden`}
-                  >
-                    <div className="px-6 py-5 border-b border-[var(--app-border)] grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-                      <div className="lg:col-span-6 space-y-1.5">
-                        <p className="font-mono text-xs text-[var(--app-accent-text)] tabular-nums">
-                          {fac.code.split('·')[0].trim()} · {facDepts.length}{' '}
-                          {facDepts.length === 1 ? 'Department' : 'Departments'}
-                          {facTeachers > 0 ? ` · ${facTeachers} Teachers` : ''}
-                          {facWorks > 0 ? ` · ${facWorks.toLocaleString('en-US')} Research Works` : ''}
-                        </p>
-                        <h2 className="font-serif text-2xl font-medium text-[var(--app-text)]">
-                          {fac.faculty}
-                        </h2>
-                      </div>
-
-                      <div className="lg:col-span-6 lg:border-l lg:border-[var(--app-border)] lg:pl-6 space-y-1.5 text-xs">
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          <p className="text-sm font-serif font-medium text-[var(--app-text)] text-left">
-                            Dean: {fac.dean}
-                          </p>
-                          {typeof fac.publicationCount === 'number' && (
-                            <span className="font-mono text-[11px] font-semibold text-[var(--app-accent-text)] tabular-nums">
-                              {fac.publicationCount} Dean Publications
-                            </span>
-                          )}
-                        </div>
-                        {fac.qualification && (
-                          <p className="text-[var(--app-text-secondary)] leading-relaxed text-left">{fac.qualification}</p>
-                        )}
-                        {fac.researchArea && (
-                          <p className="text-[var(--app-text-muted)] leading-relaxed text-left">
-                            Research Focus: <span className="text-[var(--app-text-secondary)]">{fac.researchArea}</span>
-                          </p>
-                        )}
-                        <div className="flex flex-wrap items-center gap-3 pt-1">
-                          <a
-                            href={`mailto:${fac.email}`}
-                            className="inline-flex items-center gap-1.5 font-mono text-xs text-[var(--app-accent-text)] hover:underline"
-                          >
-                            <Mail className="w-3.5 h-3.5 shrink-0" />
-                            {fac.email}
-                          </a>
-                          <button
-                            type="button"
-                            onClick={() => handleCopyContact(fac.email)}
-                            aria-label={`Copy ${fac.email}`}
-                            className="inline-flex items-center gap-1 px-2 py-0.5 rounded border border-[var(--app-border)] bg-[var(--app-surface)] text-[11px] font-medium text-[var(--app-text-secondary)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-accent-text)] cursor-pointer"
-                          >
-                            {isCopied ? (
-                              <>
-                                <Check className="w-3 h-3 text-[var(--app-accent-text)]" />
-                                Copied
-                              </>
-                            ) : (
-                              <>
-                                <Copy className="w-3 h-3" />
-                                Copy
-                              </>
-                            )}
-                          </button>
-                          {fac.phone && (
-                            <a
-                              href={`tel:${fac.phone}`}
-                              className="inline-flex items-center gap-1 font-mono text-xs text-[var(--app-text-secondary)] hover:text-[var(--app-accent-text)]"
-                            >
-                              <Phone className="w-3.5 h-3.5 shrink-0" />
-                              {fac.phone}
-                            </a>
-                          )}
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="px-6 py-4 bg-[var(--app-surface)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                      <div className="flex flex-wrap items-center gap-2">
-                        {facDepts.map((dept) => {
-                          const isOpening = openingDeptCode === dept.code;
-                          return (
-                            <Link
-                              key={dept.id}
-                              href={getDepartmentHref(dept)}
-                              prefetch={true}
-                              aria-busy={isOpening}
-                              onMouseEnter={() => prefetchDepartment(dept)}
-                              onFocus={() => prefetchDepartment(dept)}
-                              onClick={() => handleOpenDepartmentLink(dept)}
-                              className={`inline-flex items-center px-3 py-1.5 rounded-lg border text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
-                                isOpening
-                                  ? 'border-[var(--app-accent)] bg-[var(--app-accent-dim)] text-[var(--app-accent-text)]'
-                                  : 'border-[var(--app-border)] bg-[var(--app-surface-2)] text-[var(--app-text-secondary)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-accent-text)]'
-                              }`}
-                            >
-                              {isOpening && (
-                                <Loader2 className="w-3 h-3 animate-spin text-[var(--app-accent-text)] mr-1.5 shrink-0" />
-                              )}
-                              <span className="font-mono text-[var(--app-accent-text)] mr-1.5 tabular-nums">
-                                {dept.officialCode || dept.code}
-                              </span>
-                              {dept.name}
-                            </Link>
-                          );
-                        })}
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setSelectedFaculty(fac.faculty);
-                          onNavigate('/academics/departments');
-                        }}
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--app-accent-text)] hover:underline whitespace-nowrap shrink-0 self-start sm:self-center cursor-pointer"
-                      >
-                        Directory
-                        <ArrowRight className="w-3.5 h-3.5" />
-                      </button>
-                    </div>
-                  </MotionCard>
-                );
-              })}
-            </div>
+            <FacultyDirectoryView
+              facultyDeans={resolved.academicExtras.facultyDeans}
+              departments={departments}
+              copiedContact={copiedContact}
+              onCopyContact={handleCopyContact}
+              openingDeptCode={openingDeptCode}
+              getDepartmentHref={getDepartmentHref}
+              prefetchDepartment={prefetchDepartment}
+              onOpenDepartmentLink={handleOpenDepartmentLink}
+              onExploreDepartments={(faculty) => {
+                setSelectedFaculty(faculty);
+                onNavigate('/academics/departments');
+              }}
+            />
           ) : route === '/academics/forms-download' ? (
             (() => {
               const officialForms = resolved.academicExtras.officialForms || [];
