@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { AnimatePresence, motion } from 'motion/react';
@@ -117,6 +117,55 @@ const DROPDOWN_MOTION = {
   exit: { opacity: 0, y: 6, scale: 0.98 },
   transition: { duration: 0.18, ease: [0.16, 1, 0.3, 1] as const },
 };
+
+function NavDropdownWrapper({
+  menuKey,
+  widthClass,
+  children,
+}: {
+  menuKey: string;
+  widthClass: string;
+  children: ReactNode;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [shiftX, setShiftX] = useState(0);
+
+  useLayoutEffect(() => {
+    const updatePosition = () => {
+      const el = ref.current;
+      const parent = el?.parentElement;
+      if (!el || !parent || typeof window === 'undefined') return;
+      const parentRect = parent.getBoundingClientRect();
+      const panelWidth = el.offsetWidth;
+      const margin = 16;
+      const maxRight = window.innerWidth - margin;
+      let nextShift = 0;
+      if (parentRect.left + panelWidth > maxRight) {
+        nextShift = maxRight - (parentRect.left + panelWidth);
+        if (parentRect.left + nextShift < margin) {
+          nextShift = margin - parentRect.left;
+        }
+      }
+      setShiftX((prev) => (Math.abs(prev - nextShift) < 0.5 ? prev : nextShift));
+    };
+
+    updatePosition();
+    window.addEventListener('resize', updatePosition, { passive: true });
+    return () => window.removeEventListener('resize', updatePosition);
+  }, [menuKey]);
+
+  return (
+    <motion.div
+      ref={ref}
+      key={menuKey}
+      {...DROPDOWN_MOTION}
+      style={{ left: shiftX }}
+      className={`absolute top-full pt-1.5 max-w-[calc(100vw-2rem)] z-50 ${widthClass}`}
+    >
+      {children}
+    </motion.div>
+  );
+}
 
 const HOME_SUBTOPICS: Array<{
   label: string;
@@ -760,11 +809,7 @@ export function Navbar({
                   </Link>
                   <AnimatePresence>
                     {hoveredGroup === 'home' && (
-                      <motion.div
-                        key="desktop-menu-home"
-                        {...DROPDOWN_MOTION}
-                        className="absolute left-0 top-full pt-2 w-[320px] z-50"
-                      >
+                      <NavDropdownWrapper menuKey="desktop-menu-home" widthClass="w-[320px]">
                         <div className="rounded-xl border border-[var(--app-border-strong)] bg-[var(--app-surface)] shadow-[0_12px_32px_-8px_rgba(15,23,42,0.14),0_2px_8px_-2px_rgba(15,23,42,0.06)] dark:shadow-[0_16px_40px_-10px_rgba(0,0,0,0.65),0_4px_12px_-4px_rgba(0,0,0,0.4)] overflow-hidden">
                           <div className="border-b border-[var(--app-border)] px-4 py-3 flex items-center justify-between gap-3 bg-[var(--app-surface-2)]">
                             <div className="min-w-0">
@@ -808,7 +853,7 @@ export function Navbar({
                             ))}
                           </div>
                         </div>
-                      </motion.div>
+                      </NavDropdownWrapper>
                     )}
                   </AnimatePresence>
                 </div>
@@ -847,11 +892,7 @@ export function Navbar({
                   </Link>
                   <AnimatePresence>
                     {hoveredGroup === 'governance' && (
-                      <motion.div
-                        key="desktop-menu-governance"
-                        {...DROPDOWN_MOTION}
-                        className="absolute left-0 top-full pt-2 w-[340px] z-50"
-                      >
+                      <NavDropdownWrapper menuKey="desktop-menu-governance" widthClass="w-[340px]">
                         <div className="rounded-xl border border-[var(--app-border-strong)] bg-[var(--app-surface)] shadow-[0_12px_32px_-8px_rgba(15,23,42,0.14),0_2px_8px_-2px_rgba(15,23,42,0.06)] dark:shadow-[0_16px_40px_-10px_rgba(0,0,0,0.65),0_4px_12px_-4px_rgba(0,0,0,0.4)] overflow-hidden">
                           <div className="border-b border-[var(--app-border)] px-4 py-3 flex items-center justify-between gap-3 bg-[var(--app-surface-2)]">
                             <div className="min-w-0">
@@ -920,7 +961,7 @@ export function Navbar({
                             })}
                           </div>
                         </div>
-                      </motion.div>
+                      </NavDropdownWrapper>
                     )}
                   </AnimatePresence>
                 </div>
@@ -957,11 +998,7 @@ export function Navbar({
                   </Link>
                   <AnimatePresence>
                     {hoveredGroup === 'about' && (
-                      <motion.div
-                        key="desktop-menu-about"
-                        {...DROPDOWN_MOTION}
-                        className="absolute left-0 top-full pt-2 w-[320px] z-50"
-                      >
+                      <NavDropdownWrapper menuKey="desktop-menu-about" widthClass="w-[320px]">
                         <div className="rounded-xl border border-[var(--app-border-strong)] bg-[var(--app-surface)] shadow-[0_12px_32px_-8px_rgba(15,23,42,0.14),0_2px_8px_-2px_rgba(15,23,42,0.06)] dark:shadow-[0_16px_40px_-10px_rgba(0,0,0,0.65),0_4px_12px_-4px_rgba(0,0,0,0.4)] overflow-hidden">
                           <div className="border-b border-[var(--app-border)] px-4 py-3 flex items-center justify-between gap-3 bg-[var(--app-surface-2)]">
                             <div className="min-w-0">
@@ -1027,7 +1064,7 @@ export function Navbar({
                             })}
                           </div>
                         </div>
-                      </motion.div>
+                      </NavDropdownWrapper>
                     )}
                   </AnimatePresence>
                 </div>
@@ -1066,11 +1103,7 @@ export function Navbar({
                   </Link>
                   <AnimatePresence>
                     {hoveredGroup === 'administration' && (
-                      <motion.div
-                        key="desktop-menu-administration"
-                        {...DROPDOWN_MOTION}
-                        className="absolute left-0 lg:-left-20 xl:-left-28 top-full pt-2 w-[780px] xl:w-[860px] max-w-[calc(100vw-2rem)] z-50"
-                      >
+                      <NavDropdownWrapper menuKey="desktop-menu-administration" widthClass="w-[780px] xl:w-[860px]">
                         <div className="rounded-xl border border-[var(--app-border-strong)] bg-[var(--app-surface)] shadow-[0_12px_32px_-8px_rgba(15,23,42,0.14),0_2px_8px_-2px_rgba(15,23,42,0.06)] dark:shadow-[0_16px_40px_-10px_rgba(0,0,0,0.65),0_4px_12px_-4px_rgba(0,0,0,0.4)] overflow-hidden">
                           <div className="border-b border-[var(--app-border)] px-5 py-3 flex items-center justify-between gap-4 bg-[var(--app-surface-2)]">
                             <div className="min-w-0">
@@ -1180,7 +1213,7 @@ export function Navbar({
                             </div>
                           </div>
                         </div>
-                      </motion.div>
+                      </NavDropdownWrapper>
                     )}
                   </AnimatePresence>
                 </div>
@@ -1219,11 +1252,7 @@ export function Navbar({
                   </Link>
                   <AnimatePresence>
                     {hoveredGroup === 'academic' && (
-                      <motion.div
-                        key="desktop-menu-academic"
-                        {...DROPDOWN_MOTION}
-                        className="absolute left-0 lg:-left-16 top-full pt-2 w-[540px] max-w-[calc(100vw-2rem)] z-50"
-                      >
+                      <NavDropdownWrapper menuKey="desktop-menu-academic" widthClass="w-[540px]">
                         <div className="rounded-xl border border-[var(--app-border-strong)] bg-[var(--app-surface)] shadow-[0_12px_32px_-8px_rgba(15,23,42,0.14),0_2px_8px_-2px_rgba(15,23,42,0.06)] dark:shadow-[0_16px_40px_-10px_rgba(0,0,0,0.65),0_4px_12px_-4px_rgba(0,0,0,0.4)] overflow-hidden">
                           <div className="border-b border-[var(--app-border)] px-4 py-3 flex items-center justify-between gap-3 bg-[var(--app-surface-2)]">
                             <div className="min-w-0">
@@ -1312,7 +1341,7 @@ export function Navbar({
                             </Link>
                           </div>
                         </div>
-                      </motion.div>
+                      </NavDropdownWrapper>
                     )}
                   </AnimatePresence>
                 </div>
@@ -1351,11 +1380,7 @@ export function Navbar({
                   </Link>
                   <AnimatePresence>
                     {hoveredGroup === 'facilities' && (
-                      <motion.div
-                        key="desktop-menu-facilities"
-                        {...DROPDOWN_MOTION}
-                        className="absolute right-0 top-full pt-2 w-[330px] z-50"
-                      >
+                      <NavDropdownWrapper menuKey="desktop-menu-facilities" widthClass="w-[330px]">
                         <div className="rounded-xl border border-[var(--app-border-strong)] bg-[var(--app-surface)] shadow-[0_12px_32px_-8px_rgba(15,23,42,0.14),0_2px_8px_-2px_rgba(15,23,42,0.06)] dark:shadow-[0_16px_40px_-10px_rgba(0,0,0,0.65),0_4px_12px_-4px_rgba(0,0,0,0.4)] overflow-hidden">
                           <div className="border-b border-[var(--app-border)] px-4 py-3 flex items-center justify-between gap-3 bg-[var(--app-surface-2)]">
                             <div className="min-w-0">
@@ -1421,7 +1446,7 @@ export function Navbar({
                             })}
                           </div>
                         </div>
-                      </motion.div>
+                      </NavDropdownWrapper>
                     )}
                   </AnimatePresence>
                 </div>
@@ -1460,11 +1485,7 @@ export function Navbar({
                   </Link>
                   <AnimatePresence>
                     {hoveredGroup === 'notices' && (
-                      <motion.div
-                        key="desktop-menu-notices"
-                        {...DROPDOWN_MOTION}
-                        className="absolute right-0 top-full pt-2 w-[330px] z-50"
-                      >
+                      <NavDropdownWrapper menuKey="desktop-menu-notices" widthClass="w-[330px]">
                         <div className="rounded-xl border border-[var(--app-border-strong)] bg-[var(--app-surface)] shadow-[0_12px_32px_-8px_rgba(15,23,42,0.14),0_2px_8px_-2px_rgba(15,23,42,0.06)] dark:shadow-[0_16px_40px_-10px_rgba(0,0,0,0.65),0_4px_12px_-4px_rgba(0,0,0,0.4)] overflow-hidden">
                           <div className="border-b border-[var(--app-border)] px-4 py-3 flex items-center justify-between gap-3 bg-[var(--app-surface-2)]">
                             <div className="min-w-0">
@@ -1533,7 +1554,7 @@ export function Navbar({
                             })}
                           </div>
                         </div>
-                      </motion.div>
+                      </NavDropdownWrapper>
                     )}
                   </AnimatePresence>
                 </div>
@@ -1572,11 +1593,7 @@ export function Navbar({
                   </Link>
                   <AnimatePresence>
                     {hoveredGroup === 'admission' && (
-                      <motion.div
-                        key="desktop-menu-admission"
-                        {...DROPDOWN_MOTION}
-                        className="absolute right-0 top-full pt-2 w-[340px] z-50"
-                      >
+                      <NavDropdownWrapper menuKey="desktop-menu-admission" widthClass="w-[340px]">
                         <div className="rounded-xl border border-[var(--app-border-strong)] bg-[var(--app-surface)] shadow-[0_12px_32px_-8px_rgba(15,23,42,0.14),0_2px_8px_-2px_rgba(15,23,42,0.06)] dark:shadow-[0_16px_40px_-10px_rgba(0,0,0,0.65),0_4px_12px_-4px_rgba(0,0,0,0.4)] overflow-hidden">
                           <div className="border-b border-[var(--app-border)] px-4 py-3 flex items-center justify-between gap-3 bg-[var(--app-surface-2)]">
                             <div className="min-w-0">
@@ -1645,7 +1662,7 @@ export function Navbar({
                             })}
                           </div>
                         </div>
-                      </motion.div>
+                      </NavDropdownWrapper>
                     )}
                   </AnimatePresence>
                 </div>
