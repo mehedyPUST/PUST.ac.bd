@@ -24,7 +24,6 @@ import { getAvailableRoleContexts } from '../lib/roleContext';
 import { pustApi } from '../lib/api';
 import { AdminModeSwitch } from './AdminModeSwitch';
 import { PustCrest } from './PustCrest';
-import { ScrollableFilterBar, scrollFilterItemWithNeighbors } from './ScrollableFilterBar';
 import { usePust } from './PustContext';
 import { ThemeSwitcher } from './ThemeSwitcher';
 import { AdminAuditLogPanel } from './portal/AdminAuditLogPanel';
@@ -182,8 +181,6 @@ export function PortalView({
   const shouldReduceMotion = useReducedMotion();
   const workspaceTopRef = useRef<HTMLElement>(null);
   const navRailRef = useRef<HTMLElement>(null);
-  const mobileTabBarRef = useRef<HTMLDivElement>(null);
-  const mobileTabBtnRefs = useRef<Partial<Record<PortalTab, HTMLButtonElement | null>>>({});
   const notificationsRef = useRef<HTMLDivElement>(null);
   const tabButtonRefs = useRef<Partial<Record<PortalTab, HTMLButtonElement | null>>>({});
 
@@ -412,16 +409,9 @@ export function PortalView({
     if (!user) return;
     const id = window.requestAnimationFrame(() => {
       ensureActiveSidebarLinkVisible();
-      const strip = mobileTabBarRef.current;
-      const activeBtn = mobileTabBtnRefs.current[activeTab];
-      if (strip && activeBtn) {
-        scrollFilterItemWithNeighbors(strip, activeBtn, {
-          behavior: shouldReduceMotion ? 'auto' : 'smooth',
-        });
-      }
     });
     return () => window.cancelAnimationFrame(id);
-  }, [user, activeTab, ensureActiveSidebarLinkVisible, shouldReduceMotion]);
+  }, [user, activeTab, ensureActiveSidebarLinkVisible]);
 
   const roleContexts = useMemo(() => (user ? getAvailableRoleContexts(user) : []), [user]);
   const activeRoleKey = user?.activeRoleKey || 'primary';
@@ -853,7 +843,8 @@ export function PortalView({
                 type="button"
                 onClick={() => setMobileMenuOpen(true)}
                 aria-label="Open dashboard navigation menu"
-                className={`lg:hidden h-9 w-9 inline-flex items-center justify-center rounded-xl cursor-pointer shrink-0 ${PORTAL_ROLE.chromeBtn}`}
+                aria-expanded={mobileMenuOpen}
+                className={`lg:hidden h-10 w-10 inline-flex items-center justify-center rounded-xl cursor-pointer shrink-0 ${PORTAL_ROLE.chromeBtn}`}
               >
                 <Menu className="w-4 h-4" />
               </button>
@@ -1004,56 +995,6 @@ export function PortalView({
               </button>
             </div>
           </header>
-
-          {/* Mobile Single-Line Quick Tab Strip (< lg) */}
-          <ScrollableFilterBar
-            as="nav"
-            scrollRef={mobileTabBarRef}
-            variant="tray"
-            aria-label="Quick dashboard modules"
-            className="lg:hidden px-3 py-1.5 border-t border-[var(--color-border-default)] bg-[var(--color-surface-subtle)]/55 w-full"
-            trackClassName="gap-1"
-          >
-            {portalTabs.map((tab) => {
-              const Icon = tab.icon;
-              const isActive = resolvedTab === tab.id;
-              const isLocked = mustChangePassword && tab.id !== 'profile';
-              return (
-                <button
-                  key={tab.id}
-                  ref={(el) => {
-                    mobileTabBtnRefs.current[tab.id] = el;
-                  }}
-                  type="button"
-                  disabled={isLocked}
-                  aria-current={isActive ? 'page' : undefined}
-                  onClick={() => selectTab(tab.id)}
-                  className={`relative inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap shrink-0 transition-colors ${
-                    isLocked
-                      ? `${PORTAL_ROLE.secondary} opacity-45 cursor-not-allowed`
-                      : isActive
-                      ? 'text-[var(--app-accent-text)] cursor-pointer'
-                      : `${PORTAL_ROLE.body} cursor-pointer`
-                  }`}
-                >
-                  {isActive && (
-                    <motion.span
-                      layoutId="portal-mobile-tab-pill"
-                      transition={
-                        shouldReduceMotion
-                          ? { duration: 0 }
-                          : { type: 'spring', stiffness: 450, damping: 35 }
-                      }
-                      aria-hidden="true"
-                      className={`absolute inset-0 rounded-xl ${PORTAL_ROLE.navItemActive} border border-[var(--app-accent-border)] shadow-2xs`}
-                    />
-                  )}
-                  <Icon className="relative z-10 w-3.5 h-3.5 shrink-0" />
-                  <span className="relative z-10">{tab.label}</span>
-                </button>
-              );
-            })}
-          </ScrollableFilterBar>
         </div>
 
         {/* GRID 3 (Desktop Bottom-Left): Sticky Floating Sidebar Cell + Centered Vertical Seam Collapse Handle */}

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, GraduationCap, LayoutGrid, Pencil } from 'lucide-react';
+import { ArrowLeft, ChevronDown, GraduationCap, LayoutGrid, Menu, Pencil, X } from 'lucide-react';
 import { DEPARTMENT_COVER_IMAGES, resolveDepartmentImage } from '../lib/departmentMedia';
 import { DEPARTMENT_NAV_ITEMS, type DepartmentTab } from '../lib/departmentNav';
 import type {
@@ -13,7 +13,6 @@ import type {
 } from '../types/pust';
 import { AdminModeSwitch } from './AdminModeSwitch';
 import { PustCrest } from './PustCrest';
-import { ScrollableFilterBar, scrollFilterItemWithNeighbors } from './ScrollableFilterBar';
 import { ThemeSwitcher } from './ThemeSwitcher';
 
 const FALLBACK_NAVBAR_BACKDROP = '/src/assets/images/pust_campus_hero_1795431408503.jpg';
@@ -65,18 +64,50 @@ export function DepartmentNavbar({
     failedBackdropUrl === primaryBackdropUrl ? FALLBACK_NAVBAR_BACKDROP : primaryBackdropUrl;
 
   const isAdmin = user?.role === 'admin';
-  const navRef = useRef<HTMLDivElement>(null);
-  const activeBtnRef = useRef<HTMLButtonElement | null>(null);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+
+  const activeItemLabel =
+    DEPARTMENT_NAV_ITEMS.find((item) => item.id === activeTab)?.label || 'Overview';
 
   useEffect(() => {
-    const navEl = navRef.current;
-    const btnEl = activeBtnRef.current;
-    if (!navEl || !btnEl || typeof window === 'undefined') return;
-    scrollFilterItemWithNeighbors(navEl, btnEl);
-  }, [activeTab, isPersonPage]);
+    setMobileMenuOpen(false);
+  }, [activeTab, isPersonPage, normalizedCode]);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    function handleOutside(e: MouseEvent | TouchEvent) {
+      if (headerRef.current && !headerRef.current.contains(e.target as Node)) {
+        setMobileMenuOpen(false);
+      }
+    }
+    function handleEsc(e: KeyboardEvent) {
+      if (e.key === 'Escape') setMobileMenuOpen(false);
+    }
+    document.addEventListener('mousedown', handleOutside);
+    document.addEventListener('touchstart', handleOutside, { passive: true });
+    document.addEventListener('keydown', handleEsc);
+    return () => {
+      document.removeEventListener('mousedown', handleOutside);
+      document.removeEventListener('touchstart', handleOutside);
+      document.removeEventListener('keydown', handleEsc);
+    };
+  }, [mobileMenuOpen]);
+
+  function handleTabSelect(tabId: DepartmentTab) {
+    setMobileMenuOpen(false);
+    if (isPersonPage) {
+      onNavigate(`${deptHref}?tab=${tabId}`);
+    } else {
+      onSelectTab(tabId, { scrollToTop: true });
+    }
+  }
 
   return (
-    <header className="sticky top-0 z-40 shadow-[0_2px_14px_-6px_rgba(15,23,42,0.18)] dark:shadow-[0_2px_16px_rgba(0,0,0,0.45)] print:hidden">
+    <header
+      ref={headerRef}
+      className="sticky top-0 z-40 shadow-[0_2px_14px_-6px_rgba(15,23,42,0.18)] dark:shadow-[0_2px_16px_rgba(0,0,0,0.45)] print:hidden"
+    >
       {/* Tier 1: Theme-Native Architectural Crest & Two-Line Departmental Identity Band */}
       <div className="relative overflow-hidden [background:linear-gradient(95deg,var(--app-header-from)_0%,var(--app-header-via)_55%,var(--app-header-to)_100%)] text-white border-b border-[var(--app-header-border)]">
         {/* Softly blurred department architecture backdrop */}
@@ -190,33 +221,23 @@ export function DepartmentNavbar({
         </div>
       </div>
 
-      {/* Tier 2: Crisp Department Section Navigation Strip */}
+      {/* Tier 2: Desktop Inline Section Tabs (md+) & Clean Mobile Section Selector (< md) */}
       <div className="bg-[var(--app-surface)]/95 backdrop-blur-md border-b border-[var(--app-border)]">
         <div className="pust-container flex items-center justify-between gap-3 min-w-0">
-          <ScrollableFilterBar
-            as="nav"
-            scrollRef={navRef}
-            variant="plain"
+          {/* Desktop & Tablet Section Links */}
+          <nav
             aria-label="Department section navigation"
-            className="w-full flex-1 min-w-0"
-            trackClassName="gap-1 sm:gap-2 lg:gap-4"
+            className="hidden md:flex flex-wrap items-center gap-1 lg:gap-3 flex-1 min-w-0"
           >
             {DEPARTMENT_NAV_ITEMS.map((item) => {
               const active = !isPersonPage && activeTab === item.id;
               return (
                 <button
                   key={item.id}
-                  ref={active ? activeBtnRef : undefined}
                   type="button"
                   aria-current={active ? 'page' : undefined}
-                  onClick={() => {
-                    if (isPersonPage) {
-                      onNavigate(`${deptHref}?tab=${item.id}`);
-                    } else {
-                      onSelectTab(item.id, { scrollToTop: true });
-                    }
-                  }}
-                  className={`h-10 sm:h-11 inline-flex items-center px-2 sm:px-2.5 border-y-2 border-t-transparent text-[12.5px] sm:text-[13px] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:text-[var(--app-accent-text)] ${
+                  onClick={() => handleTabSelect(item.id)}
+                  className={`h-11 inline-flex items-center px-2.5 border-y-2 border-t-transparent text-[13px] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:text-[var(--app-accent-text)] ${
                     active
                       ? 'border-b-[var(--app-accent-text)] text-[var(--app-accent-text)] font-semibold'
                       : 'border-b-transparent font-medium text-[var(--app-text-secondary)] hover:text-[var(--app-accent-text)] hover:border-b-[var(--app-accent-border)]'
@@ -226,16 +247,40 @@ export function DepartmentNavbar({
                 </button>
               );
             })}
-          </ScrollableFilterBar>
+          </nav>
 
-          {/* Mobile compact back link to department directory */}
-          <Link
-            href="/academics/departments"
-            className="md:hidden shrink-0 pl-2.5 border-l border-[var(--app-border)] inline-flex items-center gap-1 text-xs font-medium text-[var(--app-text-muted)] hover:text-[var(--app-accent-text)] whitespace-nowrap"
-          >
-            <ArrowLeft className="w-3 h-3 shrink-0" />
-            <span>Depts</span>
-          </Link>
+          {/* Mobile Section Selector Bar (< md) — Zero Horizontal Scrolling */}
+          <div className="md:hidden w-full h-10 flex items-center justify-between gap-2">
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((v) => !v)}
+              aria-expanded={mobileMenuOpen}
+              aria-controls="dept-mobile-section-menu"
+              className="min-h-[36px] inline-flex items-center gap-2 pr-2 py-1 text-xs font-semibold text-[var(--app-text)] hover:text-[var(--app-accent-text)] transition-colors cursor-pointer min-w-0"
+            >
+              {mobileMenuOpen ? (
+                <X className="w-4 h-4 shrink-0 text-[var(--app-accent-text)]" />
+              ) : (
+                <Menu className="w-4 h-4 shrink-0 text-[var(--app-accent-text)]" />
+              )}
+              <span className="truncate">
+                {isPersonPage ? 'Department Sections' : activeItemLabel}
+              </span>
+              <ChevronDown
+                className={`w-3.5 h-3.5 shrink-0 text-[var(--app-text-muted)] transition-transform duration-150 ${
+                  mobileMenuOpen ? 'rotate-180' : ''
+                }`}
+              />
+            </button>
+
+            <Link
+              href="/academics/departments"
+              className="shrink-0 min-h-[36px] pl-2.5 border-l border-[var(--app-border)] inline-flex items-center gap-1 text-xs font-medium text-[var(--app-text-muted)] hover:text-[var(--app-accent-text)] whitespace-nowrap"
+            >
+              <ArrowLeft className="w-3 h-3 shrink-0" />
+              <span>All Depts</span>
+            </Link>
+          </div>
 
           {/* Desktop subtle orientation breadcrumb */}
           <div className="hidden lg:flex items-center gap-2 shrink-0 text-xs text-[var(--app-text-muted)] pl-3 border-l border-[var(--app-border)]">
@@ -256,6 +301,61 @@ export function DepartmentNavbar({
             </Link>
           </div>
         </div>
+
+        {/* Mobile Dropdown Panel */}
+        {mobileMenuOpen && (
+          <nav
+            id="dept-mobile-section-menu"
+            aria-label="Department sections menu"
+            className="md:hidden border-t border-[var(--app-border)] bg-[var(--app-surface)] px-4 py-3 space-y-2 shadow-lg max-h-[70dvh] overflow-y-auto"
+          >
+            <div className="grid grid-cols-1 gap-1">
+              {DEPARTMENT_NAV_ITEMS.map((item) => {
+                const active = !isPersonPage && activeTab === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    aria-current={active ? 'page' : undefined}
+                    onClick={() => handleTabSelect(item.id)}
+                    className={`w-full min-h-[42px] px-3 py-2 rounded-lg text-left text-xs font-semibold flex items-center justify-between transition-colors cursor-pointer ${
+                      active
+                        ? 'bg-[var(--app-accent-dim)] border border-[var(--app-accent-border)] text-[var(--app-accent-text)]'
+                        : 'border border-transparent text-[var(--app-text-secondary)] hover:bg-[var(--app-surface-2)] hover:text-[var(--app-text)]'
+                    }`}
+                  >
+                    <span>{item.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="pt-2 border-t border-[var(--app-border)] flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div className="flex items-center gap-3">
+                <Link
+                  href="/"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="font-medium text-[var(--app-text-secondary)] hover:text-[var(--app-accent-text)] py-1"
+                >
+                  PUST Home
+                </Link>
+                <span aria-hidden="true" className="text-[var(--app-border-strong)]">
+                  ·
+                </span>
+                <Link
+                  href="/academics/departments"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="font-medium text-[var(--app-text-secondary)] hover:text-[var(--app-accent-text)] py-1"
+                >
+                  All Departments
+                </Link>
+              </div>
+              <div className="sm:hidden">
+                <ThemeSwitcher variant="drawer" />
+              </div>
+            </div>
+          </nav>
+        )}
       </div>
     </header>
   );
