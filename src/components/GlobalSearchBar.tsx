@@ -591,7 +591,7 @@ export function GlobalSearchBar({
       ref={containerRef}
       className={
         variant === 'desktop'
-          ? 'relative w-40 md:w-48 lg:w-56 xl:w-64 shrink-0'
+          ? 'relative w-36 md:w-44 lg:w-52 xl:w-64 shrink-0'
           : 'relative w-full'
       }
     >

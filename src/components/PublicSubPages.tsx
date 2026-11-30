@@ -455,7 +455,7 @@ export function PublicSubPages({
 
     return (
       <main className="flex-1 bg-[var(--app-bg)]">
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 space-y-10">
+        <section className="pust-container py-12 lg:py-16 space-y-10">
           <div className="border-b border-[var(--app-border)] pb-6 space-y-4">
             <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--app-accent-text)]">
               About Pabna University of Science &amp; Technology
@@ -530,12 +530,12 @@ export function PublicSubPages({
                         Our Mission
                       </h2>
                       {introLines.map((line, i) => (
-                        <p key={i} className={`text-[15.5px] leading-[1.78] text-[var(--app-text-secondary)] ${visionPart ? '' : 'max-w-[66ch]'}`}>
+                        <p key={i} className="text-[15.5px] leading-[1.78] text-[var(--app-text-secondary)] pust-prose-measure">
                           {line}
                         </p>
                       ))}
                       {bulletLines.length > 0 && (
-                        <ul className={`list-disc pl-5 space-y-2.5 text-[15.5px] leading-[1.75] text-[var(--app-text-secondary)] pt-1 prose-justify ${visionPart ? '' : 'max-w-[66ch]'}`}>
+                        <ul className="list-disc pl-5 space-y-2.5 text-[15.5px] leading-[1.75] text-[var(--app-text-secondary)] pt-1 prose-justify pust-prose-measure">
                           {bulletLines.map((item, i) => (
                             <li key={i}>{item}</li>
                           ))}
@@ -560,7 +560,7 @@ export function PublicSubPages({
           ) : activeSlug === 'our-university' ? (
             <div className="editable-region grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
               <MotionReveal className={profile ? 'lg:col-span-7' : 'lg:col-span-12'}>
-                <p className={`flow-root prose-justify ${profile ? '' : 'max-w-[66ch] '}text-[15.5px] sm:text-base leading-[1.78] text-[var(--app-text-secondary)] whitespace-pre-line first-letter:font-serif first-letter:text-5xl first-letter:font-semibold first-letter:float-left first-letter:mr-3.5 first-letter:leading-[0.86] first-letter:text-[var(--app-accent-text)]`}>
+                <p className="flow-root prose-justify pust-prose-measure text-[15.5px] sm:text-base leading-[1.78] text-[var(--app-text-secondary)] whitespace-pre-line first-letter:font-serif first-letter:text-5xl first-letter:font-semibold first-letter:float-left first-letter:mr-3.5 first-letter:leading-[0.86] first-letter:text-[var(--app-accent-text)]">
                   {activeSection.body}
                 </p>
               </MotionReveal>
@@ -617,7 +617,7 @@ export function PublicSubPages({
           ) : activeSlug === 'history' ? (
             <div className="editable-region grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
               <MotionReveal className="lg:col-span-7">
-                <p className="flow-root prose-justify text-[15.5px] sm:text-base leading-[1.78] text-[var(--app-text-secondary)] whitespace-pre-line first-letter:font-serif first-letter:text-5xl first-letter:font-semibold first-letter:float-left first-letter:mr-3.5 first-letter:leading-[0.86] first-letter:text-[var(--app-accent-text)]">
+                <p className="flow-root prose-justify pust-prose-measure text-[15.5px] sm:text-base leading-[1.78] text-[var(--app-text-secondary)] whitespace-pre-line first-letter:font-serif first-letter:text-5xl first-letter:font-semibold first-letter:float-left first-letter:mr-3.5 first-letter:leading-[0.86] first-letter:text-[var(--app-accent-text)]">
                   {activeSection.body}
                 </p>
               </MotionReveal>
@@ -835,7 +835,7 @@ export function PublicSubPages({
     return (
       <main className="flex-1 bg-[var(--app-bg)]">
         <header className="[background:linear-gradient(120deg,var(--app-header-from)_0%,var(--app-header-via)_65%,var(--app-header-to)_100%)] text-white border-b border-[var(--app-header-border)]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-9 lg:py-12">
+          <div className="pust-container py-9 lg:py-12">
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
               <div className="space-y-3 max-w-3xl">
                 <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-amber-200 font-medium text-left">
@@ -905,7 +905,7 @@ export function PublicSubPages({
         </header>
 
         <div className="bg-[var(--app-surface)] border-b border-[var(--app-border)]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="pust-container">
             <ScrollableFilterBar
               as="nav"
               variant="plain"
@@ -940,7 +940,7 @@ export function PublicSubPages({
           </div>
         </div>
 
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-12 space-y-10">
+        <section className="pust-container py-10 lg:py-12 space-y-10">
 
           <SubPagePanel subKey={activeHeading}>
           {route !== '/academics/departments' &&
@@ -1822,7 +1822,7 @@ export function PublicSubPages({
 
     return (
       <main className="flex-1 bg-[var(--app-bg)]">
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 space-y-10">
+        <section className="pust-container py-12 lg:py-16 space-y-10">
           <div className="border-b border-[var(--app-border)] pb-6 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="font-mono text-xs uppercase tracking-widest text-[var(--app-accent-text)]">
@@ -2323,7 +2323,7 @@ export function PublicSubPages({
     if (!profile) {
       return (
         <main className="flex-1 bg-[var(--app-bg)]">
-          <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+          <section className="pust-container py-12 lg:py-16">
             <div className="rounded-2xl border border-[var(--app-danger-border)] bg-[var(--app-danger-bg)] p-6 space-y-3">
               <h1 className="font-serif text-xl font-medium text-[var(--app-danger-text)]">
                 Campus Facilities Data Unavailable
@@ -2354,7 +2354,7 @@ export function PublicSubPages({
     if (!currentFac) {
       return (
         <main className="flex-1 bg-[var(--app-bg)]">
-          <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 space-y-6">
+          <section className="pust-container py-12 lg:py-16 space-y-6">
             <div className="rounded-2xl border border-[var(--app-border)] bg-[var(--app-surface-2)] p-8 space-y-3">
               <p className="font-mono text-xs uppercase tracking-widest text-[var(--app-accent-text)]">
                 Campus Facilities &amp; Student Services
@@ -2373,7 +2373,7 @@ export function PublicSubPages({
 
     return (
       <main className="flex-1 bg-[var(--app-bg)]">
-        <section className="editable-region max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 space-y-10">
+        <section className="editable-region pust-container py-12 lg:py-16 space-y-10">
           <div className="border-b border-[var(--app-border)] pb-6 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="font-mono text-xs uppercase tracking-widest text-[var(--app-accent-text)]">
@@ -2411,7 +2411,7 @@ export function PublicSubPages({
 
           <SubPagePanel subKey={currentFac.route} className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <MotionReveal className="lg:col-span-6 space-y-6">
-              <p className="text-base leading-relaxed text-[var(--app-text-secondary)]">{currentFac.body}</p>
+              <p className="text-base leading-relaxed text-[var(--app-text-secondary)] pust-prose-measure">{currentFac.body}</p>
 
               <dl className="rounded-2xl border border-[var(--app-border)] card-surface-gradient-alt divide-y divide-[var(--app-border)] text-sm overflow-hidden">
                 <div className="px-4 py-3 flex flex-col sm:flex-row sm:justify-between gap-1 sm:gap-4">
@@ -2504,7 +2504,7 @@ export function PublicSubPages({
 
     return (
       <main className="flex-1 bg-[var(--app-bg)]">
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 space-y-8">
+        <section className="pust-container py-12 lg:py-16 space-y-8">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-6 border-b border-[var(--app-border)]">
             <div>
               <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--app-accent-text)]">
@@ -2751,7 +2751,7 @@ export function PublicSubPages({
 
   return (
     <main className="flex-1 bg-[var(--app-bg)]">
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+      <section className="pust-container py-12 lg:py-16">
         <div className="space-y-5 pb-6 border-b border-[var(--app-border)]">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>

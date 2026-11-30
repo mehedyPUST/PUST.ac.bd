@@ -699,7 +699,7 @@ export function Navbar({
           className="absolute inset-x-0 top-0 bottom-0 lg:bottom-auto lg:h-[64px] xl:h-[68px] bg-[linear-gradient(90deg,var(--app-header-from),var(--app-header-via),var(--app-header-to))] lg:border-b lg:border-[var(--app-header-border)]"
         />
 
-        <div className="relative w-full px-4 sm:px-6 lg:px-8 xl:px-10 flex items-stretch">
+        <div className="relative pust-container flex items-stretch">
           {/* Left Column: Official University Crest */}
           <Link
             href="/"
@@ -708,10 +708,10 @@ export function Navbar({
               setMobileMenuOpen(false);
             }}
             title="Pabna University of Science and Technology"
-            className="relative z-10 my-1.5 lg:my-0 rounded-md lg:rounded-none bg-white p-[2px] lg:p-3 flex items-center justify-center shrink-0 self-center lg:self-stretch"
+            className="relative z-10 my-1.5 lg:my-0 rounded-md lg:rounded-none bg-white p-[2px] lg:p-2.5 xl:p-3 flex items-center justify-center shrink-0 self-center lg:self-stretch"
           >
             <PustCrest size={19} className="lg:hidden" />
-            <PustCrest size={80} className="hidden lg:block xl:hidden" />
+            <PustCrest size={74} className="hidden lg:block xl:hidden" />
             <PustCrest size={84} className="hidden xl:block" />
           </Link>
 
@@ -799,10 +799,10 @@ export function Navbar({
             </div>
 
             {/* Tier 2: Desktop Navigation Links Strip + Portal */}
-            <div className="hidden lg:flex h-10 pl-4 pr-0 lg:pl-5 lg:pr-0 xl:pl-6 xl:pr-0 drawer-surface-gradient items-center justify-between gap-4">
+            <div className="hidden lg:flex h-10 pl-3 pr-0 lg:pl-4 lg:pr-0 xl:pl-6 xl:pr-0 drawer-surface-gradient items-center justify-between gap-2 xl:gap-4 min-w-0">
               <nav
                 aria-label="Primary navigation"
-                className="flex items-center gap-2.5 lg:gap-3 xl:gap-4 2xl:gap-5 text-[clamp(0.8125rem,0.75rem+0.12vw,0.9rem)] font-medium text-[var(--app-text)]"
+                className="flex items-center gap-2 lg:gap-2.5 xl:gap-4 2xl:gap-5 text-[13px] xl:text-[13.5px] 2xl:text-sm font-medium text-[var(--app-text)] min-w-0"
               >
                 {/* Home */}
                 <div
@@ -1724,7 +1724,7 @@ export function Navbar({
                     setHoveredGroup(null);
                     setMobileMenuOpen(false);
                   }}
-                  className="px-4 py-1.5 rounded-lg text-xs font-semibold btn-primary-sheen transition-all whitespace-nowrap shrink-0"
+                  className="px-3 xl:px-4 py-1.5 rounded-lg text-xs font-semibold btn-primary-sheen transition-all whitespace-nowrap shrink-0"
                 >
                   {route === '/dashboard'
                     ? 'Public Website'
@@ -1800,7 +1800,7 @@ export function Navbar({
 
         return (
           <div className="relative z-10 border-t border-amber-300/90 dark:border-amber-700/60 grad-surface-amber backdrop-blur-xs text-amber-950 dark:text-amber-100 shadow-[0_2px_10px_-4px_rgba(180,83,9,0.18)]">
-            <div className="w-full px-3 sm:px-6 lg:px-8 xl:px-10 py-1.5 md:py-2 flex flex-col md:flex-row md:items-center md:justify-between gap-1.5 md:gap-2 text-xs">
+            <div className="pust-container py-1.5 md:py-2 flex flex-col md:flex-row md:items-center md:justify-between gap-1.5 md:gap-2 text-xs">
               <div className="hidden md:flex items-center gap-2 shrink-0">
                 <Pencil className="w-3.5 h-3.5 text-amber-800 dark:text-amber-300 shrink-0" />
                 <span className="font-semibold">Admin Edit Mode Active</span>

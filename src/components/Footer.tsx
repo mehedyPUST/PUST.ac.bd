@@ -72,7 +72,7 @@ export function Footer({ onNavigate }: FooterProps) {
       className="editable-region bg-[linear-gradient(180deg,var(--app-footer-from),var(--app-footer-via),var(--app-footer-to))] text-slate-100 border-t border-[var(--app-footer-border)] print:hidden"
     >
       {/* Minimalistic Mobile App Footer (< md) */}
-      <div className="md:hidden px-4 py-5 space-y-4">
+      <div className="md:hidden pust-container py-5 space-y-4">
         <div className="flex items-center justify-between gap-3">
           <Link
             href="/"
@@ -191,7 +191,7 @@ export function Footer({ onNavigate }: FooterProps) {
       <div className="hidden md:block">
         <MotionReveal
           distance={18}
-          className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-14 grid grid-cols-2 lg:grid-cols-12 gap-8"
+          className="pust-container py-14 grid grid-cols-2 lg:grid-cols-12 gap-8"
         >
           {/* About PUST */}
           <div className="col-span-2 lg:col-span-4 space-y-4">
@@ -363,7 +363,7 @@ export function Footer({ onNavigate }: FooterProps) {
         </MotionReveal>
 
         <div className="border-t border-white/10 bg-[var(--app-footer-bottom)]">
-          <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-4 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-slate-200">
+          <div className="pust-container py-4 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-slate-200">
             <p className="text-center md:text-left">
               {profile ? footerConfig.copyrightText : 'Pabna University of Science and Technology'}
             </p>

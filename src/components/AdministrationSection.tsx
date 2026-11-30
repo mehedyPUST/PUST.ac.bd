@@ -188,7 +188,7 @@ export function AdministrationSection({
 
   if (!profile) {
     return (
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+      <section className="pust-container py-12 lg:py-16">
         <div className="rounded-xl border border-[var(--app-danger-border)] bg-[var(--app-danger-bg)] p-6 space-y-3">
           <h1 className="font-serif text-xl font-medium text-[var(--app-danger-text)]">
             Administration Data Unavailable
@@ -252,7 +252,7 @@ export function AdministrationSection({
   }
 
   return (
-    <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 space-y-8 lg:space-y-10">
+    <section className="pust-container py-12 lg:py-16 space-y-8 lg:space-y-10">
       {/* Horizontal Quick Navigation Strip for Principal Administration Offices */}
       <ScrollableFilterBar
         as="nav"

@@ -223,7 +223,7 @@ export function HomePage({
     <main className="flex-1 bg-[var(--app-bg)]">
       {dataError && (
         <div className="bg-[var(--app-danger-bg)] border-b border-[var(--app-danger-border)] py-3">
-          <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 flex flex-wrap items-center justify-between gap-3 text-sm text-[var(--app-danger-text)]">
+          <div className="pust-container flex flex-wrap items-center justify-between gap-3 text-sm text-[var(--app-danger-text)]">
             <div className="flex items-center gap-2">
               <AlertCircle className="w-4 h-4 text-[var(--app-danger)] shrink-0" />
               <span>{dataError}</span>
@@ -258,13 +258,13 @@ export function HomePage({
       >
         {/* Page-Aligned Full-Width Campus Banner Carousel */}
         <div
-          className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 pt-5 sm:pt-7"
+          className="pust-container pt-5 sm:pt-7"
           onMouseEnter={() => setBannerPaused(true)}
           onMouseLeave={() => setBannerPaused(false)}
           onFocusCapture={() => setBannerPaused(true)}
           onBlurCapture={() => setBannerPaused(false)}
         >
-          <div className="group relative w-full h-[240px] sm:h-[340px] md:h-[420px] lg:h-[500px] xl:h-[540px] 2xl:h-[580px] overflow-hidden rounded-2xl border border-[var(--app-border)] bg-slate-900 shadow-[var(--app-shadow-lg)]">
+          <div className="group relative w-full h-[220px] sm:h-[320px] md:h-[400px] lg:h-[480px] xl:h-[520px] 2xl:h-[540px] overflow-hidden rounded-2xl border border-[var(--app-border)] bg-slate-900 shadow-[var(--app-shadow-lg)]">
             {loadingData && !currentSlide ? (
               <div className="w-full h-full bg-[var(--app-surface-2)]" />
             ) : currentSlide ? (
@@ -397,7 +397,7 @@ export function HomePage({
         </div>
 
         {/* University Headline, CTAs & Operational Utility Ribbon */}
-        <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 pt-8 pb-12 sm:pt-11 sm:pb-14">
+        <div className="pust-container pt-8 pb-12 sm:pt-11 sm:pb-14">
           <div className="space-y-6 text-center max-w-5xl mx-auto">
             {loadingData && !profile ? (
               <HeroSummarySkeleton />
@@ -524,7 +524,7 @@ export function HomePage({
         id="vc-message"
         className="bg-[var(--app-surface)] border-b border-[var(--app-border)] py-14 lg:py-16 scroll-mt-28"
       >
-        <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 space-y-6">
+        <div className="pust-container space-y-6">
           {/* Unified Card: VC Portrait, Credentials & Welcome Message */}
           {loadingData && vcProfiles.length === 0 ? (
             <HeroSummarySkeleton />
@@ -624,7 +624,7 @@ export function HomePage({
                     </header>
 
                     {vcBodyParagraphs.length > 0 ? (
-                      <div className="space-y-4 flow-root prose-justify text-fluid-body text-[var(--app-text-secondary)] leading-[1.82]">
+                      <div className="space-y-4 flow-root prose-justify pust-prose-measure text-fluid-body text-[var(--app-text-secondary)] leading-[1.82]">
                         {vcBodyParagraphs.map((paragraph, idx) => (
                           <p
                             key={idx}
@@ -815,7 +815,7 @@ export function HomePage({
               </div>
               <div className="space-y-3 pt-4 border-t border-[var(--app-border)]">
                 {ourUniversity ? (
-                  <p className="text-fluid-body text-[var(--app-text-secondary)] line-clamp-3 prose-justify">
+                  <p className="text-fluid-body text-[var(--app-text-secondary)] line-clamp-3 prose-justify pust-prose-measure">
                     {ourUniversity.body}
                   </p>
                 ) : loadingData ? (
@@ -826,7 +826,7 @@ export function HomePage({
                   </p>
                 )}
                 {missionVision && (
-                  <p className="text-xs sm:text-[13px] text-[var(--app-text-muted)] leading-relaxed line-clamp-2 pt-3 border-t border-[var(--app-border)] text-left">
+                  <p className="text-xs sm:text-[13px] text-[var(--app-text-muted)] leading-relaxed line-clamp-2 pt-3 border-t border-[var(--app-border)] text-left pust-prose-measure">
                     {missionVision.body.replace(/^Our Mission\s*\n/i, '')}
                   </p>
                 )}
@@ -839,7 +839,7 @@ export function HomePage({
       {/* 3. Notice Board & Institutional Directory (2-Column Editorial Split on Desktop) */}
       <section
         id="notice-board"
-        className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 py-14 lg:py-16 scroll-mt-28"
+        className="pust-container py-14 lg:py-16 scroll-mt-28"
       >
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           <div className="lg:col-span-8 editable-region space-y-5 min-w-0">
@@ -1076,7 +1076,7 @@ export function HomePage({
         id="recent-publications"
         className="bg-[var(--app-surface)] border-t border-b border-[var(--app-border)] py-14 lg:py-16 scroll-mt-28"
       >
-        <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+        <div className="pust-container grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           <div className="lg:col-span-8 editable-region space-y-6 min-w-0">
             <MotionReveal>
               <div className="space-y-4">
@@ -1295,7 +1295,7 @@ export function HomePage({
         id="news-events"
         className="bg-transparent py-14 lg:py-16 scroll-mt-28"
       >
-        <div className="editable-region w-full px-4 sm:px-6 lg:px-8 xl:px-10 space-y-6">
+        <div className="editable-region pust-container space-y-6">
           <MotionReveal>
             <div className="space-y-6">
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-[var(--app-border)]">

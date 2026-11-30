@@ -24,7 +24,7 @@ export function Breadcrumb() {
 
   return (
     <div className="bg-[var(--app-surface-2)] border-b border-[var(--app-border)] print:hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-4">
+      <div className="pust-container py-2.5 flex items-center justify-between gap-4">
         <nav aria-label="Breadcrumb" className="min-w-0 flex-1">
           <ol className="flex flex-nowrap sm:flex-wrap items-center gap-1.5 text-xs text-[var(--app-text-muted)] overflow-x-auto no-scrollbar">
             {crumbs.map((crumb, index) => {

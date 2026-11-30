@@ -130,7 +130,7 @@ export function CampusMapSection() {
   if (loadingData && !profile) {
     return (
       <section id="campus-map" className="bg-[var(--app-bg)] border-t border-[var(--app-border)] py-14 lg:py-16">
-        <PageHeaderAndSectionSkeleton fullWidth />
+        <PageHeaderAndSectionSkeleton />
       </section>
     );
   }
@@ -138,7 +138,7 @@ export function CampusMapSection() {
   if (!profile) {
     return (
       <section id="campus-map" className="bg-[var(--app-bg)] border-t border-[var(--app-border)] py-14 lg:py-16">
-        <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10">
+        <div className="pust-container">
           <div className="rounded-2xl border border-[var(--app-danger-border)] bg-[var(--app-danger-bg)] p-6 flex flex-wrap items-center justify-between gap-4">
             <p className="text-sm text-[var(--app-danger-text)]">
               {dataError || 'Campus map directory is unavailable.'}
@@ -159,7 +159,7 @@ export function CampusMapSection() {
   if (!activeBuilding) {
     return (
       <section id="campus-map" className="bg-[var(--app-bg)] border-t border-[var(--app-border)] py-14 lg:py-16">
-        <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10">
+        <div className="pust-container">
           <div className="rounded-2xl border border-[var(--app-border)] card-surface-gradient p-8 flex flex-wrap items-center justify-between gap-4">
             <div className="space-y-1">
               <p className="font-mono text-xs uppercase tracking-widest text-[var(--app-accent-text)]">
@@ -210,7 +210,7 @@ export function CampusMapSection() {
       aria-labelledby="campus-map-heading"
       className="editable-region bg-[var(--app-bg)] border-t border-[var(--app-border)] py-14 lg:py-16 scroll-mt-36"
     >
-      <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 space-y-6">
+      <div className="pust-container space-y-6">
         <MotionReveal>
           <div className="space-y-6">
             {/* Section Header */}

@@ -232,8 +232,8 @@ export function PortalAuthGateway({
     : null;
 
   return (
-    <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 lg:py-12">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+    <section className="pust-container py-8 sm:py-10 lg:py-12">
+      <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
         {/* Left Institutional Context Column (Brand Hero Card) */}
         <div
           className={`lg:col-span-5 rounded-2xl p-7 sm:p-8 flex flex-col justify-between gap-6 ${PORTAL_ROLE.heroCard}`}

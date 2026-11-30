@@ -84,7 +84,7 @@ export function GovernanceSection({ route }: GovernanceSectionProps) {
 
   if (!profile) {
     return (
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+      <section className="pust-container py-12 lg:py-16">
         <div className="rounded-2xl border border-[var(--app-danger-border)] bg-[var(--app-danger-bg)] p-6 space-y-3">
           <h1 className="font-serif text-xl font-medium text-[var(--app-danger-text)]">
             Statutory Governance Data Unavailable
@@ -114,7 +114,7 @@ export function GovernanceSection({ route }: GovernanceSectionProps) {
     GOVERNANCE_TABS.find((t) => t.route === activeRoute) || GOVERNANCE_TABS[0];
 
   return (
-    <section className="editable-region max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 space-y-10">
+    <section className="editable-region pust-container py-12 lg:py-16 space-y-10">
       {/* Header + Sub-Navigation Bar */}
       <div className="border-b border-[var(--app-border)] pb-6 space-y-4">
         <div className="space-y-2.5">
@@ -133,7 +133,7 @@ export function GovernanceSection({ route }: GovernanceSectionProps) {
               ? 'University Governance & Statutory Framework'
               : activeTab.heading}
           </h1>
-          <p className="text-fluid-lead text-[var(--app-text-secondary)] leading-[1.72] w-full">
+          <p className="text-fluid-lead text-[var(--app-text-secondary)] leading-[1.72] pust-prose-measure">
             {activeTab.subtitle}
           </p>
         </div>
@@ -172,7 +172,7 @@ export function GovernanceSection({ route }: GovernanceSectionProps) {
                 <h2 className="font-serif text-2xl font-semibold text-[var(--app-text)]">
                   Statutory Mandate Under the PUST Act (Act No. 43 of 2001)
                 </h2>
-                <p className="text-[15.5px] leading-[1.78] text-[var(--app-text-secondary)]">
+                <p className="text-[15.5px] leading-[1.78] text-[var(--app-text-secondary)] pust-prose-measure">
                   {governanceContent.actIntro}
                 </p>
                 <div className="rounded-2xl divide-y divide-[var(--app-border)] border border-[var(--app-border)] card-surface-gradient overflow-hidden">
@@ -340,7 +340,7 @@ export function GovernanceSection({ route }: GovernanceSectionProps) {
                 <h2 className="font-serif text-2xl font-semibold text-[var(--app-text)]">
                   Mandate &amp; Jurisdiction of the Academic Council
                 </h2>
-                <p className="text-[15.5px] leading-[1.78] text-[var(--app-text-secondary)]">
+                <p className="text-[15.5px] leading-[1.78] text-[var(--app-text-secondary)] pust-prose-measure">
                   {governanceContent.academicCouncilIntro}
                 </p>
               </MotionReveal>
@@ -391,7 +391,7 @@ export function GovernanceSection({ route }: GovernanceSectionProps) {
               <h2 className="font-serif text-2xl font-semibold text-[var(--app-text)]">
                 Financial Stewardship &amp; Audit Oversight
               </h2>
-              <p className="text-[15.5px] leading-[1.78] text-[var(--app-text-secondary)]">
+              <p className="text-[15.5px] leading-[1.78] text-[var(--app-text-secondary)] pust-prose-measure">
                 {governanceContent.financeCommitteeIntro}
               </p>
               <div className="rounded-2xl divide-y divide-[var(--app-border)] border border-[var(--app-border)] card-surface-gradient overflow-hidden">
@@ -430,7 +430,7 @@ export function GovernanceSection({ route }: GovernanceSectionProps) {
                 <h2 className="font-serif text-2xl font-semibold text-[var(--app-text)]">
                   Unified 4.00 Grading Scale &amp; Credit Rules
                 </h2>
-                <p className="text-[15px] text-[var(--app-text-secondary)] leading-relaxed">
+                <p className="text-[15px] text-[var(--app-text-secondary)] leading-relaxed pust-prose-measure">
                   {governanceContent.ordinanceIntro}
                 </p>
 

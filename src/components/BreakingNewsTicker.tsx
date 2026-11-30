@@ -42,7 +42,7 @@ export function BreakingNewsTicker({
         aria-label="Latest university news and notices"
         className="border-b border-[var(--app-border)] bg-[var(--app-surface)] print:hidden"
       >
-        <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10 h-10 flex items-center gap-3">
+        <div className="pust-container h-10 flex items-center gap-3">
           <div className="h-4 w-16 rounded bg-[var(--app-surface-2)]" />
           <div className="h-3.5 flex-1 max-w-md rounded bg-[var(--app-surface-2)]" />
         </div>
@@ -121,7 +121,7 @@ export function BreakingNewsTicker({
       data-breaking-ticker="true"
       className="border-b border-[var(--app-border)] bg-[var(--app-surface)] print:hidden"
     >
-      <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-10">
+      <div className="pust-container">
         <div className="flex items-center h-10">
           {/* Editorial Bulletin Marker */}
           <div

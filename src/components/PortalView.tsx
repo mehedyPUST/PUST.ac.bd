@@ -549,8 +549,10 @@ export function PortalView({
             onNavigateVerify={() => navigateTo('/verify')}
             onBackToSite={onBackToSite}
           />
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <StudentDashboardSection onFocusSignIn={focusSignInGateway} />
+          <div className="pust-container">
+            <div className="max-w-5xl mx-auto">
+              <StudentDashboardSection onFocusSignIn={focusSignInGateway} />
+            </div>
           </div>
         </div>
       </section>
@@ -801,7 +803,7 @@ export function PortalView({
       className={`portal-shell flex-1 w-full transition-colors ${PORTAL_ROLE.canvas}`}
     >
       <div
-        className={`min-h-dvh w-full p-0 lg:px-3 lg:pb-3 lg:pt-0 flex flex-col lg:grid lg:grid-rows-[84px_minmax(0,1fr)] lg:gap-x-3 lg:gap-y-0 transition-[grid-template-columns] duration-200 ease-out ${
+        className={`pust-portal-container min-h-dvh p-0 lg:px-3 lg:pb-3 lg:pt-0 flex flex-col lg:grid lg:grid-rows-[84px_minmax(0,1fr)] lg:gap-x-3 lg:gap-y-0 transition-[grid-template-columns] duration-200 ease-out ${
           sidebarCollapsed
             ? 'lg:grid-cols-[76px_minmax(0,1fr)]'
             : 'lg:grid-cols-[252px_minmax(0,1fr)]'

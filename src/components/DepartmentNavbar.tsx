@@ -60,7 +60,7 @@ export function DepartmentNavbar({
 
   return (
     <header className="sticky top-0 z-40 bg-[var(--app-surface)]/95 backdrop-blur-md border-b border-[var(--app-border)] shadow-[0_2px_12px_-6px_rgba(24,24,27,0.08)]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="pust-container">
         <div className="flex items-center justify-between gap-3 py-2.5 border-b border-[var(--app-border)]">
           <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
             <Link

@@ -6,7 +6,7 @@ export default function DepartmentDetailLoading() {
       <section
         aria-busy="true"
         aria-live="polite"
-        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14 space-y-10"
+        className="pust-container py-10 lg:py-14 space-y-10"
       >
         <div className="rounded-2xl border border-[var(--app-accent-border)] bg-[var(--app-surface-2)] px-6 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs">
           <div className="flex items-center gap-3.5">

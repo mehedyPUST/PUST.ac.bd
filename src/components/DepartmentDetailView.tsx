@@ -445,7 +445,7 @@ export function DepartmentDetailView({
   if (!department) {
     return (
       <main className="flex-1 bg-[var(--app-bg)]">
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 text-center space-y-4">
+        <section className="pust-container py-12 lg:py-16 text-center space-y-4">
           <h1 className="font-serif text-3xl font-medium text-[var(--app-text)]">Department Not Found</h1>
           <p className="text-sm text-[var(--app-text-muted)]">
             The requested department record ({normalizedCode}) is unavailable.
@@ -553,7 +553,7 @@ export function DepartmentDetailView({
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-[var(--app-header-from)]/80 to-[var(--app-header-from)]/65" />
             </div>
 
-            <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 lg:py-14 space-y-6">
+            <div className="relative pust-container py-8 sm:py-12 lg:py-14 space-y-6">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <p className="font-mono text-xs uppercase tracking-[0.16em] text-amber-200 font-semibold">
                   {department.faculty}
@@ -629,7 +629,7 @@ export function DepartmentDetailView({
 
           {/* 2. Full-Width 4-Column Departmental Key Fact Ribbon */}
           <div className="bg-[var(--app-surface)] border-b border-[var(--app-border)]">
-            <dl className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[var(--app-border)]">
+            <dl className="pust-container grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[var(--app-border)]">
               <div className="py-4 pr-4 sm:px-5 first:sm:pl-0">
                 <dt className="font-mono text-[11px] uppercase tracking-wider text-[var(--app-text-faint)]">
                   Established
@@ -686,7 +686,7 @@ export function DepartmentDetailView({
       ) : (
         /* Compact Departmental Sub-Page Masthead for Dedicated Navbar Views */
         <header className="relative [background:linear-gradient(120deg,var(--app-header-from)_0%,var(--app-header-via)_65%,var(--app-header-to)_100%)] text-white border-b border-[var(--app-header-border)]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div className="pust-container py-6 sm:py-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div className="space-y-1.5 min-w-0">
               <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-amber-200 font-semibold">
                 Department of {department.name}
@@ -729,7 +729,7 @@ export function DepartmentDetailView({
       )}
 
       {/* 3. Active Departmental Sub-Page Stage */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-12">
+      <section className="pust-container py-10 lg:py-12">
         <SubPagePanel subKey={activeTab} className="space-y-12">
           {activeTab === 'overview' && (
             <>
@@ -870,7 +870,7 @@ export function DepartmentDetailView({
                         {chairmanMessageParagraphs.map((para, idx) => (
                           <p
                             key={idx}
-                            className={`text-sm sm:text-[15px] leading-[1.76] prose-justify ${
+                            className={`text-sm sm:text-[15px] leading-[1.76] prose-justify pust-prose-measure ${
                               idx === chairmanMessageParagraphs.length - 1
                                 ? 'font-serif italic font-medium text-[var(--app-accent-text)] pt-1'
                                 : 'text-[var(--app-text-secondary)]'
@@ -947,7 +947,7 @@ export function DepartmentDetailView({
                       </div>
                     </div>
 
-                    <p className="flow-root prose-justify text-[15px] leading-[1.78] text-[var(--app-text-secondary)] first-letter:font-serif first-letter:text-5xl first-letter:font-semibold first-letter:float-left first-letter:mr-3 first-letter:leading-[0.86] first-letter:text-[var(--app-accent-text)]">
+                    <p className="flow-root prose-justify pust-prose-measure text-[15px] leading-[1.78] text-[var(--app-text-secondary)] first-letter:font-serif first-letter:text-5xl first-letter:font-semibold first-letter:float-left first-letter:mr-3 first-letter:leading-[0.86] first-letter:text-[var(--app-accent-text)]">
                       {department.summary} Operating within the {department.faculty} at Pabna
                       University of Science and Technology, the department integrates structured
                       classroom instruction, laboratory experimentation, and supervised thesis
