@@ -16,7 +16,7 @@ export const APP_THEMES: ReadonlyArray<{
   {
     id: 'standard',
     label: 'Standard',
-    description: 'Deep campus green, white, charcoal & slate',
+    description: 'Vibrant emerald, crisp white, slate & mint canvas',
   },
   {
     id: 'dark',
@@ -35,7 +35,7 @@ export function parseAppTheme(value: unknown): AppTheme {
 export function getThemeMetaColor(theme: AppTheme): string {
   if (theme === 'basic') return '#6E1118';
   if (theme === 'dark') return '#070A0F';
-  return '#004B36';
+  return '#059669';
 }
 
 export function applyAppTheme(theme: AppTheme): void {

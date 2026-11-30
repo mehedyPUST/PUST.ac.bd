@@ -102,6 +102,35 @@ const WORKFLOW_GROUP_TABS = new Set<PortalTab>([
   'workflow',
 ]);
 
+const TAB_ICON_CHIP: Record<PortalTab, string> = {
+  overview:
+    'bg-[var(--app-chip-emerald-bg)] border-[var(--app-chip-emerald-border)] text-[var(--app-chip-emerald-fg)]',
+  'student-dashboard':
+    'bg-[var(--app-chip-emerald-bg)] border-[var(--app-chip-emerald-border)] text-[var(--app-chip-emerald-fg)]',
+  exams:
+    'bg-[var(--app-chip-gold-bg)] border-[var(--app-chip-gold-border)] text-[var(--app-chip-gold-fg)]',
+  library:
+    'bg-[var(--app-chip-violet-bg)] border-[var(--app-chip-violet-border)] text-[var(--app-chip-violet-fg)]',
+  halls:
+    'bg-[var(--app-chip-teal-bg)] border-[var(--app-chip-teal-border)] text-[var(--app-chip-teal-fg)]',
+  certificates:
+    'bg-[var(--app-chip-emerald-bg)] border-[var(--app-chip-emerald-border)] text-[var(--app-chip-emerald-fg)]',
+  students:
+    'bg-[var(--app-chip-cerulean-bg)] border-[var(--app-chip-cerulean-border)] text-[var(--app-chip-cerulean-fg)]',
+  approvals:
+    'bg-[var(--app-chip-gold-bg)] border-[var(--app-chip-gold-border)] text-[var(--app-chip-gold-fg)]',
+  workflow:
+    'bg-[var(--app-chip-teal-bg)] border-[var(--app-chip-teal-border)] text-[var(--app-chip-teal-fg)]',
+  profile:
+    'bg-[var(--app-chip-violet-bg)] border-[var(--app-chip-violet-border)] text-[var(--app-chip-violet-fg)]',
+  users:
+    'bg-[var(--app-chip-cerulean-bg)] border-[var(--app-chip-cerulean-border)] text-[var(--app-chip-cerulean-fg)]',
+  governance:
+    'bg-[var(--app-chip-gold-bg)] border-[var(--app-chip-gold-border)] text-[var(--app-chip-gold-fg)]',
+  audit:
+    'bg-[var(--app-chip-red-bg)] border-[var(--app-chip-red-border)] text-[var(--app-chip-red-fg)]',
+};
+
 function getInitials(name: string): string {
   const parts = name
     .replace(/^(Prof\.|Dr\.|Md\.|Mr\.|Ms\.)\s+/i, '')
@@ -617,11 +646,15 @@ export function PortalView({
                   : `${PORTAL_ROLE.navItem} border border-transparent font-medium cursor-pointer`
               }`}
             >
-              <Icon
-                className={`w-4 h-4 shrink-0 ${
-                  isActive ? 'text-[var(--app-accent-text)]' : PORTAL_ROLE.secondary
+              <span
+                className={`w-6 h-6 rounded-md border flex items-center justify-center shrink-0 transition-colors ${
+                  isActive
+                    ? 'bg-[var(--app-accent)] border-[var(--app-accent)] text-[var(--app-accent-ink)]'
+                    : TAB_ICON_CHIP[tab.id]
                 }`}
-              />
+              >
+                <Icon className="w-3.5 h-3.5 shrink-0" />
+              </span>
               {!collapsed && (
                 <motion.span
                   initial={{ opacity: 0, x: -6 }}
