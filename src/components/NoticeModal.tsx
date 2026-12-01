@@ -1,10 +1,11 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
 import {
   Bookmark,
   Check,
+  Copy,
   ExternalLink,
   FileDown,
   FileText,
@@ -44,21 +45,35 @@ export function NoticeModal({
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState<string | null>(null);
+  const [copiedRef, setCopiedRef] = useState(false);
+
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const returnFocusRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     setShowInlinePdf(false);
     setConfirmDelete(false);
     setDeleting(false);
     setDeleteError(null);
+    setCopiedRef(false);
   }, [notice?.id]);
 
   useEffect(() => {
     if (!notice) return;
+    returnFocusRef.current =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const frame = window.requestAnimationFrame(() => {
+      closeButtonRef.current?.focus();
+    });
     function onKeyDown(e: KeyboardEvent) {
       if (e.key === 'Escape' && !deleting) onClose();
     }
     document.addEventListener('keydown', onKeyDown);
-    return () => document.removeEventListener('keydown', onKeyDown);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      document.removeEventListener('keydown', onKeyDown);
+      returnFocusRef.current?.focus();
+    };
   }, [notice, deleting, onClose]);
 
   if (!notice) return null;
@@ -116,6 +131,7 @@ export function NoticeModal({
             </h3>
           </div>
           <button
+            ref={closeButtonRef}
             type="button"
             disabled={deleting}
             onClick={onClose}
@@ -138,20 +154,51 @@ export function NoticeModal({
               </span>
               Unit: <span className="font-mono">{notice.departmentCode}</span>
             </div>
-            <button
-              type="button"
-              onClick={() => window.print()}
-              className="min-h-[44px] sm:min-h-[36px] inline-flex items-center gap-1.5 px-3 sm:px-2.5 rounded-lg text-xs font-medium text-[var(--app-accent-text)] hover:bg-[var(--app-surface-2)] cursor-pointer transition-colors"
-            >
-              <Printer className="w-3.5 h-3.5" />
-              Print Circular
-            </button>
+            <div className="flex flex-wrap items-center gap-1 print:hidden">
+              <button
+                type="button"
+                onClick={async () => {
+                  try {
+                    await navigator.clipboard.writeText(notice.referenceNo);
+                    setCopiedRef(true);
+                    window.setTimeout(() => setCopiedRef(false), 2000);
+                  } catch {
+                    // Clipboard unavailable
+                  }
+                }}
+                className="min-h-[44px] sm:min-h-[36px] inline-flex items-center gap-1.5 px-3 sm:px-2.5 rounded-lg text-xs font-medium text-[var(--app-text-secondary)] hover:text-[var(--app-accent-text)] hover:bg-[var(--app-surface-2)] cursor-pointer transition-colors"
+              >
+                {copiedRef ? (
+                  <>
+                    <Check className="w-3.5 h-3.5 text-[var(--app-accent-text)]" />
+                    Copied Memo
+                  </>
+                ) : (
+                  <>
+                    <Copy className="w-3.5 h-3.5" />
+                    Copy Memo
+                  </>
+                )}
+              </button>
+              <button
+                type="button"
+                onClick={() => window.print()}
+                className="min-h-[44px] sm:min-h-[36px] inline-flex items-center gap-1.5 px-3 sm:px-2.5 rounded-lg text-xs font-medium text-[var(--app-accent-text)] hover:bg-[var(--app-surface-2)] cursor-pointer transition-colors"
+              >
+                <Printer className="w-3.5 h-3.5" />
+                Print Circular
+              </button>
+            </div>
           </div>
 
-          <p className="text-[15px] font-medium text-[var(--app-text)] leading-relaxed">
+          <span className="sr-only" aria-live="polite">
+            {copiedRef ? `Copied memo reference ${notice.referenceNo}` : ''}
+          </span>
+
+          <p className="text-[15px] font-medium text-[var(--app-text)] leading-relaxed pust-prose-measure">
             {notice.summary}
           </p>
-          <p className="text-[15px] text-[var(--app-text-secondary)] leading-relaxed whitespace-pre-line">
+          <p className="text-[15px] text-[var(--app-text-secondary)] leading-relaxed whitespace-pre-line pust-prose-measure">
             {notice.body}
           </p>
 

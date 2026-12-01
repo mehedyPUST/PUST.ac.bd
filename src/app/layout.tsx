@@ -51,7 +51,10 @@ const APP_ORIGIN = (() => {
 
 export const metadata: Metadata = {
   metadataBase: APP_ORIGIN,
-  title: 'Pabna University of Science and Technology (PUST)',
+  title: {
+    default: 'Pabna University of Science and Technology (PUST)',
+    template: '%s · PUST',
+  },
   description:
     'Modern academic and institutional portal for Pabna University of Science and Technology (PUST), Rajapur, Pabna, featuring 5 faculties, 21 departments, notices, research showcase, admissions, and JWT cookie-based portal.',
   keywords: [

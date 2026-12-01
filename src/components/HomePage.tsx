@@ -119,6 +119,9 @@ export function HomePage({
   const prevSlideIdxRef = useRef(activeSlideIdx);
   const bannerSwipeRef = useRef<{ x: number; y: number } | null>(null);
   const lightboxSwipeRef = useRef<{ x: number; y: number } | null>(null);
+  const mediaCloseRef = useRef<HTMLButtonElement>(null);
+  const lightboxCloseRef = useRef<HTMLButtonElement>(null);
+  const modalReturnFocusRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     setActiveSlideIdx((prev) => (prev >= slides.length ? 0 : prev));
@@ -155,6 +158,15 @@ export function HomePage({
 
   useEffect(() => {
     if (!activeMedia && !fullViewSlide) return;
+    modalReturnFocusRef.current =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const frame = window.requestAnimationFrame(() => {
+      if (fullViewSlide) {
+        lightboxCloseRef.current?.focus();
+      } else if (activeMedia) {
+        mediaCloseRef.current?.focus();
+      }
+    });
     function onKeyDown(e: KeyboardEvent) {
       if (e.key === 'Escape') {
         if (fullViewSlide) setFullViewSlide(null);
@@ -178,7 +190,11 @@ export function HomePage({
       }
     }
     document.addEventListener('keydown', onKeyDown);
-    return () => document.removeEventListener('keydown', onKeyDown);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      document.removeEventListener('keydown', onKeyDown);
+      modalReturnFocusRef.current?.focus();
+    };
   }, [activeMedia, fullViewSlide, slides]);
 
   const filteredNotices =
@@ -951,6 +967,9 @@ export function HomePage({
                     );
                   })}
                 </ScrollableFilterBar>
+                <span className="sr-only" aria-live="polite">
+                  Showing {featuredNotices.length} circular{featuredNotices.length === 1 ? '' : 's'} for category {noticeCategory}.
+                </span>
               </div>
             </MotionReveal>
 
@@ -1186,6 +1205,9 @@ export function HomePage({
                     );
                   })}
                 </ScrollableFilterBar>
+                <span className="sr-only" aria-live="polite">
+                  Showing {visiblePublications.length} publication{visiblePublications.length === 1 ? '' : 's'} for {pubDeptFilter === 'ALL' ? 'all departments' : pubDeptFilter}.
+                </span>
               </div>
             </MotionReveal>
 
@@ -1405,6 +1427,9 @@ export function HomePage({
                   );
                 })}
               </ScrollableFilterBar>
+              <span className="sr-only" aria-live="polite">
+                Showing {Math.min(4, visibleEvents.length)} event{visibleEvents.length === 1 ? '' : 's'} under {eventCategory}.
+              </span>
             </div>
           </MotionReveal>
 
@@ -1620,6 +1645,7 @@ export function HomePage({
                     </h3>
                   </div>
                   <button
+                    ref={mediaCloseRef}
                     type="button"
                     onClick={() => setActiveMedia(null)}
                     aria-label="Close media modal"
@@ -1688,6 +1714,7 @@ export function HomePage({
                 onClick={(e) => e.stopPropagation()}
               >
                 <button
+                  ref={lightboxCloseRef}
                   type="button"
                   onClick={() => setFullViewSlide(null)}
                   aria-label="Close full image view"

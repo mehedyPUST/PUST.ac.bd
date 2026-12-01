@@ -188,6 +188,57 @@ const bookmarkSchema = z.object({
   subtitle: z.string().trim().min(1).max(180),
 });
 
+const AUTH_FAIL_WINDOW_MS = 5 * 60 * 1000;
+const AUTH_FAIL_MAX_ATTEMPTS = 25;
+const authFailureBuckets = new Map<string, number[]>();
+
+function getAuthRateLimitKey(req: Request, bucket: string): string {
+  const forwarded = req.headers['x-forwarded-for'];
+  const clientIp =
+    (typeof forwarded === 'string' ? forwarded.split(',')[0].trim() : '') ||
+    req.ip ||
+    'local';
+  return `${bucket}:${clientIp}`;
+}
+
+function isAuthRateLimited(req: Request, bucket: string): number {
+  const now = Date.now();
+  const key = getAuthRateLimitKey(req, bucket);
+  const recent = (authFailureBuckets.get(key) || []).filter(
+    (ts) => now - ts < AUTH_FAIL_WINDOW_MS
+  );
+  if (recent.length === 0) {
+    authFailureBuckets.delete(key);
+    return 0;
+  }
+  authFailureBuckets.set(key, recent);
+  if (recent.length >= AUTH_FAIL_MAX_ATTEMPTS) {
+    return Math.max(1, Math.ceil((AUTH_FAIL_WINDOW_MS - (now - recent[0])) / 1000));
+  }
+  return 0;
+}
+
+function recordAuthFailure(req: Request, bucket: string): void {
+  const now = Date.now();
+  const key = getAuthRateLimitKey(req, bucket);
+  const recent = (authFailureBuckets.get(key) || []).filter(
+    (ts) => now - ts < AUTH_FAIL_WINDOW_MS
+  );
+  recent.push(now);
+  authFailureBuckets.set(key, recent);
+  if (authFailureBuckets.size > 500) {
+    for (const [k, list] of authFailureBuckets.entries()) {
+      if (list.every((ts) => now - ts >= AUTH_FAIL_WINDOW_MS)) {
+        authFailureBuckets.delete(k);
+      }
+    }
+  }
+}
+
+function clearAuthFailures(req: Request, bucket: string): void {
+  authFailureBuckets.delete(getAuthRateLimitKey(req, bucket));
+}
+
 export function mountApiRoutes(app: Express): void {
   wrapRouterAsync(app);
   registerLiveUserResolver((id) => pustRepo.findUserById(id));
@@ -484,6 +535,15 @@ export function mountApiRoutes(app: Express): void {
   });
 
   app.post('/api/auth/login', async (req, res) => {
+    const retryAfter = isAuthRateLimited(req, 'login');
+    if (retryAfter > 0) {
+      res.setHeader('Retry-After', String(retryAfter));
+      res.status(429).json({
+        error: `Too many failed sign-in attempts. Please wait ${retryAfter} seconds before trying again.`,
+      });
+      return;
+    }
+
     const parsed = loginSchema.safeParse(req.body);
     if (!parsed.success) {
       res.status(400).json({ error: 'Valid email and password are required.' });
@@ -492,9 +552,12 @@ export function mountApiRoutes(app: Express): void {
 
     const user = await pustRepo.findUserByEmail(parsed.data.email);
     if (!user || !verifyPassword(parsed.data.password, user.passwordHash)) {
+      recordAuthFailure(req, 'login');
       res.status(401).json({ error: 'Invalid email or password.' });
       return;
     }
+
+    clearAuthFailures(req, 'login');
 
     if (user.approvalStatus === 'pending') {
       const authority =
@@ -580,15 +643,25 @@ export function mountApiRoutes(app: Express): void {
       res.status(400).json({ error: 'Server admin passcode is not configured.' });
       return;
     }
+    const retryAfter = isAuthRateLimited(req, 'admin-passcode');
+    if (retryAfter > 0) {
+      res.setHeader('Retry-After', String(retryAfter));
+      res.status(429).json({
+        error: `Too many failed attempts. Please wait ${retryAfter} seconds before trying again.`,
+      });
+      return;
+    }
     const parsed = adminPasscodeSchema.safeParse(req.body);
     if (!parsed.success) {
       res.status(400).json({ error: 'Valid email and passcode required.' });
       return;
     }
     if (!timingSafeStringMatch(parsed.data.passcode, envPasscode)) {
+      recordAuthFailure(req, 'admin-passcode');
       res.status(401).json({ error: 'Invalid Admin passcode.' });
       return;
     }
+    clearAuthFailures(req, 'admin-passcode');
 
     const safeUser = {
       id: 'env-admin-office',

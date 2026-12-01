@@ -37,6 +37,7 @@ export function VerifyPage({ onNavigate }: { onNavigate?: (route: string) => voi
   const searchParams = useSearchParams();
   const codeParam = searchParams.get('code')?.trim() || '';
   const lastAutoCodeRef = useRef<string>('');
+  const serialInputRef = useRef<HTMLInputElement>(null);
 
   async function handleCopyText(text: string, field: 'link' | 'hash') {
     try {
@@ -148,6 +149,7 @@ export function VerifyPage({ onNavigate }: { onNavigate?: (route: string) => voi
             </label>
             <Search className="w-4 h-4 text-[var(--app-text-faint)] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
+              ref={serialInputRef}
               id="verify-serial-input"
               type="text"
               enterKeyHint="search"
@@ -167,6 +169,7 @@ export function VerifyPage({ onNavigate }: { onNavigate?: (route: string) => voi
                   setError(null);
                   setResult(null);
                   setHasSearched(false);
+                  serialInputRef.current?.focus();
                 }}
                 aria-label="Clear verification code"
                 className="absolute right-1 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-lg text-[var(--app-text-faint)] hover:text-[var(--app-text)] cursor-pointer"
@@ -209,6 +212,21 @@ export function VerifyPage({ onNavigate }: { onNavigate?: (route: string) => voi
           </div>
         )}
       </MotionReveal>
+
+      {/* Screen-Reader Live Verification Status */}
+      <span className="sr-only" aria-live="polite">
+        {loading
+          ? 'Verifying document record…'
+          : copiedField === 'link'
+          ? 'Verification link copied to clipboard.'
+          : copiedField === 'hash'
+          ? 'Verification digest copied to clipboard.'
+          : result
+          ? `Verified ${result.documentType} for ${result.holderName}.`
+          : hasSearched && error
+          ? error
+          : ''}
+      </span>
 
       {/* Results Area */}
       {loading && <PortalRecordsSkeleton rows={3} />}
