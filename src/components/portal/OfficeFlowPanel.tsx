@@ -13,6 +13,7 @@ import {
   ShieldCheck,
   Sliders,
   Workflow,
+  X,
 } from 'lucide-react';
 import { pustApi } from '../../lib/api';
 import { deduplicateById } from '../../lib/listKeys';
@@ -218,7 +219,7 @@ export function OfficeFlowPanel({ user, onOpenTab }: OfficeFlowPanelProps) {
             type="button"
             onClick={refresh}
             disabled={loading}
-            className={`${PORTAL_ROLE.chromeBtn} inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-lg disabled:opacity-50 cursor-pointer whitespace-nowrap`}
+            className={`${PORTAL_ROLE.chromeBtn} min-h-[44px] sm:min-h-0 inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-lg disabled:opacity-50 cursor-pointer whitespace-nowrap`}
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
             Refresh State
@@ -229,7 +230,7 @@ export function OfficeFlowPanel({ user, onOpenTab }: OfficeFlowPanelProps) {
               type="button"
               onClick={handleRunSweep}
               disabled={sweeping || (overview?.counts.ready ?? 0) === 0}
-              className={`${PORTAL_ROLE.btnPrimary} inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-lg cursor-pointer sm:whitespace-nowrap text-center min-h-[38px]`}
+              className={`${PORTAL_ROLE.btnPrimary} min-h-[44px] sm:min-h-[38px] inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-lg cursor-pointer sm:whitespace-nowrap text-center`}
             >
               <Play className="w-3.5 h-3.5 shrink-0" />
               {sweeping
@@ -413,7 +414,7 @@ export function OfficeFlowPanel({ user, onOpenTab }: OfficeFlowPanelProps) {
                 <button
                   type="button"
                   onClick={() => setSweepReport(null)}
-                  className={`${PORTAL_ROLE.btnNeutral} px-3 py-1 rounded-lg text-xs cursor-pointer`}
+                  className={`${PORTAL_ROLE.btnNeutral} min-h-[44px] sm:min-h-0 px-3 py-1.5 sm:py-1 rounded-lg text-xs cursor-pointer`}
                 >
                   Dismiss Report
                 </button>
@@ -463,7 +464,7 @@ export function OfficeFlowPanel({ user, onOpenTab }: OfficeFlowPanelProps) {
                     key={tab.id}
                     type="button"
                     onClick={() => setFilterMode(tab.id)}
-                    className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap tabular-nums ${
+                    className={`min-h-[44px] sm:min-h-0 px-3 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap tabular-nums ${
                       filterMode === tab.id ? PORTAL_ROLE.tabActive : PORTAL_ROLE.tab
                     }`}
                   >
@@ -473,14 +474,25 @@ export function OfficeFlowPanel({ user, onOpenTab }: OfficeFlowPanelProps) {
               </div>
 
               <div className="relative">
-                <Search className={`w-3.5 h-3.5 ${PORTAL_ROLE.secondary} absolute left-3 top-1/2 -translate-y-1/2`} />
+                <Search className={`w-3.5 h-3.5 ${PORTAL_ROLE.secondary} absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none`} />
                 <input
                   type="search"
+                  enterKeyHint="search"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Filter by student, ID, or office..."
-                  className={`w-full md:w-64 pl-8 pr-3 py-1.5 text-xs rounded-lg ${PORTAL_ROLE.input}`}
+                  className={`w-full md:w-64 min-h-[44px] sm:min-h-0 pl-8 pr-8 py-1.5 text-xs rounded-lg ${PORTAL_ROLE.input}`}
                 />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery('')}
+                    aria-label="Clear office flow filter"
+                    className={`absolute right-1.5 top-1/2 -translate-y-1/2 p-1 rounded-md ${PORTAL_ROLE.secondary} hover:text-[var(--app-heading)] cursor-pointer`}
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                )}
               </div>
             </div>
 
@@ -534,7 +546,7 @@ export function OfficeFlowPanel({ user, onOpenTab }: OfficeFlowPanelProps) {
                         <button
                           type="button"
                           onClick={() => onOpenTab(item.portalTab)}
-                          className={`${PORTAL_ROLE.btnOutline} px-3 py-1.5 text-xs font-medium rounded-lg cursor-pointer whitespace-nowrap`}
+                          className={`${PORTAL_ROLE.btnOutline} min-h-[44px] sm:min-h-0 px-3 py-1.5 text-xs font-medium rounded-lg cursor-pointer whitespace-nowrap`}
                         >
                           Open Module
                         </button>
@@ -543,7 +555,7 @@ export function OfficeFlowPanel({ user, onOpenTab }: OfficeFlowPanelProps) {
                             type="button"
                             disabled={isBusy || item.eligibility === 'held'}
                             onClick={() => handleAdvanceSingle(item)}
-                            className={`${PORTAL_ROLE.btnPrimary} inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold rounded-lg cursor-pointer whitespace-nowrap`}
+                            className={`${PORTAL_ROLE.btnPrimary} min-h-[44px] sm:min-h-0 inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold rounded-lg cursor-pointer whitespace-nowrap`}
                           >
                             <ShieldCheck className="w-3.5 h-3.5" />
                             {isBusy ? 'Processing...' : item.actionLabel}
@@ -598,7 +610,7 @@ export function OfficeFlowPanel({ user, onOpenTab }: OfficeFlowPanelProps) {
                       disabled={isSaving}
                       onClick={() => handleToggleRule(rule.key, !enabled)}
                       aria-pressed={enabled}
-                      className={`px-3 py-1 rounded-lg font-mono text-[11px] font-semibold shrink-0 cursor-pointer transition-colors ${
+                      className={`min-h-[44px] sm:min-h-0 px-3 py-1.5 sm:py-1 rounded-lg font-mono text-[11px] font-semibold shrink-0 cursor-pointer transition-colors ${
                         enabled ? PORTAL_ROLE.btnPrimary : PORTAL_ROLE.btnNeutral
                       }`}
                     >

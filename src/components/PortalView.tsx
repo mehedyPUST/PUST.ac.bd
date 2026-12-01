@@ -1206,6 +1206,9 @@ export function PortalView({
               <MobileDashboardLauncher
                 user={user}
                 studentSelf={studentSelf}
+                studentsCount={students.length}
+                loadingStudents={loadingStudents}
+                targetedNotificationsCount={targetedNotifications.length}
                 pendingRequestsCount={pendingFacultyRequestCount}
                 mustChangePassword={mustChangePassword}
                 campusGroupTabs={campusGroupTabs}

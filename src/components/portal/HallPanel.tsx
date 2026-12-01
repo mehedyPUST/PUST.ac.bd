@@ -1,7 +1,7 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
-import { CreditCard, Printer } from 'lucide-react';
+import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
+import { CreditCard, Printer, Search, X } from 'lucide-react';
 import { pustApi } from '../../lib/api';
 import { deduplicateById } from '../../lib/listKeys';
 import { usePust } from '../PustContext';
@@ -67,6 +67,9 @@ export function HallPanel({ user }: HallPanelProps) {
   const [dueHallName, setDueHallName] = useState(defaultHall);
   const [dueFeeTitle, setDueFeeTitle] = useState('Semester Residential & Dining Fee');
   const [dueAmount, setDueAmount] = useState(1250);
+  const [hallSearch, setHallSearch] = useState('');
+  const [appFilter, setAppFilter] = useState<'all' | 'pending' | 'accepted'>('all');
+  const [dueFilter, setDueFilter] = useState<'all' | 'unpaid' | 'cleared'>('all');
 
   const initializedHallCircularRef = useRef(false);
 
@@ -233,6 +236,34 @@ export function HallPanel({ user }: HallPanelProps) {
     });
   }
 
+  const normalizedSearch = hallSearch.trim().toLowerCase();
+  const filteredApplications = useMemo(() => {
+    return applications.filter((a) => {
+      if (appFilter !== 'all' && a.status !== appFilter) return false;
+      if (!normalizedSearch) return true;
+      return (
+        a.studentName.toLowerCase().includes(normalizedSearch) ||
+        a.academicId.toLowerCase().includes(normalizedSearch) ||
+        a.hallName.toLowerCase().includes(normalizedSearch) ||
+        (a.assignedSeat || '').toLowerCase().includes(normalizedSearch)
+      );
+    });
+  }, [applications, appFilter, normalizedSearch]);
+
+  const filteredDues = useMemo(() => {
+    return dues.filter((d) => {
+      if (dueFilter === 'unpaid' && d.status === 'Cleared') return false;
+      if (dueFilter === 'cleared' && d.status !== 'Cleared') return false;
+      if (!normalizedSearch) return true;
+      return (
+        d.studentName.toLowerCase().includes(normalizedSearch) ||
+        d.academicId.toLowerCase().includes(normalizedSearch) ||
+        d.feeTitle.toLowerCase().includes(normalizedSearch) ||
+        d.hallName.toLowerCase().includes(normalizedSearch)
+      );
+    });
+  }, [dues, dueFilter, normalizedSearch]);
+
   const pendingApps = applications.filter((a) => a.status === 'pending').length;
   const unclearedDues = dues.filter((d) => d.status !== 'Cleared').length;
 
@@ -249,7 +280,9 @@ export function HallPanel({ user }: HallPanelProps) {
           <h2 className={`font-serif text-xl sm:text-2xl font-medium ${PORTAL_ROLE.heading} leading-snug text-balance`}>
             {user.role === 'student'
               ? 'My Hall Seat Allocation, Vacancies & Financial Dues'
-              : 'July 06 Hall & Dormitories — Seats, History & Clearances'}
+              : user.role === 'hall' && user.hallAffiliation
+              ? `${user.hallAffiliation} — Seats, History & Clearances`
+              : 'PUST Residential Halls — Seats, History & Clearances'}
           </h2>
         </div>
         <p className={`font-mono text-xs ${PORTAL_ROLE.secondary} tabular-nums lg:whitespace-nowrap shrink-0`}>
@@ -269,6 +302,35 @@ export function HallPanel({ user }: HallPanelProps) {
         </div>
       )}
 
+      {(user.role === 'hall' || user.role === 'admin') && (
+        <div className={`${PORTAL_ROLE.card} rounded-lg p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs`}>
+          <div className="relative flex-1 max-w-md">
+            <Search className={`w-3.5 h-3.5 ${PORTAL_ROLE.secondary} absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none`} />
+            <input
+              type="search"
+              enterKeyHint="search"
+              value={hallSearch}
+              onChange={(e) => setHallSearch(e.target.value)}
+              placeholder="Search resident name, Academic ID, seat, or fee..."
+              className={`w-full min-h-[44px] sm:min-h-0 pl-9 pr-8 py-2 text-xs rounded-lg ${PORTAL_ROLE.input}`}
+            />
+            {hallSearch && (
+              <button
+                type="button"
+                onClick={() => setHallSearch('')}
+                aria-label="Clear hall search"
+                className={`absolute right-1.5 top-1/2 -translate-y-1/2 p-1 rounded-md ${PORTAL_ROLE.secondary} hover:text-[var(--app-heading)] cursor-pointer`}
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            )}
+          </div>
+          <p className={`font-mono text-xs ${PORTAL_ROLE.secondary} tabular-nums`}>
+            {filteredApplications.length} application(s) · {filteredDues.length} due record(s)
+          </p>
+        </div>
+      )}
+
       {/* Hall Office Vacancy Circular Publisher */}
       {(user.role === 'hall' || user.role === 'admin') && (
         <form
@@ -282,7 +344,7 @@ export function HallPanel({ user }: HallPanelProps) {
             <select
               value={hallName}
               onChange={(e) => setHallName(e.target.value)}
-              className={`px-3 py-2 text-sm rounded-lg ${PORTAL_ROLE.input}`}
+              className={`min-h-[44px] sm:min-h-0 px-3 py-2 text-sm rounded-lg ${PORTAL_ROLE.input}`}
             >
               {HALL_OPTIONS.map((h) => (
                 <option key={h.value} value={h.value}>
@@ -296,7 +358,7 @@ export function HallPanel({ user }: HallPanelProps) {
               value={circTitle}
               onChange={(e) => setCircTitle(e.target.value)}
               placeholder="Circular Title"
-              className={`sm:col-span-2 px-3 py-2 text-sm rounded-lg ${PORTAL_ROLE.input}`}
+              className={`min-h-[44px] sm:min-h-0 sm:col-span-2 px-3 py-2 text-sm rounded-lg ${PORTAL_ROLE.input}`}
             />
             <input
               type="number"
@@ -305,7 +367,7 @@ export function HallPanel({ user }: HallPanelProps) {
               value={vacantSeats}
               onChange={(e) => setVacantSeats(Number(e.target.value))}
               placeholder="Vacant Seats"
-              className={`px-3 py-2 text-sm rounded-lg ${PORTAL_ROLE.input}`}
+              className={`min-h-[44px] sm:min-h-0 px-3 py-2 text-sm rounded-lg ${PORTAL_ROLE.input}`}
             />
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
@@ -314,7 +376,7 @@ export function HallPanel({ user }: HallPanelProps) {
               required
               value={deadline}
               onChange={(e) => setDeadline(e.target.value)}
-              className={`px-3 py-2 text-sm rounded-lg ${PORTAL_ROLE.input}`}
+              className={`min-h-[44px] sm:min-h-0 px-3 py-2 text-sm rounded-lg ${PORTAL_ROLE.input}`}
             />
             <input
               type="text"
@@ -322,12 +384,12 @@ export function HallPanel({ user }: HallPanelProps) {
               value={circDesc}
               onChange={(e) => setCircDesc(e.target.value)}
               placeholder="Eligibility criteria and allotment note..."
-              className={`sm:col-span-3 px-3 py-2 text-sm rounded-lg ${PORTAL_ROLE.input}`}
+              className={`min-h-[44px] sm:min-h-0 sm:col-span-3 px-3 py-2 text-sm rounded-lg ${PORTAL_ROLE.input}`}
             />
           </div>
           <button
             type="submit"
-            className={`${PORTAL_ROLE.btnPrimary} px-5 py-2 text-sm font-medium rounded-lg cursor-pointer`}
+            className={`${PORTAL_ROLE.btnPrimary} min-h-[44px] sm:min-h-0 px-5 py-2 text-sm font-medium rounded-lg cursor-pointer`}
           >
             Publish Hall Circular
           </button>
@@ -398,16 +460,40 @@ export function HallPanel({ user }: HallPanelProps) {
 
       {/* Seat Applications & Full Seat Change History */}
       <div className={`${PORTAL_ROLE.card} rounded-lg p-4 sm:p-6 space-y-4 shadow-2xs`}>
-        <h3 className={`font-serif text-lg font-medium ${PORTAL_ROLE.heading}`}>
-          Hall Seat Applications &amp; Retained Seat History
-        </h3>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h3 className={`font-serif text-lg font-medium ${PORTAL_ROLE.heading}`}>
+            Hall Seat Applications &amp; Retained Seat History ({filteredApplications.length})
+          </h3>
+          {(user.role === 'hall' || user.role === 'admin') && (
+            <div className={`inline-flex flex-wrap items-center gap-1 p-1 rounded-lg ${PORTAL_ROLE.tabBar}`}>
+              {(
+                [
+                  { id: 'all', label: `All (${applications.length})` },
+                  { id: 'pending', label: `Pending (${pendingApps})` },
+                  { id: 'accepted', label: `Allotted (${applications.filter((a) => a.status === 'accepted').length})` },
+                ] as const
+              ).map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setAppFilter(tab.id)}
+                  className={`min-h-[40px] sm:min-h-0 px-2.5 py-1.5 text-xs font-medium rounded-md cursor-pointer whitespace-nowrap tabular-nums ${
+                    appFilter === tab.id ? PORTAL_ROLE.tabActive : PORTAL_ROLE.tab
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
         {loading ? (
           <PortalRecordsSkeleton rows={3} />
-        ) : applications.length === 0 ? (
-          <p className={`text-sm ${PORTAL_ROLE.secondary}`}>No hall seat applications on record.</p>
+        ) : filteredApplications.length === 0 ? (
+          <p className={`text-sm ${PORTAL_ROLE.secondary}`}>No hall seat applications match this view.</p>
         ) : (
           <div className={`rounded-xl divide-y ${PORTAL_ROLE.dividerSubtle} ${PORTAL_ROLE.card} overflow-hidden`}>
-            {applications.map((app, idx) => {
+            {filteredApplications.map((app, idx) => {
               const input = seatInputs[app.id] || { seat: app.assignedSeat || 'Room 204 · Bed A', note: '' };
               const statusBadge =
                 app.status === 'accepted'
@@ -462,7 +548,7 @@ export function HallPanel({ user }: HallPanelProps) {
                           }))
                         }
                         placeholder="Room & Bed (e.g. Room 304 · Bed B)"
-                        className={`px-3 py-1.5 text-xs rounded-lg ${PORTAL_ROLE.input}`}
+                        className={`min-h-[44px] sm:min-h-0 px-3 py-1.5 text-xs rounded-lg ${PORTAL_ROLE.input}`}
                       />
                       <input
                         type="text"
@@ -474,21 +560,21 @@ export function HallPanel({ user }: HallPanelProps) {
                           }))
                         }
                         placeholder="Allotment / Reassignment Note"
-                        className={`px-3 py-1.5 text-xs rounded-lg ${PORTAL_ROLE.input}`}
+                        className={`min-h-[44px] sm:min-h-0 px-3 py-1.5 text-xs rounded-lg ${PORTAL_ROLE.input}`}
                       />
                       {app.status === 'pending' ? (
                         <div className="flex flex-wrap gap-2 md:col-span-2">
                           <button
                             type="button"
                             onClick={() => handleReviewHallApp(app, 'accepted')}
-                            className={`${PORTAL_ROLE.btnPrimary} px-3 py-1.5 text-xs font-medium rounded-lg cursor-pointer sm:whitespace-nowrap text-center min-h-[38px]`}
+                            className={`${PORTAL_ROLE.btnPrimary} min-h-[44px] sm:min-h-[38px] px-3 py-1.5 text-xs font-medium rounded-lg cursor-pointer sm:whitespace-nowrap text-center`}
                           >
                             Approve &amp; Allot Seat
                           </button>
                           <button
                             type="button"
                             onClick={() => handleReviewHallApp(app, 'rejected')}
-                            className={`${PORTAL_ROLE.btnDanger} px-3 py-1.5 text-xs font-medium rounded-lg cursor-pointer whitespace-nowrap min-h-[38px]`}
+                            className={`${PORTAL_ROLE.btnDanger} min-h-[44px] sm:min-h-[38px] px-3 py-1.5 text-xs font-medium rounded-lg cursor-pointer whitespace-nowrap`}
                           >
                             Reject
                           </button>
@@ -497,7 +583,7 @@ export function HallPanel({ user }: HallPanelProps) {
                         <button
                           type="button"
                           onClick={() => handleReassignSeat(app)}
-                          className={`${PORTAL_ROLE.btnOutline} px-3 py-1.5 text-xs font-medium rounded-lg cursor-pointer sm:whitespace-nowrap text-center min-h-[38px]`}
+                          className={`${PORTAL_ROLE.btnOutline} min-h-[44px] sm:min-h-[38px] px-3 py-1.5 text-xs font-medium rounded-lg cursor-pointer sm:whitespace-nowrap text-center`}
                         >
                           Update / Reassign Seat
                         </button>
@@ -513,15 +599,37 @@ export function HallPanel({ user }: HallPanelProps) {
 
       {/* Hall Financial Dues & Digital Checkout + Clearances */}
       <div className={`${PORTAL_ROLE.card} rounded-lg p-4 sm:p-6 space-y-5 shadow-2xs`}>
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h3 className={`font-serif text-lg font-medium ${PORTAL_ROLE.heading}`}>
-              Hall Dues, Fee Checkout &amp; Financial Clearances
+              Hall Dues, Fee Checkout &amp; Financial Clearances ({filteredDues.length})
             </h3>
             <p className={`text-xs ${PORTAL_ROLE.secondary}`}>
               Examination form fill-up automatically verifies that all Hall dues are cleared.
             </p>
           </div>
+          {(user.role === 'hall' || user.role === 'admin') && (
+            <div className={`inline-flex flex-wrap items-center gap-1 p-1 rounded-lg ${PORTAL_ROLE.tabBar}`}>
+              {(
+                [
+                  { id: 'all', label: `All (${dues.length})` },
+                  { id: 'unpaid', label: `Uncleared (${unclearedDues})` },
+                  { id: 'cleared', label: `Cleared (${dues.length - unclearedDues})` },
+                ] as const
+              ).map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setDueFilter(tab.id)}
+                  className={`min-h-[40px] sm:min-h-0 px-2.5 py-1.5 text-xs font-medium rounded-md cursor-pointer whitespace-nowrap tabular-nums ${
+                    dueFilter === tab.id ? PORTAL_ROLE.tabActive : PORTAL_ROLE.tab
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
 
         {(user.role === 'hall' || user.role === 'admin') && (
@@ -535,12 +643,12 @@ export function HallPanel({ user }: HallPanelProps) {
               value={dueAcademicId}
               onChange={(e) => setDueAcademicId(e.target.value)}
               placeholder="Academic ID"
-              className={`px-3 py-2 text-xs rounded-lg ${PORTAL_ROLE.input}`}
+              className={`min-h-[44px] sm:min-h-0 px-3 py-2 text-xs rounded-lg ${PORTAL_ROLE.input}`}
             />
             <select
               value={dueHallName}
               onChange={(e) => setDueHallName(e.target.value)}
-              className={`px-3 py-2 text-xs rounded-lg ${PORTAL_ROLE.input}`}
+              className={`min-h-[44px] sm:min-h-0 px-3 py-2 text-xs rounded-lg ${PORTAL_ROLE.input}`}
             >
               {HALL_OPTIONS.map((h) => (
                 <option key={h.value} value={h.value}>
@@ -554,7 +662,7 @@ export function HallPanel({ user }: HallPanelProps) {
               value={dueFeeTitle}
               onChange={(e) => setDueFeeTitle(e.target.value)}
               placeholder="Fee Title"
-              className={`px-3 py-2 text-xs rounded-lg ${PORTAL_ROLE.input}`}
+              className={`min-h-[44px] sm:min-h-0 px-3 py-2 text-xs rounded-lg ${PORTAL_ROLE.input}`}
             />
             <input
               type="number"
@@ -562,11 +670,11 @@ export function HallPanel({ user }: HallPanelProps) {
               required
               value={dueAmount}
               onChange={(e) => setDueAmount(Number(e.target.value))}
-              className={`px-3 py-2 text-xs rounded-lg ${PORTAL_ROLE.input}`}
+              className={`min-h-[44px] sm:min-h-0 px-3 py-2 text-xs rounded-lg ${PORTAL_ROLE.input}`}
             />
             <button
               type="submit"
-              className={`${PORTAL_ROLE.btnPrimary} px-4 py-2 text-xs font-medium rounded-lg cursor-pointer whitespace-nowrap`}
+              className={`${PORTAL_ROLE.btnPrimary} min-h-[44px] sm:min-h-0 px-4 py-2 text-xs font-medium rounded-lg cursor-pointer whitespace-nowrap`}
             >
               Issue Hall Due
             </button>
@@ -575,11 +683,11 @@ export function HallPanel({ user }: HallPanelProps) {
 
         {loading ? (
           <PortalRecordsSkeleton rows={2} />
-        ) : dues.length === 0 ? (
-          <p className={`text-sm ${PORTAL_ROLE.secondary}`}>No residential Hall dues on record.</p>
+        ) : filteredDues.length === 0 ? (
+          <p className={`text-sm ${PORTAL_ROLE.secondary}`}>No residential Hall dues match this view.</p>
         ) : (
           <div className={`rounded-xl divide-y ${PORTAL_ROLE.dividerSubtle} ${PORTAL_ROLE.card} overflow-hidden`}>
-            {dues.map((d, idx) => {
+            {filteredDues.map((d, idx) => {
               const dueBadge =
                 d.status === 'Cleared'
                   ? PORTAL_ROLE.badgeTint
@@ -623,7 +731,7 @@ export function HallPanel({ user }: HallPanelProps) {
                               amountBdt: d.amountBdt,
                             })
                           }
-                          className={`${PORTAL_ROLE.btnPrimary} inline-flex items-center justify-center gap-1.5 px-4 py-1.5 text-xs font-semibold rounded-lg cursor-pointer sm:whitespace-nowrap text-center min-h-[38px]`}
+                          className={`${PORTAL_ROLE.btnPrimary} min-h-[44px] sm:min-h-[38px] inline-flex items-center justify-center gap-1.5 px-4 py-1.5 text-xs font-semibold rounded-lg cursor-pointer sm:whitespace-nowrap text-center`}
                         >
                           <CreditCard className="w-3.5 h-3.5 shrink-0" />
                           Pay Online (৳{d.amountBdt.toLocaleString('en-US')})
@@ -634,7 +742,7 @@ export function HallPanel({ user }: HallPanelProps) {
                         <button
                           type="button"
                           onClick={() => handleClearDue(d)}
-                          className={`${PORTAL_ROLE.btnPrimary} px-3.5 py-1.5 text-xs font-medium rounded-lg cursor-pointer sm:whitespace-nowrap text-center min-h-[38px]`}
+                          className={`${PORTAL_ROLE.btnPrimary} min-h-[44px] sm:min-h-[38px] px-3.5 py-1.5 text-xs font-medium rounded-lg cursor-pointer sm:whitespace-nowrap text-center`}
                         >
                           Confirm &amp; Issue Clearance
                         </button>
@@ -644,7 +752,7 @@ export function HallPanel({ user }: HallPanelProps) {
                         <button
                           type="button"
                           onClick={() => openClearanceModal(d)}
-                          className={`${PORTAL_ROLE.btnOutline} inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 text-xs font-medium rounded-lg cursor-pointer sm:whitespace-nowrap text-center min-h-[38px]`}
+                          className={`${PORTAL_ROLE.btnOutline} min-h-[44px] sm:min-h-[38px] inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 text-xs font-medium rounded-lg cursor-pointer sm:whitespace-nowrap text-center`}
                         >
                           <Printer className="w-3.5 h-3.5 shrink-0" />
                           Print Hall Clearance

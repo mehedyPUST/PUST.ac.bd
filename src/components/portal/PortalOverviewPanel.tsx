@@ -109,6 +109,18 @@ export function PortalOverviewPanel({
 
   const isReviewRole = user.role === 'admin' || user.role === 'chairman';
   const hasPendingQueue = isReviewRole && pendingFacultyRequestsCount > 0;
+  const studentDisplayCgpa = studentSelf ? studentSelf.cgpa.toFixed(2) : loadingStudents ? '...' : '—';
+  const studentDisplaySem = studentSelf ? `Sem ${studentSelf.currentSemester}` : loadingStudents ? '...' : 'Syncing';
+  const studentDisplayHall = studentSelf
+    ? `${studentSelf.hallName} · ${studentSelf.seatNumber}`
+    : user.hallAffiliation || 'Syncing allotment';
+
+  const roleStatusLabel = (() => {
+    if (isReviewRole) return `${pendingFacultyRequestsCount} pending`;
+    if (user.role === 'teacher') return user.claimedFacultyMemberId ? 'Claimed' : 'Action';
+    if (user.role === 'student') return studentSelf ? studentSelf.disciplinaryStatus : loadingStudents ? 'Syncing' : 'Active';
+    return 'Desk Ready';
+  })();
 
   return (
     <div className="space-y-4">
@@ -209,7 +221,7 @@ export function PortalOverviewPanel({
 
       {/* Band 2: Unified 4-Column Executive KPI Strip */}
       <dl className="grid grid-cols-1 min-[420px]:grid-cols-2 xl:grid-cols-4 gap-3">
-        {user.role === 'student' && studentSelf ? (
+        {user.role === 'student' ? (
           <>
             <div className={`${PORTAL_ROLE.kpiBrand} p-4 sm:p-5 flex flex-col justify-between gap-3`}>
               <div className="flex items-start justify-between gap-2">
@@ -220,8 +232,10 @@ export function PortalOverviewPanel({
               </div>
               <div className="space-y-2">
                 <dd className="font-mono text-2xl sm:text-[26px] font-bold portal-kpi-brand-value tabular-nums leading-none">
-                  {studentSelf.cgpa.toFixed(2)}
-                  <span className={`text-xs font-normal ${PORTAL_ROLE.secondary}`}> / 4.00</span>
+                  {studentDisplayCgpa}
+                  {studentSelf && (
+                    <span className={`text-xs font-normal ${PORTAL_ROLE.secondary}`}> / 4.00</span>
+                  )}
                 </dd>
                 <div className={`h-1.5 w-full rounded-full overflow-hidden ${PORTAL_ROLE.progressTrack}`}>
                   <div
@@ -230,7 +244,8 @@ export function PortalOverviewPanel({
                   />
                 </div>
                 <p className={`text-xs truncate text-left ${PORTAL_ROLE.secondary}`}>
-                  {studentSelf.departmentCode} · Academic standing
+                  {(studentSelf?.departmentCode || user.departmentCode)} ·{' '}
+                  {studentSelf ? 'Academic standing' : 'Syncing academic standing'}
                 </p>
               </div>
             </div>
@@ -244,17 +259,19 @@ export function PortalOverviewPanel({
               </div>
               <div className="space-y-2">
                 <dd className="font-mono text-2xl sm:text-[26px] font-bold portal-kpi-info-value tabular-nums leading-none">
-                  Sem {semesterNum}
-                  <span className={`text-xs font-normal ${PORTAL_ROLE.secondary}`}> / 8</span>
+                  {studentDisplaySem}
+                  {studentSelf && (
+                    <span className={`text-xs font-normal ${PORTAL_ROLE.secondary}`}> / 8</span>
+                  )}
                 </dd>
                 <div className={`h-1.5 w-full rounded-full overflow-hidden ${PORTAL_ROLE.progressTrack}`}>
                   <div
                     className="h-full rounded-full transition-all duration-300 bg-[var(--app-info)]"
-                    style={{ width: `${degreeProgressPct}%` }}
+                    style={{ width: `${studentSelf ? degreeProgressPct : 0}%` }}
                   />
                 </div>
                 <p className={`text-xs tabular-nums text-left ${PORTAL_ROLE.secondary}`}>
-                  {degreeProgressPct}% degree milestones
+                  {studentSelf ? `${degreeProgressPct}% degree milestones` : 'Loading semester progress'}
                 </p>
               </div>
             </div>
@@ -268,7 +285,7 @@ export function PortalOverviewPanel({
               </div>
               <div className="space-y-1.5">
                 <dd className="font-mono text-2xl sm:text-[26px] font-bold portal-kpi-amber-value tabular-nums leading-none">
-                  ৳{totalSettledBdt.toLocaleString('en-US')}
+                  {loadingStudents && receipts.length === 0 ? '...' : `৳${totalSettledBdt.toLocaleString('en-US')}`}
                 </dd>
                 <p className={`text-xs tabular-nums text-left ${PORTAL_ROLE.secondary}`}>
                   {receipts.length} verified fee receipt(s)
@@ -285,10 +302,10 @@ export function PortalOverviewPanel({
               </div>
               <div className="space-y-1.5">
                 <dd className="text-lg sm:text-xl font-bold portal-kpi-violet-value leading-tight truncate">
-                  {studentSelf.disciplinaryStatus}
+                  {studentSelf?.disciplinaryStatus || (loadingStudents ? 'Syncing...' : 'Clear')}
                 </dd>
                 <p className={`text-xs truncate text-left ${PORTAL_ROLE.secondary}`}>
-                  {studentSelf.hallName} · {studentSelf.seatNumber}
+                  {studentDisplayHall}
                 </p>
               </div>
             </div>
@@ -422,13 +439,7 @@ export function PortalOverviewPanel({
                 </h2>
               </div>
               <span className={`font-mono text-xs tabular-nums ${PORTAL_ROLE.secondary}`}>
-                {isReviewRole
-                  ? `${pendingFacultyRequestsCount} pending`
-                  : user.role === 'teacher'
-                  ? user.claimedFacultyMemberId
-                    ? 'Claimed'
-                    : 'Action'
-                  : 'Clear'}
+                {roleStatusLabel}
               </span>
             </div>
 
@@ -457,6 +468,28 @@ export function PortalOverviewPanel({
                   <span>Review Queue</span>
                 </button>
               </div>
+            ) : isReviewRole ? (
+              <div
+                className={`rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${PORTAL_ROLE.calloutTint}`}
+              >
+                <div className="space-y-0.5 min-w-0">
+                  <p className={`text-xs sm:text-sm font-semibold ${PORTAL_ROLE.heading}`}>
+                    {user.role === 'chairman'
+                      ? `${user.departmentCode} Approvals & Office Flow`
+                      : 'Institutional Directory & Office Flow'}
+                  </p>
+                  <p className={`text-xs text-left ${PORTAL_ROLE.secondary}`}>
+                    Profile claims are clear. Open {user.role === 'chairman' ? 'departmental approvals' : 'office automation'} or user directory.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => onSelectTab(user.role === 'chairman' ? 'approvals' : 'workflow')}
+                  className={`min-h-[44px] sm:min-h-0 sm:h-9 inline-flex items-center justify-center gap-1.5 px-3.5 rounded-xl text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer ${PORTAL_ROLE.btnPrimary}`}
+                >
+                  <span>{user.role === 'chairman' ? 'Open Approvals' : 'Office Flow'}</span>
+                </button>
+              </div>
             ) : user.role === 'teacher' ? (
               <div
                 className={`rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${PORTAL_ROLE.calloutHonor}`}
@@ -481,7 +514,92 @@ export function PortalOverviewPanel({
                   <span>{user.claimedFacultyMemberId ? 'Manage Profile' : 'Claim Profile'}</span>
                 </button>
               </div>
-            ) : null}
+            ) : (() => {
+              const roleSpotlightMap: Record<
+                string,
+                { title: string; subtitle: string; cta: string; tab: PortalTab; tone: string }
+              > = {
+                student: {
+                  title: 'Student Academic Hub & Exam Desk',
+                  subtitle: 'Inspect semester CGPA breakdown, class schedule, exam forms, and clearances.',
+                  cta: 'Open Student Hub',
+                  tab: 'student-dashboard',
+                  tone: PORTAL_ROLE.calloutTint,
+                },
+                library: {
+                  title: 'Central Library Circulation & Cards',
+                  subtitle: 'Verify Chairman-sealed applications, issue digital library cards, and manage loans.',
+                  cta: 'Open Library Desk',
+                  tab: 'library',
+                  tone: PORTAL_ROLE.calloutHonor,
+                },
+                hall: {
+                  title: `Residential Hall Desk (${user.hallAffiliation || user.officeCode})`,
+                  subtitle: 'Publish vacancy circulars, allot seats, reconcile dues, and sign hall clearances.',
+                  cta: 'Open Hall Desk',
+                  tab: 'halls',
+                  tone: PORTAL_ROLE.calloutHonor,
+                },
+                proctor: {
+                  title: 'Proctorial Conduct & Clearance Desk',
+                  subtitle: 'Update student disciplinary standing and approve graduation conduct clearances.',
+                  cta: 'Review Conduct',
+                  tab: 'students',
+                  tone: PORTAL_ROLE.calloutHonor,
+                },
+                registrar: {
+                  title: 'Central Circulars, Inquiries & Audit',
+                  subtitle: 'Publish institutional notices, review admission inquiries, and monitor governance logs.',
+                  cta: 'Open Governance',
+                  tab: 'governance',
+                  tone: PORTAL_ROLE.calloutTint,
+                },
+                vc: {
+                  title: 'Executive Circulars & Audit Oversight',
+                  subtitle: 'Review campus-wide activity logs, publish executive directives, and oversee registry.',
+                  cta: 'Open Oversight',
+                  tab: 'governance',
+                  tone: PORTAL_ROLE.calloutTint,
+                },
+                dean: {
+                  title: 'Faculty Academic & Request Oversight',
+                  subtitle: 'Review faculty-level student progress, exam status, and departmental requisitions.',
+                  cta: 'Faculty Requests',
+                  tab: 'approvals',
+                  tone: PORTAL_ROLE.calloutHonor,
+                },
+                advisor: {
+                  title: 'Student Welfare & Advisory Support',
+                  subtitle: 'Review student welfare requisitions, track advisee cohorts, and post guidance circulars.',
+                  cta: 'Support Requests',
+                  tab: 'approvals',
+                  tone: PORTAL_ROLE.calloutHonor,
+                },
+              };
+              const spotlight = roleSpotlightMap[user.role];
+              if (!spotlight) return null;
+              return (
+                <div
+                  className={`rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${spotlight.tone}`}
+                >
+                  <div className="space-y-0.5 min-w-0">
+                    <p className={`text-xs sm:text-sm font-semibold ${PORTAL_ROLE.heading}`}>
+                      {spotlight.title}
+                    </p>
+                    <p className={`text-xs text-left ${PORTAL_ROLE.secondary}`}>
+                      {spotlight.subtitle}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => onSelectTab(spotlight.tab)}
+                    className={`min-h-[44px] sm:min-h-0 sm:h-9 inline-flex items-center justify-center gap-1.5 px-3.5 rounded-xl text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer ${PORTAL_ROLE.btnPrimary}`}
+                  >
+                    <span>{spotlight.cta}</span>
+                  </button>
+                </div>
+              );
+            })()}
 
             <div className="divide-y divide-[var(--color-border-default)] text-xs">
               <div className="py-2.5 flex items-center justify-between gap-3">
@@ -683,7 +801,7 @@ export function PortalOverviewPanel({
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
-          {quickModules.slice(0, 6).map((mod) => {
+          {quickModules.map((mod) => {
             const Icon = mod.icon;
             return (
               <button

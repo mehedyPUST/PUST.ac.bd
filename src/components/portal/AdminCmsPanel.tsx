@@ -14,9 +14,11 @@ import {
   Lock,
   Pin,
   PinOff,
+  Search,
   Trash2,
   Upload,
   Video,
+  X,
 } from 'lucide-react';
 import { pustApi } from '../../lib/api';
 import {
@@ -774,6 +776,20 @@ export function AdminCmsPanel({
           subtitle:
             'Issue university-wide notices, respond to admission inquiries, and oversee administrative audit logs.',
         };
+      case 'dean':
+        return {
+          kicker: 'Faculty Governance & Notice Publisher',
+          title: 'Faculty Circulars & Inter-Department Communications',
+          subtitle:
+            'Publish faculty-wide notices, academic directives, and pinned announcements across departments.',
+        };
+      case 'advisor':
+        return {
+          kicker: 'Student Welfare & Counseling Desk',
+          title: 'Student Advisory Notices & Welfare Circulars',
+          subtitle:
+            'Publish official student welfare notices, counseling schedules, and co-curricular circulars.',
+        };
       default:
         return {
           kicker: 'Central University Administration',
@@ -837,7 +853,7 @@ export function AdminCmsPanel({
                     setError(null);
                     setFeedback(null);
                   }}
-                  className={`px-3.5 py-2 text-xs font-medium rounded-lg transition-all whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`px-3.5 py-2 text-xs font-medium rounded-lg transition-all whitespace-nowrap shrink-0 cursor-pointer min-h-[44px] sm:min-h-0 ${
                     active ? PORTAL_ROLE.tabActive : PORTAL_ROLE.tab
                   }`}
                 >
@@ -1320,7 +1336,7 @@ export function AdminCmsPanel({
                 <button
                   type="submit"
                   disabled={publishingNotice}
-                  className={`px-5 py-2 text-xs font-semibold rounded-lg ${PORTAL_ROLE.btnPrimary} transition-all disabled:opacity-60 cursor-pointer sm:whitespace-nowrap text-center min-h-[38px]`}
+                  className={`px-5 py-2 text-xs font-semibold rounded-lg ${PORTAL_ROLE.btnPrimary} transition-all disabled:opacity-60 cursor-pointer sm:whitespace-nowrap text-center min-h-[44px] sm:min-h-[38px]`}
                 >
                   {publishingNotice ? 'Publishing Circular...' : 'Publish Official Circular'}
                 </button>
@@ -1338,13 +1354,28 @@ export function AdminCmsPanel({
                     Verify live circulars, pin featured announcements, or remove outdated notices.
                   </p>
                 </div>
-                <input
-                  type="search"
-                  value={noticeFilterQuery}
-                  onChange={(e) => setNoticeFilterQuery(e.target.value)}
-                  placeholder="Filter by title, memo ref, or unit..."
-                  className={`px-3 py-1.5 text-xs ${PORTAL_ROLE.input} w-full sm:w-64`}
-                />
+                <div className="relative w-full sm:w-64">
+                  <Search className={`w-3.5 h-3.5 ${PORTAL_ROLE.secondary} absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none`} />
+                  <input
+                    type="search"
+                    enterKeyHint="search"
+                    value={noticeFilterQuery}
+                    onChange={(e) => setNoticeFilterQuery(e.target.value)}
+                    placeholder="Filter by title, memo ref, or unit..."
+                    aria-label="Filter published circulars"
+                    className={`pl-8 pr-8 py-2 text-xs ${PORTAL_ROLE.input} w-full min-h-[44px] sm:min-h-0`}
+                  />
+                  {noticeFilterQuery && (
+                    <button
+                      type="button"
+                      onClick={() => setNoticeFilterQuery('')}
+                      aria-label="Clear circular filter"
+                      className={`absolute right-2 top-1/2 -translate-y-1/2 p-1 rounded ${PORTAL_ROLE.secondary} hover:text-[var(--app-heading)] cursor-pointer`}
+                    >
+                      <X className="w-3.5 h-3.5" />
+                    </button>
+                  )}
+                </div>
               </div>
 
               {managedNotices.length === 0 ? (
@@ -1413,7 +1444,7 @@ export function AdminCmsPanel({
                                 type="button"
                                 disabled={busy}
                                 onClick={() => handleTogglePinNotice(n)}
-                                className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg ${PORTAL_ROLE.btnNeutral} disabled:opacity-50 cursor-pointer whitespace-nowrap`}
+                                className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg ${PORTAL_ROLE.btnNeutral} disabled:opacity-50 cursor-pointer whitespace-nowrap min-h-[44px] sm:min-h-0`}
                               >
                                 {n.pinned ? (
                                   <>
@@ -1433,7 +1464,7 @@ export function AdminCmsPanel({
                                 type="button"
                                 disabled={busy}
                                 onClick={() => handleDeleteNotice(n)}
-                                className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg ${PORTAL_ROLE.btnDanger} disabled:opacity-50 cursor-pointer whitespace-nowrap`}
+                                className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg ${PORTAL_ROLE.btnDanger} disabled:opacity-50 cursor-pointer whitespace-nowrap min-h-[44px] sm:min-h-0`}
                               >
                                 <Trash2 className="w-3.5 h-3.5" />
                                 Delete
@@ -1530,7 +1561,7 @@ export function AdminCmsPanel({
               </select>
               <button
                 type="submit"
-                className={`px-4 py-2 text-xs font-semibold rounded-lg ${PORTAL_ROLE.btnPrimary} cursor-pointer sm:whitespace-nowrap text-center min-h-[38px]`}
+                className={`px-4 py-2 text-xs font-semibold rounded-lg ${PORTAL_ROLE.btnPrimary} cursor-pointer sm:whitespace-nowrap text-center min-h-[44px] sm:min-h-[38px]`}
               >
                 Generate Signup Token
               </button>
@@ -1550,7 +1581,7 @@ export function AdminCmsPanel({
                       <button
                         type="button"
                         onClick={() => handleCopyToken(t.id, t.token)}
-                        className={`inline-flex items-center gap-1 px-2 py-0.5 text-[11px] rounded-md ${PORTAL_ROLE.btnNeutral} cursor-pointer whitespace-nowrap shrink-0`}
+                        className={`inline-flex items-center gap-1 px-2.5 py-1 text-[11px] rounded-md ${PORTAL_ROLE.btnNeutral} cursor-pointer whitespace-nowrap shrink-0 min-h-[44px] sm:min-h-0`}
                       >
                         {copiedTokenId === t.id ? (
                           <>
@@ -1606,7 +1637,7 @@ export function AdminCmsPanel({
                     key={tab.id}
                     type="button"
                     onClick={() => setApprovalFilter(tab.id)}
-                    className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-all whitespace-nowrap shrink-0 cursor-pointer tabular-nums ${
+                    className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-all whitespace-nowrap shrink-0 cursor-pointer tabular-nums min-h-[44px] sm:min-h-0 ${
                       approvalFilter === tab.id ? PORTAL_ROLE.tabActive : PORTAL_ROLE.tab
                     }`}
                   >
@@ -2327,7 +2358,7 @@ export function AdminCmsPanel({
                             setError(err instanceof Error ? err.message : 'Unable to update gallery visibility.');
                           }
                         }}
-                        className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg ${PORTAL_ROLE.btnNeutral} cursor-pointer whitespace-nowrap`}
+                        className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg ${PORTAL_ROLE.btnNeutral} cursor-pointer whitespace-nowrap min-h-[44px] sm:min-h-0`}
                       >
                         <Lock className="w-3 h-3" />
                         {isRegisteredOnly ? 'Make Public' : 'Set Reg. Only'}
@@ -2345,7 +2376,7 @@ export function AdminCmsPanel({
                             setError(err instanceof Error ? err.message : 'Unable to remove gallery item.');
                           }
                         }}
-                        className={`p-1.5 rounded-lg ${PORTAL_ROLE.btnDanger} cursor-pointer`}
+                        className={`p-2 rounded-lg ${PORTAL_ROLE.btnDanger} cursor-pointer min-h-[44px] sm:min-h-0 inline-flex items-center justify-center`}
                         aria-label={`Remove ${item.title}`}
                       >
                         <Trash2 className="w-3.5 h-3.5" />
@@ -2385,7 +2416,7 @@ export function AdminCmsPanel({
                 <button
                   type="button"
                   onClick={() => handleToggleGateway(g)}
-                  className={`px-3.5 py-1.5 font-medium rounded-lg cursor-pointer whitespace-nowrap shrink-0 ${
+                  className={`px-3.5 py-1.5 font-medium rounded-lg cursor-pointer whitespace-nowrap shrink-0 min-h-[44px] sm:min-h-0 ${
                     g.enabled ? PORTAL_ROLE.btnPrimary : PORTAL_ROLE.btnNeutral
                   }`}
                 >
@@ -2407,7 +2438,7 @@ export function AdminCmsPanel({
                     certificateFeeBdt: Number(e.target.value),
                   }))
                 }
-                className={`w-full px-3 py-2 ${PORTAL_ROLE.input} tabular-nums`}
+                className={`w-full px-3 py-2 ${PORTAL_ROLE.input} tabular-nums min-h-[44px] sm:min-h-0`}
               />
             </div>
             <div>
@@ -2421,12 +2452,12 @@ export function AdminCmsPanel({
                     defaultExamFeeBdt: Number(e.target.value),
                   }))
                 }
-                className={`w-full px-3 py-2 ${PORTAL_ROLE.input} tabular-nums`}
+                className={`w-full px-3 py-2 ${PORTAL_ROLE.input} tabular-nums min-h-[44px] sm:min-h-0`}
               />
             </div>
             <button
               type="submit"
-              className={`px-4 py-2 font-semibold rounded-lg ${PORTAL_ROLE.btnPrimary} cursor-pointer whitespace-nowrap shrink-0`}
+              className={`px-4 py-2 font-semibold rounded-lg ${PORTAL_ROLE.btnPrimary} cursor-pointer whitespace-nowrap shrink-0 min-h-[44px] sm:min-h-0`}
             >
               Save Fee Configuration
             </button>
@@ -2456,7 +2487,7 @@ export function AdminCmsPanel({
                         key={tab.id}
                         type="button"
                         onClick={() => setInquiryFilter(tab.id)}
-                        className={`px-2.5 py-1 text-[11px] font-medium rounded-md cursor-pointer whitespace-nowrap shrink-0 ${
+                        className={`px-2.5 py-1 text-[11px] font-medium rounded-md cursor-pointer whitespace-nowrap shrink-0 min-h-[44px] sm:min-h-0 ${
                           inquiryFilter === tab.id
                             ? PORTAL_ROLE.btnPrimary
                             : `${PORTAL_ROLE.secondary} hover:bg-[var(--app-surface-2)]`
@@ -2518,12 +2549,12 @@ export function AdminCmsPanel({
                                 }))
                               }
                               placeholder="Official response / applicant guidance..."
-                              className={`flex-1 px-2.5 py-1.5 text-xs ${PORTAL_ROLE.input}`}
+                              className={`flex-1 px-2.5 py-2 text-xs ${PORTAL_ROLE.input} min-h-[44px] sm:min-h-0`}
                             />
                             <button
                               type="button"
                               onClick={() => handleReviewInquiry(inq)}
-                              className={`px-3 py-1.5 rounded-lg ${PORTAL_ROLE.btnPrimary} cursor-pointer sm:whitespace-nowrap text-center min-h-[38px] font-medium`}
+                              className={`px-3 py-2 rounded-lg ${PORTAL_ROLE.btnPrimary} cursor-pointer sm:whitespace-nowrap text-center min-h-[44px] sm:min-h-[38px] font-medium`}
                             >
                               Mark Reviewed &amp; Save Response
                             </button>

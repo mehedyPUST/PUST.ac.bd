@@ -7,7 +7,9 @@ import {
   CheckCircle2,
   Clock,
   CreditCard,
+  Search,
   ShieldCheck,
+  X,
 } from 'lucide-react';
 import { pustApi } from '../../lib/api';
 import { deduplicateById } from '../../lib/listKeys';
@@ -44,6 +46,7 @@ export function CertificatePanel({ user }: CertificatePanelProps) {
   const [feedback, setFeedback] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [statusFilter, setStatusFilter] = useState<'all' | 'pending' | 'issued'>('all');
+  const [searchQuery, setSearchQuery] = useState('');
 
   // Digital Checkout & Verified Document Modals
   const [checkoutTarget, setCheckoutTarget] = useState<CheckoutTarget | null>(null);
@@ -210,6 +213,17 @@ export function CertificatePanel({ user }: CertificatePanelProps) {
     : applications.filter((a) => a.finalAdminStatus !== 'approved').length;
 
   const filteredApplications = applications.filter((app) => {
+    const query = searchQuery.trim().toLowerCase();
+    if (query) {
+      const matchesSearch =
+        app.studentName.toLowerCase().includes(query) ||
+        app.academicId.toLowerCase().includes(query) ||
+        app.departmentCode.toLowerCase().includes(query) ||
+        app.session.toLowerCase().includes(query) ||
+        (app.certificateSerial ?? '').toLowerCase().includes(query);
+      if (!matchesSearch) return false;
+    }
+
     if (statusFilter === 'issued') return app.finalAdminStatus === 'approved';
     if (statusFilter === 'pending') {
       if (myOfficeRole) {
@@ -359,7 +373,7 @@ export function CertificatePanel({ user }: CertificatePanelProps) {
                 <button
                   type="button"
                   onClick={handleOpenCertificateCheckout}
-                  className={`${PORTAL_ROLE.btnPrimary} w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-lg cursor-pointer sm:whitespace-nowrap text-center min-h-[40px] tabular-nums`}
+                  className={`${PORTAL_ROLE.btnPrimary} w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-lg cursor-pointer sm:whitespace-nowrap text-center min-h-[44px] sm:min-h-[40px] tabular-nums`}
                 >
                   <CreditCard className="w-4 h-4 shrink-0" />
                   Pay Fee &amp; Submit Application (৳{feeConfig.certificateFeeBdt.toLocaleString('en-US')})
@@ -382,32 +396,58 @@ export function CertificatePanel({ user }: CertificatePanelProps) {
               Proctor offices.
             </p>
           </div>
-          <div className={`inline-flex flex-wrap items-center gap-1 p-1 rounded-lg ${PORTAL_ROLE.tabBar}`}>
-            {(
-              [
-                { id: 'all', label: `All (${applications.length})` },
-                {
-                  id: 'pending',
-                  label: myOfficeRole
-                    ? `Pending My Office (${pendingMyOfficeCount})`
-                    : user.role === 'admin'
-                    ? `Ready for Issuance (${readyForAdminCount})`
-                    : `Pending (${applications.length - issuedCount})`,
-                },
-                { id: 'issued', label: `Issued (${issuedCount})` },
-              ] as const
-            ).map((tab) => (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => setStatusFilter(tab.id)}
-                className={`px-3 py-1.5 text-xs font-medium rounded-md whitespace-nowrap shrink-0 cursor-pointer tabular-nums ${
-                  statusFilter === tab.id ? PORTAL_ROLE.tabActive : PORTAL_ROLE.tab
-                }`}
-              >
-                {tab.label}
-              </button>
-            ))}
+          <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+            {user.role !== 'student' && (
+              <div className="relative flex-1 sm:flex-initial sm:w-64">
+                <Search className={`w-3.5 h-3.5 ${PORTAL_ROLE.secondary} absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none`} />
+                <input
+                  type="search"
+                  enterKeyHint="search"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search student, ID, serial..."
+                  aria-label="Search certificate applications"
+                  className={`w-full pl-8 pr-8 py-2 text-xs rounded-lg ${PORTAL_ROLE.input} min-h-[44px] sm:min-h-0`}
+                />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery('')}
+                    aria-label="Clear application search"
+                    className={`absolute right-2 top-1/2 -translate-y-1/2 p-1 rounded ${PORTAL_ROLE.secondary} hover:text-[var(--app-heading)] cursor-pointer`}
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                )}
+              </div>
+            )}
+            <div className={`inline-flex flex-wrap items-center gap-1 p-1 rounded-lg ${PORTAL_ROLE.tabBar}`}>
+              {(
+                [
+                  { id: 'all', label: `All (${applications.length})` },
+                  {
+                    id: 'pending',
+                    label: myOfficeRole
+                      ? `Pending My Office (${pendingMyOfficeCount})`
+                      : user.role === 'admin'
+                      ? `Ready for Issuance (${readyForAdminCount})`
+                      : `Pending (${applications.length - issuedCount})`,
+                  },
+                  { id: 'issued', label: `Issued (${issuedCount})` },
+                ] as const
+              ).map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setStatusFilter(tab.id)}
+                  className={`px-3 py-1.5 text-xs font-medium rounded-md whitespace-nowrap shrink-0 cursor-pointer tabular-nums min-h-[44px] sm:min-h-0 ${
+                    statusFilter === tab.id ? PORTAL_ROLE.tabActive : PORTAL_ROLE.tab
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
 
@@ -455,7 +495,7 @@ export function CertificatePanel({ user }: CertificatePanelProps) {
                       <button
                         type="button"
                         onClick={() => openCertificateDocument(app)}
-                        className={`${PORTAL_ROLE.btnPrimary} inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-lg cursor-pointer sm:whitespace-nowrap text-center min-h-[38px] tabular-nums`}
+                        className={`${PORTAL_ROLE.btnPrimary} inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-lg cursor-pointer sm:whitespace-nowrap text-center min-h-[44px] sm:min-h-[38px] tabular-nums`}
                       >
                         <Award className="w-3.5 h-3.5 shrink-0" />
                         View Official Certificate ({app.certificateSerial})
@@ -535,12 +575,12 @@ export function CertificatePanel({ user }: CertificatePanelProps) {
                                   }))
                                 }
                                 placeholder="Resolution note..."
-                                className={`w-full px-2.5 py-1.5 text-xs rounded-lg ${PORTAL_ROLE.input}`}
+                                className={`w-full px-2.5 py-2 text-xs rounded-lg ${PORTAL_ROLE.input} min-h-[44px] sm:min-h-0`}
                               />
                               <button
                                 type="button"
                                 onClick={() => handleResubmit(app.id, key)}
-                                className={`${PORTAL_ROLE.btnPrimary} w-full py-1.5 text-xs font-medium rounded-lg cursor-pointer`}
+                                className={`${PORTAL_ROLE.btnPrimary} w-full py-2 text-xs font-medium rounded-lg cursor-pointer min-h-[44px] sm:min-h-0`}
                               >
                                 Resubmit Clearance
                               </button>
@@ -561,19 +601,19 @@ export function CertificatePanel({ user }: CertificatePanelProps) {
                           setOfficeNotes((prev) => ({ ...prev, [app.id]: e.target.value }))
                         }
                         placeholder={`Written ${myOfficeRole.toUpperCase()} note (required for decline)...`}
-                        className={`w-full sm:w-auto sm:flex-1 sm:min-w-[220px] px-3 py-2 text-xs rounded-lg ${PORTAL_ROLE.input}`}
+                        className={`w-full sm:w-auto sm:flex-1 sm:min-w-[220px] px-3 py-2 text-xs rounded-lg ${PORTAL_ROLE.input} min-h-[44px] sm:min-h-0`}
                       />
                       <button
                         type="button"
                         onClick={() => handleOfficeDecision(app.id, 'approved')}
-                        className={`${PORTAL_ROLE.btnPrimary} px-4 py-1.5 text-xs font-medium rounded-lg cursor-pointer sm:whitespace-nowrap text-center min-h-[38px]`}
+                        className={`${PORTAL_ROLE.btnPrimary} px-4 py-2 text-xs font-medium rounded-lg cursor-pointer sm:whitespace-nowrap text-center min-h-[44px] sm:min-h-[38px]`}
                       >
                         Approve ({myOfficeRole.toUpperCase()})
                       </button>
                       <button
                         type="button"
                         onClick={() => handleOfficeDecision(app.id, 'declined')}
-                        className={`${PORTAL_ROLE.btnDanger} px-4 py-1.5 text-xs font-medium rounded-lg cursor-pointer sm:whitespace-nowrap text-center min-h-[38px]`}
+                        className={`${PORTAL_ROLE.btnDanger} px-4 py-2 text-xs font-medium rounded-lg cursor-pointer sm:whitespace-nowrap text-center min-h-[44px] sm:min-h-[38px]`}
                       >
                         Decline with Note
                       </button>
@@ -592,7 +632,7 @@ export function CertificatePanel({ user }: CertificatePanelProps) {
                         type="button"
                         disabled={!allCleared}
                         onClick={() => handleAdminFinal(app.id, 'approved')}
-                        className={`${PORTAL_ROLE.btnPrimary} px-4 py-2 text-xs font-semibold rounded-lg cursor-pointer sm:whitespace-nowrap text-center min-h-[38px]`}
+                        className={`${PORTAL_ROLE.btnPrimary} px-4 py-2 text-xs font-semibold rounded-lg cursor-pointer sm:whitespace-nowrap text-center min-h-[44px] sm:min-h-[38px]`}
                       >
                         Final Approve &amp; Issue Digital Certificate
                       </button>

@@ -703,7 +703,7 @@ export function TeacherProfilePanel({
                 <button
                   type="button"
                   onClick={() => onViewDepartment(user.departmentCode)}
-                  className={`h-8 inline-flex items-center gap-1.5 px-3 rounded-lg text-xs font-medium ${PORTAL_ROLE.btnOutline} whitespace-nowrap shrink-0 cursor-pointer`}
+                  className={`min-h-[44px] sm:min-h-0 sm:h-8 inline-flex items-center gap-1.5 px-3 rounded-lg text-xs font-medium ${PORTAL_ROLE.btnOutline} whitespace-nowrap shrink-0 cursor-pointer`}
                 >
                   <ExternalLink className="w-3.5 h-3.5" />
                   <span>Public Dept Page</span>
@@ -713,7 +713,7 @@ export function TeacherProfilePanel({
                 type="button"
                 onClick={() => void loadStatus()}
                 disabled={loading}
-                className={`h-8 inline-flex items-center gap-1.5 px-3 rounded-lg text-xs font-medium ${PORTAL_ROLE.btnNeutral} whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50`}
+                className={`min-h-[44px] sm:min-h-0 sm:h-8 inline-flex items-center gap-1.5 px-3 rounded-lg text-xs font-medium ${PORTAL_ROLE.btnNeutral} whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50`}
               >
                 <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
                 <span>Refresh</span>
@@ -743,7 +743,7 @@ export function TeacherProfilePanel({
               <button
                 type="button"
                 onClick={() => enterEditMode('create_new')}
-                className={`h-9 inline-flex items-center gap-1.5 px-4 rounded-lg text-xs font-semibold ${PORTAL_ROLE.btnPrimary} whitespace-nowrap shrink-0 cursor-pointer`}
+                className={`min-h-[44px] sm:min-h-0 sm:h-9 inline-flex items-center gap-1.5 px-4 rounded-lg text-xs font-semibold ${PORTAL_ROLE.btnPrimary} whitespace-nowrap shrink-0 cursor-pointer`}
               >
                 <UserPlus className="w-3.5 h-3.5" />
                 <span>Create &amp; Edit My Profile</span>
@@ -757,11 +757,22 @@ export function TeacherProfilePanel({
                   <Search className={`w-3.5 h-3.5 ${PORTAL_ROLE.secondary} absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none`} />
                   <input
                     type="search"
+                    enterKeyHint="search"
                     value={directorySearch}
                     onChange={(e) => setDirectorySearch(e.target.value)}
                     placeholder={`Search ${user.departmentCode} faculty by name, designation, or email...`}
-                    className={`w-full h-9 pl-9 pr-3 text-xs rounded-lg ${PORTAL_ROLE.input}`}
+                    className={`w-full min-h-[44px] sm:min-h-0 sm:h-9 pl-9 pr-8 text-xs rounded-lg ${PORTAL_ROLE.input}`}
                   />
+                  {directorySearch && (
+                    <button
+                      type="button"
+                      onClick={() => setDirectorySearch('')}
+                      aria-label="Clear directory search"
+                      className={`absolute right-1.5 top-1/2 -translate-y-1/2 p-1 rounded-md ${PORTAL_ROLE.secondary} hover:text-[var(--app-heading)] cursor-pointer`}
+                    >
+                      <X className="w-3.5 h-3.5" />
+                    </button>
+                  )}
                 </div>
                 <span className={`font-mono text-xs ${PORTAL_ROLE.secondary} tabular-nums`}>
                   {directoryEntries.length} listed
@@ -850,7 +861,7 @@ export function TeacherProfilePanel({
                             <button
                               type="button"
                               onClick={() => setPreviewCandidate({ member, group, groupLabel })}
-                              className={`inline-flex items-center gap-1 min-h-[36px] px-3 rounded-lg text-xs font-medium ${PORTAL_ROLE.btnOutline} whitespace-nowrap cursor-pointer`}
+                              className={`inline-flex items-center gap-1 min-h-[44px] sm:min-h-[36px] px-3 rounded-lg text-xs font-medium ${PORTAL_ROLE.btnOutline} whitespace-nowrap cursor-pointer`}
                             >
                               <Eye className="w-3.5 h-3.5" />
                               <span>View</span>
@@ -1020,7 +1031,7 @@ export function TeacherProfilePanel({
                 <button
                   type="button"
                   onClick={() => enterEditMode(claimedMember ? 'edit_claimed' : 'create_new')}
-                  className={`h-8 inline-flex items-center gap-1.5 px-3.5 rounded-lg text-xs font-semibold ${PORTAL_ROLE.btnPrimary} whitespace-nowrap shrink-0 cursor-pointer`}
+                  className={`min-h-[44px] sm:min-h-0 sm:h-8 inline-flex items-center gap-1.5 px-3.5 rounded-lg text-xs font-semibold ${PORTAL_ROLE.btnPrimary} whitespace-nowrap shrink-0 cursor-pointer`}
                 >
                   <Edit3 className="w-3.5 h-3.5" />
                   <span>
@@ -1032,7 +1043,7 @@ export function TeacherProfilePanel({
                   <button
                     type="button"
                     onClick={() => onViewDepartment(user.departmentCode)}
-                    className={`h-8 inline-flex items-center gap-1.5 px-3 rounded-lg text-xs font-medium ${PORTAL_ROLE.btnOutline} whitespace-nowrap shrink-0 cursor-pointer`}
+                    className={`min-h-[44px] sm:min-h-0 sm:h-8 inline-flex items-center gap-1.5 px-3 rounded-lg text-xs font-medium ${PORTAL_ROLE.btnOutline} whitespace-nowrap shrink-0 cursor-pointer`}
                   >
                     <ExternalLink className="w-3.5 h-3.5" />
                     <span>Public Dept Page</span>
@@ -1044,7 +1055,7 @@ export function TeacherProfilePanel({
                   onClick={() => void loadStatus()}
                   disabled={loading}
                   aria-label="Refresh profile"
-                  className={`h-8 inline-flex items-center gap-1.5 px-3 rounded-lg text-xs font-medium ${PORTAL_ROLE.btnNeutral} whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50`}
+                  className={`min-h-[44px] sm:min-h-0 sm:h-8 inline-flex items-center gap-1.5 px-3 rounded-lg text-xs font-medium ${PORTAL_ROLE.btnNeutral} whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50`}
                 >
                   <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
                   <span>Refresh</span>
@@ -1057,14 +1068,14 @@ export function TeacherProfilePanel({
                         type="button"
                         onClick={() => void handleUnclaimProfile()}
                         disabled={unclaiming}
-                        className={`h-8 px-3 rounded-lg text-xs font-semibold ${PORTAL_ROLE.btnDanger} whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50`}
+                        className={`min-h-[44px] sm:min-h-0 sm:h-8 px-3 rounded-lg text-xs font-semibold ${PORTAL_ROLE.btnDanger} whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50`}
                       >
                         {unclaiming ? 'Releasing...' : 'Confirm Release'}
                       </button>
                       <button
                         type="button"
                         onClick={() => setConfirmRelease(false)}
-                        className={`h-8 px-2.5 rounded-lg text-xs font-medium ${PORTAL_ROLE.btnNeutral} whitespace-nowrap shrink-0 cursor-pointer`}
+                        className={`min-h-[44px] sm:min-h-0 sm:h-8 px-2.5 rounded-lg text-xs font-medium ${PORTAL_ROLE.btnNeutral} whitespace-nowrap shrink-0 cursor-pointer`}
                       >
                         Cancel
                       </button>
@@ -1073,7 +1084,7 @@ export function TeacherProfilePanel({
                     <button
                       type="button"
                       onClick={() => setConfirmRelease(true)}
-                      className={`h-8 inline-flex items-center gap-1.5 px-3 rounded-lg text-xs font-medium ${PORTAL_ROLE.btnNeutral} whitespace-nowrap shrink-0 cursor-pointer`}
+                      className={`min-h-[44px] sm:min-h-0 sm:h-8 inline-flex items-center gap-1.5 px-3 rounded-lg text-xs font-medium ${PORTAL_ROLE.btnNeutral} whitespace-nowrap shrink-0 cursor-pointer`}
                     >
                       <UserX className={`w-3.5 h-3.5 ${PORTAL_ROLE.iconDanger}`} />
                       <span>Release Claim</span>
@@ -1084,7 +1095,7 @@ export function TeacherProfilePanel({
                   <button
                     type="button"
                     onClick={() => setBrowseDirectoryWhenUnclaimed(true)}
-                    className={`h-8 inline-flex items-center gap-1.5 px-3 rounded-lg text-xs font-medium ${PORTAL_ROLE.btnOutline} whitespace-nowrap shrink-0 cursor-pointer`}
+                    className={`min-h-[44px] sm:min-h-0 sm:h-8 inline-flex items-center gap-1.5 px-3 rounded-lg text-xs font-medium ${PORTAL_ROLE.btnOutline} whitespace-nowrap shrink-0 cursor-pointer`}
                   >
                     <Building2 className="w-3.5 h-3.5" />
                     <span>Browse Dept Directory</span>

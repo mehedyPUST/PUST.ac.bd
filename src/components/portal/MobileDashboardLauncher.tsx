@@ -25,6 +25,9 @@ import { PORTAL_ROLE } from './portalTheme';
 interface MobileDashboardLauncherProps {
   user: AuthUser;
   studentSelf?: StudentRecord | null;
+  studentsCount?: number;
+  loadingStudents?: boolean;
+  targetedNotificationsCount?: number;
   pendingRequestsCount?: number;
   mustChangePassword: boolean;
   campusGroupTabs: PortalTabItem[];
@@ -128,6 +131,9 @@ function getInitials(name: string): string {
 export function MobileDashboardLauncher({
   user,
   studentSelf = null,
+  studentsCount = 0,
+  loadingStudents = false,
+  targetedNotificationsCount = 0,
   pendingRequestsCount = 0,
   mustChangePassword,
   campusGroupTabs,
@@ -217,8 +223,8 @@ export function MobileDashboardLauncher({
           </button>
         </div>
 
-        {/* At-a-Glance Live Snapshot (Students & Reviewers) */}
-        {!mustChangePassword && user.role === 'student' && studentSelf && (
+        {/* At-a-Glance Live Snapshot (All Roles) */}
+        {!mustChangePassword && user.role === 'student' && (
           <button
             type="button"
             onClick={() => onSelectModule(hasStudentHubTab ? 'student-dashboard' : 'overview')}
@@ -230,7 +236,16 @@ export function MobileDashboardLauncher({
                   CGPA
                 </span>
                 <span className="font-mono text-sm font-bold text-[var(--app-accent-text)] tabular-nums">
-                  {studentSelf.cgpa.toFixed(2)} <span className="text-[11px] font-normal text-[var(--app-text-muted)]">/ 4.00</span>
+                  {studentSelf ? (
+                    <>
+                      {studentSelf.cgpa.toFixed(2)}{' '}
+                      <span className="text-[11px] font-normal text-[var(--app-text-muted)]">/ 4.00</span>
+                    </>
+                  ) : loadingStudents ? (
+                    '...'
+                  ) : (
+                    '—'
+                  )}
                 </span>
               </div>
               <div className="border-l border-[var(--app-border)] pl-3">
@@ -238,7 +253,16 @@ export function MobileDashboardLauncher({
                   Semester
                 </span>
                 <span className="font-mono text-sm font-bold text-[var(--app-text)] tabular-nums">
-                  Sem {studentSelf.currentSemester} <span className="text-[11px] font-normal text-[var(--app-text-muted)]">/ 8</span>
+                  {studentSelf ? (
+                    <>
+                      Sem {studentSelf.currentSemester}{' '}
+                      <span className="text-[11px] font-normal text-[var(--app-text-muted)]">/ 8</span>
+                    </>
+                  ) : loadingStudents ? (
+                    'Syncing...'
+                  ) : (
+                    'Active'
+                  )}
                 </span>
               </div>
             </div>
@@ -261,6 +285,75 @@ export function MobileDashboardLauncher({
             <ChevronRight className="w-4 h-4 shrink-0" />
           </button>
         )}
+
+        {!mustChangePassword && user.role !== 'student' && (() => {
+          const primaryStaffTab: PortalTab =
+            user.role === 'teacher'
+              ? 'profile'
+              : user.role === 'library'
+              ? 'library'
+              : user.role === 'hall'
+              ? 'halls'
+              : user.role === 'proctor'
+              ? 'students'
+              : user.role === 'registrar' || user.role === 'vc'
+              ? 'governance'
+              : user.role === 'dean' || user.role === 'advisor'
+              ? 'approvals'
+              : 'students';
+
+          const leftMetricLabel =
+            user.role === 'teacher'
+              ? 'Directory Claim'
+              : user.role === 'library'
+              ? 'Library Desk'
+              : user.role === 'hall'
+              ? 'Hall Desk'
+              : user.role === 'proctor'
+              ? 'Conduct Scope'
+              : user.role === 'dean' || user.role === 'advisor'
+              ? 'Student Scope'
+              : 'Student Records';
+
+          const leftMetricValue =
+            user.role === 'teacher'
+              ? user.claimedFacultyMemberId
+                ? 'Claimed'
+                : 'Unclaimed'
+              : user.role === 'library' || user.role === 'hall'
+              ? user.officeCode || user.departmentCode
+              : loadingStudents
+              ? '...'
+              : studentsCount.toLocaleString('en-US');
+
+          return (
+            <button
+              type="button"
+              onClick={() => onSelectModule(primaryStaffTab)}
+              className="w-full min-h-[48px] px-3 py-2 rounded-xl border border-[var(--app-border)] bg-[var(--app-surface-2)] hover:border-[var(--app-accent-border)] flex items-center justify-between gap-3 text-left active:scale-[0.99] transition-all cursor-pointer"
+            >
+              <div className="grid grid-cols-2 gap-3 flex-1 min-w-0">
+                <div className="min-w-0">
+                  <span className="block font-mono text-[10px] uppercase tracking-wider text-[var(--app-text-faint)] truncate">
+                    {leftMetricLabel}
+                  </span>
+                  <span className="font-mono text-sm font-bold text-[var(--app-accent-text)] tabular-nums truncate block">
+                    {leftMetricValue}
+                  </span>
+                </div>
+                <div className="border-l border-[var(--app-border)] pl-3 min-w-0">
+                  <span className="block font-mono text-[10px] uppercase tracking-wider text-[var(--app-text-faint)] truncate">
+                    Circulars
+                  </span>
+                  <span className="font-mono text-sm font-bold text-[var(--app-text)] tabular-nums truncate block">
+                    {targetedNotificationsCount} active
+                  </span>
+                </div>
+              </div>
+              <ChevronRight className="w-4 h-4 text-[var(--app-text-muted)] shrink-0" />
+            </button>
+          );
+        })()}
 
         {roleContexts.length > 1 && (
           <RoleSwitcherControl

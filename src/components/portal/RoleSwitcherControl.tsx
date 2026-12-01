@@ -61,7 +61,7 @@ export function RoleSwitcherControl({
           disabled={disabled || switching}
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
-          className={`w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg text-left cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed ${PORTAL_ROLE.chromeBtn}`}
+          className={`w-full min-h-[44px] sm:min-h-0 flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg text-left cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed ${PORTAL_ROLE.chromeBtn}`}
         >
           <span className="flex items-center gap-2 min-w-0">
             {switching ? (
@@ -89,7 +89,7 @@ export function RoleSwitcherControl({
           <div
             role="listbox"
             aria-label="Available dashboard roles"
-            className={`rounded-lg p-1 space-y-0.5 shadow-lg ${PORTAL_ROLE.modal}`}
+            className={`rounded-lg p-1 space-y-0.5 shadow-lg max-h-[60vh] overflow-y-auto overscroll-contain ${PORTAL_ROLE.modal}`}
           >
             {contexts.map((ctx) => {
               const isSelected = ctx.key === active.key;
@@ -101,7 +101,7 @@ export function RoleSwitcherControl({
                   aria-selected={isSelected}
                   disabled={switching || disabled}
                   onClick={() => handleSelect(ctx.key)}
-                  className={`w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-md text-left transition-colors cursor-pointer ${
+                  className={`w-full min-h-[44px] sm:min-h-0 flex items-center justify-between gap-2 px-2.5 py-2 sm:py-1.5 rounded-md text-left transition-colors cursor-pointer ${
                     isSelected
                       ? `${PORTAL_ROLE.rowSelected} font-semibold`
                       : `${PORTAL_ROLE.row} ${PORTAL_ROLE.body}`
@@ -131,7 +131,7 @@ export function RoleSwitcherControl({
         aria-haspopup="listbox"
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
-        className={`min-h-[40px] sm:min-h-0 sm:h-8.5 inline-flex items-center gap-1.5 px-2.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed ${PORTAL_ROLE.chromeBtn}`}
+        className={`min-h-[44px] sm:min-h-0 sm:h-8.5 inline-flex items-center gap-1.5 px-2.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed ${PORTAL_ROLE.chromeBtn}`}
       >
         {switching ? (
           <RefreshCw className={`w-3.5 h-3.5 animate-spin ${PORTAL_ROLE.iconBrand}`} />
@@ -151,7 +151,7 @@ export function RoleSwitcherControl({
         <div
           role="listbox"
           aria-label="Switch active dashboard role"
-          className={`absolute right-0 mt-2 w-72 max-w-[calc(100vw-2rem)] rounded-lg shadow-lg z-40 p-1.5 space-y-1 ${PORTAL_ROLE.modal}`}
+          className={`absolute right-0 mt-2 w-72 max-w-[calc(100vw-2rem)] max-h-[60vh] overflow-y-auto overscroll-contain rounded-lg shadow-lg z-40 p-1.5 space-y-1 ${PORTAL_ROLE.modal}`}
         >
           <p className={`px-2.5 pt-1 pb-1 font-mono text-[10px] uppercase tracking-wider text-left ${PORTAL_ROLE.secondary}`}>
             Assigned Roles ({contexts.length})
@@ -166,7 +166,7 @@ export function RoleSwitcherControl({
                 aria-selected={isSelected}
                 disabled={switching || disabled}
                 onClick={() => handleSelect(ctx.key)}
-                className={`w-full flex items-center justify-between gap-2.5 px-2.5 py-2 rounded-md text-left transition-colors cursor-pointer ${
+                className={`w-full min-h-[44px] sm:min-h-0 flex items-center justify-between gap-2.5 px-2.5 py-2 rounded-md text-left transition-colors cursor-pointer ${
                   isSelected
                     ? `${PORTAL_ROLE.rowSelected} font-semibold`
                     : `${PORTAL_ROLE.row} ${PORTAL_ROLE.body}`

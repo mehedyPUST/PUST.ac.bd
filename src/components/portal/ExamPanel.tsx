@@ -17,6 +17,7 @@ import {
   Trash2,
   UserCheck,
   Users,
+  X,
 } from 'lucide-react';
 import { pustApi } from '../../lib/api';
 import { deduplicateById } from '../../lib/listKeys';
@@ -1252,7 +1253,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setExamTab(tab.id)}
-                className={`relative px-3.5 py-2 text-xs font-medium rounded-lg whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
+                className={`relative px-3.5 py-2 text-xs font-medium rounded-lg whitespace-nowrap shrink-0 cursor-pointer transition-colors min-h-[44px] sm:min-h-0 ${
                   active ? 'text-[var(--app-surface)]' : `${PORTAL_ROLE.body} hover:text-[var(--app-heading)]`
                 }`}
               >
@@ -1364,7 +1365,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                             setActiveCommitteeIdForArrange(cm.id);
                             setExamTab('committees');
                           }}
-                          className={`px-3 py-1.5 text-xs rounded-lg cursor-pointer whitespace-nowrap shrink-0 transition-colors ${
+                          className={`px-3 py-2 text-xs rounded-lg cursor-pointer whitespace-nowrap shrink-0 transition-colors min-h-[44px] sm:min-h-0 ${
                             isSelected
                               ? PORTAL_ROLE.btnPrimary
                               : PORTAL_ROLE.btnNeutral
@@ -1380,7 +1381,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                             );
                             setExamTab('raw-grades');
                           }}
-                          className={`px-3 py-1.5 text-xs rounded-lg cursor-pointer whitespace-nowrap shrink-0 transition-colors ${PORTAL_ROLE.btnNeutral}`}
+                          className={`px-3 py-2 text-xs rounded-lg cursor-pointer whitespace-nowrap shrink-0 transition-colors min-h-[44px] sm:min-h-0 ${PORTAL_ROLE.btnNeutral}`}
                         >
                           Review Raw Grades
                         </button>
@@ -1839,7 +1840,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                 <button
                   type="submit"
                   disabled={savingCourse}
-                  className={`${PORTAL_ROLE.btnPrimary} px-4 py-2 text-xs font-medium rounded-lg disabled:opacity-50 cursor-pointer whitespace-nowrap shrink-0`}
+                  className={`${PORTAL_ROLE.btnPrimary} px-4 py-2 text-xs font-medium rounded-lg disabled:opacity-50 cursor-pointer whitespace-nowrap shrink-0 min-h-[44px] sm:min-h-0`}
                 >
                   {savingCourse ? 'Adding Course...' : 'Add Course'}
                 </button>
@@ -1970,7 +1971,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                     <button
                       type="submit"
                       disabled={savingTeacherAssign || !assignTeacherId}
-                      className={`${PORTAL_ROLE.btnPrimary} px-4 py-2 text-xs font-medium rounded-lg disabled:opacity-50 cursor-pointer sm:whitespace-nowrap text-center min-h-[38px]`}
+                      className={`${PORTAL_ROLE.btnPrimary} px-4 py-2 text-xs font-medium rounded-lg disabled:opacity-50 cursor-pointer sm:whitespace-nowrap text-center min-h-[44px] sm:min-h-[38px]`}
                     >
                       {savingTeacherAssign ? 'Saving Assignment...' : 'Assign Courses to Faculty'}
                     </button>
@@ -2284,7 +2285,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                 <button
                   type="submit"
                   disabled={savingCommittee || !ecChairId}
-                  className={`${PORTAL_ROLE.btnPrimary} px-4 py-2 text-xs font-medium rounded-lg disabled:opacity-50 cursor-pointer sm:whitespace-nowrap text-center min-h-[38px]`}
+                  className={`${PORTAL_ROLE.btnPrimary} px-4 py-2 text-xs font-medium rounded-lg disabled:opacity-50 cursor-pointer sm:whitespace-nowrap text-center min-h-[44px] sm:min-h-[38px]`}
                 >
                   {savingCommittee ? 'Creating Committee...' : 'Create Exam Committee'}
                 </button>
@@ -2332,7 +2333,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                             type="button"
                             disabled={busyCommitteeId === c.id}
                             onClick={() => handleToggleCommitteeStatus(c)}
-                            className={`px-2.5 py-1 rounded-lg text-xs ${PORTAL_ROLE.btnNeutral} cursor-pointer`}
+                            className={`px-3 py-1.5 rounded-lg text-xs ${PORTAL_ROLE.btnNeutral} cursor-pointer min-h-[44px] sm:min-h-0`}
                           >
                             {c.status === 'active' ? 'Dissolve' : 'Reactivate'}
                           </button>
@@ -2341,7 +2342,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                             disabled={busyCommitteeId === c.id}
                             onClick={() => handleDeleteCommittee(c)}
                             aria-label={`Remove ${c.title}`}
-                            className={`p-1.5 rounded-lg ${PORTAL_ROLE.btnDanger} cursor-pointer`}
+                            className={`p-2 rounded-lg ${PORTAL_ROLE.btnDanger} cursor-pointer min-h-[44px] sm:min-h-0 inline-flex items-center justify-center`}
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                           </button>
@@ -2928,23 +2929,45 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                 Student Academic ID
               </label>
               <div className="flex items-stretch gap-1.5">
-                <input
-                  id="gradebook-academic-id"
-                  type="text"
-                  required
-                  value={resAcademicId}
-                  onChange={(e) => {
-                    manualGradebookLockRef.current = null;
-                    setResAcademicId(e.target.value);
-                  }}
-                  placeholder="e.g. 220101"
-                  className={`w-full min-w-0 px-3 py-2 text-xs font-mono ${PORTAL_ROLE.input} tabular-nums`}
-                />
+                <div className="relative flex-1 min-w-0">
+                  <input
+                    id="gradebook-academic-id"
+                    type="search"
+                    enterKeyHint="search"
+                    required
+                    value={resAcademicId}
+                    onChange={(e) => {
+                      manualGradebookLockRef.current = null;
+                      setResAcademicId(e.target.value);
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' && resAcademicId.trim().length >= 3) {
+                        e.preventDefault();
+                        fetchStudentContext(resAcademicId, true);
+                      }
+                    }}
+                    placeholder="e.g. 220101"
+                    className={`w-full min-w-0 px-3 pr-8 py-2 text-xs font-mono ${PORTAL_ROLE.input} tabular-nums min-h-[44px] sm:min-h-0`}
+                  />
+                  {resAcademicId && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        manualGradebookLockRef.current = null;
+                        setResAcademicId('');
+                      }}
+                      aria-label="Clear student academic ID"
+                      className={`absolute right-2 top-1/2 -translate-y-1/2 p-1 rounded ${PORTAL_ROLE.secondary} hover:text-[var(--app-heading)] cursor-pointer`}
+                    >
+                      <X className="w-3.5 h-3.5" />
+                    </button>
+                  )}
+                </div>
                 <button
                   type="button"
                   onClick={() => fetchStudentContext(resAcademicId, true)}
                   disabled={studentLookupLoading || resAcademicId.trim().length < 3}
-                  className={`inline-flex items-center gap-1 px-3 py-2 text-xs font-medium rounded-lg ${PORTAL_ROLE.btnOutline} disabled:opacity-50 cursor-pointer whitespace-nowrap shrink-0`}
+                  className={`inline-flex items-center gap-1 px-3 py-2 text-xs font-medium rounded-lg ${PORTAL_ROLE.btnOutline} disabled:opacity-50 cursor-pointer whitespace-nowrap shrink-0 min-h-[44px] sm:min-h-0`}
                 >
                   <Search className="w-3.5 h-3.5" />
                   {studentLookupLoading ? 'Loading' : 'Retrieve'}
@@ -3384,7 +3407,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
             <button
               type="button"
               onClick={addBlankCourseRow}
-              className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-lg ${PORTAL_ROLE.btnOutline} cursor-pointer whitespace-nowrap shrink-0`}
+              className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-lg ${PORTAL_ROLE.btnOutline} cursor-pointer whitespace-nowrap shrink-0 min-h-[44px] sm:min-h-0`}
             >
               <Plus className="w-3.5 h-3.5" />
               Add Custom Course Row
@@ -3396,7 +3419,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                     type="button"
                     disabled={publishingResult}
                     onClick={(e) => handlePublishResult(e, 'chairman')}
-                    className={`${PORTAL_ROLE.btnPrimary} inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-xs font-semibold rounded-lg disabled:opacity-50 cursor-pointer sm:whitespace-nowrap text-center min-h-[40px]`}
+                    className={`${PORTAL_ROLE.btnPrimary} inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-xs font-semibold rounded-lg disabled:opacity-50 cursor-pointer sm:whitespace-nowrap text-center min-h-[44px] sm:min-h-[40px]`}
                   >
                     <Send className="w-3.5 h-3.5 shrink-0" />
                     {publishingResult
@@ -3408,7 +3431,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                       type="button"
                       disabled={publishingResult}
                       onClick={(e) => handlePublishResult(e, 'admin')}
-                      className={`${PORTAL_ROLE.btnOutline} inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-xs font-semibold rounded-lg disabled:opacity-50 cursor-pointer sm:whitespace-nowrap text-center min-h-[40px]`}
+                      className={`${PORTAL_ROLE.btnOutline} inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-xs font-semibold rounded-lg disabled:opacity-50 cursor-pointer sm:whitespace-nowrap text-center min-h-[44px] sm:min-h-[40px]`}
                     >
                       <Send className="w-3.5 h-3.5 shrink-0" />
                       Forward to Admin Office
@@ -3423,7 +3446,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                       type="button"
                       disabled={publishingResult}
                       onClick={(e) => handlePublishResult(e, 'admin')}
-                      className={`${PORTAL_ROLE.btnOutline} inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-xs font-semibold rounded-lg disabled:opacity-50 cursor-pointer sm:whitespace-nowrap text-center min-h-[40px]`}
+                      className={`${PORTAL_ROLE.btnOutline} inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-xs font-semibold rounded-lg disabled:opacity-50 cursor-pointer sm:whitespace-nowrap text-center min-h-[44px] sm:min-h-[40px]`}
                     >
                       <Send className="w-3.5 h-3.5 shrink-0" />
                       Forward to Admin Office
@@ -3432,7 +3455,7 @@ export function ExamPanel({ user, departments }: ExamPanelProps) {
                   <button
                     type="submit"
                     disabled={publishingResult}
-                    className={`${PORTAL_ROLE.btnPrimary} px-5 py-2.5 text-xs font-semibold rounded-lg disabled:opacity-50 cursor-pointer sm:whitespace-nowrap text-center min-h-[40px]`}
+                    className={`${PORTAL_ROLE.btnPrimary} px-5 py-2.5 text-xs font-semibold rounded-lg disabled:opacity-50 cursor-pointer sm:whitespace-nowrap text-center min-h-[44px] sm:min-h-[40px]`}
                   >
                     {publishingResult ? 'Saving Result...' : 'Calculate SGPA & Publish Result'}
                   </button>

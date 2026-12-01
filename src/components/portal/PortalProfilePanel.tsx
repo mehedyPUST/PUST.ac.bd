@@ -131,7 +131,7 @@ export function PortalProfilePanel({
               type="button"
               disabled={mustChangePassword}
               onClick={() => onSelectTab('overview')}
-              className={`h-8 px-3 inline-flex items-center gap-1.5 rounded-lg ${PORTAL_ROLE.btnNeutral} text-xs font-medium whitespace-nowrap cursor-pointer`}
+              className={`min-h-[44px] sm:min-h-0 sm:h-8 px-3 inline-flex items-center gap-1.5 rounded-lg ${PORTAL_ROLE.btnNeutral} text-xs font-medium whitespace-nowrap cursor-pointer`}
             >
               <LayoutDashboard className="w-3.5 h-3.5" />
               <span>Overview</span>
@@ -142,7 +142,7 @@ export function PortalProfilePanel({
                 <button
                   type="button"
                   onClick={() => onViewDepartment(user.departmentCode)}
-                  className={`h-8 px-3 inline-flex items-center gap-1.5 rounded-lg ${PORTAL_ROLE.btnNeutral} text-xs font-medium whitespace-nowrap cursor-pointer`}
+                  className={`min-h-[44px] sm:min-h-0 sm:h-8 px-3 inline-flex items-center gap-1.5 rounded-lg ${PORTAL_ROLE.btnNeutral} text-xs font-medium whitespace-nowrap cursor-pointer`}
                 >
                   <ExternalLink className="w-3.5 h-3.5" />
                   <span>Dept Page</span>
@@ -151,7 +151,7 @@ export function PortalProfilePanel({
             <button
               type="button"
               onClick={onNavigateVerify}
-              className={`h-8 px-3 inline-flex items-center gap-1.5 rounded-lg ${PORTAL_ROLE.btnOutline} text-xs font-medium whitespace-nowrap cursor-pointer`}
+              className={`min-h-[44px] sm:min-h-0 sm:h-8 px-3 inline-flex items-center gap-1.5 rounded-lg ${PORTAL_ROLE.btnOutline} text-xs font-medium whitespace-nowrap cursor-pointer`}
             >
               <ShieldCheck className={`w-3.5 h-3.5 ${PORTAL_ROLE.iconMetric}`} />
               <span>Verify Registry</span>
@@ -205,7 +205,7 @@ export function PortalProfilePanel({
                         type="button"
                         disabled={mustChangePassword || switchingRole || isActive}
                         onClick={() => onSwitchRole(ctx.key)}
-                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs ${
+                        className={`min-h-[44px] sm:min-h-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs ${
                           isActive
                             ? `${PORTAL_ROLE.btnPrimary} font-semibold cursor-default`
                             : `${PORTAL_ROLE.btnNeutral} cursor-pointer`
@@ -380,7 +380,23 @@ export function PortalProfilePanel({
       {/* Aligned 12-Column Details & Activity Grid */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
         <div className="xl:col-span-7 space-y-6">
-          {user.role === 'student' && studentSelf ? (
+          {user.role === 'student' && !studentSelf ? (
+            <div className={`${PORTAL_ROLE.card} rounded-lg p-5 sm:p-6 space-y-3 shadow-2xs`}>
+              <div className={`flex items-center justify-between gap-2 border-b ${PORTAL_ROLE.dividerSubtle} pb-3`}>
+                <h3 className={`font-serif text-lg font-medium ${PORTAL_ROLE.heading}`}>
+                  Academic &amp; Administrative Remarks
+                </h3>
+                <span className={`font-mono text-xs ${PORTAL_ROLE.secondary}`}>
+                  {loadingStudents ? 'Syncing...' : 'Official Ledger'}
+                </span>
+              </div>
+              <p className={`text-xs ${PORTAL_ROLE.secondary}`}>
+                {loadingStudents
+                  ? 'Fetching your Chairman, Proctor, and Admin remarks and admission documents...'
+                  : 'No remarks or verified packet synced yet.'}
+              </p>
+            </div>
+          ) : user.role === 'student' && studentSelf ? (
             <>
               <div className={`${PORTAL_ROLE.card} rounded-lg p-5 sm:p-6 space-y-4 shadow-2xs`}>
                 <div className={`flex items-center justify-between gap-2 border-b ${PORTAL_ROLE.dividerSubtle} pb-3`}>
@@ -556,7 +572,7 @@ export function PortalProfilePanel({
                       type="button"
                       onClick={() => void onRemoveBookmark(b.itemId)}
                       aria-label="Remove bookmark"
-                      className={`p-1.5 rounded-lg ${PORTAL_ROLE.btnNeutral} cursor-pointer shrink-0`}
+                      className={`min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-0 p-2 sm:p-1.5 inline-flex items-center justify-center rounded-lg ${PORTAL_ROLE.btnNeutral} cursor-pointer shrink-0`}
                     >
                       <Trash2 className={`w-3.5 h-3.5 ${PORTAL_ROLE.iconDanger}`} />
                     </button>
@@ -578,7 +594,7 @@ export function PortalProfilePanel({
                 <button
                   type="button"
                   onClick={onNavigateVerify}
-                  className={`text-xs font-medium ${PORTAL_ROLE.link} cursor-pointer`}
+                  className={`min-h-[44px] sm:min-h-0 px-2 inline-flex items-center text-xs font-medium ${PORTAL_ROLE.link} cursor-pointer`}
                 >
                   Verify →
                 </button>
@@ -598,7 +614,7 @@ export function PortalProfilePanel({
                     <button
                       type="button"
                       onClick={() => onOpenReceipt(r)}
-                      className={`h-8 px-2.5 rounded-lg ${PORTAL_ROLE.btnOutline} text-xs font-semibold cursor-pointer whitespace-nowrap shrink-0`}
+                      className={`min-h-[44px] sm:min-h-0 sm:h-8 px-3 sm:px-2.5 rounded-lg ${PORTAL_ROLE.btnOutline} text-xs font-semibold cursor-pointer whitespace-nowrap shrink-0`}
                     >
                       Receipt
                     </button>
