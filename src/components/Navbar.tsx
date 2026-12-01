@@ -2052,6 +2052,27 @@ export function Navbar({
                 aria-label="Mobile navigation"
                 className="relative z-10 flex-1 min-h-0 overflow-y-auto overscroll-contain px-3 py-2.5 space-y-0.5 text-[13.5px]"
               >
+                <div className="grid grid-cols-3 gap-1.5 pb-2.5 mb-2 border-b border-[var(--app-border)]">
+                  {[
+                    { label: 'Departments', href: '/academics/departments', active: pathname.startsWith('/academics/departments') },
+                    { label: 'Notices', href: '/notices', active: pathname.startsWith('/notices') },
+                    { label: 'Admissions', href: '/admissions', active: pathname.startsWith('/admissions') },
+                  ].map((quick) => (
+                    <button
+                      key={quick.href}
+                      type="button"
+                      onClick={() => go(quick.href)}
+                      className={`min-h-[40px] px-2 py-1.5 rounded-lg text-center text-xs font-semibold border transition-colors cursor-pointer truncate ${
+                        quick.active
+                          ? 'bg-[var(--app-accent-dim)] border-[var(--app-accent-border)] text-[var(--app-accent-text)]'
+                          : 'bg-[var(--app-surface)]/80 border-[var(--app-border)] text-[var(--app-text-secondary)] hover:text-[var(--app-accent-text)] hover:border-[var(--app-accent-border)]'
+                      }`}
+                    >
+                      {quick.label}
+                    </button>
+                  ))}
+                </div>
+
                 <p className="px-2.5 pb-1 text-[11px] font-medium text-[var(--app-text-faint)] text-left">
                   Explore
                 </p>

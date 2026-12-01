@@ -410,12 +410,12 @@ export function HomePage({
                           aria-pressed={bannerUserPaused}
                           aria-label={bannerUserPaused ? 'Resume campus banner slideshow' : 'Pause campus banner slideshow'}
                           title={bannerUserPaused ? 'Resume slideshow' : 'Pause slideshow'}
-                          className="w-8 h-8 min-w-[32px] min-h-[32px] sm:w-7 sm:h-7 inline-flex items-center justify-center rounded-md bg-white/10 hover:bg-white/20 border border-white/20 text-white transition-colors cursor-pointer shrink-0"
+                          className="w-10 h-10 min-w-[40px] min-h-[40px] sm:w-7 sm:h-7 sm:min-w-[28px] sm:min-h-[28px] inline-flex items-center justify-center rounded-lg sm:rounded-md bg-white/10 hover:bg-white/20 border border-white/20 text-white transition-colors cursor-pointer shrink-0"
                         >
                           {bannerUserPaused ? (
-                            <Play className="w-3 h-3" />
+                            <Play className="w-3.5 h-3.5 sm:w-3 sm:h-3" />
                           ) : (
-                            <Pause className="w-3 h-3" />
+                            <Pause className="w-3.5 h-3.5 sm:w-3 sm:h-3" />
                           )}
                         </button>
                       </div>
@@ -700,7 +700,7 @@ export function HomePage({
                             key={idx}
                             className={
                               idx === 0
-                                ? 'first-letter:font-serif first-letter:text-[3.1rem] first-letter:font-semibold first-letter:float-left first-letter:mr-3 first-letter:mt-1 first-letter:leading-[0.82] first-letter:text-[var(--app-accent-text)]'
+                                ? 'first-letter:font-serif first-letter:text-[2.5rem] sm:first-letter:text-[3.1rem] first-letter:font-semibold first-letter:float-left first-letter:mr-2.5 sm:first-letter:mr-3 first-letter:mt-1 first-letter:leading-[0.82] first-letter:text-[var(--app-accent-text)]'
                                 : ''
                             }
                           >
@@ -804,7 +804,7 @@ export function HomePage({
                       previousVcs.map((vc, idx) => (
                         <div
                           key={vc.id}
-                          className="px-6 py-5 hover:bg-[var(--app-surface-2)]/50 transition-colors space-y-1.5"
+                          className="px-4 py-4 sm:px-6 sm:py-5 hover:bg-[var(--app-surface-2)]/50 transition-colors space-y-1.5"
                         >
                           <div className="flex items-start justify-between gap-3">
                             <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
@@ -1581,7 +1581,7 @@ export function HomePage({
                   {upcomingSeminars.map((ev, idx) => (
                     <div
                       key={ev.id}
-                      className={`px-5 py-4 space-y-1.5 bg-[var(--app-surface)] hover:bg-[var(--app-surface-2)]/65 transition-colors ${
+                      className={`px-4 py-3.5 sm:px-5 sm:py-4 space-y-1.5 bg-[var(--app-surface)] hover:bg-[var(--app-surface-2)]/65 transition-colors ${
                         idx >= 2 ? 'md:border-t lg:border-t-0 border-[var(--app-border)]' : ''
                       }`}
                     >

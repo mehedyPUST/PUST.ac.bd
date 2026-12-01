@@ -23,7 +23,7 @@ import { APP_THEMES } from '../lib/theme';
 import { getAvailableRoleContexts } from '../lib/roleContext';
 import { pustApi } from '../lib/api';
 import { AdminModeSwitch } from './AdminModeSwitch';
-import { DASHBOARD_MOBILE_LAUNCHER_EVENT } from './MobileBottomNav';
+import { DASHBOARD_MOBILE_OVERVIEW_EVENT } from './MobileBottomNav';
 import { PustCrest } from './PustCrest';
 import { usePust } from './PustContext';
 import { ThemeSwitcher } from './ThemeSwitcher';
@@ -40,13 +40,13 @@ import { DigitalDocumentModal, type DigitalDocumentData } from './portal/Digital
 import { ExamPanel } from './portal/ExamPanel';
 import { HallPanel } from './portal/HallPanel';
 import { LibraryPanel } from './portal/LibraryPanel';
-import { MobileDashboardLauncher } from './portal/MobileDashboardLauncher';
 import { OfficeFlowPanel } from './portal/OfficeFlowPanel';
 import { PortalAuthGateway } from './portal/PortalAuthGateway';
 import { PortalOverviewPanel } from './portal/PortalOverviewPanel';
 import { PortalProfilePanel } from './portal/PortalProfilePanel';
 import { PortalStudentLedgerPanel } from './portal/PortalStudentLedgerPanel';
 import { RoleSwitcherControl } from './portal/RoleSwitcherControl';
+import { ScrollableFilterBar } from './ScrollableFilterBar';
 import { StudentDashboardSection } from './portal/StudentDashboardSection';
 import { TeacherProfilePanel } from './portal/TeacherProfilePanel';
 import {
@@ -255,40 +255,40 @@ export function PortalView({
   const userId = user?.id ?? null;
   const userRole = user?.role ?? null;
   const userMustChangePassword = Boolean(user?.mustChangePassword);
-  const [mobileShowLauncher, setMobileShowLauncher] = useState<boolean>(
-    () => !requestedTabParam && !userMustChangePassword
-  );
 
   useEffect(() => {
-    function handleOpenMobileLauncher() {
+    function handleOpenMobileOverview() {
       setMobileMenuOpen(false);
       setNotificationsOpen(false);
-      setMobileShowLauncher(true);
-      if (typeof window === 'undefined') return;
-      const url = new URL(window.location.href);
-      url.searchParams.delete('tab');
-      url.searchParams.delete('action');
-      url.searchParams.delete('section');
-      window.history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
-      const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-      window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+      if (!userMustChangePassword) {
+        setActiveTab('overview');
+        if (typeof window !== 'undefined') {
+          const url = new URL(window.location.href);
+          url.searchParams.delete('tab');
+          url.searchParams.delete('action');
+          url.searchParams.delete('section');
+          window.history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
+        }
+      }
+      if (typeof window !== 'undefined') {
+        const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+      }
     }
-    window.addEventListener(DASHBOARD_MOBILE_LAUNCHER_EVENT, handleOpenMobileLauncher);
+    window.addEventListener(DASHBOARD_MOBILE_OVERVIEW_EVENT, handleOpenMobileOverview);
     return () => {
-      window.removeEventListener(DASHBOARD_MOBILE_LAUNCHER_EVENT, handleOpenMobileLauncher);
+      window.removeEventListener(DASHBOARD_MOBILE_OVERVIEW_EVENT, handleOpenMobileOverview);
     };
-  }, []);
+  }, [userMustChangePassword]);
 
   useEffect(() => {
     if (!userId) return;
     if (userMustChangePassword) {
       setActiveTab('profile');
-      setMobileShowLauncher(false);
       return;
     }
     if (requestedTabParam && VALID_PORTAL_TABS.includes(requestedTabParam)) {
       setActiveTab(requestedTabParam);
-      setMobileShowLauncher(false);
     } else if (!requestedTabParam) {
       setActiveTab((curr) => (curr === 'overview' ? curr : curr));
     }
@@ -380,15 +380,12 @@ export function PortalView({
   const selectTab = useCallback(
     (
       nextTab: PortalTab,
-      options?: { scrollToTop?: boolean; keepMobileLauncher?: boolean }
+      options?: { scrollToTop?: boolean }
     ) => {
       const effectiveTab: PortalTab =
         user?.mustChangePassword && nextTab !== 'profile' ? 'profile' : nextTab;
       setActiveTab(effectiveTab);
       setMobileMenuOpen(false);
-      if (!options?.keepMobileLauncher) {
-        setMobileShowLauncher(false);
-      }
       if (typeof window === 'undefined') return;
 
       const url = new URL(window.location.href);
@@ -415,20 +412,6 @@ export function PortalView({
     },
     [user?.mustChangePassword]
   );
-
-  const returnToMobileLauncher = useCallback(() => {
-    setMobileMenuOpen(false);
-    setNotificationsOpen(false);
-    setMobileShowLauncher(true);
-    if (typeof window === 'undefined') return;
-    const url = new URL(window.location.href);
-    url.searchParams.delete('tab');
-    url.searchParams.delete('action');
-    url.searchParams.delete('section');
-    window.history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
-    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
-  }, []);
 
   const ensureActiveSidebarLinkVisible = useCallback(() => {
     if (typeof window === 'undefined') return;
@@ -466,7 +449,6 @@ export function PortalView({
   async function handleAuthenticated(authedUser: AuthUser) {
     setLogoutError(null);
     setRoleSwitchError(null);
-    setMobileShowLauncher(!authedUser.mustChangePassword && !requestedTabParam);
     onUserChange(authedUser);
     await Promise.all([onBookmarksChange(), onNoticesChange(), onCmsChange()]);
     if (typeof window !== 'undefined') {
@@ -526,7 +508,6 @@ export function PortalView({
         : 'overview';
       selectTab(nextTab, {
         scrollToTop: false,
-        keepMobileLauncher: !nextUser.mustChangePassword && mobileShowLauncher,
       });
       await onNoticesChange();
     } catch (err) {
@@ -621,7 +602,8 @@ export function PortalView({
     title: string,
     items: PortalTabItem[],
     collapsed: boolean,
-    withTopDivider = false
+    withTopDivider = false,
+    hideIcons = false
   ) {
     if (items.length === 0) return null;
     return (
@@ -663,7 +645,7 @@ export function PortalView({
               className={`group relative w-full flex items-center rounded-xl text-[13px] transition-colors text-left ${
                 collapsed
                   ? 'justify-center h-10 px-0'
-                  : 'gap-2.5 min-h-[44px] lg:min-h-[38px] px-2.5 py-1.5'
+                  : 'gap-2.5 min-h-[44px] lg:min-h-[38px] px-3 lg:px-2.5 py-2 lg:py-1.5'
               } ${
                 isActive
                   ? `${PORTAL_ROLE.navItemActive} border border-[var(--app-accent-border)]/70 font-semibold cursor-pointer`
@@ -672,14 +654,16 @@ export function PortalView({
                   : `${PORTAL_ROLE.navItem} border border-transparent font-medium cursor-pointer`
               }`}
             >
-              <Icon
-                className={`w-4 h-4 shrink-0 transition-colors ${
-                  isActive
-                    ? 'text-[var(--app-accent-text)]'
-                    : 'text-[var(--app-text-muted)] group-hover:text-[var(--app-text)]'
-                }`}
-                strokeWidth={isActive ? 2.15 : 1.8}
-              />
+              {!hideIcons && (
+                <Icon
+                  className={`w-4 h-4 shrink-0 transition-colors ${
+                    isActive
+                      ? 'text-[var(--app-accent-text)]'
+                      : 'text-[var(--app-text-muted)] group-hover:text-[var(--app-text)]'
+                  }`}
+                  strokeWidth={isActive ? 2.15 : 1.8}
+                />
+              )}
               {!collapsed && (
                 <motion.span
                   initial={{ opacity: 0, x: -6 }}
@@ -867,50 +851,28 @@ export function PortalView({
             data-portal-grid="university-name"
             className={`relative z-10 px-2.5 sm:px-5 min-h-[48px] h-12 lg:h-[60px] flex items-center justify-between gap-2 bg-transparent lg:rounded-2xl ${PORTAL_ROLE.bentoMain} lg:bg-[var(--color-surface-raised)]`}
           >
-            {/* Left: Mobile Launcher / Back Trigger + Animated Breadcrumb */}
+            {/* Left: Mobile Drawer Trigger + Crest + Animated Breadcrumb */}
             <div className="flex items-center gap-2 sm:gap-2.5 min-w-0 flex-1">
-              {mobileShowLauncher ? (
-                <div className="lg:hidden flex items-center gap-2 min-w-0">
-                  <div className="w-8 h-8 rounded-xl bg-[var(--color-surface-subtle)] border border-[var(--color-border-default)]/80 flex items-center justify-center shrink-0">
-                    <PustCrest size={20} />
-                  </div>
-                  <div className="min-w-0">
-                    <p className={`text-[13px] font-bold tracking-tight truncate leading-tight text-left ${PORTAL_ROLE.heading}`}>
-                      PUST Dashboard
-                    </p>
-                    <p className={`text-[10.5px] font-medium truncate leading-tight text-left ${PORTAL_ROLE.secondary}`}>
-                      {ROLE_LABELS[user.role]}
-                    </p>
-                  </div>
+              <div className="lg:hidden flex items-center gap-2 shrink-0">
+                <button
+                  ref={mobileDrawerTriggerRef}
+                  type="button"
+                  onClick={() => setMobileMenuOpen(true)}
+                  aria-label="Open dashboard navigation menu"
+                  aria-expanded={mobileMenuOpen}
+                  aria-controls="portal-mobile-drawer"
+                  className={`min-w-[44px] min-h-[44px] h-11 w-11 inline-flex items-center justify-center rounded-xl cursor-pointer shrink-0 active:scale-95 transition-transform ${PORTAL_ROLE.chromeBtn}`}
+                >
+                  <Menu className="w-4 h-4" />
+                </button>
+                <div className="hidden min-[360px]:flex w-8 h-8 rounded-xl bg-[var(--color-surface-subtle)] border border-[var(--color-border-default)]/80 items-center justify-center shrink-0">
+                  <PustCrest size={19} />
                 </div>
-              ) : (
-                <div className="lg:hidden flex items-center gap-1.5 shrink-0">
-                  <button
-                    type="button"
-                    onClick={returnToMobileLauncher}
-                    aria-label="Back to dashboard apps"
-                    className={`min-w-[44px] min-h-[44px] h-11 w-11 min-[400px]:w-auto min-[400px]:px-2.5 inline-flex items-center justify-center gap-1 rounded-xl text-xs font-semibold cursor-pointer shrink-0 active:scale-95 transition-transform ${PORTAL_ROLE.chromeBtn}`}
-                  >
-                    <ChevronLeft className="w-4 h-4 shrink-0" />
-                    <span className="hidden min-[400px]:inline">Apps</span>
-                  </button>
-                  <button
-                    ref={mobileDrawerTriggerRef}
-                    type="button"
-                    onClick={() => setMobileMenuOpen(true)}
-                    aria-label="Open dashboard navigation menu"
-                    aria-expanded={mobileMenuOpen}
-                    aria-controls="portal-mobile-drawer"
-                    className={`min-w-[44px] min-h-[44px] h-11 w-11 inline-flex items-center justify-center rounded-xl cursor-pointer shrink-0 ${PORTAL_ROLE.chromeBtn}`}
-                  >
-                    <Menu className="w-4 h-4" />
-                  </button>
-                </div>
-              )}
+              </div>
 
               <nav
                 aria-label="Dashboard breadcrumb"
-                className={`${mobileShowLauncher ? 'hidden lg:flex' : 'flex'} items-center gap-2 text-sm min-w-0`}
+                className="flex items-center gap-2 text-sm min-w-0"
               >
                 <span className={`font-medium hidden sm:inline whitespace-nowrap ${PORTAL_ROLE.secondary}`}>
                   PUST
@@ -925,7 +887,7 @@ export function PortalView({
                     animate={{ opacity: 1, y: 0 }}
                     exit={shouldReduceMotion ? undefined : { opacity: 0, y: -3 }}
                     transition={{ duration: 0.14, ease: [0.22, 1, 0.36, 1] }}
-                    className={`font-semibold truncate text-[13px] sm:text-sm ${PORTAL_ROLE.heading}`}
+                    className={`font-semibold truncate text-[13.5px] sm:text-sm ${PORTAL_ROLE.heading}`}
                   >
                     {activeTabMeta.label}
                   </motion.span>
@@ -1195,18 +1157,20 @@ export function PortalView({
                 </div>
 
                 <nav className="flex-1 min-h-0 overflow-y-auto overscroll-contain scrollbar-subtle px-3 py-3 space-y-3">
-                  {renderNavGroup('Campus & Services', campusGroupTabs, false, false)}
+                  {renderNavGroup('Campus & Services', campusGroupTabs, false, false, true)}
                   {renderNavGroup(
                     'Records & Workflow',
                     workflowGroupTabs,
                     false,
-                    campusGroupTabs.length > 0
+                    campusGroupTabs.length > 0,
+                    true
                   )}
                   {renderNavGroup(
                     adminGroupTitle,
                     adminGroupTabs,
                     false,
-                    campusGroupTabs.length > 0 || workflowGroupTabs.length > 0
+                    campusGroupTabs.length > 0 || workflowGroupTabs.length > 0,
+                    true
                   )}
                 </nav>
 
@@ -1283,34 +1247,42 @@ export function PortalView({
               </div>
             )}
 
-            <div className={mobileShowLauncher ? 'lg:hidden' : 'hidden'}>
-              <MobileDashboardLauncher
-                user={user}
-                studentSelf={studentSelf}
-                studentsCount={students.length}
-                loadingStudents={loadingStudents}
-                targetedNotificationsCount={targetedNotifications.length}
-                pendingRequestsCount={pendingFacultyRequestCount}
-                mustChangePassword={mustChangePassword}
-                campusGroupTabs={campusGroupTabs}
-                workflowGroupTabs={workflowGroupTabs}
-                adminGroupTabs={adminGroupTabs}
-                adminGroupTitle={adminGroupTitle}
-                roleContexts={roleContexts}
-                activeRoleKey={activeRoleKey}
-                switchingRole={switchingRole}
-                refreshingWorkspace={refreshingWorkspace}
-                getTabCountBadge={getTabCountBadge}
-                onSelectModule={(tabId) => selectTab(tabId)}
-                onSwitchRole={handleSwitchRole}
-                onNavigateCampus={(path) => navigateTo(path)}
-                onOpenCmsDirectory={user.role === 'admin' ? openCmsDirectory : undefined}
-                onRefreshWorkspace={() => void handleRefreshWorkspace()}
-                onLogout={() => void handleLogout()}
-              />
-            </div>
+            {/* Clean Mobile Typographic Module Switcher (< lg, zero icon grid) */}
+            {portalTabs.length > 1 && !mustChangePassword && (
+              <div className="lg:hidden -mx-1 px-1">
+                <ScrollableFilterBar
+                  as="nav"
+                  aria-label="Switch dashboard module"
+                  className={`w-full p-1 rounded-xl ${PORTAL_ROLE.tabBar}`}
+                  trackClassName="gap-1 flex-nowrap"
+                >
+                  {portalTabs.map((tab) => {
+                    const isActive = resolvedTab === tab.id;
+                    const countBadge = getTabCountBadge(tab.id);
+                    return (
+                      <button
+                        key={tab.id}
+                        type="button"
+                        aria-current={isActive ? 'page' : undefined}
+                        onClick={() => selectTab(tab.id, { scrollToTop: false })}
+                        className={`min-h-[40px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                          isActive ? PORTAL_ROLE.tabActive : PORTAL_ROLE.tab
+                        }`}
+                      >
+                        <span>{tab.label}</span>
+                        {countBadge !== null && (
+                          <span className="font-mono text-[10.5px] font-bold tabular-nums text-[var(--app-highlight)]">
+                            {countBadge}
+                          </span>
+                        )}
+                      </button>
+                    );
+                  })}
+                </ScrollableFilterBar>
+              </div>
+            )}
 
-            <div className={mobileShowLauncher ? 'hidden lg:block w-full flex-1 min-w-0' : 'w-full flex-1 min-w-0'}>
+            <div className="w-full flex-1 min-w-0">
             <motion.div
               key={`${activeRoleKey}-${resolvedTab}`}
               initial={{ opacity: 0.85, y: 4 }}

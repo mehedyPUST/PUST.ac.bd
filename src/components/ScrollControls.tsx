@@ -132,7 +132,7 @@ export function GoToTopButton() {
       data-go-to-top="true"
       className={`fixed right-4 sm:right-5 z-[35] print:hidden group w-11 h-11 min-w-[44px] min-h-[44px] rounded-full border border-[var(--app-glass-border)] nav-frosted-glass-strong text-[var(--app-text)] hover:shadow-md hover:border-[var(--app-accent-border)] active:scale-95 transition-all duration-200 flex items-center justify-center cursor-pointer ${
         hasMobileBottomBar
-          ? 'bottom-[calc(3.75rem+env(safe-area-inset-bottom))] lg:bottom-5'
+          ? 'bottom-[calc(4rem+env(safe-area-inset-bottom))] lg:bottom-5'
           : 'bottom-[max(1rem,env(safe-area-inset-bottom))] sm:bottom-5'
       } ${
         showGoToTop

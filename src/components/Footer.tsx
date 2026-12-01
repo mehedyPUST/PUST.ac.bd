@@ -95,14 +95,14 @@ export function Footer({ onNavigate }: FooterProps) {
 
         <nav
           aria-label="Footer quick navigation"
-          className="grid grid-cols-3 gap-x-2 border-t border-white/10 pt-1 text-xs text-slate-200"
+          className="grid grid-cols-3 gap-x-3 border-t border-white/10 pt-1.5 text-xs text-slate-200"
         >
           {MOBILE_ESSENTIAL_LINKS.map((item) => (
             <Link
               key={item.route}
               href={item.route}
               onClick={(e) => handleLinkClick(e, item.route)}
-              className="min-h-[44px] inline-flex items-center font-medium text-slate-200 hover:text-white transition-colors whitespace-nowrap"
+              className="min-h-[44px] inline-flex items-center font-medium text-slate-200 hover:text-white active:opacity-80 transition-colors whitespace-nowrap"
             >
               {item.label}
             </Link>
@@ -111,9 +111,9 @@ export function Footer({ onNavigate }: FooterProps) {
             type="button"
             aria-expanded={mobileDetailsOpen}
             onClick={() => setMobileDetailsOpen((v) => !v)}
-            className="min-h-[44px] inline-flex items-center justify-end gap-1 text-xs font-medium text-amber-300 hover:text-amber-200 transition-colors cursor-pointer whitespace-nowrap"
+            className="min-h-[44px] inline-flex items-center justify-start gap-1 text-xs font-semibold text-amber-300 hover:text-amber-200 active:opacity-80 transition-colors cursor-pointer whitespace-nowrap"
           >
-            <span>{mobileDetailsOpen ? 'Less' : 'Contact'}</span>
+            <span>{mobileDetailsOpen ? 'Hide Info' : 'Contact'}</span>
             <ChevronDown
               className={`w-3.5 h-3.5 transition-transform duration-150 ${
                 mobileDetailsOpen ? 'rotate-180' : ''

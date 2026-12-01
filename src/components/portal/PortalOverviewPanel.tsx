@@ -220,18 +220,18 @@ export function PortalOverviewPanel({
       )}
 
       {/* Band 2: Unified 4-Column Executive KPI Strip */}
-      <dl className="grid grid-cols-1 min-[420px]:grid-cols-2 xl:grid-cols-4 gap-3">
+      <dl className="grid grid-cols-2 xl:grid-cols-4 gap-2.5 sm:gap-3">
         {user.role === 'student' ? (
           <>
-            <div className={`${PORTAL_ROLE.kpiBrand} p-4 sm:p-5 flex flex-col justify-between gap-3`}>
+            <div className={`${PORTAL_ROLE.kpiBrand} p-3.5 sm:p-5 flex flex-col justify-between gap-2.5 sm:gap-3`}>
               <div className="flex items-start justify-between gap-2">
-                <dt className={`text-xs font-medium ${PORTAL_ROLE.secondary}`}>Cumulative CGPA</dt>
-                <span className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 portal-kpi-brand-icon">
+                <dt className={`text-[11px] sm:text-xs font-medium ${PORTAL_ROLE.secondary}`}>Cumulative CGPA</dt>
+                <span className="hidden sm:flex w-8 h-8 rounded-lg items-center justify-center shrink-0 portal-kpi-brand-icon">
                   <GraduationCap className="w-4 h-4" />
                 </span>
               </div>
               <div className="space-y-2">
-                <dd className="font-mono text-2xl sm:text-[26px] font-bold portal-kpi-brand-value tabular-nums leading-none">
+                <dd className="font-mono text-xl sm:text-[26px] font-bold portal-kpi-brand-value tabular-nums leading-none">
                   {studentDisplayCgpa}
                   {studentSelf && (
                     <span className={`text-xs font-normal ${PORTAL_ROLE.secondary}`}> / 4.00</span>
@@ -243,22 +243,22 @@ export function PortalOverviewPanel({
                     style={{ width: `${cgpaPct}%` }}
                   />
                 </div>
-                <p className={`text-xs truncate text-left ${PORTAL_ROLE.secondary}`}>
+                <p className={`text-[11px] sm:text-xs truncate text-left ${PORTAL_ROLE.secondary}`}>
                   {(studentSelf?.departmentCode || user.departmentCode)} ·{' '}
                   {studentSelf ? 'Academic standing' : 'Syncing academic standing'}
                 </p>
               </div>
             </div>
 
-            <div className={`${PORTAL_ROLE.kpiInfo} p-4 sm:p-5 flex flex-col justify-between gap-3`}>
+            <div className={`${PORTAL_ROLE.kpiInfo} p-3.5 sm:p-5 flex flex-col justify-between gap-2.5 sm:gap-3`}>
               <div className="flex items-start justify-between gap-2">
-                <dt className={`text-xs font-medium ${PORTAL_ROLE.secondary}`}>Current Semester</dt>
-                <span className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 portal-kpi-info-icon">
+                <dt className={`text-[11px] sm:text-xs font-medium ${PORTAL_ROLE.secondary}`}>Current Semester</dt>
+                <span className="hidden sm:flex w-8 h-8 rounded-lg items-center justify-center shrink-0 portal-kpi-info-icon">
                   <BookOpen className="w-4 h-4" />
                 </span>
               </div>
               <div className="space-y-2">
-                <dd className="font-mono text-2xl sm:text-[26px] font-bold portal-kpi-info-value tabular-nums leading-none">
+                <dd className="font-mono text-xl sm:text-[26px] font-bold portal-kpi-info-value tabular-nums leading-none">
                   {studentDisplaySem}
                   {studentSelf && (
                     <span className={`text-xs font-normal ${PORTAL_ROLE.secondary}`}> / 8</span>
@@ -276,35 +276,35 @@ export function PortalOverviewPanel({
               </div>
             </div>
 
-            <div className={`${PORTAL_ROLE.kpiAmber} p-4 sm:p-5 flex flex-col justify-between gap-3`}>
+            <div className={`${PORTAL_ROLE.kpiAmber} p-3.5 sm:p-5 flex flex-col justify-between gap-2.5 sm:gap-3`}>
               <div className="flex items-start justify-between gap-2">
-                <dt className={`text-xs font-medium ${PORTAL_ROLE.secondary}`}>Settled Payments</dt>
-                <span className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 portal-kpi-amber-icon">
+                <dt className={`text-[11px] sm:text-xs font-medium ${PORTAL_ROLE.secondary}`}>Settled Payments</dt>
+                <span className="hidden sm:flex w-8 h-8 rounded-lg items-center justify-center shrink-0 portal-kpi-amber-icon">
                   <Receipt className="w-4 h-4" />
                 </span>
               </div>
               <div className="space-y-1.5">
-                <dd className="font-mono text-2xl sm:text-[26px] font-bold portal-kpi-amber-value tabular-nums leading-none">
+                <dd className="font-mono text-xl sm:text-[26px] font-bold portal-kpi-amber-value tabular-nums leading-none">
                   {loadingStudents && receipts.length === 0 ? '...' : `৳${totalSettledBdt.toLocaleString('en-US')}`}
                 </dd>
-                <p className={`text-xs tabular-nums text-left ${PORTAL_ROLE.secondary}`}>
-                  {receipts.length} verified fee receipt(s)
+                <p className={`text-[11px] sm:text-xs tabular-nums text-left ${PORTAL_ROLE.secondary}`}>
+                  {receipts.length} verified receipt(s)
                 </p>
               </div>
             </div>
 
-            <div className={`${PORTAL_ROLE.kpiViolet} p-4 sm:p-5 flex flex-col justify-between gap-3`}>
+            <div className={`${PORTAL_ROLE.kpiViolet} p-3.5 sm:p-5 flex flex-col justify-between gap-2.5 sm:gap-3`}>
               <div className="flex items-start justify-between gap-2">
-                <dt className={`text-xs font-medium ${PORTAL_ROLE.secondary}`}>Hall &amp; Conduct</dt>
-                <span className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 portal-kpi-violet-icon">
+                <dt className={`text-[11px] sm:text-xs font-medium ${PORTAL_ROLE.secondary}`}>Hall &amp; Conduct</dt>
+                <span className="hidden sm:flex w-8 h-8 rounded-lg items-center justify-center shrink-0 portal-kpi-violet-icon">
                   <CheckCircle2 className="w-4 h-4" />
                 </span>
               </div>
               <div className="space-y-1.5">
-                <dd className="text-lg sm:text-xl font-bold portal-kpi-violet-value leading-tight truncate">
+                <dd className="text-base sm:text-xl font-bold portal-kpi-violet-value leading-tight truncate">
                   {studentSelf?.disciplinaryStatus || (loadingStudents ? 'Syncing...' : 'Clear')}
                 </dd>
-                <p className={`text-xs truncate text-left ${PORTAL_ROLE.secondary}`}>
+                <p className={`text-[11px] sm:text-xs truncate text-left ${PORTAL_ROLE.secondary}`}>
                   {studentDisplayHall}
                 </p>
               </div>
@@ -312,32 +312,32 @@ export function PortalOverviewPanel({
           </>
         ) : (
           <>
-            <div className={`${PORTAL_ROLE.kpiBrand} p-4 sm:p-5 flex flex-col justify-between gap-3`}>
+            <div className={`${PORTAL_ROLE.kpiBrand} p-3.5 sm:p-5 flex flex-col justify-between gap-2.5 sm:gap-3`}>
               <div className="flex items-start justify-between gap-2">
-                <dt className={`text-xs font-medium ${PORTAL_ROLE.secondary}`}>Student Records</dt>
-                <span className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 portal-kpi-brand-icon">
+                <dt className={`text-[11px] sm:text-xs font-medium ${PORTAL_ROLE.secondary}`}>Student Records</dt>
+                <span className="hidden sm:flex w-8 h-8 rounded-lg items-center justify-center shrink-0 portal-kpi-brand-icon">
                   <Users className="w-4 h-4" />
                 </span>
               </div>
               <div className="space-y-1.5">
-                <dd className="font-mono text-2xl sm:text-[26px] font-bold portal-kpi-brand-value tabular-nums leading-none">
+                <dd className="font-mono text-xl sm:text-[26px] font-bold portal-kpi-brand-value tabular-nums leading-none">
                   {loadingStudents ? '...' : studentsCount.toLocaleString('en-US')}
                 </dd>
-                <p className={`text-xs text-left ${PORTAL_ROLE.secondary}`}>
+                <p className={`text-[11px] sm:text-xs text-left truncate ${PORTAL_ROLE.secondary}`}>
                   Scoped to {user.departmentCode} ledger
                 </p>
               </div>
             </div>
 
-            <div className={`${PORTAL_ROLE.kpiInfo} p-4 sm:p-5 flex flex-col justify-between gap-3`}>
+            <div className={`${PORTAL_ROLE.kpiInfo} p-3.5 sm:p-5 flex flex-col justify-between gap-2.5 sm:gap-3`}>
               <div className="flex items-start justify-between gap-2">
-                <dt className={`text-xs font-medium ${PORTAL_ROLE.secondary}`}>Targeted Circulars</dt>
-                <span className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 portal-kpi-info-icon">
+                <dt className={`text-[11px] sm:text-xs font-medium ${PORTAL_ROLE.secondary}`}>Targeted Circulars</dt>
+                <span className="hidden sm:flex w-8 h-8 rounded-lg items-center justify-center shrink-0 portal-kpi-info-icon">
                   <Bell className="w-4 h-4" />
                 </span>
               </div>
               <div className="space-y-2">
-                <dd className="font-mono text-2xl sm:text-[26px] font-bold portal-kpi-info-value tabular-nums leading-none">
+                <dd className="font-mono text-xl sm:text-[26px] font-bold portal-kpi-info-value tabular-nums leading-none">
                   {targetedNotifications.length}
                   <span className={`text-xs font-normal ${PORTAL_ROLE.secondary}`}> / {noticeScopeTotal}</span>
                 </dd>
@@ -347,7 +347,7 @@ export function PortalOverviewPanel({
                     style={{ width: `${noticeCoveragePct}%` }}
                   />
                 </div>
-                <p className={`text-xs truncate text-left ${PORTAL_ROLE.secondary}`}>
+                <p className={`text-[11px] sm:text-xs truncate text-left ${PORTAL_ROLE.secondary}`}>
                   {targetedNotifications[0]?.publishedAt
                     ? `Latest ${targetedNotifications[0].publishedAt}`
                     : `Central & ${user.departmentCode}`}
@@ -355,33 +355,33 @@ export function PortalOverviewPanel({
               </div>
             </div>
 
-            <div className={`${PORTAL_ROLE.kpiAmber} p-4 sm:p-5 flex flex-col justify-between gap-3`}>
+            <div className={`${PORTAL_ROLE.kpiAmber} p-3.5 sm:p-5 flex flex-col justify-between gap-2.5 sm:gap-3`}>
               <div className="flex items-start justify-between gap-2">
-                <dt className={`text-xs font-medium ${PORTAL_ROLE.secondary}`}>Assigned Unit</dt>
-                <span className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 portal-kpi-amber-icon">
+                <dt className={`text-[11px] sm:text-xs font-medium ${PORTAL_ROLE.secondary}`}>Assigned Unit</dt>
+                <span className="hidden sm:flex w-8 h-8 rounded-lg items-center justify-center shrink-0 portal-kpi-amber-icon">
                   <Building2 className="w-4 h-4" />
                 </span>
               </div>
               <div className="space-y-1.5">
-                <dd className="font-mono text-xl sm:text-2xl font-bold portal-kpi-amber-value leading-tight truncate">
+                <dd className="font-mono text-lg sm:text-2xl font-bold portal-kpi-amber-value leading-tight truncate">
                   {user.officeCode || user.departmentCode}
                 </dd>
-                <p className={`text-xs truncate text-left ${PORTAL_ROLE.secondary}`}>
+                <p className={`text-[11px] sm:text-xs truncate text-left ${PORTAL_ROLE.secondary}`}>
                   {user.designation || ROLE_LABELS[user.role]} · {roleContextCount} role(s)
                 </p>
               </div>
             </div>
 
-            <div className={`${PORTAL_ROLE.kpiViolet} p-4 sm:p-5 flex flex-col justify-between gap-3`}>
+            <div className={`${PORTAL_ROLE.kpiViolet} p-3.5 sm:p-5 flex flex-col justify-between gap-2.5 sm:gap-3`}>
               <div className="flex items-start justify-between gap-2">
-                <dt className={`text-xs font-medium ${PORTAL_ROLE.secondary}`}>
+                <dt className={`text-[11px] sm:text-xs font-medium ${PORTAL_ROLE.secondary}`}>
                   {isReviewRole
                     ? 'Profile Approvals'
                     : user.role === 'teacher'
                     ? 'Directory Claim'
                     : 'Active Modules'}
                 </dt>
-                <span className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 portal-kpi-violet-icon">
+                <span className="hidden sm:flex w-8 h-8 rounded-lg items-center justify-center shrink-0 portal-kpi-violet-icon">
                   {isReviewRole ? (
                     <ClipboardCheck className="w-4 h-4" />
                   ) : (
@@ -390,7 +390,7 @@ export function PortalOverviewPanel({
                 </span>
               </div>
               <div className="space-y-2">
-                <dd className="font-mono text-2xl sm:text-[26px] font-bold portal-kpi-violet-value tabular-nums leading-none">
+                <dd className="font-mono text-xl sm:text-[26px] font-bold portal-kpi-violet-value tabular-nums leading-none">
                   {isReviewRole
                     ? pendingFacultyRequestsCount
                     : user.role === 'teacher'
@@ -407,7 +407,7 @@ export function PortalOverviewPanel({
                     />
                   </div>
                 )}
-                <p className={`text-xs tabular-nums text-left ${PORTAL_ROLE.secondary}`}>
+                <p className={`text-[11px] sm:text-xs tabular-nums truncate text-left ${PORTAL_ROLE.secondary}`}>
                   {isReviewRole
                     ? `${pendingFacultyRequestsCount} pending review · ${bookmarks.length} pinned`
                     : `${bookmarks.length} saved bookmark(s)`}
@@ -651,11 +651,11 @@ export function PortalOverviewPanel({
                 : 'Saved Bookmarks'}
             </h2>
 
-            <div className="flex flex-wrap items-center gap-2.5 max-w-full">
+            <div className="flex items-center justify-between gap-2 w-full sm:w-auto">
               <div
                 role="tablist"
                 aria-label="Recent notices and records"
-                className={`inline-flex flex-wrap max-w-full items-center p-0.5 rounded-lg ${PORTAL_ROLE.tabBar}`}
+                className={`inline-flex flex-nowrap items-center p-0.5 rounded-lg ${PORTAL_ROLE.tabBar}`}
               >
                 <button
                   id="overview-tab-notices"
@@ -664,7 +664,7 @@ export function PortalOverviewPanel({
                   aria-selected={rightPanelTab === 'notices'}
                   aria-controls="overview-panel-feed"
                   onClick={() => setRightPanelTab('notices')}
-                  className={`min-h-[44px] sm:min-h-0 sm:h-7 px-3 sm:px-2.5 rounded-md text-xs sm:text-[11px] font-semibold tabular-nums cursor-pointer whitespace-nowrap ${
+                  className={`min-h-[40px] sm:min-h-0 sm:h-7 px-3 sm:px-2.5 rounded-md text-xs sm:text-[11px] font-semibold tabular-nums cursor-pointer whitespace-nowrap ${
                     rightPanelTab === 'notices' ? PORTAL_ROLE.tabActive : PORTAL_ROLE.tab
                   }`}
                 >
@@ -677,7 +677,7 @@ export function PortalOverviewPanel({
                   aria-selected={rightPanelTab === 'records'}
                   aria-controls="overview-panel-feed"
                   onClick={() => setRightPanelTab('records')}
-                  className={`min-h-[44px] sm:min-h-0 sm:h-7 px-3 sm:px-2.5 rounded-md text-xs sm:text-[11px] font-semibold tabular-nums cursor-pointer whitespace-nowrap ${
+                  className={`min-h-[40px] sm:min-h-0 sm:h-7 px-3 sm:px-2.5 rounded-md text-xs sm:text-[11px] font-semibold tabular-nums cursor-pointer whitespace-nowrap ${
                     rightPanelTab === 'records' ? PORTAL_ROLE.tabActive : PORTAL_ROLE.tab
                   }`}
                 >
@@ -686,7 +686,7 @@ export function PortalOverviewPanel({
                     : `Bookmarks (${bookmarks.length})`}
                 </button>
               </div>
-              <span className="font-mono text-xs font-semibold text-[var(--app-accent-text)] tabular-nums">
+              <span className="font-mono text-xs font-semibold text-[var(--app-accent-text)] tabular-nums shrink-0">
                 {rightPanelTab === 'notices'
                   ? `${targetedNotifications.length}/${noticeScopeTotal}`
                   : receipts.length > 0
@@ -817,7 +817,30 @@ export function PortalOverviewPanel({
           </span>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+        {/* Mobile Editorial Directory List (< sm — zero icon grid) */}
+        <div className="sm:hidden rounded-xl border border-[var(--color-border-default)] divide-y divide-[var(--color-border-default)] overflow-hidden bg-[var(--color-surface-subtle)]/25">
+          {quickModules.map((mod) => (
+            <button
+              key={mod.id}
+              type="button"
+              onClick={() => onSelectTab(mod.id)}
+              className="group w-full min-h-[54px] px-3.5 py-3 text-left hover:bg-[var(--color-surface-subtle)] active:bg-[var(--color-surface-subtle)] transition-colors cursor-pointer flex items-center justify-between gap-3"
+            >
+              <div className="min-w-0 space-y-0.5">
+                <p className={`text-[13px] font-semibold truncate ${PORTAL_ROLE.heading}`}>
+                  {mod.label}
+                </p>
+                <p className={`text-[11.5px] truncate ${PORTAL_ROLE.secondary}`}>
+                  {mod.desc}
+                </p>
+              </div>
+              <ArrowRight className="w-4 h-4 shrink-0 text-[var(--app-text-faint)] group-hover:text-[var(--app-accent-text)] transition-colors" />
+            </button>
+          ))}
+        </div>
+
+        {/* Tablet & Desktop Grid (sm+) */}
+        <div className="hidden sm:grid sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
           {quickModules.map((mod) => {
             const Icon = mod.icon;
             return (

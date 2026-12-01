@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation';
 import { Bell, Building2, Home, LayoutGrid } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
 
-export const DASHBOARD_MOBILE_LAUNCHER_EVENT = 'pust:dashboard-mobile-launcher';
+export const DASHBOARD_MOBILE_OVERVIEW_EVENT = 'pust:dashboard-mobile-overview';
 
 interface BottomNavItem {
   id: 'home' | 'departments' | 'notices' | 'dashboard';
@@ -57,7 +57,7 @@ export function MobileBottomNav() {
       item.id === 'dashboard' &&
       (pathname.startsWith('/dashboard') || pathname.startsWith('/portal'))
     ) {
-      window.dispatchEvent(new CustomEvent(DASHBOARD_MOBILE_LAUNCHER_EVENT));
+      window.dispatchEvent(new CustomEvent(DASHBOARD_MOBILE_OVERVIEW_EVENT));
       return;
     }
     if (item.isActive(pathname)) {
@@ -72,7 +72,7 @@ export function MobileBottomNav() {
       data-mobile-bottom-nav="true"
       className="lg:hidden fixed inset-x-0 bottom-0 z-40 nav-frosted-glass border-t border-[var(--app-glass-border)] pb-[env(safe-area-inset-bottom)] print:hidden"
     >
-      <div className="grid grid-cols-4 h-[48px] max-w-lg mx-auto px-1.5 items-center">
+      <div className="grid grid-cols-4 h-[52px] max-w-lg mx-auto px-1.5 items-center gap-0.5">
         {MOBILE_BOTTOM_NAV_ITEMS.map((item) => {
           const Icon = item.icon;
           const active = item.isActive(pathname);
@@ -82,7 +82,7 @@ export function MobileBottomNav() {
               href={item.href}
               onClick={() => handleItemClick(item)}
               aria-current={active ? 'page' : undefined}
-              className={`relative min-h-[44px] w-full flex flex-col items-center justify-center gap-0.5 py-1 rounded-xl transition-colors active:scale-95 ${
+              className={`relative min-h-[44px] w-full flex flex-col items-center justify-center gap-1 py-1 rounded-xl transition-colors active:scale-95 ${
                 active
                   ? 'text-[var(--app-accent-text)] font-semibold bg-[var(--app-accent-dim)]/55'
                   : 'text-[var(--app-text-muted)] hover:text-[var(--app-text)] font-medium'
@@ -104,7 +104,7 @@ export function MobileBottomNav() {
                 className="relative z-10 w-[18px] h-[18px] shrink-0"
                 strokeWidth={active ? 2.25 : 1.8}
               />
-              <span className="text-[10.5px] leading-none whitespace-nowrap tracking-tight text-center">
+              <span className="text-[11px] leading-none whitespace-nowrap tracking-tight text-center">
                 {item.label}
               </span>
             </Link>

@@ -25,7 +25,7 @@ export async function generateMetadata({
 
   const title = `Department of ${dept.name} (${dept.code})`;
   const description =
-    dept.overview?.slice(0, 180) ||
+    dept.summary?.slice(0, 180) ||
     `Academic programs, faculty directory, laboratories, and notices for the Department of ${dept.name} at Pabna University of Science and Technology (PUST).`;
 
   return {
@@ -61,7 +61,7 @@ export default async function DepartmentPage({
     '@context': 'https://schema.org',
     '@type': 'EducationalOrganization',
     name: `Department of ${matched.name} (${matched.code})`,
-    description: matched.overview,
+    description: matched.summary,
     parentOrganization: {
       '@type': 'CollegeOrUniversity',
       name: 'Pabna University of Science and Technology',

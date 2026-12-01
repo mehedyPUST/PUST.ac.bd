@@ -312,9 +312,9 @@ export function DepartmentNavbar({
           <nav
             id="dept-mobile-section-menu"
             aria-label="Department sections menu"
-            className="md:hidden border-t border-[var(--app-glass-border)] nav-frosted-glass-strong px-3.5 py-3 space-y-2.5 max-h-[70dvh] overflow-y-auto overscroll-contain"
+            className="md:hidden border-t border-[var(--app-glass-border)] nav-frosted-glass-strong px-3.5 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] space-y-2.5 max-h-[70dvh] overflow-y-auto overscroll-contain"
           >
-            <div className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-1.5">
+            <div className="rounded-xl border border-[var(--app-border)] bg-[var(--app-surface)]/85 divide-y divide-[var(--app-border)] overflow-hidden">
               {DEPARTMENT_NAV_ITEMS.map((item) => {
                 const active = !isPersonPage && activeTab === item.id;
                 return (
@@ -323,13 +323,19 @@ export function DepartmentNavbar({
                     type="button"
                     aria-current={active ? 'page' : undefined}
                     onClick={() => handleTabSelect(item.id)}
-                    className={`w-full min-h-[44px] px-3 py-2 rounded-xl text-left text-xs font-semibold flex items-center justify-between active:scale-[0.98] transition-all cursor-pointer ${
+                    className={`w-full min-h-[44px] px-3.5 py-2.5 text-left text-[13px] flex items-center justify-between gap-2 transition-colors cursor-pointer ${
                       active
-                        ? 'bg-[var(--app-accent-dim)] border border-[var(--app-accent-border)] text-[var(--app-accent-text)]'
-                        : 'border border-[var(--app-border)]/70 bg-[var(--app-surface-2)]/50 text-[var(--app-text-secondary)] hover:bg-[var(--app-surface-2)] hover:text-[var(--app-text)]'
+                        ? 'bg-[var(--app-accent-dim)] text-[var(--app-accent-text)] font-semibold'
+                        : 'text-[var(--app-text-secondary)] font-medium hover:bg-[var(--app-surface-2)] hover:text-[var(--app-text)]'
                     }`}
                   >
                     <span className="truncate">{item.label}</span>
+                    {active && (
+                      <span
+                        aria-hidden="true"
+                        className="w-1.5 h-1.5 rounded-full bg-[var(--app-accent)] shrink-0"
+                      />
+                    )}
                   </button>
                 );
               })}
