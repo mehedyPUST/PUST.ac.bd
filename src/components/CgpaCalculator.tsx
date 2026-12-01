@@ -147,11 +147,11 @@ export function CgpaCalculator() {
             </h3>
           </div>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 w-full sm:w-auto">
           <button
             type="button"
             onClick={handleReset}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] text-xs font-medium rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface)] text-[var(--app-text-secondary)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-accent-text)] whitespace-nowrap shrink-0 cursor-pointer"
+            className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[36px] text-xs font-medium rounded-xl sm:rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface)] text-[var(--app-text-secondary)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-accent-text)] active:scale-95 transition-transform whitespace-nowrap shrink-0 cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             Reset
@@ -159,11 +159,38 @@ export function CgpaCalculator() {
           <button
             type="button"
             onClick={addCourse}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 min-h-[36px] text-xs font-semibold rounded-lg bg-[var(--app-accent)] text-[var(--app-accent-ink)] hover:bg-[var(--app-accent-hover)] whitespace-nowrap shrink-0 cursor-pointer"
+            className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 min-h-[44px] sm:min-h-[36px] text-xs font-semibold rounded-xl sm:rounded-lg bg-[var(--app-accent)] text-[var(--app-accent-ink)] hover:bg-[var(--app-accent-hover)] active:scale-95 transition-transform whitespace-nowrap shrink-0 cursor-pointer"
           >
             <Plus className="w-3.5 h-3.5" />
             Add Course
           </button>
+        </div>
+      </div>
+
+      {/* Mobile Live Term Summary Strip */}
+      <div className="lg:hidden px-4 py-3 border-b border-[var(--app-border)] bg-[var(--app-surface)]/80 flex items-center justify-between gap-3">
+        <div className="min-w-0">
+          <p className="font-mono text-[10px] uppercase tracking-wider text-[var(--app-accent-text)] font-semibold">
+            Live Term SGPA
+          </p>
+          <p className="text-xs font-medium text-[var(--app-text-secondary)] truncate">
+            {summary.standing} · {summary.termAttemptedCredits.toFixed(1)} cr
+          </p>
+        </div>
+        <div className="flex items-baseline gap-3 shrink-0">
+          {summary.hasPrior && (
+            <div className="text-right">
+              <span className="block font-mono text-[9.5px] uppercase tracking-wider text-[var(--app-text-faint)]">
+                CGPA
+              </span>
+              <span className="font-mono text-base font-semibold text-[var(--app-text)] tabular-nums">
+                {summary.cgpa.toFixed(2)}
+              </span>
+            </div>
+          )}
+          <span className="font-mono text-2xl font-semibold text-[var(--app-accent-text)] tabular-nums">
+            {summary.sgpa.toFixed(2)}
+          </span>
         </div>
       </div>
 
@@ -179,26 +206,37 @@ export function CgpaCalculator() {
               return (
                 <div
                   key={course.id}
-                  className="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center p-3 rounded-xl border border-[var(--app-border)] card-surface-gradient-alt"
+                  className="grid grid-cols-2 sm:grid-cols-12 gap-2.5 items-center p-3 rounded-xl border border-[var(--app-border)] card-surface-gradient-alt"
                 >
-                  <div className="sm:col-span-3">
-                    <label
-                      htmlFor={codeId}
-                      className="block text-[10px] font-mono uppercase tracking-wider text-[var(--app-text-faint)] mb-1"
-                    >
-                      Course {idx + 1}
-                    </label>
+                  <div className="col-span-2 sm:col-span-3">
+                    <div className="flex items-center justify-between mb-1">
+                      <label
+                        htmlFor={codeId}
+                        className="block text-[10px] font-mono uppercase tracking-wider text-[var(--app-text-faint)]"
+                      >
+                        Course {idx + 1}
+                      </label>
+                      <button
+                        type="button"
+                        onClick={() => removeCourse(course.id)}
+                        disabled={courses.length <= 1}
+                        aria-label={`Remove ${course.code}`}
+                        className="sm:hidden min-w-[44px] min-h-[44px] -my-2 -mr-2 inline-flex items-center justify-center rounded-lg text-[var(--app-text-faint)] hover:text-[var(--app-danger-text)] hover:bg-[var(--app-danger-bg)] disabled:opacity-40 cursor-pointer"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    </div>
                     <input
                       id={codeId}
                       type="text"
                       value={course.code}
                       onChange={(e) => updateCourse(course.id, { code: e.target.value })}
                       placeholder="e.g. CSE 3101"
-                      className="w-full min-h-[36px] px-2.5 py-1.5 text-xs font-mono rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface)] text-[var(--app-text)] focus:outline-none focus:border-[var(--app-accent)]"
+                      className="w-full min-h-[44px] sm:min-h-[36px] px-2.5 py-1.5 text-xs font-mono rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface)] text-[var(--app-text)] focus:outline-none focus:border-[var(--app-accent)]"
                     />
                   </div>
 
-                  <div className="sm:col-span-2">
+                  <div className="col-span-1 sm:col-span-2">
                     <label
                       htmlFor={creditsId}
                       className="block text-[10px] font-mono uppercase tracking-wider text-[var(--app-text-faint)] mb-1"
@@ -208,16 +246,17 @@ export function CgpaCalculator() {
                     <input
                       id={creditsId}
                       type="number"
+                      inputMode="decimal"
                       min="0.5"
                       max="6"
                       step="0.25"
                       value={course.credits}
                       onChange={(e) => updateCourse(course.id, { credits: e.target.value })}
-                      className="w-full min-h-[36px] px-2.5 py-1.5 text-xs font-mono tabular-nums rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface)] text-[var(--app-text)] focus:outline-none focus:border-[var(--app-accent)]"
+                      className="w-full min-h-[44px] sm:min-h-[36px] px-2.5 py-1.5 text-xs font-mono tabular-nums rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface)] text-[var(--app-text)] focus:outline-none focus:border-[var(--app-accent)]"
                     />
                   </div>
 
-                  <div className="sm:col-span-3">
+                  <div className="col-span-1 sm:col-span-3">
                     <label
                       htmlFor={modeId}
                       className="block text-[10px] font-mono uppercase tracking-wider text-[var(--app-text-faint)] mb-1"
@@ -232,14 +271,14 @@ export function CgpaCalculator() {
                           mode: e.target.value as 'grade' | 'marks',
                         })
                       }
-                      className="w-full min-h-[36px] px-2.5 py-1.5 text-xs rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface)] text-[var(--app-text)] focus:outline-none focus:border-[var(--app-accent)]"
+                      className="w-full min-h-[44px] sm:min-h-[36px] px-2.5 py-1.5 text-xs rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface)] text-[var(--app-text)] focus:outline-none focus:border-[var(--app-accent)]"
                     >
                       <option value="grade">Letter Grade</option>
                       <option value="marks">Numerical Marks (%)</option>
                     </select>
                   </div>
 
-                  <div className="sm:col-span-3">
+                  <div className="col-span-2 sm:col-span-3">
                     <label
                       htmlFor={valueId}
                       className="block text-[10px] font-mono uppercase tracking-wider text-[var(--app-text-faint)] mb-1"
@@ -253,7 +292,7 @@ export function CgpaCalculator() {
                         onChange={(e) =>
                           updateCourse(course.id, { gradePoint: e.target.value })
                         }
-                        className="w-full min-h-[36px] px-2.5 py-1.5 text-xs font-mono rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface)] text-[var(--app-text)] focus:outline-none focus:border-[var(--app-accent)]"
+                        className="w-full min-h-[44px] sm:min-h-[36px] px-2.5 py-1.5 text-xs font-mono rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface)] text-[var(--app-text)] focus:outline-none focus:border-[var(--app-accent)]"
                       >
                         {PUST_GRADES.map((g) => (
                           <option key={g.letter} value={g.gp}>
@@ -265,17 +304,18 @@ export function CgpaCalculator() {
                       <input
                         id={valueId}
                         type="number"
+                        inputMode="decimal"
                         min="0"
                         max="100"
                         step="1"
                         value={course.marks}
                         onChange={(e) => updateCourse(course.id, { marks: e.target.value })}
-                        className="w-full min-h-[36px] px-2.5 py-1.5 text-xs font-mono tabular-nums rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface)] text-[var(--app-text)] focus:outline-none focus:border-[var(--app-accent)]"
+                        className="w-full min-h-[44px] sm:min-h-[36px] px-2.5 py-1.5 text-xs font-mono tabular-nums rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface)] text-[var(--app-text)] focus:outline-none focus:border-[var(--app-accent)]"
                       />
                     )}
                   </div>
 
-                  <div className="sm:col-span-1 flex sm:justify-end sm:pt-4">
+                  <div className="hidden sm:flex sm:col-span-1 justify-end pt-4">
                     <button
                       type="button"
                       onClick={() => removeCourse(course.id)}
@@ -302,13 +342,14 @@ export function CgpaCalculator() {
               <input
                 id="cgpa-prior-credits"
                 type="number"
+                inputMode="decimal"
                 min="0"
                 max="200"
                 step="0.5"
                 value={priorCredits}
                 onChange={(e) => setPriorCredits(e.target.value)}
                 placeholder="e.g. 60.0"
-                className="w-full min-h-[38px] px-3 py-2 text-xs font-mono tabular-nums rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface)] text-[var(--app-text)] placeholder:text-[var(--app-text-faint)] focus:outline-none focus:border-[var(--app-accent)]"
+                className="w-full min-h-[44px] sm:min-h-[38px] px-3 py-2 text-xs font-mono tabular-nums rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface)] text-[var(--app-text)] placeholder:text-[var(--app-text-faint)] focus:outline-none focus:border-[var(--app-accent)]"
               />
             </div>
             <div>
@@ -321,13 +362,14 @@ export function CgpaCalculator() {
               <input
                 id="cgpa-prior-cgpa"
                 type="number"
+                inputMode="decimal"
                 min="0"
                 max="4"
                 step="0.01"
                 value={priorCgpa}
                 onChange={(e) => setPriorCgpa(e.target.value)}
                 placeholder="e.g. 3.45"
-                className="w-full min-h-[38px] px-3 py-2 text-xs font-mono tabular-nums rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface)] text-[var(--app-text)] placeholder:text-[var(--app-text-faint)] focus:outline-none focus:border-[var(--app-accent)]"
+                className="w-full min-h-[44px] sm:min-h-[38px] px-3 py-2 text-xs font-mono tabular-nums rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface)] text-[var(--app-text)] placeholder:text-[var(--app-text-faint)] focus:outline-none focus:border-[var(--app-accent)]"
               />
             </div>
           </div>

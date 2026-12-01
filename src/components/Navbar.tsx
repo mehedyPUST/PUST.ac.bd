@@ -45,6 +45,7 @@ import type {
 import { AdminModeSwitch } from './AdminModeSwitch';
 import { GlobalSearchBar } from './GlobalSearchBar';
 import { PustCrest } from './PustCrest';
+import { PwaInstallButton } from './PwaManager';
 import { ThemeSwitcher } from './ThemeSwitcher';
 
 interface NavbarProps {
@@ -716,9 +717,9 @@ export function Navbar({
               setMobileSearchOpen(false);
             }}
             title="Pabna University of Science and Technology"
-            className="relative z-10 my-1 lg:my-0 min-w-[44px] min-h-[44px] lg:min-w-0 lg:min-h-0 rounded-xl lg:rounded-none bg-white/95 lg:bg-white ring-1 ring-white/25 lg:ring-0 shadow-xs lg:shadow-none p-2 lg:p-2.5 xl:p-3 flex items-center justify-center shrink-0 self-center lg:self-stretch transition-transform active:scale-95 lg:active:scale-100"
+            className="relative z-10 my-0.5 lg:my-0 min-w-[44px] min-h-[44px] lg:min-w-0 lg:min-h-0 rounded-xl lg:rounded-none bg-white/95 lg:bg-white ring-1 ring-white/25 lg:ring-0 shadow-xs lg:shadow-none p-1.5 lg:p-2.5 xl:p-3 flex items-center justify-center shrink-0 self-center lg:self-stretch transition-transform active:scale-95 lg:active:scale-100"
           >
-            <PustCrest size={24} className="lg:hidden" />
+            <PustCrest size={22} className="lg:hidden" />
             <PustCrest size={74} className="hidden lg:block xl:hidden" />
             <PustCrest size={84} className="hidden xl:block" />
           </Link>
@@ -726,7 +727,7 @@ export function Navbar({
           {/* Right Column: Tier 1 University Title & Search + Tier 2 Nav & Portal */}
           <div className="flex-1 min-w-0 flex flex-col">
             {/* Tier 1: University Title Band + Stacked Est. Tagline (md+) & Always-Expanded Search (Right) */}
-            <div className="min-h-[54px] sm:h-[58px] lg:h-[64px] xl:h-[68px] py-1 lg:py-0 pl-2.5 sm:pl-4 pr-0 lg:pl-5 lg:pr-0 xl:pl-6 xl:pr-0 flex items-center justify-between gap-2 sm:gap-4 text-white">
+            <div className="min-h-[50px] sm:h-[54px] lg:h-[64px] xl:h-[68px] py-0.5 lg:py-0 pl-2.5 sm:pl-4 pr-0 lg:pl-5 lg:pr-0 xl:pl-6 xl:pr-0 flex items-center justify-between gap-2 sm:gap-4 text-white">
               <div className="min-w-0 flex-1 flex flex-col justify-center">
                 <Link
                   href="/"
@@ -2362,6 +2363,7 @@ export function Navbar({
                     )}
                   </div>
                 )}
+                <PwaInstallButton variant="drawer" />
                 {user && onSignOut && (
                   <button
                     type="button"

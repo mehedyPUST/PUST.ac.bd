@@ -698,7 +698,7 @@ export function PortalView({
     return (
       <div
         className={`shrink-0 border-t border-[var(--color-border-default)] bg-transparent ${
-          collapsed ? 'p-2 space-y-2' : 'p-3 space-y-2.5'
+          collapsed ? 'p-2 space-y-2' : 'p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:pb-3 space-y-2.5'
         }`}
       >
         {/* User Identity Card */}
@@ -1137,7 +1137,7 @@ export function PortalView({
                   </button>
                 </div>
 
-                <nav className="flex-1 min-h-0 overflow-y-auto scrollbar-subtle px-3 py-3 space-y-3">
+                <nav className="flex-1 min-h-0 overflow-y-auto overscroll-contain scrollbar-subtle px-3 py-3 space-y-3">
                   {renderNavGroup('Campus & Services', campusGroupTabs, false, false)}
                   {renderNavGroup(
                     'Records & Workflow',
@@ -1205,6 +1205,8 @@ export function PortalView({
             <div className={mobileShowLauncher ? 'lg:hidden' : 'hidden'}>
               <MobileDashboardLauncher
                 user={user}
+                studentSelf={studentSelf}
+                pendingRequestsCount={pendingFacultyRequestCount}
                 mustChangePassword={mustChangePassword}
                 campusGroupTabs={campusGroupTabs}
                 workflowGroupTabs={workflowGroupTabs}

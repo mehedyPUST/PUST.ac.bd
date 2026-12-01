@@ -239,11 +239,14 @@ export function DigitalDocumentModal({ doc, onClose, onOpenVerify }: DigitalDocu
       onClick={onClose}
     >
       <div
-        className={`print-only-document w-full max-w-2xl rounded-t-2xl sm:rounded-xl shadow-2xl overflow-y-auto max-h-[92dvh] sm:my-auto print:max-h-none print:bg-white print:text-slate-900 print:shadow-none print:border-2 print:border-[var(--app-accent)] print:rounded-none ${PORTAL_ROLE.modal}`}
+        className={`print-only-document w-full max-w-2xl rounded-t-3xl sm:rounded-xl shadow-2xl overflow-y-auto overscroll-contain max-h-[92dvh] sm:my-auto print:max-h-none print:bg-white print:text-slate-900 print:shadow-none print:border-2 print:border-[var(--app-accent)] print:rounded-none ${PORTAL_ROLE.modal}`}
         onClick={(e) => e.stopPropagation()}
       >
+        <div className={`print:hidden sm:hidden flex justify-center pt-2.5 pb-0.5 ${PORTAL_ROLE.banner}`} aria-hidden="true">
+          <span className="h-1 w-10 rounded-full bg-[var(--app-border-strong)]" />
+        </div>
         {/* Toolbar hidden when printing */}
-        <div className={`print:hidden px-4 sm:px-6 py-3 sm:py-3.5 border-b ${PORTAL_ROLE.dividerSubtle} flex flex-wrap items-center justify-between gap-2 ${PORTAL_ROLE.banner}`}>
+        <div className={`print:hidden px-4 sm:px-6 py-2.5 sm:py-3.5 border-b ${PORTAL_ROLE.dividerSubtle} flex flex-wrap items-center justify-between gap-2 ${PORTAL_ROLE.banner}`}>
           <div className={`flex items-center gap-2 text-xs font-medium ${PORTAL_ROLE.heading}`}>
             <ShieldCheck className={`w-4 h-4 ${PORTAL_ROLE.iconMetric}`} />
             <span>Official Verified Digital Record</span>
@@ -252,14 +255,14 @@ export function DigitalDocumentModal({ doc, onClose, onOpenVerify }: DigitalDocu
             <button
               type="button"
               onClick={() => window.print()}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] text-xs font-medium rounded-lg whitespace-nowrap cursor-pointer ${PORTAL_ROLE.chromeBtn}`}
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[36px] text-xs font-medium rounded-xl sm:rounded-lg whitespace-nowrap active:scale-95 transition-transform cursor-pointer ${PORTAL_ROLE.chromeBtn}`}
             >
               <Printer className="w-3.5 h-3.5" /> Print / Save PDF
             </button>
             <button
               type="button"
               onClick={handleDownloadHtml}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] text-xs font-medium rounded-lg whitespace-nowrap cursor-pointer ${PORTAL_ROLE.btnPrimary}`}
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[36px] text-xs font-medium rounded-xl sm:rounded-lg whitespace-nowrap active:scale-95 transition-transform cursor-pointer ${PORTAL_ROLE.btnPrimary}`}
             >
               <Download className="w-3.5 h-3.5" /> Download Copy
             </button>
@@ -267,7 +270,7 @@ export function DigitalDocumentModal({ doc, onClose, onOpenVerify }: DigitalDocu
               type="button"
               onClick={onClose}
               aria-label="Close document viewer"
-              className={`min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-lg cursor-pointer ${PORTAL_ROLE.chromeBtn}`}
+              className={`min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-xl active:scale-95 transition-transform cursor-pointer ${PORTAL_ROLE.chromeBtn}`}
             >
               <X className="w-4 h-4" />
             </button>
@@ -275,7 +278,7 @@ export function DigitalDocumentModal({ doc, onClose, onOpenVerify }: DigitalDocu
         </div>
 
         {/* Official Document Body */}
-        <div className="p-4 sm:p-8 space-y-5 sm:space-y-6">
+        <div className="p-4 sm:p-8 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:pb-8 space-y-5 sm:space-y-6">
           <div className={`flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b pb-5 ${PORTAL_ROLE.dividerSubtle}`}>
             <div className="flex items-start gap-3.5">
               <PustCrest size={48} className="shrink-0 mt-0.5" />

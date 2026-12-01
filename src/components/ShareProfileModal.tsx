@@ -83,10 +83,13 @@ export function ShareProfileModal({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-md modal-surface-gradient rounded-t-2xl sm:rounded-2xl border border-[var(--app-border-strong)] shadow-2xl overflow-y-auto max-h-[92dvh]"
+        className="w-full max-w-md modal-surface-gradient rounded-t-3xl sm:rounded-2xl border border-[var(--app-border-strong)] shadow-2xl overflow-y-auto overscroll-contain max-h-[92dvh]"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="px-5 py-4 border-b border-[var(--app-border)] bg-[var(--app-surface-2)] flex items-center justify-between gap-3">
+        <div className="sm:hidden flex justify-center pt-2.5 pb-0.5 bg-[var(--app-surface-2)]" aria-hidden="true">
+          <span className="h-1 w-10 rounded-full bg-[var(--app-border-strong)]" />
+        </div>
+        <div className="px-5 py-3.5 sm:py-4 border-b border-[var(--app-border)] bg-[var(--app-surface-2)] flex items-center justify-between gap-3">
           <div className="flex items-center gap-2">
             <QrCode className="w-4 h-4 text-[var(--app-accent-text)]" />
             <h2 id="share-profile-title" className="font-serif text-lg font-medium text-[var(--app-text)]">
@@ -97,13 +100,13 @@ export function ShareProfileModal({
             type="button"
             onClick={onClose}
             aria-label="Close share dialog"
-            className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-lg text-[var(--app-text-muted)] hover:bg-[var(--app-surface-3)] hover:text-[var(--app-text)] cursor-pointer transition-colors"
+            className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-xl text-[var(--app-text-muted)] hover:bg-[var(--app-surface-3)] hover:text-[var(--app-text)] active:scale-95 cursor-pointer transition-all"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        <div className="p-5 space-y-4">
+        <div className="p-4 sm:p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:pb-5 space-y-4">
           <div className="p-4 rounded-xl border border-[var(--app-border)] bg-[var(--app-surface-2)] space-y-1">
             <p className="font-mono text-[11px] uppercase tracking-wider text-[var(--app-accent-text)] font-semibold">
               {department.code} · {roleCategory}
@@ -131,11 +134,11 @@ export function ShareProfileModal({
                 <p className="text-[11px] text-[var(--app-text-muted)] leading-relaxed max-w-xs">
                   Scan with any mobile camera to open this faculty profile URL or save contact details directly.
                 </p>
-                <div className="flex flex-wrap items-center justify-center gap-2">
+                <div className="flex flex-wrap items-center justify-center gap-2 w-full">
                   <button
                     type="button"
                     onClick={handleDownloadQrSvg}
-                    className="min-h-[38px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-text)] hover:border-[var(--app-accent)] hover:text-[var(--app-accent-text)] transition-colors cursor-pointer"
+                    className="min-h-[44px] sm:min-h-[38px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl sm:rounded-lg text-xs font-medium border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-text)] hover:border-[var(--app-accent)] hover:text-[var(--app-accent-text)] active:scale-95 transition-all cursor-pointer"
                   >
                     <Download className="w-3.5 h-3.5" />
                     Save QR (.svg)
@@ -143,7 +146,7 @@ export function ShareProfileModal({
                   <button
                     type="button"
                     onClick={() => setQrGenerated(true)}
-                    className="min-h-[38px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-text)] hover:border-[var(--app-accent)] hover:text-[var(--app-accent-text)] transition-colors cursor-pointer"
+                    className="min-h-[44px] sm:min-h-[38px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl sm:rounded-lg text-xs font-medium border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-text)] hover:border-[var(--app-accent)] hover:text-[var(--app-accent-text)] active:scale-95 transition-all cursor-pointer"
                   >
                     <RefreshCw className="w-3.5 h-3.5" />
                     Regenerate QR
@@ -154,7 +157,7 @@ export function ShareProfileModal({
               <button
                 type="button"
                 onClick={() => setQrGenerated(true)}
-                className="min-h-[40px] inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-xs font-semibold bg-[var(--app-accent)] hover:bg-[var(--app-accent-hover)] text-[var(--app-accent-ink)] cursor-pointer transition-colors"
+                className="min-h-[44px] inline-flex items-center gap-2 px-4 py-2.5 rounded-xl sm:rounded-lg text-xs font-semibold bg-[var(--app-accent)] hover:bg-[var(--app-accent-hover)] text-[var(--app-accent-ink)] active:scale-95 cursor-pointer transition-all"
               >
                 <QrCode className="w-4 h-4" />
                 Generate QR Code
@@ -176,12 +179,12 @@ export function ShareProfileModal({
                 readOnly
                 value={fullUrl}
                 aria-label="Official profile URL"
-                className="flex-1 min-w-0 min-h-[38px] px-3 py-2 text-xs font-mono rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-bg)] text-[var(--app-text)]"
+                className="flex-1 min-w-0 min-h-[44px] sm:min-h-[38px] px-3 py-2 text-xs font-mono rounded-xl sm:rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-bg)] text-[var(--app-text)]"
               />
               <button
                 type="button"
                 onClick={handleCopyLink}
-                className="min-h-[38px] inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-[var(--app-accent)] hover:bg-[var(--app-accent-hover)] text-[var(--app-accent-ink)] cursor-pointer whitespace-nowrap shrink-0 transition-colors"
+                className="min-h-[44px] sm:min-h-[38px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl sm:rounded-lg text-xs font-semibold bg-[var(--app-accent)] hover:bg-[var(--app-accent-hover)] text-[var(--app-accent-ink)] active:scale-95 cursor-pointer whitespace-nowrap shrink-0 transition-all"
               >
                 {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                 {copied ? 'Copied' : 'Copy'}
@@ -189,11 +192,11 @@ export function ShareProfileModal({
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--app-border)]">
+          <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center sm:justify-between gap-2 pt-2 border-t border-[var(--app-border)]">
             <button
               type="button"
               onClick={() => downloadPersonVCard(person, department, fullUrl)}
-              className="min-h-[40px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-text)] hover:border-[var(--app-accent)] hover:text-[var(--app-accent-text)] transition-colors cursor-pointer whitespace-nowrap"
+              className="min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl sm:rounded-lg text-xs font-medium border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-text)] hover:border-[var(--app-accent)] hover:text-[var(--app-accent-text)] active:scale-95 transition-all cursor-pointer whitespace-nowrap"
             >
               <Download className="w-3.5 h-3.5" />
               Save Contact (.vcf)
@@ -201,7 +204,7 @@ export function ShareProfileModal({
             <button
               type="button"
               onClick={onClose}
-              className="min-h-[40px] px-4 py-2 rounded-lg text-xs font-semibold border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-text)] hover:border-[var(--app-accent)] hover:text-[var(--app-accent-text)] transition-colors cursor-pointer"
+              className="min-h-[44px] px-4 py-2 rounded-xl sm:rounded-lg text-xs font-semibold border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-text)] hover:border-[var(--app-accent)] hover:text-[var(--app-accent-text)] active:scale-95 transition-all cursor-pointer"
             >
               Done
             </button>

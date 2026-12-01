@@ -5,8 +5,8 @@ import { Bell, Building2, Home, RefreshCw, ShieldCheck, WifiOff } from 'lucide-r
 
 export default function OfflinePage() {
   return (
-    <main className="flex-1 bg-[var(--app-bg)] px-4 py-12 sm:py-20 flex items-center justify-center">
-      <div className="w-full max-w-lg rounded-2xl border border-[var(--app-border)] card-surface-gradient p-6 sm:p-8 space-y-6">
+    <main className="flex-1 bg-[var(--app-bg)] px-4 py-10 pb-[max(2.5rem,env(safe-area-inset-bottom))] sm:py-20 flex items-center justify-center">
+      <div className="w-full max-w-lg rounded-2xl border border-[var(--app-border)] card-surface-gradient p-5 sm:p-8 space-y-6">
         <div className="flex items-start gap-4">
           <div className="w-12 h-12 rounded-xl bg-[var(--app-chip-primary-bg)] border border-[var(--app-chip-primary-border)] flex items-center justify-center shrink-0 text-[var(--app-accent-text)]">
             <WifiOff className="w-6 h-6" />
@@ -31,14 +31,14 @@ export default function OfflinePage() {
           <button
             type="button"
             onClick={() => window.location.reload()}
-            className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 text-sm font-semibold rounded-xl btn-primary-sheen text-white transition-all cursor-pointer"
+            className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 text-sm font-semibold rounded-xl btn-primary-sheen text-white active:scale-[0.99] transition-all cursor-pointer"
           >
             <RefreshCw className="w-4 h-4" />
             Try Reconnecting
           </button>
           <Link
             href="/"
-            className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 text-sm font-medium rounded-xl border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-accent-text)] text-[var(--app-text)] transition-colors"
+            className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 text-sm font-medium rounded-xl border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-accent-text)] text-[var(--app-text)] active:scale-[0.99] transition-all"
           >
             <Home className="w-4 h-4" />
             Return to Homepage

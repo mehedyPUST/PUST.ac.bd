@@ -705,13 +705,13 @@ export function AcademicCalendarView({ items }: AcademicCalendarViewProps) {
                 <button
                   type="button"
                   onClick={jumpToToday}
-                  className="px-2.5 py-1 min-h-[32px] text-[11px] font-mono font-medium rounded-md border border-[var(--app-border-strong)] bg-[var(--app-surface)] text-[var(--app-text-secondary)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-accent-text)] whitespace-nowrap cursor-pointer"
+                  className="px-3 py-1 min-h-[44px] sm:min-h-[32px] text-[11px] font-mono font-medium rounded-lg sm:rounded-md border border-[var(--app-border-strong)] bg-[var(--app-surface)] text-[var(--app-text-secondary)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-accent-text)] whitespace-nowrap cursor-pointer"
                 >
                   Today
                 </button>
               </div>
 
-              <div className="flex items-center gap-1 shrink-0">
+              <div className="flex items-center gap-1.5 sm:gap-1 shrink-0">
                 <button
                   type="button"
                   aria-label="Previous month"
@@ -719,7 +719,7 @@ export function AcademicCalendarView({ items }: AcademicCalendarViewProps) {
                     setCursorMonth((prev) => shiftMonth(prev.year, prev.month, -1));
                     setSelectedDate(null);
                   }}
-                  className="w-9 h-9 inline-flex items-center justify-center rounded-lg border border-[var(--app-border)] bg-[var(--app-surface)] text-[var(--app-text-secondary)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-accent-text)] cursor-pointer"
+                  className="w-11 h-11 sm:w-9 sm:h-9 inline-flex items-center justify-center rounded-xl sm:rounded-lg border border-[var(--app-border)] bg-[var(--app-surface)] text-[var(--app-text-secondary)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-accent-text)] active:scale-95 transition-transform cursor-pointer"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
@@ -730,7 +730,7 @@ export function AcademicCalendarView({ items }: AcademicCalendarViewProps) {
                     setCursorMonth((prev) => shiftMonth(prev.year, prev.month, 1));
                     setSelectedDate(null);
                   }}
-                  className="w-9 h-9 inline-flex items-center justify-center rounded-lg border border-[var(--app-border)] bg-[var(--app-surface)] text-[var(--app-text-secondary)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-accent-text)] cursor-pointer"
+                  className="w-11 h-11 sm:w-9 sm:h-9 inline-flex items-center justify-center rounded-xl sm:rounded-lg border border-[var(--app-border)] bg-[var(--app-surface)] text-[var(--app-text-secondary)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-accent-text)] active:scale-95 transition-transform cursor-pointer"
                 >
                   <ChevronRight className="w-4 h-4" />
                 </button>
@@ -882,7 +882,7 @@ export function AcademicCalendarView({ items }: AcademicCalendarViewProps) {
                 <button
                   type="button"
                   onClick={() => setSelectedDate(null)}
-                  className="px-2.5 py-1 min-h-[32px] text-xs font-medium rounded-md border border-[var(--app-border-strong)] bg-[var(--app-surface)] text-[var(--app-text-secondary)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-accent-text)] whitespace-nowrap cursor-pointer"
+                  className="px-3 py-1 min-h-[44px] sm:min-h-[32px] text-xs font-medium rounded-lg sm:rounded-md border border-[var(--app-border-strong)] bg-[var(--app-surface)] text-[var(--app-text-secondary)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-accent-text)] whitespace-nowrap cursor-pointer"
                 >
                   All Month
                 </button>
@@ -905,7 +905,7 @@ export function AcademicCalendarView({ items }: AcademicCalendarViewProps) {
                     <button
                       type="button"
                       onClick={() => setSelectedDate(null)}
-                      className="px-3 py-1.5 min-h-[36px] text-xs font-medium rounded-lg border border-[var(--app-border-strong)] text-[var(--app-text-secondary)] hover:border-[var(--app-accent-border)] cursor-pointer"
+                      className="px-3.5 py-1.5 min-h-[44px] sm:min-h-[36px] text-xs font-medium rounded-xl sm:rounded-lg border border-[var(--app-border-strong)] text-[var(--app-text-secondary)] hover:border-[var(--app-accent-border)] cursor-pointer"
                     >
                       Show All {MONTH_NAMES[cursorMonth.month]} Events
                     </button>
@@ -913,7 +913,7 @@ export function AcademicCalendarView({ items }: AcademicCalendarViewProps) {
                   <button
                     type="button"
                     onClick={jumpToNearestMatch}
-                    className="px-3 py-1.5 min-h-[36px] text-xs font-medium rounded-lg bg-[var(--app-accent)] text-[var(--app-accent-ink)] hover:bg-[var(--app-accent-hover)] cursor-pointer"
+                    className="px-3.5 py-1.5 min-h-[44px] sm:min-h-[36px] text-xs font-medium rounded-xl sm:rounded-lg bg-[var(--app-accent)] text-[var(--app-accent-ink)] hover:bg-[var(--app-accent-hover)] cursor-pointer"
                   >
                     Jump to Next Matching Event
                   </button>
@@ -985,7 +985,7 @@ export function AcademicCalendarView({ items }: AcademicCalendarViewProps) {
                               `PUST-${row.date}.ics`
                             )
                           }
-                          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-text-secondary)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-accent-text)] cursor-pointer"
+                          className="min-h-[44px] sm:min-h-[34px] inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-xl sm:rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-text-secondary)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-accent-text)] cursor-pointer"
                         >
                           <CalendarPlus className="w-3.5 h-3.5" />
                           Add to Calendar (.ics)
@@ -1084,7 +1084,7 @@ export function AcademicCalendarView({ items }: AcademicCalendarViewProps) {
                               `PUST-${row.date}.ics`
                             )
                           }
-                          className="min-h-[38px] inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-text-secondary)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-accent-text)] whitespace-nowrap shrink-0 cursor-pointer"
+                          className="min-h-[44px] sm:min-h-[38px] inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium rounded-xl sm:rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-text-secondary)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-accent-text)] whitespace-nowrap shrink-0 cursor-pointer"
                         >
                           <CalendarPlus className="w-3.5 h-3.5" />
                           Add (.ics)

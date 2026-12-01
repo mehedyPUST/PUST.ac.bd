@@ -140,7 +140,7 @@ export function GstEligibilityChecker({
               key={u.key}
               type="button"
               onClick={() => setUnit(u.key)}
-              className={`min-h-[38px] px-3 py-2 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`min-h-[44px] sm:min-h-[38px] px-3 py-2 text-xs font-medium rounded-xl sm:rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 unit === u.key
                   ? 'bg-[var(--app-accent)] text-[var(--app-accent-ink)] border-[var(--app-accent)]'
                   : 'bg-[var(--app-surface)] border-[var(--app-border)] text-[var(--app-text-secondary)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-accent-text)]'
@@ -165,12 +165,13 @@ export function GstEligibilityChecker({
               <input
                 id="gst-ssc-gpa"
                 type="number"
+                inputMode="decimal"
                 min="1"
                 max="5"
                 step="0.01"
                 value={sscGpa}
                 onChange={(e) => setSscGpa(e.target.value)}
-                className="w-full min-h-[40px] px-3 py-2 text-sm font-mono tabular-nums rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-text)] focus:bg-[var(--app-surface)] focus:border-[var(--app-accent)] focus:outline-none"
+                className="w-full min-h-[44px] sm:min-h-[40px] px-3 py-2 text-sm font-mono tabular-nums rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-text)] focus:bg-[var(--app-surface)] focus:border-[var(--app-accent)] focus:outline-none"
               />
             </div>
             <div>
@@ -183,12 +184,13 @@ export function GstEligibilityChecker({
               <input
                 id="gst-hsc-gpa"
                 type="number"
+                inputMode="decimal"
                 min="1"
                 max="5"
                 step="0.01"
                 value={hscGpa}
                 onChange={(e) => setHscGpa(e.target.value)}
-                className="w-full min-h-[40px] px-3 py-2 text-sm font-mono tabular-nums rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-text)] focus:bg-[var(--app-surface)] focus:border-[var(--app-accent)] focus:outline-none"
+                className="w-full min-h-[44px] sm:min-h-[40px] px-3 py-2 text-sm font-mono tabular-nums rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-text)] focus:bg-[var(--app-surface)] focus:border-[var(--app-accent)] focus:outline-none"
               />
             </div>
           </div>
@@ -215,12 +217,12 @@ export function GstEligibilityChecker({
           </div>
 
           {unit === 'A' && (
-            <label className="flex items-start gap-2.5 p-3 rounded-xl border border-[var(--app-border)] bg-[var(--app-surface)] text-xs text-[var(--app-text-secondary)] cursor-pointer">
+            <label className="min-h-[44px] flex items-start gap-3 p-3 rounded-xl border border-[var(--app-border)] bg-[var(--app-surface)] text-xs text-[var(--app-text-secondary)] cursor-pointer">
               <input
                 type="checkbox"
                 checked={archDrawingAptitude}
                 onChange={(e) => setArchDrawingAptitude(e.target.checked)}
-                className="mt-0.5 accent-[var(--app-accent)]"
+                className="mt-0.5 w-5 h-5 shrink-0 accent-[var(--app-accent)]"
               />
               <span>
                 Include <strong className="text-[var(--app-text)]">Architecture (ARCH)</strong> Drawing
@@ -231,24 +233,24 @@ export function GstEligibilityChecker({
 
           {unit === 'B' && (
             <div className="space-y-2">
-              <label className="flex items-start gap-2.5 p-3 rounded-xl border border-[var(--app-border)] bg-[var(--app-surface)] text-xs text-[var(--app-text-secondary)] cursor-pointer">
+              <label className="min-h-[44px] flex items-start gap-3 p-3 rounded-xl border border-[var(--app-border)] bg-[var(--app-surface)] text-xs text-[var(--app-text-secondary)] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={englishTwentyPct}
                   onChange={(e) => setEnglishTwentyPct(e.target.checked)}
-                  className="mt-0.5 accent-[var(--app-accent)]"
+                  className="mt-0.5 w-5 h-5 shrink-0 accent-[var(--app-accent)]"
                 />
                 <span>
                   Scored <strong className="text-[var(--app-text)]">≥ 20% in English</strong> on GST Unit B
                   (Required for ENG &amp; PA)
                 </span>
               </label>
-              <label className="flex items-start gap-2.5 p-3 rounded-xl border border-[var(--app-border)] bg-[var(--app-surface)] text-xs text-[var(--app-text-secondary)] cursor-pointer">
+              <label className="min-h-[44px] flex items-start gap-3 p-3 rounded-xl border border-[var(--app-border)] bg-[var(--app-surface)] text-xs text-[var(--app-text-secondary)] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={hscMathOrEcon}
                   onChange={(e) => setHscMathOrEcon(e.target.checked)}
-                  className="mt-0.5 accent-[var(--app-accent)]"
+                  className="mt-0.5 w-5 h-5 shrink-0 accent-[var(--app-accent)]"
                 />
                 <span>
                   Studied <strong className="text-[var(--app-text)]">Math / Economics / Statistics</strong>{' '}
@@ -309,7 +311,7 @@ export function GstEligibilityChecker({
                   <Link
                     href={`/academics/departments/${encodeURIComponent(dept.code.toLowerCase())}`}
                     prefetch={true}
-                    className="min-h-[34px] inline-flex items-center font-medium text-[var(--app-text-secondary)] hover:text-[var(--app-accent-text)] hover:underline cursor-pointer"
+                    className="min-h-[44px] sm:min-h-[34px] inline-flex items-center font-medium text-[var(--app-text-secondary)] hover:text-[var(--app-accent-text)] hover:underline cursor-pointer"
                   >
                     View Prospectus
                   </Link>
@@ -321,7 +323,7 @@ export function GstEligibilityChecker({
                         `Hello Admissions Desk, I am checking GST Unit ${unit} eligibility for Department of ${dept.name} (${dept.code}) with SSC GPA ${evaluation.ssc.toFixed(2)} and HSC GPA ${evaluation.hsc.toFixed(2)}.`
                       )
                     }
-                    className="min-h-[34px] inline-flex items-center gap-1 font-semibold text-[var(--app-accent-text)] hover:underline cursor-pointer"
+                    className="min-h-[44px] sm:min-h-[34px] inline-flex items-center gap-1 font-semibold text-[var(--app-accent-text)] hover:underline cursor-pointer"
                   >
                     Ask Desk
                     <ArrowRight className="w-3 h-3" />

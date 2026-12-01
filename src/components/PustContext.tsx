@@ -989,7 +989,7 @@ export function PustShell({
           <div
             className={`min-h-screen flex flex-col bg-transparent text-[var(--app-text)] ${
               showMobileBottomNav && !isPortalAuthenticated
-                ? 'pb-[calc(3.5rem+env(safe-area-inset-bottom))] lg:pb-0'
+                ? 'pb-[calc(3.25rem+env(safe-area-inset-bottom))] lg:pb-0'
                 : ''
             }`}
           >

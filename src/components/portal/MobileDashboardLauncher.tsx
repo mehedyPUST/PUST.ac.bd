@@ -4,6 +4,7 @@ import type { CSSProperties } from 'react';
 import {
   AlertTriangle,
   Bell,
+  ChevronRight,
   GraduationCap,
   Home,
   LayoutGrid,
@@ -14,7 +15,8 @@ import {
 } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
 import type { RoleContextOption } from '../../lib/roleContext';
-import type { AuthUser } from '../../types/pust';
+import type { AuthUser, StudentRecord } from '../../types/pust';
+import { PwaInstallButton } from '../PwaManager';
 import { ThemeSwitcher } from '../ThemeSwitcher';
 import { RoleSwitcherControl } from './RoleSwitcherControl';
 import { ROLE_LABELS, type PortalTab, type PortalTabItem } from './portalMeta';
@@ -22,6 +24,8 @@ import { PORTAL_ROLE } from './portalTheme';
 
 interface MobileDashboardLauncherProps {
   user: AuthUser;
+  studentSelf?: StudentRecord | null;
+  pendingRequestsCount?: number;
   mustChangePassword: boolean;
   campusGroupTabs: PortalTabItem[];
   workflowGroupTabs: PortalTabItem[];
@@ -123,6 +127,8 @@ function getInitials(name: string): string {
 
 export function MobileDashboardLauncher({
   user,
+  studentSelf = null,
+  pendingRequestsCount = 0,
   mustChangePassword,
   campusGroupTabs,
   workflowGroupTabs,
@@ -179,9 +185,12 @@ export function MobileDashboardLauncher({
     },
   ];
 
+  const hasStudentHubTab = campusGroupTabs.some((t) => t.id === 'student-dashboard');
+  const isReviewRole = user.role === 'admin' || user.role === 'chairman';
+
   return (
     <div className="lg:hidden space-y-4">
-      {/* Compact User Identity & Role Switcher Strip */}
+      {/* Compact User Identity, Glance Summary & Role Switcher Card */}
       <div className={`rounded-2xl p-3.5 space-y-3 ${PORTAL_ROLE.card}`}>
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
@@ -207,6 +216,51 @@ export function MobileDashboardLauncher({
             <RefreshCw className={`w-4 h-4 ${refreshingWorkspace ? 'animate-spin' : ''}`} />
           </button>
         </div>
+
+        {/* At-a-Glance Live Snapshot (Students & Reviewers) */}
+        {!mustChangePassword && user.role === 'student' && studentSelf && (
+          <button
+            type="button"
+            onClick={() => onSelectModule(hasStudentHubTab ? 'student-dashboard' : 'overview')}
+            className="w-full min-h-[48px] px-3 py-2 rounded-xl border border-[var(--app-border)] bg-[var(--app-surface-2)] hover:border-[var(--app-accent-border)] flex items-center justify-between gap-3 text-left active:scale-[0.99] transition-all cursor-pointer"
+          >
+            <div className="grid grid-cols-2 gap-3 flex-1 min-w-0">
+              <div>
+                <span className="block font-mono text-[10px] uppercase tracking-wider text-[var(--app-text-faint)]">
+                  CGPA
+                </span>
+                <span className="font-mono text-sm font-bold text-[var(--app-accent-text)] tabular-nums">
+                  {studentSelf.cgpa.toFixed(2)} <span className="text-[11px] font-normal text-[var(--app-text-muted)]">/ 4.00</span>
+                </span>
+              </div>
+              <div className="border-l border-[var(--app-border)] pl-3">
+                <span className="block font-mono text-[10px] uppercase tracking-wider text-[var(--app-text-faint)]">
+                  Semester
+                </span>
+                <span className="font-mono text-sm font-bold text-[var(--app-text)] tabular-nums">
+                  Sem {studentSelf.currentSemester} <span className="text-[11px] font-normal text-[var(--app-text-muted)]">/ 8</span>
+                </span>
+              </div>
+            </div>
+            <ChevronRight className="w-4 h-4 text-[var(--app-text-muted)] shrink-0" />
+          </button>
+        )}
+
+        {!mustChangePassword && isReviewRole && pendingRequestsCount > 0 && (
+          <button
+            type="button"
+            onClick={() => onSelectModule('users')}
+            className={`w-full min-h-[44px] px-3 py-2 rounded-xl flex items-center justify-between gap-2.5 text-left text-xs font-semibold active:scale-[0.99] transition-all cursor-pointer ${PORTAL_ROLE.calloutWarning}`}
+          >
+            <span className="inline-flex items-center gap-2 min-w-0">
+              <AlertTriangle className="w-4 h-4 shrink-0 text-[var(--app-warning-text)]" />
+              <span className="truncate">
+                {pendingRequestsCount} pending profile {pendingRequestsCount === 1 ? 'request' : 'requests'} to review
+              </span>
+            </span>
+            <ChevronRight className="w-4 h-4 shrink-0" />
+          </button>
+        )}
 
         {roleContexts.length > 1 && (
           <RoleSwitcherControl
@@ -258,7 +312,7 @@ export function MobileDashboardLauncher({
                   disabled={isLocked}
                   whileTap={shouldReduceMotion || isLocked ? undefined : { scale: 0.96 }}
                   onClick={() => onSelectModule(tab.id)}
-                  className={`relative min-h-[96px] px-2 py-3 rounded-2xl flex flex-col items-center justify-center gap-2 border transition-colors ${
+                  className={`relative min-h-[92px] px-2 py-2.5 rounded-2xl flex flex-col items-center justify-center gap-2 border transition-colors ${
                     isLocked
                       ? 'bg-[var(--app-surface-2)] border-[var(--app-border)] opacity-55 cursor-not-allowed'
                       : 'bg-[var(--app-surface)] border-[var(--app-border)] hover:border-[var(--app-accent-border)] shadow-xs cursor-pointer'
@@ -314,7 +368,7 @@ export function MobileDashboardLauncher({
                 type="button"
                 whileTap={shouldReduceMotion ? undefined : { scale: 0.96 }}
                 onClick={() => onNavigateCampus(shortcut.path)}
-                className="min-h-[82px] px-1.5 py-2.5 rounded-2xl bg-[var(--app-surface)] border border-[var(--app-border)] hover:border-[var(--app-accent-border)] flex flex-col items-center justify-center gap-1.5 shadow-xs cursor-pointer"
+                className="min-h-[80px] px-1.5 py-2.5 rounded-2xl bg-[var(--app-surface)] border border-[var(--app-border)] hover:border-[var(--app-accent-border)] flex flex-col items-center justify-center gap-1.5 shadow-xs cursor-pointer"
               >
                 <span
                   style={getChipTileStyle(shortcut.tone)}
@@ -331,16 +385,18 @@ export function MobileDashboardLauncher({
         </div>
       </div>
 
-      {/* Appearance & Account Controls */}
-      <div className={`rounded-2xl p-3.5 space-y-3 ${PORTAL_ROLE.card}`}>
+      {/* Appearance, App Install & Account Controls */}
+      <div className={`rounded-2xl p-3.5 space-y-2.5 ${PORTAL_ROLE.card}`}>
         <ThemeSwitcher variant="drawer" />
+
+        <PwaInstallButton variant="portal" />
 
         <div className={`grid gap-2 ${onOpenCmsDirectory ? 'grid-cols-2' : 'grid-cols-1'}`}>
           {onOpenCmsDirectory && (
             <button
               type="button"
               onClick={onOpenCmsDirectory}
-              className={`min-h-[44px] px-3 rounded-xl inline-flex items-center justify-center gap-1.5 text-xs font-semibold cursor-pointer ${PORTAL_ROLE.chromeBtn}`}
+              className={`min-h-[44px] px-3 rounded-xl inline-flex items-center justify-center gap-1.5 text-xs font-semibold active:scale-[0.99] transition-all cursor-pointer ${PORTAL_ROLE.chromeBtn}`}
             >
               <LayoutGrid className={`w-4 h-4 shrink-0 ${PORTAL_ROLE.iconHonor}`} />
               <span>CMS Directory</span>
@@ -349,7 +405,7 @@ export function MobileDashboardLauncher({
           <button
             type="button"
             onClick={onLogout}
-            className={`min-h-[44px] px-3 rounded-xl inline-flex items-center justify-center gap-2 text-xs font-semibold cursor-pointer ${PORTAL_ROLE.btnSignout}`}
+            className={`min-h-[44px] px-3 rounded-xl inline-flex items-center justify-center gap-2 text-xs font-semibold active:scale-[0.99] transition-all cursor-pointer ${PORTAL_ROLE.btnSignout}`}
           >
             <LogOut className="w-4 h-4 shrink-0" />
             <span>Sign Out</span>

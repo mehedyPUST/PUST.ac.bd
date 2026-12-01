@@ -85,34 +85,39 @@ export function PersonProfileModal({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-3xl modal-surface-gradient rounded-t-2xl sm:rounded-2xl border border-[var(--app-border-strong)] shadow-2xl overflow-hidden sm:my-auto max-h-[92dvh] flex flex-col"
+        className="w-full max-w-3xl modal-surface-gradient rounded-t-3xl sm:rounded-2xl border border-[var(--app-border-strong)] shadow-2xl overflow-hidden sm:my-auto max-h-[92dvh] flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="bg-[linear-gradient(135deg,var(--app-header-from),var(--app-header-via),var(--app-header-to))] text-white px-4 sm:px-6 py-4 sm:py-5 flex items-start justify-between gap-3 sm:gap-4 shrink-0">
-          <div className="flex items-center gap-4 min-w-0">
-            <PersonThumbnail person={person} roleCategory={roleCategory} size="md" />
-            <div className="min-w-0 space-y-1">
-              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-white/80">
-                {department.name} ({department.code}) · {roleCategory}
-              </p>
-              <h2
-                id="person-profile-modal-title"
-                className="font-serif text-xl sm:text-2xl font-medium text-white leading-snug"
-              >
-                {person.name}
-              </h2>
-              <p className="text-xs sm:text-sm text-white/90">{person.designation}</p>
-            </div>
+        <div className="bg-[linear-gradient(135deg,var(--app-header-from),var(--app-header-via),var(--app-header-to))] text-white px-4 sm:px-6 pt-2.5 sm:pt-5 pb-4 sm:pb-5 shrink-0">
+          <div className="sm:hidden flex justify-center pb-2" aria-hidden="true">
+            <span className="h-1 w-10 rounded-full bg-white/35" />
           </div>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close profile dialog"
-            className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-lg text-white/80 hover:text-white hover:bg-white/15 cursor-pointer shrink-0 transition-colors"
-          >
-            <X className="w-5 h-5" />
-          </button>
+          <div className="flex items-start justify-between gap-3 sm:gap-4">
+            <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
+              <PersonThumbnail person={person} roleCategory={roleCategory} size="md" />
+              <div className="min-w-0 space-y-1">
+                <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-white/80">
+                  {department.name} ({department.code}) · {roleCategory}
+                </p>
+                <h2
+                  id="person-profile-modal-title"
+                  className="font-serif text-xl sm:text-2xl font-medium text-white leading-snug"
+                >
+                  {person.name}
+                </h2>
+                <p className="text-xs sm:text-sm text-white/90">{person.designation}</p>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close profile dialog"
+              className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-xl text-white/85 hover:text-white hover:bg-white/15 active:scale-95 cursor-pointer shrink-0 transition-all"
+            >
+              <X className="w-5 h-5" />
+            </button>
+          </div>
         </div>
 
         {/* Scrollable Body */}
@@ -315,24 +320,24 @@ export function PersonProfileModal({
         </div>
 
         {/* Footer Actions */}
-        <div className="px-4 sm:px-6 py-3.5 sm:py-4 border-t border-[var(--app-border)] bg-[var(--app-surface-2)] flex flex-wrap items-center justify-between gap-2.5 shrink-0">
+        <div className="px-4 sm:px-6 pt-3.5 pb-[max(1rem,env(safe-area-inset-bottom))] sm:py-4 border-t border-[var(--app-border)] bg-[var(--app-surface-2)] flex flex-wrap items-center justify-between gap-2.5 shrink-0">
           <Link
             href={profileHref}
             onClick={onClose}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--app-accent-text)] hover:underline"
+            className="min-h-[44px] sm:min-h-0 inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--app-accent-text)] hover:underline"
           >
             <ExternalLink className="w-3.5 h-3.5" />
             Direct Profile Link
           </Link>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto justify-end">
             {canEdit && onAddAsUser && (
               <button
                 type="button"
                 onClick={() => {
                   onAddAsUser(person, roleCategory);
                 }}
-                className="min-h-[38px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--app-accent)] hover:bg-[var(--app-accent-hover)] text-[var(--app-accent-ink)] transition-colors cursor-pointer whitespace-nowrap"
+                className="min-h-[44px] sm:min-h-[38px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl sm:rounded-lg text-xs font-semibold bg-[var(--app-accent)] hover:bg-[var(--app-accent-hover)] text-[var(--app-accent-ink)] active:scale-95 transition-all cursor-pointer whitespace-nowrap"
               >
                 <UserPlus className="w-3.5 h-3.5" />
                 Add as site user
@@ -345,7 +350,7 @@ export function PersonProfileModal({
                   onClose();
                   onEditPerson(person, roleCategory);
                 }}
-                className="min-h-[38px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--app-warning-border)] bg-[var(--app-warning-bg)] text-[var(--app-warning-text)] hover:brightness-95 dark:hover:brightness-110 transition-all cursor-pointer whitespace-nowrap"
+                className="min-h-[44px] sm:min-h-[38px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl sm:rounded-lg text-xs font-semibold border border-[var(--app-warning-border)] bg-[var(--app-warning-bg)] text-[var(--app-warning-text)] hover:brightness-95 dark:hover:brightness-110 active:scale-95 transition-all cursor-pointer whitespace-nowrap"
               >
                 <Pencil className="w-3.5 h-3.5" />
                 Edit Profile
@@ -355,7 +360,7 @@ export function PersonProfileModal({
               <button
                 type="button"
                 onClick={() => onSharePerson(person, roleCategory)}
-                className="min-h-[38px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--app-border-strong)] bg-[var(--app-surface)] text-[var(--app-text)] hover:border-[var(--app-accent)] hover:text-[var(--app-accent-text)] transition-colors cursor-pointer whitespace-nowrap"
+                className="min-h-[44px] sm:min-h-[38px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl sm:rounded-lg text-xs font-medium border border-[var(--app-border-strong)] bg-[var(--app-surface)] text-[var(--app-text)] hover:border-[var(--app-accent)] hover:text-[var(--app-accent-text)] active:scale-95 transition-all cursor-pointer whitespace-nowrap"
               >
                 <QrCode className="w-3.5 h-3.5" />
                 Share &amp; vCard
@@ -364,7 +369,7 @@ export function PersonProfileModal({
             <button
               type="button"
               onClick={onClose}
-              className="min-h-[38px] px-4 py-1.5 rounded-lg text-xs font-semibold bg-[var(--app-accent)] hover:bg-[var(--app-accent-hover)] text-[var(--app-accent-ink)] transition-colors cursor-pointer"
+              className="min-h-[44px] sm:min-h-[38px] px-4 py-1.5 rounded-xl sm:rounded-lg text-xs font-semibold bg-[var(--app-accent)] hover:bg-[var(--app-accent-hover)] text-[var(--app-accent-ink)] active:scale-95 transition-all cursor-pointer"
             >
               Close
             </button>
