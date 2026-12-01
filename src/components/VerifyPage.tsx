@@ -13,6 +13,7 @@ import {
   Printer,
   Search,
   ShieldCheck,
+  X,
 } from 'lucide-react';
 import { pustApi } from '../lib/api';
 import { resolveUniversityContent } from '../lib/cmsDefaults';
@@ -105,7 +106,7 @@ export function VerifyPage({ onNavigate }: { onNavigate?: (route: string) => voi
           <button
             type="button"
             onClick={() => retryLoad()}
-            className="px-4 py-2.5 min-h-[40px] text-xs font-semibold rounded-lg bg-[var(--app-accent)] text-[var(--app-accent-ink)] hover:bg-[var(--app-accent-hover)] transition-colors cursor-pointer"
+            className="px-4 py-2.5 min-h-[44px] sm:min-h-[40px] text-xs font-semibold rounded-lg bg-[var(--app-accent)] text-[var(--app-accent-ink)] hover:bg-[var(--app-accent-hover)] transition-colors cursor-pointer"
           >
             Retry Loading
           </button>
@@ -149,11 +150,30 @@ export function VerifyPage({ onNavigate }: { onNavigate?: (route: string) => voi
             <input
               id="verify-serial-input"
               type="text"
+              enterKeyHint="search"
+              autoCapitalize="characters"
+              autoCorrect="off"
+              spellCheck={false}
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Enter serial (e.g. PUST-CERT-CSE-2026A1 or PUST-RCPT-2026-091)"
-              className="w-full min-h-[46px] sm:min-h-[44px] pl-10 pr-4 py-3 text-sm font-mono rounded-xl sm:rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] focus:bg-[var(--app-surface)] text-[var(--app-text)] placeholder:font-sans placeholder:text-[var(--app-text-faint)] focus:outline-none focus:border-[var(--app-accent)] focus:ring-2 focus:ring-[var(--app-accent-dim)]"
+              className="w-full min-h-[46px] sm:min-h-[44px] pl-10 pr-11 py-3 text-sm font-mono rounded-xl sm:rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] focus:bg-[var(--app-surface)] text-[var(--app-text)] placeholder:font-sans placeholder:text-[var(--app-text-faint)] focus:outline-none focus:border-[var(--app-accent)] focus:ring-2 focus:ring-[var(--app-accent-dim)]"
             />
+            {query && (
+              <button
+                type="button"
+                onClick={() => {
+                  setQuery('');
+                  setError(null);
+                  setResult(null);
+                  setHasSearched(false);
+                }}
+                aria-label="Clear verification code"
+                className="absolute right-1 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-lg text-[var(--app-text-faint)] hover:text-[var(--app-text)] cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            )}
           </div>
           <button
             type="submit"
@@ -234,7 +254,7 @@ export function VerifyPage({ onNavigate }: { onNavigate?: (route: string) => voi
                       : `/verify?code=${encodeURIComponent(result.serialCode)}`;
                   handleCopyText(shareUrl, 'link');
                 }}
-                className="min-h-[36px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-medium text-white whitespace-nowrap cursor-pointer"
+                className="min-h-[44px] sm:min-h-[36px] inline-flex items-center gap-1.5 px-3.5 sm:px-3 py-2 sm:py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-medium text-white whitespace-nowrap cursor-pointer"
               >
                 {copiedField === 'link' ? (
                   <>
@@ -249,7 +269,7 @@ export function VerifyPage({ onNavigate }: { onNavigate?: (route: string) => voi
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="min-h-[36px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-medium text-white whitespace-nowrap cursor-pointer"
+                className="min-h-[44px] sm:min-h-[36px] inline-flex items-center gap-1.5 px-3.5 sm:px-3 py-2 sm:py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-medium text-white whitespace-nowrap cursor-pointer"
               >
                 <Printer className="w-3.5 h-3.5" /> Print Verification Slip
               </button>
@@ -336,7 +356,7 @@ export function VerifyPage({ onNavigate }: { onNavigate?: (route: string) => voi
                     type="button"
                     onClick={() => handleCopyText(result.verificationHash, 'hash')}
                     aria-label="Copy verification digest"
-                    className="print:hidden inline-flex items-center gap-1 px-2.5 py-1 min-h-[32px] rounded-md border border-[var(--app-border)] bg-[var(--app-surface)] text-[11px] font-medium text-[var(--app-text-secondary)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-accent-text)] cursor-pointer shrink-0"
+                    className="print:hidden inline-flex items-center gap-1 px-3 sm:px-2.5 py-1 min-h-[44px] sm:min-h-[32px] rounded-md border border-[var(--app-border)] bg-[var(--app-surface)] text-[11px] font-medium text-[var(--app-text-secondary)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-accent-text)] cursor-pointer shrink-0"
                   >
                     {copiedField === 'hash' ? (
                       <>
@@ -389,7 +409,7 @@ export function VerifyPage({ onNavigate }: { onNavigate?: (route: string) => voi
               <button
                 type="button"
                 onClick={() => onNavigate('/dashboard')}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--app-accent-text)] hover:underline self-start cursor-pointer"
+                className="min-h-[44px] sm:min-h-0 inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--app-accent-text)] hover:underline self-start cursor-pointer"
               >
                 Open Campus Dashboard <ArrowRight className="w-3.5 h-3.5" />
               </button>

@@ -77,7 +77,7 @@ export function ThemeSwitcher({
                 aria-pressed={active}
                 title={option.description}
                 onClick={() => setTheme(option.id)}
-                className={`min-h-[44px] lg:min-h-[34px] inline-flex items-center justify-center gap-1 px-1.5 py-1 rounded-md text-[11px] transition-all whitespace-nowrap cursor-pointer ${
+                className={`min-h-[44px] lg:min-h-[34px] inline-flex items-center justify-center gap-1 px-1.5 py-1 rounded-md text-[11px] active:scale-[0.98] transition-all whitespace-nowrap cursor-pointer ${
                   active
                     ? 'bg-[var(--app-accent-dim)] text-[var(--app-accent-text)] font-semibold border border-[var(--app-accent-border)]'
                     : 'text-[var(--app-text-muted)] font-medium hover:text-[var(--app-text)] border border-transparent'
@@ -110,7 +110,7 @@ export function ThemeSwitcher({
               aria-pressed={active}
               title={`${option.label} theme — ${option.description}`}
               onClick={() => setTheme(option.id)}
-              className={`min-h-[34px] inline-flex items-center gap-1.5 px-2.5 rounded-md text-[11px] font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`min-h-[44px] sm:min-h-[34px] inline-flex items-center gap-1.5 px-2.5 rounded-md text-[11px] font-semibold active:scale-95 transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                 active
                   ? 'bg-white text-slate-900 shadow-2xs'
                   : 'text-slate-200 hover:text-white hover:bg-white/15'
@@ -200,7 +200,7 @@ export function ThemeSwitcher({
             aria-pressed={active}
             title={`${option.label} theme — ${option.description}`}
             onClick={() => setTheme(option.id)}
-            className={`min-h-[34px] inline-flex items-center gap-1.5 px-2.5 rounded-md text-[11px] font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer ${
+            className={`min-h-[44px] sm:min-h-[34px] inline-flex items-center gap-1.5 px-2.5 rounded-md text-[11px] font-semibold active:scale-95 transition-all whitespace-nowrap shrink-0 cursor-pointer ${
               active
                 ? 'btn-primary-sheen text-white shadow-2xs'
                 : 'text-[var(--app-text-secondary)] hover:bg-[var(--app-surface)] hover:text-[var(--app-text)]'

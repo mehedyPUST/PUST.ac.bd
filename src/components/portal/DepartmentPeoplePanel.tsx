@@ -1046,11 +1046,22 @@ export function DepartmentPeoplePanel({
                 <Search className={`w-3.5 h-3.5 ${PORTAL_ROLE.secondary} absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none`} />
                 <input
                   type="search"
+                  enterKeyHint="search"
                   value={teacherSearch}
                   onChange={(e) => setTeacherSearch(e.target.value)}
                   placeholder={`Search ${deptCode} teachers by name, email, ID, course...`}
-                  className={`w-full min-h-[38px] pl-9 pr-3 py-2 text-xs ${PORTAL_ROLE.input}`}
+                  className={`w-full min-h-[44px] sm:min-h-[38px] pl-9 pr-11 sm:pr-8 py-2 text-xs ${PORTAL_ROLE.input}`}
                 />
+                {teacherSearch.trim().length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setTeacherSearch('')}
+                    aria-label="Clear teacher search"
+                    className={`absolute right-0.5 sm:right-1.5 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] sm:min-w-[28px] sm:min-h-[28px] inline-flex items-center justify-center rounded-md ${PORTAL_ROLE.secondary} hover:opacity-80 cursor-pointer transition-opacity`}
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                )}
               </div>
 
               <div className={`flex flex-wrap items-center gap-1 p-1 rounded-xl max-w-full ${PORTAL_ROLE.tabBar}`}>
@@ -1419,11 +1430,22 @@ export function DepartmentPeoplePanel({
                 <Search className={`w-3.5 h-3.5 ${PORTAL_ROLE.secondary} absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none`} />
                 <input
                   type="search"
+                  enterKeyHint="search"
                   value={existingSearch}
                   onChange={(e) => setExistingSearch(e.target.value)}
                   placeholder={`Search ${deptCode} profiles by name, email, office...`}
-                  className={`w-full min-h-[38px] pl-9 pr-3 text-xs ${PORTAL_ROLE.input}`}
+                  className={`w-full min-h-[44px] sm:min-h-[38px] pl-9 pr-11 sm:pr-8 text-xs ${PORTAL_ROLE.input}`}
                 />
+                {existingSearch.trim().length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setExistingSearch('')}
+                    aria-label="Clear existing profile search"
+                    className={`absolute right-0.5 sm:right-1.5 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] sm:min-w-[28px] sm:min-h-[28px] inline-flex items-center justify-center rounded-md ${PORTAL_ROLE.secondary} hover:opacity-80 cursor-pointer transition-opacity`}
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                )}
               </div>
 
               <select
@@ -1729,11 +1751,22 @@ export function DepartmentPeoplePanel({
                   <Search className={`w-3.5 h-3.5 ${PORTAL_ROLE.secondary} absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none`} />
                   <input
                     type="search"
+                    enterKeyHint="search"
                     value={studentSearch}
                     onChange={(e) => setStudentSearch(e.target.value)}
                     placeholder={`Search ${deptCode} students, ID, or token...`}
-                    className={`w-full min-h-[38px] pl-9 pr-3 text-xs ${PORTAL_ROLE.input}`}
+                    className={`w-full min-h-[44px] sm:min-h-[38px] pl-9 pr-11 sm:pr-8 text-xs ${PORTAL_ROLE.input}`}
                   />
+                  {studentSearch.trim().length > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => setStudentSearch('')}
+                      aria-label="Clear student search"
+                      className={`absolute right-0.5 sm:right-1.5 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] sm:min-w-[28px] sm:min-h-[28px] inline-flex items-center justify-center rounded-md ${PORTAL_ROLE.secondary} hover:opacity-80 cursor-pointer transition-opacity`}
+                    >
+                      <X className="w-3.5 h-3.5" />
+                    </button>
+                  )}
                 </div>
 
                 <select
@@ -2185,11 +2218,22 @@ export function DepartmentPeoplePanel({
                 <Search className={`w-3.5 h-3.5 ${PORTAL_ROLE.secondary} absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none`} />
                 <input
                   type="search"
+                  enterKeyHint="search"
                   value={activitySearch}
                   onChange={(e) => setActivitySearch(e.target.value)}
                   placeholder="Filter activity log..."
-                  className={`w-full min-h-[38px] pl-9 pr-3 text-xs ${PORTAL_ROLE.input}`}
+                  className={`w-full min-h-[44px] sm:min-h-[38px] pl-9 pr-11 sm:pr-8 text-xs ${PORTAL_ROLE.input}`}
                 />
+                {activitySearch.trim().length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setActivitySearch('')}
+                    aria-label="Clear activity search"
+                    className={`absolute right-0.5 sm:right-1.5 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] sm:min-w-[28px] sm:min-h-[28px] inline-flex items-center justify-center rounded-md ${PORTAL_ROLE.secondary} hover:opacity-80 cursor-pointer transition-opacity`}
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                )}
               </div>
               <button
                 type="button"
@@ -2304,9 +2348,12 @@ export function DepartmentPeoplePanel({
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className={`w-full max-w-xl ${PORTAL_ROLE.modal} rounded-t-2xl sm:rounded-2xl max-h-[92dvh] flex flex-col overflow-hidden`}
+            className={`w-full max-w-xl ${PORTAL_ROLE.modal} rounded-t-3xl sm:rounded-2xl max-h-[92dvh] flex flex-col overflow-hidden`}
           >
-            <div className={`px-4 sm:px-6 py-3.5 sm:py-4 border-b ${PORTAL_ROLE.divider} ${PORTAL_ROLE.cardSubtle} rounded-none border-x-0 border-t-0 flex items-center justify-between gap-3 shrink-0`}>
+            <div className="sm:hidden flex justify-center pt-2.5 pb-1 shrink-0" aria-hidden="true">
+              <span className="w-10 h-1 rounded-full bg-current opacity-20" />
+            </div>
+            <div className={`px-4 sm:px-6 pt-2 pb-3.5 sm:py-4 border-b ${PORTAL_ROLE.divider} ${PORTAL_ROLE.cardSubtle} rounded-none border-x-0 border-t-0 flex items-center justify-between gap-3 shrink-0`}>
               <div className="min-w-0">
                 <p className="mb-1">
                   <span className={`inline-block px-2 py-0.5 rounded font-mono text-[11px] font-semibold ${PORTAL_ROLE.badgeTint}`}>
@@ -2327,14 +2374,14 @@ export function DepartmentPeoplePanel({
                   setError(null);
                 }}
                 aria-label="Close modal"
-                className={`min-h-[36px] min-w-[36px] inline-flex items-center justify-center p-1.5 rounded-lg ${PORTAL_ROLE.btnNeutral} cursor-pointer shrink-0`}
+                className={`min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] inline-flex items-center justify-center p-1.5 rounded-lg ${PORTAL_ROLE.btnNeutral} cursor-pointer shrink-0`}
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             <form onSubmit={handleCreateTeacher} className="flex flex-col flex-1 min-h-0 text-xs">
-              <div className="p-4 sm:p-6 space-y-4 overflow-y-auto flex-1">
+              <div className="p-4 sm:p-6 space-y-4 overflow-y-auto overscroll-contain flex-1">
               {error && (
                 <div
                   role="alert"
@@ -2597,9 +2644,12 @@ export function DepartmentPeoplePanel({
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className={`w-full max-w-xl ${PORTAL_ROLE.modal} rounded-t-2xl sm:rounded-2xl max-h-[92dvh] flex flex-col overflow-hidden`}
+            className={`w-full max-w-xl ${PORTAL_ROLE.modal} rounded-t-3xl sm:rounded-2xl max-h-[92dvh] flex flex-col overflow-hidden`}
           >
-            <div className={`px-4 sm:px-6 py-3.5 sm:py-4 border-b ${PORTAL_ROLE.divider} ${PORTAL_ROLE.cardSubtle} rounded-none border-x-0 border-t-0 flex items-center justify-between gap-3 shrink-0`}>
+            <div className="sm:hidden flex justify-center pt-2.5 pb-1 shrink-0" aria-hidden="true">
+              <span className="w-10 h-1 rounded-full bg-current opacity-20" />
+            </div>
+            <div className={`px-4 sm:px-6 pt-2 pb-3.5 sm:py-4 border-b ${PORTAL_ROLE.divider} ${PORTAL_ROLE.cardSubtle} rounded-none border-x-0 border-t-0 flex items-center justify-between gap-3 shrink-0`}>
               <div className="min-w-0">
                 <p className="mb-1">
                   <span className={`inline-block px-2 py-0.5 rounded font-mono text-[11px] font-semibold ${PORTAL_ROLE.badgeTint}`}>
@@ -2617,14 +2667,14 @@ export function DepartmentPeoplePanel({
                   setError(null);
                 }}
                 aria-label="Close modal"
-                className={`min-h-[36px] min-w-[36px] inline-flex items-center justify-center p-1.5 rounded-lg ${PORTAL_ROLE.btnNeutral} cursor-pointer shrink-0`}
+                className={`min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] inline-flex items-center justify-center p-1.5 rounded-lg ${PORTAL_ROLE.btnNeutral} cursor-pointer shrink-0`}
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             <form onSubmit={handleCreateStudent} className="flex flex-col flex-1 min-h-0 text-xs">
-              <div className="p-4 sm:p-6 space-y-4 overflow-y-auto flex-1">
+              <div className="p-4 sm:p-6 space-y-4 overflow-y-auto overscroll-contain flex-1">
               {error && (
                 <div
                   role="alert"
@@ -2781,9 +2831,12 @@ export function DepartmentPeoplePanel({
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className={`w-full max-w-xl ${PORTAL_ROLE.modal} rounded-t-2xl sm:rounded-2xl max-h-[92dvh] flex flex-col overflow-hidden`}
+            className={`w-full max-w-xl ${PORTAL_ROLE.modal} rounded-t-3xl sm:rounded-2xl max-h-[92dvh] flex flex-col overflow-hidden`}
           >
-            <div className={`px-4 sm:px-6 py-3.5 sm:py-4 border-b ${PORTAL_ROLE.divider} ${PORTAL_ROLE.cardSubtle} rounded-none border-x-0 border-t-0 flex items-center justify-between gap-3 shrink-0`}>
+            <div className="sm:hidden flex justify-center pt-2.5 pb-1 shrink-0" aria-hidden="true">
+              <span className="w-10 h-1 rounded-full bg-current opacity-20" />
+            </div>
+            <div className={`px-4 sm:px-6 pt-2 pb-3.5 sm:py-4 border-b ${PORTAL_ROLE.divider} ${PORTAL_ROLE.cardSubtle} rounded-none border-x-0 border-t-0 flex items-center justify-between gap-3 shrink-0`}>
               <div className="min-w-0">
                 <p className="mb-1">
                   <span className={`inline-block px-2 py-0.5 rounded font-mono text-[11px] font-semibold ${PORTAL_ROLE.badgeHonor}`}>
@@ -2801,14 +2854,14 @@ export function DepartmentPeoplePanel({
                   setError(null);
                 }}
                 aria-label="Close modal"
-                className={`min-h-[36px] min-w-[36px] inline-flex items-center justify-center p-1.5 rounded-lg ${PORTAL_ROLE.btnNeutral} cursor-pointer shrink-0`}
+                className={`min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] inline-flex items-center justify-center p-1.5 rounded-lg ${PORTAL_ROLE.btnNeutral} cursor-pointer shrink-0`}
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             <form onSubmit={handleIssueToken} className="flex flex-col flex-1 min-h-0 text-xs">
-              <div className="p-4 sm:p-6 space-y-4 overflow-y-auto flex-1">
+              <div className="p-4 sm:p-6 space-y-4 overflow-y-auto overscroll-contain flex-1">
               {error && (
                 <div
                   role="alert"
@@ -2932,9 +2985,12 @@ export function DepartmentPeoplePanel({
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className={`w-full max-w-xl ${PORTAL_ROLE.modal} rounded-t-2xl sm:rounded-2xl max-h-[92dvh] flex flex-col overflow-hidden`}
+            className={`w-full max-w-xl ${PORTAL_ROLE.modal} rounded-t-3xl sm:rounded-2xl max-h-[92dvh] flex flex-col overflow-hidden`}
           >
-            <div className={`px-4 sm:px-6 py-3.5 sm:py-4 border-b ${PORTAL_ROLE.divider} ${PORTAL_ROLE.cardSubtle} rounded-none border-x-0 border-t-0 flex items-center justify-between gap-3 shrink-0`}>
+            <div className="sm:hidden flex justify-center pt-2.5 pb-1 shrink-0" aria-hidden="true">
+              <span className="w-10 h-1 rounded-full bg-current opacity-20" />
+            </div>
+            <div className={`px-4 sm:px-6 pt-2 pb-3.5 sm:py-4 border-b ${PORTAL_ROLE.divider} ${PORTAL_ROLE.cardSubtle} rounded-none border-x-0 border-t-0 flex items-center justify-between gap-3 shrink-0`}>
               <div className="min-w-0">
                 <p className={`font-mono text-[11px] font-semibold ${PORTAL_ROLE.secondary} uppercase truncate`}>
                   {deptCode} {editingUser.role} · ID {editingUser.academicId}
@@ -2950,14 +3006,14 @@ export function DepartmentPeoplePanel({
                   setError(null);
                 }}
                 aria-label="Close modal"
-                className={`min-h-[36px] min-w-[36px] inline-flex items-center justify-center p-1.5 rounded-lg ${PORTAL_ROLE.btnNeutral} cursor-pointer shrink-0`}
+                className={`min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] inline-flex items-center justify-center p-1.5 rounded-lg ${PORTAL_ROLE.btnNeutral} cursor-pointer shrink-0`}
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             <form onSubmit={handleSaveEdit} className="flex flex-col flex-1 min-h-0 text-xs">
-              <div className="p-4 sm:p-6 space-y-4 overflow-y-auto flex-1">
+              <div className="p-4 sm:p-6 space-y-4 overflow-y-auto overscroll-contain flex-1">
               {error && (
                 <div
                   role="alert"
@@ -3169,9 +3225,12 @@ export function DepartmentPeoplePanel({
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className={`w-full max-w-md ${PORTAL_ROLE.modal} rounded-t-2xl sm:rounded-2xl max-h-[92dvh] flex flex-col overflow-hidden`}
+            className={`w-full max-w-md ${PORTAL_ROLE.modal} rounded-t-3xl sm:rounded-2xl max-h-[92dvh] flex flex-col overflow-hidden`}
           >
-            <div className={`px-4 sm:px-6 py-3.5 sm:py-4 border-b ${PORTAL_ROLE.divider} ${PORTAL_ROLE.cardSubtle} rounded-none border-x-0 border-t-0 flex items-center justify-between gap-3 shrink-0`}>
+            <div className="sm:hidden flex justify-center pt-2.5 pb-1 shrink-0" aria-hidden="true">
+              <span className="w-10 h-1 rounded-full bg-current opacity-20" />
+            </div>
+            <div className={`px-4 sm:px-6 pt-2 pb-3.5 sm:py-4 border-b ${PORTAL_ROLE.divider} ${PORTAL_ROLE.cardSubtle} rounded-none border-x-0 border-t-0 flex items-center justify-between gap-3 shrink-0`}>
               <div className="flex items-center gap-2">
                 <KeyRound className={`w-4 h-4 ${PORTAL_ROLE.iconBrand}`} />
                 <h3 className={`font-serif text-lg font-medium ${PORTAL_ROLE.heading}`}>Reset Password</h3>
@@ -3183,13 +3242,13 @@ export function DepartmentPeoplePanel({
                   setError(null);
                 }}
                 aria-label="Close modal"
-                className={`min-h-[36px] min-w-[36px] inline-flex items-center justify-center p-1.5 rounded-lg ${PORTAL_ROLE.btnNeutral} cursor-pointer`}
+                className={`min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] inline-flex items-center justify-center p-1.5 rounded-lg ${PORTAL_ROLE.btnNeutral} cursor-pointer`}
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
             <form onSubmit={handleResetPassword} className="flex flex-col flex-1 min-h-0 text-xs">
-              <div className="p-4 sm:p-6 space-y-4 overflow-y-auto flex-1">
+              <div className="p-4 sm:p-6 space-y-4 overflow-y-auto overscroll-contain flex-1">
               {error && (
                 <div
                   role="alert"
@@ -3301,9 +3360,12 @@ export function DepartmentPeoplePanel({
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className={`${PORTAL_ROLE.modal} w-full max-w-2xl rounded-t-2xl sm:rounded-2xl max-h-[92dvh] flex flex-col overflow-hidden`}
+            className={`${PORTAL_ROLE.modal} w-full max-w-2xl rounded-t-3xl sm:rounded-2xl max-h-[92dvh] flex flex-col overflow-hidden`}
           >
-            <div className={`px-4 sm:px-6 py-3.5 sm:py-4 border-b ${PORTAL_ROLE.divider} ${PORTAL_ROLE.cardSubtle} rounded-none border-x-0 border-t-0 flex items-start justify-between gap-3 shrink-0`}>
+            <div className="sm:hidden flex justify-center pt-2.5 pb-1 shrink-0" aria-hidden="true">
+              <span className="w-10 h-1 rounded-full bg-current opacity-20" />
+            </div>
+            <div className={`px-4 sm:px-6 pt-2 pb-3.5 sm:py-4 border-b ${PORTAL_ROLE.divider} ${PORTAL_ROLE.cardSubtle} rounded-none border-x-0 border-t-0 flex items-start justify-between gap-3 shrink-0`}>
               <div className="flex items-center gap-3 min-w-0">
                 <div className={`w-12 h-12 rounded-xl ${PORTAL_ROLE.cardTint} ${PORTAL_ROLE.heading} flex items-center justify-center font-serif text-base font-semibold shrink-0 overflow-hidden`}>
                   {previewProfile.member.photoUrl &&
@@ -3334,13 +3396,13 @@ export function DepartmentPeoplePanel({
                 type="button"
                 onClick={() => setPreviewProfile(null)}
                 aria-label="Close preview modal"
-                className={`min-h-[36px] min-w-[36px] inline-flex items-center justify-center p-2 rounded-lg ${PORTAL_ROLE.btnNeutral} cursor-pointer shrink-0`}
+                className={`min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] inline-flex items-center justify-center p-2 rounded-lg ${PORTAL_ROLE.btnNeutral} cursor-pointer shrink-0`}
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="p-4 sm:p-6 overflow-y-auto space-y-4 text-xs flex-1">
+            <div className="p-4 sm:p-6 overflow-y-auto overscroll-contain space-y-4 text-xs flex-1">
               <div
                 className={`px-4 py-3 flex flex-wrap items-center justify-between gap-2 ${
                   previewProfile.claimedBy ? PORTAL_ROLE.calloutTint : PORTAL_ROLE.calloutWarning

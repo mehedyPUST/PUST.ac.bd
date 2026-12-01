@@ -1,10 +1,12 @@
-const CACHE_VERSION = 'v2';
+const CACHE_VERSION = 'v3';
 const APP_SHELL_CACHE = `pust-shell-${CACHE_VERSION}`;
 const PAGES_CACHE = `pust-pages-${CACHE_VERSION}`;
 const ASSETS_CACHE = `pust-assets-${CACHE_VERSION}`;
 
 const PRECACHE_URLS = [
   '/',
+  '/notices',
+  '/academics/departments',
   '/offline',
   '/manifest.webmanifest',
   '/pwa-192x192.png',
@@ -65,7 +67,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Navigation / HTML page requests: network-first with /offline fallback
+  // Navigation / HTML page requests: network-first with pathname & /offline fallback
   const acceptHeader = request.headers.get('accept') || '';
   if (request.mode === 'navigate' || acceptHeader.includes('text/html')) {
     event.respondWith(
@@ -80,6 +82,10 @@ self.addEventListener('fetch', (event) => {
         .catch(async () => {
           const cachedPage = await caches.match(request);
           if (cachedPage) return cachedPage;
+          if (url.search) {
+            const cachedPath = await caches.match(url.pathname);
+            if (cachedPath) return cachedPath;
+          }
           const cachedOffline = await caches.match('/offline');
           if (cachedOffline) return cachedOffline;
           return new Response(
@@ -109,7 +115,11 @@ self.addEventListener('fetch', (event) => {
             }
             return response;
           })
-          .catch(() => cached);
+          .catch(
+            () =>
+              cached ||
+              new Response('', { status: 504, statusText: 'Offline' })
+          );
 
         return cached || networkFetch;
       })

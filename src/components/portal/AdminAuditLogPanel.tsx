@@ -555,10 +555,13 @@ export function AdminAuditLogPanel() {
           onClick={() => setSelectedLog(null)}
         >
           <div
-            className={`w-full max-w-xl ${PORTAL_ROLE.modal} rounded-t-2xl sm:rounded-lg overflow-hidden max-h-[92dvh] flex flex-col`}
+            className={`w-full max-w-xl ${PORTAL_ROLE.modal} rounded-t-3xl sm:rounded-lg overflow-hidden max-h-[92dvh] flex flex-col`}
             onClick={(e) => e.stopPropagation()}
           >
-            <div className={`px-4 sm:px-6 py-3.5 sm:py-4 border-b ${PORTAL_ROLE.dividerSubtle} ${PORTAL_ROLE.banner} flex items-center justify-between gap-3 shrink-0`}>
+            <div className="sm:hidden flex justify-center pt-2.5 pb-1 shrink-0">
+              <span aria-hidden="true" className="w-10 h-1 rounded-full bg-[var(--app-border-strong)]" />
+            </div>
+            <div className={`px-4 sm:px-6 pt-2 pb-3.5 sm:py-4 border-b ${PORTAL_ROLE.dividerSubtle} ${PORTAL_ROLE.banner} flex items-center justify-between gap-3 shrink-0`}>
               <div className="min-w-0">
                 <p className={`font-mono text-[11px] uppercase tracking-[0.14em] ${PORTAL_ROLE.secondary}`}>
                   Audit Event Inspector
@@ -571,13 +574,13 @@ export function AdminAuditLogPanel() {
                 type="button"
                 onClick={() => setSelectedLog(null)}
                 aria-label="Close audit detail modal"
-                className={`${PORTAL_ROLE.chromeBtn} min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-lg cursor-pointer shrink-0`}
+                className={`${PORTAL_ROLE.chromeBtn} min-w-[44px] min-h-[44px] sm:min-w-[40px] sm:min-h-[40px] inline-flex items-center justify-center rounded-xl sm:rounded-lg cursor-pointer shrink-0`}
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 text-xs">
+            <div className="flex-1 overflow-y-auto overscroll-contain p-4 sm:p-6 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:pb-6 space-y-4 text-xs">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className={`${PORTAL_ROLE.cardSubtle} rounded-lg p-3`}>
                   <p className={`font-mono text-[10px] uppercase tracking-wider ${PORTAL_ROLE.secondary}`}>
@@ -647,7 +650,7 @@ export function AdminAuditLogPanel() {
                 <button
                   type="button"
                   onClick={() => setSelectedLog(null)}
-                  className={`${PORTAL_ROLE.btnPrimary} min-h-[40px] px-4 py-2 rounded-lg font-semibold cursor-pointer whitespace-nowrap`}
+                  className={`${PORTAL_ROLE.btnPrimary} min-h-[44px] sm:min-h-[40px] px-4 py-2 rounded-lg font-semibold cursor-pointer whitespace-nowrap`}
                 >
                   Close
                 </button>

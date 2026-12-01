@@ -85,7 +85,7 @@ const UNIT_CATEGORIES: AdministrativeUnit['category'][] = [
 ];
 
 const INPUT_CLASS =
-  'w-full px-3.5 py-2 text-sm rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-text)] focus:outline-none focus:border-[var(--app-accent)] focus:bg-[var(--app-surface)]';
+  'w-full min-h-[44px] sm:min-h-0 px-3.5 py-2 text-sm rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-text)] focus:outline-none focus:border-[var(--app-accent)] focus:bg-[var(--app-surface)]';
 const LABEL_CLASS = 'block text-xs font-semibold uppercase tracking-wider text-[var(--app-text-muted)] mb-1.5';
 
 export function AdminEditModal({
@@ -915,33 +915,38 @@ export function AdminEditModal({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-3xl rounded-t-2xl sm:rounded-2xl modal-surface-gradient border border-[var(--app-border)] shadow-2xl max-h-[92dvh] flex flex-col overflow-hidden"
+        className="w-full max-w-3xl rounded-t-3xl sm:rounded-2xl modal-surface-gradient border border-[var(--app-border)] shadow-2xl max-h-[92dvh] flex flex-col overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-start justify-between gap-3 sm:gap-4 px-4 sm:px-6 py-4 border-b grad-surface-amber">
-          <div className="min-w-0">
-            <p className="font-mono text-[11px] uppercase tracking-widest text-[var(--app-warning-text)] font-semibold">
-              Admin Edit Mode · Live CMS Editor
-            </p>
-            <h2
-              id="admin-edit-modal-title"
-              className="font-serif text-lg sm:text-2xl font-medium text-[var(--app-text)] mt-0.5"
-            >
-              {modalTitle}
-            </h2>
+        <div className="px-4 sm:px-6 pt-2.5 pb-4 sm:py-4 border-b grad-surface-amber shrink-0">
+          <div className="sm:hidden flex justify-center pb-2">
+            <span aria-hidden="true" className="w-10 h-1 rounded-full bg-[var(--app-border-strong)]" />
           </div>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close editor"
-            className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-lg text-[var(--app-warning-text)] hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer shrink-0"
-          >
-            <X className="w-5 h-5" />
-          </button>
+          <div className="flex items-start justify-between gap-3 sm:gap-4">
+            <div className="min-w-0">
+              <p className="font-mono text-[11px] uppercase tracking-widest text-[var(--app-warning-text)] font-semibold">
+                Admin Edit Mode · Live CMS Editor
+              </p>
+              <h2
+                id="admin-edit-modal-title"
+                className="font-serif text-lg sm:text-2xl font-medium text-[var(--app-text)] mt-0.5"
+              >
+                {modalTitle}
+              </h2>
+            </div>
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close editor"
+              className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-xl text-[var(--app-warning-text)] hover:bg-black/5 dark:hover:bg-white/10 active:scale-95 transition-all cursor-pointer shrink-0"
+            >
+              <X className="w-5 h-5" />
+            </button>
+          </div>
         </div>
 
         {isModularTarget ? (
-          <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5">
+          <div className="flex-1 overflow-y-auto overscroll-contain p-4 sm:p-6 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:pb-6 space-y-5">
             {error && (
               <div className="p-3.5 rounded-xl border grad-surface-rose text-sm text-[var(--app-danger-text)]">
                 {error}
@@ -1023,7 +1028,7 @@ export function AdminEditModal({
             )}
           </div>
         ) : (
-        <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5">
+        <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto overscroll-contain p-4 sm:p-6 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:pb-6 space-y-5">
           {error && (
             <div className="p-3.5 rounded-xl border grad-surface-rose text-sm text-[var(--app-danger-text)]">
               {error}
@@ -2424,14 +2429,14 @@ export function AdminEditModal({
                 type="button"
                 onClick={onClose}
                 disabled={saving}
-                className="min-h-[40px] px-4 py-2 rounded-lg text-sm font-medium border border-[var(--app-border-strong)] card-surface-gradient-alt text-[var(--app-text-secondary)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-text)] cursor-pointer"
+                className="min-h-[44px] sm:min-h-[40px] px-4 py-2 rounded-lg text-sm font-medium border border-[var(--app-border-strong)] card-surface-gradient-alt text-[var(--app-text-secondary)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-text)] cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={saving || uploading}
-                className="min-h-[40px] inline-flex items-center gap-1.5 px-5 py-2 rounded-lg text-sm font-semibold btn-primary-sheen text-white disabled:opacity-60 cursor-pointer"
+                className="min-h-[44px] sm:min-h-[40px] inline-flex items-center gap-1.5 px-5 py-2 rounded-lg text-sm font-semibold btn-primary-sheen text-white disabled:opacity-60 cursor-pointer"
               >
                 <Save className="w-4 h-4" />
                 {saving ? 'Saving...' : 'Save Changes'}

@@ -173,7 +173,7 @@ export function PersonProfileView({
               type="button"
               onClick={() => (qrVisible ? setQrVisible(false) : handleGenerateQr())}
               aria-expanded={qrVisible}
-              className={`inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[38px] rounded-lg text-xs font-semibold border transition-colors whitespace-nowrap cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] sm:min-h-[38px] rounded-lg text-xs font-semibold border active:scale-[0.98] transition-all whitespace-nowrap cursor-pointer ${
                 qrVisible
                   ? 'bg-[var(--app-accent-hover)] text-[var(--app-accent-ink)] border-[var(--app-accent-hover)]'
                   : 'bg-[var(--app-accent)] text-[var(--app-accent-ink)] border-[var(--app-accent)] hover:bg-[var(--app-accent-hover)]'
@@ -185,7 +185,7 @@ export function PersonProfileView({
             <button
               type="button"
               onClick={() => downloadPersonVCard(person, department, currentUrl)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[38px] rounded-lg text-xs font-semibold border border-[var(--app-border-strong)] bg-[var(--app-surface)] text-[var(--app-text-secondary)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-accent-text)] transition-colors whitespace-nowrap cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] sm:min-h-[38px] rounded-lg text-xs font-semibold border border-[var(--app-border-strong)] bg-[var(--app-surface)] text-[var(--app-text-secondary)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-accent-text)] active:scale-[0.98] transition-all whitespace-nowrap cursor-pointer"
             >
               <Download className="w-3.5 h-3.5" />
               Save Contact (.vcf)
@@ -194,7 +194,7 @@ export function PersonProfileView({
               <button
                 type="button"
                 onClick={() => setAddAsUserOpen(true)}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[38px] rounded-lg text-xs font-semibold bg-[var(--app-surface-2)] text-[var(--app-accent-text)] border border-[var(--app-accent-border)] hover:bg-[var(--app-accent)] hover:text-[var(--app-accent-ink)] transition-colors whitespace-nowrap cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] sm:min-h-[38px] rounded-lg text-xs font-semibold bg-[var(--app-surface-2)] text-[var(--app-accent-text)] border border-[var(--app-accent-border)] hover:bg-[var(--app-accent)] hover:text-[var(--app-accent-ink)] active:scale-[0.98] transition-all whitespace-nowrap cursor-pointer"
               >
                 <UserPlus className="w-3.5 h-3.5" />
                 Add as site user
@@ -242,7 +242,7 @@ export function PersonProfileView({
                     type="button"
                     onClick={() => setQrVisible(false)}
                     aria-label="Close QR panel"
-                    className="p-1 rounded-lg text-[var(--app-text-muted)] hover:bg-[var(--app-surface-2)] hover:text-[var(--app-text)] cursor-pointer shrink-0"
+                    className="min-w-[44px] min-h-[44px] sm:min-w-[32px] sm:min-h-[32px] inline-flex items-center justify-center rounded-lg text-[var(--app-text-muted)] hover:bg-[var(--app-surface-2)] hover:text-[var(--app-text)] cursor-pointer shrink-0"
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -254,12 +254,12 @@ export function PersonProfileView({
                     readOnly
                     value={currentUrl}
                     aria-label="Current faculty profile URL"
-                    className="flex-1 min-w-0 min-h-[38px] px-3 py-1.5 text-xs font-mono rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface)] text-[var(--app-text)]"
+                    className="flex-1 min-w-0 min-h-[44px] sm:min-h-[38px] px-3 py-1.5 text-xs font-mono rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface)] text-[var(--app-text)]"
                   />
                   <button
                     type="button"
                     onClick={handleCopyUrl}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[38px] rounded-lg text-xs font-semibold bg-[var(--app-accent)] text-[var(--app-accent-ink)] hover:bg-[var(--app-accent-hover)] cursor-pointer whitespace-nowrap shrink-0"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[38px] rounded-lg text-xs font-semibold bg-[var(--app-accent)] text-[var(--app-accent-ink)] hover:bg-[var(--app-accent-hover)] active:scale-95 transition-all cursor-pointer whitespace-nowrap shrink-0"
                   >
                     {copiedUrl ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                     {copiedUrl ? 'Copied' : 'Copy Link'}
@@ -270,7 +270,7 @@ export function PersonProfileView({
                   <button
                     type="button"
                     onClick={handleDownloadQrSvg}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-lg text-xs font-medium border border-[var(--app-border-strong)] bg-[var(--app-surface)] text-[var(--app-text-secondary)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-accent-text)] cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-lg text-xs font-medium border border-[var(--app-border-strong)] bg-[var(--app-surface)] text-[var(--app-text-secondary)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-accent-text)] cursor-pointer"
                   >
                     <Download className="w-3.5 h-3.5" />
                     Download QR (.svg)
@@ -278,7 +278,7 @@ export function PersonProfileView({
                   <button
                     type="button"
                     onClick={() => downloadPersonVCard(person, department, currentUrl)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-lg text-xs font-medium border border-[var(--app-border-strong)] bg-[var(--app-surface)] text-[var(--app-text-secondary)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-accent-text)] cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[36px] rounded-lg text-xs font-medium border border-[var(--app-border-strong)] bg-[var(--app-surface)] text-[var(--app-text-secondary)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-accent-text)] cursor-pointer"
                   >
                     <Download className="w-3.5 h-3.5" />
                     Save Contact (.vcf)
@@ -306,7 +306,7 @@ export function PersonProfileView({
                 <a
                   key={`${phone.value}-${idx}`}
                   href={`tel:${sanitizeTelHref(phone.value)}`}
-                  className="flex items-center gap-2 min-w-0 font-mono text-[var(--app-text)] hover:text-[var(--app-accent-text)] hover:underline tabular-nums"
+                  className="flex items-center gap-2 min-w-0 min-h-[44px] sm:min-h-0 py-1 font-mono text-[var(--app-text)] hover:text-[var(--app-accent-text)] hover:underline tabular-nums"
                 >
                   <Phone className="w-4 h-4 text-[var(--app-accent-text)] shrink-0" />
                   <span className="break-all">
@@ -318,7 +318,7 @@ export function PersonProfileView({
                 <a
                   key={`${email.value}-${idx}`}
                   href={`mailto:${email.value}`}
-                  className="flex items-center gap-2 min-w-0 font-mono text-[var(--app-text)] hover:text-[var(--app-accent-text)] hover:underline"
+                  className="flex items-center gap-2 min-w-0 min-h-[44px] sm:min-h-0 py-1 font-mono text-[var(--app-text)] hover:text-[var(--app-accent-text)] hover:underline"
                 >
                   <Mail className="w-4 h-4 text-[var(--app-info-text)] shrink-0" />
                   <span className="break-all">

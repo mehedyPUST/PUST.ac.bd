@@ -495,12 +495,14 @@ export function PortalAuthGateway({
                 <input
                   id="portal-signin-email"
                   type="email"
+                  inputMode="email"
+                  enterKeyHint="next"
                   autoComplete="email"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="name@pust.ac.bd"
-                  className={`w-full px-3.5 py-2.5 rounded-lg ${PORTAL_ROLE.input}`}
+                  className={`w-full min-h-[44px] sm:min-h-0 px-3.5 py-2.5 rounded-lg ${PORTAL_ROLE.input}`}
                 />
               </div>
               <div>
@@ -511,12 +513,13 @@ export function PortalAuthGateway({
                   <input
                     id="portal-signin-password"
                     type={showLoginPassword ? 'text' : 'password'}
+                    enterKeyHint="done"
                     autoComplete="current-password"
                     required
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Enter password or temporary token"
-                    className={`w-full pl-3.5 pr-11 py-2.5 rounded-lg ${PORTAL_ROLE.input}`}
+                    className={`w-full min-h-[44px] sm:min-h-0 pl-3.5 pr-11 py-2.5 rounded-lg ${PORTAL_ROLE.input}`}
                   />
                   <button
                     type="button"
@@ -556,12 +559,14 @@ export function PortalAuthGateway({
                   <input
                     id="portal-stu-token"
                     type="text"
+                    enterKeyHint="next"
+                    autoCapitalize="characters"
                     autoComplete="off"
                     required
                     value={signupToken}
                     onChange={(e) => setSignupToken(e.target.value.toUpperCase())}
                     placeholder="PUST-CSE-..."
-                    className={`w-full px-3 py-2 font-mono rounded-lg ${PORTAL_ROLE.input}`}
+                    className={`w-full min-h-[44px] sm:min-h-0 px-3 py-2 font-mono rounded-lg ${PORTAL_ROLE.input}`}
                   />
                 </div>
                 <div>
@@ -571,12 +576,13 @@ export function PortalAuthGateway({
                   <input
                     id="portal-stu-name"
                     type="text"
+                    enterKeyHint="next"
                     autoComplete="name"
                     required
                     value={stuName}
                     onChange={(e) => setStuName(e.target.value)}
                     placeholder="Full Student Name"
-                    className={`w-full px-3 py-2 rounded-lg ${PORTAL_ROLE.input}`}
+                    className={`w-full min-h-[44px] sm:min-h-0 px-3 py-2 rounded-lg ${PORTAL_ROLE.input}`}
                   />
                 </div>
                 <div>
@@ -586,12 +592,14 @@ export function PortalAuthGateway({
                   <input
                     id="portal-stu-email"
                     type="email"
+                    inputMode="email"
+                    enterKeyHint="next"
                     autoComplete="email"
                     required
                     value={stuEmail}
                     onChange={(e) => setStuEmail(e.target.value)}
                     placeholder="student@pust.ac.bd"
-                    className={`w-full px-3 py-2 rounded-lg ${PORTAL_ROLE.input}`}
+                    className={`w-full min-h-[44px] sm:min-h-0 px-3 py-2 rounded-lg ${PORTAL_ROLE.input}`}
                   />
                 </div>
                 <div>
@@ -602,13 +610,14 @@ export function PortalAuthGateway({
                     <input
                       id="portal-stu-password"
                       type={showStuPassword ? 'text' : 'password'}
+                      enterKeyHint="next"
                       autoComplete="new-password"
                       required
                       minLength={8}
                       value={stuPassword}
                       onChange={(e) => setStuPassword(e.target.value)}
                       placeholder="Minimum 8 characters"
-                      className={`w-full pl-3 pr-11 py-2 rounded-lg ${PORTAL_ROLE.input}`}
+                      className={`w-full min-h-[44px] sm:min-h-0 pl-3 pr-11 py-2 rounded-lg ${PORTAL_ROLE.input}`}
                     />
                     <button
                       type="button"
@@ -628,11 +637,12 @@ export function PortalAuthGateway({
                 <input
                   id="portal-stu-docs"
                   type="text"
+                  enterKeyHint="done"
                   required
                   value={stuDocs}
                   onChange={(e) => setStuDocs(e.target.value)}
                   placeholder="Admission documents (comma-separated)"
-                  className={`w-full px-3 py-2 rounded-lg ${PORTAL_ROLE.input}`}
+                  className={`w-full min-h-[44px] sm:min-h-0 px-3 py-2 rounded-lg ${PORTAL_ROLE.input}`}
                 />
               </div>
               <button
@@ -663,12 +673,13 @@ export function PortalAuthGateway({
                   <input
                     id="portal-off-name"
                     type="text"
+                    enterKeyHint="next"
                     autoComplete="name"
                     required
                     value={offName}
                     onChange={(e) => setOffName(e.target.value)}
                     placeholder="Full Name"
-                    className={`w-full px-3 py-2 rounded-lg ${PORTAL_ROLE.input}`}
+                    className={`w-full min-h-[44px] sm:min-h-0 px-3 py-2 rounded-lg ${PORTAL_ROLE.input}`}
                   />
                 </div>
                 <div>
@@ -678,12 +689,14 @@ export function PortalAuthGateway({
                   <input
                     id="portal-off-email"
                     type="email"
+                    inputMode="email"
+                    enterKeyHint="next"
                     autoComplete="email"
                     required
                     value={offEmail}
                     onChange={(e) => setOffEmail(e.target.value)}
                     placeholder="officer@pust.ac.bd"
-                    className={`w-full px-3 py-2 rounded-lg ${PORTAL_ROLE.input}`}
+                    className={`w-full min-h-[44px] sm:min-h-0 px-3 py-2 rounded-lg ${PORTAL_ROLE.input}`}
                   />
                 </div>
                 <div className="sm:col-span-2">
@@ -694,7 +707,7 @@ export function PortalAuthGateway({
                     id="portal-off-role"
                     value={offSelection}
                     onChange={(e) => handleOfficerSelectionChange(e.target.value)}
-                    className={`w-full px-3 py-2 rounded-lg ${PORTAL_ROLE.input}`}
+                    className={`w-full min-h-[44px] sm:min-h-0 px-3 py-2 rounded-lg ${PORTAL_ROLE.input}`}
                   >
                     <optgroup label="Academic Faculty & Leadership">
                       <option value="role:teacher">Faculty / Teacher</option>
@@ -736,7 +749,7 @@ export function PortalAuthGateway({
                       id="portal-off-dept"
                       value={offDept}
                       onChange={(e) => setOffDept(e.target.value)}
-                      className={`w-full px-3 py-2 rounded-lg ${PORTAL_ROLE.input}`}
+                      className={`w-full min-h-[44px] sm:min-h-0 px-3 py-2 rounded-lg ${PORTAL_ROLE.input}`}
                     >
                       <option value="REG">REG — Registrar / Central Office</option>
                       {departments.map((d) => (
@@ -755,11 +768,12 @@ export function PortalAuthGateway({
                   <input
                     id="portal-off-id"
                     type="text"
+                    enterKeyHint="next"
                     required
                     value={offId}
                     onChange={(e) => setOffId(e.target.value)}
                     placeholder="e.g. PUST-FAC-104"
-                    className={`w-full px-3 py-2 font-mono rounded-lg ${PORTAL_ROLE.input}`}
+                    className={`w-full min-h-[44px] sm:min-h-0 px-3 py-2 font-mono rounded-lg ${PORTAL_ROLE.input}`}
                   />
                 </div>
                 <div className="sm:col-span-2">
@@ -770,7 +784,7 @@ export function PortalAuthGateway({
                     id="portal-off-hall"
                     value={offHall}
                     onChange={(e) => setOffHall(e.target.value)}
-                    className={`w-full px-3 py-2 rounded-lg ${PORTAL_ROLE.input}`}
+                    className={`w-full min-h-[44px] sm:min-h-0 px-3 py-2 rounded-lg ${PORTAL_ROLE.input}`}
                   >
                     {!HALL_OPTIONS.includes(offHall) && offHall ? (
                       <option value={offHall}>{offHall}</option>
@@ -790,13 +804,14 @@ export function PortalAuthGateway({
                     <input
                       id="portal-off-password"
                       type={showOffPassword ? 'text' : 'password'}
+                      enterKeyHint="done"
                       autoComplete="new-password"
                       required
                       minLength={8}
                       value={offPassword}
                       onChange={(e) => setOffPassword(e.target.value)}
                       placeholder="Minimum 8 characters"
-                      className={`w-full pl-3 pr-11 py-2 rounded-lg ${PORTAL_ROLE.input}`}
+                      className={`w-full min-h-[44px] sm:min-h-0 pl-3 pr-11 py-2 rounded-lg ${PORTAL_ROLE.input}`}
                     />
                     <button
                       type="button"
@@ -840,12 +855,13 @@ export function PortalAuthGateway({
                 <input
                   id="portal-adm-name"
                   type="text"
+                  enterKeyHint="next"
                   autoComplete="name"
                   required={!bootstrapStatus.envAdminActive}
                   value={admName}
                   onChange={(e) => setAdmName(e.target.value)}
                   placeholder="Administrator Full Name"
-                  className={`w-full px-3 py-2 rounded-lg ${PORTAL_ROLE.input}`}
+                  className={`w-full min-h-[44px] sm:min-h-0 px-3 py-2 rounded-lg ${PORTAL_ROLE.input}`}
                 />
               </div>
               <div>
@@ -855,12 +871,14 @@ export function PortalAuthGateway({
                 <input
                   id="portal-adm-email"
                   type="email"
+                  inputMode="email"
+                  enterKeyHint="next"
                   autoComplete="email"
                   required
                   value={admEmail}
                   onChange={(e) => setAdmEmail(e.target.value)}
                   placeholder="admin@pust.ac.bd"
-                  className={`w-full px-3 py-2 rounded-lg ${PORTAL_ROLE.input}`}
+                  className={`w-full min-h-[44px] sm:min-h-0 px-3 py-2 rounded-lg ${PORTAL_ROLE.input}`}
                 />
               </div>
               <div>
@@ -871,6 +889,7 @@ export function PortalAuthGateway({
                   <input
                     id="portal-adm-secret"
                     type={showAdmSecret ? 'text' : 'password'}
+                    enterKeyHint="done"
                     autoComplete="current-password"
                     required
                     minLength={bootstrapStatus.envAdminActive ? 1 : 8}
@@ -879,7 +898,7 @@ export function PortalAuthGateway({
                     placeholder={
                       bootstrapStatus.envAdminActive ? 'Server Admin Passcode' : 'Password (8+ chars)'
                     }
-                    className={`w-full pl-3 pr-11 py-2 rounded-lg ${PORTAL_ROLE.input}`}
+                    className={`w-full min-h-[44px] sm:min-h-0 pl-3 pr-11 py-2 rounded-lg ${PORTAL_ROLE.input}`}
                   />
                   <button
                     type="button"

@@ -181,17 +181,18 @@ export function AcademicsShowcase({
             <input
               id="academics-dept-search"
               type="search"
+              enterKeyHint="search"
               value={deptQuery}
               onChange={(e) => onDeptQueryChange(e.target.value)}
               placeholder="Search code, department, chairman, building, or research focus..."
-              className="w-full pl-10 pr-9 py-2 min-h-[42px] text-sm rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-text)] placeholder:text-[var(--app-text-faint)] focus:bg-[var(--app-surface)] focus:outline-none focus:border-[var(--app-accent)] transition-colors"
+              className="w-full pl-10 pr-11 py-2 min-h-[44px] sm:min-h-[42px] text-sm rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-text)] placeholder:text-[var(--app-text-faint)] focus:bg-[var(--app-surface)] focus:outline-none focus:border-[var(--app-accent)] transition-colors"
             />
             {deptQuery && (
               <button
                 type="button"
                 onClick={() => onDeptQueryChange('')}
                 aria-label="Clear department search"
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded text-[var(--app-text-faint)] hover:text-[var(--app-text)] cursor-pointer"
+                className="absolute right-1 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] sm:min-w-[30px] sm:min-h-[30px] inline-flex items-center justify-center rounded-md text-[var(--app-text-faint)] hover:text-[var(--app-text)] cursor-pointer"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -208,7 +209,7 @@ export function AcademicsShowcase({
                 type="button"
                 onClick={() => setViewMode('catalog')}
                 aria-pressed={viewMode === 'catalog'}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[34px] rounded-md text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[34px] rounded-md text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                   viewMode === 'catalog'
                     ? 'bg-[var(--app-surface)] text-[var(--app-accent-text)] shadow-xs'
                     : 'text-[var(--app-text-muted)] hover:text-[var(--app-text)]'
@@ -221,7 +222,7 @@ export function AcademicsShowcase({
                 type="button"
                 onClick={() => setViewMode('roster')}
                 aria-pressed={viewMode === 'roster'}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[34px] rounded-md text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[34px] rounded-md text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                   viewMode === 'roster'
                     ? 'bg-[var(--app-surface)] text-[var(--app-accent-text)] shadow-xs'
                     : 'text-[var(--app-text-muted)] hover:text-[var(--app-text)]'
@@ -251,7 +252,7 @@ export function AcademicsShowcase({
             type="button"
             onClick={() => onSelectFaculty('All')}
             aria-pressed={selectedFaculty === 'All'}
-            className={`px-3.5 py-2 min-h-[38px] rounded-lg text-xs font-semibold border transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+            className={`px-3.5 py-2 min-h-[44px] sm:min-h-[38px] rounded-lg text-xs font-semibold border transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
               selectedFaculty === 'All'
                 ? 'bg-[var(--app-accent)] text-[var(--app-accent-ink)] border-[var(--app-accent)]'
                 : 'bg-[var(--app-surface-2)] text-[var(--app-text-secondary)] border-[var(--app-border)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-accent-text)]'
@@ -270,7 +271,7 @@ export function AcademicsShowcase({
                 type="button"
                 onClick={() => onSelectFaculty(faculty)}
                 aria-pressed={active}
-                className={`px-3.5 py-2 min-h-[38px] rounded-lg text-xs font-semibold border transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                className={`px-3.5 py-2 min-h-[44px] sm:min-h-[38px] rounded-lg text-xs font-semibold border transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                   active
                     ? 'bg-[var(--app-accent)] text-[var(--app-accent-ink)] border-[var(--app-accent)]'
                     : 'bg-[var(--app-surface-2)] text-[var(--app-text-secondary)] border-[var(--app-border)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-accent-text)]'
@@ -310,7 +311,7 @@ export function AcademicsShowcase({
             <button
               type="button"
               onClick={onRetry}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[36px] rounded-lg text-xs font-semibold bg-[var(--app-surface)] border border-[var(--app-danger-border)] text-[var(--app-danger-text)] hover:brightness-95 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] sm:min-h-[36px] rounded-lg text-xs font-semibold bg-[var(--app-surface)] border border-[var(--app-danger-border)] text-[var(--app-danger-text)] hover:brightness-95 cursor-pointer"
             >
               <RefreshCw className="w-3.5 h-3.5" />
               Retry
@@ -349,7 +350,7 @@ export function AcademicsShowcase({
                 onSelectFaculty('All');
                 onDeptQueryChange('');
               }}
-              className="min-h-[40px] inline-flex items-center px-4 py-2 rounded-lg text-xs font-semibold bg-[var(--app-accent)] text-[var(--app-accent-ink)] hover:bg-[var(--app-accent-hover)] transition-colors cursor-pointer"
+              className="min-h-[44px] sm:min-h-[40px] inline-flex items-center px-4 py-2 rounded-lg text-xs font-semibold bg-[var(--app-accent)] text-[var(--app-accent-ink)] hover:bg-[var(--app-accent-hover)] transition-colors cursor-pointer"
             >
               Reset Filters
             </button>
@@ -497,7 +498,7 @@ export function AcademicsShowcase({
                             onMouseEnter={() => prefetchDepartment(dept)}
                             onFocus={() => prefetchDepartment(dept)}
                             onClick={() => onOpenDepartmentLink(dept)}
-                            className="ml-auto inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[38px] rounded-lg text-xs font-semibold bg-[var(--app-surface-2)] border border-[var(--app-border-strong)] text-[var(--app-text)] hover:bg-[var(--app-accent)] hover:text-[var(--app-accent-ink)] hover:border-[var(--app-accent)] transition-colors whitespace-nowrap"
+                            className="ml-auto inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] sm:min-h-[38px] rounded-lg text-xs font-semibold bg-[var(--app-surface-2)] border border-[var(--app-border-strong)] text-[var(--app-text)] hover:bg-[var(--app-accent)] hover:text-[var(--app-accent-ink)] hover:border-[var(--app-accent)] transition-colors whitespace-nowrap"
                           >
                             {isOpening ? (
                               <>
@@ -567,7 +568,7 @@ export function AcademicsShowcase({
                               onMouseEnter={() => prefetchDepartment(dept)}
                               onFocus={() => prefetchDepartment(dept)}
                               onClick={() => onOpenDepartmentLink(dept)}
-                              className="inline-flex items-center gap-1.5 min-h-[38px] text-xs font-semibold text-[var(--app-accent-text)] hover:underline cursor-pointer"
+                              className="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-[38px] text-xs font-semibold text-[var(--app-accent-text)] hover:underline cursor-pointer"
                             >
                               {isOpening ? (
                                 <>

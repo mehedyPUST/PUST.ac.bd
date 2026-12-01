@@ -194,17 +194,18 @@ export function AcademicsOverviewView({
               <input
                 id="academics-overview-quick-find"
                 type="search"
+                enterKeyHint="search"
                 value={quickQuery}
                 onChange={(e) => setQuickQuery(e.target.value)}
                 placeholder="Quick-jump to any department (e.g. CSE, Pharmacy, 05, Wazed, Architecture)..."
-                className="w-full pl-10 pr-9 py-2.5 min-h-[42px] text-sm rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-text)] placeholder:text-[var(--app-text-faint)] focus:bg-[var(--app-surface)] focus:outline-none focus:border-[var(--app-accent)] transition-colors"
+                className="w-full pl-10 pr-11 py-2.5 min-h-[44px] sm:min-h-[42px] text-sm rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-text)] placeholder:text-[var(--app-text-faint)] focus:bg-[var(--app-surface)] focus:outline-none focus:border-[var(--app-accent)] transition-colors"
               />
               {quickQuery && (
                 <button
                   type="button"
                   onClick={() => setQuickQuery('')}
                   aria-label="Clear quick department search"
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded text-[var(--app-text-faint)] hover:text-[var(--app-text)] cursor-pointer"
+                  className="absolute right-1 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] sm:min-w-[30px] sm:min-h-[30px] inline-flex items-center justify-center rounded-md text-[var(--app-text-faint)] hover:text-[var(--app-text)] cursor-pointer"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -214,14 +215,14 @@ export function AcademicsOverviewView({
             <div className="flex flex-wrap items-center gap-2 shrink-0">
               <Link
                 href="/academics/departments"
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[42px] rounded-lg text-xs font-semibold bg-[var(--app-accent)] text-[var(--app-accent-ink)] hover:bg-[var(--app-accent-hover)] transition-colors whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[44px] sm:min-h-[42px] rounded-lg text-xs font-semibold bg-[var(--app-accent)] text-[var(--app-accent-ink)] hover:bg-[var(--app-accent-hover)] transition-colors whitespace-nowrap"
               >
                 Full Department Catalog
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
               <Link
                 href="/academics/chairmen"
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[42px] rounded-lg text-xs font-semibold border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-text-secondary)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-accent-text)] transition-colors whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[44px] sm:min-h-[42px] rounded-lg text-xs font-semibold border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-text-secondary)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-accent-text)] transition-colors whitespace-nowrap"
               >
                 Chairmen Roster
               </Link>

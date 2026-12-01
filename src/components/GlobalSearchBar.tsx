@@ -609,6 +609,7 @@ export function GlobalSearchBar({
           id={`pust-global-search-input-${variant}`}
           ref={inputRef}
           type="search"
+          enterKeyHint="search"
           role="combobox"
           aria-autocomplete="list"
           aria-expanded={open}
@@ -682,7 +683,7 @@ export function GlobalSearchBar({
               </span>
             </div>
 
-            <div className="max-h-[65vh] overflow-y-auto divide-y divide-[var(--app-border)]">
+            <div className="max-h-[65vh] overflow-y-auto overscroll-contain divide-y divide-[var(--app-border)]">
               {flatResults.length === 0 ? (
                 <div className="p-5 text-center space-y-3">
                   <p className="text-xs text-[var(--app-text-muted)]">

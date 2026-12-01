@@ -97,7 +97,7 @@ export function NoticeModal({
         initial={{ opacity: 0, y: 14, scale: 0.99 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-        className="w-full max-w-2xl rounded-t-3xl sm:rounded-2xl modal-surface-gradient border border-[var(--app-border-strong)] shadow-2xl max-h-[92dvh] overflow-y-auto"
+        className="w-full max-w-2xl rounded-t-3xl sm:rounded-2xl modal-surface-gradient border border-[var(--app-border-strong)] shadow-2xl max-h-[92dvh] overflow-y-auto overscroll-contain"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="sm:hidden flex justify-center pt-2.5 pb-0.5 bg-[var(--app-surface-2)]">
@@ -141,7 +141,7 @@ export function NoticeModal({
             <button
               type="button"
               onClick={() => window.print()}
-              className="min-h-[36px] inline-flex items-center gap-1.5 px-2.5 rounded-lg text-xs font-medium text-[var(--app-accent-text)] hover:bg-[var(--app-surface-2)] cursor-pointer transition-colors"
+              className="min-h-[44px] sm:min-h-[36px] inline-flex items-center gap-1.5 px-3 sm:px-2.5 rounded-lg text-xs font-medium text-[var(--app-accent-text)] hover:bg-[var(--app-surface-2)] cursor-pointer transition-colors"
             >
               <Printer className="w-3.5 h-3.5" />
               Print Circular
@@ -175,7 +175,7 @@ export function NoticeModal({
                       <button
                         type="button"
                         onClick={() => setShowInlinePdf((prev) => !prev)}
-                        className="min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--app-border-strong)] bg-[var(--app-surface)] text-[var(--app-text)] hover:border-[var(--app-accent)] hover:text-[var(--app-accent-text)] transition-colors cursor-pointer whitespace-nowrap"
+                        className="min-h-[44px] sm:min-h-[36px] px-3.5 sm:px-3 py-2 sm:py-1.5 rounded-lg text-xs font-medium border border-[var(--app-border-strong)] bg-[var(--app-surface)] text-[var(--app-text)] hover:border-[var(--app-accent)] hover:text-[var(--app-accent-text)] transition-colors cursor-pointer whitespace-nowrap"
                       >
                         {showInlinePdf ? 'Hide Preview' : 'Preview PDF'}
                       </button>
@@ -184,7 +184,7 @@ export function NoticeModal({
                       href={safeAttachmentUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="min-h-[36px] inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[var(--app-accent)] hover:bg-[var(--app-accent-hover)] text-[var(--app-accent-ink)] transition-colors whitespace-nowrap"
+                      className="min-h-[44px] sm:min-h-[36px] inline-flex items-center gap-1.5 px-3.5 py-2 sm:py-1.5 rounded-lg text-xs font-semibold bg-[var(--app-accent)] hover:bg-[var(--app-accent-hover)] text-[var(--app-accent-ink)] transition-colors whitespace-nowrap"
                     >
                       {attachmentKind === 'pdf' ? (
                         <>
@@ -238,7 +238,7 @@ export function NoticeModal({
                 <button
                   type="button"
                   onClick={() => onToggleBookmark(notice)}
-                  className={`min-h-[40px] inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`min-h-[44px] sm:min-h-[40px] inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     isBookmarked
                       ? 'bg-[var(--app-accent-dim)] border-[var(--app-accent-border)] text-[var(--app-accent-text)]'
                       : 'bg-[var(--app-surface-2)] border-[var(--app-border-strong)] text-[var(--app-text)] hover:border-[var(--app-accent)] hover:text-[var(--app-accent-text)]'
@@ -254,7 +254,7 @@ export function NoticeModal({
                     onClose();
                     onOpenPortal();
                   }}
-                  className="min-h-[40px] inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-text)] hover:border-[var(--app-accent)] hover:text-[var(--app-accent-text)] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  className="min-h-[44px] sm:min-h-[40px] inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-text)] hover:border-[var(--app-accent)] hover:text-[var(--app-accent-text)] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   <Bookmark className="w-4 h-4" />
                   Sign in to Save
@@ -268,7 +268,7 @@ export function NoticeModal({
                     onClose();
                     onEditNotice(notice);
                   }}
-                  className="min-h-[40px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold border border-[var(--app-warning-border)] bg-[var(--app-warning-bg)] text-[var(--app-warning-text)] hover:brightness-95 transition-all whitespace-nowrap shrink-0 cursor-pointer"
+                  className="min-h-[44px] sm:min-h-[40px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold border border-[var(--app-warning-border)] bg-[var(--app-warning-bg)] text-[var(--app-warning-text)] hover:brightness-95 transition-all whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   <Pencil className="w-4 h-4" />
                   Edit Circular
@@ -288,7 +288,7 @@ export function NoticeModal({
                       type="button"
                       disabled={deleting}
                       onClick={() => void handleConfirmDeleteClick()}
-                      className="min-h-[40px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold bg-[var(--app-danger)] text-white hover:opacity-90 transition-opacity whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-60"
+                      className="min-h-[44px] sm:min-h-[40px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold bg-[var(--app-danger)] text-white hover:opacity-90 transition-opacity whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-60"
                     >
                       <Trash2 className="w-4 h-4" />
                       {deleting ? 'Removing...' : 'Confirm Remove'}
@@ -300,7 +300,7 @@ export function NoticeModal({
                         setConfirmDelete(false);
                         setDeleteError(null);
                       }}
-                      className="min-h-[40px] px-3 py-2 rounded-lg text-sm font-medium border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-text)] hover:border-[var(--app-accent)] transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-60"
+                      className="min-h-[44px] sm:min-h-[40px] px-3 py-2 rounded-lg text-sm font-medium border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-text)] hover:border-[var(--app-accent)] transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-60"
                     >
                       Cancel
                     </button>
@@ -312,7 +312,7 @@ export function NoticeModal({
                       setConfirmDelete(true);
                       setDeleteError(null);
                     }}
-                    className="min-h-[40px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium border border-[var(--app-danger-border)] bg-[var(--app-danger-bg)] text-[var(--app-danger-text)] hover:brightness-95 dark:hover:brightness-110 transition-all whitespace-nowrap shrink-0 cursor-pointer"
+                    className="min-h-[44px] sm:min-h-[40px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium border border-[var(--app-danger-border)] bg-[var(--app-danger-bg)] text-[var(--app-danger-text)] hover:brightness-95 dark:hover:brightness-110 transition-all whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     <Trash2 className="w-4 h-4" />
                     Remove

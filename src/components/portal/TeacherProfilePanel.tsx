@@ -2188,9 +2188,12 @@ export function TeacherProfilePanel({
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className={`${PORTAL_ROLE.modal} rounded-t-2xl sm:rounded-lg shadow-2xl w-full max-w-2xl max-h-[92dvh] flex flex-col overflow-hidden`}
+            className={`${PORTAL_ROLE.modal} rounded-t-3xl sm:rounded-lg shadow-2xl w-full max-w-2xl max-h-[92dvh] flex flex-col overflow-hidden`}
           >
-            <div className={`px-4 sm:px-6 py-3.5 sm:py-4 border-b ${PORTAL_ROLE.dividerSubtle} ${PORTAL_ROLE.banner} flex items-start justify-between gap-3 sm:gap-4 shrink-0`}>
+            <div className="sm:hidden flex justify-center pt-2.5 pb-1 shrink-0">
+              <span aria-hidden="true" className="w-10 h-1 rounded-full bg-[var(--app-border-strong)]" />
+            </div>
+            <div className={`px-4 sm:px-6 pt-2 pb-3.5 sm:py-4 border-b ${PORTAL_ROLE.dividerSubtle} ${PORTAL_ROLE.banner} flex items-start justify-between gap-3 sm:gap-4 shrink-0`}>
               <div className="flex items-center gap-3 min-w-0">
                 <div className={`w-11 h-11 sm:w-12 sm:h-12 rounded-xl ${PORTAL_ROLE.badgeHonor} flex items-center justify-center font-serif text-base font-semibold shrink-0 overflow-hidden shadow-2xs`}>
                   {previewCandidate.member.photoUrl &&
@@ -2221,13 +2224,13 @@ export function TeacherProfilePanel({
                 type="button"
                 onClick={() => setPreviewCandidate(null)}
                 aria-label="Close preview modal"
-                className={`min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-lg cursor-pointer shrink-0 ${PORTAL_ROLE.chromeBtn}`}
+                className={`min-w-[44px] min-h-[44px] sm:min-w-[40px] sm:min-h-[40px] inline-flex items-center justify-center rounded-xl sm:rounded-lg cursor-pointer shrink-0 ${PORTAL_ROLE.chromeBtn}`}
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="p-4 sm:p-6 overflow-y-auto space-y-4 text-xs flex-1">
+            <div className="p-4 sm:p-6 overflow-y-auto overscroll-contain space-y-4 text-xs flex-1">
               {previewCandidate.member.bio && (
                 <div className="space-y-1">
                   <p className={`font-semibold ${PORTAL_ROLE.heading}`}>Biography</p>
@@ -2281,11 +2284,11 @@ export function TeacherProfilePanel({
                 )}
             </div>
 
-            <div className={`px-4 sm:px-6 py-3.5 sm:py-4 border-0 border-t ${PORTAL_ROLE.divider} ${PORTAL_ROLE.cardSubtle} flex flex-wrap items-center justify-between gap-3 shrink-0`}>
+            <div className={`px-4 sm:px-6 pt-3.5 pb-[max(1rem,env(safe-area-inset-bottom))] sm:py-4 border-0 border-t ${PORTAL_ROLE.divider} ${PORTAL_ROLE.cardSubtle} flex flex-wrap items-center justify-between gap-3 shrink-0`}>
               <button
                 type="button"
                 onClick={() => setPreviewCandidate(null)}
-                className={`min-h-[40px] px-4 py-2 rounded-lg text-xs cursor-pointer ${PORTAL_ROLE.btnNeutral}`}
+                className={`min-h-[44px] sm:min-h-[40px] px-4 py-2 rounded-lg text-xs cursor-pointer ${PORTAL_ROLE.btnNeutral}`}
               >
                 Close
               </button>
@@ -2296,7 +2299,7 @@ export function TeacherProfilePanel({
                   onClick={() =>
                     void handleClaimProfile(previewCandidate.member, previewCandidate.group)
                   }
-                  className={`inline-flex items-center gap-1.5 min-h-[40px] px-4 py-2 rounded-lg text-xs cursor-pointer disabled:opacity-50 ${PORTAL_ROLE.btnPrimary}`}
+                  className={`inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-[40px] px-4 py-2 rounded-lg text-xs cursor-pointer disabled:opacity-50 ${PORTAL_ROLE.btnPrimary}`}
                 >
                   <UserCheck className="w-3.5 h-3.5" />
                   <span>

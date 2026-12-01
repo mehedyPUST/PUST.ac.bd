@@ -616,10 +616,13 @@ export function AdminFacultyRequestsPanel({
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className={`${PORTAL_ROLE.modal} rounded-t-2xl sm:rounded-lg w-full max-w-4xl max-h-[92dvh] flex flex-col overflow-hidden`}
+            className={`${PORTAL_ROLE.modal} rounded-t-3xl sm:rounded-lg w-full max-w-4xl max-h-[92dvh] flex flex-col overflow-hidden`}
           >
+            <div className="sm:hidden flex justify-center pt-2.5 pb-1 shrink-0">
+              <span aria-hidden="true" className="w-10 h-1 rounded-full bg-[var(--app-border-strong)]" />
+            </div>
             {/* Modal Header */}
-            <div className={`px-4 sm:px-6 py-3.5 sm:py-4 border-b ${PORTAL_ROLE.dividerSubtle} ${PORTAL_ROLE.banner} flex items-start justify-between gap-3 sm:gap-4 shrink-0`}>
+            <div className={`px-4 sm:px-6 pt-2 pb-3.5 sm:py-4 border-b ${PORTAL_ROLE.dividerSubtle} ${PORTAL_ROLE.banner} flex items-start justify-between gap-3 sm:gap-4 shrink-0`}>
               <div className="space-y-0.5 min-w-0">
                 <p className={`font-mono text-[11px] font-semibold ${PORTAL_ROLE.secondary}`}>
                   {inspecting.departmentCode} ·{' '}
@@ -644,14 +647,14 @@ export function AdminFacultyRequestsPanel({
                   setError(null);
                 }}
                 aria-label="Close review modal"
-                className={`min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-lg ${PORTAL_ROLE.chromeBtn} cursor-pointer shrink-0 transition-colors`}
+                className={`min-w-[44px] min-h-[44px] sm:min-w-[40px] sm:min-h-[40px] inline-flex items-center justify-center rounded-xl sm:rounded-lg ${PORTAL_ROLE.chromeBtn} cursor-pointer shrink-0 transition-colors`}
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             {/* Modal Body */}
-            <div className="p-4 sm:p-6 overflow-y-auto space-y-5 flex-1">
+            <div className="p-4 sm:p-6 overflow-y-auto overscroll-contain space-y-5 flex-1">
               {error && (
                 <div
                   role="alert"
@@ -824,7 +827,7 @@ export function AdminFacultyRequestsPanel({
             </div>
 
             {/* Modal Footer */}
-            <div className={`px-4 sm:px-6 py-3.5 sm:py-4 border-t ${PORTAL_ROLE.dividerSubtle} ${PORTAL_ROLE.tableHead} flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 shrink-0`}>
+            <div className={`px-4 sm:px-6 pt-3.5 pb-[max(0.875rem,env(safe-area-inset-bottom))] sm:py-4 border-t ${PORTAL_ROLE.dividerSubtle} ${PORTAL_ROLE.tableHead} flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 shrink-0`}>
               <button
                 type="button"
                 disabled={Boolean(submittingDecision)}
@@ -832,7 +835,7 @@ export function AdminFacultyRequestsPanel({
                   setInspecting(null);
                   setError(null);
                 }}
-                className={`${PORTAL_ROLE.btnOutline} min-h-[40px] px-4 py-2 rounded-lg text-xs font-medium cursor-pointer whitespace-nowrap transition-colors`}
+                className={`${PORTAL_ROLE.btnOutline} min-h-[44px] sm:min-h-[40px] px-4 py-2 rounded-lg text-xs font-medium cursor-pointer whitespace-nowrap transition-colors`}
               >
                 Close
               </button>
@@ -843,7 +846,7 @@ export function AdminFacultyRequestsPanel({
                     type="button"
                     disabled={Boolean(submittingDecision)}
                     onClick={() => void handleDecision('reject')}
-                    className={`${PORTAL_ROLE.btnDanger} inline-flex items-center gap-1.5 min-h-[40px] px-4 py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap`}
+                    className={`${PORTAL_ROLE.btnDanger} inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-[40px] px-4 py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap`}
                   >
                     <XCircle className="w-3.5 h-3.5" />
                     <span>
@@ -854,7 +857,7 @@ export function AdminFacultyRequestsPanel({
                     type="button"
                     disabled={Boolean(submittingDecision)}
                     onClick={() => void handleDecision('approve')}
-                    className={`${PORTAL_ROLE.btnPrimary} inline-flex items-center gap-1.5 min-h-[40px] px-4 py-2 rounded-lg text-xs font-semibold cursor-pointer whitespace-nowrap`}
+                    className={`${PORTAL_ROLE.btnPrimary} inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-[40px] px-4 py-2 rounded-lg text-xs font-semibold cursor-pointer whitespace-nowrap`}
                   >
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     <span>

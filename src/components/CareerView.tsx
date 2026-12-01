@@ -10,6 +10,7 @@ import {
   Mail,
   Phone,
   Search,
+  X,
 } from 'lucide-react';
 import { resolveUniversityContent } from '../lib/cmsDefaults';
 import { animateStagger } from '../lib/gsap';
@@ -182,7 +183,7 @@ export function CareerView() {
               />
               <a
                 href="#application-forms"
-                className="btn-primary-sheen h-10 inline-flex items-center justify-center gap-2 px-4 text-xs sm:text-sm font-semibold rounded-lg text-white whitespace-nowrap shrink-0"
+                className="btn-primary-sheen min-h-[44px] sm:h-10 inline-flex items-center justify-center gap-2 px-4 text-xs sm:text-sm font-semibold rounded-lg text-white active:scale-[0.98] transition-transform whitespace-nowrap shrink-0"
               >
                 <FileDown className="w-4 h-4" />
                 Application Forms
@@ -272,7 +273,7 @@ export function CareerView() {
                     type="button"
                     onClick={() => setFilter(item.id)}
                     aria-pressed={filter === item.id}
-                    className={`min-h-[36px] inline-flex items-center justify-center px-3 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                    className={`min-h-[44px] sm:min-h-[36px] inline-flex items-center justify-center px-3 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                       filter === item.id
                         ? 'bg-[var(--app-accent)] text-[var(--app-accent-ink)]'
                         : 'text-[var(--app-text-secondary)] hover:text-[var(--app-text)] hover:bg-[var(--app-surface-2)]'
@@ -291,11 +292,22 @@ export function CareerView() {
                 <input
                   id="career-circular-search"
                   type="search"
+                  enterKeyHint="search"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Search post or memo no."
-                  className="w-full h-10 pl-10 pr-4 text-sm rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface)] text-[var(--app-text)] placeholder:text-[var(--app-text-faint)] focus:outline-none focus:border-[var(--app-accent)]"
+                  className="w-full min-h-[44px] sm:h-10 pl-10 pr-11 text-sm rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface)] text-[var(--app-text)] placeholder:text-[var(--app-text-faint)] focus:outline-none focus:border-[var(--app-accent)]"
                 />
+                {query && (
+                  <button
+                    type="button"
+                    onClick={() => setQuery('')}
+                    aria-label="Clear career circular search"
+                    className="absolute right-0.5 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] sm:min-w-[34px] sm:min-h-[34px] inline-flex items-center justify-center rounded-md text-[var(--app-text-faint)] hover:text-[var(--app-text)] cursor-pointer"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                )}
               </div>
             </div>
           </div>
@@ -308,7 +320,7 @@ export function CareerView() {
               <button
                 type="button"
                 onClick={() => void retryLoad()}
-                className="min-h-[38px] inline-flex items-center justify-center px-4 text-xs font-semibold rounded-lg bg-[var(--app-accent)] text-[var(--app-accent-ink)] hover:bg-[var(--app-accent-hover)] cursor-pointer"
+                className="min-h-[44px] sm:min-h-[38px] inline-flex items-center justify-center px-4 text-xs font-semibold rounded-lg bg-[var(--app-accent)] text-[var(--app-accent-ink)] hover:bg-[var(--app-accent-hover)] cursor-pointer"
               >
                 Retry Loading
               </button>
@@ -324,7 +336,7 @@ export function CareerView() {
                   setFilter('all');
                   setQuery('');
                 }}
-                className="min-h-[38px] inline-flex items-center justify-center px-4 text-xs font-semibold rounded-lg bg-[var(--app-accent)] text-[var(--app-accent-ink)] hover:bg-[var(--app-accent-hover)] transition-colors cursor-pointer"
+                className="min-h-[44px] sm:min-h-[38px] inline-flex items-center justify-center px-4 text-xs font-semibold rounded-lg bg-[var(--app-accent)] text-[var(--app-accent-ink)] hover:bg-[var(--app-accent-hover)] transition-colors cursor-pointer"
               >
                 Reset Filters
               </button>
@@ -414,7 +426,7 @@ export function CareerView() {
           <div className="flex justify-end">
             <Link
               href="/notices/job"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--app-accent-text)] hover:underline underline-offset-4"
+              className="min-h-[44px] sm:min-h-0 inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--app-accent-text)] hover:underline underline-offset-4"
             >
               Browse Job Notice Archive
               <ArrowRight className="w-4 h-4" />

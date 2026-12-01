@@ -307,7 +307,7 @@ export function DepartmentNavbar({
           <nav
             id="dept-mobile-section-menu"
             aria-label="Department sections menu"
-            className="md:hidden border-t border-[var(--app-glass-border)] nav-frosted-glass-strong px-3.5 py-3 space-y-2.5 max-h-[70dvh] overflow-y-auto"
+            className="md:hidden border-t border-[var(--app-glass-border)] nav-frosted-glass-strong px-3.5 py-3 space-y-2.5 max-h-[70dvh] overflow-y-auto overscroll-contain"
           >
             <div className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-1.5">
               {DEPARTMENT_NAV_ITEMS.map((item) => {
@@ -330,7 +330,7 @@ export function DepartmentNavbar({
               })}
             </div>
 
-            <div className="pt-2 border-t border-[var(--app-border)] flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div className="pt-2 border-t border-[var(--app-border)] flex flex-col gap-2.5 text-xs">
               <div className="flex items-center gap-2">
                 <Link
                   href="/"
@@ -350,7 +350,7 @@ export function DepartmentNavbar({
                   All Departments
                 </Link>
               </div>
-              <div className="sm:hidden">
+              <div className="sm:hidden w-full">
                 <ThemeSwitcher variant="drawer" />
               </div>
             </div>

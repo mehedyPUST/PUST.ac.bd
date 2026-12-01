@@ -49,7 +49,7 @@ export function DepartmentModal({
         initial={{ opacity: 0, y: 14 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.18 }}
-        className="w-full max-w-2xl rounded-t-3xl sm:rounded-2xl modal-surface-gradient border border-[var(--app-border-strong)] shadow-2xl max-h-[92dvh] overflow-y-auto"
+        className="w-full max-w-2xl rounded-t-3xl sm:rounded-2xl modal-surface-gradient border border-[var(--app-border-strong)] shadow-2xl max-h-[92dvh] overflow-y-auto overscroll-contain"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="sm:hidden flex justify-center pt-2.5 pb-0.5 bg-[var(--app-surface-2)]">
@@ -150,7 +150,7 @@ export function DepartmentModal({
               <button
                 type="button"
                 onClick={() => onToggleBookmark(department)}
-                className={`min-h-[40px] inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`min-h-[44px] sm:min-h-[40px] inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   isBookmarked
                     ? 'bg-[var(--app-accent-dim)] border-[var(--app-accent-border)] text-[var(--app-accent-text)]'
                     : 'bg-[var(--app-surface-2)] border-[var(--app-border-strong)] text-[var(--app-text)] hover:border-[var(--app-accent)] hover:text-[var(--app-accent-text)]'
@@ -166,7 +166,7 @@ export function DepartmentModal({
                   onClose();
                   onOpenPortal();
                 }}
-                className="min-h-[40px] inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-text)] hover:border-[var(--app-accent)] hover:text-[var(--app-accent-text)] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className="min-h-[44px] sm:min-h-[40px] inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-text)] hover:border-[var(--app-accent)] hover:text-[var(--app-accent-text)] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <Bookmark className="w-4 h-4" />
                 Sign in to Bookmark
@@ -181,7 +181,7 @@ export function DepartmentModal({
                     onClose();
                     onEditDepartment(department);
                   }}
-                  className="min-h-[40px] inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold border border-[var(--app-warning-border)] bg-[var(--app-warning-bg)] text-[var(--app-warning-text)] hover:brightness-95 transition-all whitespace-nowrap shrink-0 cursor-pointer"
+                  className="min-h-[44px] sm:min-h-[40px] inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold border border-[var(--app-warning-border)] bg-[var(--app-warning-bg)] text-[var(--app-warning-text)] hover:brightness-95 transition-all whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   <Pencil className="w-4 h-4" />
                   Edit Department

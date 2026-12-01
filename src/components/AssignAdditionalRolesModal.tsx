@@ -329,7 +329,7 @@ export function AssignAdditionalRolesModal({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-xl modal-surface-gradient rounded-t-2xl sm:rounded-2xl border border-[var(--app-border)] shadow-2xl overflow-hidden sm:my-auto max-h-[92dvh] flex flex-col"
+        className="w-full max-w-xl modal-surface-gradient rounded-t-3xl sm:rounded-2xl border border-[var(--app-border)] shadow-2xl overflow-hidden sm:my-auto max-h-[92dvh] flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
         <div
@@ -337,34 +337,39 @@ export function AssignAdditionalRolesModal({
             background:
               'linear-gradient(135deg, var(--app-header-from) 0%, var(--app-header-via) 55%, var(--app-header-to) 100%)',
           }}
-          className="text-white px-4 sm:px-5 py-3.5 sm:py-4 flex items-start justify-between gap-3 shrink-0 border-b border-white/15"
+          className="text-white px-4 sm:px-5 pt-2.5 pb-3.5 sm:py-4 shrink-0 border-b border-white/15"
         >
-          <div className="min-w-0 space-y-1">
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-amber-200">
-              Additional duty · office appointment
-            </p>
-            <h2
-              id="assign-roles-title"
-              className="font-serif text-lg sm:text-xl font-medium text-white leading-snug flex items-center gap-2"
-            >
-              <Shield className="w-5 h-5 shrink-0 text-amber-200" />
-              Administrative appointments
-            </h2>
-            <p className="text-xs text-white/85 truncate">
-              {user.name} · primary {user.role} · home dept {user.departmentCode}
-            </p>
+          <div className="sm:hidden flex justify-center pb-2">
+            <span aria-hidden="true" className="w-10 h-1 rounded-full bg-white/30" />
           </div>
-          <button
-            type="button"
-            onClick={onClose}
-            className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-lg hover:bg-white/15 transition-colors cursor-pointer shrink-0"
-            aria-label="Close"
-          >
-            <X className="w-5 h-5" />
-          </button>
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0 space-y-1">
+              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-amber-200">
+                Additional duty · office appointment
+              </p>
+              <h2
+                id="assign-roles-title"
+                className="font-serif text-lg sm:text-xl font-medium text-white leading-snug flex items-center gap-2"
+              >
+                <Shield className="w-5 h-5 shrink-0 text-amber-200" />
+                Administrative appointments
+              </h2>
+              <p className="text-xs text-white/85 truncate">
+                {user.name} · primary {user.role} · home dept {user.departmentCode}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={onClose}
+              className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-xl hover:bg-white/15 active:scale-95 transition-all cursor-pointer shrink-0"
+              aria-label="Close"
+            >
+              <X className="w-5 h-5" />
+            </button>
+          </div>
         </div>
 
-        <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4 text-xs">
+        <div className="flex-1 overflow-y-auto overscroll-contain p-4 sm:p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:pb-5 space-y-4 text-xs">
           <div className="rounded-xl border grad-surface-amber px-3.5 py-3 text-[var(--app-text-secondary)] leading-relaxed space-y-1.5">
             <p>
               <strong>Professional model:</strong> one dashboard identity per teacher. Home
@@ -437,7 +442,7 @@ export function AssignAdditionalRolesModal({
                       type="button"
                       onClick={() => handleRemove(a.id)}
                       disabled={removingId === a.id}
-                      className="min-h-[36px] sm:min-h-[32px] px-2.5 rounded-lg border grad-surface-rose text-[var(--app-danger-text)] hover:brightness-95 dark:hover:brightness-110 transition-all cursor-pointer shrink-0 self-start inline-flex items-center gap-1 disabled:opacity-60"
+                      className="min-h-[44px] sm:min-h-[32px] px-3 sm:px-2.5 rounded-lg border grad-surface-rose text-[var(--app-danger-text)] hover:brightness-95 dark:hover:brightness-110 transition-all cursor-pointer shrink-0 self-start inline-flex items-center gap-1 disabled:opacity-60"
                     >
                       {removingId === a.id ? (
                         <RefreshCw className="w-3.5 h-3.5 animate-spin" />
@@ -465,7 +470,7 @@ export function AssignAdditionalRolesModal({
                 onChange={(e) =>
                   applyCatalogDefaults(e.target.value as RoleAssignment['appointmentType'])
                 }
-                className="w-full h-9 px-3 rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-text)] focus:bg-[var(--app-surface)] focus:outline-none focus:border-[var(--app-accent)]"
+                className="w-full min-h-[44px] sm:min-h-0 sm:h-9 px-3 rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-text)] focus:bg-[var(--app-surface)] focus:outline-none focus:border-[var(--app-accent)]"
               >
                 {APPOINTMENT_CATALOG.map((opt) => (
                   <option key={opt.appointmentType} value={opt.appointmentType}>
@@ -483,7 +488,7 @@ export function AssignAdditionalRolesModal({
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 required
-                className="w-full h-9 px-3 rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-text)] focus:bg-[var(--app-surface)] focus:outline-none focus:border-[var(--app-accent)]"
+                className="w-full min-h-[44px] sm:min-h-0 sm:h-9 px-3 rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-text)] focus:bg-[var(--app-surface)] focus:outline-none focus:border-[var(--app-accent)]"
               />
             </label>
 
@@ -494,7 +499,7 @@ export function AssignAdditionalRolesModal({
                   value={scopeCode}
                   onChange={(e) => applyDepartmentScope(e.target.value)}
                   required
-                  className="w-full h-9 px-3 rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-text)] focus:bg-[var(--app-surface)] focus:outline-none focus:border-[var(--app-accent)]"
+                  className="w-full min-h-[44px] sm:min-h-0 sm:h-9 px-3 rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-text)] focus:bg-[var(--app-surface)] focus:outline-none focus:border-[var(--app-accent)]"
                 >
                   <option value="">Select department…</option>
                   {departments.map((d) => (
@@ -515,7 +520,7 @@ export function AssignAdditionalRolesModal({
                   value={scopeCode}
                   onChange={(e) => applyHallScope(e.target.value)}
                   required
-                  className="w-full h-9 px-3 rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-text)] focus:bg-[var(--app-surface)] focus:outline-none focus:border-[var(--app-accent)]"
+                  className="w-full min-h-[44px] sm:min-h-0 sm:h-9 px-3 rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-text)] focus:bg-[var(--app-surface)] focus:outline-none focus:border-[var(--app-accent)]"
                 >
                   <option value="">Select hall…</option>
                   {HALL_OPTIONS.map((h) => (
@@ -533,7 +538,7 @@ export function AssignAdditionalRolesModal({
                   value={scopeCode}
                   onChange={(e) => applyFacultyScope(e.target.value)}
                   required
-                  className="w-full h-9 px-3 rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-text)] focus:bg-[var(--app-surface)] focus:outline-none focus:border-[var(--app-accent)]"
+                  className="w-full min-h-[44px] sm:min-h-0 sm:h-9 px-3 rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-text)] focus:bg-[var(--app-surface)] focus:outline-none focus:border-[var(--app-accent)]"
                 >
                   <option value="">Select faculty…</option>
                   {FACULTY_OPTIONS.map((f) => (
@@ -559,7 +564,7 @@ export function AssignAdditionalRolesModal({
                   placeholder={
                     scopeType === 'office' ? 'e.g. Central Laboratory' : 'University-wide'
                   }
-                  className="w-full h-9 px-3 rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-text)] focus:bg-[var(--app-surface)] focus:outline-none focus:border-[var(--app-accent)]"
+                  className="w-full min-h-[44px] sm:min-h-0 sm:h-9 px-3 rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-text)] focus:bg-[var(--app-surface)] focus:outline-none focus:border-[var(--app-accent)]"
                 />
               </label>
             )}
@@ -572,7 +577,7 @@ export function AssignAdditionalRolesModal({
                   value={effectiveFrom}
                   onChange={(e) => setEffectiveFrom(e.target.value)}
                   required
-                  className="w-full h-9 px-3 rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-text)] focus:bg-[var(--app-surface)] focus:outline-none focus:border-[var(--app-accent)]"
+                  className="w-full min-h-[44px] sm:min-h-0 sm:h-9 px-3 rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-text)] focus:bg-[var(--app-surface)] focus:outline-none focus:border-[var(--app-accent)]"
                 />
               </label>
               <label className="block space-y-1">
@@ -585,11 +590,11 @@ export function AssignAdditionalRolesModal({
                     setUntilFurtherOrders(false);
                   }}
                   disabled={untilFurtherOrders}
-                  className="w-full h-9 px-3 rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-text)] focus:bg-[var(--app-surface)] focus:outline-none focus:border-[var(--app-accent)] disabled:bg-[var(--app-surface-3)] disabled:opacity-60"
+                  className="w-full min-h-[44px] sm:min-h-0 sm:h-9 px-3 rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-text)] focus:bg-[var(--app-surface)] focus:outline-none focus:border-[var(--app-accent)] disabled:bg-[var(--app-surface-3)] disabled:opacity-60"
                 />
               </label>
             </div>
-            <label className="flex items-center gap-2 cursor-pointer">
+            <label className="min-h-[44px] sm:min-h-0 flex items-center gap-2.5 cursor-pointer">
               <input
                 type="checkbox"
                 checked={untilFurtherOrders}
@@ -597,7 +602,7 @@ export function AssignAdditionalRolesModal({
                   setUntilFurtherOrders(e.target.checked);
                   if (e.target.checked) setEffectiveUntil('');
                 }}
-                className="rounded border-[var(--app-border-strong)] accent-[var(--app-accent)]"
+                className="w-4 h-4 rounded border-[var(--app-border-strong)] accent-[var(--app-accent)]"
               />
               <span className="text-[var(--app-text-secondary)]">Until further orders (no fixed end date)</span>
             </label>
@@ -609,7 +614,7 @@ export function AssignAdditionalRolesModal({
                 value={orderReference}
                 onChange={(e) => setOrderReference(e.target.value)}
                 placeholder="e.g. PUST/Reg/Admin/2026/…"
-                className="w-full h-9 px-3 rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] font-mono text-[var(--app-text)] focus:bg-[var(--app-surface)] focus:outline-none focus:border-[var(--app-accent)]"
+                className="w-full min-h-[44px] sm:min-h-0 sm:h-9 px-3 rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] font-mono text-[var(--app-text)] focus:bg-[var(--app-surface)] focus:outline-none focus:border-[var(--app-accent)]"
               />
             </label>
             <label className="block space-y-1">
@@ -619,7 +624,7 @@ export function AssignAdditionalRolesModal({
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder="Internal note for admin record"
-                className="w-full h-9 px-3 rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-text)] focus:bg-[var(--app-surface)] focus:outline-none focus:border-[var(--app-accent)]"
+                className="w-full min-h-[44px] sm:min-h-0 sm:h-9 px-3 rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-text)] focus:bg-[var(--app-surface)] focus:outline-none focus:border-[var(--app-accent)]"
               />
             </label>
 
@@ -627,14 +632,14 @@ export function AssignAdditionalRolesModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="min-h-[40px] px-3.5 rounded-lg border border-[var(--app-border-strong)] card-surface-gradient-alt text-[var(--app-text-secondary)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-text)] transition-colors cursor-pointer"
+                className="min-h-[44px] sm:min-h-[40px] px-4 sm:px-3.5 rounded-lg border border-[var(--app-border-strong)] card-surface-gradient-alt text-[var(--app-text-secondary)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-text)] transition-colors cursor-pointer"
               >
                 Done
               </button>
               <button
                 type="submit"
                 disabled={submitting}
-                className="min-h-[40px] px-4 rounded-lg btn-primary-sheen text-white font-semibold disabled:opacity-60 transition-all cursor-pointer inline-flex items-center gap-1.5"
+                className="min-h-[44px] sm:min-h-[40px] px-4 rounded-lg btn-primary-sheen text-white font-semibold disabled:opacity-60 transition-all cursor-pointer inline-flex items-center gap-1.5"
               >
                 {submitting ? (
                   <>

@@ -235,19 +235,20 @@ export function FacultyDirectoryView({
             <input
               id="faculty-directory-search"
               type="search"
+              enterKeyHint="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search faculty, Dean name, research focus, or department..."
-              className="w-full pl-10 pr-9 py-2 min-h-[42px] text-sm rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-text)] placeholder:text-[var(--app-text-faint)] focus:bg-[var(--app-surface)] focus:outline-none focus:border-[var(--app-accent)] transition-colors"
+              className="w-full pl-10 pr-11 py-2 min-h-[44px] text-sm rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-text)] placeholder:text-[var(--app-text-faint)] focus:bg-[var(--app-surface)] focus:outline-none focus:border-[var(--app-accent)] transition-colors"
             />
             {query && (
               <button
                 type="button"
                 onClick={() => setQuery('')}
                 aria-label="Clear faculty search"
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded text-[var(--app-text-faint)] hover:text-[var(--app-text)] cursor-pointer"
+                className="absolute right-1 sm:right-2 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-0 p-1.5 inline-flex items-center justify-center rounded-lg text-[var(--app-text-faint)] hover:text-[var(--app-text)] cursor-pointer"
               >
-                <X className="w-3.5 h-3.5" />
+                <X className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
               </button>
             )}
           </div>
@@ -268,7 +269,7 @@ export function FacultyDirectoryView({
             type="button"
             onClick={() => setSelectedFaculty('All')}
             aria-pressed={selectedFaculty === 'All'}
-            className={`px-3.5 py-2 min-h-[38px] rounded-lg text-xs font-semibold border transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+            className={`px-3.5 py-2 min-h-[44px] sm:min-h-[38px] rounded-lg text-xs font-semibold border transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
               selectedFaculty === 'All'
                 ? 'bg-[var(--app-accent)] text-[var(--app-accent-ink)] border-[var(--app-accent)]'
                 : 'bg-[var(--app-surface-2)] text-[var(--app-text-secondary)] border-[var(--app-border)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-accent-text)]'
@@ -284,7 +285,7 @@ export function FacultyDirectoryView({
                 type="button"
                 onClick={() => setSelectedFaculty(entry.fac.faculty)}
                 aria-pressed={active}
-                className={`px-3.5 py-2 min-h-[38px] rounded-lg text-xs font-semibold border transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                className={`px-3.5 py-2 min-h-[44px] sm:min-h-[38px] rounded-lg text-xs font-semibold border transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                   active
                     ? 'bg-[var(--app-accent)] text-[var(--app-accent-ink)] border-[var(--app-accent)]'
                     : 'bg-[var(--app-surface-2)] text-[var(--app-text-secondary)] border-[var(--app-border)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-accent-text)]'
@@ -305,7 +306,7 @@ export function FacultyDirectoryView({
                 key={entry.fac.faculty}
                 type="button"
                 onClick={() => scrollToFacultyDossier(entry.anchorId)}
-                className="group text-left py-2.5 sm:py-1 sm:px-4 first:sm:pl-0 last:sm:pr-0 hover:bg-[var(--app-surface-2)]/60 sm:rounded-lg transition-colors cursor-pointer space-y-1"
+                className="group text-left min-h-[44px] py-3 sm:py-1 sm:px-4 first:sm:pl-0 last:sm:pr-0 hover:bg-[var(--app-surface-2)]/60 sm:rounded-lg transition-colors cursor-pointer space-y-1"
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-mono text-[11px] font-semibold tracking-wider text-[var(--app-accent-text)] tabular-nums">
@@ -345,7 +346,7 @@ export function FacultyDirectoryView({
               setSelectedFaculty('All');
               setQuery('');
             }}
-            className="min-h-[40px] inline-flex items-center px-4 py-2 rounded-lg text-xs font-semibold bg-[var(--app-accent)] text-[var(--app-accent-ink)] hover:bg-[var(--app-accent-hover)] transition-colors cursor-pointer"
+            className="min-h-[44px] sm:min-h-[40px] inline-flex items-center px-4 py-2 rounded-lg text-xs font-semibold bg-[var(--app-accent)] text-[var(--app-accent-ink)] hover:bg-[var(--app-accent-hover)] transition-colors cursor-pointer"
           >
             Show All Faculties
           </button>
@@ -463,7 +464,7 @@ export function FacultyDirectoryView({
                       <button
                         type="button"
                         onClick={() => onExploreDepartments(fac.faculty)}
-                        className="inline-flex items-center gap-2 text-xs font-semibold text-[var(--app-accent-text)] hover:underline underline-offset-4 cursor-pointer text-left"
+                        className="min-h-[44px] sm:min-h-0 inline-flex items-center gap-2 text-xs font-semibold text-[var(--app-accent-text)] hover:underline underline-offset-4 cursor-pointer text-left"
                       >
                         <span>Explore {shortName} in Department Directory</span>
                         <ArrowRight className="w-3.5 h-3.5 shrink-0" />
@@ -553,7 +554,7 @@ export function FacultyDirectoryView({
                             type="button"
                             onClick={() => onCopyContact(fac.email)}
                             aria-label={`Copy ${fac.email}`}
-                            className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[30px] rounded-md border border-[var(--app-border-strong)] bg-[var(--app-surface)] text-[11px] font-medium text-[var(--app-text-secondary)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-accent-text)] transition-colors cursor-pointer shrink-0"
+                            className="inline-flex items-center gap-1 px-3 sm:px-2.5 py-1 min-h-[44px] sm:min-h-[30px] rounded-md border border-[var(--app-border-strong)] bg-[var(--app-surface)] text-[11px] font-medium text-[var(--app-text-secondary)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-accent-text)] transition-colors cursor-pointer shrink-0"
                           >
                             {isPrimaryCopied ? (
                               <>
@@ -592,7 +593,7 @@ export function FacultyDirectoryView({
                         {deanProfileHref && (
                           <Link
                             href={deanProfileHref}
-                            className="sm:ml-auto inline-flex items-center gap-1 text-xs font-semibold text-[var(--app-accent-text)] hover:underline whitespace-nowrap"
+                            className="sm:ml-auto min-h-[44px] sm:min-h-0 inline-flex items-center gap-1 text-xs font-semibold text-[var(--app-accent-text)] hover:underline whitespace-nowrap"
                           >
                             <UserCheck className="w-3.5 h-3.5 shrink-0" />
                             Academic Profile

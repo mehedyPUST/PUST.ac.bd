@@ -114,6 +114,8 @@ export function HomePage({
 
   const bannerStageRef = useRef<HTMLDivElement>(null);
   const prevSlideIdxRef = useRef(activeSlideIdx);
+  const bannerSwipeRef = useRef<{ x: number; y: number } | null>(null);
+  const lightboxSwipeRef = useRef<{ x: number; y: number } | null>(null);
 
   useEffect(() => {
     setActiveSlideIdx((prev) => (prev >= slides.length ? 0 : prev));
@@ -232,7 +234,7 @@ export function HomePage({
               <button
                 type="button"
                 onClick={onRetry}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--app-surface)] border border-[var(--app-danger-border)] text-[var(--app-danger-text)] hover:brightness-95 cursor-pointer"
+                className="min-h-[44px] sm:min-h-0 inline-flex items-center gap-1.5 px-3.5 py-2 sm:py-1.5 rounded-lg text-xs font-semibold bg-[var(--app-surface)] border border-[var(--app-danger-border)] text-[var(--app-danger-text)] hover:brightness-95 cursor-pointer"
               >
                 <RefreshCw className="w-3.5 h-3.5" />
                 Retry
@@ -264,7 +266,29 @@ export function HomePage({
           onFocusCapture={() => setBannerPaused(true)}
           onBlurCapture={() => setBannerPaused(false)}
         >
-          <div className="group relative w-full aspect-[16/10] min-h-[215px] sm:aspect-auto sm:h-[320px] md:h-[400px] lg:h-[480px] xl:h-[520px] 2xl:h-[540px] overflow-hidden rounded-2xl border border-[var(--app-border)] bg-slate-900 shadow-[var(--app-shadow-lg)]">
+          <div
+            onTouchStart={(e) => {
+              if (e.touches.length === 1) {
+                bannerSwipeRef.current = {
+                  x: e.touches[0].clientX,
+                  y: e.touches[0].clientY,
+                };
+              }
+            }}
+            onTouchEnd={(e) => {
+              const start = bannerSwipeRef.current;
+              bannerSwipeRef.current = null;
+              if (!start || slides.length <= 1 || e.changedTouches.length === 0) return;
+              const dx = e.changedTouches[0].clientX - start.x;
+              const dy = e.changedTouches[0].clientY - start.y;
+              if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+                setActiveSlideIdx((prev) =>
+                  dx < 0 ? (prev + 1) % slides.length : (prev - 1 + slides.length) % slides.length
+                );
+              }
+            }}
+            className="group relative w-full aspect-[16/10] min-h-[215px] sm:aspect-auto sm:h-[320px] md:h-[400px] lg:h-[480px] xl:h-[520px] 2xl:h-[540px] overflow-hidden rounded-2xl border border-[var(--app-border)] bg-slate-900 shadow-[var(--app-shadow-lg)] touch-pan-y"
+          >
             {loadingData && !currentSlide ? (
               <div className="w-full h-full bg-[var(--app-surface-2)]" />
             ) : currentSlide ? (
@@ -332,7 +356,7 @@ export function HomePage({
                               onClick={() => setActiveSlideIdx(idx)}
                               aria-label={`View slide ${idx + 1}: ${s.caption}`}
                               aria-current={idx === activeSlideIdx ? 'true' : undefined}
-                              className="py-1.5 px-0.5 inline-flex items-center justify-center cursor-pointer group/dot"
+                              className="py-3 sm:py-1.5 px-1 sm:px-0.5 inline-flex items-center justify-center cursor-pointer group/dot"
                             >
                               <span
                                 className={`block h-1.5 rounded-xs transition-all ${
@@ -863,7 +887,7 @@ export function HomePage({
                     />
                     <Link
                       href="/notices"
-                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--app-accent-text)] hover:underline whitespace-nowrap shrink-0"
+                      className="min-h-[44px] sm:min-h-0 inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--app-accent-text)] hover:underline whitespace-nowrap shrink-0"
                     >
                       All Notices
                       <ArrowRight className="w-4 h-4" />
@@ -1098,7 +1122,7 @@ export function HomePage({
                     />
                     <Link
                       href="/academics/publications"
-                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--app-accent-text)] hover:underline whitespace-nowrap shrink-0"
+                      className="min-h-[44px] sm:min-h-0 inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--app-accent-text)] hover:underline whitespace-nowrap shrink-0"
                     >
                       All Publications
                       <ArrowRight className="w-4 h-4" />
@@ -1199,7 +1223,7 @@ export function HomePage({
                                   href={externalUrl}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="inline-flex items-center gap-1 font-sans text-xs font-semibold text-[var(--app-accent-text)] hover:underline whitespace-nowrap"
+                                  className="min-h-[44px] sm:min-h-0 inline-flex items-center gap-1 font-sans text-xs font-semibold text-[var(--app-accent-text)] hover:underline whitespace-nowrap"
                                 >
                                   {pub.doi ? 'Open DOI' : 'View Paper'}
                                   <ArrowRight className="w-3.5 h-3.5" />
@@ -1207,7 +1231,7 @@ export function HomePage({
                               ) : (
                                 <Link
                                   href="/academics/publications"
-                                  className="inline-flex items-center gap-1 font-sans text-xs font-semibold text-[var(--app-accent-text)] hover:underline whitespace-nowrap"
+                                  className="min-h-[44px] sm:min-h-0 inline-flex items-center gap-1 font-sans text-xs font-semibold text-[var(--app-accent-text)] hover:underline whitespace-nowrap"
                                 >
                                   Details
                                   <ArrowRight className="w-3.5 h-3.5" />
@@ -1244,7 +1268,7 @@ export function HomePage({
                   />
                   <Link
                     href="/academics/journals"
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--app-accent-text)] hover:underline whitespace-nowrap shrink-0"
+                    className="min-h-[44px] sm:min-h-0 inline-flex items-center gap-1 text-xs font-semibold text-[var(--app-accent-text)] hover:underline whitespace-nowrap shrink-0"
                   >
                     All
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -1317,7 +1341,7 @@ export function HomePage({
                   />
                   <Link
                     href="/gallery"
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--app-accent-text)] hover:underline whitespace-nowrap shrink-0 group"
+                    className="min-h-[44px] sm:min-h-0 inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--app-accent-text)] hover:underline whitespace-nowrap shrink-0 group"
                   >
                     Full Archive
                     <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
@@ -1487,7 +1511,7 @@ export function HomePage({
                   />
                   <Link
                     href="/academics/seminars"
-                    className="text-xs font-semibold text-[var(--app-accent-text)] hover:underline whitespace-nowrap"
+                    className="min-h-[44px] sm:min-h-0 inline-flex items-center text-xs font-semibold text-[var(--app-accent-text)] hover:underline whitespace-nowrap"
                   >
                     All Seminars &amp; Workshops →
                   </Link>
@@ -1547,7 +1571,7 @@ export function HomePage({
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: 8, scale: 0.99 }}
                 transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-                className="w-full max-w-2xl rounded-t-3xl sm:rounded-2xl bg-[var(--app-surface)] border border-[var(--app-border)] shadow-2xl max-h-[92dvh] overflow-y-auto"
+                className="w-full max-w-2xl rounded-t-3xl sm:rounded-2xl bg-[var(--app-surface)] border border-[var(--app-border)] shadow-2xl max-h-[92dvh] overflow-y-auto overscroll-contain"
                 onClick={(e) => e.stopPropagation()}
               >
                 <div className="sm:hidden flex justify-center pt-2.5 pb-1 bg-[var(--app-surface-2)]">
@@ -1642,7 +1666,27 @@ export function HomePage({
                   <X className="w-5 h-5" />
                 </button>
 
-                <div className="relative flex items-center justify-center bg-black max-h-[75dvh] sm:max-h-[80vh]">
+                <div
+                  onTouchStart={(e) => {
+                    if (e.touches.length === 1) {
+                      lightboxSwipeRef.current = {
+                        x: e.touches[0].clientX,
+                        y: e.touches[0].clientY,
+                      };
+                    }
+                  }}
+                  onTouchEnd={(e) => {
+                    const start = lightboxSwipeRef.current;
+                    lightboxSwipeRef.current = null;
+                    if (!start || slides.length <= 1 || e.changedTouches.length === 0) return;
+                    const dx = e.changedTouches[0].clientX - start.x;
+                    const dy = e.changedTouches[0].clientY - start.y;
+                    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+                      stepLightbox(dx < 0 ? 1 : -1);
+                    }
+                  }}
+                  className="relative flex items-center justify-center bg-black max-h-[75dvh] sm:max-h-[80vh] touch-pan-y"
+                >
                   <ResilientImage
                     src={fullViewSlide.imageUrl}
                     alt={fullViewSlide.alt || fullViewSlide.caption}

@@ -1144,7 +1144,7 @@ export function PublicSubPages({
                               key={cat}
                               type="button"
                               onClick={() => setOfficialFormCat(cat)}
-                              className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                              className={`min-h-[44px] sm:min-h-0 px-3 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                                 officialFormCat === cat
                                   ? 'bg-[var(--app-accent)] text-[var(--app-accent-ink)] border border-[var(--app-accent)]'
                                   : 'bg-[var(--app-surface-2)] border border-[var(--app-border)] text-[var(--app-text-secondary)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-accent-text)]'
@@ -1163,11 +1163,22 @@ export function PublicSubPages({
                           <input
                             id="official-forms-filter"
                             type="search"
+                            enterKeyHint="search"
                             value={officialFormQuery}
                             onChange={(e) => setOfficialFormQuery(e.target.value)}
                             placeholder="Filter official PDF/DOCX forms..."
-                            className="w-full pl-8 pr-3 py-1.5 text-xs rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-text)] placeholder:text-[var(--app-text-faint)] focus:bg-[var(--app-surface)] focus:border-[var(--app-accent)] focus:outline-none"
+                            className="w-full min-h-[44px] sm:min-h-[36px] pl-8 pr-10 py-1.5 text-xs rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-text)] placeholder:text-[var(--app-text-faint)] focus:bg-[var(--app-surface)] focus:border-[var(--app-accent)] focus:outline-none"
                           />
+                          {officialFormQuery && (
+                            <button
+                              type="button"
+                              onClick={() => setOfficialFormQuery('')}
+                              aria-label="Clear form search"
+                              className="absolute right-0.5 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] sm:min-w-[30px] sm:min-h-[30px] inline-flex items-center justify-center rounded-md text-[var(--app-text-faint)] hover:text-[var(--app-text)] cursor-pointer"
+                            >
+                              <X className="w-3.5 h-3.5" />
+                            </button>
+                          )}
                         </div>
                       </div>
 
@@ -1182,7 +1193,7 @@ export function PublicSubPages({
                               setOfficialFormCat('All');
                               setOfficialFormQuery('');
                             }}
-                            className="px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-[var(--app-accent)] text-[var(--app-accent-ink)] hover:bg-[var(--app-accent-hover)] cursor-pointer"
+                            className="min-h-[44px] sm:min-h-0 px-4 py-2 sm:py-1.5 text-xs font-semibold rounded-lg bg-[var(--app-accent)] text-[var(--app-accent-ink)] hover:bg-[var(--app-accent-hover)] cursor-pointer"
                           >
                             Reset Form Filters
                           </button>
@@ -1208,7 +1219,7 @@ export function PublicSubPages({
                                     href={item.pdfUrl}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-accent-text)] hover:border-[var(--app-accent)] whitespace-nowrap"
+                                    className="min-h-[44px] sm:min-h-0 inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-accent-text)] hover:border-[var(--app-accent)] whitespace-nowrap"
                                   >
                                     <FileDown className="w-3.5 h-3.5" />
                                     PDF
@@ -1219,7 +1230,7 @@ export function PublicSubPages({
                                     href={item.docUrl}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface)] text-[var(--app-text-secondary)] hover:border-[var(--app-accent)] hover:text-[var(--app-accent-text)] whitespace-nowrap"
+                                    className="min-h-[44px] sm:min-h-0 inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface)] text-[var(--app-text-secondary)] hover:border-[var(--app-accent)] hover:text-[var(--app-accent-text)] whitespace-nowrap"
                                   >
                                     <FileText className="w-3.5 h-3.5" />
                                     DOCX
@@ -1469,10 +1480,13 @@ export function PublicSubPages({
             onClick={() => setPreviewForm(null)}
           >
             <div
-              className="print-only-document w-full max-w-2xl bg-[var(--app-surface)] rounded-t-2xl sm:rounded-2xl border border-[var(--app-border)] shadow-2xl max-h-[92dvh] flex flex-col overflow-hidden my-0 sm:my-auto print:max-h-none print:rounded-none print:shadow-none print:border-2 print:border-emerald-900"
+              className="print-only-document w-full max-w-2xl bg-[var(--app-surface)] rounded-t-3xl sm:rounded-2xl border border-[var(--app-border)] shadow-2xl max-h-[92dvh] flex flex-col overflow-hidden my-0 sm:my-auto print:max-h-none print:rounded-none print:shadow-none print:border-2 print:border-emerald-900"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="print:hidden px-4 sm:px-6 py-3.5 border-b border-[var(--app-border)] bg-[var(--app-surface-2)] flex flex-wrap items-center justify-between gap-2 shrink-0">
+              <div className="print:hidden sm:hidden flex justify-center pt-2.5 pb-1 bg-[var(--app-surface-2)] shrink-0">
+                <span aria-hidden="true" className="w-10 h-1 rounded-full bg-[var(--app-border-strong)]" />
+              </div>
+              <div className="print:hidden px-4 sm:px-6 pt-2 pb-3.5 sm:py-3.5 border-b border-[var(--app-border)] bg-[var(--app-surface-2)] flex flex-wrap items-center justify-between gap-2 shrink-0">
                 <span className="font-mono text-xs font-semibold text-[var(--app-accent-text)]">
                   Fillable Form Studio · {previewForm.code}
                 </span>
@@ -1481,7 +1495,7 @@ export function PublicSubPages({
                     <button
                       type="button"
                       onClick={() => setFormFieldValues({})}
-                      className="min-h-[36px] px-2.5 py-1.5 text-xs font-medium rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface)] text-[var(--app-text-secondary)] hover:text-[var(--app-text)] cursor-pointer"
+                      className="min-h-[44px] sm:min-h-[36px] px-3 sm:px-2.5 py-1.5 text-xs font-medium rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface)] text-[var(--app-text-secondary)] hover:text-[var(--app-text)] active:scale-95 transition-all cursor-pointer"
                     >
                       Clear Fields
                     </button>
@@ -1489,7 +1503,7 @@ export function PublicSubPages({
                   <button
                     type="button"
                     onClick={() => window.print()}
-                    className="min-h-[36px] inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface)] text-[var(--app-text-secondary)] hover:bg-[var(--app-surface-2)] cursor-pointer"
+                    className="min-h-[44px] sm:min-h-[36px] inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface)] text-[var(--app-text-secondary)] hover:bg-[var(--app-surface-2)] active:scale-95 transition-all cursor-pointer"
                   >
                     <Printer className="w-3.5 h-3.5" />
                     Print Filled Form
@@ -1497,7 +1511,7 @@ export function PublicSubPages({
                   <button
                     type="button"
                     onClick={() => downloadPrintableFormHtml(previewForm, formFieldValues)}
-                    className="min-h-[36px] inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-[var(--app-accent)] text-[var(--app-accent-ink)] hover:bg-[var(--app-accent-hover)] cursor-pointer"
+                    className="min-h-[44px] sm:min-h-[36px] inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-[var(--app-accent)] text-[var(--app-accent-ink)] hover:bg-[var(--app-accent-hover)] active:scale-95 transition-all cursor-pointer"
                   >
                     <FileDown className="w-3.5 h-3.5" />
                     Download Filled HTML
@@ -1506,14 +1520,14 @@ export function PublicSubPages({
                     type="button"
                     onClick={() => setPreviewForm(null)}
                     aria-label="Close form preview"
-                    className="min-w-[36px] min-h-[36px] inline-flex items-center justify-center rounded-lg text-[var(--app-text-faint)] hover:bg-[var(--app-surface-3)] hover:text-[var(--app-text)] cursor-pointer"
+                    className="min-w-[44px] min-h-[44px] sm:min-w-[36px] sm:min-h-[36px] inline-flex items-center justify-center rounded-xl sm:rounded-lg text-[var(--app-text-faint)] hover:bg-[var(--app-surface-3)] hover:text-[var(--app-text)] active:scale-95 transition-all cursor-pointer"
                   >
                     <X className="w-4 h-4" />
                   </button>
                 </div>
               </div>
 
-              <div className="p-4 sm:p-8 space-y-5 overflow-y-auto flex-1 print:overflow-visible">
+              <div className="p-4 sm:p-8 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:pb-8 space-y-5 overflow-y-auto overscroll-contain flex-1 print:overflow-visible print:pb-0">
                 <div className="flex items-start justify-between gap-4 border-b border-[var(--app-border)] pb-4">
                   <div className="flex items-start gap-3">
                     <div className="bg-white rounded-lg p-1 shrink-0">
@@ -1562,7 +1576,7 @@ export function PublicSubPages({
                               }))
                             }
                             placeholder="Type value to populate print/HTML..."
-                            className="print:hidden w-full px-3 py-1.5 text-xs rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-text)] placeholder:text-[var(--app-text-faint)] focus:bg-[var(--app-surface)] focus:border-[var(--app-accent)] focus:outline-none"
+                            className="print:hidden w-full min-h-[44px] sm:min-h-0 px-3 py-2 sm:py-1.5 text-sm sm:text-xs rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-text)] placeholder:text-[var(--app-text-faint)] focus:bg-[var(--app-surface)] focus:border-[var(--app-accent)] focus:outline-none"
                           />
                           <span className="hidden print:inline font-mono text-slate-900">
                             {val.trim() || '________________________________________'}
@@ -1582,7 +1596,7 @@ export function PublicSubPages({
                       setPreviewForm(null);
                       onNavigate(target);
                     }}
-                    className="print:hidden inline-flex items-center gap-1.5 px-4 py-2 font-semibold rounded-lg bg-[var(--app-accent)] text-[var(--app-accent-ink)] hover:bg-[var(--app-accent-hover)] cursor-pointer"
+                    className="print:hidden min-h-[44px] sm:min-h-0 inline-flex items-center gap-1.5 px-4 py-2 font-semibold rounded-lg bg-[var(--app-accent)] text-[var(--app-accent-ink)] hover:bg-[var(--app-accent-hover)] active:scale-[0.98] transition-all cursor-pointer"
                   >
                     {previewForm.portalLabel}
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -2433,11 +2447,14 @@ export function PublicSubPages({
               onClick={() => setActiveMedia(null)}
             >
               <div
-                className="w-full max-w-2xl bg-[var(--app-surface)] rounded-t-2xl sm:rounded-2xl border border-[var(--app-border)] shadow-2xl max-h-[92dvh] flex flex-col overflow-hidden"
+                className="w-full max-w-2xl bg-[var(--app-surface)] rounded-t-3xl sm:rounded-2xl border border-[var(--app-border)] shadow-2xl max-h-[92dvh] flex flex-col overflow-hidden"
                 onClick={(e) => e.stopPropagation()}
               >
-                <div className="flex items-start justify-between gap-3 px-4 sm:px-6 py-4 border-b border-[var(--app-border)] bg-[var(--app-surface-2)] shrink-0">
-                  <div>
+                <div className="sm:hidden flex justify-center pt-2.5 pb-1 bg-[var(--app-surface-2)] shrink-0">
+                  <span aria-hidden="true" className="w-10 h-1 rounded-full bg-[var(--app-border-strong)]" />
+                </div>
+                <div className="flex items-start justify-between gap-3 px-4 sm:px-6 pt-2 pb-4 sm:py-4 border-b border-[var(--app-border)] bg-[var(--app-surface-2)] shrink-0">
+                  <div className="min-w-0">
                     <p className="font-mono text-xs text-[var(--app-accent-text)]">
                       {activeMedia.category} ·{' '}
                       {activeYtId ? 'YOUTUBE' : activeMedia.mediaType.toUpperCase()} ·{' '}
@@ -2452,12 +2469,12 @@ export function PublicSubPages({
                     type="button"
                     onClick={() => setActiveMedia(null)}
                     aria-label="Close media modal"
-                    className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-lg text-[var(--app-text-faint)] hover:bg-[var(--app-surface-3)] hover:text-[var(--app-text)] transition-colors cursor-pointer shrink-0"
+                    className="min-w-[44px] min-h-[44px] sm:min-w-[40px] sm:min-h-[40px] inline-flex items-center justify-center rounded-xl sm:rounded-lg text-[var(--app-text-faint)] hover:bg-[var(--app-surface-3)] hover:text-[var(--app-text)] active:scale-95 transition-all cursor-pointer shrink-0"
                   >
                     <X className="w-5 h-5" />
                   </button>
                 </div>
-                <div className="p-4 sm:p-6 space-y-4 overflow-y-auto flex-1">
+                <div className="p-4 sm:p-6 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:pb-6 space-y-4 overflow-y-auto overscroll-contain flex-1">
                   {activeYtId ? (
                     <iframe
                       src={getYouTubeEmbedUrl(activeYtId)}
@@ -2575,11 +2592,22 @@ export function PublicSubPages({
               <input
                 id="notices-search-input"
                 type="search"
+                enterKeyHint="search"
                 value={noticeQuery}
                 onChange={(e) => setNoticeQuery(e.target.value)}
                 placeholder="Search circulars or memo no."
-                className="w-full h-11 sm:h-10 pl-10 pr-4 text-sm rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface)] text-[var(--app-text)] placeholder:text-[var(--app-text-faint)] focus:outline-none focus:border-[var(--app-accent)]"
+                className="w-full h-11 sm:h-10 pl-10 pr-11 text-sm rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface)] text-[var(--app-text)] placeholder:text-[var(--app-text-faint)] focus:outline-none focus:border-[var(--app-accent)]"
               />
+              {noticeQuery && (
+                <button
+                  type="button"
+                  onClick={() => setNoticeQuery('')}
+                  aria-label="Clear notice search"
+                  className="absolute right-0.5 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] sm:min-w-[34px] sm:min-h-[34px] inline-flex items-center justify-center rounded-md text-[var(--app-text-faint)] hover:text-[var(--app-text)] cursor-pointer"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              )}
             </div>
 
             <ScrollableFilterBar
@@ -2657,7 +2685,7 @@ export function PublicSubPages({
               <button
                 type="button"
                 onClick={onRetry}
-                className="px-4 py-2 text-xs font-semibold rounded-lg bg-[var(--app-accent)] text-[var(--app-accent-ink)] hover:bg-[var(--app-accent-hover)] cursor-pointer"
+                className="min-h-[44px] sm:min-h-0 px-4 py-2 text-xs font-semibold rounded-lg bg-[var(--app-accent)] text-[var(--app-accent-ink)] hover:bg-[var(--app-accent-hover)] cursor-pointer"
               >
                 Retry Loading
               </button>

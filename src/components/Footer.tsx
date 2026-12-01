@@ -125,17 +125,17 @@ export function Footer({ onNavigate }: FooterProps) {
         {mobileDetailsOpen && (
           <div className="pt-3 border-t border-white/10 space-y-3 text-xs text-slate-200">
             {primaryContact && (
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 font-mono text-[11px] tabular-nums">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[11px] tabular-nums">
                 <a
                   href={`tel:${primaryContact.phone.replace(/\s+/g, '')}`}
-                  className="inline-flex items-center gap-1.5 text-slate-200 hover:text-amber-300 transition-colors"
+                  className="min-h-[44px] inline-flex items-center gap-1.5 text-slate-200 hover:text-amber-300 transition-colors"
                 >
                   <Phone className="w-3 h-3 text-amber-300 shrink-0" />
                   <span>{primaryContact.phone}</span>
                 </a>
                 <a
                   href={`mailto:${primaryContact.email}`}
-                  className="inline-flex items-center gap-1.5 text-slate-200 hover:text-amber-300 transition-colors break-all"
+                  className="min-h-[44px] inline-flex items-center gap-1.5 text-slate-200 hover:text-amber-300 transition-colors break-all"
                 >
                   <Mail className="w-3 h-3 text-amber-300 shrink-0" />
                   <span>{primaryContact.email}</span>
@@ -150,14 +150,14 @@ export function Footer({ onNavigate }: FooterProps) {
             )}
 
             {profile && footerConfig.socialLinks.length > 0 && (
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] text-slate-300">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-slate-300">
                 {footerConfig.socialLinks.map((social) => (
                   <a
                     key={`${social.label}-${social.url}`}
                     href={social.url}
                     target="_blank"
                     rel="noreferrer"
-                    className="hover:text-amber-300 transition-colors"
+                    className="min-h-[44px] inline-flex items-center hover:text-amber-300 transition-colors"
                   >
                     {social.label}
                   </a>

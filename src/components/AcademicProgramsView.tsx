@@ -320,17 +320,18 @@ export function AcademicProgramsView({
                 <input
                   id="program-matrix-search"
                   type="search"
+                  enterKeyHint="search"
                   value={matrixQuery}
                   onChange={(e) => setMatrixQuery(e.target.value)}
                   placeholder="Filter by dept, degree (e.g. B.Arch, M.Sc.)..."
-                  className="w-full sm:w-72 pl-9 pr-8 py-2 min-h-[40px] text-xs sm:text-sm rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface)] text-[var(--app-text)] placeholder:text-[var(--app-text-faint)] focus:outline-none focus:border-[var(--app-accent)]"
+                  className="w-full sm:w-72 pl-9 pr-11 py-2 min-h-[44px] sm:min-h-[40px] text-xs sm:text-sm rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface)] text-[var(--app-text)] placeholder:text-[var(--app-text-faint)] focus:outline-none focus:border-[var(--app-accent)]"
                 />
                 {matrixQuery && (
                   <button
                     type="button"
                     onClick={() => setMatrixQuery('')}
                     aria-label="Clear program search"
-                    className="absolute right-2 top-1/2 -translate-y-1/2 p-1 rounded text-[var(--app-text-faint)] hover:text-[var(--app-text)] cursor-pointer"
+                    className="absolute right-0.5 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] sm:min-w-[30px] sm:min-h-[30px] inline-flex items-center justify-center rounded-md text-[var(--app-text-faint)] hover:text-[var(--app-text)] cursor-pointer"
                   >
                     <X className="w-3.5 h-3.5" />
                   </button>
@@ -362,7 +363,7 @@ export function AcademicProgramsView({
                   type="button"
                   onClick={() => setMatrixFilter(tab.id)}
                   aria-pressed={active}
-                  className={`px-3.5 py-2 min-h-[38px] rounded-lg text-xs font-semibold border transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                  className={`px-3.5 py-2 min-h-[44px] sm:min-h-[38px] rounded-lg text-xs font-semibold border transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                     active
                       ? 'bg-[var(--app-accent)] text-[var(--app-accent-ink)] border-[var(--app-accent)]'
                       : 'bg-[var(--app-surface)] text-[var(--app-text-secondary)] border-[var(--app-border)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-accent-text)]'
@@ -385,7 +386,7 @@ export function AcademicProgramsView({
                   setMatrixFilter('all');
                   setMatrixQuery('');
                 }}
-                className="min-h-[38px] inline-flex items-center px-4 py-2 rounded-lg text-xs font-semibold bg-[var(--app-accent)] text-[var(--app-accent-ink)] cursor-pointer"
+                className="min-h-[44px] sm:min-h-[38px] inline-flex items-center px-4 py-2 rounded-lg text-xs font-semibold bg-[var(--app-accent)] text-[var(--app-accent-ink)] cursor-pointer"
               >
                 Reset Matrix Filter
               </button>

@@ -95,7 +95,7 @@ export function GovernanceSection({ route }: GovernanceSectionProps) {
           <button
             type="button"
             onClick={() => retryLoad()}
-            className="px-4 py-2.5 min-h-[40px] text-xs font-semibold rounded-lg bg-[var(--app-accent)] text-[var(--app-accent-ink)] hover:bg-[var(--app-accent-hover)] transition-colors cursor-pointer"
+            className="px-4 py-2.5 min-h-[44px] sm:min-h-[40px] text-xs font-semibold rounded-lg bg-[var(--app-accent)] text-[var(--app-accent-ink)] hover:bg-[var(--app-accent-hover)] transition-colors cursor-pointer"
           >
             Retry Loading
           </button>
@@ -150,7 +150,7 @@ export function GovernanceSection({ route }: GovernanceSectionProps) {
               <Link
                 key={tab.route}
                 href={tab.route}
-                className={`inline-flex items-center px-4 py-2 min-h-[40px] text-xs sm:text-sm font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 ${
+                className={`inline-flex items-center px-4 py-2 min-h-[44px] sm:min-h-[40px] text-xs sm:text-sm font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 ${
                   isActive
                     ? 'bg-[var(--app-accent)] text-[var(--app-accent-ink)] border-[var(--app-accent)]'
                     : 'bg-[var(--app-surface)] border-[var(--app-border)] text-[var(--app-text-secondary)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-accent-text)]'
@@ -209,7 +209,7 @@ export function GovernanceSection({ route }: GovernanceSectionProps) {
                         <button
                           type="button"
                           onClick={() => setShowActPreview((prev) => !prev)}
-                          className="btn-primary-sheen inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-lg text-white cursor-pointer"
+                          className="btn-primary-sheen min-h-[44px] sm:min-h-[38px] inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-lg text-white active:scale-[0.98] transition-transform cursor-pointer"
                         >
                           <Eye className="w-3.5 h-3.5" />
                           {showActPreview ? 'Hide Official Page Preview' : 'Preview Official Act Page'}
@@ -218,7 +218,7 @@ export function GovernanceSection({ route }: GovernanceSectionProps) {
                           href={governanceContent.officialActUrl}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[38px] text-xs font-medium rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface)] text-[var(--app-text-secondary)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-accent-text)] transition-colors"
+                          className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] sm:min-h-[38px] text-xs font-medium rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface)] text-[var(--app-text-secondary)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-accent-text)] transition-colors"
                         >
                           Open Source Page
                           <ExternalLink className="w-3.5 h-3.5" />
@@ -248,11 +248,11 @@ export function GovernanceSection({ route }: GovernanceSectionProps) {
                       {governanceContent.officialActUrl}
                     </a>
                   </div>
-                  <div className="flex items-center gap-2 shrink-0">
+                  <div className="flex flex-wrap items-center gap-2 shrink-0">
                     <button
                       type="button"
                       onClick={() => setExpandedPreview((prev) => !prev)}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] text-xs font-medium rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface)] text-[var(--app-text-secondary)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-accent-text)] transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[36px] text-xs font-medium rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface)] text-[var(--app-text-secondary)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-accent-text)] transition-colors cursor-pointer"
                     >
                       {expandedPreview ? (
                         <>
@@ -270,7 +270,7 @@ export function GovernanceSection({ route }: GovernanceSectionProps) {
                       href={governanceContent.officialActUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] text-xs font-medium rounded-lg bg-[var(--app-accent)] text-[var(--app-accent-ink)] hover:bg-[var(--app-accent-hover)] transition-colors"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[36px] text-xs font-medium rounded-lg bg-[var(--app-accent)] text-[var(--app-accent-ink)] hover:bg-[var(--app-accent-hover)] transition-colors"
                     >
                       Open in New Tab
                       <ExternalLink className="w-3.5 h-3.5" />

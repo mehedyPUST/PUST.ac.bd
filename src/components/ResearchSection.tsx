@@ -169,7 +169,7 @@ export function ResearchSection({
             href={externalUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[32px] rounded-md border border-[var(--app-accent-border)] bg-[var(--app-accent-dim)] text-[11px] font-semibold text-[var(--app-accent-text)] hover:opacity-85 transition-opacity whitespace-nowrap"
+            className="inline-flex items-center gap-1 px-3 sm:px-2.5 py-1.5 sm:py-1 min-h-[44px] sm:min-h-[32px] rounded-lg sm:rounded-md border border-[var(--app-accent-border)] bg-[var(--app-accent-dim)] text-[11px] font-semibold text-[var(--app-accent-text)] hover:opacity-85 transition-opacity whitespace-nowrap"
           >
             <ExternalLink className="w-3 h-3" />
             {pub.doi ? 'Open DOI' : 'View Paper'}
@@ -178,7 +178,7 @@ export function ResearchSection({
         <button
           type="button"
           onClick={() => handleCopyCitation(pub)}
-          className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[32px] rounded-md border border-[var(--app-border)] bg-[var(--app-surface)] text-[11px] font-medium text-[var(--app-text-secondary)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-accent-text)] transition-colors cursor-pointer whitespace-nowrap"
+          className="inline-flex items-center gap-1 px-3 sm:px-2.5 py-1.5 sm:py-1 min-h-[44px] sm:min-h-[32px] rounded-lg sm:rounded-md border border-[var(--app-border)] bg-[var(--app-surface)] text-[11px] font-medium text-[var(--app-text-secondary)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-accent-text)] transition-colors cursor-pointer whitespace-nowrap"
         >
           {isCopied ? (
             <>
@@ -196,7 +196,7 @@ export function ResearchSection({
           <Link
             href={`/academics/departments/${encodeURIComponent(dept.code.toLowerCase())}`}
             prefetch={true}
-            className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[32px] rounded-md border border-[var(--app-border)] bg-[var(--app-surface-2)] text-[11px] font-medium text-[var(--app-text-secondary)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-accent-text)] transition-colors whitespace-nowrap"
+            className="inline-flex items-center gap-1 px-3 sm:px-2.5 py-1.5 sm:py-1 min-h-[44px] sm:min-h-[32px] rounded-lg sm:rounded-md border border-[var(--app-border)] bg-[var(--app-surface-2)] text-[11px] font-medium text-[var(--app-text-secondary)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-accent-text)] transition-colors whitespace-nowrap"
           >
             Dept. {dept.code}
             <ArrowRight className="w-3 h-3" />
@@ -251,7 +251,7 @@ export function ResearchSection({
                   key={code}
                   type="button"
                   onClick={() => setSelectedDeptFilter(code)}
-                  className={`px-3 py-1.5 min-h-[36px] text-xs font-mono font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`px-3 py-1.5 min-h-[44px] sm:min-h-[36px] text-xs font-mono font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     active
                       ? 'bg-[var(--app-accent)] text-[var(--app-accent-ink)] border-[var(--app-accent)]'
                       : 'bg-[var(--app-surface-2)] border-[var(--app-border)] text-[var(--app-text-secondary)] hover:text-[var(--app-accent-text)] hover:border-[var(--app-accent-border)]'
@@ -265,7 +265,7 @@ export function ResearchSection({
               type="button"
               onClick={() => setDoiOnly((prev) => !prev)}
               aria-pressed={doiOnly}
-              className={`px-3 py-1.5 min-h-[36px] text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`px-3 py-1.5 min-h-[44px] sm:min-h-[36px] text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 doiOnly
                   ? 'bg-[var(--app-accent)] text-[var(--app-accent-ink)] border-[var(--app-accent)]'
                   : 'bg-[var(--app-surface-2)] border-[var(--app-border)] text-[var(--app-text-secondary)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-accent-text)]'
@@ -279,12 +279,23 @@ export function ResearchSection({
             <Search className="w-3.5 h-3.5 text-[var(--app-text-faint)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="search"
+              enterKeyHint="search"
               value={pubQuery}
               onChange={(e) => setPubQuery(e.target.value)}
               placeholder="Search title, author, DOI..."
               aria-label="Filter publications"
-              className="w-full pl-8 pr-3 py-1.5 min-h-[38px] text-xs rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-text)] placeholder:text-[var(--app-text-faint)] focus:bg-[var(--app-surface)] focus:border-[var(--app-accent)] focus:outline-none"
+              className="w-full pl-8 pr-10 py-1.5 min-h-[44px] sm:min-h-[38px] text-xs rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-text)] placeholder:text-[var(--app-text-faint)] focus:bg-[var(--app-surface)] focus:border-[var(--app-accent)] focus:outline-none"
             />
+            {pubQuery && (
+              <button
+                type="button"
+                onClick={() => setPubQuery('')}
+                aria-label="Clear publication search"
+                className="absolute right-0.5 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] sm:min-w-[30px] sm:min-h-[30px] inline-flex items-center justify-center rounded-md text-[var(--app-text-faint)] hover:text-[var(--app-text)] cursor-pointer"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            )}
           </div>
         </div>
 
@@ -671,7 +682,7 @@ export function ResearchSection({
                         }
                       }
                     }}
-                    className={`px-3 py-1.5 min-h-[36px] text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                    className={`px-3 py-1.5 min-h-[44px] sm:min-h-[36px] text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                       active
                         ? 'bg-[var(--app-accent)] text-[var(--app-accent-ink)] border-[var(--app-accent)]'
                         : 'bg-[var(--app-surface-2)] border-[var(--app-border)] text-[var(--app-text-secondary)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-accent-text)]'

@@ -326,7 +326,7 @@ export function AddPersonAsUserModal({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-lg modal-surface-gradient rounded-t-2xl sm:rounded-2xl border border-[var(--app-border)] shadow-2xl overflow-hidden sm:my-auto max-h-[92dvh] flex flex-col"
+        className="w-full max-w-lg modal-surface-gradient rounded-t-3xl sm:rounded-2xl border border-[var(--app-border)] shadow-2xl overflow-hidden sm:my-auto max-h-[92dvh] flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
         <div
@@ -334,32 +334,37 @@ export function AddPersonAsUserModal({
             background:
               'linear-gradient(135deg, var(--app-header-from) 0%, var(--app-header-via) 55%, var(--app-header-to) 100%)',
           }}
-          className="text-white px-4 sm:px-5 py-3.5 sm:py-4 flex items-start justify-between gap-3 shrink-0 border-b border-white/15"
+          className="text-white px-4 sm:px-5 pt-2.5 pb-3.5 sm:py-4 shrink-0 border-b border-white/15"
         >
-          <div className="min-w-0 space-y-1">
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-amber-200">
-              Create dashboard account · {department.code} · {roleCategory}
-            </p>
-            <h2
-              id="add-person-as-user-title"
-              className="font-serif text-lg sm:text-xl font-medium text-white leading-snug flex items-center gap-2"
-            >
-              <UserPlus className="w-5 h-5 shrink-0 text-amber-200" />
-              <span className="truncate">Add as site user</span>
-            </h2>
-            <p className="text-xs text-white/85 truncate">{person.name}</p>
+          <div className="sm:hidden flex justify-center pb-2">
+            <span aria-hidden="true" className="w-10 h-1 rounded-full bg-white/30" />
           </div>
-          <button
-            type="button"
-            onClick={onClose}
-            className="min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-lg hover:bg-white/15 transition-colors cursor-pointer shrink-0"
-            aria-label="Close"
-          >
-            <X className="w-5 h-5" />
-          </button>
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0 space-y-1">
+              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-amber-200">
+                Create dashboard account · {department.code} · {roleCategory}
+              </p>
+              <h2
+                id="add-person-as-user-title"
+                className="font-serif text-lg sm:text-xl font-medium text-white leading-snug flex items-center gap-2"
+              >
+                <UserPlus className="w-5 h-5 shrink-0 text-amber-200" />
+                <span className="truncate">Add as site user</span>
+              </h2>
+              <p className="text-xs text-white/85 truncate">{person.name}</p>
+            </div>
+            <button
+              type="button"
+              onClick={onClose}
+              className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-xl hover:bg-white/15 active:scale-95 transition-all cursor-pointer shrink-0"
+              aria-label="Close"
+            >
+              <X className="w-5 h-5" />
+            </button>
+          </div>
         </div>
 
-        <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4 text-xs">
+        <div className="flex-1 overflow-y-auto overscroll-contain p-4 sm:p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:pb-5 space-y-4 text-xs">
           {loadingUsers ? (
             <p className="text-[var(--app-text-muted)] flex items-center gap-2">
               <RefreshCw className="w-3.5 h-3.5 animate-spin" />
@@ -389,7 +394,7 @@ export function AddPersonAsUserModal({
                   setCreatedUser(claimedBy);
                   setAssignRolesOpen(true);
                 }}
-                className="inline-flex items-center gap-1.5 h-8 px-3 rounded-lg border grad-surface-violet text-[var(--app-chip-violet-fg)] hover:brightness-95 dark:hover:brightness-110 transition-all cursor-pointer font-semibold"
+                className="min-h-[44px] sm:min-h-0 inline-flex items-center gap-1.5 sm:h-8 px-3 rounded-lg border grad-surface-violet text-[var(--app-chip-violet-fg)] hover:brightness-95 dark:hover:brightness-110 transition-all cursor-pointer font-semibold"
               >
                 <Shield className="w-3.5 h-3.5" />
                 Assign additional roles
@@ -424,7 +429,7 @@ export function AddPersonAsUserModal({
                   <button
                     type="button"
                     onClick={copyCredentials}
-                    className="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg border border-[var(--app-accent-border)] portal-surface-gradient text-[var(--app-accent-text)] hover:brightness-95 dark:hover:brightness-110 transition-all cursor-pointer"
+                    className="min-h-[44px] sm:min-h-0 inline-flex items-center gap-1.5 sm:h-8 px-3 sm:px-2.5 rounded-lg border border-[var(--app-accent-border)] portal-surface-gradient text-[var(--app-accent-text)] hover:brightness-95 dark:hover:brightness-110 transition-all cursor-pointer"
                   >
                     {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                     {copied ? 'Copied' : 'Copy credentials'}
@@ -444,7 +449,7 @@ export function AddPersonAsUserModal({
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     required
-                    className="w-full h-9 px-3 rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-text)] focus:bg-[var(--app-surface)] focus:outline-none focus:border-[var(--app-accent)]"
+                    className="w-full min-h-[44px] sm:min-h-0 sm:h-9 px-3 rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-text)] focus:bg-[var(--app-surface)] focus:outline-none focus:border-[var(--app-accent)]"
                   />
                 </label>
                 <label className="block space-y-1 sm:col-span-2">
@@ -455,7 +460,7 @@ export function AddPersonAsUserModal({
                     onChange={(e) => setEmail(e.target.value)}
                     required
                     placeholder="name@pust.ac.bd"
-                    className="w-full h-9 px-3 rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-text)] focus:bg-[var(--app-surface)] focus:outline-none focus:border-[var(--app-accent)]"
+                    className="w-full min-h-[44px] sm:min-h-0 sm:h-9 px-3 rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-text)] focus:bg-[var(--app-surface)] focus:outline-none focus:border-[var(--app-accent)]"
                   />
                 </label>
                 <label className="block space-y-1">
@@ -464,7 +469,7 @@ export function AddPersonAsUserModal({
                     type="text"
                     value={designation}
                     onChange={(e) => setDesignation(e.target.value)}
-                    className="w-full h-9 px-3 rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-text)] focus:bg-[var(--app-surface)] focus:outline-none focus:border-[var(--app-accent)]"
+                    className="w-full min-h-[44px] sm:min-h-0 sm:h-9 px-3 rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-text)] focus:bg-[var(--app-surface)] focus:outline-none focus:border-[var(--app-accent)]"
                   />
                 </label>
                 <label className="block space-y-1">
@@ -472,7 +477,7 @@ export function AddPersonAsUserModal({
                   <select
                     value={role}
                     onChange={(e) => setRole(e.target.value as UserRole)}
-                    className="w-full h-9 px-3 rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-text)] focus:bg-[var(--app-surface)] focus:outline-none focus:border-[var(--app-accent)]"
+                    className="w-full min-h-[44px] sm:min-h-0 sm:h-9 px-3 rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-text)] focus:bg-[var(--app-surface)] focus:outline-none focus:border-[var(--app-accent)]"
                   >
                     {ROLE_OPTIONS.map((opt) => (
                       <option key={opt.value} value={opt.value}>
@@ -488,7 +493,7 @@ export function AddPersonAsUserModal({
                     value={academicId}
                     onChange={(e) => setAcademicId(e.target.value)}
                     required
-                    className="w-full h-9 px-3 rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] font-mono text-[var(--app-text)] focus:bg-[var(--app-surface)] focus:outline-none focus:border-[var(--app-accent)]"
+                    className="w-full min-h-[44px] sm:min-h-0 sm:h-9 px-3 rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] font-mono text-[var(--app-text)] focus:bg-[var(--app-surface)] focus:outline-none focus:border-[var(--app-accent)]"
                   />
                 </label>
                 <label className="block space-y-1">
@@ -498,7 +503,7 @@ export function AddPersonAsUserModal({
                     value={hallAffiliation}
                     onChange={(e) => setHallAffiliation(e.target.value)}
                     required
-                    className="w-full h-9 px-3 rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-text)] focus:bg-[var(--app-surface)] focus:outline-none focus:border-[var(--app-accent)]"
+                    className="w-full min-h-[44px] sm:min-h-0 sm:h-9 px-3 rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-text)] focus:bg-[var(--app-surface)] focus:outline-none focus:border-[var(--app-accent)]"
                   />
                 </label>
                 <label className="block space-y-1 sm:col-span-2 rounded-xl border grad-surface-amber p-3">
@@ -514,12 +519,12 @@ export function AddPersonAsUserModal({
                         onChange={(e) => setPassword(e.target.value)}
                         required
                         minLength={8}
-                        className="w-full h-10 px-3 pr-10 rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] font-mono text-[var(--app-text)] focus:bg-[var(--app-surface)] focus:outline-none focus:border-[var(--app-accent)]"
+                        className="w-full min-h-[44px] sm:min-h-0 sm:h-10 px-3 pr-11 rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] font-mono text-[var(--app-text)] focus:bg-[var(--app-surface)] focus:outline-none focus:border-[var(--app-accent)]"
                       />
                       <button
                         type="button"
                         onClick={() => setShowPassword((v) => !v)}
-                        className="absolute right-1.5 top-1/2 -translate-y-1/2 min-w-[32px] min-h-[32px] inline-flex items-center justify-center text-[var(--app-text-muted)] hover:text-[var(--app-text)] cursor-pointer"
+                        className="absolute right-1 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] sm:min-w-[32px] sm:min-h-[32px] inline-flex items-center justify-center text-[var(--app-text-muted)] hover:text-[var(--app-text)] cursor-pointer"
                         aria-label={showPassword ? 'Hide password' : 'Show password'}
                       >
                         {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -531,19 +536,19 @@ export function AddPersonAsUserModal({
                         setPassword(generateTempLoginToken());
                         setShowPassword(true);
                       }}
-                      className="min-h-[40px] min-w-[40px] px-3 rounded-lg border border-[var(--app-border-strong)] portal-surface-gradient text-[var(--app-text-secondary)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-accent-text)] transition-colors cursor-pointer shrink-0 inline-flex items-center justify-center"
+                      className="min-h-[44px] min-w-[44px] sm:min-h-[40px] sm:min-w-[40px] px-3 rounded-lg border border-[var(--app-border-strong)] portal-surface-gradient text-[var(--app-text-secondary)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-accent-text)] transition-colors cursor-pointer shrink-0 inline-flex items-center justify-center"
                       title="Generate temporary token"
                     >
                       <RefreshCw className="w-3.5 h-3.5" />
                     </button>
                   </div>
                 </label>
-                <label className="flex items-center gap-2 sm:col-span-2 cursor-pointer">
+                <label className="min-h-[44px] sm:min-h-0 flex items-center gap-2.5 sm:col-span-2 cursor-pointer">
                   <input
                     type="checkbox"
                     checked={mustChangePassword}
                     onChange={(e) => setMustChangePassword(e.target.checked)}
-                    className="rounded border-[var(--app-border-strong)] accent-[var(--app-accent)]"
+                    className="w-4 h-4 rounded border-[var(--app-border-strong)] accent-[var(--app-accent)]"
                   />
                   <span className="text-[var(--app-text-secondary)]">Require password change on first login</span>
                 </label>
@@ -552,7 +557,7 @@ export function AddPersonAsUserModal({
                   <select
                     value={approvalStatus}
                     onChange={(e) => setApprovalStatus(e.target.value as ApprovalStatus)}
-                    className="w-full h-9 px-3 rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-text)] focus:bg-[var(--app-surface)] focus:outline-none focus:border-[var(--app-accent)]"
+                    className="w-full min-h-[44px] sm:min-h-0 sm:h-9 px-3 rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-text)] focus:bg-[var(--app-surface)] focus:outline-none focus:border-[var(--app-accent)]"
                   >
                     <option value="approved">Approved</option>
                     <option value="pending">Pending</option>
@@ -570,7 +575,7 @@ export function AddPersonAsUserModal({
                         value={courses}
                         onChange={(e) => setCourses(e.target.value)}
                         placeholder="e.g. PHAR 1101, PHAR 1203"
-                        className="w-full h-9 px-3 rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-text)] focus:bg-[var(--app-surface)] focus:outline-none focus:border-[var(--app-accent)]"
+                        className="w-full min-h-[44px] sm:min-h-0 sm:h-9 px-3 rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-text)] focus:bg-[var(--app-surface)] focus:outline-none focus:border-[var(--app-accent)]"
                       />
                     </label>
                     <label className="block space-y-1 sm:col-span-2">
@@ -582,7 +587,7 @@ export function AddPersonAsUserModal({
                         value={sessions}
                         onChange={(e) => setSessions(e.target.value)}
                         placeholder="e.g. 2022-23, 2023-24"
-                        className="w-full h-9 px-3 rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-text)] focus:bg-[var(--app-surface)] focus:outline-none focus:border-[var(--app-accent)]"
+                        className="w-full min-h-[44px] sm:min-h-0 sm:h-9 px-3 rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-text)] focus:bg-[var(--app-surface)] focus:outline-none focus:border-[var(--app-accent)]"
                       />
                     </label>
                   </>
@@ -604,14 +609,14 @@ export function AddPersonAsUserModal({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="min-h-[40px] px-3.5 rounded-lg border border-[var(--app-border-strong)] card-surface-gradient-alt text-[var(--app-text-secondary)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-text)] transition-colors cursor-pointer"
+                  className="min-h-[44px] sm:min-h-[40px] px-4 sm:px-3.5 rounded-lg border border-[var(--app-border-strong)] card-surface-gradient-alt text-[var(--app-text-secondary)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-text)] transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={submitting || loadingUsers}
-                  className="min-h-[40px] px-4 rounded-lg btn-primary-sheen text-white font-semibold disabled:opacity-60 transition-all cursor-pointer inline-flex items-center gap-1.5"
+                  className="min-h-[44px] sm:min-h-[40px] px-4 rounded-lg btn-primary-sheen text-white font-semibold disabled:opacity-60 transition-all cursor-pointer inline-flex items-center gap-1.5"
                 >
                   {submitting ? (
                     <>
@@ -638,7 +643,7 @@ export function AddPersonAsUserModal({
                     setCreatedUser(createdUser || claimedBy);
                     setAssignRolesOpen(true);
                   }}
-                  className="min-h-[40px] px-3.5 rounded-lg border grad-surface-violet text-[var(--app-chip-violet-fg)] font-semibold hover:brightness-95 dark:hover:brightness-110 transition-all cursor-pointer inline-flex items-center gap-1.5"
+                  className="min-h-[44px] sm:min-h-[40px] px-3.5 rounded-lg border grad-surface-violet text-[var(--app-chip-violet-fg)] font-semibold hover:brightness-95 dark:hover:brightness-110 transition-all cursor-pointer inline-flex items-center gap-1.5"
                 >
                   <Shield className="w-3.5 h-3.5" />
                   Assign additional roles
@@ -647,7 +652,7 @@ export function AddPersonAsUserModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="min-h-[40px] px-4 rounded-lg btn-primary-sheen text-white font-semibold transition-all cursor-pointer"
+                className="min-h-[44px] sm:min-h-[40px] px-4 rounded-lg btn-primary-sheen text-white font-semibold transition-all cursor-pointer"
               >
                 Done
               </button>

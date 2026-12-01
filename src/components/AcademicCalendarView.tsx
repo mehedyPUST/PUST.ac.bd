@@ -15,6 +15,7 @@ import {
   MapPin,
   Search,
   Sun,
+  X,
 } from 'lucide-react';
 import { downloadIcsCalendar } from '../lib/calendarExport';
 import type { AcademicCalendarCategory, AcademicCalendarItem } from '../types/pust';
@@ -593,7 +594,7 @@ export function AcademicCalendarView({ items }: AcademicCalendarViewProps) {
               <button
                 type="button"
                 onClick={() => setViewMode('timeline')}
-                className={`min-h-[34px] inline-flex items-center gap-1.5 px-3 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
+                className={`min-h-[44px] sm:min-h-[34px] inline-flex items-center gap-1.5 px-3 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
                   viewMode === 'timeline'
                     ? 'bg-[var(--app-surface)] text-[var(--app-accent-text)] font-semibold shadow-2xs'
                     : 'text-[var(--app-text-muted)] hover:text-[var(--app-text)]'
@@ -617,18 +618,29 @@ export function AcademicCalendarView({ items }: AcademicCalendarViewProps) {
               <input
                 id="calendar-search-input"
                 type="search"
+                enterKeyHint="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search exams, holidays, deadlines..."
-                className="w-full min-h-[40px] pl-8 pr-3 py-1.5 text-xs rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-text)] placeholder:text-[var(--app-text-faint)] focus:bg-[var(--app-surface)] focus:border-[var(--app-accent)] focus:outline-none"
+                className="w-full min-h-[44px] sm:min-h-[40px] pl-8 pr-10 py-1.5 text-xs rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-text)] placeholder:text-[var(--app-text-faint)] focus:bg-[var(--app-surface)] focus:border-[var(--app-accent)] focus:outline-none"
               />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery('')}
+                  aria-label="Clear calendar search"
+                  className="absolute right-0.5 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] sm:min-w-[30px] sm:min-h-[30px] inline-flex items-center justify-center rounded-md text-[var(--app-text-faint)] hover:text-[var(--app-text)] cursor-pointer"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              )}
             </div>
 
             <select
               aria-label="Filter by academic term"
               value={termFilter}
               onChange={(e) => setTermFilter(e.target.value)}
-              className="min-h-[40px] px-3 py-1.5 text-xs rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-text)] focus:bg-[var(--app-surface)] focus:border-[var(--app-accent)] focus:outline-none cursor-pointer"
+              className="min-h-[44px] sm:min-h-[40px] px-3 py-1.5 text-xs rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-text)] focus:bg-[var(--app-surface)] focus:border-[var(--app-accent)] focus:outline-none cursor-pointer"
             >
               {termOptions.map((term) => (
                 <option key={term} value={term}>
@@ -662,7 +674,7 @@ export function AcademicCalendarView({ items }: AcademicCalendarViewProps) {
                   'PUST-Academic-Calendar.ics'
                 )
               }
-              className="min-h-[40px] inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-lg bg-[var(--app-accent)] text-[var(--app-accent-ink)] hover:bg-[var(--app-accent-hover)] disabled:opacity-50 whitespace-nowrap shrink-0 cursor-pointer"
+              className="min-h-[44px] sm:min-h-[40px] inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-lg bg-[var(--app-accent)] text-[var(--app-accent-ink)] hover:bg-[var(--app-accent-hover)] disabled:opacity-50 active:scale-[0.98] transition-all whitespace-nowrap shrink-0 cursor-pointer"
             >
               <CalendarPlus className="w-3.5 h-3.5" />
               Export Filtered (.ics)

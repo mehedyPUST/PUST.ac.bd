@@ -298,7 +298,7 @@ export function StudentDashboardSection({
             <button
               type="button"
               onClick={() => void loadStudentDashboard()}
-              className={`px-3 py-1.5 rounded-lg ${PORTAL_ROLE.btnNeutral} font-semibold whitespace-nowrap shrink-0 cursor-pointer`}
+              className={`min-h-[44px] sm:min-h-0 px-3.5 sm:px-3 py-2 sm:py-1.5 rounded-lg ${PORTAL_ROLE.btnNeutral} font-semibold whitespace-nowrap shrink-0 cursor-pointer`}
             >
               Retry
             </button>
@@ -661,7 +661,7 @@ export function StudentDashboardSection({
                       <button
                         type="button"
                         onClick={() => onSelectTab('exams')}
-                        className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg ${PORTAL_ROLE.btnPrimary} text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer`}
+                        className={`min-h-[44px] sm:min-h-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg ${PORTAL_ROLE.btnPrimary} text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer`}
                       >
                         <span>Open Exams &amp; Results</span>
                         <ArrowRight className="w-3.5 h-3.5" />
@@ -742,7 +742,7 @@ export function StudentDashboardSection({
                     <button
                       type="button"
                       onClick={onFocusSignIn}
-                      className={`font-semibold ${PORTAL_ROLE.link} whitespace-nowrap shrink-0 cursor-pointer`}
+                      className={`min-h-[44px] sm:min-h-0 inline-flex items-center font-semibold ${PORTAL_ROLE.link} whitespace-nowrap shrink-0 cursor-pointer`}
                     >
                       Sign In Above →
                     </button>
@@ -844,7 +844,7 @@ export function StudentDashboardSection({
                       <button
                         type="button"
                         onClick={() => onSelectTab('halls')}
-                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg ${PORTAL_ROLE.btnOutline} font-semibold whitespace-nowrap shrink-0 cursor-pointer`}
+                        className={`min-h-[44px] sm:min-h-0 inline-flex items-center gap-1.5 px-3.5 sm:px-3 py-2 sm:py-1.5 rounded-lg ${PORTAL_ROLE.btnOutline} font-semibold whitespace-nowrap shrink-0 cursor-pointer`}
                       >
                         <Building2 className="w-3.5 h-3.5" />
                         <span>Open Hall Desk</span>

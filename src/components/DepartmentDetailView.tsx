@@ -30,6 +30,7 @@ import {
   UserPlus,
   UserRound,
   Users,
+  X,
 } from 'lucide-react';
 import { pustApi } from '../lib/api';
 import { resolveDepartmentImage } from '../lib/departmentMedia';
@@ -240,7 +241,7 @@ function PersonProfileCard({
               onClick={() => onAddAsUser(person, roleCategory)}
               aria-label={`Add ${person.name} as site user`}
               title="Create dashboard account from this profile"
-              className="min-h-[38px] inline-flex items-center gap-1.5 px-2.5 py-2 rounded-lg text-xs font-medium bg-[var(--app-accent)] hover:bg-[var(--app-accent-hover)] text-[var(--app-accent-ink)] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="min-h-[44px] sm:min-h-[38px] inline-flex items-center gap-1.5 px-3 sm:px-2.5 py-2 rounded-lg text-xs font-medium bg-[var(--app-accent)] hover:bg-[var(--app-accent-hover)] text-[var(--app-accent-ink)] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <UserPlus className="w-3.5 h-3.5 shrink-0" />
               <span className="hidden sm:inline">Add as user</span>
@@ -259,7 +260,7 @@ function PersonProfileCard({
               onClick={() => onSharePerson(person, roleCategory)}
               aria-label={`Share ${person.name} profile QR code`}
               title="Share Profile & Save Contact QR"
-              className="min-h-[38px] inline-flex items-center gap-1.5 px-2.5 py-2 rounded-lg text-xs font-medium bg-[var(--app-surface-2)] border border-[var(--app-border-strong)] text-[var(--app-text)] hover:border-[var(--app-accent)] hover:text-[var(--app-accent-text)] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="min-h-[44px] sm:min-h-[38px] inline-flex items-center gap-1.5 px-3 sm:px-2.5 py-2 rounded-lg text-xs font-medium bg-[var(--app-surface-2)] border border-[var(--app-border-strong)] text-[var(--app-text)] hover:border-[var(--app-accent)] hover:text-[var(--app-accent-text)] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <QrCode className="w-3.5 h-3.5 shrink-0" />
               <span className="hidden sm:inline">Share</span>
@@ -269,7 +270,7 @@ function PersonProfileCard({
             <button
               type="button"
               onClick={() => onViewPerson(person, roleCategory)}
-              className="min-h-[38px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-[var(--app-surface)] border border-[var(--app-accent-border)] text-[var(--app-accent-text)] hover:bg-[var(--app-accent)] hover:text-[var(--app-accent-ink)] hover:border-[var(--app-accent)] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="min-h-[44px] sm:min-h-[38px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-[var(--app-surface)] border border-[var(--app-accent-border)] text-[var(--app-accent-text)] hover:bg-[var(--app-accent)] hover:text-[var(--app-accent-ink)] hover:border-[var(--app-accent)] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <UserRound className="w-3.5 h-3.5 shrink-0" />
               View Profile
@@ -278,7 +279,7 @@ function PersonProfileCard({
           ) : (
             <Link
               href={profileHref}
-              className="min-h-[38px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-[var(--app-surface)] border border-[var(--app-accent-border)] text-[var(--app-accent-text)] hover:bg-[var(--app-accent)] hover:text-[var(--app-accent-ink)] hover:border-[var(--app-accent)] transition-colors whitespace-nowrap shrink-0"
+              className="min-h-[44px] sm:min-h-[38px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-[var(--app-surface)] border border-[var(--app-accent-border)] text-[var(--app-accent-text)] hover:bg-[var(--app-accent)] hover:text-[var(--app-accent-ink)] hover:border-[var(--app-accent)] transition-colors whitespace-nowrap shrink-0"
             >
               <UserRound className="w-3.5 h-3.5 shrink-0" />
               View Profile
@@ -1364,7 +1365,7 @@ export function DepartmentDetailView({
                               type="button"
                               aria-pressed={designationFilter === roleOpt}
                               onClick={() => setDesignationFilter(roleOpt)}
-                              className={`min-h-[38px] px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                              className={`min-h-[44px] sm:min-h-[38px] px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer active:scale-[0.98] ${
                                 designationFilter === roleOpt
                                   ? 'bg-[var(--app-accent)] border-[var(--app-accent)] text-[var(--app-accent-ink)]'
                                   : 'bg-[var(--app-surface)] border-[var(--app-border)] text-[var(--app-text-secondary)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-accent-text)]'
@@ -1384,11 +1385,22 @@ export function DepartmentDetailView({
                         <input
                           id="dept-faculty-filter"
                           type="search"
+                          enterKeyHint="search"
                           value={memberQuery}
                           onChange={(e) => setMemberQuery(e.target.value)}
                           placeholder="Filter by name or research..."
-                          className="w-full min-h-[38px] pl-8 pr-3 py-1.5 text-xs rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface)] text-[var(--app-text)] placeholder:text-[var(--app-text-faint)] focus:border-[var(--app-accent)] focus:outline-none"
+                          className="w-full min-h-[44px] sm:min-h-[38px] pl-8 pr-11 sm:pr-8 py-1.5 text-xs rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface)] text-[var(--app-text)] placeholder:text-[var(--app-text-faint)] focus:border-[var(--app-accent)] focus:outline-none"
                         />
+                        {memberQuery.trim().length > 0 && (
+                          <button
+                            type="button"
+                            onClick={() => setMemberQuery('')}
+                            aria-label="Clear faculty search"
+                            className="absolute right-0.5 sm:right-1.5 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] sm:min-w-[28px] sm:min-h-[28px] inline-flex items-center justify-center rounded-md text-[var(--app-text-faint)] hover:text-[var(--app-text)] cursor-pointer transition-colors"
+                          >
+                            <X className="w-3.5 h-3.5" />
+                          </button>
+                        )}
                       </div>
                     </div>
                   )}
@@ -1413,7 +1425,7 @@ export function DepartmentDetailView({
                         setDesignationFilter('All');
                         setMemberQuery('');
                       }}
-                      className="min-h-[38px] px-4 py-2 text-xs font-semibold rounded-lg bg-[var(--app-accent)] hover:bg-[var(--app-accent-hover)] text-[var(--app-accent-ink)] cursor-pointer transition-colors"
+                      className="min-h-[44px] sm:min-h-[38px] px-4 py-2 text-xs font-semibold rounded-lg bg-[var(--app-accent)] hover:bg-[var(--app-accent-hover)] text-[var(--app-accent-ink)] cursor-pointer transition-colors active:scale-[0.98]"
                     >
                       Reset Faculty Filters
                     </button>
@@ -1815,15 +1827,26 @@ export function DepartmentDetailView({
                     <input
                       id="dept-notices-filter"
                       type="search"
+                      enterKeyHint="search"
                       value={noticeQuery}
                       onChange={(e) => setNoticeQuery(e.target.value)}
                       placeholder="Search circulars or memo..."
-                      className="w-full min-h-[38px] pl-8 pr-3 py-1.5 text-xs rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface)] text-[var(--app-text)] placeholder:text-[var(--app-text-faint)] focus:border-[var(--app-accent)] focus:outline-none"
+                      className="w-full min-h-[44px] sm:min-h-[38px] pl-8 pr-11 sm:pr-8 py-1.5 text-xs rounded-lg border border-[var(--app-border-strong)] bg-[var(--app-surface)] text-[var(--app-text)] placeholder:text-[var(--app-text-faint)] focus:border-[var(--app-accent)] focus:outline-none"
                     />
+                    {noticeQuery.trim().length > 0 && (
+                      <button
+                        type="button"
+                        onClick={() => setNoticeQuery('')}
+                        aria-label="Clear notice search"
+                        className="absolute right-0.5 sm:right-1.5 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] sm:min-w-[28px] sm:min-h-[28px] inline-flex items-center justify-center rounded-md text-[var(--app-text-faint)] hover:text-[var(--app-text)] cursor-pointer transition-colors"
+                      >
+                        <X className="w-3.5 h-3.5" />
+                      </button>
+                    )}
                   </div>
                   <Link
                     href="/notices"
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--app-accent-text)] hover:underline underline-offset-4 whitespace-nowrap shrink-0"
+                    className="inline-flex items-center gap-1 min-h-[44px] sm:min-h-0 px-1 text-xs font-semibold text-[var(--app-accent-text)] hover:underline underline-offset-4 whitespace-nowrap shrink-0"
                   >
                     All University Notices
                     <ArrowUpRight className="w-3.5 h-3.5" />

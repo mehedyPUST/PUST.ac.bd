@@ -1854,3 +1854,36 @@ html[data-theme="dark"] .portal-modal-backdrop {
   background-color: var(--app-danger-bg);
   border-color: var(--app-danger);
 }
+
+.portal-btn-primary:active:not(:disabled),
+.portal-btn-outline:active:not(:disabled),
+.portal-btn-danger:active:not(:disabled),
+.portal-btn-neutral:active:not(:disabled),
+.portal-chrome-btn:active:not(:disabled),
+.portal-btn-signout:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+@media (max-width: 639px) {
+  .portal-input:not([type="checkbox"]):not([type="radio"]):not(textarea),
+  .portal-btn-primary,
+  .portal-btn-outline,
+  .portal-btn-danger,
+  .portal-btn-neutral,
+  .portal-chrome-btn,
+  .portal-tab {
+    min-height: 44px;
+  }
+
+  textarea.portal-input {
+    min-height: 88px;
+  }
+
+  .portal-modal {
+    border-top-left-radius: 1.5rem;
+    border-top-right-radius: 1.5rem;
+    overscroll-behavior: contain;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
