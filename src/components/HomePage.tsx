@@ -534,7 +534,7 @@ export function HomePage({
               </Link>
               <Link
                 href="/academics/departments"
-                className="inline-flex items-center justify-center text-center min-h-[46px] sm:min-h-[44px] px-2.5 sm:px-5 py-2 sm:py-3 rounded-xl sm:rounded-lg text-xs sm:text-sm font-semibold border border-[var(--app-border-strong)] bg-[var(--app-surface)] text-[var(--app-text)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-accent-text)] active:scale-[0.99] transition-all leading-tight sm:whitespace-nowrap shrink-0"
+                className="inline-flex items-center justify-center text-center min-h-[46px] sm:min-h-[44px] px-2.5 sm:px-5 py-2 sm:py-3 rounded-xl sm:rounded-lg text-xs sm:text-sm font-semibold border border-[var(--app-chip-cerulean-border)] bg-[var(--app-chip-cerulean-bg)]/65 text-[var(--app-chip-cerulean-fg)] hover:bg-[var(--app-chip-cerulean-bg)] active:scale-[0.99] transition-all leading-tight sm:whitespace-nowrap shrink-0"
               >
                 {profile?.departmentsCount
                   ? `Explore ${profile.departmentsCount} Depts`
@@ -542,48 +542,48 @@ export function HomePage({
               </Link>
               <Link
                 href="/verify"
-                className="group inline-flex items-center justify-center text-center min-h-[46px] sm:min-h-[44px] gap-1.5 px-2.5 sm:px-4 py-2 sm:py-3 rounded-xl sm:rounded-lg text-xs sm:text-sm font-semibold border border-[var(--app-border)] sm:border-transparent bg-[var(--app-surface)]/70 sm:bg-transparent text-[var(--app-text-secondary)] hover:text-[var(--app-accent-text)] hover:bg-[var(--app-surface)] active:scale-[0.99] transition-all leading-tight sm:whitespace-nowrap shrink-0"
+                className="group inline-flex items-center justify-center text-center min-h-[46px] sm:min-h-[44px] gap-1.5 px-2.5 sm:px-4 py-2 sm:py-3 rounded-xl sm:rounded-lg text-xs sm:text-sm font-semibold border border-[var(--app-chip-gold-border)]/80 bg-[var(--app-chip-gold-bg)]/55 text-[var(--app-chip-gold-fg)] hover:bg-[var(--app-chip-gold-bg)] active:scale-[0.99] transition-all leading-tight sm:whitespace-nowrap shrink-0"
               >
-                <ShieldCheck className="w-4 h-4 text-[var(--app-accent-text)] shrink-0" />
+                <ShieldCheck className="w-4 h-4 text-[var(--app-chip-gold-fg)] shrink-0" />
                 <span>Verify Document</span>
-                <ArrowUpRight className="w-3.5 h-3.5 shrink-0 text-[var(--app-text-faint)] group-hover:text-[var(--app-accent-text)] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                <ArrowUpRight className="w-3.5 h-3.5 shrink-0 opacity-70 group-hover:opacity-100 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </Link>
             </div>
           </div>
 
-          {/* Operational Utility Ribbon (2x2 Grid on Mobile, 4-Column Horizontal Fact Bar on Desktop) */}
+          {/* Operational Utility Ribbon (Multi-Hue Institutional Fact Strip) */}
           {profile && (
             <MotionReveal distance={22} delay={0.04}>
               <dl className="mt-5 sm:mt-9 grid grid-cols-2 lg:grid-cols-4 gap-px bg-[var(--app-border)] rounded-xl border border-[var(--app-border)] shadow-[var(--app-shadow)] overflow-hidden">
-                <div className="bg-[var(--app-surface)] px-3.5 py-3 sm:px-5 sm:py-4 flex flex-col gap-0.5 sm:gap-1">
-                  <dt className="text-[11px] sm:text-xs font-medium text-[var(--app-text-faint)]">
+                <div className="bg-[var(--app-surface)] bg-gradient-to-br from-[var(--app-chip-emerald-bg)]/48 to-[var(--app-surface)] px-3.5 py-3 sm:px-5 sm:py-4 flex flex-col gap-0.5 sm:gap-1">
+                  <dt className="text-[11px] sm:text-xs font-medium text-[var(--app-text-muted)]">
                     Established
                   </dt>
-                  <dd className="font-mono tabular-nums text-xs sm:text-sm font-semibold text-[var(--app-text)]">
+                  <dd className="font-mono tabular-nums text-xs sm:text-sm font-semibold text-[var(--app-chip-emerald-fg)]">
                     {profile.establishedYear} · Act No. 43 of 2001
                   </dd>
                 </div>
-                <div className="bg-[var(--app-surface)] px-3.5 py-3 sm:px-5 sm:py-4 flex flex-col gap-0.5 sm:gap-1">
-                  <dt className="text-[11px] sm:text-xs font-medium text-[var(--app-text-faint)]">
+                <div className="bg-[var(--app-surface)] bg-gradient-to-br from-[var(--app-chip-cerulean-bg)]/48 to-[var(--app-surface)] px-3.5 py-3 sm:px-5 sm:py-4 flex flex-col gap-0.5 sm:gap-1">
+                  <dt className="text-[11px] sm:text-xs font-medium text-[var(--app-text-muted)]">
                     Academic Scope
                   </dt>
-                  <dd className="font-mono tabular-nums text-xs sm:text-sm font-semibold text-[var(--app-text)]">
+                  <dd className="font-mono tabular-nums text-xs sm:text-sm font-semibold text-[var(--app-chip-cerulean-fg)]">
                     {profile.facultiesCount} Faculties · {profile.departmentsCount} Departments
                   </dd>
                 </div>
-                <div className="bg-[var(--app-surface)] px-3.5 py-3 sm:px-5 sm:py-4 flex flex-col gap-0.5 sm:gap-1">
-                  <dt className="text-[11px] sm:text-xs font-medium text-[var(--app-text-faint)]">
+                <div className="bg-[var(--app-surface)] bg-gradient-to-br from-[var(--app-chip-violet-bg)]/48 to-[var(--app-surface)] px-3.5 py-3 sm:px-5 sm:py-4 flex flex-col gap-0.5 sm:gap-1">
+                  <dt className="text-[11px] sm:text-xs font-medium text-[var(--app-text-muted)]">
                     Campus Community
                   </dt>
-                  <dd className="font-mono tabular-nums text-xs sm:text-sm font-semibold text-[var(--app-text)]">
+                  <dd className="font-mono tabular-nums text-xs sm:text-sm font-semibold text-[var(--app-chip-violet-fg)]">
                     {profile.facultyMembersCount} Faculty · ~{profile.studentsCount.toLocaleString('en-US')} Students
                   </dd>
                 </div>
-                <div className="bg-[var(--app-surface)] px-3.5 py-3 sm:px-5 sm:py-4 flex flex-col gap-0.5 sm:gap-1">
-                  <dt className="text-[11px] sm:text-xs font-medium text-[var(--app-text-faint)]">
+                <div className="bg-[var(--app-surface)] bg-gradient-to-br from-[var(--app-chip-gold-bg)]/54 to-[var(--app-surface)] px-3.5 py-3 sm:px-5 sm:py-4 flex flex-col gap-0.5 sm:gap-1">
+                  <dt className="text-[11px] sm:text-xs font-medium text-[var(--app-text-muted)]">
                     {profile.convocationDate ? 'First Convocation' : 'University Campus'}
                   </dt>
-                  <dd className="font-mono tabular-nums text-xs sm:text-sm font-semibold text-[var(--app-accent-text)]">
+                  <dd className="font-mono tabular-nums text-xs sm:text-sm font-semibold text-[var(--app-chip-gold-fg)]">
                     {profile.convocationDate
                       ? `${profile.convocationDate} · Rajapur`
                       : 'Rajapur, Pabna-6600'}
@@ -647,7 +647,7 @@ export function HomePage({
                         aria-pressed={active}
                         className={`min-h-[44px] sm:min-h-[36px] px-3.5 sm:px-3 py-1.5 rounded-lg sm:rounded-md text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                           active
-                            ? 'bg-[var(--app-surface)] text-[var(--app-text)] border border-[var(--app-border)] shadow-2xs'
+                            ? 'bg-[var(--app-accent)] text-[var(--app-accent-ink)] shadow-2xs'
                             : 'border border-transparent text-[var(--app-text-muted)] hover:text-[var(--app-text)]'
                         }`}
                       >
@@ -668,7 +668,7 @@ export function HomePage({
               <MotionReveal key={`notice-list-${noticeCategory}`} distance={22} delay={0.04}>
                 <div className="rounded-2xl border border-[var(--app-border)] bg-[var(--app-surface)] shadow-[var(--app-shadow)] overflow-hidden">
                   {featuredNotices.length > 0 && (
-                    <div className="hidden lg:grid lg:grid-cols-12 lg:gap-4 px-5 py-3 bg-[var(--app-surface-2)]/65 border-b border-[var(--app-border)] text-xs font-semibold text-[var(--app-text-faint)] items-center">
+                    <div className="hidden lg:grid lg:grid-cols-12 lg:gap-4 px-5 py-3 bg-gradient-to-r from-[var(--app-chip-primary-bg)]/40 via-[var(--app-surface-2)] to-[var(--app-chip-cerulean-bg)]/40 border-b border-[var(--app-border)] text-xs font-semibold text-[var(--app-text-secondary)] items-center">
                       <div className="lg:col-span-3">Date &amp; Category</div>
                       <div className="lg:col-span-6">Official Circular</div>
                       <div className="lg:col-span-3 text-right">Memo &amp; Action</div>
@@ -692,6 +692,14 @@ export function HomePage({
                     ) : (
                       featuredNotices.map((notice, idx) => {
                         const isLead = idx === 0;
+                        const catColorClass =
+                          notice.category === 'Admission'
+                            ? 'text-[var(--app-chip-cerulean-fg)]'
+                            : notice.category === 'Examination'
+                            ? 'text-[var(--app-chip-gold-fg)]'
+                            : notice.category === 'Academic'
+                            ? 'text-[var(--app-chip-emerald-fg)]'
+                            : 'text-[var(--app-chip-violet-fg)]';
                         return (
                           <div
                             key={notice.id}
@@ -704,14 +712,18 @@ export function HomePage({
                                 onSelectNotice(notice);
                               }
                             }}
-                            className="w-full text-left px-4 py-3 sm:px-5 sm:py-4 bg-[var(--app-surface)] hover:bg-[var(--app-surface-2)]/70 transition-colors grid grid-cols-1 lg:grid-cols-12 gap-y-2 lg:gap-x-4 items-start group cursor-pointer"
+                            className={`w-full text-left px-4 py-3 sm:px-5 sm:py-4 transition-colors grid grid-cols-1 lg:grid-cols-12 gap-y-2 lg:gap-x-4 items-start group cursor-pointer ${
+                              isLead
+                                ? 'bg-gradient-to-r from-[var(--app-chip-primary-bg)]/28 to-[var(--app-surface)] hover:from-[var(--app-chip-primary-bg)]/45'
+                                : 'bg-[var(--app-surface)] hover:bg-[var(--app-surface-2)]/70'
+                            }`}
                           >
                             {/* Left: Date & Category */}
                             <div className="lg:col-span-3 flex flex-row lg:flex-col items-center lg:items-start justify-between lg:justify-start gap-2 lg:gap-1 pt-0.5 font-mono text-xs tabular-nums">
                               <span className="text-[var(--app-text-secondary)] font-medium whitespace-nowrap">
                                 {notice.publishedAt}
                               </span>
-                              <span className="font-semibold text-[var(--app-accent-text)] tracking-wide text-[11px] leading-tight">
+                              <span className={`font-semibold tracking-wide text-[11px] leading-tight ${catColorClass}`}>
                                 {notice.category}
                               </span>
                             </div>
@@ -808,23 +820,40 @@ export function HomePage({
               <MotionReveal distance={22} delay={0.04}>
                 <div className="rounded-2xl border border-[var(--app-border)] bg-[var(--app-surface)] shadow-[var(--app-shadow)] overflow-hidden">
                   <div className="divide-y divide-[var(--app-border)]">
-                    {institutionalLinks.map((item) => (
-                      <Link
-                        key={item.id}
-                        href={item.route}
-                        className="w-full min-h-[52px] text-left px-4 py-2.5 sm:px-5 sm:py-3 bg-[var(--app-surface)] hover:bg-[var(--app-surface-2)]/70 transition-colors flex items-center justify-between gap-3 group cursor-pointer"
-                      >
-                        <div className="min-w-0">
-                          <h3 className="font-serif text-[15px] font-semibold text-[var(--app-text)] group-hover:text-[var(--app-accent-text)] transition-colors truncate">
-                            {item.title}
-                          </h3>
-                          <p className="text-xs text-[var(--app-text-muted)] mt-0.5 leading-snug line-clamp-1">
-                            {item.desc}
-                          </p>
-                        </div>
-                        <ArrowRight className="w-4 h-4 text-[var(--app-text-faint)] group-hover:text-[var(--app-accent-text)] group-hover:translate-x-1 shrink-0 transition-all duration-200" />
-                      </Link>
-                    ))}
+                    {institutionalLinks.map((item, idx) => {
+                      const linkHoverTones = [
+                        'hover:bg-[var(--app-chip-emerald-bg)]/45 group-hover:text-[var(--app-chip-emerald-fg)]',
+                        'hover:bg-[var(--app-chip-cerulean-bg)]/45 group-hover:text-[var(--app-chip-cerulean-fg)]',
+                        'hover:bg-[var(--app-chip-violet-bg)]/45 group-hover:text-[var(--app-chip-violet-fg)]',
+                        'hover:bg-[var(--app-chip-gold-bg)]/45 group-hover:text-[var(--app-chip-gold-fg)]',
+                        'hover:bg-[var(--app-chip-teal-bg)]/45 group-hover:text-[var(--app-chip-teal-fg)]',
+                      ] as const;
+                      const titleTones = [
+                        'text-[var(--app-chip-emerald-fg)]',
+                        'text-[var(--app-chip-cerulean-fg)]',
+                        'text-[var(--app-chip-violet-fg)]',
+                        'text-[var(--app-chip-gold-fg)]',
+                        'text-[var(--app-chip-teal-fg)]',
+                      ] as const;
+                      const toneIdx = idx % linkHoverTones.length;
+                      return (
+                        <Link
+                          key={item.id}
+                          href={item.route}
+                          className={`w-full min-h-[52px] text-left px-4 py-2.5 sm:px-5 sm:py-3 bg-[var(--app-surface)] ${linkHoverTones[toneIdx]} transition-colors flex items-center justify-between gap-3 group cursor-pointer`}
+                        >
+                          <div className="min-w-0">
+                            <h3 className={`font-serif text-[15px] font-semibold ${titleTones[toneIdx]} transition-colors truncate`}>
+                              {item.title}
+                            </h3>
+                            <p className="text-xs text-[var(--app-text-muted)] mt-0.5 leading-snug line-clamp-1">
+                              {item.desc}
+                            </p>
+                          </div>
+                          <ArrowRight className={`w-4 h-4 ${titleTones[toneIdx]} opacity-70 group-hover:opacity-100 group-hover:translate-x-1 shrink-0 transition-all duration-200`} />
+                        </Link>
+                      );
+                    })}
                   </div>
                 </div>
               </MotionReveal>
@@ -846,9 +875,9 @@ export function HomePage({
             <MotionReveal>
               <article className="editable-region rounded-2xl bg-[var(--app-surface)] border border-[var(--app-border)] shadow-[var(--app-shadow)] overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch">
                 {/* Left: Portrait & Chancellery Dossier */}
-                <div className="lg:col-span-4 bg-[var(--app-surface-2)]/55 border-b lg:border-b-0 lg:border-r border-[var(--app-border)] p-4 sm:p-6 lg:p-8 flex flex-col gap-4 sm:gap-5">
+                <div className="lg:col-span-4 bg-gradient-to-br from-[var(--app-chip-primary-bg)]/48 via-[var(--app-surface-2)] to-[var(--app-chip-cerulean-bg)]/38 border-b lg:border-b-0 lg:border-r border-[var(--app-border)] p-4 sm:p-6 lg:p-8 flex flex-col gap-4 sm:gap-5">
                   <div className="flex flex-row lg:flex-col items-center lg:items-stretch gap-3.5 sm:gap-5">
-                    <div className="w-24 sm:w-32 lg:w-full shrink-0 overflow-hidden rounded-xl border border-[var(--app-border)] bg-[var(--app-surface)] shadow-2xs">
+                    <div className="w-24 sm:w-32 lg:w-full shrink-0 overflow-hidden rounded-xl border border-[var(--app-accent-border)] bg-[var(--app-surface)] shadow-sm">
                       <ResilientImage
                         src={currentVc.photoUrl || ''}
                         alt={currentVc.name}
@@ -864,7 +893,7 @@ export function HomePage({
                       <h3 className="font-serif text-lg sm:text-xl font-semibold text-[var(--app-text)] leading-snug">
                         {currentVc.name}
                       </h3>
-                      <p className="text-xs font-medium text-[var(--app-text-muted)]">
+                      <p className="text-xs font-medium text-[var(--app-chip-cerulean-fg)]">
                         Honorable Vice-Chancellor
                       </p>
                     </div>
@@ -872,10 +901,10 @@ export function HomePage({
 
                   <dl className="divide-y divide-[var(--app-border)] border-t border-[var(--app-border)] text-xs">
                     <div className="py-2 sm:py-2.5 flex items-baseline justify-between gap-3">
-                      <dt className="text-[var(--app-text-faint)] font-medium shrink-0">
+                      <dt className="text-[var(--app-text-muted)] font-medium shrink-0">
                         Tenure
                       </dt>
-                      <dd className="font-mono font-semibold text-[var(--app-text)] text-right tabular-nums">
+                      <dd className="font-mono font-semibold text-[var(--app-chip-gold-fg)] text-right tabular-nums">
                         {currentVc.tenure}
                       </dd>
                     </div>
@@ -1216,7 +1245,7 @@ export function HomePage({
                         aria-pressed={active}
                         className={`min-h-[44px] sm:min-h-[36px] px-3.5 sm:px-3 py-1.5 text-xs font-mono font-semibold rounded-lg sm:rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                           active
-                            ? 'bg-[var(--app-surface)] text-[var(--app-text)] border border-[var(--app-border)] shadow-2xs'
+                            ? 'bg-[var(--app-accent)] text-[var(--app-accent-ink)] shadow-2xs'
                             : 'border border-transparent text-[var(--app-text-muted)] hover:text-[var(--app-text)]'
                         }`}
                       >
@@ -1234,7 +1263,7 @@ export function HomePage({
             <MotionReveal key={`pub-list-${pubDeptFilter}`} distance={22} delay={0.04}>
               <div className="rounded-2xl border border-[var(--app-border)] bg-[var(--app-surface)] shadow-[var(--app-shadow)] overflow-hidden">
                 {visiblePublications.length > 0 && (
-                  <div className="hidden lg:grid lg:grid-cols-12 lg:gap-4 px-5 py-3 bg-[var(--app-surface-2)]/65 border-b border-[var(--app-border)] text-xs font-semibold text-[var(--app-text-faint)] items-center">
+                  <div className="hidden lg:grid lg:grid-cols-12 lg:gap-4 px-5 py-3 bg-gradient-to-r from-[var(--app-chip-cerulean-bg)]/42 via-[var(--app-surface-2)] to-[var(--app-chip-violet-bg)]/36 border-b border-[var(--app-border)] text-xs font-semibold text-[var(--app-text-secondary)] items-center">
                     <div className="lg:col-span-3">Year &amp; Dept</div>
                     <div className="lg:col-span-6">Publication &amp; Authors</div>
                     <div className="lg:col-span-3 text-right">Index &amp; Action</div>
@@ -1246,9 +1275,16 @@ export function HomePage({
                       No peer-reviewed publications found for the selected department.
                     </p>
                   ) : (
-                    visiblePublications.map((pub) => {
+                    visiblePublications.map((pub, pubIdx) => {
                       const externalUrl =
                         pub.url || (pub.doi ? `https://doi.org/${pub.doi}` : undefined);
+                      const deptColors = [
+                        'text-[var(--app-chip-cerulean-fg)]',
+                        'text-[var(--app-chip-emerald-fg)]',
+                        'text-[var(--app-chip-violet-fg)]',
+                        'text-[var(--app-chip-gold-fg)]',
+                      ] as const;
+                      const deptColor = deptColors[pubIdx % deptColors.length];
                       return (
                         <article
                           key={pub.id}
@@ -1259,7 +1295,7 @@ export function HomePage({
                             <span className="text-[var(--app-text-secondary)] font-semibold whitespace-nowrap">
                               {pub.year}
                             </span>
-                            <span className="font-semibold text-[var(--app-accent-text)] uppercase tracking-wide text-[11px] leading-tight">
+                            <span className={`font-semibold uppercase tracking-wide text-[11px] leading-tight ${deptColor}`}>
                               {pub.departmentCode} · {pub.domain}
                             </span>
                           </div>
@@ -1360,25 +1396,32 @@ export function HomePage({
                     No university journals are currently listed.
                   </p>
                 ) : (
-                  (profile?.journals ?? []).map((journal) => (
-                    <div
-                      key={journal.id}
-                      className="px-4 py-3.5 sm:px-5 sm:py-4 space-y-1.5 bg-[var(--app-surface)] hover:bg-[var(--app-surface-2)]/50 transition-colors"
-                    >
-                      <p className="font-mono text-[11px] font-medium text-[var(--app-text-faint)] tabular-nums">
-                        {journal.issn}
-                      </p>
-                      <h3 className="font-serif text-[15px] font-semibold text-[var(--app-text)] text-left leading-snug">
-                        {journal.title}
-                      </h3>
-                      <p className="text-xs text-[var(--app-text-muted)] leading-relaxed">
-                        {journal.scope}
-                      </p>
-                      <p className="text-xs font-semibold text-[var(--app-accent-text)] text-left">
-                        {journal.currentIssue}
-                      </p>
-                    </div>
-                  ))
+                  (profile?.journals ?? []).map((journal, jIdx) => {
+                    const issueTones = [
+                      'text-[var(--app-chip-emerald-fg)]',
+                      'text-[var(--app-chip-cerulean-fg)]',
+                      'text-[var(--app-chip-violet-fg)]',
+                    ] as const;
+                    return (
+                      <div
+                        key={journal.id}
+                        className="px-4 py-3.5 sm:px-5 sm:py-4 space-y-1.5 bg-[var(--app-surface)] hover:bg-[var(--app-surface-2)]/50 transition-colors"
+                      >
+                        <p className="font-mono text-[11px] font-medium text-[var(--app-chip-gold-fg)] tabular-nums">
+                          {journal.issn}
+                        </p>
+                        <h3 className="font-serif text-[15px] font-semibold text-[var(--app-text)] text-left leading-snug">
+                          {journal.title}
+                        </h3>
+                        <p className="text-xs text-[var(--app-text-muted)] leading-relaxed">
+                          {journal.scope}
+                        </p>
+                        <p className={`text-xs font-semibold text-left ${issueTones[jIdx % issueTones.length]}`}>
+                          {journal.currentIssue}
+                        </p>
+                      </div>
+                    );
+                  })
                 )}
               </div>
             </MotionReveal>
@@ -1438,7 +1481,7 @@ export function HomePage({
                       aria-pressed={active}
                       className={`min-h-[44px] sm:min-h-[36px] px-3.5 sm:px-3 py-1.5 rounded-lg sm:rounded-md text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                         active
-                          ? 'bg-[var(--app-surface)] text-[var(--app-text)] border border-[var(--app-border)] shadow-2xs'
+                          ? 'bg-[var(--app-accent)] text-[var(--app-accent-ink)] shadow-2xs'
                           : 'border border-transparent text-[var(--app-text-muted)] hover:text-[var(--app-text)]'
                       }`}
                     >
@@ -1574,8 +1617,8 @@ export function HomePage({
           {/* Scheduled University Seminars & Milestones */}
           <MotionReveal distance={26} delay={0.04}>
             <div className="editable-region rounded-2xl border border-[var(--app-border)] bg-[var(--app-surface)] shadow-[var(--app-shadow)] overflow-hidden">
-              <div className="px-4 sm:px-6 py-4 bg-[var(--app-surface-2)]/55 border-b border-[var(--app-border)] flex flex-wrap items-center justify-between gap-2">
-                <p className="text-xs font-semibold text-[var(--app-accent-text)]">
+              <div className="px-4 sm:px-6 py-4 bg-gradient-to-r from-[var(--app-chip-cerulean-bg)]/45 via-[var(--app-chip-violet-bg)]/30 to-[var(--app-chip-gold-bg)]/35 border-b border-[var(--app-border)] flex flex-wrap items-center justify-between gap-2">
+                <p className="text-xs font-semibold text-[var(--app-chip-cerulean-fg)]">
                   Upcoming Seminars, Workshops &amp; Academic Milestones
                 </p>
                 <div className="flex items-center gap-3">

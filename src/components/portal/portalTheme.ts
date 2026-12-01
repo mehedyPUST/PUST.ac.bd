@@ -41,6 +41,13 @@ export const PORTAL_ROLE = {
   kpiAmber: 'portal-kpi-card portal-kpi-amber',
   kpiViolet: 'portal-kpi-card portal-kpi-violet',
 
+  // Quick Service Module Tones
+  toneEmerald: 'portal-tone-emerald',
+  toneBlue: 'portal-tone-blue',
+  toneAmber: 'portal-tone-amber',
+  toneViolet: 'portal-tone-violet',
+  toneTeal: 'portal-tone-teal',
+
   // Tabs
   tabBar: 'portal-tab-bar',
   tab: 'portal-tab',

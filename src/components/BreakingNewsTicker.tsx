@@ -55,9 +55,15 @@ export function BreakingNewsTicker({
   }
 
   function renderTickerItem(item: BreakingNewsItem, duplicateCopy: boolean) {
+    const tagToneClass =
+      item.kind === 'notice'
+        ? 'text-[var(--app-chip-cerulean-fg)]'
+        : item.kind === 'event'
+        ? 'text-[var(--app-chip-violet-fg)]'
+        : 'text-[var(--app-chip-gold-fg)]';
     const content = (
       <>
-        <span className="text-[11px] font-semibold tracking-wide text-[var(--app-accent-text)]">
+        <span className={`text-[11px] font-semibold tracking-wide ${tagToneClass}`}>
           {item.tag}
         </span>
         {item.dateLabel && (
@@ -119,7 +125,7 @@ export function BreakingNewsTicker({
     <section
       aria-label="Latest university news and notices"
       data-breaking-ticker="true"
-      className="border-b border-[var(--app-border)] bg-[var(--app-surface)] print:hidden"
+      className="border-b border-[var(--app-border)] bg-gradient-to-r from-[var(--app-chip-primary-bg)]/45 via-[var(--app-surface)] to-[var(--app-chip-cerulean-bg)]/40 print:hidden"
     >
       <div className="pust-container">
         <div className="flex items-center h-11 sm:h-10">

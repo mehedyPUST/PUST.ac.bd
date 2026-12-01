@@ -128,12 +128,101 @@ export function PortalOverviewPanel({
     ? 'profile'
     : fallbackStaffTab;
 
+  const serviceToneMap: Record<
+    PortalTab,
+    {
+      cardTone: string;
+      iconTone: string;
+      textTone: string;
+      hoverRowTone: string;
+    }
+  > = {
+    overview: {
+      cardTone: PORTAL_ROLE.toneEmerald,
+      iconTone: 'bg-[var(--app-chip-emerald-bg)] text-[var(--app-chip-emerald-fg)] border-[var(--app-chip-emerald-border)]',
+      textTone: 'text-[var(--app-chip-emerald-fg)]',
+      hoverRowTone: 'hover:bg-[var(--app-chip-emerald-bg)]/40',
+    },
+    'student-dashboard': {
+      cardTone: PORTAL_ROLE.toneEmerald,
+      iconTone: 'bg-[var(--app-chip-emerald-bg)] text-[var(--app-chip-emerald-fg)] border-[var(--app-chip-emerald-border)]',
+      textTone: 'text-[var(--app-chip-emerald-fg)]',
+      hoverRowTone: 'hover:bg-[var(--app-chip-emerald-bg)]/40',
+    },
+    exams: {
+      cardTone: PORTAL_ROLE.toneBlue,
+      iconTone: 'bg-[var(--app-chip-cerulean-bg)] text-[var(--app-chip-cerulean-fg)] border-[var(--app-chip-cerulean-border)]',
+      textTone: 'text-[var(--app-chip-cerulean-fg)]',
+      hoverRowTone: 'hover:bg-[var(--app-chip-cerulean-bg)]/40',
+    },
+    library: {
+      cardTone: PORTAL_ROLE.toneTeal,
+      iconTone: 'bg-[var(--app-chip-teal-bg)] text-[var(--app-chip-teal-fg)] border-[var(--app-chip-teal-border)]',
+      textTone: 'text-[var(--app-chip-teal-fg)]',
+      hoverRowTone: 'hover:bg-[var(--app-chip-teal-bg)]/40',
+    },
+    halls: {
+      cardTone: PORTAL_ROLE.toneAmber,
+      iconTone: 'bg-[var(--app-chip-gold-bg)] text-[var(--app-chip-gold-fg)] border-[var(--app-chip-gold-border)]',
+      textTone: 'text-[var(--app-chip-gold-fg)]',
+      hoverRowTone: 'hover:bg-[var(--app-chip-gold-bg)]/45',
+    },
+    certificates: {
+      cardTone: PORTAL_ROLE.toneViolet,
+      iconTone: 'bg-[var(--app-chip-violet-bg)] text-[var(--app-chip-violet-fg)] border-[var(--app-chip-violet-border)]',
+      textTone: 'text-[var(--app-chip-violet-fg)]',
+      hoverRowTone: 'hover:bg-[var(--app-chip-violet-bg)]/40',
+    },
+    approvals: {
+      cardTone: PORTAL_ROLE.toneAmber,
+      iconTone: 'bg-[var(--app-chip-gold-bg)] text-[var(--app-chip-gold-fg)] border-[var(--app-chip-gold-border)]',
+      textTone: 'text-[var(--app-chip-gold-fg)]',
+      hoverRowTone: 'hover:bg-[var(--app-chip-gold-bg)]/45',
+    },
+    workflow: {
+      cardTone: PORTAL_ROLE.toneTeal,
+      iconTone: 'bg-[var(--app-chip-teal-bg)] text-[var(--app-chip-teal-fg)] border-[var(--app-chip-teal-border)]',
+      textTone: 'text-[var(--app-chip-teal-fg)]',
+      hoverRowTone: 'hover:bg-[var(--app-chip-teal-bg)]/40',
+    },
+    governance: {
+      cardTone: PORTAL_ROLE.toneBlue,
+      iconTone: 'bg-[var(--app-chip-cerulean-bg)] text-[var(--app-chip-cerulean-fg)] border-[var(--app-chip-cerulean-border)]',
+      textTone: 'text-[var(--app-chip-cerulean-fg)]',
+      hoverRowTone: 'hover:bg-[var(--app-chip-cerulean-bg)]/40',
+    },
+    students: {
+      cardTone: PORTAL_ROLE.toneEmerald,
+      iconTone: 'bg-[var(--app-chip-emerald-bg)] text-[var(--app-chip-emerald-fg)] border-[var(--app-chip-emerald-border)]',
+      textTone: 'text-[var(--app-chip-emerald-fg)]',
+      hoverRowTone: 'hover:bg-[var(--app-chip-emerald-bg)]/40',
+    },
+    users: {
+      cardTone: PORTAL_ROLE.toneViolet,
+      iconTone: 'bg-[var(--app-chip-violet-bg)] text-[var(--app-chip-violet-fg)] border-[var(--app-chip-violet-border)]',
+      textTone: 'text-[var(--app-chip-violet-fg)]',
+      hoverRowTone: 'hover:bg-[var(--app-chip-violet-bg)]/40',
+    },
+    audit: {
+      cardTone: PORTAL_ROLE.toneAmber,
+      iconTone: 'bg-[var(--app-chip-gold-bg)] text-[var(--app-chip-gold-fg)] border-[var(--app-chip-gold-border)]',
+      textTone: 'text-[var(--app-chip-gold-fg)]',
+      hoverRowTone: 'hover:bg-[var(--app-chip-gold-bg)]/45',
+    },
+    profile: {
+      cardTone: PORTAL_ROLE.toneBlue,
+      iconTone: 'bg-[var(--app-chip-cerulean-bg)] text-[var(--app-chip-cerulean-fg)] border-[var(--app-chip-cerulean-border)]',
+      textTone: 'text-[var(--app-chip-cerulean-fg)]',
+      hoverRowTone: 'hover:bg-[var(--app-chip-cerulean-bg)]/40',
+    },
+  };
+
   return (
     <div className="space-y-4">
       {/* Band 1: Compact Workspace Header & Immediate Primary Actions */}
       <section
         aria-label="Workspace summary header"
-        className={`px-4 py-3.5 sm:px-6 sm:py-4.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3 ${PORTAL_ROLE.card}`}
+        className={`px-4 py-3.5 sm:px-6 sm:py-4.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3 ${PORTAL_ROLE.card} !bg-gradient-to-r from-[var(--app-chip-primary-bg)]/45 via-[var(--app-surface)] to-[var(--app-chip-cerulean-bg)]/40`}
       >
         <div className="min-w-0 space-y-0.5">
           <div className={`flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs ${PORTAL_ROLE.secondary}`}>
@@ -335,7 +424,7 @@ export function PortalOverviewPanel({
                 <span className={`text-[11px] sm:text-xs font-medium ${PORTAL_ROLE.secondary}`}>
                   Hall &amp; Conduct
                 </span>
-                <ArrowUpRight className="w-3.5 h-3.5 text-[var(--app-highlight)] opacity-70 group-hover:opacity-100 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                <ArrowUpRight className="w-3.5 h-3.5 text-[var(--app-chip-violet-fg)] opacity-75 group-hover:opacity-100 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </div>
               <div className="space-y-1.5">
                 <p className="text-base sm:text-xl font-bold portal-kpi-violet-value leading-tight truncate">
@@ -448,7 +537,7 @@ export function PortalOverviewPanel({
                     ? 'Directory Claim'
                     : 'Campus Services'}
                 </span>
-                <ArrowUpRight className="w-3.5 h-3.5 text-[var(--app-highlight)] opacity-70 group-hover:opacity-100 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                <ArrowUpRight className="w-3.5 h-3.5 text-[var(--app-chip-violet-fg)] opacity-75 group-hover:opacity-100 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </div>
               <div className="space-y-2">
                 <p className="font-mono text-xl sm:text-[26px] font-bold portal-kpi-violet-value tabular-nums leading-none">
@@ -463,7 +552,7 @@ export function PortalOverviewPanel({
                 {isReviewRole && (
                   <div className={`h-1.5 w-full rounded-full overflow-hidden ${PORTAL_ROLE.progressTrack}`}>
                     <div
-                      className="h-full rounded-full transition-all duration-300 bg-[var(--app-highlight)]"
+                      className="h-full rounded-full transition-all duration-300 bg-[var(--app-chip-violet-fg)]"
                       style={{ width: `${approvalBacklogPct}%` }}
                     />
                   </div>
@@ -495,48 +584,52 @@ export function PortalOverviewPanel({
           </span>
         </div>
 
-        {/* Mobile Editorial Service Directory List (< sm — zero icon grid) */}
-        <div className="sm:hidden rounded-xl border border-[var(--color-border-default)] divide-y divide-[var(--color-border-default)] overflow-hidden bg-[var(--color-surface-subtle)]/25">
-          {serviceModules.map((mod) => (
-            <button
-              key={mod.id}
-              type="button"
-              onClick={() => onSelectTab(mod.id)}
-              className="group w-full min-h-[48px] px-3.5 py-2.5 text-left hover:bg-[var(--color-surface-subtle)] active:bg-[var(--color-surface-subtle)] transition-colors cursor-pointer flex items-center justify-between gap-3"
-            >
-              <div className="min-w-0 flex-1">
-                <div className="flex items-center gap-2 min-w-0">
-                  <span className={`text-[13px] font-semibold truncate ${PORTAL_ROLE.heading}`}>
-                    {mod.label}
-                  </span>
-                  {mod.sourceBadge && (
-                    <span className="font-mono text-[10px] font-medium text-[var(--app-accent-text)] shrink-0">
-                      · {mod.sourceBadge}
+        {/* Mobile Editorial Service Directory List (< sm — colorful accents without icon tiles) */}
+        <div className="sm:hidden rounded-xl border border-[var(--color-border-default)] divide-y divide-[var(--color-border-default)] overflow-hidden bg-[var(--app-surface)]">
+          {serviceModules.map((mod) => {
+            const tone = serviceToneMap[mod.id] || serviceToneMap.overview;
+            return (
+              <button
+                key={mod.id}
+                type="button"
+                onClick={() => onSelectTab(mod.id)}
+                className={`group w-full min-h-[48px] px-3.5 py-2.5 text-left ${tone.hoverRowTone} active:bg-[var(--color-surface-subtle)] transition-colors cursor-pointer flex items-center justify-between gap-3`}
+              >
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <span className={`text-[13px] font-semibold truncate ${tone.textTone}`}>
+                      {mod.label}
                     </span>
-                  )}
+                    {mod.sourceBadge && (
+                      <span className="font-mono text-[10px] font-medium text-[var(--app-text-muted)] shrink-0">
+                        · {mod.sourceBadge}
+                      </span>
+                    )}
+                  </div>
+                  <p className={`text-[11px] truncate ${PORTAL_ROLE.secondary}`}>
+                    {mod.desc}
+                  </p>
                 </div>
-                <p className={`text-[11px] truncate ${PORTAL_ROLE.secondary}`}>
-                  {mod.desc}
-                </p>
-              </div>
-              <ArrowRight className="w-4 h-4 shrink-0 text-[var(--app-text-faint)] group-hover:text-[var(--app-accent-text)] transition-colors" />
-            </button>
-          ))}
+                <ArrowRight className={`w-4 h-4 shrink-0 ${tone.textTone} opacity-70 group-hover:opacity-100 transition-opacity`} />
+              </button>
+            );
+          })}
         </div>
 
         {/* Tablet & Desktop Service Grid (sm+) */}
         <div className="hidden sm:grid sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
           {serviceModules.map((mod) => {
             const Icon = mod.icon;
+            const tone = serviceToneMap[mod.id] || serviceToneMap.overview;
             return (
               <button
                 key={mod.id}
                 type="button"
                 onClick={() => onSelectTab(mod.id)}
-                className="group min-h-[56px] rounded-xl border border-[var(--color-border-default)] bg-[var(--color-surface-subtle)]/40 hover:bg-[var(--color-surface-subtle)] hover:border-[var(--app-accent-border)] px-3.5 py-2.5 text-left transition-colors cursor-pointer flex items-center justify-between gap-3"
+                className={`group min-h-[56px] rounded-xl border ${tone.cardTone} px-3.5 py-2.5 text-left transition-all cursor-pointer flex items-center justify-between gap-3`}
               >
                 <div className="flex items-center gap-3 min-w-0">
-                  <span className="w-8 h-8 rounded-lg border border-[var(--color-border-default)] bg-[var(--color-surface-raised)] text-[var(--app-text-muted)] group-hover:text-[var(--app-accent-text)] group-hover:border-[var(--app-accent-border)] flex items-center justify-center shrink-0 transition-colors">
+                  <span className={`w-8 h-8 rounded-lg border ${tone.iconTone} flex items-center justify-center shrink-0 transition-transform group-hover:scale-105`}>
                     <Icon className="w-4 h-4" />
                   </span>
                   <div className="min-w-0">
@@ -548,7 +641,7 @@ export function PortalOverviewPanel({
                     </p>
                   </div>
                 </div>
-                <ArrowRight className="w-3.5 h-3.5 shrink-0 text-[var(--app-text-faint)] group-hover:text-[var(--app-accent-text)] group-hover:translate-x-0.5 transition-all" />
+                <ArrowRight className={`w-3.5 h-3.5 shrink-0 ${tone.textTone} opacity-70 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all`} />
               </button>
             );
           })}

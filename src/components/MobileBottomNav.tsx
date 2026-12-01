@@ -76,6 +76,22 @@ export function MobileBottomNav() {
         {MOBILE_BOTTOM_NAV_ITEMS.map((item) => {
           const Icon = item.icon;
           const active = item.isActive(pathname);
+          const activeClasses =
+            item.id === 'departments'
+              ? 'text-[var(--app-chip-cerulean-fg)] bg-[var(--app-chip-cerulean-bg)]/65'
+              : item.id === 'notices'
+              ? 'text-[var(--app-chip-gold-fg)] bg-[var(--app-chip-gold-bg)]/70'
+              : item.id === 'dashboard'
+              ? 'text-[var(--app-chip-violet-fg)] bg-[var(--app-chip-violet-bg)]/65'
+              : 'text-[var(--app-accent-text)] bg-[var(--app-accent-dim)]/65';
+          const barColorClass =
+            item.id === 'departments'
+              ? 'bg-[var(--app-info)]'
+              : item.id === 'notices'
+              ? 'bg-[var(--app-highlight)]'
+              : item.id === 'dashboard'
+              ? 'bg-[var(--app-chip-violet-fg)]'
+              : 'bg-[var(--app-accent)]';
           return (
             <Link
               key={item.id}
@@ -84,7 +100,7 @@ export function MobileBottomNav() {
               aria-current={active ? 'page' : undefined}
               className={`relative min-h-[44px] w-full flex flex-col items-center justify-center gap-1 py-1 rounded-xl transition-colors active:scale-95 ${
                 active
-                  ? 'text-[var(--app-accent-text)] font-semibold bg-[var(--app-accent-dim)]/55'
+                  ? `${activeClasses} font-semibold`
                   : 'text-[var(--app-text-muted)] hover:text-[var(--app-text)] font-medium'
               }`}
             >
@@ -96,7 +112,7 @@ export function MobileBottomNav() {
                       ? { duration: 0 }
                       : { type: 'spring', stiffness: 480, damping: 36, mass: 0.7 }
                   }
-                  className="absolute top-0 inset-x-4 h-[2.5px] rounded-b-full bg-[var(--app-accent)]"
+                  className={`absolute top-0 inset-x-4 h-[2.5px] rounded-b-full ${barColorClass}`}
                   aria-hidden="true"
                 />
               )}

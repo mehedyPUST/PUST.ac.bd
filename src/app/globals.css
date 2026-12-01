@@ -549,20 +549,21 @@ html[data-theme="dark"] {
   }
 
   html[data-theme="standard"] body {
-    background-color: #F2F5F9;
+    background-color: #EEF4FA;
     background-image:
-      radial-gradient(1080px 620px at 8% -6%, rgba(13, 124, 102, 0.085), transparent 56%),
-      radial-gradient(880px 520px at 92% 4%, rgba(37, 99, 235, 0.065), transparent 54%),
-      linear-gradient(180deg, #F8FAFC 0%, #F2F5F9 52%, #EAEFF5 100%);
+      radial-gradient(1100px 640px at 6% -4%, rgba(13, 148, 136, 0.14), transparent 56%),
+      radial-gradient(920px 540px at 94% 3%, rgba(37, 99, 235, 0.12), transparent 54%),
+      radial-gradient(720px 460px at 52% 48%, rgba(217, 119, 6, 0.055), transparent 58%),
+      linear-gradient(180deg, #F7FAFD 0%, #EEF4FA 52%, #E6EEF7 100%);
   }
 
   html[data-theme="basic"] body {
-    background-color: #F5F4F0;
+    background-color: #F6F3EC;
     background-image:
-      radial-gradient(1050px 580px at 8% -6%, rgba(176, 28, 51, 0.06), transparent 56%),
-      radial-gradient(860px 500px at 92% 4%, rgba(29, 78, 216, 0.05), transparent 54%),
-      radial-gradient(640px 420px at 50% 100%, rgba(217, 119, 6, 0.045), transparent 55%),
-      linear-gradient(180deg, #FAF9F6 0%, #F5F4F0 52%, #ECEAE3 100%);
+      radial-gradient(1080px 600px at 6% -4%, rgba(176, 28, 51, 0.11), transparent 56%),
+      radial-gradient(880px 520px at 94% 3%, rgba(29, 78, 216, 0.095), transparent 54%),
+      radial-gradient(680px 440px at 50% 96%, rgba(217, 119, 6, 0.08), transparent 55%),
+      linear-gradient(180deg, #FBF9F5 0%, #F5F2EA 52%, #ECE7DC 100%);
   }
 
   h1, h2, h3 {
@@ -763,57 +764,73 @@ html[data-theme="dark"] {
   }
 }
 
-/* ── Unified institutional surfaces (restrained ≤4% tint, no rainbow patchwork) ── */
+/* ── Harmonious Multi-Hue Institutional Card Surfaces ── */
 .card-gradient-crimson,
 .card-gradient-rose {
-  background: var(--app-surface);
+  background: linear-gradient(165deg, color-mix(in srgb, var(--app-chip-red-bg) 38%, var(--app-surface)) 0%, var(--app-surface) 88%);
   box-shadow: var(--app-shadow);
-  border: 1px solid var(--app-border);
+  border: 1px solid color-mix(in srgb, var(--app-chip-red-border) 55%, var(--app-border));
 }
 html[data-theme="dark"] .card-gradient-crimson,
 html[data-theme="dark"] .card-gradient-rose {
-  background: var(--app-surface);
-  border-color: var(--app-border);
+  background: linear-gradient(165deg, color-mix(in srgb, var(--app-chip-red-bg) 52%, var(--app-surface)) 0%, var(--app-surface) 90%);
+  border-color: color-mix(in srgb, var(--app-chip-red-border) 48%, var(--app-border));
 }
 
 .card-gradient-gold,
 .card-gradient-parchment {
-  background: var(--app-surface-2);
+  background: linear-gradient(165deg, color-mix(in srgb, var(--app-chip-gold-bg) 44%, var(--app-surface)) 0%, var(--app-surface) 88%);
   box-shadow: var(--app-shadow);
-  border: 1px solid var(--app-border);
+  border: 1px solid color-mix(in srgb, var(--app-chip-gold-border) 58%, var(--app-border));
 }
 html[data-theme="dark"] .card-gradient-gold,
 html[data-theme="dark"] .card-gradient-parchment {
-  background: var(--app-surface-2);
-  border-color: var(--app-border);
+  background: linear-gradient(165deg, color-mix(in srgb, var(--app-chip-gold-bg) 54%, var(--app-surface)) 0%, var(--app-surface) 90%);
+  border-color: color-mix(in srgb, var(--app-chip-gold-border) 48%, var(--app-border));
 }
 
 .card-gradient-lapis,
-.card-gradient-cerulean,
-.card-gradient-violet {
-  background: var(--app-surface);
+.card-gradient-cerulean {
+  background: linear-gradient(165deg, color-mix(in srgb, var(--app-chip-cerulean-bg) 44%, var(--app-surface)) 0%, var(--app-surface) 88%);
   box-shadow: var(--app-shadow);
-  border: 1px solid var(--app-border);
+  border: 1px solid color-mix(in srgb, var(--app-chip-cerulean-border) 58%, var(--app-border));
 }
 html[data-theme="dark"] .card-gradient-lapis,
-html[data-theme="dark"] .card-gradient-cerulean,
+html[data-theme="dark"] .card-gradient-cerulean {
+  background: linear-gradient(165deg, color-mix(in srgb, var(--app-chip-cerulean-bg) 54%, var(--app-surface)) 0%, var(--app-surface) 90%);
+  border-color: color-mix(in srgb, var(--app-chip-cerulean-border) 48%, var(--app-border));
+}
+
+.card-gradient-violet {
+  background: linear-gradient(165deg, color-mix(in srgb, var(--app-chip-violet-bg) 44%, var(--app-surface)) 0%, var(--app-surface) 88%);
+  box-shadow: var(--app-shadow);
+  border: 1px solid color-mix(in srgb, var(--app-chip-violet-border) 58%, var(--app-border));
+}
 html[data-theme="dark"] .card-gradient-violet {
-  background: var(--app-surface);
-  border-color: var(--app-border);
+  background: linear-gradient(165deg, color-mix(in srgb, var(--app-chip-violet-bg) 54%, var(--app-surface)) 0%, var(--app-surface) 90%);
+  border-color: color-mix(in srgb, var(--app-chip-violet-border) 48%, var(--app-border));
 }
 
 .card-gradient-sage,
-.card-gradient-emerald,
-.card-gradient-teal {
-  background: var(--app-card-grad);
+.card-gradient-emerald {
+  background: linear-gradient(165deg, color-mix(in srgb, var(--app-chip-emerald-bg) 44%, var(--app-surface)) 0%, var(--app-surface) 88%);
   box-shadow: var(--app-shadow);
-  border: 1px solid var(--app-border);
+  border: 1px solid color-mix(in srgb, var(--app-chip-emerald-border) 58%, var(--app-border));
 }
 html[data-theme="dark"] .card-gradient-sage,
-html[data-theme="dark"] .card-gradient-emerald,
+html[data-theme="dark"] .card-gradient-emerald {
+  background: linear-gradient(165deg, color-mix(in srgb, var(--app-chip-emerald-bg) 54%, var(--app-surface)) 0%, var(--app-surface) 90%);
+  border-color: color-mix(in srgb, var(--app-chip-emerald-border) 48%, var(--app-border));
+}
+
+.card-gradient-teal {
+  background: linear-gradient(165deg, color-mix(in srgb, var(--app-chip-teal-bg) 46%, var(--app-surface)) 0%, var(--app-surface) 88%);
+  box-shadow: var(--app-shadow);
+  border: 1px solid color-mix(in srgb, var(--app-chip-teal-border) 58%, var(--app-border));
+}
 html[data-theme="dark"] .card-gradient-teal {
-  background: var(--app-card-grad);
-  border-color: var(--app-border);
+  background: linear-gradient(165deg, color-mix(in srgb, var(--app-chip-teal-bg) 54%, var(--app-surface)) 0%, var(--app-surface) 90%);
+  border-color: color-mix(in srgb, var(--app-chip-teal-border) 48%, var(--app-border));
 }
 
 /* Restrained semantic tonal surfaces */
@@ -1762,21 +1779,21 @@ html[data-theme="dark"] .portal-modal-backdrop {
   color: var(--app-danger);
 }
 
-/* Band-2 Restrained Executive KPI Cards (neutral surface + subtle semantic icon tone) */
+/* Band-2 Vibrant Tonal Executive KPI Cards */
 .portal-kpi-card {
   background-color: var(--app-surface);
   border-radius: 1rem;
   border: 1px solid var(--app-border);
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
-  transition: border-color 160ms ease, box-shadow 160ms ease;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
 }
 
 .portal-kpi-brand {
-  border-color: var(--app-border);
-  background: var(--app-surface);
+  border-color: color-mix(in srgb, var(--app-chip-primary-border) 62%, var(--app-border));
+  background: linear-gradient(155deg, color-mix(in srgb, var(--app-chip-primary-bg) 52%, var(--app-surface)) 0%, var(--app-surface) 92%);
 }
 .portal-kpi-brand-value {
-  color: var(--color-text-primary);
+  color: var(--app-chip-primary-fg);
 }
 .portal-kpi-brand-icon {
   background-color: var(--app-accent-dim);
@@ -1785,11 +1802,11 @@ html[data-theme="dark"] .portal-modal-backdrop {
 }
 
 .portal-kpi-info {
-  border-color: var(--app-border);
-  background: var(--app-surface);
+  border-color: color-mix(in srgb, var(--app-chip-cerulean-border) 62%, var(--app-border));
+  background: linear-gradient(155deg, color-mix(in srgb, var(--app-chip-cerulean-bg) 52%, var(--app-surface)) 0%, var(--app-surface) 92%);
 }
 .portal-kpi-info-value {
-  color: var(--color-text-primary);
+  color: var(--app-chip-cerulean-fg);
 }
 .portal-kpi-info-icon {
   background-color: var(--app-chip-cerulean-bg);
@@ -1798,11 +1815,11 @@ html[data-theme="dark"] .portal-modal-backdrop {
 }
 
 .portal-kpi-amber {
-  border-color: var(--app-border);
-  background: var(--app-surface);
+  border-color: color-mix(in srgb, var(--app-chip-gold-border) 65%, var(--app-border));
+  background: linear-gradient(155deg, color-mix(in srgb, var(--app-chip-gold-bg) 56%, var(--app-surface)) 0%, var(--app-surface) 92%);
 }
 .portal-kpi-amber-value {
-  color: var(--color-text-primary);
+  color: var(--app-chip-gold-fg);
 }
 .portal-kpi-amber-icon {
   background-color: var(--app-chip-gold-bg);
@@ -1811,11 +1828,11 @@ html[data-theme="dark"] .portal-modal-backdrop {
 }
 
 .portal-kpi-violet {
-  border-color: var(--app-border);
-  background: var(--app-surface);
+  border-color: color-mix(in srgb, var(--app-chip-violet-border) 62%, var(--app-border));
+  background: linear-gradient(155deg, color-mix(in srgb, var(--app-chip-violet-bg) 52%, var(--app-surface)) 0%, var(--app-surface) 92%);
 }
 .portal-kpi-violet-value {
-  color: var(--color-text-primary);
+  color: var(--app-chip-violet-fg);
 }
 .portal-kpi-violet-icon {
   background-color: var(--app-chip-violet-bg);
@@ -1823,22 +1840,50 @@ html[data-theme="dark"] .portal-modal-backdrop {
   border: 1px solid var(--app-chip-violet-border);
 }
 
-/* Quick-Module Surface Tokens (clean hairline surfaces) */
-.portal-tone-emerald,
-.portal-tone-blue,
-.portal-tone-amber,
-.portal-tone-violet,
-.portal-tone-teal {
-  border-color: var(--app-border);
-  background: var(--app-surface);
+/* Quick-Module Surface Tokens (vivid tonal service accents) */
+.portal-tone-emerald {
+  border-color: color-mix(in srgb, var(--app-chip-emerald-border) 55%, var(--app-border));
+  background: linear-gradient(160deg, color-mix(in srgb, var(--app-chip-emerald-bg) 36%, var(--app-surface)) 0%, var(--app-surface) 95%);
 }
-.portal-tone-emerald:hover,
-.portal-tone-blue:hover,
-.portal-tone-amber:hover,
-.portal-tone-violet:hover,
+.portal-tone-emerald:hover {
+  border-color: var(--app-chip-emerald-border);
+  background: color-mix(in srgb, var(--app-chip-emerald-bg) 58%, var(--app-surface));
+}
+
+.portal-tone-blue {
+  border-color: color-mix(in srgb, var(--app-chip-cerulean-border) 55%, var(--app-border));
+  background: linear-gradient(160deg, color-mix(in srgb, var(--app-chip-cerulean-bg) 36%, var(--app-surface)) 0%, var(--app-surface) 95%);
+}
+.portal-tone-blue:hover {
+  border-color: var(--app-chip-cerulean-border);
+  background: color-mix(in srgb, var(--app-chip-cerulean-bg) 58%, var(--app-surface));
+}
+
+.portal-tone-amber {
+  border-color: color-mix(in srgb, var(--app-chip-gold-border) 58%, var(--app-border));
+  background: linear-gradient(160deg, color-mix(in srgb, var(--app-chip-gold-bg) 40%, var(--app-surface)) 0%, var(--app-surface) 95%);
+}
+.portal-tone-amber:hover {
+  border-color: var(--app-chip-gold-border);
+  background: color-mix(in srgb, var(--app-chip-gold-bg) 62%, var(--app-surface));
+}
+
+.portal-tone-violet {
+  border-color: color-mix(in srgb, var(--app-chip-violet-border) 55%, var(--app-border));
+  background: linear-gradient(160deg, color-mix(in srgb, var(--app-chip-violet-bg) 36%, var(--app-surface)) 0%, var(--app-surface) 95%);
+}
+.portal-tone-violet:hover {
+  border-color: var(--app-chip-violet-border);
+  background: color-mix(in srgb, var(--app-chip-violet-bg) 58%, var(--app-surface));
+}
+
+.portal-tone-teal {
+  border-color: color-mix(in srgb, var(--app-chip-teal-border) 55%, var(--app-border));
+  background: linear-gradient(160deg, color-mix(in srgb, var(--app-chip-teal-bg) 40%, var(--app-surface)) 0%, var(--app-surface) 95%);
+}
 .portal-tone-teal:hover {
-  border-color: var(--app-accent-border);
-  background: var(--app-surface-2);
+  border-color: var(--app-chip-teal-border);
+  background: color-mix(in srgb, var(--app-chip-teal-bg) 60%, var(--app-surface));
 }
 
 /* Sign Out outline control matching clean sidebar footer */
