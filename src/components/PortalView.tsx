@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import {
+  ArrowRight,
   Bell,
   ChevronLeft,
   Home,
@@ -154,6 +155,10 @@ export function PortalView({
   const workspaceTopRef = useRef<HTMLElement>(null);
   const navRailRef = useRef<HTMLElement>(null);
   const notificationsRef = useRef<HTMLDivElement>(null);
+  const notificationsButtonRef = useRef<HTMLButtonElement>(null);
+  const mobileDrawerTriggerRef = useRef<HTMLButtonElement>(null);
+  const mobileDrawerCloseRef = useRef<HTMLButtonElement>(null);
+  const wasMobileMenuOpenRef = useRef(false);
   const tabButtonRefs = useRef<Partial<Record<PortalTab, HTMLButtonElement | null>>>({});
 
   useEffect(() => {
@@ -164,7 +169,10 @@ export function PortalView({
       }
     }
     function handleEsc(e: KeyboardEvent) {
-      if (e.key === 'Escape') setNotificationsOpen(false);
+      if (e.key === 'Escape') {
+        setNotificationsOpen(false);
+        notificationsButtonRef.current?.focus();
+      }
     }
     document.addEventListener('mousedown', handleOutside);
     document.addEventListener('keydown', handleEsc);
@@ -173,6 +181,28 @@ export function PortalView({
       document.removeEventListener('keydown', handleEsc);
     };
   }, [notificationsOpen]);
+
+  useEffect(() => {
+    if (mobileMenuOpen) {
+      wasMobileMenuOpenRef.current = true;
+      const frame = window.requestAnimationFrame(() => {
+        mobileDrawerCloseRef.current?.focus();
+      });
+      function handleDrawerEsc(e: KeyboardEvent) {
+        if (e.key === 'Escape') {
+          setMobileMenuOpen(false);
+        }
+      }
+      document.addEventListener('keydown', handleDrawerEsc);
+      return () => {
+        window.cancelAnimationFrame(frame);
+        document.removeEventListener('keydown', handleDrawerEsc);
+      };
+    } else if (wasMobileMenuOpenRef.current) {
+      wasMobileMenuOpenRef.current = false;
+      mobileDrawerTriggerRef.current?.focus();
+    }
+  }, [mobileMenuOpen]);
 
   // Combinable Student Database & Receipts State
   const [students, setStudents] = useState<StudentRecord[]>([]);
@@ -627,6 +657,7 @@ export function PortalView({
               }}
               type="button"
               disabled={isLocked}
+              aria-current={isActive ? 'page' : undefined}
               title={collapsed ? tab.label : undefined}
               onClick={() => selectTab(tab.id)}
               className={`group relative w-full flex items-center rounded-xl text-[13px] transition-colors text-left ${
@@ -864,10 +895,12 @@ export function PortalView({
                     <span className="hidden min-[400px]:inline">Apps</span>
                   </button>
                   <button
+                    ref={mobileDrawerTriggerRef}
                     type="button"
                     onClick={() => setMobileMenuOpen(true)}
                     aria-label="Open dashboard navigation menu"
                     aria-expanded={mobileMenuOpen}
+                    aria-controls="portal-mobile-drawer"
                     className={`min-w-[44px] min-h-[44px] h-11 w-11 inline-flex items-center justify-center rounded-xl cursor-pointer shrink-0 ${PORTAL_ROLE.chromeBtn}`}
                   >
                     <Menu className="w-4 h-4" />
@@ -936,10 +969,12 @@ export function PortalView({
               {/* Notifications Popover */}
               <div ref={notificationsRef} className="relative">
                 <button
+                  ref={notificationsButtonRef}
                   type="button"
                   onClick={() => setNotificationsOpen((v) => !v)}
                   aria-label="Toggle targeted circulars"
                   aria-expanded={notificationsOpen}
+                  aria-controls="portal-notifications-popover"
                   className={`relative min-w-[44px] min-h-[44px] w-11 h-11 sm:min-w-0 sm:min-h-0 sm:h-9 sm:w-9 inline-flex items-center justify-center rounded-xl active:scale-95 transition-transform cursor-pointer shrink-0 ${PORTAL_ROLE.chromeBtn}`}
                 >
                   <Bell className="w-4 h-4" />
@@ -951,7 +986,12 @@ export function PortalView({
                 </button>
 
                 {notificationsOpen && (
-                  <div className="absolute right-0 mt-2 w-80 max-w-[calc(100vw-2rem)] rounded-2xl nav-frosted-glass-strong border border-[var(--app-glass-border)] shadow-xl z-40 overflow-hidden">
+                  <div
+                    id="portal-notifications-popover"
+                    role="dialog"
+                    aria-label="Targeted circulars"
+                    className="absolute right-0 mt-2 w-80 max-w-[calc(100vw-2rem)] rounded-2xl nav-frosted-glass-strong border border-[var(--app-glass-border)] shadow-xl z-40 overflow-hidden"
+                  >
                     <div className={`px-4 py-3 border-b ${PORTAL_ROLE.dividerSubtle} flex items-center justify-between`}>
                       <p className={`text-xs font-bold ${PORTAL_ROLE.heading}`}>
                         Targeted Circulars
@@ -986,6 +1026,19 @@ export function PortalView({
                         ))}
                       </div>
                     )}
+                    <div className={`px-3 py-2 border-t ${PORTAL_ROLE.dividerSubtle}`}>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setNotificationsOpen(false);
+                          navigateTo('/notices');
+                        }}
+                        className="w-full min-h-[36px] inline-flex items-center justify-between px-2 rounded-lg text-xs font-semibold text-[var(--app-accent-text)] hover:bg-[var(--color-surface-subtle)] transition-colors cursor-pointer"
+                      >
+                        <span>All University Notices</span>
+                        <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+                      </button>
+                    </div>
                   </div>
                 )}
               </div>
@@ -1106,6 +1159,9 @@ export function PortalView({
                 className={`fixed inset-0 ${PORTAL_ROLE.modalBackdrop}`}
               />
               <motion.aside
+                id="portal-mobile-drawer"
+                role="dialog"
+                aria-modal="true"
                 initial={{ x: -292 }}
                 animate={{ x: 0 }}
                 exit={{ x: -292 }}
@@ -1128,6 +1184,7 @@ export function PortalView({
                     </div>
                   </div>
                   <button
+                    ref={mobileDrawerCloseRef}
                     type="button"
                     onClick={() => setMobileMenuOpen(false)}
                     aria-label="Close dashboard menu"

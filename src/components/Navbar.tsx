@@ -579,6 +579,9 @@ export function Navbar({
   const [mobileExpanded, setMobileExpanded] = useState<string | null>(null);
   const navRef = useRef<HTMLElement>(null);
   const drawerRef = useRef<HTMLElement>(null);
+  const mobileMenuTriggerRef = useRef<HTMLButtonElement>(null);
+  const mobileDrawerCloseRef = useRef<HTMLButtonElement>(null);
+  const wasMobileMenuOpenRef = useRef(false);
 
   const groupedDepartments = useMemo(() => {
     const groups: Array<{ faculty: string; items: DepartmentRecord[] }> = [];
@@ -612,12 +615,21 @@ export function Navbar({
   }, [pathname, route]);
 
   useEffect(() => {
-    if (!mobileMenuOpen) return;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    return () => {
-      document.body.style.overflow = previousOverflow;
-    };
+    if (mobileMenuOpen) {
+      wasMobileMenuOpenRef.current = true;
+      const previousOverflow = document.body.style.overflow;
+      document.body.style.overflow = 'hidden';
+      const raf = window.requestAnimationFrame(() => {
+        mobileDrawerCloseRef.current?.focus();
+      });
+      return () => {
+        window.cancelAnimationFrame(raf);
+        document.body.style.overflow = previousOverflow;
+      };
+    } else if (wasMobileMenuOpenRef.current) {
+      wasMobileMenuOpenRef.current = false;
+      mobileMenuTriggerRef.current?.focus();
+    }
   }, [mobileMenuOpen]);
 
   useEffect(() => {
@@ -817,6 +829,7 @@ export function Navbar({
 
                 {/* Mobile Menu Trigger */}
                 <button
+                  ref={mobileMenuTriggerRef}
                   type="button"
                   onClick={openOrToggleMobileDrawer}
                   aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
@@ -853,6 +866,7 @@ export function Navbar({
                 >
                   <Link
                     href="/"
+                    aria-current={route === '/' ? 'page' : undefined}
                     aria-haspopup="true"
                     aria-expanded={hoveredGroup === 'home'}
                     onClick={() => setHoveredGroup(null)}
@@ -950,6 +964,7 @@ export function Navbar({
                 >
                   <Link
                     href="/governance"
+                    aria-current={route.startsWith('/governance') ? 'page' : undefined}
                     aria-haspopup="true"
                     aria-expanded={hoveredGroup === 'governance'}
                     onClick={() => setHoveredGroup(null)}
@@ -1056,6 +1071,7 @@ export function Navbar({
                 >
                   <Link
                     href="/about"
+                    aria-current={route.startsWith('/about') ? 'page' : undefined}
                     aria-haspopup="true"
                     aria-expanded={hoveredGroup === 'about'}
                     onClick={() => setHoveredGroup(null)}
@@ -1161,6 +1177,7 @@ export function Navbar({
                 >
                   <Link
                     href="/administration"
+                    aria-current={route.startsWith('/administration') ? 'page' : undefined}
                     aria-haspopup="true"
                     aria-expanded={hoveredGroup === 'administration'}
                     onClick={() => setHoveredGroup(null)}
@@ -1310,6 +1327,7 @@ export function Navbar({
                 >
                   <Link
                     href="/academics"
+                    aria-current={route.startsWith('/academics') ? 'page' : undefined}
                     aria-haspopup="true"
                     aria-expanded={hoveredGroup === 'academic'}
                     onClick={() => setHoveredGroup(null)}
@@ -1438,6 +1456,7 @@ export function Navbar({
                 >
                   <Link
                     href="/facilities"
+                    aria-current={route.startsWith('/facilities') ? 'page' : undefined}
                     aria-haspopup="true"
                     aria-expanded={hoveredGroup === 'facilities'}
                     onClick={() => setHoveredGroup(null)}
@@ -1543,6 +1562,7 @@ export function Navbar({
                 >
                   <Link
                     href="/notices"
+                    aria-current={route.startsWith('/notices') ? 'page' : undefined}
                     aria-haspopup="true"
                     aria-expanded={hoveredGroup === 'notices'}
                     onClick={() => setHoveredGroup(null)}
@@ -1651,6 +1671,7 @@ export function Navbar({
                 >
                   <Link
                     href="/admissions"
+                    aria-current={route.startsWith('/admissions') ? 'page' : undefined}
                     aria-haspopup="true"
                     aria-expanded={hoveredGroup === 'admission'}
                     onClick={() => setHoveredGroup(null)}
@@ -1746,6 +1767,7 @@ export function Navbar({
                 {/* Verify */}
                 <Link
                   href="/verify"
+                  aria-current={route === '/verify' ? 'page' : undefined}
                   onClick={() => setHoveredGroup(null)}
                   className={`h-10 inline-flex items-center border-y-2 border-t-transparent transition-colors whitespace-nowrap shrink-0 ${
                     route === '/verify'
@@ -2007,6 +2029,7 @@ export function Navbar({
                   </div>
                 </Link>
                 <button
+                  ref={mobileDrawerCloseRef}
                   type="button"
                   onClick={() => setMobileMenuOpen(false)}
                   aria-label="Close navigation drawer"

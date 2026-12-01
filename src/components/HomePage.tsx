@@ -10,6 +10,8 @@ import {
   ChevronLeft,
   ChevronRight,
   Maximize2,
+  Pause,
+  Play,
   PlayCircle,
   RefreshCw,
   ShieldCheck,
@@ -110,6 +112,7 @@ export function HomePage({
 
   const [activeSlideIdx, setActiveSlideIdx] = useState(0);
   const [bannerPaused, setBannerPaused] = useState(false);
+  const [bannerUserPaused, setBannerUserPaused] = useState(false);
   const [fullViewSlide, setFullViewSlide] = useState<BannerSlideRecord | null>(null);
 
   const bannerStageRef = useRef<HTMLDivElement>(null);
@@ -122,13 +125,13 @@ export function HomePage({
   }, [slides.length]);
 
   useEffect(() => {
-    if (slides.length <= 1 || bannerPaused || fullViewSlide) return;
+    if (slides.length <= 1 || bannerPaused || bannerUserPaused || fullViewSlide) return;
     if (prefersReducedMotion()) return;
     const timer = window.setInterval(() => {
       setActiveSlideIdx((prev) => (prev + 1) % slides.length);
     }, 5500);
     return () => window.clearInterval(timer);
-  }, [slides.length, bannerPaused, fullViewSlide]);
+  }, [slides.length, bannerPaused, bannerUserPaused, fullViewSlide]);
 
   // GSAP subtle zoom-settle on banner slide transition
   useEffect(() => {
@@ -267,6 +270,19 @@ export function HomePage({
           onBlurCapture={() => setBannerPaused(false)}
         >
           <div
+            role="region"
+            aria-roledescription="carousel"
+            aria-label="University campus highlights"
+            onKeyDown={(e) => {
+              if (slides.length <= 1) return;
+              if (e.key === 'ArrowRight') {
+                e.preventDefault();
+                setActiveSlideIdx((prev) => (prev + 1) % slides.length);
+              } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                setActiveSlideIdx((prev) => (prev - 1 + slides.length) % slides.length);
+              }
+            }}
             onTouchStart={(e) => {
               if (e.touches.length === 1) {
                 bannerSwipeRef.current = {
@@ -372,6 +388,20 @@ export function HomePage({
                           {String(activeSlideIdx + 1).padStart(2, '0')} /{' '}
                           {String(slides.length).padStart(2, '0')}
                         </span>
+                        <button
+                          type="button"
+                          onClick={() => setBannerUserPaused((p) => !p)}
+                          aria-pressed={bannerUserPaused}
+                          aria-label={bannerUserPaused ? 'Resume campus banner slideshow' : 'Pause campus banner slideshow'}
+                          title={bannerUserPaused ? 'Resume slideshow' : 'Pause slideshow'}
+                          className="w-8 h-8 min-w-[32px] min-h-[32px] sm:w-7 sm:h-7 inline-flex items-center justify-center rounded-md bg-white/10 hover:bg-white/20 border border-white/20 text-white transition-colors cursor-pointer shrink-0"
+                        >
+                          {bannerUserPaused ? (
+                            <Play className="w-3 h-3" />
+                          ) : (
+                            <Pause className="w-3 h-3" />
+                          )}
+                        </button>
                       </div>
                     )}
                   </div>
@@ -648,7 +678,7 @@ export function HomePage({
                     </header>
 
                     {vcBodyParagraphs.length > 0 ? (
-                      <div className="space-y-4 flow-root prose-justify text-fluid-body text-[var(--app-text-secondary)] leading-[1.8]">
+                      <div className="space-y-4 flow-root prose-justify pust-prose-measure text-fluid-body text-[var(--app-text-secondary)] leading-[1.8]">
                         {vcBodyParagraphs.map((paragraph, idx) => (
                           <p
                             key={idx}

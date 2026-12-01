@@ -653,21 +653,31 @@ export function PortalOverviewPanel({
 
             <div className="flex flex-wrap items-center gap-2.5 max-w-full">
               <div
+                role="tablist"
+                aria-label="Recent notices and records"
                 className={`inline-flex flex-wrap max-w-full items-center p-0.5 rounded-lg ${PORTAL_ROLE.tabBar}`}
               >
                 <button
+                  id="overview-tab-notices"
                   type="button"
+                  role="tab"
+                  aria-selected={rightPanelTab === 'notices'}
+                  aria-controls="overview-panel-feed"
                   onClick={() => setRightPanelTab('notices')}
-                  className={`min-h-[44px] sm:min-h-0 sm:h-7 px-3 sm:px-2.5 rounded-md text-xs sm:text-[11px] font-semibold cursor-pointer whitespace-nowrap ${
+                  className={`min-h-[44px] sm:min-h-0 sm:h-7 px-3 sm:px-2.5 rounded-md text-xs sm:text-[11px] font-semibold tabular-nums cursor-pointer whitespace-nowrap ${
                     rightPanelTab === 'notices' ? PORTAL_ROLE.tabActive : PORTAL_ROLE.tab
                   }`}
                 >
                   Notices ({targetedNotifications.length})
                 </button>
                 <button
+                  id="overview-tab-records"
                   type="button"
+                  role="tab"
+                  aria-selected={rightPanelTab === 'records'}
+                  aria-controls="overview-panel-feed"
                   onClick={() => setRightPanelTab('records')}
-                  className={`min-h-[44px] sm:min-h-0 sm:h-7 px-3 sm:px-2.5 rounded-md text-xs sm:text-[11px] font-semibold cursor-pointer whitespace-nowrap ${
+                  className={`min-h-[44px] sm:min-h-0 sm:h-7 px-3 sm:px-2.5 rounded-md text-xs sm:text-[11px] font-semibold tabular-nums cursor-pointer whitespace-nowrap ${
                     rightPanelTab === 'records' ? PORTAL_ROLE.tabActive : PORTAL_ROLE.tab
                   }`}
                 >
@@ -686,7 +696,14 @@ export function PortalOverviewPanel({
             </div>
           </div>
 
-          <div className="flex-1">
+          <div
+            id="overview-panel-feed"
+            role="tabpanel"
+            aria-labelledby={
+              rightPanelTab === 'notices' ? 'overview-tab-notices' : 'overview-tab-records'
+            }
+            className="flex-1"
+          >
             {rightPanelTab === 'notices' ? (
               targetedNotifications.length === 0 ? (
                 <div className="py-10 text-center">

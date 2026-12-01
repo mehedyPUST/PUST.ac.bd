@@ -261,7 +261,7 @@ export function Footer({ onNavigate }: FooterProps) {
           </div>
 
           {/* Quick Links & About */}
-          <div className="lg:col-span-2 space-y-2 text-sm">
+          <nav aria-label="Quick links" className="lg:col-span-2 space-y-2 text-sm">
             <p className="text-xs font-semibold uppercase tracking-widest text-amber-300 mb-2">
               Quick Links
             </p>
@@ -278,10 +278,10 @@ export function Footer({ onNavigate }: FooterProps) {
                 </li>
               ))}
             </ul>
-          </div>
+          </nav>
 
           {/* Administration & Governance */}
-          <div className="lg:col-span-2 space-y-2 text-sm">
+          <nav aria-label="Governance and administration" className="lg:col-span-2 space-y-2 text-sm">
             <p className="text-xs font-semibold uppercase tracking-widest text-amber-300 mb-2">
               Governance &amp; Admin
             </p>
@@ -298,10 +298,10 @@ export function Footer({ onNavigate }: FooterProps) {
                 </li>
               ))}
             </ul>
-          </div>
+          </nav>
 
           {/* Academic & Student Services */}
-          <div className="lg:col-span-2 space-y-2 text-sm">
+          <nav aria-label="Digital campus services" className="lg:col-span-2 space-y-2 text-sm">
             <p className="text-xs font-semibold uppercase tracking-widest text-amber-300 mb-2">
               Digital Services
             </p>
@@ -318,7 +318,7 @@ export function Footer({ onNavigate }: FooterProps) {
                 </li>
               ))}
             </ul>
-          </div>
+          </nav>
 
           {/* Contact Information */}
           <div className="lg:col-span-2 space-y-2 text-xs text-slate-200">

@@ -993,6 +993,12 @@ export function PustShell({
                 : ''
             }`}
           >
+            <a
+              href="#main-content"
+              className="pust-skip-link print:hidden"
+            >
+              Skip to main content
+            </a>
             <AnimatePresence>
               {isNavigating && (
                 <motion.div
@@ -1049,9 +1055,15 @@ export function PustShell({
             <div className="flex-1 flex flex-col">
               {!((pathname === '/dashboard' || pathname === '/portal') && Boolean(user)) &&
                 (!parsedDepartmentRoute || parsedDepartmentRoute.isPersonPage) && <Breadcrumb />}
-              <PageReveal routeKey={getRouteSectionKey(pathname)}>
-                {children}
-              </PageReveal>
+              <div
+                id="main-content"
+                tabIndex={-1}
+                className="flex-1 flex flex-col focus:outline-none"
+              >
+                <PageReveal routeKey={getRouteSectionKey(pathname)}>
+                  {children}
+                </PageReveal>
+              </div>
             </div>
             {pathname !== '/dashboard' &&
               !pathname.startsWith('/dashboard/') &&

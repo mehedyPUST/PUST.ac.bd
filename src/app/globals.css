@@ -525,6 +525,17 @@ html[data-theme="dark"] {
     font-size: 16px;
     overflow-x: clip;
     scrollbar-gutter: stable;
+    scroll-padding-top: 4.5rem;
+  }
+
+  @media (min-width: 1024px) {
+    html {
+      scroll-padding-top: 7.5rem;
+    }
+  }
+
+  table {
+    font-variant-numeric: tabular-nums;
   }
 
   body {
@@ -934,59 +945,29 @@ html[data-theme="dark"] .grad-surface-slate {
   background: linear-gradient(180deg, var(--app-btn-sec-hover-from) 0%, var(--app-btn-sec-hover-to) 100%);
 }
 
-/* Accent chips / badges */
-.accent-chip {
+.pust-skip-link {
+  position: fixed;
+  top: -4rem;
+  left: 1rem;
+  z-index: 90;
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  border-radius: 6px;
-  padding: 0.2rem 0.6rem;
-  font-size: 0.7rem;
+  min-height: 44px;
+  padding: 0.625rem 1rem;
+  border-radius: 0.75rem;
+  background-color: var(--app-accent);
+  color: var(--app-accent-ink);
+  font-size: 0.8125rem;
   font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  border: 2px solid var(--app-surface);
+  box-shadow: var(--app-shadow-lg);
+  transition: top 140ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.accent-chip-primary {
-  background: var(--app-chip-primary-bg);
-  color: var(--app-chip-primary-fg);
-  border: 1px solid var(--app-chip-primary-border);
-}
-
-.accent-chip-emerald {
-  background: var(--app-chip-emerald-bg);
-  color: var(--app-chip-emerald-fg);
-  border: 1px solid var(--app-chip-emerald-border);
-}
-
-.accent-chip-violet {
-  background: var(--app-chip-violet-bg);
-  color: var(--app-chip-violet-fg);
-  border: 1px solid var(--app-chip-violet-border);
-}
-
-.accent-chip-red {
-  background: var(--app-chip-red-bg);
-  color: var(--app-chip-red-fg);
-  border: 1px solid var(--app-chip-red-border);
-}
-
-.accent-chip-gold {
-  background: var(--app-chip-gold-bg);
-  color: var(--app-chip-gold-fg);
-  border: 1px solid var(--app-chip-gold-border);
-}
-
-.accent-chip-cerulean {
-  background: var(--app-chip-cerulean-bg);
-  color: var(--app-chip-cerulean-fg);
-  border: 1px solid var(--app-chip-cerulean-border);
-}
-
-.accent-chip-teal {
-  background: var(--app-chip-teal-bg);
-  color: var(--app-chip-teal-fg);
-  border: 1px solid var(--app-chip-teal-border);
+.pust-skip-link:focus-visible {
+  top: 0.75rem;
+  outline: 2px solid var(--app-focus);
+  outline-offset: 2px;
 }
 
 .prose-justify {
@@ -1092,6 +1073,9 @@ html[data-theme="dark"] .grad-surface-slate {
 }
 
 @media print {
+  @page {
+    margin: 14mm;
+  }
   body {
     background: #ffffff !important;
     background-image: none !important;
@@ -1101,6 +1085,7 @@ html[data-theme="dark"] .grad-surface-slate {
   footer,
   aside,
   nav,
+  .pust-skip-link,
   .print\:hidden {
     display: none !important;
   }
@@ -1108,6 +1093,8 @@ html[data-theme="dark"] .grad-surface-slate {
     box-shadow: none !important;
     max-width: 100% !important;
     margin: 0 !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 }
 

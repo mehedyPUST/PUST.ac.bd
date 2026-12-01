@@ -37,10 +37,40 @@ export const viewport: Viewport = {
   viewportFit: 'cover',
 };
 
+const APP_ORIGIN = (() => {
+  const candidate =
+    process.env.APP_URL ||
+    process.env.NEXT_PUBLIC_APP_URL ||
+    'https://pust.ac.bd';
+  try {
+    return new URL(candidate);
+  } catch {
+    return new URL('https://pust.ac.bd');
+  }
+})();
+
 export const metadata: Metadata = {
+  metadataBase: APP_ORIGIN,
   title: 'Pabna University of Science and Technology (PUST)',
   description:
     'Modern academic and institutional portal for Pabna University of Science and Technology (PUST), Rajapur, Pabna, featuring 5 faculties, 21 departments, notices, research showcase, admissions, and JWT cookie-based portal.',
+  keywords: [
+    'Pabna University of Science and Technology',
+    'PUST',
+    'PUST Bangladesh',
+    'Rajapur Pabna University',
+    'Public University Bangladesh',
+    'PUST Admissions',
+    'PUST Digital Campus',
+    'Engineering University Bangladesh',
+  ],
+  alternates: {
+    canonical: '/',
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
   manifest: '/manifest.webmanifest',
   appleWebApp: {
     capable: true,
@@ -50,11 +80,32 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Pabna University of Science and Technology (PUST)',
     description:
-      'Modern academic and institutional portal for Pabna University of Science and Technology (PUST), Rajapur, Pabna.',
+      'Official academic portal and digital campus for Pabna University of Science and Technology (PUST), Rajapur, Pabna, featuring 5 faculties, 21 departments, notices, research, and document verification.',
+    url: '/',
+    siteName: 'Pabna University of Science and Technology',
+    locale: 'en_US',
     type: 'website',
+    images: [
+      {
+        url: '/src/assets/images/pust_campus_hero_1795431408503.jpg',
+        width: 1200,
+        height: 675,
+        alt: 'Pabna University of Science and Technology Rajapur Campus',
+      },
+      {
+        url: '/assets/pust-logo.png',
+        width: 512,
+        height: 512,
+        alt: 'PUST Official University Crest',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
+    title: 'Pabna University of Science and Technology (PUST)',
+    description:
+      'Official academic portal, digital campus services, research output, and notices for PUST, Rajapur, Pabna.',
+    images: ['/src/assets/images/pust_campus_hero_1795431408503.jpg'],
   },
   icons: {
     icon: [
@@ -127,6 +178,30 @@ async function loadInitialPublicData(): Promise<PustInitialData | undefined> {
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
   const initialData = await loadInitialPublicData();
+  const profile = initialData?.profile;
+  const primaryContact = profile?.footerConfig?.contacts?.[0];
+  const organizationJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'CollegeOrUniversity',
+    name: 'Pabna University of Science and Technology',
+    alternateName: 'PUST',
+    url: APP_ORIGIN.toString(),
+    logo: `${APP_ORIGIN.origin}/assets/pust-logo.png`,
+    image: `${APP_ORIGIN.origin}/src/assets/images/pust_campus_hero_1795431408503.jpg`,
+    foundingDate: '2001-07-15',
+    description:
+      profile?.heroSubtitle ||
+      'Public science and technology university in Rajapur, Pabna, Bangladesh, offering undergraduate and postgraduate education across 5 faculties and 21 departments.',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'Rajapur Campus, Dhaka–Pabna Highway',
+      addressLocality: 'Pabna',
+      postalCode: '6600',
+      addressCountry: 'BD',
+    },
+    ...(primaryContact?.email ? { email: primaryContact.email } : {}),
+    ...(primaryContact?.phone ? { telephone: primaryContact.phone } : {}),
+  };
 
   return (
     <html
@@ -139,6 +214,12 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         <script
           dangerouslySetInnerHTML={{
             __html: `try{var t=localStorage.getItem('pust-theme');if(t!=='basic'&&t!=='standard'&&t!=='dark')t='standard';var d=document.documentElement;d.dataset.theme=t;d.classList.toggle('dark',t==='dark');d.style.colorScheme=t==='dark'?'dark':'light';}catch(e){}`,
+          }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(organizationJsonLd).replace(/</g, '\\u003c'),
           }}
         />
       </head>

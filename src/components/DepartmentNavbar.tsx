@@ -66,6 +66,7 @@ export function DepartmentNavbar({
   const isAdmin = user?.role === 'admin';
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
+  const mobileMenuTriggerRef = useRef<HTMLButtonElement>(null);
 
   const activeItemLabel =
     DEPARTMENT_NAV_ITEMS.find((item) => item.id === activeTab)?.label || 'Overview';
@@ -82,7 +83,10 @@ export function DepartmentNavbar({
       }
     }
     function handleEsc(e: KeyboardEvent) {
-      if (e.key === 'Escape') setMobileMenuOpen(false);
+      if (e.key === 'Escape') {
+        setMobileMenuOpen(false);
+        mobileMenuTriggerRef.current?.focus();
+      }
     }
     document.addEventListener('mousedown', handleOutside);
     document.addEventListener('touchstart', handleOutside, { passive: true });
@@ -252,6 +256,7 @@ export function DepartmentNavbar({
           {/* Mobile Section Selector Bar (< md) — Zero Horizontal Scrolling */}
           <div className="md:hidden w-full min-h-[44px] flex items-center justify-between gap-2">
             <button
+              ref={mobileMenuTriggerRef}
               type="button"
               onClick={() => setMobileMenuOpen((v) => !v)}
               aria-expanded={mobileMenuOpen}

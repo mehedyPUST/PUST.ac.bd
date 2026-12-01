@@ -134,6 +134,7 @@ export function GlobalSearchBar({
 
   const containerRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const itemRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const listboxId = `pust-global-search-list-${variant}`;
 
   useEffect(() => {
@@ -571,6 +572,12 @@ export function GlobalSearchBar({
     } else if (e.key === 'ArrowUp') {
       e.preventDefault();
       setActiveIndex((prev) => (prev - 1 + flatResults.length) % flatResults.length);
+    } else if (e.key === 'Home') {
+      e.preventDefault();
+      setActiveIndex(0);
+    } else if (e.key === 'End') {
+      e.preventDefault();
+      setActiveIndex(flatResults.length - 1);
     } else if (e.key === 'Enter') {
       e.preventDefault();
       const chosen = flatResults[activeIndex] || flatResults[0];
@@ -585,6 +592,12 @@ export function GlobalSearchBar({
   }
 
   const activeItem = flatResults[activeIndex];
+
+  useEffect(() => {
+    if (!open || !activeItem) return;
+    const activeEl = itemRefs.current[activeItem.id];
+    activeEl?.scrollIntoView({ block: 'nearest' });
+  }, [open, activeItem]);
 
   return (
     <div
@@ -674,6 +687,11 @@ export function GlobalSearchBar({
                 : 'left-0 right-0 w-full'
             }`}
           >
+            <div className="sr-only" aria-live="polite">
+              {flatResults.length === 0
+                ? 'No matching results found.'
+                : `${flatResults.length} result${flatResults.length === 1 ? '' : 's'} available.`}
+            </div>
             <div className="px-3.5 py-2 border-b border-[var(--app-border)] bg-[var(--app-surface-2)] flex items-center justify-between gap-2">
               <span className="font-mono text-[10px] uppercase tracking-widest text-[var(--app-accent-text)] font-semibold">
                 {query.trim() ? `Matches for "${query.trim()}"` : 'Quick Academic & Campus Access'}
@@ -757,6 +775,9 @@ export function GlobalSearchBar({
                       return (
                         <button
                           key={entry.id}
+                          ref={(el) => {
+                            itemRefs.current[entry.id] = el;
+                          }}
                           id={`${listboxId}-${entry.id}`}
                           type="button"
                           role="option"
