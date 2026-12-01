@@ -305,12 +305,12 @@ export function StudentDashboardSection({
           </div>
         )}
 
-        {/* 4-Column Summary Strip */}
+        {/* 4-Column Summary Strip (2x2 Bento Grid on Mobile) */}
         {isStudent ? (
           <div
-            className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x ${PORTAL_ROLE.dividerSubtle} rounded-lg ${PORTAL_ROLE.cardSubtle} overflow-hidden`}
+            className={`grid grid-cols-1 min-[360px]:grid-cols-2 lg:grid-cols-4 gap-px bg-[var(--color-border-default)] rounded-lg border border-[var(--color-border-default)] overflow-hidden`}
           >
-            <div className="p-4 space-y-1">
+            <div className="bg-[var(--color-surface-subtle)] p-3 sm:p-4 space-y-1">
               <p className={`font-mono text-[11px] uppercase tracking-wider ${PORTAL_ROLE.secondary}`}>
                 Cumulative CGPA
               </p>
@@ -328,7 +328,7 @@ export function StudentDashboardSection({
               </p>
             </div>
 
-            <div className="p-4 space-y-1">
+            <div className="bg-[var(--color-surface-subtle)] p-3 sm:p-4 space-y-1">
               <p className={`font-mono text-[11px] uppercase tracking-wider ${PORTAL_ROLE.secondary}`}>
                 Weekly Schedule
               </p>
@@ -341,11 +341,11 @@ export function StudentDashboardSection({
               </p>
             </div>
 
-            <div className="p-4 space-y-1">
+            <div className="bg-[var(--color-surface-subtle)] p-3 sm:p-4 space-y-1">
               <p className={`font-mono text-[11px] uppercase tracking-wider ${PORTAL_ROLE.secondary}`}>
                 Fee Balance Due
               </p>
-              <p className={`font-serif text-2xl font-medium ${PORTAL_ROLE.heading} tabular-nums`}>
+              <p className={`font-serif text-xl sm:text-2xl font-medium ${PORTAL_ROLE.heading} tabular-nums`}>
                 BDT {feeSummary.totalOutstandingBdt.toLocaleString('en-US')}
               </p>
               <p className="text-[11px] flex items-center gap-1.5 font-medium">
@@ -365,11 +365,11 @@ export function StudentDashboardSection({
               </p>
             </div>
 
-            <div className="p-4 space-y-1">
+            <div className="bg-[var(--color-surface-subtle)] p-3 sm:p-4 space-y-1">
               <p className={`font-mono text-[11px] uppercase tracking-wider ${PORTAL_ROLE.secondary}`}>
                 Settled Fees
               </p>
-              <p className={`font-serif text-2xl font-medium ${PORTAL_ROLE.heading} tabular-nums`}>
+              <p className={`font-serif text-xl sm:text-2xl font-medium ${PORTAL_ROLE.heading} tabular-nums`}>
                 BDT {feeSummary.totalSettledBdt.toLocaleString('en-US')}
               </p>
               <p className={`font-mono text-[11px] ${PORTAL_ROLE.secondary} tabular-nums`}>
@@ -380,9 +380,9 @@ export function StudentDashboardSection({
           </div>
         ) : (
           <div
-            className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x ${PORTAL_ROLE.dividerSubtle} rounded-lg ${PORTAL_ROLE.cardSubtle} overflow-hidden`}
+            className="grid grid-cols-1 min-[360px]:grid-cols-2 lg:grid-cols-4 gap-px bg-[var(--color-border-default)] rounded-lg border border-[var(--color-border-default)] overflow-hidden"
           >
-            <div className="p-4 space-y-1">
+            <div className="bg-[var(--color-surface-subtle)] p-3 sm:p-4 space-y-1">
               <p className={`font-mono text-[11px] uppercase tracking-wider ${PORTAL_ROLE.secondary}`}>
                 Grading Standard
               </p>
@@ -394,21 +394,21 @@ export function StudentDashboardSection({
               </p>
             </div>
 
-            <div className="p-4 space-y-1">
+            <div className="bg-[var(--color-surface-subtle)] p-3 sm:p-4 space-y-1">
               <p className={`font-mono text-[11px] uppercase tracking-wider ${PORTAL_ROLE.secondary}`}>
                 Academic Week
               </p>
-              <p className={`font-serif text-2xl font-medium ${PORTAL_ROLE.heading}`}>Sun – Thu</p>
+              <p className={`font-serif text-xl sm:text-2xl font-medium ${PORTAL_ROLE.heading}`}>Sun – Thu</p>
               <p className={`font-mono text-[11px] ${PORTAL_ROLE.secondary} tabular-nums`}>
                 09:00 – 17:00 · {departments.length} departments
               </p>
             </div>
 
-            <div className="p-4 space-y-1">
+            <div className="bg-[var(--color-surface-subtle)] p-3 sm:p-4 space-y-1">
               <p className={`font-mono text-[11px] uppercase tracking-wider ${PORTAL_ROLE.secondary}`}>
                 Exam &amp; Cert Fees
               </p>
-              <p className={`font-serif text-2xl font-medium ${PORTAL_ROLE.heading} tabular-nums`}>
+              <p className={`font-serif text-xl sm:text-2xl font-medium ${PORTAL_ROLE.heading} tabular-nums`}>
                 BDT {defaultExamFeeBdt} / {certificateFeeBdt}
               </p>
               <p className={`text-[11px] ${PORTAL_ROLE.secondary}`}>
@@ -416,7 +416,7 @@ export function StudentDashboardSection({
               </p>
             </div>
 
-            <div className="p-4 space-y-1">
+            <div className="bg-[var(--color-surface-subtle)] p-3 sm:p-4 space-y-1">
               <p className={`font-mono text-[11px] uppercase tracking-wider ${PORTAL_ROLE.secondary}`}>
                 Personal Records
               </p>
@@ -1011,7 +1011,7 @@ export function StudentDashboardSection({
                     <button
                       type="button"
                       onClick={onFocusSignIn}
-                      className={`font-semibold ${PORTAL_ROLE.link} whitespace-nowrap shrink-0 cursor-pointer`}
+                      className={`min-h-[44px] sm:min-h-0 inline-flex items-center font-semibold ${PORTAL_ROLE.link} whitespace-nowrap shrink-0 cursor-pointer`}
                     >
                       Sign In Above →
                     </button>
@@ -1128,7 +1128,7 @@ export function StudentDashboardSection({
                         <button
                           type="button"
                           onClick={() => onSelectTab('exams')}
-                          className={`text-xs font-semibold ${PORTAL_ROLE.link} whitespace-nowrap shrink-0 cursor-pointer`}
+                          className={`min-h-[44px] sm:min-h-0 inline-flex items-center text-xs font-semibold ${PORTAL_ROLE.link} whitespace-nowrap shrink-0 cursor-pointer`}
                         >
                           Exam Registration →
                         </button>
@@ -1387,7 +1387,7 @@ export function StudentDashboardSection({
                     <button
                       type="button"
                       onClick={onFocusSignIn}
-                      className={`font-semibold ${PORTAL_ROLE.link} whitespace-nowrap shrink-0 cursor-pointer`}
+                      className={`min-h-[44px] sm:min-h-0 inline-flex items-center font-semibold ${PORTAL_ROLE.link} whitespace-nowrap shrink-0 cursor-pointer`}
                     >
                       Sign In Above →
                     </button>
@@ -1552,7 +1552,7 @@ export function StudentDashboardSection({
                 <button
                   type="button"
                   onClick={() => setDayFilter('ALL')}
-                  className={`font-semibold ${PORTAL_ROLE.link} whitespace-nowrap shrink-0 cursor-pointer`}
+                  className={`min-h-[44px] sm:min-h-0 inline-flex items-center font-semibold ${PORTAL_ROLE.link} whitespace-nowrap shrink-0 cursor-pointer`}
                 >
                   Show All Days
                 </button>

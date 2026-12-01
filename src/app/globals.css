@@ -559,15 +559,17 @@ html[data-theme="dark"] {
     color: var(--app-text);
   }
 
-  :where(
-    p:not(.truncate, .whitespace-nowrap, .font-mono),
-    dd:not(.truncate, .whitespace-nowrap, .font-mono),
-    blockquote,
-    li:not(nav li, header li, footer li, [role="menu"] li, [role="listbox"] li)
-  ) {
-    text-align: justify;
-    text-justify: inter-word;
-    hyphens: auto;
+  @media (min-width: 640px) {
+    :where(
+      p:not(.truncate, .whitespace-nowrap, .font-mono),
+      dd:not(.truncate, .whitespace-nowrap, .font-mono),
+      blockquote,
+      li:not(nav li, header li, footer li, [role="menu"] li, [role="listbox"] li)
+    ) {
+      text-align: justify;
+      text-justify: inter-word;
+      hyphens: auto;
+    }
   }
 
   :where(
@@ -988,9 +990,16 @@ html[data-theme="dark"] .grad-surface-slate {
 }
 
 .prose-justify {
-  text-align: justify;
-  text-justify: inter-word;
-  hyphens: auto;
+  text-align: left;
+  hyphens: manual;
+}
+
+@media (min-width: 640px) {
+  .prose-justify {
+    text-align: justify;
+    text-justify: inter-word;
+    hyphens: auto;
+  }
 }
 
 .no-scrollbar {

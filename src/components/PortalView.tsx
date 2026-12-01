@@ -834,10 +834,10 @@ export function PortalView({
         <div className="sticky top-0 z-30 min-w-0 border-b border-[var(--app-glass-border)] nav-frosted-glass lg:self-start lg:py-3 lg:border-0 lg:bg-transparent lg:shadow-none lg:[backdrop-filter:none] lg:[-webkit-backdrop-filter:none] lg:before:content-[''] lg:before:absolute lg:before:inset-x-0 lg:before:top-0 lg:before:h-10 lg:before:bg-[var(--app-bg)] lg:before:pointer-events-none">
           <header
             data-portal-grid="university-name"
-            className={`relative z-10 px-2.5 sm:px-5 min-h-[56px] lg:h-[60px] flex items-center justify-between gap-2 bg-transparent lg:rounded-2xl ${PORTAL_ROLE.bentoMain} lg:bg-[var(--color-surface-raised)]`}
+            className={`relative z-10 px-2.5 sm:px-5 min-h-[48px] h-12 lg:h-[60px] flex items-center justify-between gap-2 bg-transparent lg:rounded-2xl ${PORTAL_ROLE.bentoMain} lg:bg-[var(--color-surface-raised)]`}
           >
             {/* Left: Mobile Launcher / Back Trigger + Animated Breadcrumb */}
-            <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
+            <div className="flex items-center gap-2 sm:gap-2.5 min-w-0 flex-1">
               {mobileShowLauncher ? (
                 <div className="lg:hidden flex items-center gap-2 min-w-0">
                   <div className="w-8 h-8 rounded-xl bg-[var(--color-surface-subtle)] border border-[var(--color-border-default)]/80 flex items-center justify-center shrink-0">
@@ -853,15 +853,15 @@ export function PortalView({
                   </div>
                 </div>
               ) : (
-                <div className="lg:hidden flex items-center gap-1.5 min-w-0">
+                <div className="lg:hidden flex items-center gap-1.5 shrink-0">
                   <button
                     type="button"
                     onClick={returnToMobileLauncher}
-                    aria-label="Back to dashboard icons"
-                    className={`min-h-[44px] h-11 px-2.5 inline-flex items-center gap-1 rounded-xl text-xs font-semibold cursor-pointer shrink-0 active:scale-95 transition-transform ${PORTAL_ROLE.chromeBtn}`}
+                    aria-label="Back to dashboard apps"
+                    className={`min-w-[44px] min-h-[44px] h-11 w-11 min-[400px]:w-auto min-[400px]:px-2.5 inline-flex items-center justify-center gap-1 rounded-xl text-xs font-semibold cursor-pointer shrink-0 active:scale-95 transition-transform ${PORTAL_ROLE.chromeBtn}`}
                   >
                     <ChevronLeft className="w-4 h-4 shrink-0" />
-                    <span>Icons</span>
+                    <span className="hidden min-[400px]:inline">Apps</span>
                   </button>
                   <button
                     type="button"
@@ -1004,10 +1004,10 @@ export function PortalView({
                     type="button"
                     onClick={openCmsDirectory}
                     aria-label="Open CMS Directory"
-                    className={`min-w-[44px] min-h-[44px] h-11 w-11 sm:min-w-0 sm:min-h-0 sm:h-9 sm:w-auto sm:px-3 inline-flex items-center justify-center gap-1.5 rounded-xl text-xs font-semibold whitespace-nowrap shrink-0 active:scale-95 transition-transform cursor-pointer ${PORTAL_ROLE.chromeBtn}`}
+                    className={`hidden sm:inline-flex h-9 px-3 items-center justify-center gap-1.5 rounded-xl text-xs font-semibold whitespace-nowrap shrink-0 active:scale-95 transition-transform cursor-pointer ${PORTAL_ROLE.chromeBtn}`}
                   >
-                    <LayoutGrid className={`w-4 h-4 sm:w-3.5 sm:h-3.5 ${PORTAL_ROLE.iconHonor}`} />
-                    <span className="hidden sm:inline">CMS Directory</span>
+                    <LayoutGrid className={`w-3.5 h-3.5 ${PORTAL_ROLE.iconHonor}`} />
+                    <span>CMS Directory</span>
                   </button>
                 </>
               ) : (
@@ -1015,10 +1015,10 @@ export function PortalView({
                   type="button"
                   onClick={() => navigateTo('/verify')}
                   aria-label="Open Verify Registry"
-                  className={`min-w-[44px] min-h-[44px] h-11 w-11 sm:min-w-0 sm:min-h-0 sm:h-9 sm:w-auto sm:px-3 inline-flex items-center justify-center gap-1.5 rounded-xl text-xs font-semibold whitespace-nowrap shrink-0 active:scale-95 transition-transform cursor-pointer ${PORTAL_ROLE.chromeBtn}`}
+                  className={`hidden sm:inline-flex h-9 px-3 items-center justify-center gap-1.5 rounded-xl text-xs font-semibold whitespace-nowrap shrink-0 active:scale-95 transition-transform cursor-pointer ${PORTAL_ROLE.chromeBtn}`}
                 >
-                  <ShieldCheck className={`w-4 h-4 sm:w-3.5 sm:h-3.5 ${PORTAL_ROLE.iconMetric}`} />
-                  <span className="hidden sm:inline">Verify Registry</span>
+                  <ShieldCheck className={`w-3.5 h-3.5 ${PORTAL_ROLE.iconMetric}`} />
+                  <span>Verify Registry</span>
                 </button>
               )}
 
@@ -1111,9 +1111,9 @@ export function PortalView({
                 exit={{ x: -292 }}
                 transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
                 aria-label="Mobile dashboard navigation"
-                className="relative z-10 m-3 w-[280px] max-w-[calc(100vw-1.5rem)] rounded-2xl flex flex-col nav-frosted-glass-strong border border-[var(--app-glass-border)] shadow-2xl overflow-hidden"
+                className="relative z-10 m-3 w-[280px] max-w-[calc(100vw-1.5rem)] rounded-2xl flex flex-col nav-frosted-glass-strong border border-[var(--app-glass-border)] shadow-2xl overflow-hidden pb-[env(safe-area-inset-bottom)]"
               >
-                <div className="min-h-[56px] px-3.5 border-b border-[var(--color-border-default)] flex items-center justify-between gap-2 shrink-0">
+                <div className="min-h-[52px] px-3.5 border-b border-[var(--color-border-default)] flex items-center justify-between gap-2 shrink-0">
                   <div className="flex items-center gap-2.5 min-w-0">
                     <div className="w-8 h-8 rounded-xl bg-[var(--color-surface-subtle)] border border-[var(--color-border-default)]/80 flex items-center justify-center shrink-0">
                       <PustCrest size={21} />
@@ -1153,17 +1153,41 @@ export function PortalView({
                   )}
                 </nav>
 
-                <div className="px-3 pb-2.5 grid grid-cols-2 gap-2 shrink-0 sm:hidden">
+                <div className="px-3 pb-2.5 grid grid-cols-3 gap-2 shrink-0 sm:hidden">
                   <button
                     type="button"
                     onClick={() => {
                       setMobileMenuOpen(false);
                       onBackToSite();
                     }}
-                    className={`min-h-[44px] inline-flex items-center justify-center gap-1.5 px-2.5 rounded-xl text-xs font-semibold active:scale-95 transition-transform cursor-pointer ${PORTAL_ROLE.chromeBtn}`}
+                    className={`min-h-[44px] inline-flex items-center justify-center gap-1 px-2 rounded-xl text-[11px] font-semibold active:scale-95 transition-transform cursor-pointer ${PORTAL_ROLE.chromeBtn}`}
                   >
                     <Home className="w-3.5 h-3.5 shrink-0" />
-                    <span>Website</span>
+                    <span>Site</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      if (user.role === 'admin') {
+                        openCmsDirectory();
+                      } else {
+                        navigateTo('/verify');
+                      }
+                    }}
+                    className={`min-h-[44px] inline-flex items-center justify-center gap-1 px-2 rounded-xl text-[11px] font-semibold active:scale-95 transition-transform cursor-pointer ${PORTAL_ROLE.chromeBtn}`}
+                  >
+                    {user.role === 'admin' ? (
+                      <>
+                        <LayoutGrid className={`w-3.5 h-3.5 shrink-0 ${PORTAL_ROLE.iconHonor}`} />
+                        <span>CMS</span>
+                      </>
+                    ) : (
+                      <>
+                        <ShieldCheck className={`w-3.5 h-3.5 shrink-0 ${PORTAL_ROLE.iconMetric}`} />
+                        <span>Verify</span>
+                      </>
+                    )}
                   </button>
                   <button
                     type="button"
@@ -1172,12 +1196,12 @@ export function PortalView({
                       setMobileMenuOpen(false);
                       void handleRefreshWorkspace();
                     }}
-                    className={`min-h-[44px] inline-flex items-center justify-center gap-1.5 px-2.5 rounded-xl text-xs font-semibold active:scale-95 transition-transform cursor-pointer disabled:opacity-60 ${PORTAL_ROLE.chromeBtn}`}
+                    className={`min-h-[44px] inline-flex items-center justify-center gap-1 px-2 rounded-xl text-[11px] font-semibold active:scale-95 transition-transform cursor-pointer disabled:opacity-60 ${PORTAL_ROLE.chromeBtn}`}
                   >
                     <RefreshCw
                       className={`w-3.5 h-3.5 shrink-0 ${refreshingWorkspace ? 'animate-spin' : ''}`}
                     />
-                    <span>Refresh</span>
+                    <span>Sync</span>
                   </button>
                 </div>
 
@@ -1192,7 +1216,7 @@ export function PortalView({
           data-portal-grid="main-contents"
           className={`flex-1 min-h-0 min-w-0 flex flex-col lg:min-h-[calc(100dvh-96px)] ${PORTAL_ROLE.bentoMain}`}
         >
-          <div className="w-full flex-1 flex flex-col p-3 pb-[calc(5.25rem+env(safe-area-inset-bottom))] sm:p-5 sm:pb-[calc(5.25rem+env(safe-area-inset-bottom))] lg:p-6 space-y-3.5">
+          <div className="w-full flex-1 flex flex-col p-3 pb-[calc(4.5rem+env(safe-area-inset-bottom))] sm:p-5 sm:pb-[calc(4.5rem+env(safe-area-inset-bottom))] lg:p-6 space-y-3.5">
             {(logoutError || roleSwitchError) && (
               <div
                 role="alert"

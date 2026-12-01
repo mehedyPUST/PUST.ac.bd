@@ -122,25 +122,13 @@ export function NoticeBoardTable({
 
               {(notice.attachmentName || safeAttachmentUrl) && (
                 <div>
-                  {safeAttachmentUrl ? (
-                    <a
-                      href={safeAttachmentUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[var(--app-accent-text)] hover:underline break-all"
-                    >
-                      <Paperclip className="w-3 h-3 shrink-0" />
-                      <span>
-                        {notice.attachmentName ||
-                          `Attachment (${attachmentKind.toUpperCase()})`}
-                      </span>
-                    </a>
-                  ) : (
-                    <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[var(--app-text-faint)]">
-                      <Paperclip className="w-3 h-3 shrink-0" />
-                      <span>{notice.attachmentName}</span>
+                  <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[var(--app-text-faint)] break-words">
+                    <Paperclip className="w-3 h-3 shrink-0" />
+                    <span>
+                      {notice.attachmentName ||
+                        `Attachment (${attachmentKind.toUpperCase()})`}
                     </span>
-                  )}
+                  </span>
                 </div>
               )}
 
@@ -157,10 +145,10 @@ export function NoticeBoardTable({
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`Open attachment for ${notice.title}`}
-                      className="inline-flex items-center justify-center gap-1 px-3 min-h-[44px] rounded-xl border border-[var(--app-border-strong)] bg-[var(--app-surface)] text-xs font-medium text-[var(--app-text-secondary)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-accent-text)] active:scale-95 transition-all"
+                      className="inline-flex items-center justify-center gap-1.5 px-3 min-h-[44px] rounded-xl border border-[var(--app-border-strong)] bg-[var(--app-surface)] text-xs font-medium text-[var(--app-text-secondary)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-accent-text)] active:scale-95 transition-all whitespace-nowrap"
                     >
                       <FileDown className="w-3.5 h-3.5" />
-                      <span>File</span>
+                      <span>Open File</span>
                     </a>
                   )}
                 </div>

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useCallback, useRef } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 
 const FILTER_ITEM_SELECTOR = 'button:not([disabled]), a[href], [role="tab"]';
 
@@ -94,6 +94,47 @@ export function ScrollableFilterBar({
   scrollRef,
 }: ScrollableFilterBarProps) {
   const trackNodeRef = useRef<HTMLDivElement | null>(null);
+  const [scrollCues, setScrollCues] = useState<{ left: boolean; right: boolean }>({
+    left: false,
+    right: false,
+  });
+
+  const updateScrollCues = useCallback(() => {
+    const el = trackNodeRef.current;
+    if (!el) return;
+    const hasOverflow = el.scrollWidth > el.clientWidth + 4;
+    if (!hasOverflow) {
+      setScrollCues((prev) => (prev.left || prev.right ? { left: false, right: false } : prev));
+      return;
+    }
+    const left = el.scrollLeft > 4;
+    const right = el.scrollLeft + el.clientWidth < el.scrollWidth - 4;
+    setScrollCues((prev) =>
+      prev.left === left && prev.right === right ? prev : { left, right }
+    );
+  }, []);
+
+  useEffect(() => {
+    const el = trackNodeRef.current;
+    if (!el) return;
+    updateScrollCues();
+    const rafId = window.requestAnimationFrame(updateScrollCues);
+    el.addEventListener('scroll', updateScrollCues, { passive: true });
+    window.addEventListener('resize', updateScrollCues, { passive: true });
+
+    let ro: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== 'undefined') {
+      ro = new ResizeObserver(updateScrollCues);
+      ro.observe(el);
+    }
+
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      el.removeEventListener('scroll', updateScrollCues);
+      window.removeEventListener('resize', updateScrollCues);
+      ro?.disconnect();
+    };
+  }, [updateScrollCues, children]);
 
   const setForwardedRef = useCallback(
     (node: HTMLDivElement | null) => {
@@ -119,6 +160,15 @@ export function ScrollableFilterBar({
     });
   }, []);
 
+  const maskImage =
+    scrollCues.left && scrollCues.right
+      ? 'linear-gradient(to right, transparent, black 20px, black calc(100% - 20px), transparent)'
+      : scrollCues.left
+        ? 'linear-gradient(to right, transparent, black 22px, black 100%)'
+        : scrollCues.right
+          ? 'linear-gradient(to right, black 0, black calc(100% - 22px), transparent)'
+          : undefined;
+
   const WrapperTag = as;
 
   return (
@@ -130,7 +180,15 @@ export function ScrollableFilterBar({
       <div
         ref={setForwardedRef}
         onClick={handleTrackClick}
-        className={`flex-1 min-w-0 flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap sm:overflow-visible items-center ${trackClassName}`}
+        style={
+          maskImage
+            ? {
+                maskImage,
+                WebkitMaskImage: maskImage,
+              }
+            : undefined
+        }
+        className={`flex-1 min-w-0 flex flex-nowrap overflow-x-auto no-scrollbar scroll-px-4 sm:flex-wrap sm:overflow-visible items-center ${trackClassName}`}
       >
         {children}
       </div>

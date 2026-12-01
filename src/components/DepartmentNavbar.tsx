@@ -106,7 +106,7 @@ export function DepartmentNavbar({
   return (
     <header
       ref={headerRef}
-      className="sticky top-0 z-40 shadow-[0_2px_14px_-6px_rgba(15,23,42,0.18)] dark:shadow-[0_2px_16px_rgba(0,0,0,0.45)] print:hidden"
+      className="contents md:block md:sticky md:top-0 md:z-40 md:shadow-[0_2px_14px_-6px_rgba(15,23,42,0.18)] dark:md:shadow-[0_2px_16px_rgba(0,0,0,0.45)] print:hidden"
     >
       {/* Tier 1: Theme-Native Architectural Crest & Two-Line Departmental Identity Band */}
       <div className="relative overflow-hidden header-frosted-glass text-white border-b border-[var(--app-header-border)]">
@@ -221,8 +221,8 @@ export function DepartmentNavbar({
         </div>
       </div>
 
-      {/* Tier 2: Desktop Inline Section Tabs (md+) & Clean Mobile Section Selector (< md) */}
-      <div className="nav-frosted-glass border-b border-[var(--app-glass-border)]">
+      {/* Tier 2: Desktop Inline Section Tabs (md+) & Slim Sticky Mobile Section Selector (< md) */}
+      <div className="sticky top-0 z-40 md:static nav-frosted-glass border-b border-[var(--app-glass-border)] shadow-[0_2px_10px_-4px_rgba(15,23,42,0.14)] md:shadow-none">
         <div className="pust-container flex items-center justify-between gap-3 min-w-0">
           {/* Desktop & Tablet Section Links */}
           <nav

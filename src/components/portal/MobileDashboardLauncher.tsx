@@ -195,9 +195,9 @@ export function MobileDashboardLauncher({
   const isReviewRole = user.role === 'admin' || user.role === 'chairman';
 
   return (
-    <div className="lg:hidden space-y-4">
+    <div className="lg:hidden space-y-3">
       {/* Compact User Identity, Glance Summary & Role Switcher Card */}
-      <div className={`rounded-2xl p-3.5 space-y-3 ${PORTAL_ROLE.card}`}>
+      <div className={`rounded-2xl p-3 space-y-2.5 ${PORTAL_ROLE.card}`}>
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             <div className="w-11 h-11 rounded-2xl bg-[var(--app-accent-dim)] border border-[var(--app-accent-border)] text-[var(--app-accent-text)] font-bold text-sm flex items-center justify-center shrink-0">
@@ -392,7 +392,7 @@ export function MobileDashboardLauncher({
             </span>
           </div>
 
-          <div className="grid grid-cols-3 sm:grid-cols-4 gap-2.5">
+          <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
             {section.items.map((tab) => {
               const Icon = tab.icon;
               const isLocked = mustChangePassword && tab.id !== 'profile';
@@ -405,7 +405,7 @@ export function MobileDashboardLauncher({
                   disabled={isLocked}
                   whileTap={shouldReduceMotion || isLocked ? undefined : { scale: 0.96 }}
                   onClick={() => onSelectModule(tab.id)}
-                  className={`relative min-h-[92px] px-2 py-2.5 rounded-2xl flex flex-col items-center justify-center gap-2 border transition-colors ${
+                  className={`relative min-h-[82px] px-2 py-2 rounded-2xl flex flex-col items-center justify-center gap-1.5 border transition-colors ${
                     isLocked
                       ? 'bg-[var(--app-surface-2)] border-[var(--app-border)] opacity-55 cursor-not-allowed'
                       : 'bg-[var(--app-surface)] border-[var(--app-border)] hover:border-[var(--app-accent-border)] shadow-xs cursor-pointer'
@@ -461,11 +461,11 @@ export function MobileDashboardLauncher({
                 type="button"
                 whileTap={shouldReduceMotion ? undefined : { scale: 0.96 }}
                 onClick={() => onNavigateCampus(shortcut.path)}
-                className="min-h-[80px] px-1.5 py-2.5 rounded-2xl bg-[var(--app-surface)] border border-[var(--app-border)] hover:border-[var(--app-accent-border)] flex flex-col items-center justify-center gap-1.5 shadow-xs cursor-pointer"
+                className="min-h-[64px] px-1.5 py-2 rounded-2xl bg-[var(--app-surface)] border border-[var(--app-border)] hover:border-[var(--app-accent-border)] flex flex-col items-center justify-center gap-1 shadow-xs cursor-pointer"
               >
                 <span
                   style={getChipTileStyle(shortcut.tone)}
-                  className="w-9 h-9 rounded-xl border flex items-center justify-center shrink-0"
+                  className="w-8 h-8 rounded-xl border flex items-center justify-center shrink-0"
                 >
                   <Icon className="w-4 h-4" strokeWidth={2} />
                 </span>
@@ -479,7 +479,7 @@ export function MobileDashboardLauncher({
       </div>
 
       {/* Appearance, App Install & Account Controls */}
-      <div className={`rounded-2xl p-3.5 space-y-2.5 ${PORTAL_ROLE.card}`}>
+      <div className={`rounded-2xl p-3 space-y-2 ${PORTAL_ROLE.card}`}>
         <ThemeSwitcher variant="drawer" />
 
         <PwaInstallButton variant="portal" />

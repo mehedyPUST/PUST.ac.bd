@@ -246,25 +246,32 @@ export function DigitalDocumentModal({ doc, onClose, onOpenVerify }: DigitalDocu
           <span className="h-1 w-10 rounded-full bg-[var(--app-border-strong)]" />
         </div>
         {/* Toolbar hidden when printing */}
-        <div className={`print:hidden px-4 sm:px-6 py-2.5 sm:py-3.5 border-b ${PORTAL_ROLE.dividerSubtle} flex flex-wrap items-center justify-between gap-2 ${PORTAL_ROLE.banner}`}>
-          <div className={`flex items-center gap-2 text-xs font-medium ${PORTAL_ROLE.heading}`}>
-            <ShieldCheck className={`w-4 h-4 ${PORTAL_ROLE.iconMetric}`} />
-            <span>Official Verified Digital Record</span>
+        <div className={`print:hidden px-4 sm:px-6 py-2.5 sm:py-3.5 border-b ${PORTAL_ROLE.dividerSubtle} flex items-center justify-between gap-2 ${PORTAL_ROLE.banner}`}>
+          <div className={`flex items-center gap-2 min-w-0 text-xs font-medium ${PORTAL_ROLE.heading}`}>
+            <ShieldCheck className={`w-4 h-4 shrink-0 ${PORTAL_ROLE.iconMetric}`} />
+            <span className="hidden sm:inline truncate">Official Verified Digital Record</span>
+            <span className="sm:hidden truncate">Verified Record</span>
           </div>
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <button
               type="button"
               onClick={() => window.print()}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[36px] text-xs font-medium rounded-xl sm:rounded-lg whitespace-nowrap active:scale-95 transition-transform cursor-pointer ${PORTAL_ROLE.chromeBtn}`}
+              className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 min-h-[44px] sm:min-h-[36px] text-xs font-medium rounded-xl sm:rounded-lg whitespace-nowrap active:scale-95 transition-transform cursor-pointer ${PORTAL_ROLE.chromeBtn}`}
             >
-              <Printer className="w-3.5 h-3.5" /> Print / Save PDF
+              <Printer className="w-3.5 h-3.5 shrink-0" />
+              <span>
+                Print<span className="hidden min-[400px]:inline"> / PDF</span>
+              </span>
             </button>
             <button
               type="button"
               onClick={handleDownloadHtml}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] sm:min-h-[36px] text-xs font-medium rounded-xl sm:rounded-lg whitespace-nowrap active:scale-95 transition-transform cursor-pointer ${PORTAL_ROLE.btnPrimary}`}
+              className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 min-h-[44px] sm:min-h-[36px] text-xs font-medium rounded-xl sm:rounded-lg whitespace-nowrap active:scale-95 transition-transform cursor-pointer ${PORTAL_ROLE.btnPrimary}`}
             >
-              <Download className="w-3.5 h-3.5" /> Download Copy
+              <Download className="w-3.5 h-3.5 shrink-0" />
+              <span>
+                Download<span className="hidden min-[400px]:inline"> Copy</span>
+              </span>
             </button>
             <button
               type="button"
@@ -303,7 +310,7 @@ export function DigitalDocumentModal({ doc, onClose, onOpenVerify }: DigitalDocu
                 <button
                   type="button"
                   onClick={handleCopySerial}
-                  className={`inline-flex items-center gap-1 font-mono text-xs font-semibold cursor-pointer ${PORTAL_ROLE.link}`}
+                  className={`inline-flex items-center gap-1 min-h-[44px] sm:min-h-0 px-2 -mx-2 rounded-lg font-mono text-xs font-semibold cursor-pointer ${PORTAL_ROLE.link}`}
                   title="Copy serial code"
                 >
                   {doc.serialCode}
@@ -424,7 +431,7 @@ export function DigitalDocumentModal({ doc, onClose, onOpenVerify }: DigitalDocu
                   onClose();
                   onOpenVerify(doc.serialCode);
                 }}
-                className={`print:hidden inline-flex items-center gap-1.5 text-xs font-semibold whitespace-nowrap cursor-pointer ${PORTAL_ROLE.link}`}
+                className={`print:hidden inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-0 px-2 -mx-2 sm:mx-0 sm:px-0 rounded-lg text-xs font-semibold whitespace-nowrap self-start sm:self-auto cursor-pointer ${PORTAL_ROLE.link}`}
               >
                 Verify Publicly <ExternalLink className="w-3.5 h-3.5" />
               </button>

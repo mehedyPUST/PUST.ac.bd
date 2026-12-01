@@ -341,7 +341,7 @@ export function DigitalCheckoutModal({
                       <button
                         type="button"
                         onClick={() => setUseManualRef(!useManualRef)}
-                        className={`text-[11px] font-semibold cursor-pointer ${PORTAL_ROLE.link}`}
+                        className={`min-h-[44px] sm:min-h-0 inline-flex items-center px-2 -mr-2 sm:mr-0 sm:px-0 rounded-lg text-[11px] font-semibold cursor-pointer ${PORTAL_ROLE.link}`}
                       >
                         {useManualRef ? 'Use Instant Checkout' : 'Have Existing TXN Ref?'}
                       </button>

@@ -421,12 +421,12 @@ export function HomePage({
         </div>
 
         {/* University Headline, CTAs & Operational Utility Ribbon */}
-        <div className="pust-container pt-6 pb-8 sm:pt-11 sm:pb-14">
-          <div className="space-y-5 sm:space-y-6 text-center max-w-5xl mx-auto">
+        <div className="pust-container pt-4 pb-6 sm:pt-11 sm:pb-14">
+          <div className="space-y-4 sm:space-y-6 text-center max-w-5xl mx-auto">
             {loadingData && !profile ? (
               <HeroSummarySkeleton />
             ) : profile ? (
-              <div className="space-y-4">
+              <div className="space-y-3 sm:space-y-4">
                 <div
                   data-gsap-hero
                   className="flex flex-wrap items-center justify-center gap-3"
@@ -471,26 +471,26 @@ export function HomePage({
 
             <div
               data-gsap-hero
-              className="flex flex-col min-[430px]:grid min-[430px]:grid-cols-2 sm:flex sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-center gap-2.5 sm:gap-3 pt-1 max-w-md sm:max-w-none mx-auto"
+              className="grid grid-cols-2 sm:flex sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-center gap-2 sm:gap-3 pt-0.5 max-w-md sm:max-w-none mx-auto"
             >
               <Link
                 href="/dashboard"
-                className="group min-[430px]:col-span-2 sm:col-span-1 inline-flex items-center justify-center gap-2 min-h-[46px] sm:min-h-[44px] px-5 sm:px-6 py-3 rounded-xl sm:rounded-lg text-sm font-semibold btn-primary-sheen active:scale-[0.99] transition-all duration-200 sm:whitespace-nowrap shrink-0"
+                className="group col-span-2 sm:col-span-1 inline-flex items-center justify-center gap-2 min-h-[46px] sm:min-h-[44px] px-4 sm:px-6 py-2.5 sm:py-3 rounded-xl sm:rounded-lg text-sm font-semibold btn-primary-sheen active:scale-[0.99] transition-all duration-200 sm:whitespace-nowrap shrink-0"
               >
                 <span>Open Digital Campus Dashboard</span>
                 <ArrowRight className="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5" />
               </Link>
               <Link
                 href="/academics/departments"
-                className="inline-flex items-center justify-center text-center min-h-[46px] sm:min-h-[44px] px-3 sm:px-5 py-2.5 sm:py-3 rounded-xl sm:rounded-lg text-xs sm:text-sm font-semibold border border-[var(--app-border-strong)] bg-[var(--app-surface)] text-[var(--app-text)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-accent-text)] active:scale-[0.99] transition-all leading-tight sm:whitespace-nowrap shrink-0"
+                className="inline-flex items-center justify-center text-center min-h-[46px] sm:min-h-[44px] px-2.5 sm:px-5 py-2 sm:py-3 rounded-xl sm:rounded-lg text-xs sm:text-sm font-semibold border border-[var(--app-border-strong)] bg-[var(--app-surface)] text-[var(--app-text)] hover:border-[var(--app-accent-border)] hover:text-[var(--app-accent-text)] active:scale-[0.99] transition-all leading-tight sm:whitespace-nowrap shrink-0"
               >
                 {profile?.departmentsCount
-                  ? `Explore ${profile.departmentsCount} Departments`
-                  : 'Explore Departments'}
+                  ? `Explore ${profile.departmentsCount} Depts`
+                  : 'Departments'}
               </Link>
               <Link
                 href="/verify"
-                className="group inline-flex items-center justify-center text-center min-h-[46px] sm:min-h-[44px] gap-1.5 px-3 sm:px-4 py-2.5 sm:py-3 rounded-xl sm:rounded-lg text-xs sm:text-sm font-semibold border border-[var(--app-border)] sm:border-transparent bg-[var(--app-surface)]/70 sm:bg-transparent text-[var(--app-text-secondary)] hover:text-[var(--app-accent-text)] hover:bg-[var(--app-surface)] active:scale-[0.99] transition-all leading-tight sm:whitespace-nowrap shrink-0"
+                className="group inline-flex items-center justify-center text-center min-h-[46px] sm:min-h-[44px] gap-1.5 px-2.5 sm:px-4 py-2 sm:py-3 rounded-xl sm:rounded-lg text-xs sm:text-sm font-semibold border border-[var(--app-border)] sm:border-transparent bg-[var(--app-surface)]/70 sm:bg-transparent text-[var(--app-text-secondary)] hover:text-[var(--app-accent-text)] hover:bg-[var(--app-surface)] active:scale-[0.99] transition-all leading-tight sm:whitespace-nowrap shrink-0"
               >
                 <ShieldCheck className="w-4 h-4 text-[var(--app-accent-text)] shrink-0" />
                 <span>Verify Document</span>
@@ -502,7 +502,7 @@ export function HomePage({
           {/* Operational Utility Ribbon (2x2 Grid on Mobile, 4-Column Horizontal Fact Bar on Desktop) */}
           {profile && (
             <MotionReveal distance={22} delay={0.04}>
-              <dl className="mt-6 sm:mt-9 grid grid-cols-2 lg:grid-cols-4 gap-px bg-[var(--app-border)] rounded-xl border border-[var(--app-border)] shadow-[var(--app-shadow)] overflow-hidden">
+              <dl className="mt-5 sm:mt-9 grid grid-cols-2 lg:grid-cols-4 gap-px bg-[var(--app-border)] rounded-xl border border-[var(--app-border)] shadow-[var(--app-shadow)] overflow-hidden">
                 <div className="bg-[var(--app-surface)] px-3.5 py-3 sm:px-5 sm:py-4 flex flex-col gap-0.5 sm:gap-1">
                   <dt className="text-[11px] sm:text-xs font-medium text-[var(--app-text-faint)]">
                     Established
@@ -708,7 +708,7 @@ export function HomePage({
           {/* Vice-Chancellor History (Directly below the VC Picture & Message Card) */}
           <MotionReveal delay={0.04}>
             <div className="editable-region rounded-2xl border border-[var(--app-border)] bg-[var(--app-surface)] shadow-[var(--app-shadow)] overflow-hidden">
-              <div className="px-6 py-4 bg-[var(--app-surface-2)]/50 border-b border-[var(--app-border)] flex flex-wrap items-center justify-between gap-3">
+              <div className="px-4 sm:px-6 py-4 bg-[var(--app-surface-2)]/50 border-b border-[var(--app-border)] flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <p className="text-xs font-medium text-[var(--app-text-faint)]">
                     Institutional Leadership Archive
@@ -946,7 +946,7 @@ export function HomePage({
                         <button
                           type="button"
                           onClick={() => setNoticeCategory('All')}
-                          className="px-4 py-2 rounded-lg text-xs font-medium border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-accent-text)] hover:border-[var(--app-accent-border)] transition-colors cursor-pointer"
+                          className="min-h-[44px] sm:min-h-0 px-4 py-2 rounded-xl sm:rounded-lg text-xs font-medium border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-accent-text)] hover:border-[var(--app-accent-border)] transition-colors cursor-pointer"
                         >
                           Show All Circulars
                         </button>
@@ -1390,7 +1390,7 @@ export function HomePage({
                 <button
                   type="button"
                   onClick={() => setEventCategory('All')}
-                  className="px-4 py-2 rounded-lg text-xs font-medium border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-accent-text)] hover:border-[var(--app-accent-border)] transition-colors cursor-pointer"
+                  className="min-h-[44px] sm:min-h-0 px-4 py-2 rounded-xl sm:rounded-lg text-xs font-medium border border-[var(--app-border-strong)] bg-[var(--app-surface-2)] text-[var(--app-accent-text)] hover:border-[var(--app-accent-border)] transition-colors cursor-pointer"
                 >
                   Show All Categories
                 </button>
@@ -1499,7 +1499,7 @@ export function HomePage({
           {/* Scheduled University Seminars & Milestones */}
           <MotionReveal distance={26} delay={0.04}>
             <div className="editable-region rounded-2xl border border-[var(--app-border)] bg-[var(--app-surface)] shadow-[var(--app-shadow)] overflow-hidden">
-              <div className="px-6 py-4 bg-[var(--app-surface-2)]/55 border-b border-[var(--app-border)] flex flex-wrap items-center justify-between gap-2">
+              <div className="px-4 sm:px-6 py-4 bg-[var(--app-surface-2)]/55 border-b border-[var(--app-border)] flex flex-wrap items-center justify-between gap-2">
                 <p className="text-xs font-semibold text-[var(--app-accent-text)]">
                   Upcoming Seminars, Workshops &amp; Academic Milestones
                 </p>

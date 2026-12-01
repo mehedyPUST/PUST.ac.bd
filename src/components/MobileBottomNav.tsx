@@ -72,7 +72,7 @@ export function MobileBottomNav() {
       data-mobile-bottom-nav="true"
       className="lg:hidden fixed inset-x-0 bottom-0 z-40 nav-frosted-glass border-t border-[var(--app-glass-border)] pb-[env(safe-area-inset-bottom)] print:hidden"
     >
-      <div className="grid grid-cols-4 h-[52px] max-w-lg mx-auto px-1.5">
+      <div className="grid grid-cols-4 h-[48px] max-w-lg mx-auto px-1.5 items-center">
         {MOBILE_BOTTOM_NAV_ITEMS.map((item) => {
           const Icon = item.icon;
           const active = item.isActive(pathname);

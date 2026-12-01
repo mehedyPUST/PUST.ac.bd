@@ -118,9 +118,9 @@ export function VerifyPage({ onNavigate }: { onNavigate?: (route: string) => voi
   const { verifyPageConfig } = resolveUniversityContent(profile);
 
   return (
-    <section className="pust-container py-8 sm:py-12 lg:py-16 space-y-7 sm:space-y-10">
+    <section className="pust-container py-5 sm:py-12 lg:py-16 space-y-5 sm:space-y-10">
       {/* Header */}
-      <header className="editable-region border-b border-[var(--app-border)] pb-6 sm:pb-8 print:hidden">
+      <header className="editable-region border-b border-[var(--app-border)] pb-4 sm:pb-8 print:hidden">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[var(--app-accent-text)] text-left">
             {verifyPageConfig.kicker}
@@ -131,10 +131,10 @@ export function VerifyPage({ onNavigate }: { onNavigate?: (route: string) => voi
             variant="compact"
           />
         </div>
-        <h1 className="font-serif text-fluid-h1 font-semibold text-[var(--app-text)] mt-2 tracking-tight">
+        <h1 className="font-serif text-fluid-h1 font-semibold text-[var(--app-text)] mt-1.5 sm:mt-2 tracking-tight">
           {verifyPageConfig.title}
         </h1>
-        <p className="text-fluid-lead text-[var(--app-text-secondary)] max-w-2xl mt-3 leading-[1.72]">
+        <p className="text-fluid-lead text-[var(--app-text-secondary)] max-w-2xl mt-2 sm:mt-3 leading-[1.65] sm:leading-[1.72]">
           {verifyPageConfig.subtitle}
         </p>
       </header>
@@ -284,7 +284,7 @@ export function VerifyPage({ onNavigate }: { onNavigate?: (route: string) => voi
                   <span className="text-xs font-semibold uppercase tracking-wider text-[var(--app-accent-text)]">
                     {result.documentType}
                   </span>
-                  <h2 className="font-serif text-2xl font-semibold text-[var(--app-text)] mt-1">
+                  <h2 className="font-serif text-xl sm:text-2xl font-semibold text-[var(--app-text)] mt-1">
                     {result.title}
                   </h2>
                   <p className="text-xs text-[var(--app-text-muted)] mt-1">
