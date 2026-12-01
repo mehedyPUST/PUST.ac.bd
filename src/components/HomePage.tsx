@@ -300,6 +300,7 @@ export function HomePage({
               }
             }}
             onTouchStart={(e) => {
+              setBannerPaused(true);
               if (e.touches.length === 1) {
                 bannerSwipeRef.current = {
                   x: e.touches[0].clientX,
@@ -307,19 +308,24 @@ export function HomePage({
                 };
               }
             }}
+            onTouchCancel={() => {
+              bannerSwipeRef.current = null;
+              setBannerPaused(false);
+            }}
             onTouchEnd={(e) => {
               const start = bannerSwipeRef.current;
               bannerSwipeRef.current = null;
+              setBannerPaused(false);
               if (!start || slides.length <= 1 || e.changedTouches.length === 0) return;
               const dx = e.changedTouches[0].clientX - start.x;
               const dy = e.changedTouches[0].clientY - start.y;
-              if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+              if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy) * 1.1) {
                 setActiveSlideIdx((prev) =>
                   dx < 0 ? (prev + 1) % slides.length : (prev - 1 + slides.length) % slides.length
                 );
               }
             }}
-            className="group relative w-full aspect-[16/10] min-h-[215px] sm:aspect-auto sm:h-[320px] md:h-[400px] lg:h-[480px] xl:h-[520px] 2xl:h-[540px] overflow-hidden rounded-2xl border border-[var(--app-border)] bg-slate-900 shadow-[var(--app-shadow-lg)] touch-pan-y"
+            className="group relative w-full aspect-[16/10] min-h-[215px] sm:aspect-auto sm:h-[320px] md:h-[400px] lg:h-[480px] xl:h-[520px] 2xl:h-[540px] overflow-hidden rounded-2xl border border-[var(--app-border)] bg-slate-900 shadow-[var(--app-shadow-lg)] touch-pan-y select-none"
           >
             {loadingData && !currentSlide ? (
               <div className="w-full h-full bg-[var(--app-surface-2)]" />
@@ -371,7 +377,7 @@ export function HomePage({
                 </div>
 
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/92 via-slate-950/55 to-transparent pt-10 pb-3 px-3.5 sm:pt-14 sm:pb-4 sm:px-6 text-white">
-                  <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 sm:gap-3">
+                  <div className="flex items-end justify-between gap-3">
                     <p className="text-xs sm:text-sm md:text-base font-serif italic text-white leading-snug line-clamp-2 text-left drop-shadow-xs max-w-3xl pointer-events-none">
                       {currentSlide.caption}
                     </p>
@@ -380,7 +386,7 @@ export function HomePage({
                         className="flex items-center gap-2.5 sm:gap-3 shrink-0"
                         aria-label="Banner slide controls"
                       >
-                        <div className="flex items-center gap-1">
+                        <div className="hidden sm:flex items-center gap-1">
                           {slides.map((s, idx) => (
                             <button
                               key={s.id}
@@ -388,7 +394,7 @@ export function HomePage({
                               onClick={() => setActiveSlideIdx(idx)}
                               aria-label={`View slide ${idx + 1}: ${s.caption}`}
                               aria-current={idx === activeSlideIdx ? 'true' : undefined}
-                              className="py-3 sm:py-1.5 px-1 sm:px-0.5 inline-flex items-center justify-center cursor-pointer group/dot"
+                              className="py-1.5 px-0.5 inline-flex items-center justify-center cursor-pointer group/dot"
                             >
                               <span
                                 className={`block h-1.5 rounded-xs transition-all ${
@@ -400,7 +406,7 @@ export function HomePage({
                             </button>
                           ))}
                         </div>
-                        <span className="font-mono text-[11px] font-semibold tabular-nums text-amber-200 shrink-0">
+                        <span className="font-mono text-[11px] font-semibold tabular-nums text-amber-200 shrink-0 pointer-events-none">
                           {String(activeSlideIdx + 1).padStart(2, '0')} /{' '}
                           {String(slides.length).padStart(2, '0')}
                         </span>
@@ -410,12 +416,12 @@ export function HomePage({
                           aria-pressed={bannerUserPaused}
                           aria-label={bannerUserPaused ? 'Resume campus banner slideshow' : 'Pause campus banner slideshow'}
                           title={bannerUserPaused ? 'Resume slideshow' : 'Pause slideshow'}
-                          className="w-10 h-10 min-w-[40px] min-h-[40px] sm:w-7 sm:h-7 sm:min-w-[28px] sm:min-h-[28px] inline-flex items-center justify-center rounded-lg sm:rounded-md bg-white/10 hover:bg-white/20 border border-white/20 text-white transition-colors cursor-pointer shrink-0"
+                          className="hidden sm:inline-flex w-7 h-7 min-w-[28px] min-h-[28px] items-center justify-center rounded-md bg-white/10 hover:bg-white/20 border border-white/20 text-white transition-colors cursor-pointer shrink-0"
                         >
                           {bannerUserPaused ? (
-                            <Play className="w-3.5 h-3.5 sm:w-3 sm:h-3" />
+                            <Play className="w-3 h-3" />
                           ) : (
-                            <Pause className="w-3.5 h-3.5 sm:w-3 sm:h-3" />
+                            <Pause className="w-3 h-3" />
                           )}
                         </button>
                       </div>
@@ -431,7 +437,7 @@ export function HomePage({
                         setActiveSlideIdx((prev) => (prev - 1 + slides.length) % slides.length)
                       }
                       aria-label="Previous banner slide"
-                      className="absolute left-2.5 sm:left-4 top-[42%] sm:top-1/2 -translate-y-1/2 w-11 h-11 sm:w-10 sm:h-10 inline-flex items-center justify-center rounded-xl bg-slate-950/75 backdrop-blur-md border border-white/15 text-white hover:bg-slate-950/95 active:scale-95 opacity-90 lg:opacity-0 lg:group-hover:opacity-100 focus-visible:opacity-100 transition-all duration-200 cursor-pointer"
+                      className="hidden sm:inline-flex absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 items-center justify-center rounded-xl bg-slate-950/75 backdrop-blur-md border border-white/15 text-white hover:bg-slate-950/95 active:scale-95 opacity-90 lg:opacity-0 lg:group-hover:opacity-100 focus-visible:opacity-100 transition-all duration-200 cursor-pointer"
                     >
                       <ChevronLeft className="w-4 h-4" />
                     </button>
@@ -439,7 +445,7 @@ export function HomePage({
                       type="button"
                       onClick={() => setActiveSlideIdx((prev) => (prev + 1) % slides.length)}
                       aria-label="Next banner slide"
-                      className="absolute right-2.5 sm:right-4 top-[42%] sm:top-1/2 -translate-y-1/2 w-11 h-11 sm:w-10 sm:h-10 inline-flex items-center justify-center rounded-xl bg-slate-950/75 backdrop-blur-md border border-white/15 text-white hover:bg-slate-950/95 active:scale-95 opacity-90 lg:opacity-0 lg:group-hover:opacity-100 focus-visible:opacity-100 transition-all duration-200 cursor-pointer"
+                      className="hidden sm:inline-flex absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 items-center justify-center rounded-xl bg-slate-950/75 backdrop-blur-md border border-white/15 text-white hover:bg-slate-950/95 active:scale-95 opacity-90 lg:opacity-0 lg:group-hover:opacity-100 focus-visible:opacity-100 transition-all duration-200 cursor-pointer"
                     >
                       <ChevronRight className="w-4 h-4" />
                     </button>
@@ -1746,17 +1752,20 @@ export function HomePage({
                       };
                     }
                   }}
+                  onTouchCancel={() => {
+                    lightboxSwipeRef.current = null;
+                  }}
                   onTouchEnd={(e) => {
                     const start = lightboxSwipeRef.current;
                     lightboxSwipeRef.current = null;
                     if (!start || slides.length <= 1 || e.changedTouches.length === 0) return;
                     const dx = e.changedTouches[0].clientX - start.x;
                     const dy = e.changedTouches[0].clientY - start.y;
-                    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+                    if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy) * 1.1) {
                       stepLightbox(dx < 0 ? 1 : -1);
                     }
                   }}
-                  className="relative flex items-center justify-center bg-black max-h-[75dvh] sm:max-h-[80vh] touch-pan-y"
+                  className="relative flex items-center justify-center bg-black max-h-[75dvh] sm:max-h-[80vh] touch-pan-y select-none"
                 >
                   <ResilientImage
                     src={fullViewSlide.imageUrl}
@@ -1772,7 +1781,7 @@ export function HomePage({
                         type="button"
                         onClick={() => stepLightbox(-1)}
                         aria-label="Previous campus photo"
-                        className="absolute left-3 top-1/2 -translate-y-1/2 w-11 h-11 min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-full bg-slate-950/75 text-white border border-white/20 hover:bg-white hover:text-slate-950 transition-colors cursor-pointer"
+                        className="hidden sm:inline-flex absolute left-3 top-1/2 -translate-y-1/2 w-11 h-11 min-w-[44px] min-h-[44px] items-center justify-center rounded-full bg-slate-950/75 text-white border border-white/20 hover:bg-white hover:text-slate-950 transition-colors cursor-pointer"
                       >
                         <ChevronLeft className="w-5 h-5" />
                       </button>
@@ -1780,7 +1789,7 @@ export function HomePage({
                         type="button"
                         onClick={() => stepLightbox(1)}
                         aria-label="Next campus photo"
-                        className="absolute right-3 top-1/2 -translate-y-1/2 w-11 h-11 min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-full bg-slate-950/75 text-white border border-white/20 hover:bg-white hover:text-slate-950 transition-colors cursor-pointer"
+                        className="hidden sm:inline-flex absolute right-3 top-1/2 -translate-y-1/2 w-11 h-11 min-w-[44px] min-h-[44px] items-center justify-center rounded-full bg-slate-950/75 text-white border border-white/20 hover:bg-white hover:text-slate-950 transition-colors cursor-pointer"
                       >
                         <ChevronRight className="w-5 h-5" />
                       </button>
