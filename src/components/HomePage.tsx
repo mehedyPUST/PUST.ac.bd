@@ -101,6 +101,7 @@ export function HomePage({
   const institutionalLinks = resolved?.institutionalLinks ?? [];
   const upcomingSeminars = resolved?.upcomingSeminars ?? [];
   const [showPreviousVcs, setShowPreviousVcs] = useState(false);
+  const [showFullVcMessage, setShowFullVcMessage] = useState(false);
   const [noticeCategory, setNoticeCategory] =
     useState<'All' | NoticeRecord['category']>('All');
   const [pubDeptFilter, setPubDeptFilter] = useState<string>('ALL');
@@ -210,7 +211,6 @@ export function HomePage({
 
   const ourUniversity =
     aboutSections.find((s) => s.slug === 'our-university') || aboutSections[0] || null;
-  const missionVision = aboutSections.find((s) => s.slug === 'mission-vision') || null;
 
   const pubDeptFilters = useMemo(
     () => ['ALL', ...Array.from(new Set(publications.map((p) => p.departmentCode)))],
@@ -498,7 +498,7 @@ export function HomePage({
                 {profile.heroSubtitle && (
                   <p
                     data-gsap-hero
-                    className="text-fluid-lead text-[var(--app-text-secondary)] max-w-4xl mx-auto"
+                    className="text-fluid-lead text-[var(--app-text-secondary)] max-w-4xl mx-auto line-clamp-2 sm:line-clamp-none"
                   >
                     {profile.heroSubtitle}
                   </p>
@@ -589,335 +589,18 @@ export function HomePage({
         </div>
       </section>
 
-      {/* 2. Vice-Chancellor's Welcome Message & History */}
-      <section
-        id="vc-message"
-        className="bg-[var(--app-surface)] border-b border-[var(--app-border)] py-9 sm:py-12 lg:py-16 scroll-mt-28"
-      >
-        <div className="pust-container space-y-6">
-          {/* Unified Card: VC Portrait, Credentials & Welcome Message */}
-          {loadingData && vcProfiles.length === 0 ? (
-            <HeroSummarySkeleton />
-          ) : currentVc ? (
-            <MotionReveal>
-              <article className="editable-region rounded-2xl bg-[var(--app-surface)] border border-[var(--app-border)] shadow-[var(--app-shadow)] overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch">
-                {/* Left: Portrait & Chancellery Dossier */}
-                <div className="lg:col-span-4 bg-[var(--app-surface-2)]/55 border-b lg:border-b-0 lg:border-r border-[var(--app-border)] p-4 sm:p-6 lg:p-8 flex flex-col gap-4 sm:gap-5">
-                  <div className="flex flex-row lg:flex-col items-center lg:items-stretch gap-3.5 sm:gap-5">
-                    <div className="w-24 sm:w-32 lg:w-full shrink-0 overflow-hidden rounded-xl border border-[var(--app-border)] bg-[var(--app-surface)] shadow-2xs">
-                      <ResilientImage
-                        src={currentVc.photoUrl || ''}
-                        alt={currentVc.name}
-                        frameClassName="bg-[var(--app-surface-2)]"
-                        className="w-full aspect-[3/4] object-cover object-top"
-                      />
-                    </div>
-
-                    <div className="min-w-0 flex-1 space-y-1 text-left">
-                      <p className="text-[11px] sm:text-xs font-semibold text-[var(--app-accent-text)]">
-                        Office of the Vice-Chancellor
-                      </p>
-                      <h3 className="font-serif text-lg sm:text-xl font-semibold text-[var(--app-text)] leading-snug">
-                        {currentVc.name}
-                      </h3>
-                      <p className="text-xs font-medium text-[var(--app-text-muted)]">
-                        Honorable Vice-Chancellor
-                      </p>
-                    </div>
-                  </div>
-
-                  <dl className="divide-y divide-[var(--app-border)] border-t border-[var(--app-border)] text-xs">
-                    <div className="py-2 sm:py-2.5 flex items-baseline justify-between gap-3">
-                      <dt className="text-[var(--app-text-faint)] font-medium shrink-0">
-                        Tenure
-                      </dt>
-                      <dd className="font-mono font-semibold text-[var(--app-text)] text-right tabular-nums">
-                        {currentVc.tenure}
-                      </dd>
-                    </div>
-                    {currentVc.email && (
-                      <div className="py-2 sm:py-2.5 flex flex-col gap-0.5">
-                        <dt className="text-[var(--app-text-faint)] font-medium">
-                          Official Email
-                        </dt>
-                        <dd className="font-mono font-semibold text-[var(--app-accent-text)] break-words">
-                          <a href={`mailto:${currentVc.email}`} className="hover:underline">
-                            {currentVc.email}
-                          </a>
-                        </dd>
-                      </div>
-                    )}
-                    {currentVc.phone && (
-                      <div className="py-2 sm:py-2.5 flex items-baseline justify-between gap-3">
-                        <dt className="text-[var(--app-text-faint)] font-medium shrink-0">
-                          Telephone
-                        </dt>
-                        <dd className="font-mono text-[var(--app-text-secondary)] text-right tabular-nums">
-                          <a
-                            href={`tel:${currentVc.phone.replace(/\s+/g, '')}`}
-                            className="hover:text-[var(--app-text)]"
-                          >
-                            {currentVc.phone}
-                          </a>
-                        </dd>
-                      </div>
-                    )}
-                    <div className="pt-2.5 sm:pt-3">
-                      <Link
-                        href="/administration/vc-office"
-                        className="min-h-[44px] sm:min-h-[38px] inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--app-accent-text)] hover:underline whitespace-nowrap"
-                      >
-                        <span>Visit Vice-Chancellor Office</span>
-                        <ArrowRight className="w-3.5 h-3.5" />
-                      </Link>
-                    </div>
-                  </dl>
-                </div>
-
-                {/* Right: Editorial Welcome Address */}
-                <div className="lg:col-span-8 p-4 sm:p-8 lg:p-10 flex flex-col justify-between gap-6 sm:gap-8">
-                  <div className="space-y-5 sm:space-y-6">
-                    <header className="pb-5 border-b border-[var(--app-border)] space-y-1.5">
-                      <div className="flex flex-wrap items-center justify-between gap-3">
-                        <p className="text-xs font-semibold text-[var(--app-accent-text)]">
-                          Chancellery Address · Rajapur, Pabna-6600
-                        </p>
-                        <EditTriggerButton
-                          target={{ kind: 'vc' }}
-                          label="Edit VC Profile & Message"
-                          variant="compact"
-                        />
-                      </div>
-                      <h2 className="font-serif text-fluid-h2 font-semibold text-[var(--app-text)] leading-tight">
-                        Message from the Vice-Chancellor
-                      </h2>
-                    </header>
-
-                    {vcBodyParagraphs.length > 0 ? (
-                      <div className="space-y-4 flow-root prose-justify pust-prose-measure text-fluid-body text-[var(--app-text-secondary)] leading-[1.8]">
-                        {vcBodyParagraphs.map((paragraph, idx) => (
-                          <p
-                            key={idx}
-                            className={
-                              idx === 0
-                                ? 'first-letter:font-serif first-letter:text-[2.5rem] sm:first-letter:text-[3.1rem] first-letter:font-semibold first-letter:float-left first-letter:mr-2.5 sm:first-letter:mr-3 first-letter:mt-1 first-letter:leading-[0.82] first-letter:text-[var(--app-accent-text)]'
-                                : ''
-                            }
-                          >
-                            {paragraph}
-                          </p>
-                        ))}
-                      </div>
-                    ) : (
-                      <p className="text-sm text-[var(--app-text-muted)]">
-                        No welcome message published for this profile yet.
-                      </p>
-                    )}
-                  </div>
-
-                  <footer className="pt-5 border-t border-[var(--app-border)] flex flex-wrap items-baseline justify-between gap-3">
-                    {vcClosingLine ? (
-                      <p className="font-serif italic text-lg font-medium text-[var(--app-text)] text-left">
-                        {vcClosingLine}
-                      </p>
-                    ) : (
-                      <span className="font-mono text-[11px] uppercase tracking-widest text-[var(--app-text-faint)]">
-                        Chancellery · Rajapur Campus
-                      </span>
-                    )}
-                    <span className="font-mono text-xs text-[var(--app-text-faint)]">
-                      {currentVc.title}
-                    </span>
-                  </footer>
-                </div>
-              </article>
-            </MotionReveal>
-          ) : (
-            <div className="editable-region rounded-2xl border border-[var(--app-border)] bg-[var(--app-surface-2)] p-6 flex flex-wrap items-center justify-between gap-4">
-              <div>
-                <p className="font-mono text-xs uppercase tracking-widest text-[var(--app-accent-text)]">
-                  Office of the Vice-Chancellor
-                </p>
-                <p className="text-sm text-[var(--app-text-muted)] mt-1">
-                  Vice-Chancellor profile is not currently published.
-                </p>
-              </div>
-              <EditTriggerButton
-                target={{ kind: 'vc' }}
-                label="Add VC Profile"
-                icon="add"
-                variant="compact"
-              />
-            </div>
-          )}
-
-          {/* Vice-Chancellor History (Directly below the VC Picture & Message Card) */}
-          <MotionReveal delay={0.04}>
-            <div className="editable-region rounded-2xl border border-[var(--app-border)] bg-[var(--app-surface)] shadow-[var(--app-shadow)] overflow-hidden">
-              <div className="px-4 sm:px-6 py-4 bg-[var(--app-surface-2)]/50 border-b border-[var(--app-border)] flex flex-wrap items-center justify-between gap-3">
-                <div>
-                  <p className="text-xs font-medium text-[var(--app-text-faint)]">
-                    Institutional Leadership Archive
-                    {profile?.establishedYear ? ` · ${profile.establishedYear} – Present` : ''}
-                  </p>
-                  <h3 className="font-serif text-fluid-h3 font-semibold text-[var(--app-text)] mt-0.5">
-                    Vice-Chancellor History ({previousVcs.length} Former Vice-Chancellors)
-                  </h3>
-                </div>
-                <div className="flex flex-wrap items-center gap-2.5">
-                  <EditTriggerButton
-                    target={{ kind: 'vc', vcId: 'new-former' }}
-                    label="Add Former VC"
-                    icon="add"
-                    variant="compact"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowPreviousVcs((prev) => !prev)}
-                    aria-expanded={showPreviousVcs}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] sm:min-h-[38px] rounded-xl sm:rounded-lg text-xs font-semibold border border-[var(--app-border-strong)] bg-[var(--app-surface)] text-[var(--app-accent-text)] hover:bg-[var(--app-accent)] hover:text-[var(--app-accent-ink)] hover:border-[var(--app-accent)] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-                  >
-                    {showPreviousVcs ? 'Hide History' : 'Show History'}
-                    <ChevronDown
-                      className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                        showPreviousVcs ? 'rotate-180' : ''
-                      }`}
-                    />
-                  </button>
-                </div>
-              </div>
-
-              <AnimatePresence initial={false}>
-                {showPreviousVcs && (
-                  <motion.div
-                    initial={{ opacity: 0, y: -6 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -6 }}
-                    transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-                    className="divide-y divide-[var(--app-border)]"
-                  >
-                    {previousVcs.length === 0 ? (
-                      <p className="text-sm text-[var(--app-text-muted)] px-6 py-5">
-                        No former Vice-Chancellor records archived yet.
-                      </p>
-                    ) : (
-                      previousVcs.map((vc, idx) => (
-                        <div
-                          key={vc.id}
-                          className="px-4 py-4 sm:px-6 sm:py-5 hover:bg-[var(--app-surface-2)]/50 transition-colors space-y-1.5"
-                        >
-                          <div className="flex items-start justify-between gap-3">
-                            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                              <span className="font-mono text-xs font-semibold tabular-nums text-[var(--app-accent-text)]">
-                                {String(idx + 1).padStart(2, '0')} · {vc.tenure}
-                              </span>
-                              <span className="text-xs font-medium text-[var(--app-text-faint)]">
-                                {vc.title}
-                              </span>
-                            </div>
-                            <EditTriggerButton
-                              target={{ kind: 'vc', vcId: vc.id }}
-                              label="Edit"
-                              variant="compact"
-                            />
-                          </div>
-                          <h4 className="font-serif text-base font-semibold text-[var(--app-text)] leading-snug">
-                            {vc.name}
-                          </h4>
-                          <p className="text-xs sm:text-[13px] text-[var(--app-text-secondary)] leading-relaxed pt-0.5">
-                            {vc.message}
-                          </p>
-                        </div>
-                      ))
-                    )}
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-          </MotionReveal>
-
-          {/* About PUST Brief & Sub-Topic Links (Aligned 4/8 Two-Column Split) */}
-          <MotionReveal>
-            <div className="editable-region rounded-2xl border border-[var(--app-border)] bg-[var(--app-surface)] shadow-[var(--app-shadow)] p-4 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 lg:gap-8 items-start">
-              <div className="lg:col-span-4 space-y-4">
-                <div className="flex items-start justify-between gap-3">
-                  <div>
-                    <p className="text-xs font-semibold text-[var(--app-accent-text)]">
-                      About PUST
-                    </p>
-                    <h3 className="font-serif text-fluid-h3 font-semibold text-[var(--app-text)] mt-1 leading-snug">
-                      {ourUniversity?.title || 'About the University'}
-                    </h3>
-                  </div>
-                  <EditTriggerButton
-                    target={{ kind: 'about', slug: 'our-university' }}
-                    label="Edit About"
-                    variant="compact"
-                  />
-                </div>
-                <div className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-x-4 gap-y-1 sm:gap-y-2.5 pt-3 border-t border-[var(--app-border)] text-xs font-semibold">
-                  <Link
-                    href="/about/our-university"
-                    className="min-h-[44px] sm:min-h-0 inline-flex items-center gap-1 text-[var(--app-accent-text)] hover:underline whitespace-nowrap"
-                  >
-                    <span>Our University</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
-                  <Link
-                    href="/about/mission-vision"
-                    className="min-h-[44px] sm:min-h-0 inline-flex items-center text-[var(--app-text-secondary)] hover:text-[var(--app-accent-text)] transition-colors whitespace-nowrap"
-                  >
-                    Mission &amp; Vision
-                  </Link>
-                  <Link
-                    href="/about/history"
-                    className="min-h-[44px] sm:min-h-0 inline-flex items-center text-[var(--app-text-secondary)] hover:text-[var(--app-accent-text)] transition-colors whitespace-nowrap"
-                  >
-                    History
-                  </Link>
-                  <Link
-                    href="/about/plans"
-                    className="min-h-[44px] sm:min-h-0 inline-flex items-center text-[var(--app-text-secondary)] hover:text-[var(--app-accent-text)] transition-colors whitespace-nowrap"
-                  >
-                    Strategic Plans
-                  </Link>
-                </div>
-              </div>
-              <div className="lg:col-span-8 space-y-3.5 pt-4 border-t lg:pt-0 lg:border-t-0 lg:border-l border-[var(--app-border)] lg:pl-8">
-                {ourUniversity ? (
-                  <p className="text-fluid-body text-[var(--app-text-secondary)] leading-relaxed line-clamp-4">
-                    {ourUniversity.body}
-                  </p>
-                ) : loadingData ? (
-                  <HeroSummarySkeleton />
-                ) : (
-                  <p className="text-sm text-[var(--app-text-muted)]">
-                    University overview content is not currently published.
-                  </p>
-                )}
-                {missionVision && (
-                  <p className="text-xs sm:text-[13px] text-[var(--app-text-muted)] leading-relaxed line-clamp-2 pt-3 border-t border-[var(--app-border)]">
-                    {missionVision.body.replace(/^Our Mission\s*\n/i, '')}
-                  </p>
-                )}
-              </div>
-            </div>
-          </MotionReveal>
-        </div>
-      </section>
-
-      {/* 3. Notice Board & Institutional Directory (2-Column Editorial Split on Desktop) */}
+      {/* 2. Notice Board & Digital Services Directory (Immediate Service After Hero) */}
       <section
         id="notice-board"
-        className="pust-container py-9 sm:py-12 lg:py-16 scroll-mt-28"
+        className="bg-[var(--app-surface)] border-b border-[var(--app-border)] py-8 sm:py-12 lg:py-14 scroll-mt-28"
       >
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
+        <div className="pust-container grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
           <div className="lg:col-span-8 editable-region space-y-5 min-w-0">
             <MotionReveal>
               <div className="space-y-4">
                 <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-[var(--app-border)]">
                   <div>
-                    <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--app-accent-text)]">
+                    <p className="text-xs font-semibold tracking-wide text-[var(--app-accent-text)]">
                       Notice Board
                     </p>
                     <h2 className="font-serif text-fluid-h2 font-semibold text-[var(--app-text)] mt-1">
@@ -1015,14 +698,14 @@ export function HomePage({
                                 onSelectNotice(notice);
                               }
                             }}
-                            className="w-full text-left px-4 py-3.5 sm:px-5 sm:py-4.5 bg-[var(--app-surface)] hover:bg-[var(--app-surface-2)]/70 transition-colors grid grid-cols-1 lg:grid-cols-12 gap-y-2 lg:gap-x-4 items-start group cursor-pointer"
+                            className="w-full text-left px-4 py-3 sm:px-5 sm:py-4 bg-[var(--app-surface)] hover:bg-[var(--app-surface-2)]/70 transition-colors grid grid-cols-1 lg:grid-cols-12 gap-y-2 lg:gap-x-4 items-start group cursor-pointer"
                           >
                             {/* Left: Date & Category */}
                             <div className="lg:col-span-3 flex flex-row lg:flex-col items-center lg:items-start justify-between lg:justify-start gap-2 lg:gap-1 pt-0.5 font-mono text-xs tabular-nums">
                               <span className="text-[var(--app-text-secondary)] font-medium whitespace-nowrap">
                                 {notice.publishedAt}
                               </span>
-                              <span className="font-semibold text-[var(--app-accent-text)] uppercase tracking-wide text-[11px] leading-tight">
+                              <span className="font-semibold text-[var(--app-accent-text)] tracking-wide text-[11px] leading-tight">
                                 {notice.category}
                               </span>
                             </div>
@@ -1032,11 +715,11 @@ export function HomePage({
                               {(isLead || notice.pinned || notice.visibility === 'registered') && (
                                 <p className="font-mono text-[11px] text-[var(--app-text-faint)] flex flex-wrap items-center gap-x-2 gap-y-0.5 text-left">
                                   {notice.pinned ? (
-                                    <span className="font-semibold uppercase tracking-wider text-[var(--app-accent-text)]">
+                                    <span className="font-semibold text-[var(--app-accent-text)]">
                                       Pinned Circular
                                     </span>
                                   ) : isLead ? (
-                                    <span className="font-semibold uppercase tracking-wider text-[var(--app-accent-text)]">
+                                    <span className="font-semibold text-[var(--app-accent-text)]">
                                       Latest Circular
                                     </span>
                                   ) : null}
@@ -1046,7 +729,7 @@ export function HomePage({
                                     )}
                                   {notice.visibility === 'registered' && (
                                     <span className="font-semibold text-[var(--app-warning-text)]">
-                                      Campus Members Only
+                                      Members Only
                                     </span>
                                   )}
                                 </p>
@@ -1058,13 +741,13 @@ export function HomePage({
                               >
                                 {notice.title}
                               </h3>
-                              <p className="text-xs sm:text-sm text-[var(--app-text-muted)] leading-relaxed line-clamp-2">
+                              <p className="text-xs sm:text-sm text-[var(--app-text-muted)] leading-relaxed line-clamp-1 sm:line-clamp-2">
                                 {notice.summary}
                               </p>
                             </div>
 
                             {/* Right: Memo Reference & Action */}
-                            <div className="lg:col-span-3 min-w-0 self-stretch pt-2.5 border-t border-[var(--app-border)] lg:border-0 lg:pt-0.5 flex flex-row lg:flex-col items-center lg:items-end justify-between gap-2 font-mono text-xs tabular-nums">
+                            <div className="lg:col-span-3 min-w-0 self-stretch pt-2 border-t border-[var(--app-border)] lg:border-0 lg:pt-0.5 flex flex-row lg:flex-col items-center lg:items-end justify-between gap-2 font-mono text-xs tabular-nums">
                               <span className="min-w-0 truncate lg:whitespace-normal font-medium text-[var(--app-text-secondary)] lg:text-right break-words">
                                 {notice.referenceNo}
                               </span>
@@ -1094,7 +777,7 @@ export function HomePage({
             <MotionReveal>
               <div className="flex items-end justify-between gap-4 pb-4 border-b border-[var(--app-border)]">
                 <div>
-                  <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--app-accent-text)]">
+                  <p className="text-xs font-semibold tracking-wide text-[var(--app-accent-text)]">
                     {institutionalLinksEyebrow || 'Digital Services & Directory'}
                   </p>
                   <h2 className="font-serif text-fluid-h2 font-semibold text-[var(--app-text)] mt-1">
@@ -1123,13 +806,13 @@ export function HomePage({
                       <Link
                         key={item.id}
                         href={item.route}
-                        className="w-full text-left px-4 py-3 sm:px-5 sm:py-3.5 bg-[var(--app-surface)] hover:bg-[var(--app-surface-2)]/70 transition-colors flex items-center justify-between gap-3 group cursor-pointer"
+                        className="w-full min-h-[52px] text-left px-4 py-2.5 sm:px-5 sm:py-3 bg-[var(--app-surface)] hover:bg-[var(--app-surface-2)]/70 transition-colors flex items-center justify-between gap-3 group cursor-pointer"
                       >
                         <div className="min-w-0">
-                          <h3 className="font-serif text-[15px] font-semibold text-[var(--app-text)] group-hover:text-[var(--app-accent-text)] transition-colors">
+                          <h3 className="font-serif text-[15px] font-semibold text-[var(--app-text)] group-hover:text-[var(--app-accent-text)] transition-colors truncate">
                             {item.title}
                           </h3>
-                          <p className="text-xs text-[var(--app-text-muted)] mt-0.5 leading-snug line-clamp-2">
+                          <p className="text-xs text-[var(--app-text-muted)] mt-0.5 leading-snug line-clamp-1">
                             {item.desc}
                           </p>
                         </div>
@@ -1144,10 +827,341 @@ export function HomePage({
         </div>
       </section>
 
+      {/* 3. Vice-Chancellor's Welcome Message & About PUST */}
+      <section
+        id="vc-message"
+        className="bg-transparent py-8 sm:py-12 lg:py-14 scroll-mt-28"
+      >
+        <div className="pust-container space-y-5 sm:space-y-6">
+          {/* Unified Card: VC Portrait, Credentials & Concise Welcome Address */}
+          {loadingData && vcProfiles.length === 0 ? (
+            <HeroSummarySkeleton />
+          ) : currentVc ? (
+            <MotionReveal>
+              <article className="editable-region rounded-2xl bg-[var(--app-surface)] border border-[var(--app-border)] shadow-[var(--app-shadow)] overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch">
+                {/* Left: Portrait & Chancellery Dossier */}
+                <div className="lg:col-span-4 bg-[var(--app-surface-2)]/55 border-b lg:border-b-0 lg:border-r border-[var(--app-border)] p-4 sm:p-6 lg:p-8 flex flex-col gap-4 sm:gap-5">
+                  <div className="flex flex-row lg:flex-col items-center lg:items-stretch gap-3.5 sm:gap-5">
+                    <div className="w-24 sm:w-32 lg:w-full shrink-0 overflow-hidden rounded-xl border border-[var(--app-border)] bg-[var(--app-surface)] shadow-2xs">
+                      <ResilientImage
+                        src={currentVc.photoUrl || ''}
+                        alt={currentVc.name}
+                        frameClassName="bg-[var(--app-surface-2)]"
+                        className="w-full aspect-[3/4] object-cover object-top"
+                      />
+                    </div>
+
+                    <div className="min-w-0 flex-1 space-y-1 text-left">
+                      <p className="text-[11px] sm:text-xs font-semibold text-[var(--app-accent-text)]">
+                        Office of the Vice-Chancellor
+                      </p>
+                      <h3 className="font-serif text-lg sm:text-xl font-semibold text-[var(--app-text)] leading-snug">
+                        {currentVc.name}
+                      </h3>
+                      <p className="text-xs font-medium text-[var(--app-text-muted)]">
+                        Honorable Vice-Chancellor
+                      </p>
+                    </div>
+                  </div>
+
+                  <dl className="divide-y divide-[var(--app-border)] border-t border-[var(--app-border)] text-xs">
+                    <div className="py-2 sm:py-2.5 flex items-baseline justify-between gap-3">
+                      <dt className="text-[var(--app-text-faint)] font-medium shrink-0">
+                        Tenure
+                      </dt>
+                      <dd className="font-mono font-semibold text-[var(--app-text)] text-right tabular-nums">
+                        {currentVc.tenure}
+                      </dd>
+                    </div>
+                    {currentVc.email && (
+                      <div className="py-2 sm:py-2.5 flex flex-col gap-0.5">
+                        <dt className="text-[var(--app-text-faint)] font-medium">
+                          Official Email
+                        </dt>
+                        <dd className="font-mono font-semibold text-[var(--app-accent-text)] break-words">
+                          <a href={`mailto:${currentVc.email}`} className="hover:underline">
+                            {currentVc.email}
+                          </a>
+                        </dd>
+                      </div>
+                    )}
+                    {currentVc.phone && (
+                      <div className="py-2 sm:py-2.5 flex items-baseline justify-between gap-3">
+                        <dt className="text-[var(--app-text-faint)] font-medium shrink-0">
+                          Telephone
+                        </dt>
+                        <dd className="font-mono text-[var(--app-text-secondary)] text-right tabular-nums">
+                          <a
+                            href={`tel:${currentVc.phone.replace(/\s+/g, '')}`}
+                            className="hover:text-[var(--app-text)]"
+                          >
+                            {currentVc.phone}
+                          </a>
+                        </dd>
+                      </div>
+                    )}
+                    <div className="pt-2.5 sm:pt-3">
+                      <Link
+                        href="/administration/vc-office"
+                        className="min-h-[44px] sm:min-h-[38px] inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--app-accent-text)] hover:underline whitespace-nowrap"
+                      >
+                        <span>Visit Vice-Chancellor Office</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </Link>
+                    </div>
+                  </dl>
+                </div>
+
+                {/* Right: Editorial Welcome Address (Concise Default + Expandable Full Text) */}
+                <div className="lg:col-span-8 p-4 sm:p-8 lg:p-10 flex flex-col justify-between gap-5 sm:gap-6">
+                  <div className="space-y-4 sm:space-y-5">
+                    <header className="pb-4 border-b border-[var(--app-border)] space-y-1.5">
+                      <div className="flex flex-wrap items-center justify-between gap-3">
+                        <p className="text-xs font-semibold text-[var(--app-accent-text)]">
+                          Chancellery Address · Rajapur, Pabna-6600
+                        </p>
+                        <EditTriggerButton
+                          target={{ kind: 'vc' }}
+                          label="Edit VC Profile & Message"
+                          variant="compact"
+                        />
+                      </div>
+                      <h2 className="font-serif text-fluid-h2 font-semibold text-[var(--app-text)] leading-tight">
+                        Message from the Vice-Chancellor
+                      </h2>
+                    </header>
+
+                    {vcBodyParagraphs.length > 0 ? (
+                      <div className="space-y-3.5">
+                        <div className="space-y-4 flow-root prose-justify pust-prose-measure text-fluid-body text-[var(--app-text-secondary)] leading-[1.75]">
+                          {(showFullVcMessage ? vcBodyParagraphs : vcBodyParagraphs.slice(0, 1)).map(
+                            (paragraph, idx) => (
+                              <p
+                                key={idx}
+                                className={
+                                  idx === 0
+                                    ? 'first-letter:font-serif first-letter:text-[2.5rem] sm:first-letter:text-[3.1rem] first-letter:font-semibold first-letter:float-left first-letter:mr-2.5 sm:first-letter:mr-3 first-letter:mt-1 first-letter:leading-[0.82] first-letter:text-[var(--app-accent-text)]'
+                                    : ''
+                                }
+                              >
+                                {paragraph}
+                              </p>
+                            )
+                          )}
+                        </div>
+                        {vcBodyParagraphs.length > 1 && (
+                          <button
+                            type="button"
+                            onClick={() => setShowFullVcMessage((prev) => !prev)}
+                            aria-expanded={showFullVcMessage}
+                            className="min-h-[44px] sm:min-h-[36px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--app-border-strong)] bg-[var(--app-surface-2)]/70 text-[var(--app-accent-text)] hover:border-[var(--app-accent-border)] transition-colors cursor-pointer"
+                          >
+                            <span>{showFullVcMessage ? 'Show Less' : 'Read Full Address'}</span>
+                            <ChevronDown
+                              className={`w-3.5 h-3.5 transition-transform duration-150 ${
+                                showFullVcMessage ? 'rotate-180' : ''
+                              }`}
+                            />
+                          </button>
+                        )}
+                      </div>
+                    ) : (
+                      <p className="text-sm text-[var(--app-text-muted)]">
+                        No welcome message published for this profile yet.
+                      </p>
+                    )}
+                  </div>
+
+                  <footer className="pt-4 border-t border-[var(--app-border)] flex flex-wrap items-baseline justify-between gap-3">
+                    {vcClosingLine ? (
+                      <p className="font-serif italic text-base sm:text-lg font-medium text-[var(--app-text)] text-left">
+                        {vcClosingLine}
+                      </p>
+                    ) : (
+                      <span className="font-mono text-[11px] tracking-wide text-[var(--app-text-faint)]">
+                        Chancellery · Rajapur Campus
+                      </span>
+                    )}
+                    <span className="font-mono text-xs text-[var(--app-text-faint)]">
+                      {currentVc.title}
+                    </span>
+                  </footer>
+                </div>
+              </article>
+            </MotionReveal>
+          ) : (
+            <div className="editable-region rounded-2xl border border-[var(--app-border)] bg-[var(--app-surface-2)] p-6 flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <p className="text-xs font-semibold tracking-wide text-[var(--app-accent-text)]">
+                  Office of the Vice-Chancellor
+                </p>
+                <p className="text-sm text-[var(--app-text-muted)] mt-1">
+                  Vice-Chancellor profile is not currently published.
+                </p>
+              </div>
+              <EditTriggerButton
+                target={{ kind: 'vc' }}
+                label="Add VC Profile"
+                icon="add"
+                variant="compact"
+              />
+            </div>
+          )}
+
+          {/* Vice-Chancellor History (Collapsible Archive) */}
+          <MotionReveal delay={0.04}>
+            <div className="editable-region rounded-2xl border border-[var(--app-border)] bg-[var(--app-surface)] shadow-[var(--app-shadow)] overflow-hidden">
+              <div className="px-4 sm:px-6 py-3.5 bg-[var(--app-surface-2)]/50 border-b border-[var(--app-border)] flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <p className="text-xs font-medium text-[var(--app-text-faint)]">
+                    Institutional Leadership Archive
+                    {profile?.establishedYear ? ` · ${profile.establishedYear} – Present` : ''}
+                  </p>
+                  <h3 className="font-serif text-fluid-h3 font-semibold text-[var(--app-text)] mt-0.5">
+                    Vice-Chancellor History ({previousVcs.length} Former Vice-Chancellors)
+                  </h3>
+                </div>
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <EditTriggerButton
+                    target={{ kind: 'vc', vcId: 'new-former' }}
+                    label="Add Former VC"
+                    icon="add"
+                    variant="compact"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPreviousVcs((prev) => !prev)}
+                    aria-expanded={showPreviousVcs}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] sm:min-h-[38px] rounded-xl sm:rounded-lg text-xs font-semibold border border-[var(--app-border-strong)] bg-[var(--app-surface)] text-[var(--app-accent-text)] hover:bg-[var(--app-accent)] hover:text-[var(--app-accent-ink)] hover:border-[var(--app-accent)] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  >
+                    {showPreviousVcs ? 'Hide History' : 'Show History'}
+                    <ChevronDown
+                      className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                        showPreviousVcs ? 'rotate-180' : ''
+                      }`}
+                    />
+                  </button>
+                </div>
+              </div>
+
+              <AnimatePresence initial={false}>
+                {showPreviousVcs && (
+                  <motion.div
+                    initial={{ opacity: 0, y: -6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -6 }}
+                    transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+                    className="divide-y divide-[var(--app-border)]"
+                  >
+                    {previousVcs.length === 0 ? (
+                      <p className="text-sm text-[var(--app-text-muted)] px-6 py-5">
+                        No former Vice-Chancellor records archived yet.
+                      </p>
+                    ) : (
+                      previousVcs.map((vc, idx) => (
+                        <div
+                          key={vc.id}
+                          className="px-4 py-4 sm:px-6 sm:py-5 hover:bg-[var(--app-surface-2)]/50 transition-colors space-y-1.5"
+                        >
+                          <div className="flex items-start justify-between gap-3">
+                            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                              <span className="font-mono text-xs font-semibold tabular-nums text-[var(--app-accent-text)]">
+                                {String(idx + 1).padStart(2, '0')} · {vc.tenure}
+                              </span>
+                              <span className="text-xs font-medium text-[var(--app-text-faint)]">
+                                {vc.title}
+                              </span>
+                            </div>
+                            <EditTriggerButton
+                              target={{ kind: 'vc', vcId: vc.id }}
+                              label="Edit"
+                              variant="compact"
+                            />
+                          </div>
+                          <h4 className="font-serif text-base font-semibold text-[var(--app-text)] leading-snug">
+                            {vc.name}
+                          </h4>
+                          <p className="text-xs sm:text-[13px] text-[var(--app-text-secondary)] leading-relaxed pt-0.5">
+                            {vc.message}
+                          </p>
+                        </div>
+                      ))
+                    )}
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+          </MotionReveal>
+
+          {/* About PUST Brief & Sub-Topic Links */}
+          <MotionReveal>
+            <div className="editable-region rounded-2xl border border-[var(--app-border)] bg-[var(--app-surface)] shadow-[var(--app-shadow)] p-4 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-8 items-start">
+              <div className="lg:col-span-4 space-y-3.5">
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <p className="text-xs font-semibold text-[var(--app-accent-text)]">
+                      About PUST
+                    </p>
+                    <h3 className="font-serif text-fluid-h3 font-semibold text-[var(--app-text)] mt-1 leading-snug">
+                      {ourUniversity?.title || 'About the University'}
+                    </h3>
+                  </div>
+                  <EditTriggerButton
+                    target={{ kind: 'about', slug: 'our-university' }}
+                    label="Edit About"
+                    variant="compact"
+                  />
+                </div>
+                <div className="grid grid-cols-2 gap-x-4 gap-y-1 sm:gap-y-2 pt-3 border-t border-[var(--app-border)] text-xs font-semibold">
+                  <Link
+                    href="/about/our-university"
+                    className="min-h-[44px] sm:min-h-0 inline-flex items-center gap-1 text-[var(--app-accent-text)] hover:underline whitespace-nowrap"
+                  >
+                    <span>Our University</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                  <Link
+                    href="/about/mission-vision"
+                    className="min-h-[44px] sm:min-h-0 inline-flex items-center text-[var(--app-text-secondary)] hover:text-[var(--app-accent-text)] transition-colors whitespace-nowrap"
+                  >
+                    Mission &amp; Vision
+                  </Link>
+                  <Link
+                    href="/about/history"
+                    className="min-h-[44px] sm:min-h-0 inline-flex items-center text-[var(--app-text-secondary)] hover:text-[var(--app-accent-text)] transition-colors whitespace-nowrap"
+                  >
+                    History
+                  </Link>
+                  <Link
+                    href="/about/plans"
+                    className="min-h-[44px] sm:min-h-0 inline-flex items-center text-[var(--app-text-secondary)] hover:text-[var(--app-accent-text)] transition-colors whitespace-nowrap"
+                  >
+                    Strategic Plans
+                  </Link>
+                </div>
+              </div>
+              <div className="lg:col-span-8 pt-3.5 border-t lg:pt-0 lg:border-t-0 lg:border-l border-[var(--app-border)] lg:pl-8">
+                {ourUniversity ? (
+                  <p className="text-fluid-body text-[var(--app-text-secondary)] leading-relaxed line-clamp-3">
+                    {ourUniversity.body}
+                  </p>
+                ) : loadingData ? (
+                  <HeroSummarySkeleton />
+                ) : (
+                  <p className="text-sm text-[var(--app-text-muted)]">
+                    University overview content is not currently published.
+                  </p>
+                )}
+              </div>
+            </div>
+          </MotionReveal>
+        </div>
+      </section>
+
       {/* 4. Recent Publications & Official Journals (2-Column Desktop Split) */}
       <section
         id="recent-publications"
-        className="bg-[var(--app-surface)] border-t border-b border-[var(--app-border)] py-9 sm:py-12 lg:py-16 scroll-mt-28"
+        className="bg-[var(--app-surface)] border-t border-b border-[var(--app-border)] py-8 sm:py-12 lg:py-14 scroll-mt-28"
       >
         <div className="pust-container grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
           <div className="lg:col-span-8 editable-region space-y-6 min-w-0">
@@ -1155,7 +1169,7 @@ export function HomePage({
               <div className="space-y-4">
                 <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-[var(--app-border)]">
                   <div>
-                    <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--app-accent-text)]">
+                    <p className="text-xs font-semibold tracking-wide text-[var(--app-accent-text)]">
                       Faculty Research Output
                     </p>
                     <h2 className="font-serif text-fluid-h2 font-semibold text-[var(--app-text)] mt-1">
@@ -1305,7 +1319,7 @@ export function HomePage({
             <MotionReveal>
               <div className="flex flex-wrap items-end justify-between gap-3 border-b border-[var(--app-border)] pb-4">
                 <div>
-                  <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--app-accent-text)]">
+                  <p className="text-xs font-semibold tracking-wide text-[var(--app-accent-text)]">
                     University Periodicals
                   </p>
                   <h2 className="font-serif text-fluid-h2 font-semibold text-[var(--app-text)] mt-1">
@@ -1369,14 +1383,14 @@ export function HomePage({
       {/* 5. News and Events */}
       <section
         id="news-events"
-        className="bg-transparent py-9 sm:py-12 lg:py-16 scroll-mt-28"
+        className="bg-transparent py-8 sm:py-12 lg:py-14 scroll-mt-28"
       >
         <div className="editable-region pust-container space-y-5 sm:space-y-6">
           <MotionReveal>
             <div className="space-y-6">
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-[var(--app-border)]">
                 <div>
-                  <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--app-accent-text)]">
+                  <p className="text-xs font-semibold tracking-wide text-[var(--app-accent-text)]">
                     Campus Chronicles &amp; Seminars
                   </p>
                   <h2 className="font-serif text-fluid-h2 font-semibold text-[var(--app-text)] mt-1">

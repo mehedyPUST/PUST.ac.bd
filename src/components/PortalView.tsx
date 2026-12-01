@@ -1291,54 +1291,46 @@ export function PortalView({
               className="w-full flex-1 min-w-0"
             >
               {resolvedTab === 'overview' && (
-                <div className="space-y-2.5">
-                  <PortalOverviewPanel
-                    user={user}
-                    portalTabs={portalTabs}
-                    studentSelf={studentSelf}
-                    studentsCount={students.length}
-                    loadingStudents={loadingStudents}
-                    receipts={receipts}
-                    targetedNotifications={targetedNotifications}
-                    totalNoticesCount={notices.length}
-                    bookmarks={bookmarks}
-                    roleContexts={roleContexts}
-                    activeRoleKey={activeRoleKey}
-                    switchingRole={switchingRole}
-                    onSwitchRole={handleSwitchRole}
-                    onSelectTab={(tab) => selectTab(tab)}
-                    onOpenReceipt={openReceiptModal}
-                    onNavigateVerify={() => navigateTo('/verify')}
-                    onOpenNotice={(n) => setActiveNotice(n)}
-                    onRemoveBookmark={async (itemId) => {
-                      await pustApi.removeBookmark(itemId);
-                      await onBookmarksChange();
-                    }}
-                    onAddCoAdmin={
-                      user.role === 'admin'
-                        ? () => {
-                            setPendingDirectoryAction('create-admin');
-                            selectTab('users');
-                          }
-                        : undefined
-                    }
-                    pendingFacultyRequestsCount={pendingFacultyRequestCount}
-                    onReviewFacultyRequests={
-                      user.role === 'admin' || user.role === 'chairman'
-                        ? () => {
-                            setPendingDirectorySection('faculty-requests');
-                            selectTab('users');
-                          }
-                        : undefined
-                    }
-                  />
-                  {user.role === 'student' && (
-                    <StudentDashboardSection
-                      onSelectTab={(tab) => selectTab(tab)}
-                      onOpenReceipt={openReceiptModal}
-                    />
-                  )}
-                </div>
+                <PortalOverviewPanel
+                  user={user}
+                  portalTabs={portalTabs}
+                  studentSelf={studentSelf}
+                  studentsCount={students.length}
+                  loadingStudents={loadingStudents}
+                  receipts={receipts}
+                  targetedNotifications={targetedNotifications}
+                  totalNoticesCount={notices.length}
+                  bookmarks={bookmarks}
+                  roleContexts={roleContexts}
+                  activeRoleKey={activeRoleKey}
+                  switchingRole={switchingRole}
+                  onSwitchRole={handleSwitchRole}
+                  onSelectTab={(tab) => selectTab(tab)}
+                  onOpenReceipt={openReceiptModal}
+                  onNavigateVerify={() => navigateTo('/verify')}
+                  onOpenNotice={(n) => setActiveNotice(n)}
+                  onRemoveBookmark={async (itemId) => {
+                    await pustApi.removeBookmark(itemId);
+                    await onBookmarksChange();
+                  }}
+                  onAddCoAdmin={
+                    user.role === 'admin'
+                      ? () => {
+                          setPendingDirectoryAction('create-admin');
+                          selectTab('users');
+                        }
+                      : undefined
+                  }
+                  pendingFacultyRequestsCount={pendingFacultyRequestCount}
+                  onReviewFacultyRequests={
+                    user.role === 'admin' || user.role === 'chairman'
+                      ? () => {
+                          setPendingDirectorySection('faculty-requests');
+                          selectTab('users');
+                        }
+                      : undefined
+                  }
+                />
               )}
 
               {resolvedTab === 'student-dashboard' && (
