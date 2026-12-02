@@ -726,7 +726,7 @@ export function PortalView({
         >
           <span
             title={`${user.name} (${ROLE_LABELS[user.role]})`}
-            className="w-8 h-8 rounded-full bg-[var(--app-accent)] text-[var(--app-accent-ink)] font-semibold text-xs flex items-center justify-center shrink-0"
+            className="w-8 h-8 rounded-full bg-gradient-to-br from-[var(--app-btn-from)] to-[var(--app-info)] text-[var(--app-accent-ink)] font-semibold text-xs flex items-center justify-center shrink-0 shadow-sm ring-1 ring-white/25"
           >
             {getInitials(user.name)}
           </span>
@@ -823,7 +823,7 @@ export function PortalView({
           >
             <div
               title={sidebarCollapsed ? 'PUST Dashboard' : undefined}
-              className="w-8 h-8 rounded-xl bg-[var(--color-surface-subtle)] border border-[var(--color-border-default)]/80 flex items-center justify-center shrink-0"
+              className="w-8 h-8 rounded-xl bg-gradient-to-br from-[var(--app-chip-primary-bg)] to-[var(--app-chip-cerulean-bg)] border border-[var(--app-accent-border)]/65 shadow-2xs flex items-center justify-center shrink-0"
             >
               <PustCrest size={21} />
             </div>
@@ -849,7 +849,7 @@ export function PortalView({
         <div className="sticky top-0 z-30 min-w-0 border-b border-[var(--app-glass-border)] nav-frosted-glass lg:self-start lg:py-3 lg:border-0 lg:bg-transparent lg:shadow-none lg:[backdrop-filter:none] lg:[-webkit-backdrop-filter:none] lg:before:content-[''] lg:before:absolute lg:before:inset-x-0 lg:before:top-0 lg:before:h-10 lg:before:bg-[var(--app-bg)] lg:before:pointer-events-none">
           <header
             data-portal-grid="university-name"
-            className={`relative z-10 px-2.5 sm:px-5 min-h-[48px] h-12 lg:h-[60px] flex items-center justify-between gap-2 bg-transparent lg:rounded-2xl ${PORTAL_ROLE.bentoMain} lg:bg-[var(--color-surface-raised)]`}
+            className={`relative z-10 px-2.5 sm:px-5 min-h-[48px] h-12 lg:h-[60px] flex items-center justify-between gap-2 bg-transparent lg:rounded-2xl ${PORTAL_ROLE.bentoMain} lg:bg-[var(--color-surface-raised)] lg:ring-1 lg:ring-inset lg:ring-white/40 dark:lg:ring-white/5`}
           >
             {/* Left: Mobile Drawer Trigger + Crest + Animated Breadcrumb */}
             <div className="flex items-center gap-2 sm:gap-2.5 min-w-0 flex-1">
@@ -865,7 +865,7 @@ export function PortalView({
                 >
                   <Menu className="w-4 h-4" />
                 </button>
-                <div className="hidden min-[360px]:flex w-8 h-8 rounded-xl bg-[var(--color-surface-subtle)] border border-[var(--color-border-default)]/80 items-center justify-center shrink-0">
+                <div className="hidden min-[360px]:flex w-8 h-8 rounded-xl bg-gradient-to-br from-[var(--app-chip-primary-bg)] to-[var(--app-chip-cerulean-bg)] border border-[var(--app-accent-border)]/65 shadow-2xs items-center justify-center shrink-0">
                   <PustCrest size={19} />
                 </div>
               </div>
@@ -1133,7 +1133,7 @@ export function PortalView({
               >
                 <div className="min-h-[52px] px-3.5 border-b border-[var(--color-border-default)] flex items-center justify-between gap-2 shrink-0">
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <div className="w-8 h-8 rounded-xl bg-[var(--color-surface-subtle)] border border-[var(--color-border-default)]/80 flex items-center justify-center shrink-0">
+                    <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-[var(--app-chip-primary-bg)] to-[var(--app-chip-cerulean-bg)] border border-[var(--app-accent-border)]/65 shadow-2xs flex items-center justify-center shrink-0">
                       <PustCrest size={21} />
                     </div>
                     <div className="min-w-0">

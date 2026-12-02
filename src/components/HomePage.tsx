@@ -275,11 +275,21 @@ export function HomePage({
       {/* 1. Full-Width Banner & Institutional Hero */}
       <section
         id="banner"
-        className="editable-region bg-[var(--app-bg)] border-b border-[var(--app-border)] scroll-mt-28 overflow-x-clip"
+        className="editable-region relative bg-[var(--app-bg)] border-b border-[var(--app-border)] scroll-mt-28 overflow-x-clip"
       >
+        {/* Ambient Layered Atmospheric Spotlights Behind Hero */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[440px] sm:h-[580px] overflow-hidden"
+        >
+          <div className="absolute -top-28 left-1/4 w-[420px] h-[340px] rounded-full bg-[var(--app-chip-emerald-bg)]/55 blur-3xl opacity-75" />
+          <div className="absolute -top-20 right-1/4 w-[380px] h-[320px] rounded-full bg-[var(--app-chip-cerulean-bg)]/50 blur-3xl opacity-70" />
+          <div className="absolute top-16 left-1/2 -translate-x-1/2 w-[320px] h-[240px] rounded-full bg-[var(--app-chip-gold-bg)]/35 blur-3xl opacity-60" />
+        </div>
+
         {/* Page-Aligned Full-Width Campus Banner Carousel */}
         <div
-          className="pust-container pt-3 sm:pt-7"
+          className="relative z-10 pust-container pt-3 sm:pt-7"
           onMouseEnter={() => setBannerPaused(true)}
           onMouseLeave={() => setBannerPaused(false)}
           onFocusCapture={() => setBannerPaused(true)}
@@ -325,7 +335,7 @@ export function HomePage({
                 );
               }
             }}
-            className="group relative w-full aspect-[16/10] min-h-[215px] sm:aspect-auto sm:h-[320px] md:h-[400px] lg:h-[480px] xl:h-[520px] 2xl:h-[540px] overflow-hidden rounded-2xl border border-[var(--app-border)] bg-slate-900 shadow-[var(--app-shadow-lg)] touch-pan-y select-none"
+            className="group relative w-full aspect-[16/10] min-h-[215px] sm:aspect-auto sm:h-[320px] md:h-[400px] lg:h-[480px] xl:h-[520px] 2xl:h-[540px] overflow-hidden rounded-2xl border border-[var(--app-border-strong)]/80 ring-1 ring-inset ring-white/15 bg-slate-900 shadow-[var(--app-shadow-lg)] touch-pan-y select-none"
           >
             {loadingData && !currentSlide ? (
               <div className="w-full h-full bg-[var(--app-surface-2)]" />
@@ -376,7 +386,7 @@ export function HomePage({
                   </button>
                 </div>
 
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/92 via-slate-950/55 to-transparent pt-10 pb-3 px-3.5 sm:pt-14 sm:pb-4 sm:px-6 text-white">
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/95 via-slate-950/60 to-transparent pt-12 pb-3.5 px-3.5 sm:pt-16 sm:pb-4.5 sm:px-6 text-white">
                   <div className="flex items-end justify-between gap-3">
                     <p className="text-xs sm:text-sm md:text-base font-serif italic text-white leading-snug line-clamp-2 text-left drop-shadow-xs max-w-3xl pointer-events-none">
                       {currentSlide.caption}
@@ -473,7 +483,7 @@ export function HomePage({
         </div>
 
         {/* University Headline, CTAs & Operational Utility Ribbon */}
-        <div className="pust-container pt-4 pb-6 sm:pt-11 sm:pb-14">
+        <div className="relative z-10 pust-container pt-4 pb-6 sm:pt-11 sm:pb-14">
           <div className="space-y-4 sm:space-y-6 text-center max-w-5xl mx-auto">
             {loadingData && !profile ? (
               <HeroSummarySkeleton />
@@ -554,8 +564,8 @@ export function HomePage({
           {/* Operational Utility Ribbon (Multi-Hue Institutional Fact Strip) */}
           {profile && (
             <MotionReveal distance={22} delay={0.04}>
-              <dl className="mt-5 sm:mt-9 grid grid-cols-2 lg:grid-cols-4 gap-px bg-[var(--app-border)] rounded-xl border border-[var(--app-border)] shadow-[var(--app-shadow)] overflow-hidden">
-                <div className="bg-[var(--app-surface)] bg-gradient-to-br from-[var(--app-chip-emerald-bg)]/48 to-[var(--app-surface)] px-3.5 py-3 sm:px-5 sm:py-4 flex flex-col gap-0.5 sm:gap-1">
+              <dl className="mt-5 sm:mt-9 grid grid-cols-2 lg:grid-cols-4 gap-px bg-[var(--app-border)] rounded-2xl border border-[var(--app-border)] shadow-[var(--app-shadow)] overflow-hidden">
+                <div className="border-t-2 border-t-[var(--app-chip-emerald-border)] bg-[var(--app-surface)] bg-gradient-to-br from-[var(--app-chip-emerald-bg)]/52 via-[var(--app-surface)] to-[var(--app-surface)] px-3.5 py-3 sm:px-5 sm:py-4 flex flex-col gap-0.5 sm:gap-1">
                   <dt className="text-[11px] sm:text-xs font-medium text-[var(--app-text-muted)]">
                     Established
                   </dt>
@@ -563,7 +573,7 @@ export function HomePage({
                     {profile.establishedYear} · Act No. 43 of 2001
                   </dd>
                 </div>
-                <div className="bg-[var(--app-surface)] bg-gradient-to-br from-[var(--app-chip-cerulean-bg)]/48 to-[var(--app-surface)] px-3.5 py-3 sm:px-5 sm:py-4 flex flex-col gap-0.5 sm:gap-1">
+                <div className="border-t-2 border-t-[var(--app-chip-cerulean-border)] bg-[var(--app-surface)] bg-gradient-to-br from-[var(--app-chip-cerulean-bg)]/52 via-[var(--app-surface)] to-[var(--app-surface)] px-3.5 py-3 sm:px-5 sm:py-4 flex flex-col gap-0.5 sm:gap-1">
                   <dt className="text-[11px] sm:text-xs font-medium text-[var(--app-text-muted)]">
                     Academic Scope
                   </dt>
@@ -571,7 +581,7 @@ export function HomePage({
                     {profile.facultiesCount} Faculties · {profile.departmentsCount} Departments
                   </dd>
                 </div>
-                <div className="bg-[var(--app-surface)] bg-gradient-to-br from-[var(--app-chip-violet-bg)]/48 to-[var(--app-surface)] px-3.5 py-3 sm:px-5 sm:py-4 flex flex-col gap-0.5 sm:gap-1">
+                <div className="border-t-2 border-t-[var(--app-chip-violet-border)] bg-[var(--app-surface)] bg-gradient-to-br from-[var(--app-chip-violet-bg)]/52 via-[var(--app-surface)] to-[var(--app-surface)] px-3.5 py-3 sm:px-5 sm:py-4 flex flex-col gap-0.5 sm:gap-1">
                   <dt className="text-[11px] sm:text-xs font-medium text-[var(--app-text-muted)]">
                     Campus Community
                   </dt>
@@ -579,7 +589,7 @@ export function HomePage({
                     {profile.facultyMembersCount} Faculty · ~{profile.studentsCount.toLocaleString('en-US')} Students
                   </dd>
                 </div>
-                <div className="bg-[var(--app-surface)] bg-gradient-to-br from-[var(--app-chip-gold-bg)]/54 to-[var(--app-surface)] px-3.5 py-3 sm:px-5 sm:py-4 flex flex-col gap-0.5 sm:gap-1">
+                <div className="border-t-2 border-t-[var(--app-chip-gold-border)] bg-[var(--app-surface)] bg-gradient-to-br from-[var(--app-chip-gold-bg)]/58 via-[var(--app-surface)] to-[var(--app-surface)] px-3.5 py-3 sm:px-5 sm:py-4 flex flex-col gap-0.5 sm:gap-1">
                   <dt className="text-[11px] sm:text-xs font-medium text-[var(--app-text-muted)]">
                     {profile.convocationDate ? 'First Convocation' : 'University Campus'}
                   </dt>
@@ -604,7 +614,7 @@ export function HomePage({
           <div className="lg:col-span-8 editable-region space-y-5 min-w-0">
             <MotionReveal>
               <div className="space-y-4">
-                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-[var(--app-border)]">
+                <div className="relative flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4">
                   <div>
                     <p className="text-xs font-semibold tracking-wide text-[var(--app-accent-text)]">
                       Notice Board
@@ -628,6 +638,10 @@ export function HomePage({
                       <ArrowRight className="w-4 h-4" />
                     </Link>
                   </div>
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-gradient-to-r from-[var(--app-accent)]/60 via-[var(--app-info)]/35 to-[var(--app-border)]/40"
+                  />
                 </div>
 
                 <ScrollableFilterBar
@@ -1130,7 +1144,7 @@ export function HomePage({
 
           {/* About PUST Brief & Sub-Topic Links */}
           <MotionReveal>
-            <div className="editable-region rounded-2xl border border-[var(--app-border)] bg-[var(--app-surface)] shadow-[var(--app-shadow)] p-4 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-8 items-start">
+            <div className="editable-region rounded-2xl border border-[var(--app-border)] card-surface-gradient bg-gradient-to-br from-[var(--app-chip-teal-bg)]/35 via-[var(--app-surface)] to-[var(--app-chip-cerulean-bg)]/25 shadow-[var(--app-shadow)] p-4 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-8 items-start">
               <div className="lg:col-span-4 space-y-3.5">
                 <div className="flex items-start justify-between gap-3">
                   <div>
@@ -1147,31 +1161,34 @@ export function HomePage({
                     variant="compact"
                   />
                 </div>
-                <div className="grid grid-cols-2 gap-x-4 gap-y-1 sm:gap-y-2 pt-3 border-t border-[var(--app-border)] text-xs font-semibold">
+                <div className="grid grid-cols-2 gap-2 pt-3 border-t border-[var(--app-border)] text-xs font-semibold">
                   <Link
                     href="/about/our-university"
-                    className="min-h-[44px] sm:min-h-0 inline-flex items-center gap-1 text-[var(--app-accent-text)] hover:underline whitespace-nowrap"
+                    className="min-h-[44px] sm:min-h-[38px] px-3 py-2 rounded-xl border border-[var(--app-chip-emerald-border)]/70 bg-[var(--app-chip-emerald-bg)]/55 hover:bg-[var(--app-chip-emerald-bg)] text-[var(--app-chip-emerald-fg)] inline-flex items-center justify-between gap-1.5 hover:-translate-y-0.5 transition-all whitespace-nowrap"
                   >
-                    <span>Our University</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
+                    <span className="truncate">Our University</span>
+                    <ArrowRight className="w-3.5 h-3.5 shrink-0" />
                   </Link>
                   <Link
                     href="/about/mission-vision"
-                    className="min-h-[44px] sm:min-h-0 inline-flex items-center text-[var(--app-text-secondary)] hover:text-[var(--app-accent-text)] transition-colors whitespace-nowrap"
+                    className="min-h-[44px] sm:min-h-[38px] px-3 py-2 rounded-xl border border-[var(--app-chip-cerulean-border)]/70 bg-[var(--app-chip-cerulean-bg)]/50 hover:bg-[var(--app-chip-cerulean-bg)] text-[var(--app-chip-cerulean-fg)] inline-flex items-center justify-between gap-1.5 hover:-translate-y-0.5 transition-all whitespace-nowrap"
                   >
-                    Mission &amp; Vision
+                    <span className="truncate">Mission &amp; Vision</span>
+                    <ArrowRight className="w-3 h-3 shrink-0 opacity-75" />
                   </Link>
                   <Link
                     href="/about/history"
-                    className="min-h-[44px] sm:min-h-0 inline-flex items-center text-[var(--app-text-secondary)] hover:text-[var(--app-accent-text)] transition-colors whitespace-nowrap"
+                    className="min-h-[44px] sm:min-h-[38px] px-3 py-2 rounded-xl border border-[var(--app-chip-gold-border)]/70 bg-[var(--app-chip-gold-bg)]/50 hover:bg-[var(--app-chip-gold-bg)] text-[var(--app-chip-gold-fg)] inline-flex items-center justify-between gap-1.5 hover:-translate-y-0.5 transition-all whitespace-nowrap"
                   >
-                    History
+                    <span className="truncate">History</span>
+                    <ArrowRight className="w-3 h-3 shrink-0 opacity-75" />
                   </Link>
                   <Link
                     href="/about/plans"
-                    className="min-h-[44px] sm:min-h-0 inline-flex items-center text-[var(--app-text-secondary)] hover:text-[var(--app-accent-text)] transition-colors whitespace-nowrap"
+                    className="min-h-[44px] sm:min-h-[38px] px-3 py-2 rounded-xl border border-[var(--app-chip-violet-border)]/70 bg-[var(--app-chip-violet-bg)]/50 hover:bg-[var(--app-chip-violet-bg)] text-[var(--app-chip-violet-fg)] inline-flex items-center justify-between gap-1.5 hover:-translate-y-0.5 transition-all whitespace-nowrap"
                   >
-                    Strategic Plans
+                    <span className="truncate">Strategic Plans</span>
+                    <ArrowRight className="w-3 h-3 shrink-0 opacity-75" />
                   </Link>
                 </div>
               </div>
@@ -1202,7 +1219,7 @@ export function HomePage({
           <div className="lg:col-span-8 editable-region space-y-6 min-w-0">
             <MotionReveal>
               <div className="space-y-4">
-                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-[var(--app-border)]">
+                <div className="relative flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4">
                   <div>
                     <p className="text-xs font-semibold tracking-wide text-[var(--app-accent-text)]">
                       Faculty Research Output
@@ -1226,6 +1243,10 @@ export function HomePage({
                       <ArrowRight className="w-4 h-4" />
                     </Link>
                   </div>
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-gradient-to-r from-[var(--app-info)]/60 via-[var(--app-chip-violet-fg)]/35 to-[var(--app-border)]/40"
+                  />
                 </div>
 
                 <ScrollableFilterBar
@@ -1359,7 +1380,7 @@ export function HomePage({
           {/* Official PUST Journals Side Column */}
           <aside className="lg:col-span-4 editable-region space-y-5 min-w-0">
             <MotionReveal>
-              <div className="flex flex-wrap items-end justify-between gap-3 border-b border-[var(--app-border)] pb-4">
+              <div className="relative flex flex-wrap items-end justify-between gap-3 pb-4">
                 <div>
                   <p className="text-xs font-semibold tracking-wide text-[var(--app-accent-text)]">
                     University Periodicals
@@ -1382,6 +1403,10 @@ export function HomePage({
                     <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
                 </div>
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-gradient-to-r from-[var(--app-chip-gold-fg)]/55 via-[var(--app-accent)]/35 to-[var(--app-border)]/40"
+                />
               </div>
             </MotionReveal>
 
@@ -1437,7 +1462,7 @@ export function HomePage({
         <div className="editable-region pust-container space-y-5 sm:space-y-6">
           <MotionReveal>
             <div className="space-y-6">
-              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-[var(--app-border)]">
+              <div className="relative flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4">
                 <div>
                   <p className="text-xs font-semibold tracking-wide text-[var(--app-accent-text)]">
                     Campus Chronicles &amp; Seminars
@@ -1462,6 +1487,10 @@ export function HomePage({
                     <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
                   </Link>
                 </div>
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-gradient-to-r from-[var(--app-chip-violet-fg)]/55 via-[var(--app-accent)]/40 to-[var(--app-border)]/40"
+                />
               </div>
 
               <ScrollableFilterBar
@@ -1541,7 +1570,7 @@ export function HomePage({
                           setActiveMedia(item);
                         }
                       }}
-                      className={`text-left rounded-xl border ${eventTheme.cardClass} transition-all active:scale-[0.99] group cursor-pointer flex overflow-hidden ${
+                      className={`text-left rounded-xl border ${eventTheme.cardClass} hover:-translate-y-0.5 hover:shadow-[var(--app-hover-shadow)] transition-all duration-200 active:scale-[0.99] group cursor-pointer flex overflow-hidden ${
                         isMobileLead ? 'flex-col' : 'flex-row sm:flex-col items-stretch'
                       }`}
                     >
@@ -1558,6 +1587,10 @@ export function HomePage({
                           containerClassName="w-full h-full"
                           frameClassName="bg-slate-900"
                           className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
+                        />
+                        <div
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-slate-950/45 via-slate-950/15 to-transparent"
                         />
                         <EditTriggerButton
                           target={{ kind: 'gallery', item }}

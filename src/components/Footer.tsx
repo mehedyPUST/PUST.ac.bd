@@ -69,8 +69,12 @@ export function Footer({ onNavigate }: FooterProps) {
   return (
     <footer
       id="footer"
-      className="editable-region bg-[linear-gradient(180deg,var(--app-footer-from),var(--app-footer-via),var(--app-footer-to))] text-slate-100 border-t border-[var(--app-footer-border)] print:hidden"
+      className="editable-region relative bg-[linear-gradient(180deg,var(--app-footer-from),var(--app-footer-via),var(--app-footer-to))] text-slate-100 border-t border-[var(--app-footer-border)] print:hidden"
     >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-amber-300/65 to-transparent"
+      />
       {/* Minimalistic Mobile App Footer (< md) */}
       <div className="md:hidden pust-container py-4 space-y-3">
         <div className="flex items-center justify-between gap-3">
@@ -207,7 +211,7 @@ export function Footer({ onNavigate }: FooterProps) {
               <PustCrest
                 size={54}
                 variant="light"
-                className="shrink-0 transition-transform duration-200 group-hover:scale-[1.03]"
+                className="shrink-0 drop-shadow-[0_4px_16px_rgba(251,191,36,0.2)] transition-transform duration-200 group-hover:scale-[1.03]"
               />
               <div className="min-w-0 space-y-0.5">
                 {profile && (

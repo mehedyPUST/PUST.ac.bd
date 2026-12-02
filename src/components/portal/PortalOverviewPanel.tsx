@@ -222,7 +222,7 @@ export function PortalOverviewPanel({
       {/* Band 1: Compact Workspace Header & Immediate Primary Actions */}
       <section
         aria-label="Workspace summary header"
-        className={`px-4 py-3.5 sm:px-6 sm:py-4.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3 ${PORTAL_ROLE.card} !bg-gradient-to-r from-[var(--app-chip-primary-bg)]/45 via-[var(--app-surface)] to-[var(--app-chip-cerulean-bg)]/40`}
+        className={`px-4 py-3.5 sm:px-6 sm:py-4.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3 ${PORTAL_ROLE.card} !bg-gradient-to-r from-[var(--app-chip-primary-bg)]/48 via-[var(--app-surface)] to-[var(--app-chip-cerulean-bg)]/42 ring-1 ring-inset ring-white/40 dark:ring-white/5`}
       >
         <div className="min-w-0 space-y-0.5">
           <div className={`flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs ${PORTAL_ROLE.secondary}`}>
@@ -331,7 +331,7 @@ export function PortalOverviewPanel({
             <button
               type="button"
               onClick={() => onSelectTab('student-dashboard')}
-              className={`group text-left ${PORTAL_ROLE.kpiBrand} p-3.5 sm:p-4.5 flex flex-col justify-between gap-2.5 hover:brightness-[0.98] active:scale-[0.99] transition-all cursor-pointer`}
+              className={`group text-left ${PORTAL_ROLE.kpiBrand} p-3.5 sm:p-4.5 flex flex-col justify-between gap-2.5 hover:-translate-y-0.5 hover:shadow-[var(--portal-shadow-md)] active:scale-[0.99] transition-all cursor-pointer`}
             >
               <div className="flex items-center justify-between gap-2">
                 <span className={`text-[11px] sm:text-xs font-medium ${PORTAL_ROLE.secondary}`}>
@@ -361,7 +361,7 @@ export function PortalOverviewPanel({
             <button
               type="button"
               onClick={() => onSelectTab('exams')}
-              className={`group text-left ${PORTAL_ROLE.kpiInfo} p-3.5 sm:p-4.5 flex flex-col justify-between gap-2.5 hover:brightness-[0.98] active:scale-[0.99] transition-all cursor-pointer`}
+              className={`group text-left ${PORTAL_ROLE.kpiInfo} p-3.5 sm:p-4.5 flex flex-col justify-between gap-2.5 hover:-translate-y-0.5 hover:shadow-[var(--portal-shadow-md)] active:scale-[0.99] transition-all cursor-pointer`}
             >
               <div className="flex items-center justify-between gap-2">
                 <span className={`text-[11px] sm:text-xs font-medium ${PORTAL_ROLE.secondary}`}>
@@ -397,7 +397,7 @@ export function PortalOverviewPanel({
                   onSelectTab('student-dashboard');
                 }
               }}
-              className={`group text-left ${PORTAL_ROLE.kpiAmber} p-3.5 sm:p-4.5 flex flex-col justify-between gap-2.5 hover:brightness-[0.98] active:scale-[0.99] transition-all cursor-pointer`}
+              className={`group text-left ${PORTAL_ROLE.kpiAmber} p-3.5 sm:p-4.5 flex flex-col justify-between gap-2.5 hover:-translate-y-0.5 hover:shadow-[var(--portal-shadow-md)] active:scale-[0.99] transition-all cursor-pointer`}
             >
               <div className="flex items-center justify-between gap-2">
                 <span className={`text-[11px] sm:text-xs font-medium ${PORTAL_ROLE.secondary}`}>
@@ -418,7 +418,7 @@ export function PortalOverviewPanel({
             <button
               type="button"
               onClick={() => onSelectTab('halls')}
-              className={`group text-left ${PORTAL_ROLE.kpiViolet} p-3.5 sm:p-4.5 flex flex-col justify-between gap-2.5 hover:brightness-[0.98] active:scale-[0.99] transition-all cursor-pointer`}
+              className={`group text-left ${PORTAL_ROLE.kpiViolet} p-3.5 sm:p-4.5 flex flex-col justify-between gap-2.5 hover:-translate-y-0.5 hover:shadow-[var(--portal-shadow-md)] active:scale-[0.99] transition-all cursor-pointer`}
             >
               <div className="flex items-center justify-between gap-2">
                 <span className={`text-[11px] sm:text-xs font-medium ${PORTAL_ROLE.secondary}`}>
@@ -443,7 +443,7 @@ export function PortalOverviewPanel({
               onClick={() =>
                 onSelectTab(availableTabIds.has('students') ? 'students' : fallbackStaffTab)
               }
-              className={`group text-left ${PORTAL_ROLE.kpiBrand} p-3.5 sm:p-4.5 flex flex-col justify-between gap-2.5 hover:brightness-[0.98] active:scale-[0.99] transition-all cursor-pointer`}
+              className={`group text-left ${PORTAL_ROLE.kpiBrand} p-3.5 sm:p-4.5 flex flex-col justify-between gap-2.5 hover:-translate-y-0.5 hover:shadow-[var(--portal-shadow-md)] active:scale-[0.99] transition-all cursor-pointer`}
             >
               <div className="flex items-center justify-between gap-2">
                 <span className={`text-[11px] sm:text-xs font-medium ${PORTAL_ROLE.secondary}`}>
@@ -470,7 +470,7 @@ export function PortalOverviewPanel({
                   setRightPanelTab('notices');
                 }
               }}
-              className={`group text-left ${PORTAL_ROLE.kpiInfo} p-3.5 sm:p-4.5 flex flex-col justify-between gap-2.5 hover:brightness-[0.98] active:scale-[0.99] transition-all cursor-pointer`}
+              className={`group text-left ${PORTAL_ROLE.kpiInfo} p-3.5 sm:p-4.5 flex flex-col justify-between gap-2.5 hover:-translate-y-0.5 hover:shadow-[var(--portal-shadow-md)] active:scale-[0.99] transition-all cursor-pointer`}
             >
               <div className="flex items-center justify-between gap-2">
                 <span className={`text-[11px] sm:text-xs font-medium ${PORTAL_ROLE.secondary}`}>
@@ -500,7 +500,7 @@ export function PortalOverviewPanel({
             <button
               type="button"
               onClick={() => onSelectTab('profile')}
-              className={`group text-left ${PORTAL_ROLE.kpiAmber} p-3.5 sm:p-4.5 flex flex-col justify-between gap-2.5 hover:brightness-[0.98] active:scale-[0.99] transition-all cursor-pointer`}
+              className={`group text-left ${PORTAL_ROLE.kpiAmber} p-3.5 sm:p-4.5 flex flex-col justify-between gap-2.5 hover:-translate-y-0.5 hover:shadow-[var(--portal-shadow-md)] active:scale-[0.99] transition-all cursor-pointer`}
             >
               <div className="flex items-center justify-between gap-2">
                 <span className={`text-[11px] sm:text-xs font-medium ${PORTAL_ROLE.secondary}`}>
@@ -527,7 +527,7 @@ export function PortalOverviewPanel({
                   onSelectTab(fourthCardTargetTab);
                 }
               }}
-              className={`group text-left ${PORTAL_ROLE.kpiViolet} p-3.5 sm:p-4.5 flex flex-col justify-between gap-2.5 hover:brightness-[0.98] active:scale-[0.99] transition-all cursor-pointer`}
+              className={`group text-left ${PORTAL_ROLE.kpiViolet} p-3.5 sm:p-4.5 flex flex-col justify-between gap-2.5 hover:-translate-y-0.5 hover:shadow-[var(--portal-shadow-md)] active:scale-[0.99] transition-all cursor-pointer`}
             >
               <div className="flex items-center justify-between gap-2">
                 <span className={`text-[11px] sm:text-xs font-medium ${PORTAL_ROLE.secondary}`}>
@@ -626,7 +626,7 @@ export function PortalOverviewPanel({
                 key={mod.id}
                 type="button"
                 onClick={() => onSelectTab(mod.id)}
-                className={`group min-h-[56px] rounded-xl border ${tone.cardTone} px-3.5 py-2.5 text-left transition-all cursor-pointer flex items-center justify-between gap-3`}
+                className={`group min-h-[56px] rounded-xl border ${tone.cardTone} px-3.5 py-2.5 text-left hover:-translate-y-0.5 hover:shadow-[var(--portal-shadow-md)] active:scale-[0.99] transition-all cursor-pointer flex items-center justify-between gap-3`}
               >
                 <div className="flex items-center gap-3 min-w-0">
                   <span className={`w-8 h-8 rounded-lg border ${tone.iconTone} flex items-center justify-center shrink-0 transition-transform group-hover:scale-105`}>

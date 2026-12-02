@@ -708,14 +708,22 @@ html[data-theme="dark"] {
 /* ── Theme default surfaces (accent hue only) ── */
 .card-surface-gradient {
   background: var(--app-card-grad);
-  box-shadow: var(--app-shadow);
+  box-shadow: var(--app-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.72);
   border: 1px solid var(--app-border);
+}
+
+html[data-theme="dark"] .card-surface-gradient {
+  box-shadow: var(--app-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
 .card-surface-gradient-alt {
   background: var(--app-card-grad-alt);
-  box-shadow: var(--app-shadow);
+  box-shadow: var(--app-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.72);
   border: 1px solid var(--app-border);
+}
+
+html[data-theme="dark"] .card-surface-gradient-alt {
+  box-shadow: var(--app-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
 .modal-surface-gradient {
@@ -916,54 +924,63 @@ html[data-theme="dark"] .grad-surface-slate {
 
 .card-hover-lift {
   transition:
-    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 180ms ease,
-    background-color 180ms ease;
-  box-shadow: var(--app-shadow);
+    transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 200ms ease,
+    background-color 200ms ease;
+  box-shadow: var(--app-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+html[data-theme="dark"] .card-hover-lift {
+  box-shadow: var(--app-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
 .card-hover-lift:hover {
-  transform: translateY(-2px);
+  transform: translateY(-3px);
   box-shadow: var(--app-hover-shadow);
   border-color: var(--app-accent-border);
 }
 
 .surface-panel {
   background: var(--app-panel-bg);
-  backdrop-filter: blur(12px) saturate(1.15);
-  -webkit-backdrop-filter: blur(12px) saturate(1.15);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
   border: 1px solid var(--app-border);
   box-shadow: var(--app-shadow);
 }
 
-/* Primary CTA — vivid single-hue sheen */
+/* Primary CTA — luminous diagonal institutional sheen */
 .btn-primary-sheen {
-  background: linear-gradient(180deg, var(--app-btn-from) 0%, var(--app-btn-to) 100%);
+  background: linear-gradient(135deg, var(--app-btn-from) 0%, var(--app-btn-to) 100%);
   color: #fff;
   box-shadow:
-    0 1px 2px rgba(15, 23, 42, 0.14),
-    0 3px 8px -2px var(--app-accent-dim),
-    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    0 2px 6px rgba(15, 23, 42, 0.14),
+    0 6px 16px -4px var(--app-accent-dim),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms ease, background 180ms ease;
 }
 
 .btn-primary-sheen:hover {
-  background: linear-gradient(180deg, var(--app-btn-hover-from) 0%, var(--app-btn-hover-to) 100%);
+  background: linear-gradient(135deg, var(--app-btn-hover-from) 0%, var(--app-btn-hover-to) 100%);
+  transform: translateY(-1px);
   box-shadow:
-    0 4px 16px var(--app-accent-dim),
-    0 2px 6px rgba(15, 23, 42, 0.12),
-    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    0 8px 22px -4px var(--app-accent-dim),
+    0 4px 10px rgba(15, 23, 42, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32);
 }
 
 /* Secondary CTA */
 .btn-secondary-lapis {
-  background: linear-gradient(180deg, var(--app-btn-sec-from) 0%, var(--app-btn-sec-to) 100%);
+  background: linear-gradient(135deg, var(--app-btn-sec-from) 0%, var(--app-btn-sec-to) 100%);
   color: #fff;
-  box-shadow: 0 1px 3px rgba(24, 24, 27, 0.14);
+  box-shadow: 0 2px 6px rgba(24, 24, 27, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms ease, background 180ms ease;
 }
 
 .btn-secondary-lapis:hover {
-  background: linear-gradient(180deg, var(--app-btn-sec-hover-from) 0%, var(--app-btn-sec-hover-to) 100%);
+  background: linear-gradient(135deg, var(--app-btn-sec-hover-from) 0%, var(--app-btn-sec-hover-to) 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px -4px rgba(37, 99, 235, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.28);
 }
 
 .pust-skip-link {
@@ -1314,20 +1331,24 @@ html[data-theme="dark"] .portal-bento-card {
   background: var(--app-surface);
   color: var(--color-text-body);
   border: 1px solid var(--app-border);
-  box-shadow: var(--portal-shadow-sm);
+  box-shadow: var(--portal-shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.65);
   border-radius: 1rem;
 }
 
 html[data-theme="standard"] .portal-card {
   background: #FFFFFF;
   border-color: #CBD5E1;
-  box-shadow: 0 1px 3px rgba(11, 21, 38, 0.05);
+  box-shadow: 0 2px 6px rgba(11, 21, 38, 0.05), 0 10px 24px -16px rgba(11, 34, 57, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.85);
 }
 
 html[data-theme="basic"] .portal-card {
   background: #FFFFFF;
   border-color: #D6D0C4;
-  box-shadow: 0 1px 3px rgba(24, 24, 27, 0.05);
+  box-shadow: 0 2px 6px rgba(24, 24, 27, 0.05), 0 10px 24px -16px rgba(24, 24, 27, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+html[data-theme="dark"] .portal-card {
+  box-shadow: var(--portal-shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.05);
 }
 
 .portal-card-strong {
@@ -1429,11 +1450,15 @@ html[data-theme="dark"] .portal-modal-backdrop {
 }
 
 .portal-nav-item-active {
-  background-color: var(--app-accent-dim);
+  background: linear-gradient(90deg, var(--app-accent-dim) 0%, color-mix(in srgb, var(--app-chip-cerulean-bg) 42%, transparent) 100%);
   color: var(--app-accent-text);
   border-radius: 0.75rem;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  box-shadow: 0 2px 8px -2px var(--app-accent-dim), inset 0 1px 0 rgba(255, 255, 255, 0.35);
   font-weight: 600;
+}
+
+html[data-theme="dark"] .portal-nav-item-active {
+  box-shadow: 0 2px 8px -2px rgba(0, 237, 100, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
 .portal-chrome-btn {
